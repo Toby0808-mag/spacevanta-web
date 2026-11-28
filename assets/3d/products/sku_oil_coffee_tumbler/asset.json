@@ -1,0 +1,404 @@
+{
+  "id": "prod_scene_tumbler_v01",
+  "sku": "sku_oil_coffee_tumbler",
+  "category": "Product Model",
+  "owner": "ag",
+  "ownerFull": "Antigravity",
+  "evaluationStandard": "dimension",
+  "l5Version": "L5@v01",
+  "r_target": "r3",
+  "placement": "Scene / Screen 1 Home Hero Stage / Full r3",
+  "promoteStates": [
+    "S0_COLD_IDLE",
+    "S1_PROMOTE_ARM",
+    "S2_CROSSFADE",
+    "S3_HOT_LIVE_R3",
+    "S4_OFFSCREEN_PAUSE",
+    "S5_COLD_PARK"
+  ],
+  "degradationChain": [
+    "r3",
+    "r2",
+    "r1",
+    "poster1600.png"
+  ],
+  "physicalScale": {
+    "unit": "1 unit = 1 meter (real millimeter precision)",
+    "bboxMinY": 0,
+    "heightMm": 177.19,
+    "reuseTargets": [
+      "Scene (r3)",
+      "PDP (r1/r2)",
+      "Bundle Child_Tray (LOD2 in bay_1..bay_6)"
+    ]
+  },
+  "cameraDefaults": {
+    "desktop": {
+      "fovDeg": 32,
+      "distanceM": 0.42
+    },
+    "mobile": {
+      "fovDeg": 36,
+      "distanceM": 0.48
+    }
+  },
+  "oilImpastoSpec": {
+    "materialSlot": "mat_oil_impasto_2k",
+    "uvSpace": "Independent 2048x2048 seamless cylindrical UV [0..1]x[0..1]",
+    "impastoRoughnessRange": [
+      0.32,
+      0.42
+    ],
+    "carvedScaleRoughnessRange": [
+      0.72,
+      0.82
+    ],
+    "clearcoatFactor": 0.3,
+    "grazingKeyLightAngleDeg": 21.8,
+    "blueEmissiveOnOil": false,
+    "textures2K": {
+      "tumbler_liner_sus316_albedo_1k.png": {
+        "file": "textures_2k/tumbler_liner_sus316_albedo_1k.png",
+        "bytes": 515364,
+        "sha256": "42fc73966d6fdf93b37b15fb151e36274d02c72175d169c39f7d6f3dfadc6048"
+      },
+      "tumbler_liner_sus316_normal_1k.png": {
+        "file": "textures_2k/tumbler_liner_sus316_normal_1k.png",
+        "bytes": 43173,
+        "sha256": "14f6bf28d0b049a03da4a1d80cc469ef91b15f983c616b85e87135fa949e73f1"
+      },
+      "tumbler_oil_albedo_2k.png": {
+        "file": "textures_2k/tumbler_oil_albedo_2k.png",
+        "bytes": 3709707,
+        "sha256": "d18480b51a3f3ff611450b73cdf478868d39b7360f2bc077703f76361edab0f8"
+      },
+      "tumbler_oil_ao_2k.png": {
+        "file": "textures_2k/tumbler_oil_ao_2k.png",
+        "bytes": 1350830,
+        "sha256": "15731e6c70f6920dcafff8fbf2455ad8219c1dc4e562e31aa59a525d82e1cea9"
+      },
+      "tumbler_oil_clearcoat_2k.png": {
+        "file": "textures_2k/tumbler_oil_clearcoat_2k.png",
+        "bytes": 897623,
+        "sha256": "69f7c25fee902352ef8dee2a3c3bb7f59be4959a2c4ed280bc0bdb67a5950ba2"
+      },
+      "tumbler_oil_height_2k.png": {
+        "file": "textures_2k/tumbler_oil_height_2k.png",
+        "bytes": 1321188,
+        "sha256": "e82fd5e30d6ec01140893a7d343c542269ddb8adf015dd2e66405ca8c19d869a"
+      },
+      "tumbler_oil_normal_2k.png": {
+        "file": "textures_2k/tumbler_oil_normal_2k.png",
+        "bytes": 4936171,
+        "sha256": "cfba6de575f273461db2bc2a9d2a169f24df9687a5b130c2735571347dddaf5e"
+      },
+      "tumbler_oil_orm_2k.png": {
+        "file": "textures_2k/tumbler_oil_orm_2k.png",
+        "bytes": 2227629,
+        "sha256": "1345229edcd4d9233002f9c8305f48a317e2ab80d4742949f4a599f6b8d0106d"
+      },
+      "tumbler_oil_roughness_2k.png": {
+        "file": "textures_2k/tumbler_oil_roughness_2k.png",
+        "bytes": 570187,
+        "sha256": "deaf3cf15206873c1be497872480173141542bfb093de59a510c49649557b2ef"
+      }
+    }
+  },
+  "amberR3Budget": {
+    "maxStageContainerPct": 40.0,
+    "measuredStageContainerPct": 1.12,
+    "maxViewportPct": 20.0,
+    "measuredViewportPct": 0.54,
+    "pureBlackPct": 0.0,
+    "allowedTokens": [
+      "var(--svd-seam)",
+      "var(--svd-seam-aura)"
+    ],
+    "oilBleedPixels": 0,
+    "textOverlapPixels": 0
+  },
+  "hotspotMin": 9,
+  "hotspotCount": 9,
+  "hotspots": [
+    {
+      "id": "HS_TUMB_01",
+      "worldPos": [
+        0,
+        0.056,
+        0.0382
+      ],
+      "extras": {
+        "name": "HS_TUMB_01",
+        "group": "A",
+        "title": "Impasto Floral Relief Brushstrokes",
+        "zh": "主画幅厚涂浮雕笔触"
+      }
+    },
+    {
+      "id": "HS_TUMB_02",
+      "worldPos": [
+        0.0258,
+        0.088,
+        0.0298
+      ],
+      "extras": {
+        "name": "HS_TUMB_02",
+        "group": "A",
+        "title": "3D Carved Calibration Scale",
+        "zh": "立体雕刻刻度槽",
+        "clip": "clip_tumbler_relief_pan"
+      }
+    },
+    {
+      "id": "HS_TUMB_03",
+      "worldPos": [
+        -0.016,
+        0.0154,
+        0.032
+      ],
+      "extras": {
+        "name": "HS_TUMB_03",
+        "group": "A",
+        "title": "Precision Oil-to-Metal Seam",
+        "zh": "油画边缘与金属环精密接缝"
+      }
+    },
+    {
+      "id": "HS_TUMB_04",
+      "worldPos": [
+        0,
+        0.1725,
+        0.0425
+      ],
+      "extras": {
+        "name": "HS_TUMB_04",
+        "group": "B",
+        "title": "3-in-1 Flip-Lock & Twist Clasp",
+        "zh": "旋盖/翻盖锁扣",
+        "clip": "clip_tumbler_lid_open"
+      }
+    },
+    {
+      "id": "HS_TUMB_05",
+      "worldPos": [
+        -0.0245,
+        0.142,
+        0.031
+      ],
+      "extras": {
+        "name": "HS_TUMB_05",
+        "group": "B",
+        "title": "360° Food-Grade Silicone Seal",
+        "zh": "防漏食品级硅胶密封圈",
+        "requiresOpenLid": true
+      }
+    },
+    {
+      "id": "HS_TUMB_06",
+      "worldPos": [
+        0.011,
+        0.1742,
+        0.0385
+      ],
+      "extras": {
+        "name": "HS_TUMB_06",
+        "group": "B",
+        "title": "1.5mm Smooth Chamfered Sip Spout",
+        "zh": "顺滑饮口倒角"
+      }
+    },
+    {
+      "id": "HS_TUMB_07",
+      "worldPos": [
+        0.015,
+        0.1545,
+        0.0365
+      ],
+      "extras": {
+        "name": "HS_TUMB_07",
+        "group": "B",
+        "title": "Medical-Grade SUS316 Vacuum Liner",
+        "zh": "双层真空保温内胆壁",
+        "requiresOpenLid": true
+      }
+    },
+    {
+      "id": "HS_TUMB_08",
+      "worldPos": [
+        -0.0398,
+        0.106,
+        0.0125
+      ],
+      "extras": {
+        "name": "HS_TUMB_08",
+        "group": "C",
+        "title": "Ergonomic Matte Anti-Slip Grip",
+        "zh": "哑光防滑握持弧度"
+      }
+    },
+    {
+      "id": "HS_TUMB_09",
+      "worldPos": [
+        0.0135,
+        0.0035,
+        0.0318
+      ],
+      "extras": {
+        "name": "HS_TUMB_09",
+        "group": "C",
+        "title": "Silent Silicone Base & Laser Mark",
+        "zh": "底部静音防滑环与激光刻字标识"
+      }
+    }
+  ],
+  "animationClips": [
+    {
+      "id": "clip_tumbler_lid_open",
+      "tier": "C1",
+      "loop": false,
+      "durationMs": 420,
+      "reducedMotionMs": 0
+    },
+    {
+      "id": "clip_tumbler_relief_pan",
+      "tier": "C1",
+      "loop": false,
+      "durationMs": 550,
+      "reducedMotionMs": 0
+    },
+    {
+      "id": "clip_tumbler_idle_turn",
+      "tier": "C2",
+      "loop": true,
+      "durationMs": 18000,
+      "reducedMotionBehavior": "paused_static_front"
+    },
+    {
+      "id": "clip_tumbler_r3_reveal",
+      "tier": "C3",
+      "loop": false,
+      "durationMs": 900,
+      "reducedMotionBehavior": "skip_to_r2_static"
+    }
+  ],
+  "agentEvents": [
+    "sv:scene:tumbler_focus_<hs_id>",
+    "sv:scene:tumbler_relief_inspect",
+    "sv:scene:tumbler_lid_toggle"
+  ],
+  "paletteTokenMapping": {
+    "stageCanvasAndPlinth": "var(--svd-paper) / var(--sv-paper)",
+    "cardAndPolymer": "var(--svd-paper-2) / var(--sv-paper-subtle)",
+    "metalRamp": [
+      "var(--svd-gunmetal)",
+      "var(--svd-slate)",
+      "var(--svd-steel)",
+      "var(--svd-pewter)",
+      "var(--svd-specular)"
+    ],
+    "seamAndAura": [
+      "var(--svd-seam)",
+      "var(--svd-seam-aura)"
+    ]
+  },
+  "lods": {
+    "lod0": {
+      "file": "prod_scene_tumbler_v01.glb",
+      "dracoCompressed": true,
+      "extensions": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_clearcoat"
+      ],
+      "triangles": 88212,
+      "maxTriangles": 95000,
+      "bytes": 6180508,
+      "recommendedMaxBytes": 8388608,
+      "hardMaxBytes": 314572800,
+      "bboxMin": [
+        -0.088,
+        0,
+        -0.088
+      ],
+      "bboxMax": [
+        0.088,
+        0.17719,
+        0.088
+      ],
+      "sha256": "6ab531972e466572a44cd1e63560d692dc3735f628f3c6d25b7d65124de2964c",
+      "animations": [
+        "clip_tumbler_lid_open",
+        "clip_tumbler_relief_pan",
+        "clip_tumbler_idle_turn",
+        "clip_tumbler_r3_reveal"
+      ]
+    },
+    "lod1": {
+      "file": "prod_scene_tumbler_v01_lod1.glb",
+      "dracoCompressed": true,
+      "extensions": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_clearcoat"
+      ],
+      "triangles": 26388,
+      "maxTriangles": 35000,
+      "bytes": 6065424,
+      "recommendedMaxBytes": 8388608,
+      "hardMaxBytes": 314572800,
+      "bboxMin": [
+        -0.088,
+        0,
+        -0.088
+      ],
+      "bboxMax": [
+        0.088,
+        0.17719,
+        0.088
+      ],
+      "sha256": "183204ad58effec4d5a7b632defaf1c30d2d058e9489c5bf61cf9f63c1219546",
+      "animations": [
+        "clip_tumbler_lid_open",
+        "clip_tumbler_relief_pan",
+        "clip_tumbler_idle_turn",
+        "clip_tumbler_r3_reveal"
+      ]
+    },
+    "lod2": {
+      "file": "prod_scene_tumbler_v01_lod2.glb",
+      "dracoCompressed": true,
+      "extensions": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_clearcoat"
+      ],
+      "triangles": 7832,
+      "maxTriangles": 10000,
+      "bytes": 2252956,
+      "recommendedMaxBytes": 8388608,
+      "hardMaxBytes": 314572800,
+      "bboxMin": [
+        -0.08736,
+        0,
+        -0.088
+      ],
+      "bboxMax": [
+        0.08736,
+        0.17721,
+        0.088
+      ],
+      "sha256": "7c92f21ed2a881a5a31fc0785adbea1138db054aa14c3c36ea5a49b523d086b4",
+      "animations": [
+        "clip_tumbler_lid_open",
+        "clip_tumbler_relief_pan",
+        "clip_tumbler_idle_turn",
+        "clip_tumbler_r3_reveal"
+      ]
+    }
+  },
+  "poster": {
+    "file": "poster1600.png",
+    "dimensions": "1600x1000",
+    "bytes": 87268,
+    "maxBytes": 92160,
+    "sha256": "cde75d0007087d7748c86dbc8736e0140055e9c4e4048912a5e1bdb47ee18bdc",
+    "alt": "SpaceVanta Oil Paintings Coffee Tumbler in Blue-Meadow 3D impasto relief with carved calibration scale, brushed gunmetal base ring, and 3-in-1 leakproof sip lid"
+  }
+}

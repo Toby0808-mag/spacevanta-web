@@ -14,12 +14,15 @@ BASE|B005|sv-core|window.SpaceVanta：market/season/api/slots；失败静默回�
 
 ## 2. 施工前已读 REVIEWS（REVIEW|时间|分支|标签|看到的失败条数）
 <!-- REVIEWS -->
+REVIEW|2026-11-28 11:11|ag/scene-products-L5v01|glb,hotspot,pbr,r3,tumbler|0
 <!-- /REVIEWS -->
 
 ## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
 <!-- TRIES -->
+TRY|T0001|2026-11-28 11:45|ag/scene-products-L5v01|PASS|glb,hotspot,pbr,r3,tumbler|完成第一个商品 Oil Paintings Coffee Tumbler (prod_scene_tumbler_v01) 3D 建模与 Draco GLB 交付包|独立 2K 圆柱 UV 油画与受控微置换雕刻刻度（1.946x 长宽比补偿避免拉伸）、KHR_materials_clearcoat 0.30、4100K 五面柔光箱与 22 度掠射辅光、9 热点空节点与 4 条内置动画轨零穿模、bbox.min.y=0.00000m 全部通过 WebGL2 实测|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）
 <!-- SUCCESS -->
+SUCC|T0001|2026-11-28 11:45|glb,hotspot,pbr,r3,tumbler|继续按 L5@v01 完成 Handmade Filled Chocolate 与 Matcha Nut Crisps 3D 建模及 Scene 页面薄壳接入
 <!-- /SUCCESS -->
