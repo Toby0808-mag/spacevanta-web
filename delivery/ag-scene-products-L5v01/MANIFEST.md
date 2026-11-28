@@ -1,6 +1,7 @@
 BRANCH: ag/scene-products-L5v01
 BASE_SHA: ec7bdb823b
-REDELIVERY: no
+REDELIVERY: yes
+RETURNED_REASON: Drive交付缺失，补齐GitHub远端推送与Drive sv-model/scene-products/antigravity/双端落盘
 
 ## 新增
 A|assets/3d/products/sku_oil_coffee_tumbler/SHA256SUMS
@@ -19,6 +20,7 @@ A|assets/3d/products/sku_oil_coffee_tumbler/textures_2k/tumbler_oil_height_2k.pn
 A|assets/3d/products/sku_oil_coffee_tumbler/textures_2k/tumbler_oil_normal_2k.png
 A|assets/3d/products/sku_oil_coffee_tumbler/textures_2k/tumbler_oil_orm_2k.png
 A|assets/3d/products/sku_oil_coffee_tumbler/textures_2k/tumbler_oil_roughness_2k.png
+A|verify/ag/VERIFY_scene_products.md
 
 ## 删除
 
