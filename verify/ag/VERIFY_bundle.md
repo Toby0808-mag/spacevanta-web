@@ -85,11 +85,11 @@
 
 | 资产 ID | 仓库落盘路径 | 实测面数 / 体积 | 协议预算上限 | SHA-256（前 12 位） | 状态 |
 |---|---|---|---|---|---|
-| **`Bundle_MOTHER`** | `assets/3d/ecosystem/ag/Bundle_MOTHER/Bundle_MOTHER.glb` + `poster_mother_1600.png` + `asset.json` | `0 tris` · `428 B` / 海报 `9,378 B` | `0 tris` / 海报 `≤ 90KB` | `e69ccea493b8` / `3b7f7e9991bd` | **PASS** |
-| **`Child_Tray.glb`** | `assets/3d/ecosystem/ag/Child_Tray/lod0..2/` + `poster_child_tray_1600.png` + `asset.json` | `LOD0 1,716 tris (154,996 B)` · `LOD1 1,320 tris` · `LOD2 1,200 tris` · 海报 `16,921 B` | `LOD0 ≤ 120k / LOD1 ≤ 45k / LOD2 ≤ 12k` · `≤ 300MB` · 海报 `≤ 90KB` | `abd72e8e6cfe` / `bb4c9ff9a3a6` | **PASS** |
+| **`Bundle_MOTHER`** | `assets/3d/ecosystem/Bundle_MOTHER/Bundle_MOTHER.glb` + `poster_mother_1600.png` + `asset.json` | `0 tris` · `428 B` / 海报 `9,378 B` | `0 tris` / 海报 `≤ 90KB` | `e69ccea493b8` / `3b7f7e9991bd` | **PASS** |
+| **`Child_Tray.glb`** | `assets/3d/ecosystem/Child_Tray/lod0..2/` + `poster_child_tray_1600.png` + `asset.json` | `LOD0 1,716 tris (154,996 B)` · `LOD1 1,320 tris` · `LOD2 1,200 tris` · 海报 `16,921 B` | `LOD0 ≤ 120k / LOD1 ≤ 45k / LOD2 ≤ 12k` · `≤ 300MB` · 海报 `≤ 90KB` | `abd72e8e6cfe` / `bb4c9ff9a3a6` | **PASS** |
 | **`SV_MP_SKU_01..09_v01`** | `assets/3d/products/SV_MP_SKU_01..09/`（各含 `LOD0/1/2 .glb` + `poster1600.png` + `asset.json`） | 单件 `36–180 tris` · 海报 `9–12 KB` | 继承 `LOD0–2` · `poster1600 ≤ 90KB` | 见各目录 `asset.json` | **PASS** |
 | **`bundle-geometry.js`** | `web/public/sv-bundle/bundle-geometry.js` | `34,079 B`（纯 ESM，0 `.ts`，0 `MOCK`） | 同源降级模块 | `33d4e40e2b2a` | **PASS** |
-| **`SV_CHILD_COLD_P2_01..06_v01`** | `assets/3d/ecosystem/ag/SV_CHILD_COLD_P2/` + `web/public/bundle-child-cold/cold-p2-01..06.png` | 单图 `25.6–32.7 KB` · 屏宽占比 `9.17% vw` | `≤ 90KB` · 单卡 `≤ 10% vw` · `0 WebGL` | `2c74bbe4c9a4` 等见 `asset.json` | **PASS** |
+| **`SV_CHILD_COLD_P2_01..06_v01`** | `assets/3d/ecosystem/SV_CHILD_COLD_P2/` + `web/public/bundle-child-cold/cold-p2-01..06.png` | 单图 `25.6–32.7 KB` · 屏宽占比 `9.17% vw` | `≤ 90KB` · 单卡 `≤ 10% vw` · `0 WebGL` | `2c74bbe4c9a4` 等见 `asset.json` | **PASS** |
 
 ---
 

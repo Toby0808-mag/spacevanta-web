@@ -40,7 +40,7 @@
 
 ## 三、3D 生态与商品模型资产（`owner = Antigravity`）
 
-- `assets/3d/ecosystem/ag/Bundle_MOTHER/`：`Bundle_MOTHER.glb`（0 三角/0 材质/0 阴影）+ `poster_mother_1600.png` + `asset.json`
-- `assets/3d/ecosystem/ag/Child_Tray/`：`lod0/Child_Tray.glb`、`lod1/Child_Tray_lod1.glb`、`lod2/Child_Tray_lod2.glb`（含 4 条 C1 动画轨）+ `poster_child_tray_1600.png` + `asset.json`
-- `assets/3d/ecosystem/ag/SV_CHILD_COLD_P2/`：`SV_CHILD_COLD_P2_01..06_v01.{png,svg}` + `asset.json`
+- `assets/3d/ecosystem/Bundle_MOTHER/`：`Bundle_MOTHER.glb`（0 三角/0 材质/0 阴影）+ `poster_mother_1600.png` + `asset.json`
+- `assets/3d/ecosystem/Child_Tray/`：`lod0/Child_Tray.glb`、`lod1/Child_Tray_lod1.glb`、`lod2/Child_Tray_lod2.glb`（含 4 条 C1 动画轨）+ `poster_child_tray_1600.png` + `asset.json`
+- `assets/3d/ecosystem/SV_CHILD_COLD_P2/`：`SV_CHILD_COLD_P2_01..06_v01.{png,svg}` + `asset.json`
 - `assets/3d/products/SV_MP_SKU_01..09/`：9 款自然物性商品模型（各含 `LOD0/1/2 .glb` + `poster1600.png` + `asset.json`）

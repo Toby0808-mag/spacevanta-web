@@ -1,0 +1,61 @@
+{
+  "id": "SV_MOTHER_MTO_v01",
+  "category": "MTO Ecosystem Invisible Assembly Root",
+  "owner": "Antigravity",
+  "evaluationStandard": "dimension",
+  "l5Version": "L5@v01",
+  "r_target": "r2",
+  "budget": {
+    "triangles": 0,
+    "maxTriangles": 0,
+    "materials": 0,
+    "maxMaterials": 0,
+    "shadows": 0
+  },
+  "glb": {
+    "file": "SV_MOTHER_MTO_v01.glb",
+    "triangles": 0,
+    "materialsCount": 0,
+    "bytes": 760,
+    "sha256": "6fc138a07448bac1ee4e8dd70b93ed68f8daa23f49a6b44243fe425e3a837997"
+  },
+  "anchors": {
+    "order": [
+      "anchor_form",
+      "anchor_finish",
+      "anchor_spec",
+      "anchor_form"
+    ],
+    "allowedSlots": {
+      "anchor_form": [
+        "base",
+        "body"
+      ],
+      "anchor_finish": [
+        "surface",
+        "coat"
+      ],
+      "anchor_spec": [
+        "pack",
+        "label"
+      ]
+    },
+    "toleranceDeg": 6,
+    "toleranceMm": 3,
+    "seamRailMaxPx": 2
+  },
+  "agentEvents": [
+    "sv:mto:mother:highlightAnchor"
+  ],
+  "poster": {
+    "file": "poster_mother_mto_1600.png",
+    "bytes": 9624,
+    "maxBytes": 90000,
+    "sha256": "50924d24922e3feecbd54837566251bbe645bc04dd63f735fdf9afdadc1f11e2"
+  },
+  "degradationChain": [
+    "r2",
+    "r1",
+    "poster_mother_mto_1600.png"
+  ]
+}
