@@ -1,0 +1,338 @@
+{{#component "stylesheet" src="./hero-bridge.css" | asset_url() /}}
+
+<section
+  class="sv-hb color-{{ section.settings.color_scheme.id | default("scheme-1") }}"
+  data-sv-hero-bridge
+  data-sv-state="idle"
+  data-sv-l5="L5@v03"
+  data-sv-anchor-target="home-core-showcase"
+  data-sv-season-allow="{{ section.settings.allow_season_override }}"
+  data-sv-cert-preview-src="{{ section.settings.cert_preview_image | image_url() | default("hero-bridge/cert-preview.webp" | asset_url()) }}"
+  data-sv-film-src="{{ section.settings.film_video_url }}"
+  data-sv-film-poster-src="{{ section.settings.film_poster_image | image_url() | default("hero-bridge/film-poster.webp" | asset_url()) }}"
+  data-sv-route-care="{{ section.settings.route_customer_care }}"
+>
+  <div class="sv-hb__inner">
+    <div class="sv-hb-band-a" data-sv-band="band-a">
+      <div class="sv-hb-band-a__copy">
+        {{#if section.settings.eyebrow}}
+          <p class="sv-hb-eyebrow">{{ section.settings.eyebrow }}</p>
+        {{/if}}
+
+        <h1 class="sv-hb-title">
+          {{#if section.settings.heading}}
+            {{ section.settings.heading }}
+          {{#else/}}
+            <span translate="no" class="notranslate">SpaceVanta</span> — Built for calm, modular everyday carry.
+          {{/if}}
+        </h1>
+
+        {{#if section.settings.subtitle}}
+          <p class="sv-hb-subtitle">{{ section.settings.subtitle }}</p>
+        {{/if}}
+
+        <div class="sv-hb-actions">
+          <a
+            class="sv-hb-cta-primary"
+            href="#home-core-showcase"
+            data-sv-anchor-cta
+          >
+            {{ section.settings.primary_cta_label | default("Explore Ways to Shop ↓") }}
+          </a>
+          <a
+            class="sv-hb-cta-secondary"
+            href="{{ section.settings.route_catalog_all | default("#home-core-showcase") }}"
+            data-sv-outbound-cta="catalog-all"
+          >
+            {{ section.settings.secondary_cta_label | default("Shop All Products") }}
+          </a>
+        </div>
+
+        <p class="sv-hb-trust" data-sv-trust-line hidden></p>
+        <p class="sv-hb-currency" data-sv-slot="currency-note" data-sv-endpoint-key="config" data-sv-path="{{ section.settings.currency_path }}" data-sv-query="{{ section.settings.worker_query }}" data-sv-follow-market="true" data-sv-state="idle" hidden></p>
+        <p class="sv-hb-order-by" data-sv-slot="order-by" data-sv-endpoint-key="season" data-sv-path="{{ section.settings.order_by_path }}" data-sv-query="{{ section.settings.worker_query }}" data-sv-follow-market="true" data-sv-state="idle" hidden></p>
+
+        <span class="sv-hb__probe" data-sv-slot="duty" data-sv-endpoint-key="shipping" data-sv-path="{{ section.settings.duty_path }}" data-sv-query="{{ section.settings.worker_query }}" data-sv-follow-market="true" data-sv-state="idle" hidden></span>
+        <span class="sv-hb__probe" data-sv-slot="leadtime" data-sv-endpoint-key="shipping" data-sv-path="{{ section.settings.leadtime_path }}" data-sv-query="{{ section.settings.worker_query }}" data-sv-follow-market="true" data-sv-state="idle" hidden></span>
+        <span class="sv-hb__probe" data-sv-slot="threshold" data-sv-endpoint-key="bundle" data-sv-path="{{ section.settings.threshold_path }}" data-sv-query="{{ section.settings.worker_query }}" data-sv-follow-market="true" data-sv-state="idle" hidden></span>
+      </div>
+
+      <div class="sv-hb-canvas" data-sv-planb-canvas>
+        <picture class="sv-hb-canvas__media">
+          <source media="(max-width: 720px)" srcset="{{ section.settings.planb_mobile_image | image_url() | default("hero-bridge/planb-still-16x10.webp" | asset_url()) }}" />
+          <img
+            class="sv-hb-canvas__img"
+            src="{{ section.settings.planb_desktop_image | image_url() | default("hero-bridge/planb-still-4x3.webp" | asset_url()) }}"
+            alt="{{ section.settings.planb_alt | default("SpaceVanta curated warm-studio product pairing on brushed metal tray") }}"
+            width="1200"
+            height="900"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
+
+        <button
+          type="button"
+          class="sv-hb-pin"
+          style="--pin-x: {{ section.settings.pin_1_x | default(28) }}%; --pin-y: {{ section.settings.pin_1_y | default(44) }}%;"
+          data-sv-pin="1"
+          data-sv-sku-id="{{ section.settings.pin_1_sku | default("SV_PIN_01") }}"
+          data-sv-pin-name="{{ section.settings.pin_1_name | default("Signature Core Unit") }}"
+          data-sv-pin-url="{{ section.settings.route_pdp_01 }}"
+          aria-expanded="false"
+          aria-controls="sv-hb-popover"
+          aria-label="Inspect {{ section.settings.pin_1_name | default("item 1") }}"
+        >1</button>
+
+        <button
+          type="button"
+          class="sv-hb-pin"
+          style="--pin-x: {{ section.settings.pin_2_x | default(50) }}%; --pin-y: {{ section.settings.pin_2_y | default(38) }}%;"
+          data-sv-pin="2"
+          data-sv-sku-id="{{ section.settings.pin_2_sku | default("SV_PIN_02") }}"
+          data-sv-pin-name="{{ section.settings.pin_2_name | default("Precision Tray Base") }}"
+          data-sv-pin-url="{{ section.settings.route_pdp_02 }}"
+          aria-expanded="false"
+          aria-controls="sv-hb-popover"
+          aria-label="Inspect {{ section.settings.pin_2_name | default("item 2") }}"
+        >2</button>
+
+        <button
+          type="button"
+          class="sv-hb-pin"
+          style="--pin-x: {{ section.settings.pin_3_x | default(72) }}%; --pin-y: {{ section.settings.pin_3_y | default(46) }}%;"
+          data-sv-pin="3"
+          data-sv-sku-id="{{ section.settings.pin_3_sku | default("SV_PIN_03") }}"
+          data-sv-pin-name="{{ section.settings.pin_3_name | default("Companion Insert") }}"
+          data-sv-pin-url="{{ section.settings.route_pdp_03 }}"
+          aria-expanded="false"
+          aria-controls="sv-hb-popover"
+          aria-label="Inspect {{ section.settings.pin_3_name | default("item 3") }}"
+        >3</button>
+
+        <div class="sv-hb-popover" id="sv-hb-popover" data-sv-popover role="region" aria-label="Selected item details" hidden>
+          <div class="sv-hb-popover__body">
+            <p class="sv-hb-popover__name" data-sv-popover-name></p>
+            <p class="sv-hb-popover__price" data-sv-slot="sku-price" data-sv-popover-price hidden></p>
+          </div>
+          <div class="sv-hb-popover__actions">
+            <a class="sv-hb-popover__link" data-sv-popover-link hidden>View Product</a>
+            <button type="button" class="sv-hb-popover__close" data-sv-popover-close aria-label="Close item details">&times;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sv-hb-band-b" data-sv-band="band-b">
+      <h2 class="sv-hb-band-b__heading">{{ section.settings.band_b_heading | default("Verified Craft & Fulfillment") }}</h2>
+      <div class="sv-hb-evidence-grid">
+        <article class="sv-hb-card sv-hb-card-macro" data-sv-evidence-card="macro">
+          <div class="sv-hb-card__media">
+            {{#if section.settings.macro_video_url}}
+              <video
+                data-sv-macro-video
+                muted
+                loop
+                playsinline
+                autoplay
+                preload="metadata"
+                poster="{{ section.settings.macro_poster_image | image_url() | default("hero-bridge/macro-poster.webp" | asset_url()) }}"
+                src="{{ section.settings.macro_video_url }}"
+              ></video>
+              <button type="button" class="sv-hb-sound-btn" data-sv-sound-toggle aria-pressed="false">Tap for sound</button>
+            {{#else/}}
+              <img
+                src="{{ section.settings.macro_poster_image | image_url() | default("hero-bridge/macro-poster.webp" | asset_url()) }}"
+                alt="{{ section.settings.macro_alt | default("In-house macro detail shot of SpaceVanta finish") }}"
+                width="960"
+                height="600"
+                loading="lazy"
+              />
+            {{/if}}
+          </div>
+          <div class="sv-hb-card__body">
+            <p class="sv-hb-card__index">01 · MACRO DETAIL</p>
+            <h3 class="sv-hb-card__title">{{ section.settings.macro_title | default("Real surface & tolerance") }}</h3>
+            <p class="sv-hb-card__desc">{{ section.settings.macro_desc | default("Shot under 4100K neutral studio light without retouching.") }}</p>
+            <p class="sv-hb-card__note">Filmed in-house · Not a review</p>
+            <div class="sv-hb-card__foot">
+              {{#if section.settings.route_pdp_01}}
+                <a class="sv-hb-text-link" href="{{ section.settings.route_pdp_01 }}" data-sv-outbound-cta="macro-sku">Inspect featured piece</a>
+              {{/if}}
+            </div>
+          </div>
+        </article>
+
+        <article class="sv-hb-card sv-hb-card-storage" data-sv-evidence-card="storage">
+          <div class="sv-hb-card__media">
+            <img
+              src="{{ section.settings.storage_image | image_url() | default("hero-bridge/storage-still.webp" | asset_url()) }}"
+              alt="{{ section.settings.storage_alt | default("Clean organized SpaceVanta fulfillment shelves without people") }}"
+              width="960"
+              height="600"
+              loading="lazy"
+            />
+          </div>
+          <div class="sv-hb-card__body">
+            <p class="sv-hb-card__index">02 · CLEAN FULFILLMENT</p>
+            <h3 class="sv-hb-card__title">{{ section.settings.storage_title | default("Direct-dispatched, tracked stock") }}</h3>
+            <p class="sv-hb-card__desc">{{ section.settings.storage_desc | default("Packed in climate-controlled shelves with transparent market routing.") }}</p>
+            <p class="sv-hb-worker-bar" data-sv-slot="fulfillment-summary" data-sv-endpoint-key="shipping" data-sv-path="{{ section.settings.fulfillment_path }}" data-sv-query="{{ section.settings.worker_query }}" data-sv-follow-market="true" data-sv-state="idle" hidden></p>
+            <div class="sv-hb-card__foot">
+              {{#if section.settings.route_shipping_policy}}
+                <a class="sv-hb-text-link" href="{{ section.settings.route_shipping_policy }}" data-sv-outbound-cta="shipping-policy">Market shipping policy</a>
+              {{#else/}}
+                <span class="sv-hb-card__note">Market shipping policy</span>
+              {{/if}}
+            </div>
+          </div>
+        </article>
+
+        <article class="sv-hb-card sv-hb-card-certs" data-sv-evidence-card="certs">
+          <div class="sv-hb-card__media">
+            <img
+              src="{{ section.settings.cert_thumb_image | image_url() | default("hero-bridge/cert-thumb.webp" | asset_url()) }}"
+              alt="{{ section.settings.cert_alt | default("English summary of third-party lab inspection report") }}"
+              width="640"
+              height="400"
+              loading="lazy"
+            />
+          </div>
+          <div class="sv-hb-card__body">
+            <p class="sv-hb-card__index">03 · LAB VERIFICATION</p>
+            <h3 class="sv-hb-card__title">{{ section.settings.cert_title | default("Third-party inspection summary") }}</h3>
+            <p class="sv-hb-card__desc">{{ section.settings.cert_desc | default("English reference summary available inline; original Chinese report on request.") }}</p>
+            <div class="sv-hb-card__foot">
+              <button type="button" class="sv-hb-link-btn" data-sv-cert-open>Preview report</button>
+              {{#if section.settings.route_customer_care}}
+                <a class="sv-hb-text-link" href="{{ section.settings.route_customer_care }}" data-sv-outbound-cta="cert-cn-request">Request CN original</a>
+              {{#else/}}
+                <span class="sv-hb-card__note">Request CN original via support</span>
+              {{/if}}
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="sv-hb-band-c" data-sv-band="band-c">
+      <span class="sv-seam-aura-bar" data-sv-seam-aura="true" aria-hidden="true"></span>
+      <div class="sv-hb-band-c__inner">
+        <div class="sv-hb-band-c__poster-wrap">
+          <img
+            class="sv-hb-band-c__poster"
+            src="{{ section.settings.film_poster_image | image_url() | default("hero-bridge/film-poster.webp" | asset_url()) }}"
+            alt="{{ section.settings.film_alt | default("SpaceVanta brand film still frame") }}"
+            width="960"
+            height="540"
+            loading="lazy"
+          />
+        </div>
+        <div class="sv-hb-band-c__meta">
+          <p class="sv-hb-band-c__duration" data-sv-slot="video-duration">
+            {{#if section.settings.film_duration}}
+              BRAND FILM · {{ section.settings.film_duration }}
+            {{#else/}}
+              BRAND FILM
+            {{/if}}
+          </p>
+          <h2 class="sv-hb-band-c__title">{{ section.settings.film_title | default("How every piece is tested before it ships") }}</h2>
+          <p class="sv-hb-band-c__desc">{{ section.settings.film_desc | default("On-demand studio narrative — zero preloading until you choose to watch.") }}</p>
+          <p class="sv-hb-fault-note" data-sv-film-fault hidden>Film source unavailable right now. Continue exploring below or contact support.</p>
+        </div>
+        <button type="button" class="sv-hb-watch-btn" data-sv-film-open>Watch Film</button>
+      </div>
+    </div>
+
+    {{#if section.settings.seo_body}}
+      <div class="sv-hb-seo sv-hb-seo--desktop" aria-label="{{ section.settings.seo_heading | default("About SpaceVanta") }}">
+        <h2 class="sv-hb-seo__heading">{{ section.settings.seo_heading | default("About SpaceVanta") }}</h2>
+        <p class="sv-hb-seo__body">{{ section.settings.seo_body }}</p>
+      </div>
+      <details class="sv-hb-seo sv-hb-seo--mobile">
+        <summary>{{ section.settings.seo_heading | default("About SpaceVanta") }}</summary>
+        <p class="sv-hb-seo__body">{{ section.settings.seo_body }}</p>
+      </details>
+    {{/if}}
+  </div>
+
+  <div class="sv-hb-spacer" aria-hidden="true"></div>
+  <div class="sv-hb-toast" data-sv-toast role="status" aria-live="polite" hidden></div>
+  <div class="svd-visually-hidden" role="status" aria-live="polite" data-sv-sr-live></div>
+</section>
+
+{{#component "script" src="./hero-bridge.js" | asset_url() /}}
+
+{{#schema}}
+{
+  "name": "Hero Bridge (L5@v03)",
+  "icon": "generalSection",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "SpaceVanta · Trust & Proof" },
+    { "type": "text", "id": "heading", "label": "Main H1 heading (sole H1 on page)", "default": "SpaceVanta — Built for calm, modular everyday carry." },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitle (hidden on 375px mobile)", "default": "Fast-loading first screen with verified macro details, clean fulfillment, and third-party inspection." },
+    { "type": "text", "id": "primary_cta_label", "label": "Primary CTA label", "default": "Explore Ways to Shop ↓" },
+    { "type": "text", "id": "secondary_cta_label", "label": "Secondary CTA label", "default": "Shop All Products" },
+    { "type": "url", "id": "route_catalog_all", "label": "Route: Catalog All (ROUTE_CATALOG_ALL)" },
+    { "type": "image", "id": "planb_desktop_image", "label": "Band A Plan B still (Desktop 4:3, <=140KB)" },
+    { "type": "image", "id": "planb_mobile_image", "label": "Band A Plan B still (Mobile 16:10, <=140KB)" },
+    { "type": "text", "id": "planb_alt", "label": "Plan B still alt text", "default": "SpaceVanta curated warm-studio product pairing on brushed metal tray" },
+    { "type": "text", "id": "pin_1_name", "label": "Pin 1 product name", "default": "Signature Core Unit" },
+    { "type": "text", "id": "pin_1_sku", "label": "Pin 1 SKU ID", "default": "SV_PIN_01" },
+    { "type": "url", "id": "route_pdp_01", "label": "Pin 1 PDP route (ROUTE_PDP_01)" },
+    { "type": "range", "id": "pin_1_x", "label": "Pin 1 X (%)", "min": 10, "max": 90, "step": 1, "default": 28 },
+    { "type": "range", "id": "pin_1_y", "label": "Pin 1 Y (%)", "min": 10, "max": 90, "step": 1, "default": 44 },
+    { "type": "text", "id": "pin_2_name", "label": "Pin 2 product name", "default": "Precision Tray Base" },
+    { "type": "text", "id": "pin_2_sku", "label": "Pin 2 SKU ID", "default": "SV_PIN_02" },
+    { "type": "url", "id": "route_pdp_02", "label": "Pin 2 PDP route (ROUTE_PDP_02)" },
+    { "type": "range", "id": "pin_2_x", "label": "Pin 2 X (%)", "min": 10, "max": 90, "step": 1, "default": 50 },
+    { "type": "range", "id": "pin_2_y", "label": "Pin 2 Y (%)", "min": 10, "max": 90, "step": 1, "default": 38 },
+    { "type": "text", "id": "pin_3_name", "label": "Pin 3 product name", "default": "Companion Insert" },
+    { "type": "text", "id": "pin_3_sku", "label": "Pin 3 SKU ID", "default": "SV_PIN_03" },
+    { "type": "url", "id": "route_pdp_03", "label": "Pin 3 PDP route (ROUTE_PDP_03)" },
+    { "type": "range", "id": "pin_3_x", "label": "Pin 3 X (%)", "min": 10, "max": 90, "step": 1, "default": 72 },
+    { "type": "range", "id": "pin_3_y", "label": "Pin 3 Y (%)", "min": 10, "max": 90, "step": 1, "default": 46 },
+    { "type": "text", "id": "band_b_heading", "label": "Band B section heading", "default": "Verified Craft & Fulfillment" },
+    { "type": "image", "id": "macro_poster_image", "label": "Card 01 Macro poster (16:10, <=70KB)" },
+    { "type": "text", "id": "macro_video_url", "label": "Card 01 Macro loop video path (3-5s MP4 <=1.2MB)" },
+    { "type": "text", "id": "macro_title", "label": "Card 01 title", "default": "Real surface & tolerance" },
+    { "type": "textarea", "id": "macro_desc", "label": "Card 01 description", "default": "Shot under 4100K neutral studio light without retouching." },
+    { "type": "text", "id": "macro_alt", "label": "Card 01 alt text", "default": "In-house macro detail shot of SpaceVanta finish" },
+    { "type": "image", "id": "storage_image", "label": "Card 02 Storage still (16:10, <=90KB, no people)" },
+    { "type": "text", "id": "storage_title", "label": "Card 02 title", "default": "Direct-dispatched, tracked stock" },
+    { "type": "textarea", "id": "storage_desc", "label": "Card 02 description", "default": "Packed in climate-controlled shelves with transparent market routing." },
+    { "type": "text", "id": "storage_alt", "label": "Card 02 alt text", "default": "Clean organized SpaceVanta fulfillment shelves without people" },
+    { "type": "url", "id": "route_shipping_policy", "label": "Route: Market shipping policy (ROUTE_SHIPPING_POLICY)" },
+    { "type": "image", "id": "cert_thumb_image", "label": "Card 03 Report EN thumbnail (<=45KB)" },
+    { "type": "image", "id": "cert_preview_image", "label": "Card 03 Report full preview image (<=180KB)" },
+    { "type": "text", "id": "cert_title", "label": "Card 03 title", "default": "Third-party inspection summary" },
+    { "type": "textarea", "id": "cert_desc", "label": "Card 03 description", "default": "English reference summary available inline; original Chinese report on request." },
+    { "type": "text", "id": "cert_alt", "label": "Card 03 alt text", "default": "English summary of third-party lab inspection report" },
+    { "type": "url", "id": "route_customer_care", "label": "Route: Customer care for CN original (ROUTE_CUSTOMER_CARE)" },
+    { "type": "image", "id": "film_poster_image", "label": "Band C Brand film poster (<=60KB)" },
+    { "type": "text", "id": "film_video_url", "label": "Band C Brand film source path (lazy-loaded on click)" },
+    { "type": "text", "id": "film_duration", "label": "Band C duration label (e.g. 01:45)", "default": "" },
+    { "type": "text", "id": "film_title", "label": "Band C title", "default": "How every piece is tested before it ships" },
+    { "type": "textarea", "id": "film_desc", "label": "Band C description", "default": "On-demand studio narrative — zero preloading until you choose to watch." },
+    { "type": "text", "id": "film_alt", "label": "Band C poster alt text", "default": "SpaceVanta brand film still frame" },
+    { "type": "text", "id": "duty_path", "label": "Worker path: shipping /duty", "default": "" },
+    { "type": "text", "id": "leadtime_path", "label": "Worker path: shipping /deadline", "default": "" },
+    { "type": "text", "id": "threshold_path", "label": "Worker path: bundle threshold", "default": "" },
+    { "type": "text", "id": "currency_path", "label": "Worker path: config currency", "default": "" },
+    { "type": "text", "id": "fulfillment_path", "label": "Worker path: shipping summary", "default": "" },
+    { "type": "text", "id": "order_by_path", "label": "Worker path: season order_by", "default": "" },
+    { "type": "text", "id": "worker_query", "label": "Worker query params", "default": "market,country" },
+    { "type": "text", "id": "seo_heading", "label": "SEO heading", "default": "About SpaceVanta" },
+    { "type": "textarea", "id": "seo_body", "label": "SEO copy (expanded desktop / collapsed details mobile)", "default": "SpaceVanta designs modular everyday hardware and curated pairings shipped directly with transparent market fulfillment and verified third-party inspection." },
+    { "type": "checkbox", "id": "allow_season_override", "label": "Allow seasonal skin override", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "presets": [
+    {
+      "category": "Space Vanta",
+      "name": "Hero Bridge (L5@v03)",
+      "settings": {}
+    }
+  ]
+}
+{{/schema}}
