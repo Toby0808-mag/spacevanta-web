@@ -1,0 +1,90 @@
+{
+  "id": "SV_MP_MTO_PRISM_v01",
+  "category": "MTO Ecosystem Hot 3-Layer Articulated Prism (Track 02 & Hot Child A2)",
+  "owner": "Antigravity",
+  "evaluationStandard": "dimension",
+  "l5Version": "L5@v01",
+  "r_target": "r2",
+  "promoteStates": [
+    "S0_COLD_IDLE",
+    "S1_PROMOTE_ARM",
+    "S2_CROSSFADE",
+    "S3_HOT_LIVE_PREVIEW",
+    "S4_DEMOTE",
+    "S5_COLD_PARK"
+  ],
+  "hotspotMin": 3,
+  "hotspots": [
+    "HS_MTO_02_FORM",
+    "HS_MTO_02_FINISH",
+    "HS_MTO_02_SPEC"
+  ],
+  "c1AnimationClips": [
+    "clip_layer_part",
+    "clip_magnetic_levitate",
+    "clip_track_morph",
+    "clip_submit_in_place_ack"
+  ],
+  "metalAlphaMaxPct": 14.0,
+  "agentEvents": [
+    "sv:mto:02:openAnchor",
+    "sv:mto:02:ackSubmit"
+  ],
+  "lods": {
+    "lod0": {
+      "file": "lod0/SV_MP_MTO_PRISM_v01.glb",
+      "triangles": 324,
+      "maxTriangles": 120000,
+      "bytes": 17368,
+      "maxBytes": 314572800,
+      "sha256": "6c9506b2371322b4e7290a6c8539b5a37c98ca9a15f1b0f34b7f5d764f725e8e",
+      "animations": [
+        "clip_layer_part",
+        "clip_magnetic_levitate",
+        "clip_track_morph",
+        "clip_submit_in_place_ack"
+      ]
+    },
+    "lod1": {
+      "file": "lod1/SV_MP_MTO_PRISM_v01_lod1.glb",
+      "triangles": 204,
+      "maxTriangles": 45000,
+      "bytes": 13828,
+      "maxBytes": 314572800,
+      "sha256": "aae9dfe683202b00de7e0e4cf2fd3ed37e0acbbf32a483750ec0cdecbdee7412",
+      "animations": [
+        "clip_layer_part",
+        "clip_magnetic_levitate",
+        "clip_track_morph",
+        "clip_submit_in_place_ack"
+      ]
+    },
+    "lod2": {
+      "file": "lod2/SV_MP_MTO_PRISM_v01_lod2.glb",
+      "triangles": 132,
+      "maxTriangles": 12000,
+      "bytes": 11584,
+      "maxBytes": 314572800,
+      "sha256": "b724fd5838ad653610a6e45fc5046e8489c740bc5107259ca4177e67b8aab51e",
+      "animations": [
+        "clip_layer_part",
+        "clip_magnetic_levitate",
+        "clip_track_morph",
+        "clip_submit_in_place_ack"
+      ]
+    }
+  },
+  "poster": {
+    "file": "poster_prism_1600.png",
+    "dimensions": "1600x1000",
+    "bytes": 9624,
+    "maxBytes": 90000,
+    "sha256": "50924d24922e3feecbd54837566251bbe645bc04dd63f735fdf9afdadc1f11e2",
+    "alt": "SpaceVanta MTO Track 02 3-layer articulated customization prism with gunmetal seam-aura collar"
+  },
+  "degradationChain": [
+    "r2",
+    "r1",
+    "poster_prism_1600.png"
+  ]
+}

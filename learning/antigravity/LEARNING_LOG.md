@@ -14,12 +14,15 @@ BASE|B005|sv-core|window.SpaceVanta：market/season/api/slots；失败静默回�
 
 ## 2. 施工前已读 REVIEWS（REVIEW|时间|分支|标签|看到的失败条数）
 <!-- REVIEWS -->
+REVIEW|2026-11-28 23:01|ag/mto-L5v01|mto,promote,r2,shopline-asset,shopline-comment,shopline-schema,shopline-syntax,sv-core|0
 <!-- /REVIEWS -->
 
 ## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
 <!-- TRIES -->
+TRY|T0001|2026-11-28 23:10|ag/mto-L5v01|PASS|mto,promote,r2,shopline-syntax|Align MTO L5@v01 dual-end landing with Protocol v3.0 (full MTO ecosystem + product 3D, flattened ecosystem/, BACKEND request)|All V-01..V-10 Playwright WebGL2 assertions and ecosystem glTF C1 animations passed; migrated ecosystem/ag to ecosystem/ and prepared dual-end Drive sync|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）
 <!-- SUCCESS -->
+SUCC|T0001|2026-11-28 23:10|mto,promote,r2,shopline-syntax|Await L5@v01 baseline merge and BACKEND request mto-worker-v01 approval
 <!-- /SUCCESS -->

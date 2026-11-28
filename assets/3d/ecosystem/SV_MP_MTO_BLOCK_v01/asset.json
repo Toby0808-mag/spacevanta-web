@@ -1,0 +1,87 @@
+{
+  "id": "SV_MP_MTO_BLOCK_v01",
+  "category": "MTO Ecosystem Hot Showcase Block + 4 Satellites (Track 01 & Hot Child A1)",
+  "owner": "Antigravity",
+  "evaluationStandard": "dimension",
+  "l5Version": "L5@v01",
+  "r_target": "r2",
+  "promoteStates": [
+    "S0_COLD_IDLE",
+    "S1_PROMOTE_ARM",
+    "S2_CROSSFADE",
+    "S3_HOT_LIVE_PREVIEW",
+    "S4_DEMOTE",
+    "S5_COLD_PARK"
+  ],
+  "hotspotMin": 4,
+  "hotspots": [
+    "HS_MTO_01_SAT_01",
+    "HS_MTO_01_SAT_02",
+    "HS_MTO_01_SAT_03",
+    "HS_MTO_01_SAT_04"
+  ],
+  "c1AnimationClips": [
+    "clip_sat_arc_swap",
+    "clip_magnetic_levitate",
+    "clip_track_morph"
+  ],
+  "metalAlphaMaxPct": 15.0,
+  "agentEvents": [
+    "sv:mto:01:focusSatellite",
+    "sv:mto:01:swapCenter"
+  ],
+  "lods": {
+    "lod0": {
+      "file": "lod0/SV_MP_MTO_BLOCK_v01.glb",
+      "triangles": 420,
+      "maxTriangles": 120000,
+      "bytes": 27624,
+      "maxBytes": 314572800,
+      "sha256": "67e6b8e05c81a6c52996ef9c6da909d22cecdb4ec0f7b5673511222cfe02700d",
+      "animations": [
+        "clip_sat_arc_swap",
+        "clip_magnetic_levitate",
+        "clip_track_morph"
+      ]
+    },
+    "lod1": {
+      "file": "lod1/SV_MP_MTO_BLOCK_v01_lod1.glb",
+      "triangles": 316,
+      "maxTriangles": 45000,
+      "bytes": 24516,
+      "maxBytes": 314572800,
+      "sha256": "9f6a07239e4be0080adfd8759a8c91aab624dbcb96e838155e8b7dcb5f8a9975",
+      "animations": [
+        "clip_sat_arc_swap",
+        "clip_magnetic_levitate",
+        "clip_track_morph"
+      ]
+    },
+    "lod2": {
+      "file": "lod2/SV_MP_MTO_BLOCK_v01_lod2.glb",
+      "triangles": 292,
+      "maxTriangles": 12000,
+      "bytes": 23764,
+      "maxBytes": 314572800,
+      "sha256": "ba184f1b84d14828f968bf1aa9dfbdc80fcf54f83a2396cfb28bd19e107ef0d6",
+      "animations": [
+        "clip_sat_arc_swap",
+        "clip_magnetic_levitate",
+        "clip_track_morph"
+      ]
+    }
+  },
+  "poster": {
+    "file": "poster_block_1600.png",
+    "dimensions": "1600x1000",
+    "bytes": 12592,
+    "maxBytes": 90000,
+    "sha256": "90633a918f79bfd198d0fa903bb0829a00401121eee15ff0824a43ff9ebecbff",
+    "alt": "SpaceVanta MTO Track 01 square showcase plinth with 4 magnetic modular satellites"
+  },
+  "degradationChain": [
+    "r2",
+    "r1",
+    "poster_block_1600.png"
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "id": "SV_MP_MTO_FOLIO_v01",
+  "category": "MTO Ecosystem Hot Warm Linen Tri-Fold Origami Folio (Track 03)",
+  "owner": "Antigravity",
+  "evaluationStandard": "dimension",
+  "l5Version": "L5@v01",
+  "r_target": "r2",
+  "promoteStates": [
+    "S0_COLD_IDLE",
+    "S1_PROMOTE_ARM",
+    "S2_CROSSFADE",
+    "S3_HOT_LIVE_PREVIEW",
+    "S4_DEMOTE",
+    "S5_COLD_PARK"
+  ],
+  "hotspotMin": 1,
+  "hotspots": [
+    "HS_MTO_03_FOLIO_COVER"
+  ],
+  "c1AnimationClips": [
+    "clip_folio_unfold",
+    "clip_magnetic_levitate",
+    "clip_track_morph",
+    "clip_submit_in_place_ack"
+  ],
+  "metalAlphaMaxPct": 9.0,
+  "agentEvents": [
+    "sv:mto:03:unfoldFolio",
+    "sv:mto:03:ackSubmit"
+  ],
+  "lods": {
+    "lod0": {
+      "file": "lod0/SV_MP_MTO_FOLIO_v01.glb",
+      "triangles": 156,
+      "maxTriangles": 120000,
+      "bytes": 14192,
+      "maxBytes": 314572800,
+      "sha256": "d19ad8424e2d570c4f9ebea64d3928a61ad9b8e5c7f36b816511171c72cef31b",
+      "animations": [
+        "clip_folio_unfold",
+        "clip_magnetic_levitate",
+        "clip_track_morph",
+        "clip_submit_in_place_ack"
+      ]
+    },
+    "lod1": {
+      "file": "lod1/SV_MP_MTO_FOLIO_v01_lod1.glb",
+      "triangles": 132,
+      "maxTriangles": 45000,
+      "bytes": 13444,
+      "maxBytes": 314572800,
+      "sha256": "57b0199e94ac6934b406a3a122d65bafa85f8fc9a221a81885e810e4091d8dbd",
+      "animations": [
+        "clip_folio_unfold",
+        "clip_magnetic_levitate",
+        "clip_track_morph",
+        "clip_submit_in_place_ack"
+      ]
+    },
+    "lod2": {
+      "file": "lod2/SV_MP_MTO_FOLIO_v01_lod2.glb",
+      "triangles": 108,
+      "maxTriangles": 12000,
+      "bytes": 12752,
+      "maxBytes": 314572800,
+      "sha256": "04c76945cba9c8db6c2c0390ddb40f2de197dc3fd151f746e748ce3ed8c869ed",
+      "animations": [
+        "clip_folio_unfold",
+        "clip_magnetic_levitate",
+        "clip_track_morph",
+        "clip_submit_in_place_ack"
+      ]
+    }
+  },
+  "poster": {
+    "file": "poster_folio_1600.png",
+    "dimensions": "1600x1000",
+    "bytes": 8052,
+    "maxBytes": 90000,
+    "sha256": "0fff6c98cd6fae2928c33ea981f84492a039b5c247be18e51a87f55452340f24",
+    "alt": "SpaceVanta MTO Track 03 warm linen tri-fold sourcing folio with fine gunmetal spine clasp"
+  },
+  "degradationChain": [
+    "r2",
+    "r1",
+    "poster_folio_1600.png"
+  ]
+}
