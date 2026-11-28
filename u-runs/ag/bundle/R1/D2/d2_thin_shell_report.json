@@ -1,0 +1,74 @@
+{
+  "bundleGeometryJsLoadedInNetwork": false,
+  "removedProceduralBytes": 34079,
+  "baselineRuntimeJsBytes": 66706,
+  "thinShellRuntimeJsBytes": 7572,
+  "netJsReductionBytes": 59134,
+  "netJsReductionPct": 88.6,
+  "normalMountOk": true,
+  "geoSource": "pure_glb_thin_shell",
+  "proceduralGeometryRemoved": true,
+  "glbBytes": 108144,
+  "animations": [
+    "clip_lid_toggle",
+    "clip_slot_add",
+    "clip_slot_swap",
+    "clip_slot_remove"
+  ],
+  "hotspots": [
+    "HS_BAY_GRID",
+    "HS_SV_CREST"
+  ],
+  "frameStats": {
+    "drawCalls": 55,
+    "triangles": 3176,
+    "programs": 3,
+    "geometries": 28,
+    "textures": 4
+  },
+  "disposeStats": {
+    "baselineGeometries": 0,
+    "afterGeometries": 0,
+    "delta": 0
+  },
+  "vp5_404": {
+    "ok": false,
+    "level": "L1_VP5",
+    "reason": "http_404",
+    "posterUrl": "/web/public/bundle-mother/poster-tray-1600.png",
+    "viewFullPoster": true,
+    "zeroWhiteScreen": true,
+    "zeroSpinner": true
+  },
+  "vp5_oversize": {
+    "ok": false,
+    "level": "L1_VP5",
+    "reason": "oversize_header",
+    "posterUrl": "/web/public/bundle-mother/poster-tray-1600.png",
+    "viewFullPoster": true,
+    "zeroWhiteScreen": true,
+    "zeroSpinner": true
+  },
+  "vp5_corrupt": {
+    "ok": false,
+    "level": "L1_VP5",
+    "reason": "parse_failed",
+    "posterUrl": "/web/public/bundle-mother/poster-tray-1600.png",
+    "viewFullPoster": true,
+    "zeroWhiteScreen": true,
+    "zeroSpinner": true
+  },
+  "coldZero": {
+    "ok": false,
+    "level": "L4",
+    "reason": "cold_p2_zero_webgl",
+    "posterUrl": "/web/public/bundle-mother/poster-tray-1600.png"
+  },
+  "kill3d": {
+    "ok": false,
+    "level": "L4",
+    "reason": "sv_3d_off",
+    "posterUrl": "/web/public/bundle-mother/poster-tray-1600.png"
+  },
+  "allPassed": true
+}

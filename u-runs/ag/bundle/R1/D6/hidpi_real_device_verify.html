@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SpaceVanta U1-bundle-R1 · D6/D8 Real-Device HiDPI 70° SV Anti-Flicker Verification</title>
+  <style>
+    :root { --svd-paper: rgb(251, 247, 240); --svd-paper-2: rgb(243, 239, 232); --svd-ink: rgb(37, 35, 33); --svd-line: rgb(228, 221, 208); --sv-seam: rgb(29, 107, 255); }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--svd-paper); color: var(--svd-ink); padding: 16px; }
+    h1 { margin: 0 0 8px; font-size: 18px; }
+    .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-bottom: 12px; font-size: 13px; background: var(--svd-paper-2); padding: 10px 12px; border: 1px solid var(--svd-line); }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    button, select { padding: 7px 12px; border: 1px solid var(--svd-ink); background: var(--svd-paper); color: var(--svd-ink); cursor: pointer; font-size: 13px; }
+    button.primary { background: var(--svd-ink); color: var(--svd-paper); }
+    #stage-wrap { position: relative; width: min(960px, 100%); aspect-ratio: 4 / 3; border: 1px solid var(--svd-line); background: var(--svd-paper); }
+    canvas { width: 100%; height: 100%; display: block; }
+    pre { background: var(--svd-paper-2); border: 1px solid var(--svd-line); padding: 10px; font-size: 12px; overflow: auto; max-height: 220px; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../../../../../web/public/sv-vendor/three/build/three.module.js",
+      "three/examples/jsm/": "../../../../../web/public/sv-vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <h1>SpaceVanta U1-bundle-R1 · D6/D8 Real-Device HiDPI Verification Harness</h1>
+  <div class="meta">
+    <div><strong>GPU Renderer:</strong> <span id="gpu-info">Detecting...</span></div>
+    <div><strong>Device Pixel Ratio:</strong> <span id="dpr-info">-</span></div>
+    <div><strong>Active Model:</strong> <span id="model-info">D8_Child_Tray_merged.glb</span></div>
+    <div><strong>Draw Calls / Tris:</strong> <span id="perf-info">-</span></div>
+  </div>
+  <div class="controls">
+    <select id="model-select">
+      <option value="../D8/D8_Child_Tray_merged.glb">D8 Merged Final (12 mats, 1,560 tris)</option>
+      <option value="./D6_Child_Tray_hybrid.glb">D6 Hybrid (36 mats, 1,560 tris)</option>
+    </select>
+    <button id="btn-sv" class="primary">70° SV Crest Close-up</button>
+    <button id="btn-tray">3/4 Tray Open 72°</button>
+    <button id="btn-hinge">200% Hinge &amp; 16-Seg Cylinder Macro</button>
+    <button id="btn-jitter">Run 8-Frame Anti-Flicker Micro-Orbit</button>
+    <button id="btn-shot">Download HiDPI PNG Evidence</button>
+  </div>
+  <div id="stage-wrap"><canvas id="gl"></canvas></div>
+  <pre id="log">Serve repository root via HTTP (e.g. npx http-server . -p 4173) and open on a Retina/HiDPI GPU display to capture physical GPU evidence.</pre>
+  <script type="module">
+    import * as THREE from "three";
+    import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+
+    const canvas = document.getElementById("gl");
+    const logEl = document.getElementById("log");
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: "high-performance" });
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    renderer.setPixelRatio(dpr);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.14;
+    renderer.shadowMap.enabled = true;
+
+    const gl = renderer.getContext();
+    const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+    const gpuStr = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+    document.getElementById("gpu-info").textContent = gpuStr;
+    document.getElementById("dpr-info").textContent = `${window.devicePixelRatio || 1}x (clamped ${dpr}x, backing ${Math.round(canvas.clientWidth * dpr)}x${Math.round(canvas.clientHeight * dpr)})`;
+
+    const scene = new THREE.Scene();
+    const paper = new THREE.Color("rgb(251, 247, 240)");
+    scene.background = paper;
+
+    // 4000-4200K 5-face softbox PMREM
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envScene = new THREE.Scene();
+    envScene.background = paper;
+    const faces = [
+      [[4, 4], "rgb(255,250,240)", [0, 1.8, 0], Math.PI / 2, null],
+      [[3.2, 2.4], "rgb(255,245,230)", [1.8, 0.85, 1.4], null, [0, 0.03, 0]],
+      [[3.0, 2.2], "rgb(252,244,232)", [-1.7, 0.75, 1.2], null, [0, 0.03, 0]],
+      [[3.4, 2.0], "rgb(245,247,250)", [0, 1.1, -1.8], null, [0, 0.03, 0]],
+      [[5, 5], "rgb(251,247,240)", [0, -1.1, 0], -Math.PI / 2, null]
+    ];
+    for (const [s, c, p, rx, la] of faces) {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(s[0], s[1]), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide }));
+      m.position.set(...p);
+      if (rx != null) m.rotation.x = rx;
+      if (la) m.lookAt(...la);
+      envScene.add(m);
+    }
+    scene.environment = pmrem.fromScene(envScene, 0.035).texture;
+    scene.environmentIntensity = 0.96;
+    pmrem.dispose();
+
+    scene.add(new THREE.HemisphereLight("rgb(255,251,243)", "rgb(243,239,232)", 0.82));
+    const key = new THREE.DirectionalLight("rgb(255,247,234)", 1.28);
+    key.position.set(0.42, 0.68, 0.38);
+    scene.add(key);
+    const fill = new THREE.DirectionalLight("rgb(251,247,240)", 0.62);
+    fill.position.set(-0.38, 0.36, 0.24);
+    scene.add(fill);
+    const rim = new THREE.DirectionalLight("rgb(244,247,252)", 0.54);
+    rim.position.set(-0.12, 0.48, -0.44);
+    scene.add(rim);
+
+    const camera = new THREE.PerspectiveCamera(28, canvas.clientWidth / canvas.clientHeight, 0.01, 12);
+    const loader = new GLTFLoader();
+    let activeRoot = null;
+
+    function setPreset(pos, target, fov, lidDeg) {
+      camera.fov = fov;
+      camera.position.set(...pos);
+      camera.lookAt(...target);
+      camera.updateProjectionMatrix();
+      if (activeRoot) {
+        const h = activeRoot.getObjectByName("lid_hinge");
+        if (h) h.rotation.x = THREE.MathUtils.degToRad(-lidDeg);
+      }
+      renderNow();
+    }
+
+    function renderNow() {
+      renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+      camera.aspect = canvas.clientWidth / canvas.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.render(scene, camera);
+      document.getElementById("perf-info").textContent = `${renderer.info.render.calls} calls / ${renderer.info.render.triangles} tris / ${renderer.info.programs.length} shaders`;
+    }
+
+    async function loadModel(url) {
+      if (activeRoot) scene.remove(activeRoot);
+      const gltf = await loader.loadAsync(url);
+      activeRoot = gltf.scene;
+      scene.add(activeRoot);
+      document.getElementById("model-info").textContent = url;
+      setPreset([0.045, 0.245, 0.085], [0, 0.043, 0], 28, 0);
+    }
+
+    document.getElementById("model-select").onchange = (e) => loadModel(e.target.value);
+    document.getElementById("btn-sv").onclick = () => setPreset([0.045, 0.245, 0.085], [0, 0.043, 0], 28, 0);
+    document.getElementById("btn-tray").onclick = () => setPreset([0.33, 0.30, 0.37], [0, 0.026, -0.008], 34, 72);
+    document.getElementById("btn-hinge").onclick = () => setPreset([0.11, 0.14, -0.22], [0, 0.036, -0.105], 24, 0);
+    document.getElementById("btn-jitter").onclick = () => {
+      const base = new THREE.Vector3(0.045, 0.245, 0.085);
+      const target = new THREE.Vector3(0, 0.043, 0);
+      const deltas = [];
+      let prev = null;
+      const w = canvas.width, h = canvas.height;
+      for (let i = 0; i < 8; i++) {
+        const ang = (i - 3.5) * 0.0032; // +/- 0.18 deg micro-orbit
+        camera.position.set(base.x + Math.sin(ang) * 0.05, base.y + Math.cos(ang) * 0.002, base.z + Math.cos(ang) * 0.004);
+        camera.lookAt(target);
+        renderer.render(scene, camera);
+        const px = new Uint8Array(w * h * 4);
+        gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px);
+        if (prev) {
+          let spikes = 0;
+          for (let j = 0; j < px.length; j += 4) {
+            const d = Math.abs(px[j] - prev[j]) + Math.abs(px[j + 1] - prev[j + 1]) + Math.abs(px[j + 2] - prev[j + 2]);
+            if (d > 90) spikes++;
+          }
+          deltas.push(Number(((spikes / (w * h)) * 100).toFixed(4)));
+        }
+        prev = px;
+      }
+      const isSw = /swiftshader/i.test(gpuStr);
+      logEl.textContent = JSON.stringify({
+        gpu: gpuStr,
+        isHardwareGpu: !isSw,
+        dpr: window.devicePixelRatio || 1,
+        backingResolution: `${w}x${h}`,
+        frameToFrameSpikePct: deltas,
+        maxSpikePct: Math.max(...deltas),
+        verdict: Math.max(...deltas) < 0.25 ? "PASS_ZERO_FLICKER" : "REVIEW_SHIMMER"
+      }, null, 2);
+    };
+    document.getElementById("btn-shot").onclick = () => {
+      const a = document.createElement("a");
+      a.download = `sv_d6_hidpi_${dpr}x_${/swiftshader/i.test(gpuStr) ? "sw" : "hwgpu"}.png`;
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+    };
+
+    loadModel("../D8/D8_Child_Tray_merged.glb");
+  </script>
+</body>
+</html>

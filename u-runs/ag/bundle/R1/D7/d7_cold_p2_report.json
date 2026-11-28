@@ -1,0 +1,56 @@
+{
+  "baselineCold6CardsPngBytes": 156524,
+  "d7Calibrated6CardsWebpBytes": 25152,
+  "netBytesSaved": 131372,
+  "netReductionPct": 83.9,
+  "deltaE2000Before": {
+    "paper_bg": 4.235,
+    "tray_center": 2.132,
+    "overall_frame": 1.489
+  },
+  "deltaE2000After": {
+    "paper_bg": 0.237,
+    "tray_center": 0.261,
+    "overall_frame": 0.146
+  },
+  "maxDeltaEAfter": 0.261,
+  "meetsDeltaELe2": true,
+  "mobile375Check": {
+    "canvasCountS0": 0,
+    "zeroWebGL": true,
+    "scrollWidth375": 375,
+    "zeroHorizontalScroll": true,
+    "d09Order": [
+      "Trust",
+      "Motivate",
+      "Remember"
+    ],
+    "d09OrderValid": true
+  },
+  "calibratedCards": [
+    {
+      "file": "cold-p2-01_calibrated.webp",
+      "bytes": 4192
+    },
+    {
+      "file": "cold-p2-02_calibrated.webp",
+      "bytes": 4192
+    },
+    {
+      "file": "cold-p2-03_calibrated.webp",
+      "bytes": 4192
+    },
+    {
+      "file": "cold-p2-04_calibrated.webp",
+      "bytes": 4192
+    },
+    {
+      "file": "cold-p2-05_calibrated.webp",
+      "bytes": 4192
+    },
+    {
+      "file": "cold-p2-06_calibrated.webp",
+      "bytes": 4192
+    }
+  ]
+}

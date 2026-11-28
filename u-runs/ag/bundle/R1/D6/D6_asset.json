@@ -1,0 +1,62 @@
+{
+  "id": "D6_Hybrid",
+  "base": "MV-02",
+  "graftedFrom": "MV-01 (3-knuckle pewter hinge, waist shadow groove, lid steel bevel rails + 5-step roughness ramp)",
+  "triLimit": 1700,
+  "triWithinLimit": true,
+  "lods": {
+    "lod0": {
+      "file": "D6_Child_Tray_hybrid.glb",
+      "triangles": 1560,
+      "bytes": 120736,
+      "materialsCount": 36,
+      "meshesCount": 92,
+      "uniqueGlbMeshes": 72,
+      "sha256": "f5f951d389054fe3006fce24532be6871143480cf38ec05c6c754e808d61e90f"
+    },
+    "lod1": {
+      "file": "D6_Child_Tray_hybrid_lod1.glb",
+      "triangles": 1368,
+      "bytes": 114740,
+      "materialsCount": 36,
+      "meshesCount": 92,
+      "uniqueGlbMeshes": 72,
+      "sha256": "6db7fa86a32ca6daf43863477f9b072fcaadd8d0d983b14a9c804b2e4cb38ec4"
+    },
+    "lod2": {
+      "file": "D6_Child_Tray_hybrid_lod2.glb",
+      "triangles": 1368,
+      "bytes": 114740,
+      "materialsCount": 36,
+      "meshesCount": 92,
+      "uniqueGlbMeshes": 72,
+      "sha256": "6db7fa86a32ca6daf43863477f9b072fcaadd8d0d983b14a9c804b2e4cb38ec4"
+    }
+  },
+  "animations": [
+    {
+      "name": "clip_lid_toggle",
+      "durationMs": 380
+    },
+    {
+      "name": "clip_slot_add",
+      "durationMs": 260
+    },
+    {
+      "name": "clip_slot_swap",
+      "durationMs": 300
+    },
+    {
+      "name": "clip_slot_remove",
+      "durationMs": 210
+    }
+  ],
+  "svMetrics": {
+    "widthMm": 78,
+    "heightMm": 72,
+    "thicknessMm": 4,
+    "logoLocalY": 0.0062,
+    "localBboxMinY": 0,
+    "hasPlinth": false
+  }
+}

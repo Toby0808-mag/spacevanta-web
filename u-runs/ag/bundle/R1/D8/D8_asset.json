@@ -1,0 +1,78 @@
+{
+  "id": "D8_MaterialMerged",
+  "baselineMaterials": 37,
+  "consolidatedMaterials": 12,
+  "reductionPct": 67.6,
+  "withinLimit12": true,
+  "materialSlots": [
+    "mat_mproto_natural_matte",
+    "mat_mproto_satin_accent",
+    "mat_sv_specular_silver",
+    "mat_metal_slate",
+    "mat_metal_gunmetal",
+    "mat_metal_recess",
+    "mat_e2_seam_blue",
+    "mat_e0_seam_aura_locked",
+    "mat_metal_steel",
+    "mat_paper_warm_wall",
+    "mat_paper_warm_floor",
+    "mat_metal_pewter"
+  ],
+  "e2SingleMaterialSwapVerified": true,
+  "e0AuraLockVerified": true,
+  "lods": {
+    "lod0": {
+      "file": "D8_Child_Tray_merged.glb",
+      "triangles": 1560,
+      "bytes": 108140,
+      "materialsCount": 12,
+      "meshesCount": 27,
+      "uniqueGlbMeshes": 27,
+      "sha256": "c80710ca98630f20e83515ffc58cfb2e346b638f039177f58f7063302ec3e856"
+    },
+    "lod1": {
+      "file": "D8_Child_Tray_merged_lod1.glb",
+      "triangles": 1368,
+      "bytes": 100956,
+      "materialsCount": 12,
+      "meshesCount": 27,
+      "uniqueGlbMeshes": 27,
+      "sha256": "c4e45425c8ea09b980c74a20a087b4f655be90cef5cb72c8e67f2efd6ef80a2f"
+    },
+    "lod2": {
+      "file": "D8_Child_Tray_merged_lod2.glb",
+      "triangles": 1368,
+      "bytes": 100956,
+      "materialsCount": 12,
+      "meshesCount": 27,
+      "uniqueGlbMeshes": 27,
+      "sha256": "c4e45425c8ea09b980c74a20a087b4f655be90cef5cb72c8e67f2efd6ef80a2f"
+    }
+  },
+  "animations": [
+    {
+      "name": "clip_lid_toggle",
+      "durationMs": 380
+    },
+    {
+      "name": "clip_slot_add",
+      "durationMs": 260
+    },
+    {
+      "name": "clip_slot_swap",
+      "durationMs": 300
+    },
+    {
+      "name": "clip_slot_remove",
+      "durationMs": 210
+    }
+  ],
+  "svMetrics": {
+    "widthMm": 78,
+    "heightMm": 72,
+    "thicknessMm": 4,
+    "logoLocalY": 0.0062,
+    "localBboxMinY": 0,
+    "hasPlinth": false
+  }
+}

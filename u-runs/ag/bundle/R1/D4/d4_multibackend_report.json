@@ -1,0 +1,104 @@
+{
+  "workersAssets": {
+    "ok": true,
+    "backend": "workers_assets",
+    "url": "http://127.0.0.1:46825/public/sv-models/bundle/child_tray_lod0.glb",
+    "bytes": 108144,
+    "elapsedMs": 33.58,
+    "cacheControl": "public, max-age=31536000, immutable",
+    "etag": "\"d8-workers-assets-v1\"",
+    "vp5Fallback": false
+  },
+  "r2CustomDomain": {
+    "ok": true,
+    "backend": "r2_custom",
+    "url": "http://127.0.0.1:46825/r2-mock/m/bundle/child_tray_lod0.glb",
+    "bytes": 108144,
+    "elapsedMs": 14.52,
+    "cacheControl": "public, max-age=31536000, immutable",
+    "etag": "\"d8-r2-custom-v1\"",
+    "vp5Fallback": false
+  },
+  "kvPointerToR2": {
+    "ok": true,
+    "backend": "kv_pointer",
+    "url": "http://127.0.0.1:46825/r2-mock/m/bundle/child_tray_lod0.glb",
+    "bytes": 108144,
+    "elapsedMs": 9.51,
+    "cacheControl": "public, max-age=31536000, immutable",
+    "etag": "\"d8-r2-custom-v1\"",
+    "vp5Fallback": false
+  },
+  "kvOffBypass": {
+    "ok": true,
+    "backend": "workers_assets_kv_bypass",
+    "url": "http://127.0.0.1:46825/public/sv-models/bundle/child_tray_lod0.glb",
+    "bytes": 108144,
+    "elapsedMs": 3.91,
+    "cacheControl": "public, max-age=31536000, immutable",
+    "etag": "\"d8-workers-assets-v1\"",
+    "vp5Fallback": false
+  },
+  "timeoutCircuitBreaker": {
+    "ok": false,
+    "backend": "workers_assets",
+    "level": "L1_VP5",
+    "reason": "timeout_circuit_open",
+    "elapsedMs": 605.55,
+    "vp5Fallback": true,
+    "posterUrl": "/public/bundle-mother/poster-tray-1600.png",
+    "zeroSpinner": true,
+    "zeroWhiteScreen": true
+  },
+  "http503CircuitBreaker": {
+    "ok": false,
+    "backend": "workers_assets",
+    "level": "L1_VP5",
+    "reason": "http_503",
+    "elapsedMs": 5.6,
+    "vp5Fallback": true,
+    "posterUrl": "/public/bundle-mother/poster-tray-1600.png",
+    "zeroSpinner": true,
+    "zeroWhiteScreen": true
+  },
+  "offlineCircuitBreaker": {
+    "ok": false,
+    "backend": "workers_assets",
+    "level": "L1_VP5",
+    "reason": "fetch failed",
+    "elapsedMs": 0.6,
+    "vp5Fallback": true,
+    "posterUrl": "/public/bundle-mother/poster-tray-1600.png",
+    "zeroSpinner": true,
+    "zeroWhiteScreen": true
+  },
+  "kvFiveBansAllBlocked": true,
+  "kvFiveBansDetail": [
+    {
+      "key": "bundle_price_usd",
+      "blocked": true
+    },
+    {
+      "key": "sku_inventory_count",
+      "blocked": true
+    },
+    {
+      "key": "shipping_eta_us",
+      "blocked": true
+    },
+    {
+      "key": "cart_idempotency_key",
+      "blocked": true
+    },
+    {
+      "key": "order_12345",
+      "blocked": true
+    },
+    {
+      "key": "checkout_state",
+      "blocked": true
+    }
+  ],
+  "checkoutFilesTouched": 0,
+  "allPassed": true
+}
