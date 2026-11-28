@@ -118,7 +118,7 @@ def evaluate(files, role):
 
 
 def role_from_branch(b):
-    return 'cu' if b.startswith(('cu/', 'cu-u/')) else 'ag'
+    return 'both'   # Antigravity 同时负责网页与 Worker；Cursor 接管时同样适用
 
 
 def main():

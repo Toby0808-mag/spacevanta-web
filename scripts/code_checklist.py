@@ -18,7 +18,8 @@ ROOT_CL = 'code-checklist/CODE_CHECKLIST.md'
 DEFAULT_SCOPES = {
     "global_prefixes": ["web/layout/", "web/components/", "web/blocks/", "web/public/sv-dna/", "web/i18n/",
                         "web/config/", "web/snippets/", "web/sections/header-group", "web/sections/footer-group",
-                        "web/sections/sv-slot/", "web/templates/policy.", "web/templates/gift_card.", "web/templates/proofing."],
+                        "web/sections/sv-slot/", "web/templates/policy.", "web/templates/gift_card.", "web/templates/proofing.",
+                        "workers/", "contracts/"],
     "keep_backups": 2, "keep_log_entries": 5, "keep_source_batches": 3,
     "global_files": ["web/theme.schema.json", "web/theme.config.json"],
     "template_rules": [
@@ -78,9 +79,9 @@ def in_group(path, kind, name):
 
 
 def role_of(p):
-    if p.startswith(('web/', 'assets/3d/products/', 'assets/3d/ecosystem/ag/', 'verify/ag/', 'code-checklist/')):
+    if p.startswith(('web/', 'assets/3d/', 'workers/', 'contracts/', 'verify/ag/', 'code-checklist/', 'requests/')):
         return 'ag'
-    if p.startswith(('workers/', 'agent/', 'contracts/', 'assets/3d/ecosystem/cu/', 'verify/cu/')):
+    if p.startswith(('verify/cu/',)):
         return 'cu'
     if p.startswith(('design/', 'docs/brand/')):
         return 'design'
@@ -308,7 +309,7 @@ def cmd_submit(branch, l5):
         else:
             kind, name = 'template', path.split('/')[2]
         rows = []
-        for f in git('ls-files', '-co', '--exclude-standard', '--', 'web').splitlines():
+        for f in git('ls-files', '-co', '--exclude-standard', '--', 'web', 'workers', 'contracts').splitlines():
             if os.path.isfile(f) and in_group(f, kind, name):
                 h = hashlib.sha256(open(f, 'rb').read()).hexdigest()[:12]
                 c = git('log', '-1', '--format=%h', '--', f, ok=True).strip() or '-'
