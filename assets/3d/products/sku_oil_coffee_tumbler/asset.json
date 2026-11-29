@@ -5,6 +5,7 @@
   "owner": "ag",
   "ownerFull": "Antigravity",
   "evaluationStandard": "dimension",
+  "protocolVersion": "v3.0",
   "l5Version": "L5@v01",
   "r_target": "r3",
   "placement": "Scene / Screen 1 Home Hero Stage / Full r3",
@@ -26,6 +27,16 @@
     "unit": "1 unit = 1 meter (real millimeter precision)",
     "bboxMinY": 0,
     "heightMm": 177.19,
+    "lod2CupBboxMin": [
+      -0.04547,
+      0,
+      -0.0458
+    ],
+    "lod2CupBboxMax": [
+      0.05979,
+      0.17721,
+      0.0472
+    ],
     "reuseTargets": [
       "Scene (r3)",
       "PDP (r1/r2)",
@@ -106,9 +117,17 @@
   },
   "amberR3Budget": {
     "maxStageContainerPct": 40.0,
-    "measuredStageContainerPct": 1.12,
+    "targetRestingStageContainerPct": [
+      18.0,
+      26.0
+    ],
+    "measuredStageContainerPct": 18.22,
     "maxViewportPct": 20.0,
-    "measuredViewportPct": 0.54,
+    "targetRestingViewportPct": [
+      8.0,
+      12.0
+    ],
+    "measuredViewportPct": 10.83,
     "pureBlackPct": 0.0,
     "allowedTokens": [
       "var(--svd-seam)",
@@ -309,22 +328,24 @@
         "KHR_draco_mesh_compression",
         "KHR_materials_clearcoat"
       ],
-      "triangles": 88212,
+      "textureResolution": "2048x2048",
+      "r3StageAuraPresent": true,
+      "triangles": 88480,
       "maxTriangles": 95000,
-      "bytes": 6180508,
+      "bytes": 6094424,
       "recommendedMaxBytes": 8388608,
       "hardMaxBytes": 314572800,
       "bboxMin": [
-        -0.088,
+        -0.118,
         0,
-        -0.088
+        -0.118
       ],
       "bboxMax": [
-        0.088,
+        0.118,
         0.17719,
-        0.088
+        0.118
       ],
-      "sha256": "6ab531972e466572a44cd1e63560d692dc3735f628f3c6d25b7d65124de2964c",
+      "sha256": "b0e93f3dae677f4e1f557884cba19b68be0bcabc4da169361927c09ee4ee8a5d",
       "animations": [
         "clip_tumbler_lid_open",
         "clip_tumbler_relief_pan",
@@ -339,22 +360,24 @@
         "KHR_draco_mesh_compression",
         "KHR_materials_clearcoat"
       ],
-      "triangles": 26388,
+      "textureResolution": "1024x1024",
+      "r3StageAuraPresent": true,
+      "triangles": 26548,
       "maxTriangles": 35000,
-      "bytes": 6065424,
-      "recommendedMaxBytes": 8388608,
+      "bytes": 941672,
+      "recommendedMaxBytes": 2306867,
       "hardMaxBytes": 314572800,
       "bboxMin": [
-        -0.088,
+        -0.118,
         0,
-        -0.088
+        -0.118
       ],
       "bboxMax": [
-        0.088,
+        0.118,
         0.17719,
-        0.088
+        0.118
       ],
-      "sha256": "183204ad58effec4d5a7b632defaf1c30d2d058e9489c5bf61cf9f63c1219546",
+      "sha256": "d09fbfba73a0cac3b07fb837e4ec460a5e1534bd7c64ecdc385c2d56e039a017",
       "animations": [
         "clip_tumbler_lid_open",
         "clip_tumbler_relief_pan",
@@ -369,22 +392,24 @@
         "KHR_draco_mesh_compression",
         "KHR_materials_clearcoat"
       ],
-      "triangles": 7832,
+      "textureResolution": "512x512",
+      "r3StageAuraPresent": false,
+      "triangles": 7676,
       "maxTriangles": 10000,
-      "bytes": 2252956,
-      "recommendedMaxBytes": 8388608,
+      "bytes": 247164,
+      "recommendedMaxBytes": 358400,
       "hardMaxBytes": 314572800,
       "bboxMin": [
-        -0.08736,
+        -0.04547,
         0,
-        -0.088
+        -0.0458
       ],
       "bboxMax": [
-        0.08736,
+        0.05979,
         0.17721,
-        0.088
+        0.0472
       ],
-      "sha256": "7c92f21ed2a881a5a31fc0785adbea1138db054aa14c3c36ea5a49b523d086b4",
+      "sha256": "ea3e8ec663640ce4b04b50008f1727d098765f049af0316fbbc70697af9be75c",
       "animations": [
         "clip_tumbler_lid_open",
         "clip_tumbler_relief_pan",
@@ -396,9 +421,9 @@
   "poster": {
     "file": "poster1600.png",
     "dimensions": "1600x1000",
-    "bytes": 87268,
+    "bytes": 87360,
     "maxBytes": 92160,
-    "sha256": "cde75d0007087d7748c86dbc8736e0140055e9c4e4048912a5e1bdb47ee18bdc",
+    "sha256": "cf368d323720eb5aa505b7e3d667cd60d09c1706ede5304eee90684292d74819",
     "alt": "SpaceVanta Oil Paintings Coffee Tumbler in Blue-Meadow 3D impasto relief with carved calibration scale, brushed gunmetal base ring, and 3-in-1 leakproof sip lid"
   }
 }

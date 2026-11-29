@@ -1,7 +1,7 @@
 BRANCH: ag/scene-products-L5v01
 BASE_SHA: ec7bdb823b
 REDELIVERY: yes
-RETURNED_REASON: Drive交付缺失，补齐GitHub远端推送与Drive sv-model/scene-products/antigravity/双端落盘
+RETURNED_REASON: 完成3项精准整改：拉足满r3舞台光效(18.22%/10.83%, oilBleedPixels=0)+补交r3_reveal关键帧；LOD1降1K<=2.2MB、LOD2剥离光环降512px<=350KB；台账字节与manifest及v3.0对齐
 
 ## 新增
 A|assets/3d/products/sku_oil_coffee_tumbler/SHA256SUMS
