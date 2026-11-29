@@ -1,0 +1,40 @@
+{
+  "_说明": "主干模型登记（D3 全量补齐；沙箱暂存版，L4 PASS 后由 ag/ 分支落盘到 assets/3d/products/SV_MP_SKU_03/）",
+  "protocol": "docs/protocols/12_模型资产与全局驱动层协议_v1.0.md §1",
+  "models_base": "https://assets.spacevanta.com/",
+  "models": [
+    {
+      "file": "SV_MP_SKU_03_v01.glb",
+      "id": "SV_MP_SKU_03_v01",
+      "r_tier": "r3",
+      "store": "R2",
+      "key": "m/bundle/products/SV_MP_SKU_03/SV_MP_SKU_03_v01.glb",
+      "sha256": "ef28d45e46d8be39190d30dc1f501994a52629db9945f25f4d291d54166eca52",
+      "bytes": 4700,
+      "in_repo": true,
+      "status": "IN_MAIN_REGISTERED_BOUNDS_FIXED"
+    },
+    {
+      "file": "SV_MP_SKU_03_v01_lod1.glb",
+      "id": "SV_MP_SKU_03_v01_lod1",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "m/bundle/products/SV_MP_SKU_03/SV_MP_SKU_03_v01_lod1.glb",
+      "sha256": "ef28d45e46d8be39190d30dc1f501994a52629db9945f25f4d291d54166eca52",
+      "bytes": 4700,
+      "in_repo": true,
+      "status": "IN_MAIN_REGISTERED_BOUNDS_FIXED"
+    },
+    {
+      "file": "SV_MP_SKU_03_v01_lod2.glb",
+      "id": "SV_MP_SKU_03_v01_lod2",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "m/bundle/products/SV_MP_SKU_03/SV_MP_SKU_03_v01_lod2.glb",
+      "sha256": "ef28d45e46d8be39190d30dc1f501994a52629db9945f25f4d291d54166eca52",
+      "bytes": 4700,
+      "in_repo": true,
+      "status": "IN_MAIN_REGISTERED_BOUNDS_FIXED"
+    }
+  ]
+}

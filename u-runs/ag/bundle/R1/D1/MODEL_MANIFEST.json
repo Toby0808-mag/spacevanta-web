@@ -1,0 +1,19 @@
+{
+  "_说明": "U1-bundle-R1 沙箱候选模型登记（未上传 R2；key 为拟定键，U3 批准 + L4 PASS 后由用户上传 R2 sv-models）",
+  "protocol": "docs/protocols/12_模型资产与全局驱动层协议_v1.0.md §1",
+  "models_base": "https://assets.spacevanta.com/",
+  "models": [
+    {
+      "file": "Bundle_MOTHER_D1.glb",
+      "id": "Bundle_MOTHER_D1",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "m/bundle/Bundle_MOTHER.glb",
+      "sha256": "d891b578c0bb4dabc382aab979114416700fb8646ee41f245709e7cd7caf24c9",
+      "bytes": 732,
+      "in_repo": true,
+      "status": "U1_R1_CANDIDATE_NOT_UPLOADED",
+      "role": "Bundle_MOTHER rig: anchor_A/anchor_B/anchor_C, 0 tris / 0 materials"
+    }
+  ]
+}

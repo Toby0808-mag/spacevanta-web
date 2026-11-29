@@ -1,0 +1,69 @@
+{
+  "id": "Bundle_MOTHER",
+  "category": "Ecosystem Invisible Assembly Root",
+  "owner": "Antigravity",
+  "evaluationStandard": "dimension",
+  "l5Version": "L5@v02",
+  "u1SandboxDir": "D1",
+  "r_target": "r2",
+  "budget": {
+    "triangles": 0,
+    "maxTriangles": 0,
+    "materials": 0,
+    "maxMaterials": 0,
+    "shadows": 0
+  },
+  "glb": {
+    "file": "Bundle_MOTHER_D1.glb",
+    "triangles": 0,
+    "materialsCount": 0,
+    "bytes": 732,
+    "sha256": "d891b578c0bb4dabc382aab979114416700fb8646ee41f245709e7cd7caf24c9",
+    "rootNode": "Bundle_MOTHER",
+    "anchors": [
+      "anchor_A",
+      "anchor_B",
+      "anchor_C"
+    ]
+  },
+  "anchors": {
+    "order": [
+      "anchor_A",
+      "anchor_B",
+      "anchor_C",
+      "anchor_A"
+    ],
+    "coords": {
+      "anchor_A": [
+        0,
+        0.036,
+        -0.105
+      ],
+      "anchor_B": [
+        -0.124,
+        0.022,
+        0.082
+      ],
+      "anchor_C": [
+        0.124,
+        0.01,
+        0.082
+      ]
+    },
+    "allowedSlots": {
+      "anchor_A": [
+        "lid",
+        "base"
+      ],
+      "anchor_B": [
+        "ring"
+      ],
+      "anchor_C": [
+        "lid",
+        "base",
+        "ring"
+      ]
+    },
+    "anchorBRotor": false
+  }
+}

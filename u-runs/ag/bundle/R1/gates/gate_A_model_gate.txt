@@ -1,0 +1,45 @@
+# Gate A · scripts/model_gate.py (real script, mirrored tree)
+BASE=d6e358c9e189f661494879b615100419d7d0241c HEAD=eaa8dd4f45ae2b1cdefd8e9e2e3498812d3c2c45
+FILES_CHECKED=40
+  - assets/3d/ecosystem/ag/Bundle_MOTHER/Bundle_MOTHER.glb
+  - assets/3d/ecosystem/ag/Child_Tray/lod0/Child_Tray.glb
+  - assets/3d/ecosystem/ag/Child_Tray/lod1/Child_Tray_lod1.glb
+  - assets/3d/ecosystem/ag/Child_Tray/lod2/Child_Tray_lod2.glb
+  - assets/3d/products/SV_MP_SKU_01/SV_MP_SKU_01_v01.glb
+  - assets/3d/products/SV_MP_SKU_01/SV_MP_SKU_01_v01_lod1.glb
+  - assets/3d/products/SV_MP_SKU_01/SV_MP_SKU_01_v01_lod2.glb
+  - assets/3d/products/SV_MP_SKU_02/SV_MP_SKU_02_v01.glb
+  - assets/3d/products/SV_MP_SKU_02/SV_MP_SKU_02_v01_lod1.glb
+  - assets/3d/products/SV_MP_SKU_02/SV_MP_SKU_02_v01_lod2.glb
+  - assets/3d/products/SV_MP_SKU_03/SV_MP_SKU_03_v01.glb
+  - assets/3d/products/SV_MP_SKU_03/SV_MP_SKU_03_v01_lod1.glb
+  - assets/3d/products/SV_MP_SKU_03/SV_MP_SKU_03_v01_lod2.glb
+  - assets/3d/products/SV_MP_SKU_04/SV_MP_SKU_04_v01.glb
+  - assets/3d/products/SV_MP_SKU_04/SV_MP_SKU_04_v01_lod1.glb
+  - assets/3d/products/SV_MP_SKU_04/SV_MP_SKU_04_v01_lod2.glb
+  - assets/3d/products/SV_MP_SKU_05/SV_MP_SKU_05_v01.glb
+  - assets/3d/products/SV_MP_SKU_05/SV_MP_SKU_05_v01_lod1.glb
+  - assets/3d/products/SV_MP_SKU_05/SV_MP_SKU_05_v01_lod2.glb
+  - assets/3d/products/SV_MP_SKU_06/SV_MP_SKU_06_v01.glb
+  - assets/3d/products/SV_MP_SKU_06/SV_MP_SKU_06_v01_lod1.glb
+  - assets/3d/products/SV_MP_SKU_06/SV_MP_SKU_06_v01_lod2.glb
+  - assets/3d/products/SV_MP_SKU_07/SV_MP_SKU_07_v01.glb
+  - assets/3d/products/SV_MP_SKU_07/SV_MP_SKU_07_v01_lod1.glb
+  - assets/3d/products/SV_MP_SKU_07/SV_MP_SKU_07_v01_lod2.glb
+  - assets/3d/products/SV_MP_SKU_08/SV_MP_SKU_08_v01.glb
+  - assets/3d/products/SV_MP_SKU_08/SV_MP_SKU_08_v01_lod1.glb
+  - assets/3d/products/SV_MP_SKU_08/SV_MP_SKU_08_v01_lod2.glb
+  - assets/3d/products/SV_MP_SKU_09/SV_MP_SKU_09_v01.glb
+  - assets/3d/products/SV_MP_SKU_09/SV_MP_SKU_09_v01_lod1.glb
+  - assets/3d/products/SV_MP_SKU_09/SV_MP_SKU_09_v01_lod2.glb
+  - assets/3d/u1r1/D1/Bundle_MOTHER_D1.glb
+  - assets/3d/u1r1/D6/D6_Child_Tray_hybrid.glb
+  - assets/3d/u1r1/D6/D6_Child_Tray_hybrid_lod1.glb
+  - assets/3d/u1r1/D6/D6_Child_Tray_hybrid_lod2.glb
+  - assets/3d/u1r1/D8/D8_Child_Tray_merged.glb
+  - assets/3d/u1r1/D8/D8_Child_Tray_merged_lod1.glb
+  - assets/3d/u1r1/D8/D8_Child_Tray_merged_lod2.glb
+  - assets/3d/u1r1/_trial/D3/SV_MP_EXT_CHOC_BAR_WIDE_v01.glb
+  - assets/3d/u1r1/_trial/D3/SV_MP_EXT_COFFEE_MUG_v01.glb
+OK: model-gate passed
+EXIT=0

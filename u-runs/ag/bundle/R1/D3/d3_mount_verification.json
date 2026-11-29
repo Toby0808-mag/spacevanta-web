@@ -1,0 +1,258 @@
+{
+  "totalTested": 11,
+  "passedAll": true,
+  "envelopeMm": {
+    "innerW": 80,
+    "innerD": 86,
+    "clearH": 28.5,
+    "safetyMargin": 2
+  },
+  "clipSlotSwapDurationMs": 300,
+  "clipSlotSwapMinY": 0.0017999999690800905,
+  "clipSlotSwapZeroUndershoot": true,
+  "closedLidAutoOpenDeg": 72,
+  "skus": [
+    {
+      "skuId": "SV_MP_SKU_01_v01",
+      "kind": "production_L5v02",
+      "bytes": 4644,
+      "appliedScale": 1,
+      "rawSizeMm": [
+        65.2,
+        19,
+        70
+      ],
+      "finalSizeMm": [
+        65.2,
+        19,
+        70
+      ],
+      "finalMinYMm": 0,
+      "finalMaxYMm": 19,
+      "finalCenterXMm": 0,
+      "finalCenterZMm": 0,
+      "lidClearanceMm": 9.5,
+      "fitsEnvelope": true
+    },
+    {
+      "skuId": "SV_MP_SKU_02_v01",
+      "kind": "production_L5v02",
+      "bytes": 7416,
+      "appliedScale": 1,
+      "rawSizeMm": [
+        64,
+        16.35,
+        71
+      ],
+      "finalSizeMm": [
+        64,
+        16.35,
+        71
+      ],
+      "finalMinYMm": 0,
+      "finalMaxYMm": 16.35,
+      "finalCenterXMm": 0,
+      "finalCenterZMm": 0,
+      "lidClearanceMm": 12.15,
+      "fitsEnvelope": true
+    },
+    {
+      "skuId": "SV_MP_SKU_03_v01",
+      "kind": "production_L5v02",
+      "bytes": 4644,
+      "appliedScale": 1,
+      "rawSizeMm": [
+        65.2,
+        21,
+        70
+      ],
+      "finalSizeMm": [
+        65.2,
+        21,
+        70
+      ],
+      "finalMinYMm": 0,
+      "finalMaxYMm": 21,
+      "finalCenterXMm": 0,
+      "finalCenterZMm": 0,
+      "lidClearanceMm": 7.5,
+      "fitsEnvelope": true
+    },
+    {
+      "skuId": "SV_MP_SKU_04_v01",
+      "kind": "production_L5v02",
+      "bytes": 17208,
+      "appliedScale": 1,
+      "rawSizeMm": [
+        54,
+        22.5,
+        54
+      ],
+      "finalSizeMm": [
+        54,
+        22.5,
+        54
+      ],
+      "finalMinYMm": 0,
+      "finalMaxYMm": 22.5,
+      "finalCenterXMm": 0,
+      "finalCenterZMm": 0,
+      "lidClearanceMm": 6,
+      "fitsEnvelope": true
+    },
+    {
+      "skuId": "SV_MP_SKU_05_v01",
+      "kind": "production_L5v02",
+      "bytes": 12968,
+      "appliedScale": 1,
+      "rawSizeMm": [
+        54,
+        22.1,
+        54
+      ],
+      "finalSizeMm": [
+        54,
+        22.1,
+        54
+      ],
+      "finalMinYMm": 0,
+      "finalMaxYMm": 22.1,
+      "finalCenterXMm": 0,
+      "finalCenterZMm": 0,
+      "lidClearanceMm": 6.4,
+      "fitsEnvelope": true
+    },
+    {
+      "skuId": "SV_MP_SKU_06_v01",
+      "kind": "production_L5v02",
+      "bytes": 4644,
+      "appliedScale": 1,
+      "rawSizeMm": [
+        65.2,
+        19,
+        70
+      ],
+      "finalSizeMm": [
+        65.2,
+        19,
+        70
+      ],
+      "finalMinYMm": 0,
+      "finalMaxYMm": 19,
+      "finalCenterXMm": 0,
+      "finalCenterZMm": 0,
+      "lidClearanceMm": 9.5,
+      "fitsEnvelope": true
+    },
+    {
+      "skuId": "SV_MP_SKU_07_v01",
+      "kind": "production_L5v02",
+      "bytes": 17208,
+      "appliedScale": 1,
+      "rawSizeMm": [
+        54,
+        22.5,
+        54
+      ],
+      "finalSizeMm": [
+        54,
+        22.5,
+        54
+      ],
+      "finalMinYMm": 0,
+      "finalMaxYMm": 22.5,
+      "finalCenterXMm": 0,
+      "finalCenterZMm": 0,
+      "lidClearanceMm": 6,
+      "fitsEnvelope": true
+    },
+    {
+      "skuId": "SV_MP_SKU_08_v01",
+      "kind": "production_L5v02",
+      "bytes": 4644,
+      "appliedScale": 1,
+      "rawSizeMm": [
+        65.2,
+        19,
+        70
+      ],
+      "finalSizeMm": [
+        65.2,
+        19,
+        70
+      ],
+      "finalMinYMm": 0,
+      "finalMaxYMm": 19,
+      "finalCenterXMm": 0,
+      "finalCenterZMm": 0,
+      "lidClearanceMm": 9.5,
+      "fitsEnvelope": true
+    },
+    {
+      "skuId": "SV_MP_SKU_09_v01",
+      "kind": "production_L5v02",
+      "bytes": 10112,
+      "appliedScale": 1,
+      "rawSizeMm": [
+        64,
+        15,
+        70
+      ],
+      "finalSizeMm": [
+        64,
+        15,
+        70
+      ],
+      "finalMinYMm": 0,
+      "finalMaxYMm": 15,
+      "finalCenterXMm": 0,
+      "finalCenterZMm": 0,
+      "lidClearanceMm": 13.5,
+      "fitsEnvelope": true
+    },
+    {
+      "skuId": "SV_MP_EXT_COFFEE_MUG_v01",
+      "kind": "heterogeneous_oversized_offset",
+      "bytes": 10052,
+      "appliedScale": 0.28804,
+      "rawSizeMm": [
+        104.5,
+        92,
+        82
+      ],
+      "finalSizeMm": [
+        30.1,
+        26.5,
+        23.62
+      ],
+      "finalMinYMm": 0,
+      "finalMaxYMm": 26.5,
+      "finalCenterXMm": 0,
+      "finalCenterZMm": 0,
+      "lidClearanceMm": 2,
+      "fitsEnvelope": true
+    },
+    {
+      "skuId": "SV_MP_EXT_CHOC_BAR_WIDE_v01",
+      "kind": "heterogeneous_wide_floating",
+      "bytes": 3284,
+      "appliedScale": 0.54286,
+      "rawSizeMm": [
+        140,
+        19.2,
+        69.5
+      ],
+      "finalSizeMm": [
+        76,
+        10.42,
+        37.73
+      ],
+      "finalMinYMm": 0,
+      "finalMaxYMm": 10.423,
+      "finalCenterXMm": 0,
+      "finalCenterZMm": 0,
+      "lidClearanceMm": 18.08,
+      "fitsEnvelope": true
+    }
+  ]
+}

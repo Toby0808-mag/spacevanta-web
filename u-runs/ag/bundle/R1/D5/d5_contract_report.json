@@ -1,0 +1,100 @@
+{
+  "allPassed": true,
+  "contract": {
+    "slotId": "AGENT_SLOT_BUNDLE_G0",
+    "registryRef": "design/smart-model/SMART_MODEL_REGISTRY.md",
+    "protocolVersion": "02_Gemini模型与智能模型设计协议_v2.0",
+    "mode": "pseudo_agent_deterministic_readonly",
+    "llmToolCallingAllowed": false,
+    "avatarAllowed": false,
+    "commercialFactAllowed": false,
+    "allowedInboundEvents": [
+      "sv:bundle:focus_bay",
+      "sv:bundle:focus_sv",
+      "sv:bundle:toggle_lid"
+    ],
+    "outboundEvent": "sv:bundle:state_snapshot",
+    "forbiddenPayloadKeys": [
+      "price",
+      "currency",
+      "inventory",
+      "stock",
+      "eta",
+      "checkout",
+      "prompt",
+      "llm",
+      "tool_call"
+    ]
+  },
+  "mobile375": {
+    "scrollWidth": 375,
+    "zeroHorizontalScroll": true,
+    "slotRectRight": 375,
+    "slotRectWidth": 375,
+    "zeroRightEdgeClipping": true,
+    "displayNormal": "none"
+  },
+  "agentOffGate": {
+    "displayWhenOff": "none",
+    "heightWhenOff": 0,
+    "silentlyCollapsed": true,
+    "ignoredEventsWhenOff": true
+  },
+  "snapshots": [
+    {
+      "slotId": "AGENT_SLOT_BUNDLE_G0",
+      "sourceEvent": "sv:bundle:focus_bay",
+      "lidDeg": 72,
+      "activeHotspot": "HS_BAY_GRID",
+      "focusedBay": 3,
+      "llmCallsCount": 0,
+      "smartModelBound": true
+    },
+    {
+      "slotId": "AGENT_SLOT_BUNDLE_G0",
+      "sourceEvent": "sv:bundle:focus_sv",
+      "lidDeg": 0,
+      "activeHotspot": "HS_SV_CREST",
+      "focusedBay": null,
+      "llmCallsCount": 0,
+      "smartModelBound": true
+    },
+    {
+      "slotId": "AGENT_SLOT_BUNDLE_G0",
+      "sourceEvent": "sv:bundle:toggle_lid",
+      "lidDeg": 72,
+      "activeHotspot": "HS_SV_CREST",
+      "focusedBay": null,
+      "llmCallsCount": 0,
+      "smartModelBound": true
+    }
+  ],
+  "actions": [
+    {
+      "op": "lid",
+      "deg": 72
+    },
+    {
+      "op": "cam",
+      "preset": "bay_grid"
+    },
+    {
+      "op": "lid",
+      "deg": 0
+    },
+    {
+      "op": "cam",
+      "preset": "sv_crest"
+    },
+    {
+      "op": "lid",
+      "deg": 72
+    }
+  ],
+  "forbiddenRejected": {
+    "badLlm": true,
+    "badPrice": true,
+    "badEvent": true
+  },
+  "llmCallsCount": 0
+}

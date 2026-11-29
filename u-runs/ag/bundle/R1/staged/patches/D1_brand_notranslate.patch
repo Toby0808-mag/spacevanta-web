@@ -1,0 +1,51 @@
+--- a/web/sections/bundle-statement/bundle-statement.html
++++ b/web/sections/bundle-statement/bundle-statement.html
+@@ -4,7 +4,7 @@
+ --}}
+ <section class="sv-bms" data-sv-section="bundle-statement" data-sv-webgl="0">
+   <header class="sv-bms__head">
+-    <p class="sv-bms__eyebrow">SpaceVanta Bundle Architecture</p>
++    <p class="sv-bms__eyebrow"><span translate="no" class="notranslate">SpaceVanta</span> Bundle Architecture</p>
+     <h1 class="sv-bms__title">
+       {{#if section.settings.heading}}{{ section.settings.heading }}{{else}}Bundle Mechanism &amp; Curation Statement{{/if}}
+     </h1>
+@@ -15,7 +15,7 @@
+     <article class="sv-bms__card">
+       <h2>1. Curated &amp; Custom 6-Bay Arrangement</h2>
+       <p>
+-        Every SpaceVanta modular tray houses six calibrated warm-paper compartments inside a brushed slate-and-gunmetal exterior.
++        Every <span translate="no" class="notranslate">SpaceVanta</span> modular tray houses six calibrated warm-paper compartments inside a brushed slate-and-gunmetal exterior.
+         Start from the curated six-piece arrangement or swap individual compartments inline while honoring tray variety rules.
+       </p>
+     </article>
+--- a/web/sections/bundle-mother/bundle-mother.html
++++ b/web/sections/bundle-mother/bundle-mother.html
+@@ -55,7 +55,7 @@
+   </div>
+ 
+   <header class="sv-bm-header">
+-    <p class="sv-bm-eyebrow" data-i18n="bundle.mother.eyebrow">SpaceVanta Modular Bundle</p>
++    <p class="sv-bm-eyebrow" data-i18n="bundle.mother.eyebrow"><span translate="no" class="notranslate">SpaceVanta</span> Modular Bundle</p>
+     <h1 class="sv-bm-title" data-sv-pool-heading data-i18n="bundle.mother.title">
+       {{#if section.settings.heading_override}}{{ section.settings.heading_override }}{{else}}Precision 6-Bay Curated Tray{{/if}}
+     </h1>
+@@ -175,7 +175,7 @@
+       {{!-- L5 JS-Disabled Fallback (<noscript>): Bare HTML Curated List + True <a> Links --}}
+       <noscript>
+         <div class="sv-bm-noscript">
+-          <h2>SpaceVanta 6-Bay Curated Bundle</h2>
++          <h2><span translate="no" class="notranslate">SpaceVanta</span> 6-Bay Curated Bundle</h2>
+           <ul>
+             <li>Bay 1 — Cotton White Chocolate Coffret</li>
+             <li>Bay 2 — Matte Matcha Nut Crisps Pouch</li>
+--- a/web/sections/global-header/global-header.html
++++ b/web/sections/global-header/global-header.html
+@@ -294,7 +294,7 @@
+           <ul class="sv-hdr-list">
+             <li><a class="sv-hdr-link" href="#tbd" data-sv-route-key="ROUTE_POLICY_SHIPPING" data-sv-deferred="true" data-i18n="header.drawer.policy_shipping">Shipping &amp; Duties</a></li>
+             <li><a class="sv-hdr-link" href="#tbd" data-sv-route-key="ROUTE_HOW_IT_WORKS" data-sv-deferred="true" data-i18n="header.drawer.how_it_works">How It Works</a></li>
+-            <li><a class="sv-hdr-link" href="#tbd" data-sv-route-key="ROUTE_ABOUT" data-sv-deferred="true" data-i18n="header.drawer.about">About SpaceVanta</a></li>
++            <li><a class="sv-hdr-link" href="#tbd" data-sv-route-key="ROUTE_ABOUT" data-sv-deferred="true" data-i18n="header.drawer.about">About <span translate="no" class="notranslate">SpaceVanta</span></a></li>
+             <li><a class="sv-hdr-link" href="#tbd" data-sv-route-key="ROUTE_PRIVILEGE" data-sv-deferred="true" data-i18n="header.drawer.privilege">Member Privilege</a></li>
+             <li><a class="sv-hdr-link" href="#tbd" data-sv-route-key="ROUTE_CONTACT" data-sv-deferred="true" data-i18n="header.drawer.contact">Contact</a></li>
+           </ul>

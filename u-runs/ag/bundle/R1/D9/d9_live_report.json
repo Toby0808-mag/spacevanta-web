@@ -1,0 +1,1050 @@
+{
+  "summary": {
+    "worker_reachable": true,
+    "worker_root_p50_ms": 53.1,
+    "worker_root_p95_ms": 204.2,
+    "bundle_pool_p50_ms": 1007.5,
+    "bundle_pool_p95_ms": 1390.1,
+    "bundle_offer_p50_ms": 38,
+    "bundle_featured_p50_ms": 1168,
+    "bundle_set_p50_ms": 985.5,
+    "business_routes_live": true,
+    "cors_allows_prod_origin": true,
+    "cors_blocks_nonprod_origin": true,
+    "live_data_drives_all_3_sets_6_of_6": true,
+    "worker_items_include_glb_field": false,
+    "timeout_aborts_near_3000ms": true,
+    "all_degrade_cases_silent": true,
+    "zero_undefined_zero_dots": true,
+    "d9_result": "LIVE_PASS"
+  },
+  "live": {
+    "worker": "https://space-vanta-bundle.huzetao.workers.dev",
+    "at": "2026-11-29T23:08:14.829Z",
+    "origin_header": "https://spacevanta.com",
+    "root": [
+      {
+        "status": 200,
+        "ms": 204.2,
+        "bytes": 83,
+        "acao": "https://spacevanta.com",
+        "cacheControl": "no-store",
+        "contentType": "application/json; charset=utf-8"
+      },
+      {
+        "status": 200,
+        "ms": 55.5,
+        "bytes": 83,
+        "acao": "https://spacevanta.com",
+        "cacheControl": "no-store",
+        "contentType": "application/json; charset=utf-8"
+      },
+      {
+        "status": 200,
+        "ms": 72.5,
+        "bytes": 83,
+        "acao": "https://spacevanta.com",
+        "cacheControl": "no-store",
+        "contentType": "application/json; charset=utf-8"
+      },
+      {
+        "status": 200,
+        "ms": 53.1,
+        "bytes": 83,
+        "acao": "https://spacevanta.com",
+        "cacheControl": "no-store",
+        "contentType": "application/json; charset=utf-8"
+      },
+      {
+        "status": 200,
+        "ms": 51.9,
+        "bytes": 83,
+        "acao": "https://spacevanta.com",
+        "cacheControl": "no-store",
+        "contentType": "application/json; charset=utf-8"
+      },
+      {
+        "status": 200,
+        "ms": 51.8,
+        "bytes": 83,
+        "acao": "https://spacevanta.com",
+        "cacheControl": "no-store",
+        "contentType": "application/json; charset=utf-8"
+      },
+      {
+        "status": 200,
+        "ms": 34.9,
+        "bytes": 83,
+        "acao": "https://spacevanta.com",
+        "cacheControl": "no-store",
+        "contentType": "application/json; charset=utf-8"
+      },
+      {
+        "status": 200,
+        "ms": 47,
+        "bytes": 83,
+        "acao": "https://spacevanta.com",
+        "cacheControl": "no-store",
+        "contentType": "application/json; charset=utf-8"
+      },
+      {
+        "status": 200,
+        "ms": 38.5,
+        "bytes": 83,
+        "acao": "https://spacevanta.com",
+        "cacheControl": "no-store",
+        "contentType": "application/json; charset=utf-8"
+      },
+      {
+        "status": 200,
+        "ms": 54.5,
+        "bytes": 83,
+        "acao": "https://spacevanta.com",
+        "cacheControl": "no-store",
+        "contentType": "application/json; charset=utf-8"
+      }
+    ],
+    "routes": {
+      "bundle.pool": {
+        "path": "bundle/pool?count=6",
+        "status": [
+          200
+        ],
+        "ms": {
+          "n": 5,
+          "min": 995.3,
+          "p50": 1007.5,
+          "p95": 1390.1,
+          "max": 1390.1,
+          "mean": 1083.2
+        },
+        "acao": "https://spacevanta.com",
+        "cacheControl": "public, max-age=60, stale-while-revalidate=120",
+        "bytes": 8511,
+        "aborted": 0,
+        "ok": true,
+        "summary": {
+          "workerVersion": "BUNDLE-WORKER-010K",
+          "setCount": 3,
+          "sets": [
+            {
+              "id": "12277697814247571530271170",
+              "title": "Coffee & Breakfast Rituals",
+              "itemCount": 6,
+              "unlock": {
+                "n": 3,
+                "percent": 3
+              },
+              "workerHasGlbField": false
+            },
+            {
+              "id": "12277697834037472175321170",
+              "title": "Crafted Treats & Wholesome Snacks",
+              "itemCount": 6,
+              "unlock": {
+                "n": 3,
+                "percent": 3
+              },
+              "workerHasGlbField": false
+            },
+            {
+              "id": "12277879576535574838081170",
+              "title": "Everyday Essentials",
+              "itemCount": 6,
+              "unlock": {
+                "n": 3,
+                "percent": 3
+              },
+              "workerHasGlbField": false
+            }
+          ]
+        }
+      },
+      "bundle.offer": {
+        "path": "bundle/offer?count=6",
+        "status": [
+          200
+        ],
+        "ms": {
+          "n": 5,
+          "min": 35,
+          "p50": 38,
+          "p95": 51.2,
+          "max": 51.2,
+          "mean": 41.9
+        },
+        "acao": "https://spacevanta.com",
+        "cacheControl": "no-store",
+        "bytes": 375,
+        "aborted": 0,
+        "ok": true,
+        "summary": {
+          "cycle": "01",
+          "active": true,
+          "tiers": 3,
+          "pick": {
+            "code": "SV-01-B1-6",
+            "min": 6,
+            "percent": 7
+          },
+          "minDistinct": 3
+        }
+      },
+      "bundle.featured": {
+        "path": "bundle/featured",
+        "status": [
+          200
+        ],
+        "ms": {
+          "n": 5,
+          "min": 1160.2,
+          "p50": 1168,
+          "p95": 1192.3,
+          "max": 1192.3,
+          "mean": 1173.5
+        },
+        "acao": "https://spacevanta.com",
+        "cacheControl": "public, max-age=30, stale-while-revalidate=60",
+        "bytes": 2056,
+        "aborted": 0,
+        "ok": true,
+        "summary": {
+          "bundleId": "12277697814247571530271170",
+          "title": "Coffee & Breakfast Rituals",
+          "itemCount": 4
+        }
+      },
+      "bundle.set": {
+        "path": "bundle/set?collection=12277697814247571530271170&count=6",
+        "status": [
+          200
+        ],
+        "ms": {
+          "n": 5,
+          "min": 977.1,
+          "p50": 985.5,
+          "p95": 988.8,
+          "max": 988.8,
+          "mean": 983
+        },
+        "acao": "https://spacevanta.com",
+        "cacheControl": "public, max-age=30, stale-while-revalidate=60",
+        "bytes": 2719,
+        "aborted": 0,
+        "ok": true,
+        "summary": {
+          "bundleId": "12277697814247571530271170",
+          "title": "Coffee & Breakfast Rituals",
+          "itemCount": 6
+        }
+      },
+      "bundle.evaluate": {
+        "skipped": "POST not called (read-only D9)"
+      },
+      "bundle.signal": {
+        "skipped": "POST not called (read-only D9)"
+      }
+    },
+    "root_stats": {
+      "n": 10,
+      "min": 34.9,
+      "p50": 53.1,
+      "p95": 204.2,
+      "max": 204.2,
+      "mean": 66.4
+    },
+    "root_status": [
+      200
+    ],
+    "root_sample": "{\"ok\":true,\"service\":\"space-vanta-bundle\",\"version\":\"BUNDLE-WORKER-010K\",\"db\":true}",
+    "root_over_3s": 0
+  },
+  "browserRuns": [
+    {
+      "scenario": "A1_live_worker_cors_nonprod",
+      "endpoint": "https://space-vanta-bundle.huzetao.workers.dev",
+      "mode": "direct",
+      "wallMs": 384,
+      "res": {
+        "state": "degraded_vp5",
+        "reason": "null_or_timeout",
+        "httpMs": 127,
+        "mounted": 0,
+        "poolId": "",
+        "poolName": "",
+        "setCount": 0,
+        "offerCode": "",
+        "offerPercent": 0,
+        "results": []
+      },
+      "states": [
+        "fetching",
+        "degraded_vp5"
+      ],
+      "bayMinY": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "svCoreHasModelsBase": false,
+      "posterShown": true,
+      "textHasUndefined": false,
+      "textHasDanglingDots": false,
+      "whiteScreen": false,
+      "pageErrors": [],
+      "corsOrNetConsole": 3,
+      "network": [
+        {
+          "url": "http://127.0.0.1:37127/u-runs/ag/bundle/R1/D9/bundleWorkerBayFeed.mjs",
+          "status": 200,
+          "ms": 18.1
+        },
+        {
+          "url": "http://127.0.0.1:37127/u-runs/ag/bundle/R1/D3/bayAutoMountAdapter.mjs",
+          "status": 200,
+          "ms": 26.7
+        },
+        {
+          "url": "https://space-vanta-bundle.huzetao.workers.dev/bundle/pool?count=6",
+          "failed": "net::ERR_FAILED"
+        }
+      ]
+    },
+    {
+      "scenario": "A2_live_worker_set0_real_data",
+      "endpoint": "https://space-vanta-bundle.huzetao.workers.dev",
+      "mode": "live_prod_origin",
+      "wallMs": 1709,
+      "res": {
+        "state": "live_6_of_6",
+        "reason": "",
+        "httpMs": 1201,
+        "totalMs": 1288,
+        "mounted": 6,
+        "poolId": "12277697814247571530271170",
+        "poolName": "Coffee & Breakfast Rituals",
+        "setCount": 3,
+        "offerCode": "SV-01-B1-6",
+        "offerPercent": 7,
+        "results": [
+          {
+            "bay": "bay_1",
+            "ok": true,
+            "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_01/SV_MP_SKU_01_v01.glb",
+            "productId": "16077807139069899588741170",
+            "variantId": "18077807139070235133071170",
+            "title": "Blue Rhapsody Ethiopian Gesha Coffee",
+            "available": true,
+            "glbSource": "manifest_fallback"
+          },
+          {
+            "bay": "bay_2",
+            "ok": true,
+            "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_02/SV_MP_SKU_02_v01.glb",
+            "productId": "16077605699502475857951170",
+            "variantId": "18077605699502643630121170",
+            "title": "Lingnan Lychee Honey 500 g",
+            "available": true,
+            "glbSource": "manifest_fallback"
+          },
+          {
+            "bay": "bay_3",
+            "ok": true,
+            "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_03/SV_MP_SKU_03_v01.glb",
+            "productId": "16076083236073161415031170",
+            "variantId": "18076083236074671364481170",
+            "title": "High-Fibre Oat Bran Sachets (10 × 40 g)",
+            "available": true,
+            "glbSource": "manifest_fallback"
+          },
+          {
+            "bay": "bay_4",
+            "ok": true,
+            "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_04/SV_MP_SKU_04_v01.glb",
+            "productId": "16076259261661764230551170",
+            "variantId": "18076259261664113040801170",
+            "title": "Organic Peruvian Specialty Coffee Beans",
+            "available": true,
+            "glbSource": "manifest_fallback"
+          },
+          {
+            "bay": "bay_5",
+            "ok": true,
+            "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_05/SV_MP_SKU_05_v01.glb",
+            "productId": "16075820943189630481391170",
+            "variantId": "18075820943190972658681170",
+            "title": "TURTUR Arabica Espresso Concentrate Sticks",
+            "available": true,
+            "glbSource": "manifest_fallback"
+          },
+          {
+            "bay": "bay_6",
+            "ok": true,
+            "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_06/SV_MP_SKU_06_v01.glb",
+            "productId": "16075913544767088082871170",
+            "variantId": "18075913544768598032321170",
+            "title": "Butter Millefeuille Cookies 128 g",
+            "available": true,
+            "glbSource": "manifest_fallback"
+          }
+        ]
+      },
+      "states": [
+        "fetching",
+        "plan_ready",
+        "live_6_of_6"
+      ],
+      "bayMinY": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "svCoreHasModelsBase": false,
+      "posterShown": false,
+      "textHasUndefined": false,
+      "textHasDanglingDots": false,
+      "whiteScreen": false,
+      "pageErrors": [],
+      "corsOrNetConsole": 0,
+      "network": [
+        {
+          "url": "http://127.0.0.1:37127/u-runs/ag/bundle/R1/D9/bundleWorkerBayFeed.mjs",
+          "status": 200,
+          "ms": 32.6
+        },
+        {
+          "url": "http://127.0.0.1:37127/u-runs/ag/bundle/R1/D3/bayAutoMountAdapter.mjs",
+          "status": 200,
+          "ms": 30.1
+        },
+        {
+          "url": "https://space-vanta-bundle.huzetao.workers.dev/bundle/pool?count=6",
+          "status": 200,
+          "ms": 1196
+        },
+        {
+          "url": "https://space-vanta-bundle.huzetao.workers.dev/bundle/offer?count=6",
+          "status": 200,
+          "ms": 37.5
+        },
+        {
+          "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_04/SV_MP_SKU_04_v01.glb",
+          "status": 200,
+          "ms": 10.2
+        },
+        {
+          "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_03/SV_MP_SKU_03_v01.glb",
+          "status": 200,
+          "ms": 13.3
+        },
+        {
+          "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_02/SV_MP_SKU_02_v01.glb",
+          "status": 200,
+          "ms": 13.4
+        },
+        {
+          "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_01/SV_MP_SKU_01_v01.glb",
+          "status": 200,
+          "ms": 19.3
+        },
+        {
+          "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_05/SV_MP_SKU_05_v01.glb",
+          "status": 200,
+          "ms": 21
+        },
+        {
+          "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_06/SV_MP_SKU_06_v01.glb",
+          "status": 200,
+          "ms": 22.9
+        }
+      ]
+    },
+    {
+      "scenario": "A3_live_worker_set1_real_data",
+      "endpoint": "https://space-vanta-bundle.huzetao.workers.dev",
+      "mode": "live_prod_origin",
+      "wallMs": 1450,
+      "res": {
+        "state": "live_6_of_6",
+        "reason": "",
+        "httpMs": 994,
+        "totalMs": 1078,
+        "mounted": 6,
+        "poolId": "12277697834037472175321170",
+        "poolName": "Crafted Treats & Wholesome Snacks",
+        "setCount": 3,
+        "offerCode": "SV-01-B1-6",
+        "offerPercent": 7,
+        "results": [
+          {
+            "bay": "bay_1",
+            "ok": true,
+            "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_01/SV_MP_SKU_01_v01.glb",
+            "productId": "16077908308813008132261170",
+            "variantId": "18077908308813343676591170",
+            "title": "Nut & Grain Crisps",
+            "available": true,
+            "glbSource": "manifest_fallback"
+          },
+          {
+            "bay": "bay_2",
+            "ok": true,
+            "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_02/SV_MP_SKU_02_v01.glb",
+            "productId": "16077873110712459007351170",
+            "variantId": "18077873110712962323841170",
+            "title": "Matcha Nut Crisps",
+            "available": true,
+            "glbSource": "manifest_fallback"
+          },
+          {
+            "bay": "bay_3",
+            "ok": true,
+            "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_03/SV_MP_SKU_03_v01.glb",
+            "productId": "16077723464637331614221170",
+            "variantId": "18077723464637667158551170",
+            "title": "DHA Cod Fish Sausages 8 Sticks",
+            "available": true,
+            "glbSource": "manifest_fallback"
+          },
+          {
+            "bay": "bay_4",
+            "ok": true,
+            "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_04/SV_MP_SKU_04_v01.glb",
+            "productId": "16077709396489066329681170",
+            "variantId": "18077709396489401874011170",
+            "title": "Multi-Fruit Oat Clusters (Portion Packs)",
+            "available": true,
+            "glbSource": "manifest_fallback"
+          },
+          {
+            "bay": "bay_5",
+            "ok": true,
+            "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_05/SV_MP_SKU_05_v01.glb",
+            "productId": "16077605699598944850991170",
+            "variantId": "18077605699599112623161170",
+            "title": "Vietnamese Roasted Cashews",
+            "available": true,
+            "glbSource": "manifest_fallback"
+          },
+          {
+            "bay": "bay_6",
+            "ok": true,
+            "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_06/SV_MP_SKU_06_v01.glb",
+            "productId": "16076490009290942769341170",
+            "variantId": "18076490009292452718791170",
+            "title": "Black Sesame Snack Balls 200 g",
+            "available": true,
+            "glbSource": "manifest_fallback"
+          }
+        ]
+      },
+      "states": [
+        "fetching",
+        "plan_ready",
+        "live_6_of_6"
+      ],
+      "bayMinY": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "svCoreHasModelsBase": false,
+      "posterShown": false,
+      "textHasUndefined": false,
+      "textHasDanglingDots": false,
+      "whiteScreen": false,
+      "pageErrors": [],
+      "corsOrNetConsole": 0,
+      "network": [
+        {
+          "url": "http://127.0.0.1:37127/u-runs/ag/bundle/R1/D9/bundleWorkerBayFeed.mjs",
+          "status": 200,
+          "ms": 27.6
+        },
+        {
+          "url": "http://127.0.0.1:37127/u-runs/ag/bundle/R1/D3/bayAutoMountAdapter.mjs",
+          "status": 200,
+          "ms": 27.4
+        },
+        {
+          "url": "https://space-vanta-bundle.huzetao.workers.dev/bundle/pool?count=6",
+          "status": 200,
+          "ms": 990
+        },
+        {
+          "url": "https://space-vanta-bundle.huzetao.workers.dev/bundle/offer?count=6",
+          "status": 200,
+          "ms": 40
+        },
+        {
+          "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_01/SV_MP_SKU_01_v01.glb",
+          "status": 200,
+          "ms": 15.9
+        },
+        {
+          "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_02/SV_MP_SKU_02_v01.glb",
+          "status": 200,
+          "ms": 14.7
+        },
+        {
+          "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_03/SV_MP_SKU_03_v01.glb",
+          "status": 200,
+          "ms": 14.8
+        },
+        {
+          "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_04/SV_MP_SKU_04_v01.glb",
+          "status": 200,
+          "ms": 18.2
+        },
+        {
+          "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_05/SV_MP_SKU_05_v01.glb",
+          "status": 200,
+          "ms": 18.2
+        },
+        {
+          "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_06/SV_MP_SKU_06_v01.glb",
+          "status": 200,
+          "ms": 17.7
+        }
+      ]
+    },
+    {
+      "scenario": "A4_live_worker_set2_real_data",
+      "endpoint": "https://space-vanta-bundle.huzetao.workers.dev",
+      "mode": "live_prod_origin",
+      "wallMs": 1527,
+      "res": {
+        "state": "live_6_of_6",
+        "reason": "",
+        "httpMs": 998,
+        "totalMs": 1093,
+        "mounted": 6,
+        "poolId": "12277879576535574838081170",
+        "poolName": "Everyday Essentials",
+        "setCount": 3,
+        "offerCode": "SV-01-B1-6",
+        "offerPercent": 7,
+        "results": [
+          {
+            "bay": "bay_1",
+            "ok": true,
+            "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_01/SV_MP_SKU_01_v01.glb",
+            "productId": "16077342851613744237041170",
+            "variantId": "18077342851620455123451170",
+            "title": "Manual Coffee Grinder — 40 Grind Settings",
+            "available": true,
+            "glbSource": "manifest_fallback"
+          },
+          {
+            "bay": "bay_2",
+            "ok": true,
+            "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_02/SV_MP_SKU_02_v01.glb",
+            "productId": "16077723477743524949441170",
+            "variantId": "18077723477743860493771170",
+            "title": "Multi-Purpose Squeegee 2-Pack",
+            "available": true,
+            "glbSource": "manifest_fallback"
+          },
+          {
+            "bay": "bay_3",
+            "ok": true,
+            "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_03/SV_MP_SKU_03_v01.glb",
+            "productId": "16075854660185471122761170",
+            "variantId": "18075854660186645527891170",
+            "title": "MISSWISS Hanging Kitchen Paper Towels",
+            "available": true,
+            "glbSource": "manifest_fallback"
+          },
+          {
+            "bay": "bay_4",
+            "ok": true,
+            "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_04/SV_MP_SKU_04_v01.glb",
+            "productId": "16076082913302007498901170",
+            "variantId": "18076082913304188536991170",
+            "title": "Oxygen & Fragrance Laundry Pods",
+            "available": true,
+            "glbSource": "manifest_fallback"
+          },
+          {
+            "bay": "bay_5",
+            "ok": true,
+            "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_05/SV_MP_SKU_05_v01.glb",
+            "productId": "16077344662252838026941170",
+            "variantId": "18077344662253173571271170",
+            "title": "Compact Countertop Ice Maker 1.2 L",
+            "available": true,
+            "glbSource": "manifest_fallback"
+          },
+          {
+            "bay": "bay_6",
+            "ok": true,
+            "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_06/SV_MP_SKU_06_v01.glb",
+            "productId": "16077605699530158264661170",
+            "variantId": "18077605699530326036831170",
+            "title": "Sea Salt & Black Pepper Grinder Set",
+            "available": true,
+            "glbSource": "manifest_fallback"
+          }
+        ]
+      },
+      "states": [
+        "fetching",
+        "plan_ready",
+        "live_6_of_6"
+      ],
+      "bayMinY": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "svCoreHasModelsBase": false,
+      "posterShown": false,
+      "textHasUndefined": false,
+      "textHasDanglingDots": false,
+      "whiteScreen": false,
+      "pageErrors": [],
+      "corsOrNetConsole": 0,
+      "network": [
+        {
+          "url": "http://127.0.0.1:37127/u-runs/ag/bundle/R1/D9/bundleWorkerBayFeed.mjs",
+          "status": 200,
+          "ms": 15.8
+        },
+        {
+          "url": "http://127.0.0.1:37127/u-runs/ag/bundle/R1/D3/bayAutoMountAdapter.mjs",
+          "status": 200,
+          "ms": 15.9
+        },
+        {
+          "url": "https://space-vanta-bundle.huzetao.workers.dev/bundle/pool?count=6",
+          "status": 200,
+          "ms": 993.9
+        },
+        {
+          "url": "https://space-vanta-bundle.huzetao.workers.dev/bundle/offer?count=6",
+          "status": 200,
+          "ms": 37.9
+        },
+        {
+          "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_01/SV_MP_SKU_01_v01.glb",
+          "status": 200,
+          "ms": 14.7
+        },
+        {
+          "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_02/SV_MP_SKU_02_v01.glb",
+          "status": 200,
+          "ms": 11.2
+        },
+        {
+          "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_03/SV_MP_SKU_03_v01.glb",
+          "status": 200,
+          "ms": 14.2
+        },
+        {
+          "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_04/SV_MP_SKU_04_v01.glb",
+          "status": 200,
+          "ms": 14
+        },
+        {
+          "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_05/SV_MP_SKU_05_v01.glb",
+          "status": 200,
+          "ms": 17.9
+        },
+        {
+          "url": "http://127.0.0.1:37127/m/bundle/products/SV_MP_SKU_06/SV_MP_SKU_06_v01.glb",
+          "status": 200,
+          "ms": 17.6
+        }
+      ]
+    },
+    {
+      "scenario": "C_timeout_4500ms",
+      "endpoint": "https://sim.spacevanta.test",
+      "mode": "slow",
+      "wallMs": 3278,
+      "res": {
+        "state": "degraded_vp5",
+        "reason": "null_or_timeout",
+        "httpMs": 3001,
+        "mounted": 0,
+        "poolId": "",
+        "poolName": "",
+        "setCount": 0,
+        "offerCode": "",
+        "offerPercent": 0,
+        "results": []
+      },
+      "states": [
+        "fetching",
+        "degraded_vp5"
+      ],
+      "bayMinY": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "svCoreHasModelsBase": false,
+      "posterShown": true,
+      "textHasUndefined": false,
+      "textHasDanglingDots": false,
+      "whiteScreen": false,
+      "pageErrors": [],
+      "corsOrNetConsole": 0,
+      "network": [
+        {
+          "url": "http://127.0.0.1:37127/u-runs/ag/bundle/R1/D9/bundleWorkerBayFeed.mjs",
+          "status": 200,
+          "ms": 20.7
+        },
+        {
+          "url": "http://127.0.0.1:37127/u-runs/ag/bundle/R1/D3/bayAutoMountAdapter.mjs",
+          "status": 200,
+          "ms": 21.6
+        },
+        {
+          "url": "https://sim.spacevanta.test/bundle/pool?count=6",
+          "failed": "net::ERR_ABORTED"
+        }
+      ]
+    },
+    {
+      "scenario": "D_http_503",
+      "endpoint": "https://sim.spacevanta.test",
+      "mode": "e503",
+      "wallMs": 312,
+      "res": {
+        "state": "degraded_vp5",
+        "reason": "null_or_timeout",
+        "httpMs": 18,
+        "mounted": 0,
+        "poolId": "",
+        "poolName": "",
+        "setCount": 0,
+        "offerCode": "",
+        "offerPercent": 0,
+        "results": []
+      },
+      "states": [
+        "fetching",
+        "degraded_vp5"
+      ],
+      "bayMinY": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "svCoreHasModelsBase": false,
+      "posterShown": true,
+      "textHasUndefined": false,
+      "textHasDanglingDots": false,
+      "whiteScreen": false,
+      "pageErrors": [],
+      "corsOrNetConsole": 1,
+      "network": [
+        {
+          "url": "http://127.0.0.1:37127/u-runs/ag/bundle/R1/D9/bundleWorkerBayFeed.mjs",
+          "status": 200,
+          "ms": 22.3
+        },
+        {
+          "url": "http://127.0.0.1:37127/u-runs/ag/bundle/R1/D3/bayAutoMountAdapter.mjs",
+          "status": 200,
+          "ms": 21.4
+        }
+      ]
+    },
+    {
+      "scenario": "E_malformed_200_html",
+      "endpoint": "https://sim.spacevanta.test",
+      "mode": "html",
+      "wallMs": 296,
+      "res": {
+        "state": "degraded_vp5",
+        "reason": "null_or_timeout",
+        "httpMs": 18,
+        "mounted": 0,
+        "poolId": "",
+        "poolName": "",
+        "setCount": 0,
+        "offerCode": "",
+        "offerPercent": 0,
+        "results": []
+      },
+      "states": [
+        "fetching",
+        "degraded_vp5"
+      ],
+      "bayMinY": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "svCoreHasModelsBase": false,
+      "posterShown": true,
+      "textHasUndefined": false,
+      "textHasDanglingDots": false,
+      "whiteScreen": false,
+      "pageErrors": [],
+      "corsOrNetConsole": 0,
+      "network": [
+        {
+          "url": "http://127.0.0.1:37127/u-runs/ag/bundle/R1/D3/bayAutoMountAdapter.mjs",
+          "status": 200,
+          "ms": 25
+        },
+        {
+          "url": "http://127.0.0.1:37127/u-runs/ag/bundle/R1/D9/bundleWorkerBayFeed.mjs",
+          "status": 200,
+          "ms": 25.4
+        },
+        {
+          "url": "https://sim.spacevanta.test/bundle/pool?count=6",
+          "status": 200,
+          "ms": 11.3
+        }
+      ]
+    },
+    {
+      "scenario": "F_endpoint_unset",
+      "endpoint": "",
+      "mode": "direct",
+      "wallMs": 316,
+      "res": {
+        "state": "degraded_vp5",
+        "reason": "null_or_timeout",
+        "httpMs": 0,
+        "mounted": 0,
+        "poolId": "",
+        "poolName": "",
+        "setCount": 0,
+        "offerCode": "",
+        "offerPercent": 0,
+        "results": []
+      },
+      "states": [
+        "fetching",
+        "degraded_vp5"
+      ],
+      "bayMinY": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "svCoreHasModelsBase": false,
+      "posterShown": true,
+      "textHasUndefined": false,
+      "textHasDanglingDots": false,
+      "whiteScreen": false,
+      "pageErrors": [],
+      "corsOrNetConsole": 0,
+      "network": [
+        {
+          "url": "http://127.0.0.1:37127/u-runs/ag/bundle/R1/D3/bayAutoMountAdapter.mjs",
+          "status": 200,
+          "ms": 21.5
+        },
+        {
+          "url": "http://127.0.0.1:37127/u-runs/ag/bundle/R1/D9/bundleWorkerBayFeed.mjs",
+          "status": 200,
+          "ms": 21.7
+        }
+      ]
+    }
+  ],
+  "endpoints_used": {
+    "_说明": "已对齐主干 contracts/ENDPOINTS.md（v3.5）与 workers/bundle/src/index.js（BUNDLE-WORKER-010K）的真实公共路由（无 /api 前缀）。主题配置由 web/theme.config.json -> [data-sv-dna] data-endpoint-bundle -> SpaceVanta.config.endpoints.bundle 注入。",
+    "status": "ALIGNED_WITH_CONTRACTS_ENDPOINTS_V3_5",
+    "source": "contracts/ENDPOINTS.md (v3.5) + workers/bundle/src/index.js (BUNDLE-WORKER-010K)",
+    "worker_link_id": "bundle",
+    "base": "https://space-vanta-bundle.huzetao.workers.dev",
+    "theme_setting": "sv_endpoint_bundle -> [data-sv-dna] data-endpoint-bundle -> SpaceVanta.config.endpoints.bundle",
+    "keys": {
+      "bundle.pool": {
+        "method": "GET",
+        "path": "bundle/pool",
+        "query": [
+          "count"
+        ],
+        "note": "全部有效套装与商品（带 variantId/available/options/unlock），缓存 60s"
+      },
+      "bundle.offer": {
+        "method": "GET",
+        "path": "bundle/offer",
+        "query": [
+          "count",
+          "collection"
+        ],
+        "note": "当前周期档位与折扣码"
+      },
+      "bundle.featured": {
+        "method": "GET",
+        "path": "bundle/featured",
+        "query": [],
+        "note": "今日推荐套装"
+      },
+      "bundle.set": {
+        "method": "GET",
+        "path": "bundle/set",
+        "query": [
+          "collection",
+          "handle",
+          "count"
+        ],
+        "note": "单个 bundle 集合商品"
+      },
+      "bundle.scene": {
+        "method": "GET",
+        "path": "scene/items",
+        "query": [
+          "collection"
+        ],
+        "note": "Shoppable Scene 商品"
+      },
+      "bundle.evaluate": {
+        "method": "POST",
+        "path": "bundle/evaluate",
+        "note": "D9 只读实测不调用（POST）"
+      },
+      "bundle.signal": {
+        "method": "POST",
+        "path": "bundle/signal",
+        "note": "D9 只读实测不调用（POST）"
+      }
+    }
+  },
+  "glb_catalog_discovered": [
+    "products/SV_MP_SKU_01/SV_MP_SKU_01_v01.glb",
+    "products/SV_MP_SKU_02/SV_MP_SKU_02_v01.glb",
+    "products/SV_MP_SKU_03/SV_MP_SKU_03_v01.glb",
+    "products/SV_MP_SKU_04/SV_MP_SKU_04_v01.glb",
+    "products/SV_MP_SKU_05/SV_MP_SKU_05_v01.glb",
+    "products/SV_MP_SKU_06/SV_MP_SKU_06_v01.glb",
+    "products/SV_MP_SKU_07/SV_MP_SKU_07_v01.glb",
+    "products/SV_MP_SKU_08/SV_MP_SKU_08_v01.glb",
+    "products/SV_MP_SKU_09/SV_MP_SKU_09_v01.glb"
+  ]
+}

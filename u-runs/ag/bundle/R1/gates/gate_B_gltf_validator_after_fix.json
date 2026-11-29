@@ -1,0 +1,557 @@
+{
+  "summary": {
+    "validator": "gltf-validator 2.0.0-dev.3.10",
+    "files": 39,
+    "errors": 0,
+    "warnings": 0,
+    "pass": true
+  },
+  "results": [
+    {
+      "file": "u-runs/ag/bundle/R1/D1/Bundle_MOTHER_D1.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 0,
+        "drawCalls": 0,
+        "tris": 0,
+        "generator": "SpaceVanta-U1-R1-D1-Bundle_MOTHER"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/D6/D6_Child_Tray_hybrid.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 8,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 36,
+        "drawCalls": 72,
+        "tris": 1216,
+        "generator": "SpaceVanta-U1-R1-D6-Hybrid"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/D6/D6_Child_Tray_hybrid_lod1.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 8,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 36,
+        "drawCalls": 72,
+        "tris": 1072,
+        "generator": "SpaceVanta-U1-R1-D6-Hybrid"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/D6/D6_Child_Tray_hybrid_lod2.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 8,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 36,
+        "drawCalls": 72,
+        "tris": 1072,
+        "generator": "SpaceVanta-U1-R1-D6-Hybrid"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/D8/D8_Child_Tray_merged.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 18,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 12,
+        "drawCalls": 27,
+        "tris": 1560,
+        "generator": "SpaceVanta-U1-R1-D8-MaterialMerged"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/D8/D8_Child_Tray_merged_lod1.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 18,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 12,
+        "drawCalls": 27,
+        "tris": 1368,
+        "generator": "SpaceVanta-U1-R1-D8-MaterialMerged"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/D8/D8_Child_Tray_merged_lod2.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 18,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 12,
+        "drawCalls": 27,
+        "tris": 1368,
+        "generator": "SpaceVanta-U1-R1-D8-MaterialMerged"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/_trial/D3/SV_MP_EXT_CHOC_BAR_WIDE_v01.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 2,
+        "drawCalls": 2,
+        "tris": 24,
+        "generator": "SpaceVanta-U1-R1-D3-ExtChoc"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/_trial/D3/SV_MP_EXT_COFFEE_MUG_v01.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 2,
+        "drawCalls": 2,
+        "tris": 320,
+        "generator": "SpaceVanta-U1-R1-D3-ExtMug"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/staged/assets/3d/ecosystem/ag/Child_Tray/lod0/Child_Tray.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 2,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 59,
+        "drawCalls": 91,
+        "tris": 1716,
+        "generator": "SpaceVanta-Homologous-Builder-L5@v02"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/staged/assets/3d/ecosystem/ag/Child_Tray/lod1/Child_Tray_lod1.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 2,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 59,
+        "drawCalls": 91,
+        "tris": 1320,
+        "generator": "SpaceVanta-Homologous-Builder-L5@v02"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/staged/assets/3d/ecosystem/ag/Child_Tray/lod2/Child_Tray_lod2.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 2,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 59,
+        "drawCalls": 91,
+        "tris": 1200,
+        "generator": "SpaceVanta-Homologous-Builder-L5@v02"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/staged/assets/3d/products/SV_MP_SKU_01/SV_MP_SKU_01_v01.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 3,
+        "drawCalls": 3,
+        "tris": 36,
+        "generator": "SpaceVanta-Homologous-Builder-L5@v02"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/staged/assets/3d/products/SV_MP_SKU_01/SV_MP_SKU_01_v01_lod1.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 3,
+        "drawCalls": 3,
+        "tris": 36,
+        "generator": "SpaceVanta-Homologous-Builder-L5@v02"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/staged/assets/3d/products/SV_MP_SKU_01/SV_MP_SKU_01_v01_lod2.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 3,
+        "drawCalls": 3,
+        "tris": 36,
+        "generator": "SpaceVanta-Homologous-Builder-L5@v02"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/staged/assets/3d/products/SV_MP_SKU_02/SV_MP_SKU_02_v01.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 3,
+        "drawCalls": 3,
+        "tris": 152,
+        "generator": "SpaceVanta-Homologous-Builder-L5@v02"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/staged/assets/3d/products/SV_MP_SKU_02/SV_MP_SKU_02_v01_lod1.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 3,
+        "drawCalls": 3,
+        "tris": 44,
+        "generator": "SpaceVanta-Homologous-Builder-L5@v02"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/staged/assets/3d/products/SV_MP_SKU_02/SV_MP_SKU_02_v01_lod2.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 3,
+        "drawCalls": 3,
+        "tris": 44,
+        "generator": "SpaceVanta-Homologous-Builder-L5@v02"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/staged/assets/3d/products/SV_MP_SKU_03/SV_MP_SKU_03_v01.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 3,
+        "drawCalls": 3,
+        "tris": 36,
+        "generator": "SpaceVanta-Homologous-Builder-L5@v02"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/staged/assets/3d/products/SV_MP_SKU_03/SV_MP_SKU_03_v01_lod1.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 3,
+        "drawCalls": 3,
+        "tris": 36,
+        "generator": "SpaceVanta-Homologous-Builder-L5@v02"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/staged/assets/3d/products/SV_MP_SKU_03/SV_MP_SKU_03_v01_lod2.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 3,
+        "drawCalls": 3,
+        "tris": 36,
+        "generator": "SpaceVanta-Homologous-Builder-L5@v02"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/staged/assets/3d/products/SV_MP_SKU_04/SV_MP_SKU_04_v01.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 3,
+        "drawCalls": 3,
+        "tris": 336,
+        "generator": "SpaceVanta-Homologous-Builder-L5@v02"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/staged/assets/3d/products/SV_MP_SKU_04/SV_MP_SKU_04_v01_lod1.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 3,
+        "drawCalls": 3,
+        "tris": 192,
+        "generator": "SpaceVanta-Homologous-Builder-L5@v02"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/staged/assets/3d/products/SV_MP_SKU_04/SV_MP_SKU_04_v01_lod2.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 3,
+        "drawCalls": 3,
+        "tris": 120,
+        "generator": "SpaceVanta-Homologous-Builder-L5@v02"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/staged/assets/3d/products/SV_MP_SKU_05/SV_MP_SKU_05_v01.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 3,
+        "drawCalls": 3,
+        "tris": 236,
+        "generator": "SpaceVanta-Homologous-Builder-L5@v02"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/staged/assets/3d/products/SV_MP_SKU_05/SV_MP_SKU_05_v01_lod1.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 3,
+        "drawCalls": 3,
+        "tris": 140,
+        "generator": "SpaceVanta-Homologous-Builder-L5@v02"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/staged/assets/3d/products/SV_MP_SKU_05/SV_MP_SKU_05_v01_lod2.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 3,
+        "drawCalls": 3,
+        "tris": 92,
+        "generator": "SpaceVanta-Homologous-Builder-L5@v02"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/staged/assets/3d/products/SV_MP_SKU_06/SV_MP_SKU_06_v01.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 3,
+        "drawCalls": 3,
+        "tris": 36,
+        "generator": "SpaceVanta-Homologous-Builder-L5@v02"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/staged/assets/3d/products/SV_MP_SKU_06/SV_MP_SKU_06_v01_lod1.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 3,
+        "drawCalls": 3,
+        "tris": 36,
+        "generator": "SpaceVanta-Homologous-Builder-L5@v02"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/staged/assets/3d/products/SV_MP_SKU_06/SV_MP_SKU_06_v01_lod2.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 3,
+        "drawCalls": 3,
+        "tris": 36,
+        "generator": "SpaceVanta-Homologous-Builder-L5@v02"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/staged/assets/3d/products/SV_MP_SKU_07/SV_MP_SKU_07_v01.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 3,
+        "drawCalls": 3,
+        "tris": 336,
+        "generator": "SpaceVanta-Homologous-Builder-L5@v02"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/staged/assets/3d/products/SV_MP_SKU_07/SV_MP_SKU_07_v01_lod1.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 3,
+        "drawCalls": 3,
+        "tris": 192,
+        "generator": "SpaceVanta-Homologous-Builder-L5@v02"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/staged/assets/3d/products/SV_MP_SKU_07/SV_MP_SKU_07_v01_lod2.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 3,
+        "drawCalls": 3,
+        "tris": 120,
+        "generator": "SpaceVanta-Homologous-Builder-L5@v02"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/staged/assets/3d/products/SV_MP_SKU_08/SV_MP_SKU_08_v01.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 3,
+        "drawCalls": 3,
+        "tris": 36,
+        "generator": "SpaceVanta-Homologous-Builder-L5@v02"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/staged/assets/3d/products/SV_MP_SKU_08/SV_MP_SKU_08_v01_lod1.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 3,
+        "drawCalls": 3,
+        "tris": 36,
+        "generator": "SpaceVanta-Homologous-Builder-L5@v02"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/staged/assets/3d/products/SV_MP_SKU_08/SV_MP_SKU_08_v01_lod2.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 3,
+        "drawCalls": 3,
+        "tris": 36,
+        "generator": "SpaceVanta-Homologous-Builder-L5@v02"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/staged/assets/3d/products/SV_MP_SKU_09/SV_MP_SKU_09_v01.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 3,
+        "drawCalls": 4,
+        "tris": 148,
+        "generator": "SpaceVanta-Homologous-Builder-L5@v02"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/staged/assets/3d/products/SV_MP_SKU_09/SV_MP_SKU_09_v01_lod1.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 3,
+        "drawCalls": 4,
+        "tris": 100,
+        "generator": "SpaceVanta-Homologous-Builder-L5@v02"
+      }
+    },
+    {
+      "file": "u-runs/ag/bundle/R1/staged/assets/3d/products/SV_MP_SKU_09/SV_MP_SKU_09_v01_lod2.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 3,
+        "drawCalls": 4,
+        "tris": 76,
+        "generator": "SpaceVanta-Homologous-Builder-L5@v02"
+      }
+    }
+  ]
+}

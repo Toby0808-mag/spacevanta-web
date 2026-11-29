@@ -1,0 +1,18 @@
+{
+  "_说明": "主干模型登记（D3 全量补齐；沙箱暂存版，L4 PASS 后由 ag/ 分支落盘到 assets/3d/ecosystem/ag/Bundle_MOTHER/）",
+  "protocol": "docs/protocols/12_模型资产与全局驱动层协议_v1.0.md §1",
+  "models_base": "https://assets.spacevanta.com/",
+  "models": [
+    {
+      "file": "Bundle_MOTHER.glb",
+      "id": "Bundle_MOTHER",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "m/bundle/Bundle_MOTHER.glb",
+      "sha256": "e69ccea493b838dd5c5a1f607a706237606fe96f80c15c7f9a1f5dda8ea85cc7",
+      "bytes": 428,
+      "in_repo": true,
+      "status": "IN_MAIN_REGISTERED"
+    }
+  ]
+}
