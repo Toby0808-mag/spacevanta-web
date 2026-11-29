@@ -9,6 +9,11 @@ LINK|promotion|worker|https://space-vanta-promotion.huzetao.workers.dev|LINKED|-
 LINK|mto-model|worker|-|DEFERRED|mto-model|未开放
 LINK|catalog|worker|-|DEFERRED|catalog|未开放
 LINK|models-base|model|https://assets.spacevanta.com/m/bundle|LINKED|-|R2 sv-models 自定义域；主题设置 sv_models_base
+LINK|footer-wk-shipping|worker|shipping-intelligence|LINKED|-|市场配送规则与政策上下文（默认 hk，3s 超时静默降级）
+LINK|footer-wk-mto-status|worker|mto-status|LINKED|-|MTO Request Status 入口服务对接
+LINK|footer-wk-season|worker|market-festival|LINKED|-|可选顶边 1px 细线同步与 ?sv_season=off 熔断
+LINK|footer-pg-routes|page|route.* (20条站内导航路由)|DEFERRED|def-site-routes-01|待全站独立页完工后统一做全局链接配置
+
 LINK|hcs-wk-shipping|worker|shipping-intelligence|DEFERRED|def-hcs-workers-01|延至首页全模版跑完后统一连接（默认市场 hk，3s 超时静默）
 LINK|hcs-wk-bundle|worker|bundle|DEFERRED|def-hcs-workers-01|延至首页全模版跑完后统一连接（独立指派池）
 LINK|hcs-wk-mto-status|worker|mto-status|DEFERRED|def-hcs-workers-01|延至首页全模版跑完后统一连接（首页批准前零价格）

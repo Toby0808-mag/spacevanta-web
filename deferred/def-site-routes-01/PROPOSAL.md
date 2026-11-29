@@ -1,8 +1,11 @@
-# DEFERRED：def-site-routes-01（全站统一路由映射）
+# DEFERRED Proposal: def-site-routes-01
 
-- **状态**：未开放（`DEFERRED`），已登记于 `links/LINKS.md`。批准前只登记与提案，不在本专项区施工。
-- **关联模块**：`sv-dna-global-kit`（`L5@v01`）
-- **原因**：全站多市场与业务页的最终固定路由表尚未完成统一锁定。
-- **开放前降级与承接路径**：
-  - `sv-dna-global-kit` 仅提供只读通用控件（`A1..A5`、`RootModalPortal`、`TrustStrip`、`Fallback`），不硬编码未开放的站内路由，不触发未授权重定向；
-  - 待全站路由表由用户最终确认开放后，再统一切换为 `LINKED`。
+- **Link ID:** `footer-pg-routes` (`page` · 20 internal storefront navigation routes)
+- **Module:** `global-footer` (`L5@v01` · `NO_VARIANT`)
+- **Status:** `DEFERRED` (awaiting full-site standalone page completion & unified route binding)
+
+## Reason
+Per `L5_global-footer_v01_手册.md` §1 (AMBER-01), all 20 navigation links (`route.cat_01`..`route.customer_care`) are parameterized via `data-route-key` and Theme Section URL settings, with zero hardcoded `/pages/` literal strings.
+
+## Next Step
+Once all standalone storefront pages are live in Shopline, bind all 20 `route.*` keys in Theme Global Config in one unified pass and flip status from `DEFERRED` to `LINKED`.
