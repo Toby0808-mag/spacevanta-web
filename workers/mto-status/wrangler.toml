@@ -1,0 +1,17 @@
+name = "space-vanta-mto-status"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+DEFAULT_MARKET = "en-us"
+SETTLEMENT_CURRENCY = "HKD"
+MAX_REVISIONS_DEFAULT = "1"
+QUOTE_TTL_HOURS = "72"
+
+# D1 relational source of truth for MTO request status, revision count, and quote TTL.
+# Strictly adheres to KV Five Bans (no price, inventory, shipping, idempotency, or order truth in KV).
+# Any non-default Cloudflare/KV/binding operation requires requests/CFOPS/<id>.request.md approval.
+[[d1_databases]]
+binding = "MTO_DB"
+database_name = "space-vanta-mto-status"
+database_id = "REPLACE_WITH_PROVISIONED_D1_ID"
