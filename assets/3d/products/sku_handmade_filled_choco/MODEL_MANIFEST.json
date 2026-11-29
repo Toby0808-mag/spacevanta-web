@@ -1,0 +1,63 @@
+{
+  "schema": "spacevanta.model_manifest.v1",
+  "protocol": "12_v1.0",
+  "l5_version": "L5@v02",
+  "sku": "sku_handmade_filled_choco",
+  "asset_id": "prod_scene_choco_v01",
+  "owner": "ag",
+  "r_target": "weak_r3",
+  "store": "R2",
+  "bucket": "sv-models",
+  "cdn_base": "https://assets.spacevanta.com",
+  "poster": "poster1600.png",
+  "poster_bytes": 86516,
+  "poster_sha256": "f04aee0b21057bad2fc07dfb0f204e41b1211eef7ac7b3f07d785dcf95db249d",
+  "poster_alt": "SpaceVanta Handmade Filled Chocolate 16-piece artisan coffret preview",
+  "models": [
+    {
+      "file": "prod_scene_choco_v01.glb",
+      "id": "prod_scene_choco_v01",
+      "r_tier": "r3",
+      "store": "R2",
+      "bucket": "sv-models",
+      "key": "m/scene-products/prod_scene_choco_v01.glb",
+      "sha256": "620c227269b93b85e45a92e2b558d6c4560abbcb29d95a447e40a9c661ea86de",
+      "bytes": 1444492,
+      "in_repo": true,
+      "l5_budget_bytes": 7340032,
+      "triangles": 24896,
+      "hotspot_count": 24,
+      "r3_stage_aura_present": true
+    },
+    {
+      "file": "prod_scene_choco_v01_lod1.glb",
+      "id": "prod_scene_choco_v01_lod1",
+      "r_tier": "r2",
+      "store": "R2",
+      "bucket": "sv-models",
+      "key": "m/scene-products/prod_scene_choco_v01_lod1.glb",
+      "sha256": "78ecaabb0077d0c5663114253b555bab0ed2b02da5842ca819af4c7312f40487",
+      "bytes": 281856,
+      "in_repo": true,
+      "l5_budget_bytes": 2306867,
+      "triangles": 15720,
+      "hotspot_count": 24,
+      "r3_stage_aura_present": true
+    },
+    {
+      "file": "prod_scene_choco_v01_lod2.glb",
+      "id": "prod_scene_choco_v01_lod2",
+      "r_tier": "r1",
+      "store": "R2",
+      "bucket": "sv-models",
+      "key": "m/scene-products/prod_scene_choco_v01_lod2.glb",
+      "sha256": "65732aa3f534ebb1b9548dc93463e425a42fad5ee4e9473b0811066a53c41290",
+      "bytes": 92268,
+      "in_repo": true,
+      "l5_budget_bytes": 358400,
+      "triangles": 6452,
+      "hotspot_count": 24,
+      "r3_stage_aura_present": false
+    }
+  ]
+}

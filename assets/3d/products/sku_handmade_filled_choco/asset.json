@@ -1,0 +1,422 @@
+{
+  "id": "prod_scene_choco_v01",
+  "sku": "sku_handmade_filled_choco",
+  "name": "Handmade Filled Chocolate",
+  "brand": "SpaceVanta",
+  "owner": "ag",
+  "l5Version": "L5@v02",
+  "protocolVersion": "v3.0",
+  "rTarget": "weak_r3",
+  "dimensionsMeters": {
+    "coffretClosed": [
+      0.1704,
+      0.0352,
+      0.1704
+    ],
+    "plinthFootprint": [
+      0.212,
+      0.006,
+      0.212
+    ],
+    "lod0BboxMin": [
+      -0.134,
+      0,
+      -0.134
+    ],
+    "lod0BboxMax": [
+      0.134,
+      0.0412,
+      0.134
+    ],
+    "lod2BboxMin": [
+      -0.086,
+      0,
+      -0.086
+    ],
+    "lod2BboxMax": [
+      0.086,
+      0.0352,
+      0.086
+    ]
+  },
+  "bundleChildTrayCompatible": true,
+  "lod2R3StageAuraPresent": false,
+  "hotspotMin": 16,
+  "hotspotCount": 24,
+  "hotspots": [
+    {
+      "id": "HS_CHOC_01",
+      "worldPos": [
+        0,
+        0.0422,
+        0
+      ],
+      "extras": {
+        "name": "HS_CHOC_01",
+        "group": "1",
+        "title": "Minimalist Cotton-White Debossed Lid",
+        "zh": "暖棉纸盒盖压纹"
+      }
+    },
+    {
+      "id": "HS_CHOC_02",
+      "worldPos": [
+        0,
+        0.0247,
+        0.0872
+      ],
+      "extras": {
+        "name": "HS_CHOC_02",
+        "group": "1",
+        "title": "Champagne Gold Parting Seam (C1 Open)",
+        "zh": "礼盒腰封/开合接缝",
+        "clip": "clip_choco_lid_open"
+      }
+    },
+    {
+      "id": "HS_CHOC_03",
+      "worldPos": [
+        0,
+        0.0321,
+        0
+      ],
+      "extras": {
+        "name": "HS_CHOC_03",
+        "group": "1",
+        "title": "4x4 Brushed Gold Anti-Shock Grid & Fluted Cups",
+        "zh": "内衬防震隔格结构"
+      }
+    },
+    {
+      "id": "HS_CHOC_04",
+      "worldPos": [
+        0,
+        0.008,
+        0.084
+      ],
+      "extras": {
+        "name": "HS_CHOC_04",
+        "group": "1",
+        "title": "Artisan Origin & Tasting Card Base",
+        "zh": "盒底成分与品鉴卡位"
+      }
+    },
+    {
+      "id": "HS_CHOC_05",
+      "worldPos": [
+        0.0195,
+        0.0326,
+        -0.0585
+      ],
+      "extras": {
+        "name": "HS_CHOC_05",
+        "group": "2",
+        "title": "Dark Chocolate Hazelnut"
+      }
+    },
+    {
+      "id": "HS_CHOC_06",
+      "worldPos": [
+        -0.0585,
+        0.0326,
+        -0.0195
+      ],
+      "extras": {
+        "name": "HS_CHOC_06",
+        "group": "2",
+        "title": "Dark Cocoa Sculpted Heart"
+      }
+    },
+    {
+      "id": "HS_CHOC_07",
+      "worldPos": [
+        -0.0195,
+        0.0326,
+        -0.0195
+      ],
+      "extras": {
+        "name": "HS_CHOC_07",
+        "group": "2",
+        "title": "Cafe Latte Praline"
+      }
+    },
+    {
+      "id": "HS_CHOC_08",
+      "worldPos": [
+        -0.0195,
+        0.0326,
+        0.0195
+      ],
+      "extras": {
+        "name": "HS_CHOC_08",
+        "group": "2",
+        "title": "Dark Espresso Swirl Dome"
+      }
+    },
+    {
+      "id": "HS_CHOC_09",
+      "worldPos": [
+        -0.0195,
+        0.0326,
+        -0.0585
+      ],
+      "extras": {
+        "name": "HS_CHOC_09",
+        "group": "3",
+        "title": "Honey Nut Ganache"
+      }
+    },
+    {
+      "id": "HS_CHOC_10",
+      "worldPos": [
+        0.0585,
+        0.0326,
+        -0.0195
+      ],
+      "extras": {
+        "name": "HS_CHOC_10",
+        "group": "3",
+        "title": "Raspberry Dark Ganache"
+      }
+    },
+    {
+      "id": "HS_CHOC_11",
+      "worldPos": [
+        -0.0585,
+        0.0326,
+        0.0195
+      ],
+      "extras": {
+        "name": "HS_CHOC_11",
+        "group": "3",
+        "title": "Lime Coconut Crunch"
+      }
+    },
+    {
+      "id": "HS_CHOC_12",
+      "worldPos": [
+        0.0195,
+        0.0326,
+        0.0195
+      ],
+      "extras": {
+        "name": "HS_CHOC_12",
+        "group": "3",
+        "title": "Hazelnut Praline Rose (3-Layer Cutaway)"
+      }
+    },
+    {
+      "id": "HS_CHOC_13",
+      "worldPos": [
+        0.0195,
+        0.0326,
+        -0.0585
+      ],
+      "extras": {
+        "name": "HS_CHOC_13",
+        "group": "4",
+        "title": "Hand-Tempered Belgian Cocoa Butter Satin",
+        "zh": "手工调温缎面光泽特写"
+      }
+    },
+    {
+      "id": "HS_CHOC_14",
+      "worldPos": [
+        -0.0195,
+        0.0326,
+        0.0585
+      ],
+      "extras": {
+        "name": "HS_CHOC_14",
+        "group": "4",
+        "title": "Sculpted 3D Rose & Drizzle Top Garnish",
+        "zh": "顶面手工饰纹"
+      }
+    },
+    {
+      "id": "HS_CHOC_15",
+      "worldPos": [
+        0.0195,
+        0.0246,
+        0.0255
+      ],
+      "extras": {
+        "name": "HS_CHOC_15",
+        "group": "4",
+        "title": "3-Layer Molten Ganache & Roasted Nut Cutaway",
+        "zh": "双层流心/脆层剖面结构",
+        "clip": "clip_choco_cutaway"
+      }
+    },
+    {
+      "id": "HS_CHOC_16",
+      "worldPos": [
+        0.0195,
+        0.0326,
+        0.0585
+      ],
+      "extras": {
+        "name": "HS_CHOC_16",
+        "group": "4",
+        "title": "50% Reduced Sugar Pure Cocoa Butter Craft",
+        "zh": "独立克重与保鲜工艺标识"
+      }
+    },
+    {
+      "id": "HS_CHOC_17",
+      "worldPos": [
+        -0.0585,
+        0.0326,
+        -0.0585
+      ],
+      "extras": {
+        "name": "HS_CHOC_17",
+        "group": "2",
+        "title": "Vanilla Gold Leaf Square"
+      }
+    },
+    {
+      "id": "HS_CHOC_18",
+      "worldPos": [
+        0.0585,
+        0.0326,
+        -0.0585
+      ],
+      "extras": {
+        "name": "HS_CHOC_18",
+        "group": "2",
+        "title": "Milk Cocoa Nib Truffle"
+      }
+    },
+    {
+      "id": "HS_CHOC_19",
+      "worldPos": [
+        0.0195,
+        0.0326,
+        -0.0195
+      ],
+      "extras": {
+        "name": "HS_CHOC_19",
+        "group": "2",
+        "title": "White Caramel Swirl Dome"
+      }
+    },
+    {
+      "id": "HS_CHOC_20",
+      "worldPos": [
+        -0.0585,
+        0.0326,
+        0.0585
+      ],
+      "extras": {
+        "name": "HS_CHOC_20",
+        "group": "2",
+        "title": "Dark Chocolate Mixed Nuts Wave"
+      }
+    },
+    {
+      "id": "HS_CHOC_21",
+      "worldPos": [
+        0.0585,
+        0.0326,
+        0.0195
+      ],
+      "extras": {
+        "name": "HS_CHOC_21",
+        "group": "3",
+        "title": "Belgian Rose Medallion"
+      }
+    },
+    {
+      "id": "HS_CHOC_22",
+      "worldPos": [
+        -0.0195,
+        0.0326,
+        0.0585
+      ],
+      "extras": {
+        "name": "HS_CHOC_22",
+        "group": "3",
+        "title": "Milk Chocolate Hazelnut Rose"
+      }
+    },
+    {
+      "id": "HS_CHOC_23",
+      "worldPos": [
+        0.0195,
+        0.0326,
+        0.0585
+      ],
+      "extras": {
+        "name": "HS_CHOC_23",
+        "group": "3",
+        "title": "Oreo Sesame Gold Dark"
+      }
+    },
+    {
+      "id": "HS_CHOC_24",
+      "worldPos": [
+        0.0585,
+        0.0326,
+        0.0585
+      ],
+      "extras": {
+        "name": "HS_CHOC_24",
+        "group": "3",
+        "title": "Ivory Hazelnut Heart"
+      }
+    }
+  ],
+  "animations": [
+    {
+      "name": "clip_choco_lid_open",
+      "tier": "C1",
+      "durationSec": 0.48,
+      "reducedMotion": "0ms snap open"
+    },
+    {
+      "name": "clip_choco_cutaway",
+      "tier": "C1",
+      "durationSec": 0.36,
+      "liftMm": 28,
+      "reducedMotion": "0ms snap 3-layer cutaway"
+    },
+    {
+      "name": "clip_choco_stage_aura",
+      "tier": "Weak C3",
+      "durationSec": 0.75,
+      "reducedMotion": "0ms disabled"
+    }
+  ],
+  "c2IdleTurnAllowed": false,
+  "smartModelEvents": [
+    "sv:scene:choco_story_act_1",
+    "sv:scene:choco_story_act_2",
+    "sv:scene:choco_story_act_3",
+    "sv:scene:choco_story_act_4",
+    "sv:scene:choco_focus_<hs_id>",
+    "sv:scene:choco_cutaway_toggle"
+  ],
+  "weakR3Audit": {
+    "stage_spill_pct": 12.28,
+    "viewport_spill_pct": 7.28,
+    "aura_vp_pixels": 74542,
+    "food_pixels": 47709,
+    "food_bleed_pixels": 0,
+    "pure_black_all_pixels": 0,
+    "pure_black_pct": 0.0,
+    "pure_black_food_pixels": 0,
+    "min_food_luma": 55.96,
+    "mean_food_luma": 131.16,
+    "wc_ratio": 6.42,
+    "wc_params": {
+      "W": 0.97,
+      "C": 0.151,
+      "alpha": 0.06,
+      "beta": 0.0704,
+      "rho": 0.18,
+      "aura_vp": 0.0728
+    },
+    "diff_image": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/62f26909-b862-4181-8b4a-874f299a617d/scratch/renders_choco/choco_08_r3_minus_r1_diff.png"
+  }
+}
