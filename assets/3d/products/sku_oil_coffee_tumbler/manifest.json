@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "1.0",
+  "protocolVersion": "v3.0",
+  "l5Version": "L5@v02",
+  "product": "sku_oil_coffee_tumbler",
+  "assetId": "prod_scene_tumbler_v01",
+  "owner": "ag",
+  "storageCompatibility": [
+    "Cloudflare R2 (sv-models · https://assets.spacevanta.com/m/scene-products/)"
+  ],
+  "kvGuard": "No GLB/texture binaries stored in KV (KV five-prohibitions compliant; zero r2.dev in production)",
+  "primaryGlb": {
+    "file": "prod_scene_tumbler_v01.glb",
+    "dracoCompressed": true,
+    "extensions": [
+      "KHR_draco_mesh_compression",
+      "KHR_materials_clearcoat"
+    ],
+    "textureResolution": "2048x2048",
+    "r3StageAuraPresent": true,
+    "triangles": 88480,
+    "maxTriangles": 95000,
+    "bytes": 6094452,
+    "recommendedMaxBytes": 8388608,
+    "hardMaxBytes": 314572800,
+    "bboxMin": [
+      -0.118,
+      0,
+      -0.118
+    ],
+    "bboxMax": [
+      0.118,
+      0.17719,
+      0.118
+    ],
+    "sha256": "063757cc3e83eebd3cbde453a419f5609abfbaedacb8d97b0358f5485c07c4bb",
+    "animations": [
+      "clip_tumbler_lid_open",
+      "clip_tumbler_relief_pan",
+      "clip_tumbler_idle_turn",
+      "clip_tumbler_r3_reveal"
+    ]
+  },
+  "lod1Glb": {
+    "file": "prod_scene_tumbler_v01_lod1.glb",
+    "dracoCompressed": true,
+    "extensions": [
+      "KHR_draco_mesh_compression",
+      "KHR_materials_clearcoat"
+    ],
+    "textureResolution": "1024x1024",
+    "r3StageAuraPresent": true,
+    "triangles": 26548,
+    "maxTriangles": 35000,
+    "bytes": 941700,
+    "recommendedMaxBytes": 2306867,
+    "hardMaxBytes": 314572800,
+    "bboxMin": [
+      -0.118,
+      0,
+      -0.118
+    ],
+    "bboxMax": [
+      0.118,
+      0.17719,
+      0.118
+    ],
+    "sha256": "afce27b593554ce6f538d9409bcd8785407f86a8dad0928ec445ccaa6170aed0",
+    "animations": [
+      "clip_tumbler_lid_open",
+      "clip_tumbler_relief_pan",
+      "clip_tumbler_idle_turn",
+      "clip_tumbler_r3_reveal"
+    ]
+  },
+  "lod2Glb": {
+    "file": "prod_scene_tumbler_v01_lod2.glb",
+    "dracoCompressed": true,
+    "extensions": [
+      "KHR_draco_mesh_compression",
+      "KHR_materials_clearcoat"
+    ],
+    "textureResolution": "512x512",
+    "r3StageAuraPresent": false,
+    "triangles": 7676,
+    "maxTriangles": 10000,
+    "bytes": 247188,
+    "recommendedMaxBytes": 358400,
+    "hardMaxBytes": 314572800,
+    "bboxMin": [
+      -0.04547,
+      0,
+      -0.0458
+    ],
+    "bboxMax": [
+      0.05979,
+      0.17721,
+      0.0472
+    ],
+    "sha256": "41bfa640c8f2efb9b27a82118ec1b4ffef1523e2c6c42ccca0183ac2605d8b25",
+    "animations": [
+      "clip_tumbler_lid_open",
+      "clip_tumbler_relief_pan",
+      "clip_tumbler_idle_turn",
+      "clip_tumbler_r3_reveal"
+    ]
+  },
+  "coldPoster": {
+    "file": "poster1600.png",
+    "dimensions": "1600x1000",
+    "bytes": 87360,
+    "maxBytes": 92160,
+    "sha256": "cf368d323720eb5aa505b7e3d667cd60d09c1706ede5304eee90684292d74819",
+    "alt": "SpaceVanta Oil Paintings Coffee Tumbler in Blue-Meadow 3D impasto relief with carved calibration scale, brushed gunmetal base ring, and 3-in-1 leakproof sip lid"
+  }
+}
