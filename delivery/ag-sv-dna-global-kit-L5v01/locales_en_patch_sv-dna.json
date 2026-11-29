@@ -1,0 +1,26 @@
+{
+  "theme": {
+    "sv_dna_kit": {
+      "action_in_progress": "Request already in progress. Please wait a moment.",
+      "added_to_bag": "Added to bag.",
+      "add_failed": "Unable to add right now. Please try again.",
+      "select_options": "Select options",
+      "add_to_bag": "Add to Bag",
+      "close": "Close",
+      "payment_hkd": "Pay in HKD via Stripe",
+      "payment_local_stripe": "Pay in {{ currency }} via Stripe (HKD settlement)",
+      "fb1_title": "Live service unavailable",
+      "fb1_desc": "Showing standard storefront information.",
+      "fb2_title": "Partial data omitted",
+      "fb2_desc": "Unconfirmed commercial details are hidden.",
+      "fb3_title": "Preview unavailable",
+      "fb3_desc": "Static product reference remains active.",
+      "fb4_title": "Standard view active",
+      "fb4_desc": "Interactive media has stepped down cleanly.",
+      "fb5_title": "Market defaults active",
+      "fb5_desc": "Using default storefront market settings.",
+      "fb6_title": "Offline mode",
+      "fb6_desc": "Reconnect to refresh live shipping and availability."
+    }
+  }
+}
