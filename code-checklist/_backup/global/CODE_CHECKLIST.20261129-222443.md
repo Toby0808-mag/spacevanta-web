@@ -1,26 +1,25 @@
 # Antigravity 代码清单：全局/驱动层共用代码
 
-PULLED_SHA: d61b1fc07741637eef7d89fd3a9319b7b4b26c10
-UPDATED_AT: 2026-11-29 14:36
-UPDATED_BY: ag/home-catalog-shelf-L5v01
+PULLED_SHA: feaccea420d3328fe96a4dcc3615211c888ca4a5
+UPDATED_AT: 2026-11-29 21:44
+UPDATED_BY: ag/sv-dna-global-kit-L5v01
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
 
 ## 1. 在途施工锁
 <!-- LOCKS -->
 LOCK|ag/hero-bridge-L5v03|web/public/hero-bridge/|8b15969b7f|2026-11-28 22:53|DONE
-LOCK|ag/home-catalog-shelf-L5v01|web/public/sv-catalog-shelf/|d61b1fc077|2026-11-29 06:38|DONE
-LOCK|ag/home-catalog-shelf-L5v01|web/public/sv-cart/|d61b1fc077|2026-11-29 06:38|DONE
-LOCK|ag/home-catalog-shelf-L5v01|web/components/sv-cart/|d61b1fc077|2026-11-29 06:38|DONE
+LOCK|ag/sv-dna-global-kit-L5v01|web/public/sv-dna/|feaccea420|2026-11-29 13:14|DONE
+LOCK|ag/sv-dna-global-kit-L5v01|web/components/|feaccea420|2026-11-29 13:14|DONE
 <!-- /LOCKS -->
 
 ## 2. 文件台账
 <!-- FILES -->
-FILE|contracts/ENDPOINTS.md|822ccd211d5f|d61b1fc|L5@v01|ag
+FILE|contracts/ENDPOINTS.md|e014d7491779|feaccea|L5@v01|ag
 FILE|web/components/sv-agent-slot-g0/sv-agent-slot-g0.css|458a4006b52c|35c7726|L5@v01|ag
 FILE|web/components/sv-agent-slot-g0/sv-agent-slot-g0.html|0b57150ecaad|35c7726|L5@v01|ag
-FILE|web/components/sv-cart/sv-cart-quick-select.html|6506b19dd720|0d86504|L5@v01|ag
-FILE|web/components/sv-dna-body.html|a6756e2a0374|d61b1fc|L5@v01|ag
+FILE|web/components/sv-dna-body.html|9ca3a58c03b9|d2bee31|L5@v01|ag
+FILE|web/components/sv-dna-head.html|7d0f0c299c56|d2bee31|L5@v01|ag
 FILE|web/components/sv-promote-portal/sv-promote-portal.css|110926c1c373|35c7726|L5@v01|ag
 FILE|web/components/sv-promote-portal/sv-promote-portal.js|8cd5f631d5ca|35c7726|L5@v01|ag
 FILE|web/components/sv-root-portal/sv-root-portal.css|f10dd6dcef05|35c7726|L5@v01|ag
@@ -42,8 +41,10 @@ FILE|web/public/sv-bundle/PromoteController.js|8ecc85d4c382|35c7726|L5@v01|ag
 FILE|web/public/sv-bundle/bundle-geometry.js|33d4e40e2b2a|35c7726|L5@v01|ag
 FILE|web/public/sv-bundle/glbMount.js|c9e9f98b651f|35c7726|L5@v01|ag
 FILE|web/public/sv-bundle/motherRig.js|24cb949622db|35c7726|L5@v01|ag
-FILE|web/public/sv-cart/sv-cart.js|76048331c28c|521e5ca|L5@v01|ag
 FILE|web/public/sv-dna/dna.css|8cb6933c49a4|35c7726|L5@v01|ag
+FILE|web/public/sv-dna/dna.primitives.css|3e000bc0ebb7|df11894|L5@v01|ag
+FILE|web/public/sv-dna/dna.runtime.js|0ba1c1e72dda|d2bee31|L5@v01|ag
+FILE|web/public/sv-dna/dna.tokens.css|c026f7b8eca4|d2bee31|L5@v01|ag
 FILE|web/public/sv-dna/sv-core.js|fa4dd04cab53|d61b1fc|L5@v01|ag
 FILE|web/public/sv-header/sv-logo-wordmark.svg|d6dbf130b208|35c7726|L5@v01|ag
 FILE|web/public/sv-header/sv-scene-card-thumb.webp|8e2adc8be8af|35c7726|L5@v01|ag
@@ -57,25 +58,29 @@ FILE|web/public/sv-vendor/three/examples/jsm/utils/SkeletonUtils.js|b1632a703206
 FILE|web/public/sv-vendor/three/package.json|87f2c99a8718|35c7726|L5@v01|ag
 FILE|web/theme.config.json|1419ac9718b8|d61b1fc|L5@v01|ag
 FILE|web/theme.schema.json|b948d12edd07|d61b1fc|L5@v01|ag
-FILE|workers/README.md|849046099421|d61b1fc|L5@v01|ag
-FILE|workers/REGISTRY.md|08f0824cb29f|d61b1fc|L5@v01|ag
-FILE|workers/market-festival/BRIEF.md|f7994d1fd6e8|d61b1fc|L5@v01|ag
-FILE|workers/mto-status/MAINTENANCE.md|dd03329ee996|d61b1fc|L5@v01|ag
+FILE|workers/README.md|bf0b4b12515e|feaccea|L5@v01|ag
+FILE|workers/REGISTRY.md|4f841c06faad|feaccea|L5@v01|ag
+FILE|workers/bundle/src/index.js|c3bbc5cf6f56|feaccea|L5@v01|ag
+FILE|workers/market-festival/BRIEF.md|4cfa24096200|feaccea|L5@v01|ag
+FILE|workers/market-festival/src/index.js|eafb48e6490e|feaccea|L5@v01|ag
+FILE|workers/mto-status/MAINTENANCE.md|74fd9d85e5f1|feaccea|L5@v01|ag
+FILE|workers/mto-status/src/index.js|e3de1a1fd3dc|feaccea|L5@v01|ag
+FILE|workers/promotion/BRIEF.md|18ff8297ed62|feaccea|L5@v01|ag
+FILE|workers/promotion/src/index.js|66bc5e29c89f|feaccea|L5@v01|ag
+FILE|workers/shipping-intelligence/src/index.js|a4cd4208bfde|feaccea|L5@v01|ag
 <!-- /FILES -->
 
 ## 3. 变更记录
 <!-- CHANGES -->
 CHG|2026-11-28 22:57|ag/hero-bridge-L5v03|L5@v03|无文件变动
-CHG|2026-11-29 06:44|ag/home-catalog-shelf-L5v01|L5@v01|A:web/components/sv-cart/sv-cart-quick-select.html A:web/public/sv-cart/sv-cart.js
-CHG|2026-11-29 06:45|ag/home-catalog-shelf-L5v01|L5@v01|A:web/components/sv-cart/sv-cart-quick-select.html A:web/public/sv-cart/sv-cart.js
-CHG|2026-11-29 07:48|ag/home-catalog-shelf-L5v01|L5@v01|A:web/components/sv-cart/sv-cart-quick-select.html A:web/public/sv-cart/sv-cart.js
-CHG|2026-11-29 14:36|ag/home-catalog-shelf-L5v01|L5@v01|M:contracts/ENDPOINTS.md A:web/components/sv-cart/sv-cart-quick-select.html A:web/public/sv-cart/sv-cart.js M:workers/README.md M:workers/REGISTRY.md D:workers/bundle/src/index.js M:workers/market-festival/BRIEF.md D:workers/market-festival/src/index.js M:workers/mto-status/MAINTENANCE.md D:workers/mto-status/src/index.js D:workers/promotion/BRIEF.md D:workers/promotion/src/index.js D:workers/shipping-intelligence/src/index.js
+CHG|2026-11-29 13:20|ag/sv-dna-global-kit-L5v01|L5@v01|M:web/components/sv-dna-body.html
+CHG|2026-11-29 21:44|ag/sv-dna-global-kit-L5v01|L5@v01|M:web/components/sv-dna-body.html A:web/components/sv-dna-head.html A:web/public/sv-dna/dna.primitives.css A:web/public/sv-dna/dna.runtime.js A:web/public/sv-dna/dna.tokens.css
 <!-- /CHANGES -->
 
 ## 4. 拉取记录
 <!-- PULLS -->
 PULL|ag/hero-bridge-L5v03|8b15969b7f|2026-11-28 22:53|无重叠
-PULL|ag/home-catalog-shelf-L5v01|d61b1fc077|2026-11-29 06:38|无重叠
+PULL|ag/sv-dna-global-kit-L5v01|feaccea420|2026-11-29 13:14|重叠2个文件
 <!-- /PULLS -->
 
 ## 5. 依赖其他模板内部组件（DEP|被依赖模板|路径|被依赖方基线SHA|时间）
@@ -84,17 +89,8 @@ PULL|ag/home-catalog-shelf-L5v01|d61b1fc077|2026-11-29 06:38|无重叠
 
 ## 6. 已保留的源实现（SRC|批次|分支|路径|修改前基线SHA|KEPT/HOLD；仅全局/驱动层）
 <!-- SOURCES -->
-SRC|20261129-143624_ag-home-catalog-shelf-L5v01|ag/home-catalog-shelf-L5v01|contracts/ENDPOINTS.md|feaccea420|HOLD
-SRC|20261129-143624_ag-home-catalog-shelf-L5v01|ag/home-catalog-shelf-L5v01|workers/README.md|feaccea420|HOLD
-SRC|20261129-143624_ag-home-catalog-shelf-L5v01|ag/home-catalog-shelf-L5v01|workers/REGISTRY.md|feaccea420|HOLD
-SRC|20261129-143624_ag-home-catalog-shelf-L5v01|ag/home-catalog-shelf-L5v01|workers/bundle/src/index.js|feaccea420|HOLD
-SRC|20261129-143624_ag-home-catalog-shelf-L5v01|ag/home-catalog-shelf-L5v01|workers/market-festival/BRIEF.md|feaccea420|HOLD
-SRC|20261129-143624_ag-home-catalog-shelf-L5v01|ag/home-catalog-shelf-L5v01|workers/market-festival/src/index.js|feaccea420|HOLD
-SRC|20261129-143624_ag-home-catalog-shelf-L5v01|ag/home-catalog-shelf-L5v01|workers/mto-status/MAINTENANCE.md|feaccea420|HOLD
-SRC|20261129-143624_ag-home-catalog-shelf-L5v01|ag/home-catalog-shelf-L5v01|workers/mto-status/src/index.js|feaccea420|HOLD
-SRC|20261129-143624_ag-home-catalog-shelf-L5v01|ag/home-catalog-shelf-L5v01|workers/promotion/BRIEF.md|feaccea420|HOLD
-SRC|20261129-143624_ag-home-catalog-shelf-L5v01|ag/home-catalog-shelf-L5v01|workers/promotion/src/index.js|feaccea420|HOLD
-SRC|20261129-143624_ag-home-catalog-shelf-L5v01|ag/home-catalog-shelf-L5v01|workers/shipping-intelligence/src/index.js|feaccea420|HOLD
+SRC|20261129-132006_ag-sv-dna-global-kit-L5v01|ag/sv-dna-global-kit-L5v01|web/components/sv-dna-body.html|feaccea420|KEPT
+SRC|20261129-214446_ag-sv-dna-global-kit-L5v01|ag/sv-dna-global-kit-L5v01|web/components/sv-dna-body.html|feaccea420|KEPT
 <!-- /SOURCES -->
 
 ## 7. 异常与人工备注
