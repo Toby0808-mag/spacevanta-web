@@ -1,0 +1,18 @@
+{
+  "theme": {
+    "shelf": {
+      "eyebrow": "PANTRY & HOME ESSENTIALS",
+      "headline": "Curated Daily Catalog",
+      "view_all": "Shop All →",
+      "cat_01": "Breakfast & Drinks",
+      "cat_02": "Snacks & Treats",
+      "cat_03": "Home Essentials",
+      "quick_select": "Quick Select",
+      "add_to_bag": "Add to Bag",
+      "added_notice": "Added to bag",
+      "view_full_details": "View Full Product Details →",
+      "empty_title": "Restocking This Category",
+      "empty_copy": "Fresh batches are being prepared. Explore our full catalog in the meantime."
+    }
+  }
+}

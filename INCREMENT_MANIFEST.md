@@ -1,0 +1,16 @@
+# 增量包清单（只含本次改动；未改动的文件不在包内）
+
+BASE: gov/v35
+HEAD: gov/v36
+
+新增 1 / 替换 8 / 删除 0
+
+新增|scripts/global_scan.py|sha256=83f1ca48b61da107326793bfbe6ee6a3908b204eff9418b81856968d7768e294
+替换|.agent/rules/ownership.md|sha256=83017fc6ce98cd331bd1db915716cf6750be5ebf8254ad52c0e042d5bf00c8eb
+替换|.cursor/rules/learning-and-delivery.mdc|sha256=6542e303f5429616e107a7db65df2ed959b8fc4d695fa3296cae6252cf6d1348
+替换|docs/protocols/04_Antigravity工程施工协议_v3.0.md|sha256=53cfbdf2d7cb8fbfd92239a01b6ed1b5226e10ab3310bf9e93257750c5eb315a
+替换|docs/protocols/05_Cursor辅助接管协议_v3.0.md|sha256=078f28fe4eeed660ba6a5c01cc5d0ea738306579b99bd4212a9d44cdcbf5c22e
+替换|docs/protocols/13_路径配置协议_v1.0.md|sha256=cd6fb254cbb23ec175d6e06ce8013f2ae499e2134afa21dba5225b0236c2d355
+替换|docs/protocols/14_Worker开发与维护协议_v1.0.md|sha256=f50486f970ad4f2e67c3655b3b8b6db6fd40b1b6ecada12f25cb6e31398a45a7
+替换|scripts/check_gates.sh|sha256=7a28c3476ef467edc274c2b075f2236232c611cdab62bc162cb104299021e09b
+替换|workers/REGISTRY.md|sha256=57ab5428a8c22d45382193473dfc3d1dc88d569cd9ce9fa962d0e916ad0c1e56

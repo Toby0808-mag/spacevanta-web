@@ -20,3 +20,4 @@ Cursor 只能写 `SCOPE:` 前缀内的路径；CI 以 base 上的 TRACK 为准�
 - 归还：Antigravity 把 TRACK 改为 `STATUS: RETURNED`，接管结束。
 - 同样遵守 09 的记录义务与 Checkout 禁区。
 - 迭代自动跑用 `cu-u/*`，权限同 `ag-u/*`（沙箱）。
+- 接管施工同样遵守 04 §2A：开工前先扫全局资源与驱动层，禁止第二套，私有资源不进全局，写 `GLOBAL_SCAN.md`。
