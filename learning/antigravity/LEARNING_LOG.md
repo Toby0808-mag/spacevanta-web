@@ -54,6 +54,7 @@ TRY|T0015|2026-11-29 02:31|ag-u/bundle-U1|PARTIAL|d9,links,worker|D9 bundle Work
 TRY|T0016|2026-11-29 02:31|ag-u/bundle-U1|PASS|brand-terms,market|D1 巡检 BRAND_TERMS translate=no 与默认市场 us|默认市场 PASS 7 处未保护品牌词中 5 处静态位已出补丁 剩 hero-bridge 2 处属设置默认值需 L5 裁定 Sline 注释需先剥离再计数|-
 TRY|T0017|2026-11-29 02:31|ag-u/bundle-U1|PASS|manifest,model-gate|每目录 MODEL_MANIFEST.json + model_gate.py|镜像临时仓 40 GLB model_gate OK 生产清单写入 staged 不碰 assets/3d|-
 TRY|T0018|2026-11-29 02:31|ag-u/bundle-U1|PASS|glb,r2|D4 R2 sv-models 实测|31 键仅 1 键 200 且为旧版 lod0 Child_Tray 其余 404 ACAO 仅 spacevanta.com r2.dev 0 命中 需用户按清单上传|-
+TRY|T0030|2026-11-29 23:10|ag-u/bundle-U1|PASS|d9,endpoints,sv-core,worker|对齐 contracts/ENDPOINTS.md v3.5 重跑 D9 真实路由与真实数据挂载|4条GET路由全200 pool p50 1007ms offer p50 38ms 3组实时套装x6格18商品全部live_6_of_6 min.y=0 降级5场景全静默 发现新版sv-core.js未暴露SV.config.modelsBase且Worker商品项暂不含glb字段|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）
@@ -72,4 +73,5 @@ SUCC|T0014|2026-11-29 02:31|degrade,gltfloader,usegltf|超时计时器只覆盖�
 SUCC|T0016|2026-11-29 02:31|brand-terms,market|品牌词审计须剥离模板注释并只计渲染输出
 SUCC|T0017|2026-11-29 02:31|manifest,model-gate|ag-u 不可写 assets/3d 时用镜像临时仓跑原版闸
 SUCC|T0018|2026-11-29 02:31|glb,r2|上线前用 d4_r2_live 比对 R2 对象 sha 与主干
+SUCC|T0030|2026-11-29 23:10|d9,endpoints,sv-core,worker|调用sv-core时对modelsBase做dataset回读并在Worker补glb字段前由MODEL_MANIFEST动态映射
 <!-- /SUCCESS -->

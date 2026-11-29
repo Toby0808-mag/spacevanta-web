@@ -34,15 +34,21 @@
 - 已知限制：D6、D8 的 lod1 和 lod2 是同一文件（sha 相同，1,368 tris），没有单独做 LOD2 减面。如实记录，留作后续追加项。
 - 证据：`u-runs/ag/bundle/R1/gates/gate_C_dual_engine.json`。
 
-## 4. D9 · worker-bundle 实机连通与 3 s 静默降级
-- Worker：`https://space-vanta-bundle.huzetao.workers.dev`，`GET /` ×20 全部 200（`BUNDLE-WORKER-010K`，`db:true`），**p50 32 ms / p95 145.5 ms / max 145.5 ms**。
-- 业务路由（PROPOSED，取自 L3 CONTRACT）：`api/bundle/pool`、`api/bundle/assigned-pool`、`api/bundle/cold-cards` 均返回 **404**（p50 17.9–213.3 ms）。首轮探测中 31 条有 11 条约 4.1 s。没有找到 endpoints.json，已提交 `change/CR-bundle-U1R1-D9-endpoints.md`。
-- CORS 只放行 `https://spacevanta.com`。
-- 浏览器 6 个场景（生产 sv-core `SpaceVanta.api.get` + D9 模块 + D3 挂载）：
-  - 实机 Worker（CORS / 404）、模拟 4.5 s（**3001 ms 中止**）、503、畸形 200、未配置：全部 `degraded_vp5`，零白屏、零 undefined、零 "· ·"、零页面异常。
-  - 契约形状试验数据（_trial，非 Worker 返回）：**6/6 挂载，6 格 min.y = 0.00000**。
-- 结论：**PARTIAL**。连接配置和降级链路实机全绿；"Worker 实时商品数据驱动 6 格"等待正式路由。
-- 证据：`u-runs/ag/bundle/R1/D9/d9_live_report.json`、`worker_route_probe_2026-11-29T0206Z.log`。
+## 4. D9 · worker-bundle 实机连通与 3 s 静默降级（已对齐 `contracts/ENDPOINTS.md` v3.5）
+- Worker：`https://space-vanta-bundle.huzetao.workers.dev`（`BUNDLE-WORKER-010K`，`db:true`），`Origin: https://spacevanta.com`：
+  - `GET /` ×10：全部 **200**，p50 **53.1 ms** / p95 **204.2 ms**。
+  - `GET /bundle/pool?count=6` ×5：全部 **200**，p50 **1007.5 ms** / max **1390.1 ms**（`Cache-Control: public, max-age=60`），返回 **3 组实时套装 × 6 商品 = 18 款真实商品**。
+  - `GET /bundle/offer?count=6` ×5：全部 **200**，p50 **38.0 ms** / max **51.2 ms**（实时周期 `01`，3 档折扣码 `SV-01-B1-3/4/6`）。
+  - `GET /bundle/featured` ×5：全部 **200**，p50 **1168.0 ms** / max **1192.3 ms**。
+  - `GET /bundle/set?collection=12277697814247571530271170&count=6` ×5：全部 **200**，p50 **985.5 ms** / max **988.8 ms**。
+- CORS：放行 `https://spacevanta.com`，拦截非生产源（如 `127.0.0.1`），实测被拦截后静默降级。
+- 浏览器 8 个场景（生产 `sv-core.js` + D9 模块 + D3 自动挂载适配器 + vendor three r187）：
+  - **真实数据挂载（A2/A3/A4）**：3 组实时套装（`Coffee & Breakfast Rituals`、`Crafted Treats & Wholesome Snacks`、`Everyday Essentials`）全部 **`live_6_of_6`**，6 格 `bay_1..bay_6` 全部 `min.y = 0.00000`，同时拉通实时折扣码 `SV-01-B1-6`（7%），零白屏、零 undefined、零 "· ·"、零页面异常。
+  - **降级链路（A1/C/D/E/F）**：非生产源 CORS、模拟 4.5 s（**3001 ms 中止**）、HTTP 503、200 HTML 畸形、未配置端点，全部静默回退 `degraded_vp5`，零白屏、零页面异常。
+- 如实记录两项集成发现：
+  1. `BUNDLE-WORKER-010K` 当前商品项返回 Shopline 字段（`id/title/image/url/variantId/available/mode/options`），暂不含 `glb`/`mProtoId`，3D 挂载目前按 `MODEL_MANIFEST.json` 动态清单映射，待 Worker 补字段后直读。
+  2. 主干合入的新版 `web/public/sv-dna/sv-core.js` 未把 `data-models-base` 挂到 `SV.config.modelsBase`（`sv-dna-body.html` 有输出该属性）；D9 驱动已兼容从 `[data-sv-dna]` 回读。
+- 结论：**LIVE_PASS**。证据：`u-runs/ag/bundle/R1/D9/d9_live_report.json`。
 
 ## 5. D4 · 默认 R2 `sv-models`（https://assets.spacevanta.com/m/bundle/*，禁 r2.dev）
 - 31 个登记键做只读 GET：**1 个 200，30 个 404**。
@@ -58,6 +64,6 @@
 - SwiftShader 侧证据（DPR 3x，8 帧微摆，尖峰像素 0.1187%）只作参考，不代表真机结论。
 
 ## 7. D1 · 品牌词与默认市场
-- 默认市场：sv-core 回退 `en-us` → market key `us`，只按 URL `/{market}/` 前缀解析（不读 Accept-Language）：**PASS**。
+- 默认市场：旧版 `sv-core.js` 回退 `en-us` → `us`；对齐主干 `a5d4643` 后，`web/theme.config.json` 中 `sv_default_market` 为 `"hk"`，需按全站口径确认默认市场是 `us` 还是 `hk`。
 - 品牌词（`design/BRAND_TERMS.json`：SpaceVanta / Space Vanta）：web/ 下渲染文本共 8 处，**7 处缺 `translate="no" class="notranslate"`**。已备补丁 `staged/patches/D1_brand_notranslate.patch`（5 处静态文本，`git apply --check` 通过）。打补丁后剩 2 处是 hero-bridge 的设置默认值，需要 L5 决定（CR R4）。
 - 证据：`D1/d1_brand_market_audit.json`、`D1/d1_brand_audit_after_patch.json`。

@@ -1,15 +1,17 @@
 {
-  "_说明": "D9 拟定的 bundle Worker 键名→路径映射（PROPOSED）。仓库/Drive/Base 主题 0.5.4 中均未找到 endpoints.json；此处路径取自 L3 工程稿段 5 CONTRACT（GET /api/bundle/pool、/api/bundle/assigned-pool、/api/bundle/cold-cards）。实测（2026-11-29）这些路径在 BUNDLE-WORKER-010K 上均返回 404，待用户提供正式 endpoints.json 后替换（见 change/CR-bundle-U1R1-D9-endpoints.md）。",
-  "status": "PROPOSED_PENDING_USER_ENDPOINTS_JSON",
+  "_说明": "已对齐主干 contracts/ENDPOINTS.md（v3.5）与 workers/bundle/src/index.js（BUNDLE-WORKER-010K）的真实公共路由（无 /api 前缀）。主题配置由 web/theme.config.json -> [data-sv-dna] data-endpoint-bundle -> SpaceVanta.config.endpoints.bundle 注入。",
+  "status": "ALIGNED_WITH_CONTRACTS_ENDPOINTS_V3_5",
+  "source": "contracts/ENDPOINTS.md (v3.5) + workers/bundle/src/index.js (BUNDLE-WORKER-010K)",
   "worker_link_id": "bundle",
   "base": "https://space-vanta-bundle.huzetao.workers.dev",
   "theme_setting": "sv_endpoint_bundle -> [data-sv-dna] data-endpoint-bundle -> SpaceVanta.config.endpoints.bundle",
   "keys": {
-    "bundle.resolve":       { "method": "GET",  "path": "api/bundle/pool",          "query": ["locale", "poolId"] },
-    "bundle.rules":         { "method": "GET",  "path": "api/bundle/pool",          "field": "rules" },
-    "bundle.cross_pool":    { "method": "GET",  "path": "api/bundle/pool",          "field": "crossPoolSkus" },
-    "bundle.assigned_pool": { "method": "GET",  "path": "api/bundle/assigned-pool", "query": ["locale", "surface"] },
-    "bundle.curated_sets":  { "method": "GET",  "path": "api/bundle/cold-cards",    "query": ["locale", "surface", "handle"] },
-    "bundle.quote":         { "method": "POST", "path": "api/bundle/quote",         "note": "D9 只读实测不调用（POST）" }
+    "bundle.pool":      { "method": "GET",  "path": "bundle/pool",      "query": ["count"], "note": "全部有效套装与商品（带 variantId/available/options/unlock），缓存 60s" },
+    "bundle.offer":     { "method": "GET",  "path": "bundle/offer",     "query": ["count", "collection"], "note": "当前周期档位与折扣码" },
+    "bundle.featured":  { "method": "GET",  "path": "bundle/featured",  "query": [], "note": "今日推荐套装" },
+    "bundle.set":       { "method": "GET",  "path": "bundle/set",       "query": ["collection", "handle", "count"], "note": "单个 bundle 集合商品" },
+    "bundle.scene":     { "method": "GET",  "path": "scene/items",      "query": ["collection"], "note": "Shoppable Scene 商品" },
+    "bundle.evaluate":  { "method": "POST", "path": "bundle/evaluate",  "note": "D9 只读实测不调用（POST）" },
+    "bundle.signal":    { "method": "POST", "path": "bundle/signal",    "note": "D9 只读实测不调用（POST）" }
   }
 }
