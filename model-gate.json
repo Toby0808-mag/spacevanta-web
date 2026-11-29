@@ -1,0 +1,12 @@
+{
+  "_说明": "模型技术闸配置（gov 维护）。数值为我的默认配置，请按实际调整。",
+  "max_bytes": { "r1": 2097152, "r2": 6291456, "r3": 15728640 },
+  "allowed_extensions_required": [
+    "KHR_draco_mesh_compression", "EXT_meshopt_compression", "KHR_mesh_quantization",
+    "KHR_texture_basisu", "KHR_texture_transform", "KHR_materials_unlit",
+    "KHR_materials_emissive_strength", "KHR_materials_clearcoat", "KHR_materials_transmission",
+    "KHR_materials_volume", "KHR_materials_ior", "KHR_materials_specular", "KHR_materials_sheen"
+  ],
+  "allowed_stores": ["R2", "KV", "ARTIFACTS", "OTHER"],
+  "forbidden_main_ext": [".gltf", ".fbx", ".obj", ".usdz", ".dae", ".blend", ".stl", ".ply"]
+}
