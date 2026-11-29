@@ -53,7 +53,7 @@ allowed(){ # $1=path
     cu) case "$p" in verify/cu/*|learning/cursor/*|delivery/*|code-checklist/*) return 0;; esac
         takeover_ok "$p" && return 0;;
     design) case "$p" in design/*|docs/brand/*) return 0;; esac;;
-    gov) case "$p" in web/*|workers/*|contracts/*|assets/*|.github/*|.cursor/*|.agent/*|scripts/*|docs/*|AGENTS.md|README.md|.gitignore|.gitattributes|protected-data.json|model-gate.json|web-paths.json|links/*|deferred/*|code-checklist/scopes.json) return 0;; esac;;
+    gov) case "$p" in web/*|workers/*|contracts/*|assets/*|.github/*|.cursor/*|.agent/*|scripts/*|docs/*|AGENTS.md|README.md|.gitignore|.gitattributes|protected-data.json|model-gate.json|web-paths.json|links/*|deferred/*|design/BRAND_TERMS.json|code-checklist/scopes.json) return 0;; esac;;
   esac
   return 1
 }

@@ -2,7 +2,7 @@
 """链路验证：被退回后重交付前，确认本次改动的文件"被准确调用"（引用链没断）。只检查本次改动的文件，不翻旧账。
   run   <base> <分支> [--role ag|cu] [--all]   本地跑并写 delivery/<分支>/CHAIN_CHECK.md（RESULT: PASS|FAIL）
   check <base> <head> <分支> [--role ag|cu]    CI 复跑（不写文件），失败返回非零
-ag（网页）：组件引用存在 / 区块引用存在 / asset_url 指向的静态资源存在 / | t() 的键在 i18n/en.json 存在 / 模板 JSON 的区块类型存在 / 区块带 presets
+ag（网页）：组件引用存在 / 区块引用存在 / asset_url 指向的静态资源存在 / 模板 JSON 的区块类型存在 / 区块带 presets
 cu（Worker）：wrangler.toml 的 main 文件存在 / contracts/<worker>.md 存在（契约测试仍须施工方自行提交结果）"""
 import subprocess, sys, re, os, json, datetime, argparse
 
@@ -73,9 +73,7 @@ def check_ag(files):
                 res.append((os.path.exists('%s/sections/%s.json' % (W, m.group(1))), '%s 引用分组 %s' % (f, m.group(1))))
             for m in re.finditer(r'"([^"{}]+)"\s*\|\s*asset_url\(\)', s):
                 res.append((asset_exists(m.group(1), f), '%s 引用资源 %s' % (f, m.group(1))))
-            if en is not None:
-                for m in re.finditer(r'"([A-Za-z0-9_.]+)"\s*\|\s*t\(', s):
-                    res.append((has_key(en, m.group(1)), '%s 文案键 %s 存在于 en.json' % (f, m.group(1))))
+            # v3.5：不再检查 | t() 键是否在 en.json（不固定 i18n 语言规范，文案在后台/模版 schema 设计）
             if '/sections/' in f and '{{#schema}}' in s and '"presets"' not in s and 'blocks/' not in f:
                 res.append((False, '%s 区块缺少 presets（编辑器不会出现）' % f))
         elif f.endswith('.json') and '/templates/' in f:
