@@ -505,19 +505,6 @@
 .sv-hcs-mobile-bar {
   display: none;
 }
-.sv-hcs-toast {
-  position: fixed;
-  top: var(--svd-s4);
-  right: var(--svd-s4);
-  z-index: 1010;
-  padding: var(--svd-s3) var(--svd-s4);
-  background: var(--svd-deep-metal, var(--sv-deep-metal));
-  color: var(--svd-paper, var(--sv-paper));
-  border: 1px solid var(--svd-seam, var(--sv-seam));
-  box-shadow: 0 0 0 1px var(--svd-seam-aura, var(--sv-seam-aura));
-  border-radius: var(--svd-r-sm);
-  font-size: 13px;
-}
 .sv-hcs-portal-dialog {
   width: min(92vw, 900px);
   max-height: 88vh;

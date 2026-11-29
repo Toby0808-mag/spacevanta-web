@@ -5,7 +5,7 @@
   if (!root || root.getAttribute("data-sv-hcs-ready") === "1") return;
   root.setAttribute("data-sv-hcs-ready", "1");
 
-  var srEl = root.querySelector("[data-sv-sr-live]");
+  var srEl = document.querySelector("[data-sv-sr-live]") || root.querySelector("[data-sv-sr-live]");
   var toastEl = root.querySelector("[data-sv-toast]");
   var fusionEl = root.querySelector("[data-sv-fusion]");
   var sceneTitleEl = root.querySelector("[data-sv-scene-title]");
@@ -78,12 +78,22 @@
   }
 
   function announce(msg) {
+    var sv = window.SpaceVanta || window.SV;
+    if (sv && sv.kit && sv.kit.toast && typeof sv.kit.toast.announce === "function") {
+      sv.kit.toast.announce(msg);
+      return;
+    }
     if (!srEl || !msg) return;
     srEl.textContent = "";
     setTimeout(function () { srEl.textContent = msg; }, 20);
   }
 
   function showToast(msg) {
+    var sv = window.SpaceVanta || window.SV;
+    if (sv && sv.kit && sv.kit.toast && typeof sv.kit.toast.show === "function") {
+      sv.kit.toast.show(msg);
+      return;
+    }
     if (!toastEl || !msg) return;
     toastEl.textContent = msg;
     toastEl.hidden = false;
