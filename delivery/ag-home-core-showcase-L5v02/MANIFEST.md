@@ -1,5 +1,5 @@
 BRANCH: ag/home-core-showcase-L5v02
-BASE_SHA: d61b1fc077
+BASE_SHA: 07e543373e
 REDELIVERY: no
 
 ## 新增
