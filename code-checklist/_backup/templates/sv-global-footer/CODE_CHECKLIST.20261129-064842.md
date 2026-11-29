@@ -1,13 +1,14 @@
-# Antigravity 代码清单：全局/驱动层共用代码
+# Antigravity 代码清单：模板「sv-global-footer」内部代码
 
-PULLED_SHA:
-UPDATED_AT:
+PULLED_SHA: d61b1fc07741637eef7d89fd3a9319b7b4b26c10
+UPDATED_AT: 2026-11-29 06:46
 UPDATED_BY:
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
 
 ## 1. 在途施工锁
 <!-- LOCKS -->
+LOCK|ag/global-footer-L5v01|web/sections/sv-global-footer/|d61b1fc077|2026-11-29 06:46|ACTIVE
 <!-- /LOCKS -->
 
 ## 2. 文件台账
@@ -20,6 +21,7 @@ UPDATED_BY:
 
 ## 4. 拉取记录
 <!-- PULLS -->
+PULL|ag/global-footer-L5v01|d61b1fc077|2026-11-29 06:46|无重叠
 <!-- /PULLS -->
 
 ## 5. 依赖其他模板内部组件（DEP|被依赖模板|路径|被依赖方基线SHA|时间）

@@ -1,0 +1,209 @@
+{{#var sv_ftr_css = "sv-global-footer/sv-global-footer.css" | asset_url() /}}
+{{#stylesheet sv_ftr_css unique_key=sv_ftr_css preload=true rel="stylesheet" /}}
+
+<footer
+  id="sv-global-footer"
+  class="sv-ftr"
+  role="contentinfo"
+  data-sv-module="global-footer"
+  data-sv-state="footer_idle"
+  data-sv-l5="L5@v01"
+  data-sv-variant-policy="NO_VARIANT"
+  data-sv-season-allow="{{ section.settings.allow_season_override }}"
+>
+  <div class="sv-ftr__inner">
+    {{#comment}} BAND 1 · 4 Balanced Navigation Columns (20 Links · Single SSR DOM) {{/comment}}
+    <nav class="sv-ftr-nav" aria-label="Footer Navigation">
+      <details class="sv-ftr-col" open>
+        <summary class="sv-ftr-col__summary">
+          <span>{{ section.settings.col_1_title | default("Shop & Ways") }}</span>
+          <svg class="sv-ftr-col__chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <ul class="sv-ftr-col__list">
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_cat_01 | default("#sv-global-footer") }}" data-route-key="route.cat_01">Breakfast &amp; Drinks</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_cat_02 | default("#sv-global-footer") }}" data-route-key="route.cat_02">Snacks &amp; Treats</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_cat_03 | default("#sv-global-footer") }}" data-route-key="route.cat_03">Home Essentials</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_scene_showcase | default("#home-core-showcase") }}" data-route-key="route.scene_showcase">Shop by Scene</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_collection_all | default("#home-catalog-shelf") }}" data-route-key="route.collection_all">Shop All</a></li>
+        </ul>
+      </details>
+
+      <details class="sv-ftr-col" open>
+        <summary class="sv-ftr-col__summary">
+          <span>{{ section.settings.col_2_title | default("Order & Delivery") }}</span>
+          <svg class="sv-ftr-col__chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <ul class="sv-ftr-col__list">
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_policy_shipping | default("#sv-global-footer") }}" data-route-key="route.policy_shipping">Shipping &amp; Duties Policy</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_market_details | default("#sv-global-footer") }}" data-route-key="route.market_details">Market Shipping Details</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_order_tracking | default("#sv-global-footer") }}" data-route-key="route.order_tracking">Order Tracking</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_policy_returns | default("#sv-global-footer") }}" data-route-key="route.policy_returns">Returns &amp; Refunds</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_faq | default("#sv-global-footer") }}" data-route-key="route.faq">FAQ</a></li>
+        </ul>
+      </details>
+
+      <details class="sv-ftr-col" open>
+        <summary class="sv-ftr-col__summary">
+          <span>{{ section.settings.col_3_title | default("Mechanism & Guides") }}</span>
+          <svg class="sv-ftr-col__chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <ul class="sv-ftr-col__list">
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_bundle_master | default("#home-core-showcase") }}" data-route-key="route.bundle_master">Build a Bundle</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_mto_statement | default("#home-core-showcase") }}" data-route-key="route.mto_statement">Made to Order Statement</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_mto_status | default("#sv-global-footer") }}" data-route-key="route.mto_status">MTO Request Status</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_privilege_policy | default("#sv-global-footer") }}" data-route-key="route.privilege_policy">Privilege Program</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_how_it_works | default("#sv-global-footer") }}" data-route-key="route.how_it_works">How It Works</a></li>
+        </ul>
+      </details>
+
+      <details class="sv-ftr-col" open>
+        <summary class="sv-ftr-col__summary">
+          <span>{{ section.settings.col_4_title | default("Company & Legal") }}</span>
+          <svg class="sv-ftr-col__chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <ul class="sv-ftr-col__list">
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_about | default("#sv-global-footer") }}" data-route-key="route.about">About <span translate="no" class="notranslate">Space Vanta</span></a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_legal_docs | default("#sv-global-footer") }}" data-route-key="route.legal_docs">Business Info &amp; Legal Docs</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_policy_privacy | default("#sv-global-footer") }}" data-route-key="route.policy_privacy">Privacy Policy</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_policy_terms | default("#sv-global-footer") }}" data-route-key="route.policy_terms">Terms of Service</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_customer_care | default("#sv-global-footer") }}" data-route-key="route.customer_care">Customer Care</a></li>
+        </ul>
+      </details>
+    </nav>
+
+    {{#comment}} BAND 2 · Wordmark, Human Support (Email & WhatsApp), Shared Market Trigger {{/comment}}
+    <div class="sv-ftr-band2">
+      <div class="sv-ftr-brand">
+        <div class="sv-ftr-wordmark">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="15" height="15" rx="3" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="5" y1="9" x2="13" y2="9" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          <span translate="no" class="notranslate">Space Vanta</span>
+        </div>
+        <p class="sv-ftr-tagline">{{ section.settings.tagline | default("Curated everyday goods shipped with transparent duties and direct human support.") }}</p>
+      </div>
+
+      <div class="sv-ftr-controls">
+        <div class="sv-ftr-support-group">
+          {{#var email_addr = "support@spacevanta.com" /}}
+          {{#if section.settings.support_email}}{{#set email_addr = section.settings.support_email /}}{{/if}}
+          <a class="sv-ftr-support-btn" href="mailto:{{ email_addr }}" data-sv-support-channel="email">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="1.5" y="3" width="13" height="10" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M2 4L8 8.5L14 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Email Support</span>
+          </a>
+
+          {{#var wa_url = "https://wa.me/" /}}
+          {{#if section.settings.support_whatsapp_url}}{{#set wa_url = section.settings.support_whatsapp_url /}}{{/if}}
+          <a class="sv-ftr-support-btn" href="{{ wa_url }}" target="_blank" rel="noopener noreferrer" data-sv-support-channel="whatsapp">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 1.8A6.2 6.2 0 0 0 2.6 11.1L1.8 14.2L5 13.4A6.2 6.2 0 1 0 8 1.8Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            </svg>
+            <span>WhatsApp</span>
+          </a>
+        </div>
+
+        <button
+          type="button"
+          class="sv-ftr-market-btn"
+          data-sv-footer-market-trigger
+          aria-label="Change shipping market and language"
+        >
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M2.2 8H13.8M8 1.8C9.8 3.6 9.8 12.4 8 14.2M8 1.8C6.2 3.6 6.2 12.4 8 14.2" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+          <span data-sv-footer-market-label>HK · HKD · English</span>
+        </button>
+      </div>
+    </div>
+
+    {{#comment}} BAND 3 · HK Legal Entity + Monochrome Stripe Badges + G-0 Clearance {{/comment}}
+    <div class="sv-ftr-band3">
+      <div class="sv-ftr-legal">
+        <p class="sv-ftr-entity">
+          &copy; <span translate="no" class="notranslate">Space Vanta</span> &middot; Sold by {{ section.settings.legal_entity_name | default("CHINA SHIPPING GROUPS LIMITED") }} &middot; {{ section.settings.hk_registered_address | default("Hong Kong SAR") }}
+        </p>
+        <p class="sv-ftr-settlement">
+          {{ section.settings.settlement_note | default("Local market currency checkout via Stripe with automatic HKD settlement.") }}
+        </p>
+      </div>
+
+      <div class="sv-ftr-payments" aria-label="Supported payment methods via Stripe">
+        <span class="sv-ftr-badge sv-ftr-badge--stripe">Stripe</span>
+        <span class="sv-ftr-badge">VISA</span>
+        <span class="sv-ftr-badge">MC</span>
+        <span class="sv-ftr-badge">AMEX</span>
+        <span class="sv-ftr-badge">JCB</span>
+        <span class="sv-ftr-badge">DINERS</span>
+        <span class="sv-ftr-badge">DISCOVER</span>
+        <span class="sv-ftr-badge">UNIONPAY</span>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Space Vanta",
+    "legalName": "CHINA SHIPPING GROUPS LIMITED",
+    "url": "https://spacevanta.com",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer support",
+      "email": "{{ email_addr }}",
+      "availableLanguage": ["English"]
+    }
+  }
+  </script>
+</footer>
+
+{{#component "script" src="sv-global-footer/sv-global-footer.js" | asset_url() /}}
+
+{{#schema}}
+{
+  "name": "Global Footer (L5@v01 · NO_VARIANT)",
+  "settings": [
+    { "type": "text", "id": "col_1_title", "label": "Column 1 title", "default": "Shop & Ways" },
+    { "type": "text", "id": "col_2_title", "label": "Column 2 title", "default": "Order & Delivery" },
+    { "type": "text", "id": "col_3_title", "label": "Column 3 title", "default": "Mechanism & Guides" },
+    { "type": "text", "id": "col_4_title", "label": "Column 4 title", "default": "Company & Legal" },
+    { "type": "text", "id": "tagline", "label": "Brand tagline", "default": "Curated everyday goods shipped with transparent duties and direct human support." },
+    { "type": "text", "id": "support_email", "label": "Support email", "default": "support@spacevanta.com" },
+    { "type": "url", "id": "support_whatsapp_url", "label": "WhatsApp support URL" },
+    { "type": "text", "id": "legal_entity_name", "label": "Legal entity name", "default": "CHINA SHIPPING GROUPS LIMITED" },
+    { "type": "text", "id": "hk_registered_address", "label": "Hong Kong registered address", "default": "Hong Kong SAR" },
+    { "type": "text", "id": "settlement_note", "label": "Settlement disclosure", "default": "Local market currency checkout via Stripe with automatic HKD settlement." },
+    { "type": "checkbox", "id": "allow_season_override", "label": "Allow optional 1px seasonal top border (E2)", "default": true },
+    { "type": "url", "id": "route_cat_01", "label": "Route: Breakfast & Drinks" },
+    { "type": "url", "id": "route_cat_02", "label": "Route: Snacks & Treats" },
+    { "type": "url", "id": "route_cat_03", "label": "Route: Home Essentials" },
+    { "type": "url", "id": "route_scene_showcase", "label": "Route: Shop by Scene" },
+    { "type": "url", "id": "route_collection_all", "label": "Route: Shop All" },
+    { "type": "url", "id": "route_policy_shipping", "label": "Route: Shipping & Duties Policy" },
+    { "type": "url", "id": "route_market_details", "label": "Route: Market Shipping Details" },
+    { "type": "url", "id": "route_order_tracking", "label": "Route: Order Tracking" },
+    { "type": "url", "id": "route_policy_returns", "label": "Route: Returns & Refunds" },
+    { "type": "url", "id": "route_faq", "label": "Route: FAQ" },
+    { "type": "url", "id": "route_bundle_master", "label": "Route: Build a Bundle" },
+    { "type": "url", "id": "route_mto_statement", "label": "Route: Made to Order Statement" },
+    { "type": "url", "id": "route_mto_status", "label": "Route: MTO Request Status" },
+    { "type": "url", "id": "route_privilege_policy", "label": "Route: Privilege Program" },
+    { "type": "url", "id": "route_how_it_works", "label": "Route: How It Works" },
+    { "type": "url", "id": "route_about", "label": "Route: About Space Vanta" },
+    { "type": "url", "id": "route_legal_docs", "label": "Route: Business Info & Legal Docs" },
+    { "type": "url", "id": "route_policy_privacy", "label": "Route: Privacy Policy" },
+    { "type": "url", "id": "route_policy_terms", "label": "Route: Terms of Service" },
+    { "type": "url", "id": "route_customer_care", "label": "Route: Customer Care" }
+  ],
+  "presets": [
+    {
+      "name": "Global Footer"
+    }
+  ]
+}
+{{/schema}}

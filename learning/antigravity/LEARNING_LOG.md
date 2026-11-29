@@ -15,11 +15,13 @@ BASE|B005|sv-core|window.SpaceVanta：market/season/api/slots；失败静默回�
 ## 2. 施工前已读 REVIEWS（REVIEW|时间|分支|标签|看到的失败条数）
 <!-- REVIEWS -->
 REVIEW|2026-11-28 22:57|ag/hero-bridge-L5v03|2d-trust,hero-bridge,sline|0
+REVIEW|2026-11-29 06:48|ag/global-footer-L5v01|-|0
 <!-- /REVIEWS -->
 
 ## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
 <!-- TRIES -->
 TRY|T0001|2026-11-28 22:57|ag/hero-bridge-L5v03|PASS|2d-trust,hero-bridge,sline|Implement L5@v03 0-Hot 3-band hero-bridge baseline|Reused global SVRootPortal and sv-seam aura=true with zero raw hex, zero bare Sline placeholders, and 5 budgeted 4100K WebP assets|Moved from 3D tray architecture in L5@v02 to pure 2D 0-Hot 3-band Plan B + Trust Bridge + BrandFilmCloseBar per L5@v03
+TRY|T0002|2026-11-29 06:48|ag/global-footer-L5v01|PASS|g0-clearance,global-footer,no-variant|Implement global-footer L5@v01 baseline (NO_VARIANT)|Playwright 1440x900 & 375x812 verified: 4 cols/20 links SSR DOM, <details> mobile accordion, shared SVRootPortal market drawer, alpha=0%, 128px/64px+safe-area G-0 clearance, 0 console errors, 0 raw hex|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）
