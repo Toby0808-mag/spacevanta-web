@@ -1,6 +1,7 @@
 BRANCH: ag/sv-dna-global-kit-L5v01
 BASE_SHA: feaccea420
-REDELIVERY: no
+REDELIVERY: yes
+RETURNED_REASON: yes
 
 ## 新增
 A|deferred/def-dna-wk-catalog-01/PROPOSAL.md

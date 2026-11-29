@@ -512,8 +512,22 @@
   overflow: hidden;
 }
 
-/* Desktop default: centered modal for OV-1A, right slide drawer for drawers */
-.sv-overlay[data-sv-overlay-kind="ov-1a"],
+/* Desktop default: right 400px slide drawer for OV-1A, centered modal for sheet, right 420px for drawers */
+.sv-overlay[data-sv-overlay-kind="ov-1a"] {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: auto;
+  transform: none;
+  width: min(400px, 100vw);
+  max-height: 100vh;
+  border-left: 1px solid var(--svd-line);
+  border-top: 0;
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: 0;
+}
+
 .sv-overlay[data-sv-overlay-kind="sheet"] {
   top: 50%;
   left: 50%;
