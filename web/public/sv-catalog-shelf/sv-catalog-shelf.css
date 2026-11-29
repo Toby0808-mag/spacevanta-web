@@ -364,6 +364,20 @@
 }
 
 /* Quick Select Drawer (Desktop 400px right) / Half-Sheet (Mobile <=720px) */
+.sv-qs-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9005;
+  background: var(--sv-ink, var(--svd-ink));
+  opacity: 0.36;
+  cursor: pointer;
+}
+
+.sv-qs-backdrop[hidden],
+.sv-qs-backdrop[data-sv-open="false"] {
+  display: none !important;
+}
+
 .sv-qs-sheet {
   position: fixed;
   top: 0;
@@ -373,9 +387,18 @@
   background: var(--sv-paper, var(--svd-paper));
   color: var(--sv-ink, var(--svd-ink));
   border-left: 1px solid var(--sv-border, var(--svd-line));
-  display: flex;
+  display: none;
   flex-direction: column;
-  z-index: 95;
+  z-index: 9010;
+}
+
+.sv-qs-sheet[hidden],
+.sv-qs-sheet[data-sv-open="false"] {
+  display: none !important;
+}
+
+.sv-qs-sheet[data-sv-open="true"]:not([hidden]) {
+  display: flex !important;
 }
 
 .sv-qs-sheet__head {
@@ -569,7 +592,7 @@
     right: 0;
     bottom: 0;
     width: 100%;
-    max-height: 82vh;
+    max-height: calc(84vh - env(safe-area-inset-bottom));
     border-left: 0;
     border-top: 1px solid var(--sv-border, var(--svd-line));
     border-radius: var(--svd-r-lg, 16px) var(--svd-r-lg, 16px) 0 0;

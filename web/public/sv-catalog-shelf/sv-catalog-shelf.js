@@ -148,18 +148,53 @@
       });
     }
 
-    /* ---- Quick Select Sheet via Global SVRootPortal ---- */
+    /* ---- Quick Select Sheet (Global SVRootPortal + Standalone Shopline Fallback) ---- */
     var qsEl = document.getElementById('sv-cart-quick-select') || root.querySelector('[data-sv-quick-select]');
+    var backdropEl = document.querySelector('[data-sv-qs-backdrop]');
     var portal = null;
+    var qsState = { skuId: '', variantId: '', qty: 1, pdpUrl: '#home-catalog-shelf', triggerBtn: null };
+
+    function forceClosedState() {
+      if (qsEl) {
+        qsEl.setAttribute('hidden', '');
+        qsEl.setAttribute('data-sv-open', 'false');
+        qsEl.style.display = 'none';
+      }
+      if (backdropEl) {
+        backdropEl.setAttribute('hidden', '');
+        backdropEl.setAttribute('data-sv-open', 'false');
+        backdropEl.style.display = 'none';
+      }
+    }
+
+    function closeQuickSelect(reason) {
+      if (portal && portal.getActiveSlot && portal.getActiveSlot() === 'shelf-quick-select') {
+        portal.close(reason || 'close');
+        return;
+      }
+      var anchor = qsState.triggerBtn;
+      forceClosedState();
+      setState('shelf_idle');
+      if (anchor && typeof anchor.focus === 'function' && document.contains(anchor)) {
+        anchor.focus();
+      }
+    }
+
+    forceClosedState();
+
     if (qsEl && global.SVRootPortal && typeof global.SVRootPortal.create === 'function') {
       portal = global.SVRootPortal.create({
         onOpen: function (slotId) {
           if (slotId === 'shelf-quick-select') {
+            qsEl.removeAttribute('hidden');
+            qsEl.setAttribute('data-sv-open', 'true');
+            qsEl.style.display = '';
             setState('quick_select_sheet_open');
           }
         },
         onClose: function (slotId) {
           if (slotId === 'shelf-quick-select') {
+            forceClosedState();
             setState('shelf_idle');
           }
         }
@@ -167,10 +202,33 @@
       portal.registerSlot('shelf-quick-select', qsEl);
     }
 
-    var qsState = { skuId: '', variantId: '', qty: 1, pdpUrl: '#home-catalog-shelf', triggerBtn: null };
+    function openQuickSelect(triggerBtn) {
+      if (!qsEl) return;
+      qsEl.removeAttribute('hidden');
+      qsEl.setAttribute('data-sv-open', 'true');
+      qsEl.style.display = '';
+      if (portal) {
+        portal.open('shelf-quick-select', triggerBtn);
+      } else {
+        if (qsEl.parentNode !== document.body) {
+          document.body.appendChild(qsEl);
+        }
+        if (backdropEl) {
+          if (backdropEl.parentNode !== document.body) {
+            document.body.appendChild(backdropEl);
+          }
+          backdropEl.removeAttribute('hidden');
+          backdropEl.setAttribute('data-sv-open', 'true');
+          backdropEl.style.display = '';
+        }
+        setState('quick_select_sheet_open');
+        var closeBtn = qsEl.querySelector('[data-portal-close]');
+        if (closeBtn) closeBtn.focus();
+      }
+    }
 
     function renderQuickSelect(cardEl, triggerBtn) {
-      if (!qsEl || !portal) return;
+      if (!qsEl) return;
       var skuId = cardEl.getAttribute('data-sku-id') || '';
       var title = cardEl.getAttribute('data-sku-title') || '';
       var price = cardEl.getAttribute('data-sku-price') || '';
@@ -235,12 +293,32 @@
 
       var ctx = resolveMarketContext();
       emitEvent('shelf.quick_select_opened', { market: ctx.code, skuId: skuId });
-      portal.open('shelf-quick-select', triggerBtn);
+      openQuickSelect(triggerBtn);
     }
+
+    if (backdropEl) {
+      backdropEl.addEventListener('click', function () {
+        closeQuickSelect('backdrop');
+      });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && qsEl && qsEl.getAttribute('data-sv-open') === 'true') {
+        e.preventDefault();
+        closeQuickSelect('escape');
+      }
+    });
 
     if (qsEl) {
       qsEl.addEventListener('click', function (e) {
         var target = e.target;
+        var closeBtn = target && target.closest ? target.closest('[data-portal-close]') : null;
+        if (closeBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          closeQuickSelect('close_button');
+          return;
+        }
         var pill = target && target.closest ? target.closest('.sv-qs-pill') : null;
         if (pill && !pill.disabled) {
           var allPills = qsEl.querySelectorAll('.sv-qs-pill');
@@ -287,7 +365,7 @@
                 variantId: qsState.variantId,
                 qty: qsState.qty
               });
-              if (portal) portal.close('added');
+              closeQuickSelect('added');
               setState('cart_added_notice');
               showToast('Added to bag (' + qsState.qty + ')');
             } else {
@@ -414,4 +492,5 @@
   } else {
     boot();
   }
+  document.addEventListener('shopline:section:load', boot);
 })(window);

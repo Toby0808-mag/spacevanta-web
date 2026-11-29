@@ -1,6 +1,7 @@
 BRANCH: ag/home-catalog-shelf-L5v01
 BASE_SHA: d61b1fc077
-REDELIVERY: no
+REDELIVERY: yes
+RETURNED_REASON: yes
 
 ## 新增
 A|deferred/def-shelf-wk-catalog-01/PROPOSAL.md
