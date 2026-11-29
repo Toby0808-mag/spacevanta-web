@@ -1,0 +1,2 @@
+REQUEST: mto-worker-v01
+SCOPE: workers/mto-status/, contracts/mto.md (status-processing slice ONLY; mto-model remains DEFERRED)
