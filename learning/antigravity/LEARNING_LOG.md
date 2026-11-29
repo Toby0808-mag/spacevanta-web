@@ -15,11 +15,13 @@ BASE|B005|sv-core|window.SpaceVanta：market/season/api/slots；失败静默回�
 ## 2. 施工前已读 REVIEWS（REVIEW|时间|分支|标签|看到的失败条数）
 <!-- REVIEWS -->
 REVIEW|2026-11-28 22:57|ag/hero-bridge-L5v03|2d-trust,hero-bridge,sline|0
+REVIEW|2026-11-29 21:59|ag/scene-products-matcha-L5v03|glb,matcha,promote,snap,sv-driver,weak-r2|0
 <!-- /REVIEWS -->
 
 ## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
 <!-- TRIES -->
 TRY|T0001|2026-11-28 22:57|ag/hero-bridge-L5v03|PASS|2d-trust,hero-bridge,sline|Implement L5@v03 0-Hot 3-band hero-bridge baseline|Reused global SVRootPortal and sv-seam aura=true with zero raw hex, zero bare Sline placeholders, and 5 budgeted 4100K WebP assets|Moved from 3D tray architecture in L5@v02 to pure 2D 0-Hot 3-band Plan B + Trust Bridge + BrandFilmCloseBar per L5@v03
+TRY|T0002|2026-11-29 22:20|ag/scene-products-matcha-L5v03|PASS|glb,matcha,promote,snap,sv-driver,weak-r2|Batch 3 prod_scene_matcha_v01 weak r2 + SVDriver.promote() (L5@v03 Plan A)|Built watertight 160x225x65mm matte stand-up pouch (decoupled mat_matcha_pack_2k front/back) + pre-split stone-ground matcha nut crisp bar with clip_crisp_snap (320ms LINEAR, 8 rigid crumbs), LOD2 pure pouch 83.8KB, pureBlackPct=0.00%, food_bleed=0, Gate A/B/C 0 errors, SVDriver S0->S3->Esc->5-round dispose->3004ms V-P5 timeout PASS|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）

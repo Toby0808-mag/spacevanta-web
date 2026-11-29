@@ -1,0 +1,142 @@
+{
+  "id": "prod_scene_matcha_v01",
+  "sku": "sku_matcha_nut_crisps",
+  "name": "Matcha Nut Crisps",
+  "brand": "Space Vanta",
+  "owner": "ag",
+  "l5Version": "L5@v03",
+  "protocolVersion": "v3.5",
+  "rTarget": "weak_r2",
+  "r3StageAuraPresent": false,
+  "decoupledPackMaterial": "mat_matcha_pack_2k",
+  "dimensionsMeters": {
+    "pouchStandUp": [
+      0.16,
+      0.225,
+      0.065
+    ],
+    "lod0BboxMin": [
+      -0.08,
+      0,
+      -0.0325
+    ],
+    "lod0BboxMax": [
+      0.08734,
+      0.225,
+      0.09179
+    ],
+    "lod2BboxMin": [
+      -0.08,
+      0,
+      -0.03248
+    ],
+    "lod2BboxMax": [
+      0.08,
+      0.225,
+      0.03248
+    ]
+  },
+  "bundleChildTrayCompatible": true,
+  "lod2PurePouchOnly": true,
+  "hotspotMin": 4,
+  "hotspotCount": 4,
+  "hotspots": [
+    {
+      "id": "HS_MATC_01",
+      "worldPos": [
+        0,
+        0.145,
+        0.032
+      ],
+      "extras": {
+        "name": "HS_MATC_01",
+        "group": "1",
+        "title": "Resealable Matte Stand-Up Pouch",
+        "zh": "外包装正面高清印刷、热封压纹与易撕封口"
+      }
+    },
+    {
+      "id": "HS_MATC_02",
+      "worldPos": [
+        0,
+        0.128,
+        -0.032
+      ],
+      "extras": {
+        "name": "HS_MATC_02",
+        "group": "1",
+        "title": "Clean-Label Ingredients & Low-GI Back Panel",
+        "zh": "包装背面配料表与营养成分标"
+      }
+    },
+    {
+      "id": "HS_MATC_03",
+      "worldPos": [
+        0.06916,
+        0.018,
+        0.07547
+      ],
+      "extras": {
+        "name": "HS_MATC_03",
+        "group": "2",
+        "title": "Stone-Ground Matcha & 65%+ Whole Nuts",
+        "zh": "抹茶雾面粉层与整颗杏仁/开心果/花生分布"
+      }
+    },
+    {
+      "id": "HS_MATC_04",
+      "worldPos": [
+        0.05225,
+        0.011,
+        0.07727
+      ],
+      "extras": {
+        "name": "HS_MATC_04",
+        "group": "2",
+        "title": "Crisp Snap Cross-Section",
+        "zh": "实体脆片掰断断口与酥脆层理",
+        "clip": "clip_crisp_snap"
+      }
+    }
+  ],
+  "animations": [
+    {
+      "name": "clip_crisp_snap",
+      "tier": "C1",
+      "durationSec": 0.32,
+      "crumbsCount": 8,
+      "reducedMotion": "0ms snap fractured cross-section"
+    }
+  ],
+  "c2IdleTurnAllowed": false,
+  "c3AuraAllowed": false,
+  "smartModelEvents": [
+    "sv:scene:matcha_promote",
+    "sv:scene:matcha_snap_trigger",
+    "sv:scene:matcha_focus_<hs_id>"
+  ],
+  "opticalAudit": {
+    "frontHero": {
+      "pure_black_pixels": 0,
+      "pure_black_pct": 0.0,
+      "min_subject_luma": 56.49,
+      "mean_subject_luma": 172.31,
+      "food_bleed_pixels": 0
+    },
+    "crispSurface": {
+      "pure_black_pixels": 0,
+      "pure_black_pct": 0.0,
+      "min_subject_luma": 83.01,
+      "mean_subject_luma": 146.62,
+      "food_bleed_pixels": 0
+    },
+    "snapFracture": {
+      "pure_black_pixels": 0,
+      "pure_black_pct": 0.0,
+      "min_subject_luma": 61.86,
+      "mean_subject_luma": 154.77,
+      "food_bleed_pixels": 0
+    },
+    "snapEndMinCrispY": -0.00025
+  }
+}

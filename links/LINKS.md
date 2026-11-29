@@ -9,3 +9,7 @@ LINK|promotion|worker|https://space-vanta-promotion.huzetao.workers.dev|LINKED|-
 LINK|mto-model|worker|-|DEFERRED|mto-model|未开放；mto-status 已预绑 MTO_MODEL，未使用；是否必要待你确认
 LINK|catalog|worker|-|DEFERRED|catalog|未开放；有草稿源码；目标=商品识别与归属的单一来源
 LINK|models-base|model|https://assets.spacevanta.com/m/bundle|LINKED|-|R2 sv-models 自定义域（旧前缀 m/）；新前缀布局见 12 §3，迁移走 CFOPS
+LINK|scene-products-tumbler|model|https://assets.spacevanta.com/m/scene-products/prod_scene_tumbler_v01.glb|LINKED|-|R2 sv-models 自定义域（L5@v02 Batch 1 满 r3，已获 L4 PASS）
+LINK|scene-products-choco|model|https://assets.spacevanta.com/m/scene-products/prod_scene_choco_v01.glb|LINKED|-|R2 sv-models 自定义域（L5@v02 Batch 2 弱 r3 + 全局驱动层，已获 L4 PASS）
+LINK|scene-products-matcha|model|https://assets.spacevanta.com/m/scene-products/prod_scene_matcha_v01.glb|LINKED|-|R2 sv-models 自定义域（L5@v03 Batch 3 弱 r2，含 LOD0/1/2 与 target_r2_key_v35 迁移映射，详见 assets/3d/products/sku_matcha_nut_crisps/MODEL_MANIFEST.json）
+LINK|theme-scene-caller|page|-|DEFERRED|theme-scene|L5@v03 方案 A 仅交付模型资产与全局驱动层，未开放的 theme/scene/ 调用端待后续专项页面模版立项获批后接入
