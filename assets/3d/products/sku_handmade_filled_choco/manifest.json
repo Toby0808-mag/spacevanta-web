@@ -1,0 +1,36 @@
+{
+  "id": "prod_scene_choco_v01",
+  "sku": "sku_handmade_filled_choco",
+  "l5_version": "L5@v02",
+  "r_target": "weak_r3",
+  "cdn_base": "https://assets.spacevanta.com",
+  "poster": {
+    "file": "poster1600.png",
+    "bytes": 86516,
+    "sha256": "f04aee0b21057bad2fc07dfb0f204e41b1211eef7ac7b3f07d785dcf95db249d"
+  },
+  "lods": {
+    "lod0": {
+      "file": "prod_scene_choco_v01.glb",
+      "key": "m/scene-products/prod_scene_choco_v01.glb",
+      "bytes": 1444492,
+      "sha256": "620c227269b93b85e45a92e2b558d6c4560abbcb29d95a447e40a9c661ea86de",
+      "triangles": 24896
+    },
+    "lod1": {
+      "file": "prod_scene_choco_v01_lod1.glb",
+      "key": "m/scene-products/prod_scene_choco_v01_lod1.glb",
+      "bytes": 281856,
+      "sha256": "78ecaabb0077d0c5663114253b555bab0ed2b02da5842ca819af4c7312f40487",
+      "triangles": 15720
+    },
+    "lod2": {
+      "file": "prod_scene_choco_v01_lod2.glb",
+      "key": "m/scene-products/prod_scene_choco_v01_lod2.glb",
+      "bytes": 92268,
+      "sha256": "65732aa3f534ebb1b9548dc93463e425a42fad5ee4e9473b0811066a53c41290",
+      "triangles": 6452,
+      "r3StageAuraPresent": false
+    }
+  }
+}
