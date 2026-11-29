@@ -1,0 +1,114 @@
+{
+  "l5Version": "L5@v02",
+  "r2Base": "https://assets.spacevanta.com/",
+  "models": [
+    {
+      "file": "SV_MP_MTO_BLOCK_v01.glb",
+      "id": "SV_MP_MTO_BLOCK_v01_lod0",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "m/mto/SV_MP_MTO_BLOCK_v01.glb",
+      "sha256": "509395fff74b4cabfda9b5864ef5f9302e6688ca7d3860093450e8fef2f271a5",
+      "bytes": 36276,
+      "in_repo": true,
+      "triangles": 668,
+      "materials": 4
+    },
+    {
+      "file": "SV_MP_MTO_BLOCK_v01_lod1.glb",
+      "id": "SV_MP_MTO_BLOCK_v01_lod1",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "m/mto/SV_MP_MTO_BLOCK_v01_lod1.glb",
+      "sha256": "9afb2177a503163a462a4025c3eb3fb0750676dd438add9df01612a7cf9a4968",
+      "bytes": 28884,
+      "in_repo": true,
+      "triangles": 436,
+      "materials": 4
+    },
+    {
+      "file": "SV_MP_MTO_BLOCK_v01_lod2.glb",
+      "id": "SV_MP_MTO_BLOCK_v01_lod2",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "m/mto/SV_MP_MTO_BLOCK_v01_lod2.glb",
+      "sha256": "5347ecc2ef63ad2f63a8ff8fd8d96363ccc900c2d81c5c7bada23f51300c9947",
+      "bytes": 25032,
+      "in_repo": true,
+      "triangles": 308,
+      "materials": 4
+    },
+    {
+      "file": "SV_MP_MTO_PRISM_v01.glb",
+      "id": "SV_MP_MTO_PRISM_v01_lod0",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "m/mto/SV_MP_MTO_PRISM_v01.glb",
+      "sha256": "e5e48931c32b758c6eb0db029257e711e31ab65a46642a0b9a7a8f618be61675",
+      "bytes": 34112,
+      "in_repo": true,
+      "triangles": 876,
+      "materials": 4
+    },
+    {
+      "file": "SV_MP_MTO_PRISM_v01_lod1.glb",
+      "id": "SV_MP_MTO_PRISM_v01_lod1",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "m/mto/SV_MP_MTO_PRISM_v01_lod1.glb",
+      "sha256": "cd29bab37fe21820008578be4225b267f4a0ffdf1e92af5120ed17817832b6fa",
+      "bytes": 21288,
+      "in_repo": true,
+      "triangles": 444,
+      "materials": 4
+    },
+    {
+      "file": "SV_MP_MTO_PRISM_v01_lod2.glb",
+      "id": "SV_MP_MTO_PRISM_v01_lod2",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "m/mto/SV_MP_MTO_PRISM_v01_lod2.glb",
+      "sha256": "7dbb48490f85cd5818034b79b9faecd7b0492fbfc788b5b49c37c64db8d25b28",
+      "bytes": 14876,
+      "in_repo": true,
+      "triangles": 228,
+      "materials": 4
+    },
+    {
+      "file": "SV_MP_MTO_FOLIO_v01.glb",
+      "id": "SV_MP_MTO_FOLIO_v01_lod0",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "m/mto/SV_MP_MTO_FOLIO_v01.glb",
+      "sha256": "5840022d718645e5b061fbc7c44ca9d8097fe767df703f990045c966e781b773",
+      "bytes": 17252,
+      "in_repo": true,
+      "triangles": 232,
+      "materials": 4
+    },
+    {
+      "file": "SV_MP_MTO_FOLIO_v01_lod1.glb",
+      "id": "SV_MP_MTO_FOLIO_v01_lod1",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "m/mto/SV_MP_MTO_FOLIO_v01_lod1.glb",
+      "sha256": "b240d812f1ae661fe4f93842fa876edce49c4f3e3798673511ab07c391dda1fd",
+      "bytes": 15592,
+      "in_repo": true,
+      "triangles": 176,
+      "materials": 4
+    },
+    {
+      "file": "SV_MP_MTO_FOLIO_v01_lod2.glb",
+      "id": "SV_MP_MTO_FOLIO_v01_lod2",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "m/mto/SV_MP_MTO_FOLIO_v01_lod2.glb",
+      "sha256": "5c0ed85e705ed47d0c9fec5d22e660eb567b4e6d5e89f217ee7e7709a1396f67",
+      "bytes": 12680,
+      "in_repo": true,
+      "triangles": 108,
+      "materials": 4
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+.sv-driver-host { position: relative; background: var(--sv-paper); border: 1px solid var(--sv-line); }
+.sv-driver-canvas, .sv-driver-poster { width: 100%; height: 100%; display: block; object-fit: contain; }

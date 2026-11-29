@@ -1,0 +1,16 @@
+{
+  "direction": "D1",
+  "sageTintHex": "#EDF3EC",
+  "sageTintHueDeg": 111.4,
+  "contrastInk": 13.89,
+  "contrastInkMuted": 5.12,
+  "paperGunmetalContrast": 11.47,
+  "defaultMarket": "us",
+  "brandTermsProtected": [
+    "SpaceVanta",
+    "Space Vanta"
+  ],
+  "brandHtmlAttrs": "translate=\"no\" class=\"notranslate\"",
+  "bareHexOutsideDnaCss": 0,
+  "pathsCheckPassed": true
+}

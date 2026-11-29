@@ -1,0 +1,6 @@
+/* D1 Calibration (L5@v02 PALETTE v1.2.1): --sv-sage-tint #EDF3EC (H=111.4, 13.89:1 AAA / 5.12:1 AA) */
+:root {
+  --svd-sage-tint: #EDF3EC;
+  --sv-sage-tint: var(--svd-sage-tint);
+  --sv-ink-muted: #595C66;
+}

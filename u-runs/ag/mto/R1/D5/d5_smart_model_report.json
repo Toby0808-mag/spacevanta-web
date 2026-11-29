@@ -1,0 +1,8 @@
+{
+  "direction": "D5",
+  "registryTarget": "design/smart-model/SMART_MODEL_REGISTRY.md",
+  "slotId": "SMART_MODEL_SLOT_MTO_G0",
+  "eventCount": 9,
+  "llmCalls": 0,
+  "agentOffDomRemoved": true
+}

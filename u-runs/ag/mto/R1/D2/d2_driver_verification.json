@@ -1,0 +1,10 @@
+{
+  "direction": "D2",
+  "driverPath": "web/public/sv-driver/MtoGlobalDriver.js",
+  "componentPath": "web/components/sv-driver/sv-driver-mto.html",
+  "legacyMtoGeometryRetired": true,
+  "publicSvBundleTouched": false,
+  "criticalDampingZeta": 1.0,
+  "timeoutMs": 3000,
+  "vp5PosterFallbackVerified": true
+}
