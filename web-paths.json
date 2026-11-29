@@ -31,7 +31,7 @@
       "id": "driver",
       "path": "public/sv-driver/",
       "status": "PLANNED",
-      "note": "全局驱动层（模型资产、软特效）"
+      "note": "全局驱动层（模型资产调用、软特效）；2026-11-29 确认独立为 sv-driver，只固定开头路径"
     },
     {
       "id": "driver-ui",
@@ -61,7 +61,19 @@
       "id": "model",
       "path": "public/sv-model/",
       "status": "EXISTING_IN_PRODUCTION",
-      "note": "MTO/首页 hero 共用的模型文件（生产主题已有；Base 里没有，待并入）"
+      "note": "父目录。生产主题已有 mto.js 在此层，后续单独施工迁入 mto/"
+    },
+    {
+      "id": "model-bundle",
+      "path": "public/sv-model/bundle/",
+      "status": "PLANNED",
+      "note": "Bundle 的模型资源（2026-11-29 确认）"
+    },
+    {
+      "id": "model-mto",
+      "path": "public/sv-model/mto/",
+      "status": "PLANNED",
+      "note": "MTO 的模型资源（2026-11-29 确认）；生产的 mto.js 后续迁入"
     }
   ],
   "free_examples": [
@@ -70,5 +82,29 @@
     "blocks/…（模版私有）",
     "当前 Base 里的 sv-bundle、sv-hero-bridge、sv-slot 属于模版私有，不固定"
   ],
-  "naming": "目录与文件 kebab-case，我们自己的前缀 sv-；平台自带目录（components/cart、sections/main-cart、public/cart 等）不是我们的路径，按平台规则，且不得改 Checkout。"
+  "naming": "目录与文件 kebab-case，我们自己的前缀 sv-；平台自带目录（components/cart、sections/main-cart、public/cart 等）不是我们的路径，按平台规则，且不得改 Checkout。",
+  "_规则": "全局的驱动层与资源调用只固定开头路径，其下由施工方按 L5 定；模版私有资源路径自定。",
+  "r2_keys": [
+    {
+      "id": "r2-bundle",
+      "prefix": "sv-model/assets/bundle/"
+    },
+    {
+      "id": "r2-mto",
+      "prefix": "sv-model/assets/mto/"
+    },
+    {
+      "id": "r2-product",
+      "prefix": "sv-model/product/<商品>/"
+    },
+    {
+      "id": "r2-smart",
+      "prefix": "sv-smart/assets/"
+    },
+    {
+      "id": "r2-driver",
+      "prefix": "sv-driver/"
+    }
+  ],
+  "r2_note": "桶 sv-models，域 assets.spacevanta.com。旧前缀 m/ 仍在使用；迁移与缓存规则走 CFOPS（12 §3）。"
 }

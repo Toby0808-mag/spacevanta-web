@@ -40,7 +40,7 @@ PULL|ag/hero-bridge-L5v03|8b15969b7f|2026-11-28 22:53|无重叠
 ## 5. 依赖其他模板内部组件（DEP|被依赖模板|路径|被依赖方基线SHA|时间）
 <!-- DEPS -->
 DEP|home-core-showcase|web/sections/home-core-showcase/home-core-showcase.html#home-core-showcase|8b15969b7ff51850c07801c6c492b502b7715a71|2026-11-28 22:57
-DEP|sv-catalog-shelf|web/sections/sv-catalog-shelf/sv-catalog-shelf.html|d61b1fc07741637eef7d89fd3a9319b7b4b26c10|2026-11-29 06:38
+DEP|home-core-showcase|web/sections/home-core-showcase/home-core-showcase.html|d61b1fc07741637eef7d89fd3a9319b7b4b26c10|2026-11-29 07:49
 <!-- /DEPS -->
 
 ## 6. 已保留的源实现（SRC|批次|分支|路径|修改前基线SHA|KEPT/HOLD；仅全局/驱动层）
