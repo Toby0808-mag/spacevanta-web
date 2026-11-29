@@ -9,3 +9,7 @@ LINK|promotion|worker|https://space-vanta-promotion.huzetao.workers.dev|LINKED|-
 LINK|mto-model|worker|-|DEFERRED|mto-model|未开放
 LINK|catalog|worker|-|DEFERRED|catalog|未开放
 LINK|models-base|model|https://assets.spacevanta.com/m/bundle|LINKED|-|R2 sv-models 自定义域；主题设置 sv_models_base
+LINK|shelf-wk-season|worker|market-festival|LINKED|-|节日 E2 三令牌与 ?sv_season=off 熔断（3s 超时静默）
+LINK|shelf-wk-catalog|worker|catalog|DEFERRED|def-shelf-wk-catalog-01|控制台未开放；开放前由 Shopline 原生集合与实时变体/Cart API 承接
+LINK|shelf-pg-routes|page|route.collection_* / route.product_detail|DEFERRED|def-site-routes-01|待全站独立页完工后统一做全局链接配置
+

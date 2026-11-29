@@ -1,0 +1,504 @@
+{{#var sv_shelf_css = "sv-catalog-shelf/sv-catalog-shelf.css" | asset_url() /}}
+{{#stylesheet sv_shelf_css unique_key=sv_shelf_css preload=true rel="stylesheet" /}}
+
+<section
+  id="home-catalog-shelf"
+  class="sv-shelf"
+  aria-labelledby="sv-shelf-heading"
+  data-sv-module="home-catalog-shelf"
+  data-sv-state="shelf_idle"
+  data-sv-l5="L5@v01"
+  data-sv-season-allow="{{ section.settings.allow_season_override }}"
+>
+  <div class="sv-shelf__inner">
+    <header class="sv-shelf__head">
+      <div class="sv-shelf__titles">
+        <div class="sv-shelf__eyebrow-row">
+          <span class="sv-shelf__season-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M7 1.5L8.4 5.6L12.5 7L8.4 8.4L7 12.5L5.6 8.4L1.5 7L5.6 5.6L7 1.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <p class="sv-shelf__eyebrow" data-sv-slot="shelf_eyebrow">{{ section.settings.eyebrow | default("PANTRY & HOME ESSENTIALS") }}</p>
+        </div>
+        <h2 id="sv-shelf-heading" class="sv-shelf__heading" data-sv-slot="shelf_headline">
+          {{ section.settings.heading | default("Curated Daily Catalog") }}
+        </h2>
+      </div>
+
+      <a
+        class="sv-shelf__all-link"
+        href="{{ section.settings.route_collection_all | default("#home-catalog-shelf") }}"
+        data-route-key="route.collection_all"
+      >
+        <span>{{ section.settings.view_all_label | default("Shop All →") }}</span>
+      </a>
+    </header>
+
+    <div class="sv-shelf__tabs" role="tablist" aria-label="Catalog categories">
+      <button
+        type="button"
+        id="sv-shelf-tab-breakfast"
+        class="sv-shelf__tab"
+        role="tab"
+        aria-selected="true"
+        aria-controls="sv-shelf-panel-breakfast"
+        data-cat-key="breakfast"
+        data-sv-slot="cat_label_01"
+        tabindex="0"
+      >{{ section.settings.cat_01_label | default("Breakfast & Drinks") }}</button>
+
+      <button
+        type="button"
+        id="sv-shelf-tab-snacks"
+        class="sv-shelf__tab"
+        role="tab"
+        aria-selected="false"
+        aria-controls="sv-shelf-panel-snacks"
+        data-cat-key="snacks"
+        data-sv-slot="cat_label_02"
+        tabindex="-1"
+      >{{ section.settings.cat_02_label | default("Snacks & Treats") }}</button>
+
+      <button
+        type="button"
+        id="sv-shelf-tab-home"
+        class="sv-shelf__tab"
+        role="tab"
+        aria-selected="false"
+        aria-controls="sv-shelf-panel-home"
+        data-cat-key="home"
+        data-sv-slot="cat_label_03"
+        tabindex="-1"
+      >{{ section.settings.cat_03_label | default("Home Essentials") }}</button>
+    </div>
+
+    {{#comment}} Panel 1: Breakfast & Drinks (4 cards, SSR DOM) {{/comment}}
+    <div
+      id="sv-shelf-panel-breakfast"
+      class="sv-shelf__panel"
+      role="tabpanel"
+      aria-labelledby="sv-shelf-tab-breakfast"
+      data-cat-panel="breakfast"
+    >
+      <div class="sv-shelf__grid">
+        {{#var p_b1 = section.settings.b1_product /}}
+        {{#var p_b1_title = "Roasted Oat Matcha Latte" /}}
+        {{#var p_b1_url = "#home-catalog-shelf" /}}
+        {{#if p_b1.title}}{{#set p_b1_title = p_b1.title /}}{{/if}}
+        {{#if p_b1.url}}{{#set p_b1_url = p_b1.url /}}{{/if}}
+        <article class="sv-shelf-card" data-sv-shelf-card data-sku-id="sv-b1" data-default-variant-id="sv-b1-std" data-sku-title="{{ p_b1_title }}" data-sku-price="" data-pdp-url="{{ p_b1_url }}">
+          <div class="sv-shelf-card__media">
+            <a class="sv-shelf-card__link" href="{{ p_b1_url }}" data-route-key="route.product_detail">
+              {{#if p_b1.featured_image}}
+                <img src="{{ p_b1.featured_image | image_url(width=640) }}" alt="{{ p_b1_title }}" loading="lazy" />
+              {{#else/}}
+                <svg viewBox="0 0 320 400" role="img" aria-label="{{ p_b1_title }}">
+                  <rect width="320" height="400" fill="var(--sv-paper-subtle, var(--svd-paper-2))"/>
+                  <rect x="76" y="108" width="168" height="196" rx="10" fill="var(--sv-paper, var(--svd-paper))" stroke="var(--sv-border, var(--svd-line))" stroke-width="1.5"/>
+                  <line x1="108" y1="168" x2="212" y2="168" stroke="var(--sv-border, var(--svd-line))" stroke-width="1.5"/>
+                  <circle cx="160" cy="228" r="24" fill="none" stroke="var(--sv-ink-muted, var(--svd-ink-soft))" stroke-width="1.5"/>
+                </svg>
+              {{/if}}
+            </a>
+            <a class="sv-shelf-card__add" href="{{ p_b1_url }}" data-sv-shelf-add data-action="quick-add" aria-label="Quick add {{ p_b1_title }}">
+              <svg data-icon-plus width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <svg data-icon-check width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" hidden><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <a class="sv-shelf-card__link sv-shelf-card__info" href="{{ p_b1_url }}" data-route-key="route.product_detail">
+            <h3 class="sv-shelf-card__title" data-sv-slot="sku_title">{{ p_b1_title }}</h3>
+            <p class="sv-shelf-card__spec" data-sv-slot="sku_spec">{{ section.settings.b1_spec | default("180 g · 6 sachets") }}</p>
+            {{#if p_b1.price}}<p class="sv-shelf-card__price" data-sv-slot="sku_price">{{ p_b1.price | money() }}</p>{{/if}}
+          </a>
+        </article>
+
+        {{#var p_b2 = section.settings.b2_product /}}
+        {{#var p_b2_title = "Single-Origin Drip Coffee Set" /}}
+        {{#var p_b2_url = "#home-catalog-shelf" /}}
+        {{#if p_b2.title}}{{#set p_b2_title = p_b2.title /}}{{/if}}
+        {{#if p_b2.url}}{{#set p_b2_url = p_b2.url /}}{{/if}}
+        <article class="sv-shelf-card" data-sv-shelf-card data-sku-id="sv-b2" data-default-variant-id="sv-b2-light" data-sku-title="{{ p_b2_title }}" data-sku-price="" data-pdp-url="{{ p_b2_url }}" data-variants='[{"id":"sv-b2-light","label":"Light Roast · 10 Pack","available":true},{"id":"sv-b2-med","label":"Medium Roast · 10 Pack","available":true},{"id":"sv-b2-decaf","label":"Decaf · 10 Pack","available":false}]'>
+          <div class="sv-shelf-card__media">
+            <a class="sv-shelf-card__link" href="{{ p_b2_url }}" data-route-key="route.product_detail">
+              {{#if p_b2.featured_image}}
+                <img src="{{ p_b2.featured_image | image_url(width=640) }}" alt="{{ p_b2_title }}" loading="lazy" />
+              {{#else/}}
+                <svg viewBox="0 0 320 400" role="img" aria-label="{{ p_b2_title }}">
+                  <rect width="320" height="400" fill="var(--sv-paper-subtle, var(--svd-paper-2))"/>
+                  <rect x="84" y="100" width="152" height="204" rx="8" fill="var(--sv-paper, var(--svd-paper))" stroke="var(--sv-border, var(--svd-line))" stroke-width="1.5"/>
+                  <rect x="108" y="140" width="104" height="72" rx="4" fill="none" stroke="var(--sv-ink-muted, var(--svd-ink-soft))" stroke-width="1.5"/>
+                </svg>
+              {{/if}}
+            </a>
+            <a class="sv-shelf-card__add" href="{{ p_b2_url }}" data-sv-shelf-add data-action="quick-select" aria-label="Select options for {{ p_b2_title }}">
+              <svg data-icon-plus width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <svg data-icon-check width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" hidden><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <a class="sv-shelf-card__link sv-shelf-card__info" href="{{ p_b2_url }}" data-route-key="route.product_detail">
+            <h3 class="sv-shelf-card__title" data-sv-slot="sku_title">{{ p_b2_title }}</h3>
+            <p class="sv-shelf-card__spec" data-sv-slot="sku_spec">{{ section.settings.b2_spec | default("120 g · 10 pour-over bags") }}</p>
+            {{#if p_b2.price}}<p class="sv-shelf-card__price" data-sv-slot="sku_price">{{ p_b2.price | money() }}</p>{{/if}}
+            <p class="sv-shelf-card__var-hint" data-sv-slot="var_hint">3 roasts available</p>
+          </a>
+        </article>
+
+        {{#var p_b3 = section.settings.b3_product /}}
+        {{#var p_b3_title = "Black Sesame Almond Granola" /}}
+        {{#var p_b3_url = "#home-catalog-shelf" /}}
+        {{#if p_b3.title}}{{#set p_b3_title = p_b3.title /}}{{/if}}
+        {{#if p_b3.url}}{{#set p_b3_url = p_b3.url /}}{{/if}}
+        <article class="sv-shelf-card" data-sv-shelf-card data-sku-id="sv-b3" data-default-variant-id="sv-b3-std" data-sku-title="{{ p_b3_title }}" data-sku-price="" data-pdp-url="{{ p_b3_url }}">
+          <div class="sv-shelf-card__media">
+            <a class="sv-shelf-card__link" href="{{ p_b3_url }}" data-route-key="route.product_detail">
+              {{#if p_b3.featured_image}}
+                <img src="{{ p_b3.featured_image | image_url(width=640) }}" alt="{{ p_b3_title }}" loading="lazy" />
+              {{#else/}}
+                <svg viewBox="0 0 320 400" role="img" aria-label="{{ p_b3_title }}">
+                  <rect width="320" height="400" fill="var(--sv-paper-subtle, var(--svd-paper-2))"/>
+                  <rect x="72" y="114" width="176" height="184" rx="14" fill="var(--sv-paper, var(--svd-paper))" stroke="var(--sv-border, var(--svd-line))" stroke-width="1.5"/>
+                  <path d="M112 206H208" stroke="var(--sv-ink-muted, var(--svd-ink-soft))" stroke-width="1.5"/>
+                </svg>
+              {{/if}}
+            </a>
+            <a class="sv-shelf-card__add" href="{{ p_b3_url }}" data-sv-shelf-add data-action="quick-add" aria-label="Quick add {{ p_b3_title }}">
+              <svg data-icon-plus width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <svg data-icon-check width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" hidden><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <a class="sv-shelf-card__link sv-shelf-card__info" href="{{ p_b3_url }}" data-route-key="route.product_detail">
+            <h3 class="sv-shelf-card__title" data-sv-slot="sku_title">{{ p_b3_title }}</h3>
+            <p class="sv-shelf-card__spec" data-sv-slot="sku_spec">{{ section.settings.b3_spec | default("320 g · resealable pouch") }}</p>
+            {{#if p_b3.price}}<p class="sv-shelf-card__price" data-sv-slot="sku_price">{{ p_b3.price | money() }}</p>{{/if}}
+          </a>
+        </article>
+
+        {{#var p_b4 = section.settings.b4_product /}}
+        {{#var p_b4_title = "Yuzu Blossom Sparkling Infusion" /}}
+        {{#var p_b4_url = "#home-catalog-shelf" /}}
+        {{#if p_b4.title}}{{#set p_b4_title = p_b4.title /}}{{/if}}
+        {{#if p_b4.url}}{{#set p_b4_url = p_b4.url /}}{{/if}}
+        <article class="sv-shelf-card" data-sv-shelf-card data-sku-id="sv-b4" data-default-variant-id="sv-b4-6pk" data-sku-title="{{ p_b4_title }}" data-sku-price="" data-pdp-url="{{ p_b4_url }}" data-variants='[{"id":"sv-b4-6pk","label":"6 Cans · 250 ml","available":true},{"id":"sv-b4-12pk","label":"12 Cans · 250 ml","available":true}]'>
+          <div class="sv-shelf-card__media">
+            <a class="sv-shelf-card__link" href="{{ p_b4_url }}" data-route-key="route.product_detail">
+              {{#if p_b4.featured_image}}
+                <img src="{{ p_b4.featured_image | image_url(width=640) }}" alt="{{ p_b4_title }}" loading="lazy" />
+              {{#else/}}
+                <svg viewBox="0 0 320 400" role="img" aria-label="{{ p_b4_title }}">
+                  <rect width="320" height="400" fill="var(--sv-paper-subtle, var(--svd-paper-2))"/>
+                  <rect x="104" y="92" width="112" height="216" rx="18" fill="var(--sv-paper, var(--svd-paper))" stroke="var(--sv-border, var(--svd-line))" stroke-width="1.5"/>
+                  <circle cx="160" cy="200" r="26" fill="none" stroke="var(--sv-ink-muted, var(--svd-ink-soft))" stroke-width="1.5"/>
+                </svg>
+              {{/if}}
+            </a>
+            <a class="sv-shelf-card__add" href="{{ p_b4_url }}" data-sv-shelf-add data-action="quick-select" aria-label="Select options for {{ p_b4_title }}">
+              <svg data-icon-plus width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <svg data-icon-check width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" hidden><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <a class="sv-shelf-card__link sv-shelf-card__info" href="{{ p_b4_url }}" data-route-key="route.product_detail">
+            <h3 class="sv-shelf-card__title" data-sv-slot="sku_title">{{ p_b4_title }}</h3>
+            <p class="sv-shelf-card__spec" data-sv-slot="sku_spec">{{ section.settings.b4_spec | default("6 × 250 ml · lightly carbonated") }}</p>
+            {{#if p_b4.price}}<p class="sv-shelf-card__price" data-sv-slot="sku_price">{{ p_b4.price | money() }}</p>{{/if}}
+            <p class="sv-shelf-card__var-hint" data-sv-slot="var_hint">2 pack sizes</p>
+          </a>
+        </article>
+      </div>
+    </div>
+
+    {{#comment}} Panel 2: Snacks & Treats (4 cards, kept in SSR DOM) {{/comment}}
+    <div
+      id="sv-shelf-panel-snacks"
+      class="sv-shelf__panel sv-shelf__panel--inactive"
+      role="tabpanel"
+      aria-labelledby="sv-shelf-tab-snacks"
+      aria-hidden="true"
+      data-cat-panel="snacks"
+    >
+      <div class="sv-shelf__grid">
+        {{#var p_s1 = section.settings.s1_product /}}
+        {{#var p_s1_title = "Matcha Almond Nut Crisps" /}}
+        {{#var p_s1_url = "#home-catalog-shelf" /}}
+        {{#if p_s1.title}}{{#set p_s1_title = p_s1.title /}}{{/if}}
+        {{#if p_s1.url}}{{#set p_s1_url = p_s1.url /}}{{/if}}
+        <article class="sv-shelf-card" data-sv-shelf-card data-sku-id="sv-s1" data-default-variant-id="sv-s1-std" data-sku-title="{{ p_s1_title }}" data-sku-price="" data-pdp-url="{{ p_s1_url }}">
+          <div class="sv-shelf-card__media">
+            <a class="sv-shelf-card__link" href="{{ p_s1_url }}" data-route-key="route.product_detail">
+              {{#if p_s1.featured_image}}
+                <img src="{{ p_s1.featured_image | image_url(width=640) }}" alt="{{ p_s1_title }}" loading="lazy" />
+              {{#else/}}
+                <svg viewBox="0 0 320 400" role="img" aria-label="{{ p_s1_title }}"><rect width="320" height="400" fill="var(--sv-paper-subtle, var(--svd-paper-2))"/><rect x="76" y="112" width="168" height="184" rx="10" fill="var(--sv-paper, var(--svd-paper))" stroke="var(--sv-border, var(--svd-line))" stroke-width="1.5"/></svg>
+              {{/if}}
+            </a>
+            <a class="sv-shelf-card__add" href="{{ p_s1_url }}" data-sv-shelf-add data-action="quick-add" aria-label="Quick add {{ p_s1_title }}">
+              <svg data-icon-plus width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <svg data-icon-check width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" hidden><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <a class="sv-shelf-card__link sv-shelf-card__info" href="{{ p_s1_url }}" data-route-key="route.product_detail">
+            <h3 class="sv-shelf-card__title" data-sv-slot="sku_title">{{ p_s1_title }}</h3>
+            <p class="sv-shelf-card__spec" data-sv-slot="sku_spec">{{ section.settings.s1_spec | default("150 g · oven-baked") }}</p>
+            {{#if p_s1.price}}<p class="sv-shelf-card__price" data-sv-slot="sku_price">{{ p_s1.price | money() }}</p>{{/if}}
+          </a>
+        </article>
+
+        {{#var p_s2 = section.settings.s2_product /}}
+        {{#var p_s2_title = "Sea Salt Roasted Pistachio Bites" /}}
+        {{#var p_s2_url = "#home-catalog-shelf" /}}
+        {{#if p_s2.title}}{{#set p_s2_title = p_s2.title /}}{{/if}}
+        {{#if p_s2.url}}{{#set p_s2_url = p_s2.url /}}{{/if}}
+        <article class="sv-shelf-card" data-sv-shelf-card data-sku-id="sv-s2" data-default-variant-id="sv-s2-std" data-sku-title="{{ p_s2_title }}" data-sku-price="" data-pdp-url="{{ p_s2_url }}">
+          <div class="sv-shelf-card__media">
+            <a class="sv-shelf-card__link" href="{{ p_s2_url }}" data-route-key="route.product_detail">
+              {{#if p_s2.featured_image}}
+                <img src="{{ p_s2.featured_image | image_url(width=640) }}" alt="{{ p_s2_title }}" loading="lazy" />
+              {{#else/}}
+                <svg viewBox="0 0 320 400" role="img" aria-label="{{ p_s2_title }}"><rect width="320" height="400" fill="var(--sv-paper-subtle, var(--svd-paper-2))"/><rect x="84" y="108" width="152" height="192" rx="10" fill="var(--sv-paper, var(--svd-paper))" stroke="var(--sv-border, var(--svd-line))" stroke-width="1.5"/></svg>
+              {{/if}}
+            </a>
+            <a class="sv-shelf-card__add" href="{{ p_s2_url }}" data-sv-shelf-add data-action="quick-add" aria-label="Quick add {{ p_s2_title }}">
+              <svg data-icon-plus width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <svg data-icon-check width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" hidden><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <a class="sv-shelf-card__link sv-shelf-card__info" href="{{ p_s2_url }}" data-route-key="route.product_detail">
+            <h3 class="sv-shelf-card__title" data-sv-slot="sku_title">{{ p_s2_title }}</h3>
+            <p class="sv-shelf-card__spec" data-sv-slot="sku_spec">{{ section.settings.s2_spec | default("140 g · tin canister") }}</p>
+            {{#if p_s2.price}}<p class="sv-shelf-card__price" data-sv-slot="sku_price">{{ p_s2.price | money() }}</p>{{/if}}
+          </a>
+        </article>
+
+        {{#var p_s3 = section.settings.s3_product /}}
+        {{#var p_s3_title = "Hojicha Dark Chocolate Squares" /}}
+        {{#var p_s3_url = "#home-catalog-shelf" /}}
+        {{#if p_s3.title}}{{#set p_s3_title = p_s3.title /}}{{/if}}
+        {{#if p_s3.url}}{{#set p_s3_url = p_s3.url /}}{{/if}}
+        <article class="sv-shelf-card" data-sv-shelf-card data-sku-id="sv-s3" data-default-variant-id="sv-s3-70" data-sku-title="{{ p_s3_title }}" data-sku-price="" data-pdp-url="{{ p_s3_url }}" data-variants='[{"id":"sv-s3-70","label":"70% Cacao · 12 Pieces","available":true},{"id":"sv-s3-85","label":"85% Cacao · 12 Pieces","available":true}]'>
+          <div class="sv-shelf-card__media">
+            <a class="sv-shelf-card__link" href="{{ p_s3_url }}" data-route-key="route.product_detail">
+              {{#if p_s3.featured_image}}
+                <img src="{{ p_s3.featured_image | image_url(width=640) }}" alt="{{ p_s3_title }}" loading="lazy" />
+              {{#else/}}
+                <svg viewBox="0 0 320 400" role="img" aria-label="{{ p_s3_title }}"><rect width="320" height="400" fill="var(--sv-paper-subtle, var(--svd-paper-2))"/><rect x="76" y="124" width="168" height="160" rx="8" fill="var(--sv-paper, var(--svd-paper))" stroke="var(--sv-border, var(--svd-line))" stroke-width="1.5"/></svg>
+              {{/if}}
+            </a>
+            <a class="sv-shelf-card__add" href="{{ p_s3_url }}" data-sv-shelf-add data-action="quick-select" aria-label="Select options for {{ p_s3_title }}">
+              <svg data-icon-plus width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <svg data-icon-check width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" hidden><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <a class="sv-shelf-card__link sv-shelf-card__info" href="{{ p_s3_url }}" data-route-key="route.product_detail">
+            <h3 class="sv-shelf-card__title" data-sv-slot="sku_title">{{ p_s3_title }}</h3>
+            <p class="sv-shelf-card__spec" data-sv-slot="sku_spec">{{ section.settings.s3_spec | default("110 g · 12 squares") }}</p>
+            {{#if p_s3.price}}<p class="sv-shelf-card__price" data-sv-slot="sku_price">{{ p_s3.price | money() }}</p>{{/if}}
+            <p class="sv-shelf-card__var-hint" data-sv-slot="var_hint">2 cacao intensities</p>
+          </a>
+        </article>
+
+        {{#var p_s4 = section.settings.s4_product /}}
+        {{#var p_s4_title = "Crispy Kelp Sesame Rice Crackers" /}}
+        {{#var p_s4_url = "#home-catalog-shelf" /}}
+        {{#if p_s4.title}}{{#set p_s4_title = p_s4.title /}}{{/if}}
+        {{#if p_s4.url}}{{#set p_s4_url = p_s4.url /}}{{/if}}
+        <article class="sv-shelf-card" data-sv-shelf-card data-sku-id="sv-s4" data-default-variant-id="sv-s4-std" data-sku-title="{{ p_s4_title }}" data-sku-price="" data-pdp-url="{{ p_s4_url }}">
+          <div class="sv-shelf-card__media">
+            <a class="sv-shelf-card__link" href="{{ p_s4_url }}" data-route-key="route.product_detail">
+              {{#if p_s4.featured_image}}
+                <img src="{{ p_s4.featured_image | image_url(width=640) }}" alt="{{ p_s4_title }}" loading="lazy" />
+              {{#else/}}
+                <svg viewBox="0 0 320 400" role="img" aria-label="{{ p_s4_title }}"><rect width="320" height="400" fill="var(--sv-paper-subtle, var(--svd-paper-2))"/><rect x="80" y="110" width="160" height="188" rx="12" fill="var(--sv-paper, var(--svd-paper))" stroke="var(--sv-border, var(--svd-line))" stroke-width="1.5"/></svg>
+              {{/if}}
+            </a>
+            <a class="sv-shelf-card__add" href="{{ p_s4_url }}" data-sv-shelf-add data-action="quick-add" aria-label="Quick add {{ p_s4_title }}">
+              <svg data-icon-plus width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <svg data-icon-check width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" hidden><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <a class="sv-shelf-card__link sv-shelf-card__info" href="{{ p_s4_url }}" data-route-key="route.product_detail">
+            <h3 class="sv-shelf-card__title" data-sv-slot="sku_title">{{ p_s4_title }}</h3>
+            <p class="sv-shelf-card__spec" data-sv-slot="sku_spec">{{ section.settings.s4_spec | default("130 g · 8 individual packs") }}</p>
+            {{#if p_s4.price}}<p class="sv-shelf-card__price" data-sv-slot="sku_price">{{ p_s4.price | money() }}</p>{{/if}}
+          </a>
+        </article>
+      </div>
+    </div>
+
+    {{#comment}} Panel 3: Home Essentials (4 cards, kept in SSR DOM) {{/comment}}
+    <div
+      id="sv-shelf-panel-home"
+      class="sv-shelf__panel sv-shelf__panel--inactive"
+      role="tabpanel"
+      aria-labelledby="sv-shelf-tab-home"
+      aria-hidden="true"
+      data-cat-panel="home"
+    >
+      <div class="sv-shelf__grid">
+        {{#var p_h1 = section.settings.h1_product /}}
+        {{#var p_h1_title = "Brushed Steel Pour-Over Kettle" /}}
+        {{#var p_h1_url = "#home-catalog-shelf" /}}
+        {{#if p_h1.title}}{{#set p_h1_title = p_h1.title /}}{{/if}}
+        {{#if p_h1.url}}{{#set p_h1_url = p_h1.url /}}{{/if}}
+        <article class="sv-shelf-card" data-sv-shelf-card data-sku-id="sv-h1" data-default-variant-id="sv-h1-600" data-sku-title="{{ p_h1_title }}" data-sku-price="" data-pdp-url="{{ p_h1_url }}">
+          <div class="sv-shelf-card__media">
+            <a class="sv-shelf-card__link" href="{{ p_h1_url }}" data-route-key="route.product_detail">
+              {{#if p_h1.featured_image}}
+                <img src="{{ p_h1.featured_image | image_url(width=640) }}" alt="{{ p_h1_title }}" loading="lazy" />
+              {{#else/}}
+                <svg viewBox="0 0 320 400" role="img" aria-label="{{ p_h1_title }}"><rect width="320" height="400" fill="var(--sv-paper-subtle, var(--svd-paper-2))"/><rect x="88" y="128" width="144" height="156" rx="14" fill="var(--sv-paper, var(--svd-paper))" stroke="var(--sv-border, var(--svd-line))" stroke-width="1.5"/></svg>
+              {{/if}}
+            </a>
+            <a class="sv-shelf-card__add" href="{{ p_h1_url }}" data-sv-shelf-add data-action="quick-add" aria-label="Quick add {{ p_h1_title }}">
+              <svg data-icon-plus width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <svg data-icon-check width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" hidden><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <a class="sv-shelf-card__link sv-shelf-card__info" href="{{ p_h1_url }}" data-route-key="route.product_detail">
+            <h3 class="sv-shelf-card__title" data-sv-slot="sku_title">{{ p_h1_title }}</h3>
+            <p class="sv-shelf-card__spec" data-sv-slot="sku_spec">{{ section.settings.h1_spec | default("600 ml · 304 stainless steel") }}</p>
+            {{#if p_h1.price}}<p class="sv-shelf-card__price" data-sv-slot="sku_price">{{ p_h1.price | money() }}</p>{{/if}}
+          </a>
+        </article>
+
+        {{#var p_h2 = section.settings.h2_product /}}
+        {{#var p_h2_title = "Stoneware Mug Pair" /}}
+        {{#var p_h2_url = "#home-catalog-shelf" /}}
+        {{#if p_h2.title}}{{#set p_h2_title = p_h2.title /}}{{/if}}
+        {{#if p_h2.url}}{{#set p_h2_url = p_h2.url /}}{{/if}}
+        <article class="sv-shelf-card" data-sv-shelf-card data-sku-id="sv-h2" data-default-variant-id="sv-h2-warm" data-sku-title="{{ p_h2_title }}" data-sku-price="" data-pdp-url="{{ p_h2_url }}" data-variants='[{"id":"sv-h2-warm","label":"Warm Sand · 280 ml","available":true},{"id":"sv-h2-slate","label":"Slate Ash · 280 ml","available":true}]'>
+          <div class="sv-shelf-card__media">
+            <a class="sv-shelf-card__link" href="{{ p_h2_url }}" data-route-key="route.product_detail">
+              {{#if p_h2.featured_image}}
+                <img src="{{ p_h2.featured_image | image_url(width=640) }}" alt="{{ p_h2_title }}" loading="lazy" />
+              {{#else/}}
+                <svg viewBox="0 0 320 400" role="img" aria-label="{{ p_h2_title }}"><rect width="320" height="400" fill="var(--sv-paper-subtle, var(--svd-paper-2))"/><rect x="92" y="136" width="136" height="140" rx="12" fill="var(--sv-paper, var(--svd-paper))" stroke="var(--sv-border, var(--svd-line))" stroke-width="1.5"/></svg>
+              {{/if}}
+            </a>
+            <a class="sv-shelf-card__add" href="{{ p_h2_url }}" data-sv-shelf-add data-action="quick-select" aria-label="Select options for {{ p_h2_title }}">
+              <svg data-icon-plus width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <svg data-icon-check width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" hidden><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <a class="sv-shelf-card__link sv-shelf-card__info" href="{{ p_h2_url }}" data-route-key="route.product_detail">
+            <h3 class="sv-shelf-card__title" data-sv-slot="sku_title">{{ p_h2_title }}</h3>
+            <p class="sv-shelf-card__spec" data-sv-slot="sku_spec">{{ section.settings.h2_spec | default("2 × 280 ml · matte glaze") }}</p>
+            {{#if p_h2.price}}<p class="sv-shelf-card__price" data-sv-slot="sku_price">{{ p_h2.price | money() }}</p>{{/if}}
+            <p class="sv-shelf-card__var-hint" data-sv-slot="var_hint">2 glazes available</p>
+          </a>
+        </article>
+
+        {{#var p_h3 = section.settings.h3_product /}}
+        {{#var p_h3_title = "Airtight Glass Pantry Jar" /}}
+        {{#var p_h3_url = "#home-catalog-shelf" /}}
+        {{#if p_h3.title}}{{#set p_h3_title = p_h3.title /}}{{/if}}
+        {{#if p_h3.url}}{{#set p_h3_url = p_h3.url /}}{{/if}}
+        <article class="sv-shelf-card" data-sv-shelf-card data-sku-id="sv-h3" data-default-variant-id="sv-h3-std" data-sku-title="{{ p_h3_title }}" data-sku-price="" data-pdp-url="{{ p_h3_url }}">
+          <div class="sv-shelf-card__media">
+            <a class="sv-shelf-card__link" href="{{ p_h3_url }}" data-route-key="route.product_detail">
+              {{#if p_h3.featured_image}}
+                <img src="{{ p_h3.featured_image | image_url(width=640) }}" alt="{{ p_h3_title }}" loading="lazy" />
+              {{#else/}}
+                <svg viewBox="0 0 320 400" role="img" aria-label="{{ p_h3_title }}"><rect width="320" height="400" fill="var(--sv-paper-subtle, var(--svd-paper-2))"/><rect x="96" y="114" width="128" height="178" rx="16" fill="var(--sv-paper, var(--svd-paper))" stroke="var(--sv-border, var(--svd-line))" stroke-width="1.5"/></svg>
+              {{/if}}
+            </a>
+            <a class="sv-shelf-card__add" href="{{ p_h3_url }}" data-sv-shelf-add data-action="quick-add" aria-label="Quick add {{ p_h3_title }}">
+              <svg data-icon-plus width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <svg data-icon-check width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" hidden><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <a class="sv-shelf-card__link sv-shelf-card__info" href="{{ p_h3_url }}" data-route-key="route.product_detail">
+            <h3 class="sv-shelf-card__title" data-sv-slot="sku_title">{{ p_h3_title }}</h3>
+            <p class="sv-shelf-card__spec" data-sv-slot="sku_spec">{{ section.settings.h3_spec | default("900 ml · borosilicate glass") }}</p>
+            {{#if p_h3.price}}<p class="sv-shelf-card__price" data-sv-slot="sku_price">{{ p_h3.price | money() }}</p>{{/if}}
+          </a>
+        </article>
+
+        {{#var p_h4 = section.settings.h4_product /}}
+        {{#var p_h4_title = "Woven Linen Counter Cloth Set" /}}
+        {{#var p_h4_url = "#home-catalog-shelf" /}}
+        {{#if p_h4.title}}{{#set p_h4_title = p_h4.title /}}{{/if}}
+        {{#if p_h4.url}}{{#set p_h4_url = p_h4.url /}}{{/if}}
+        <article class="sv-shelf-card" data-sv-shelf-card data-sku-id="sv-h4" data-default-variant-id="sv-h4-std" data-sku-title="{{ p_h4_title }}" data-sku-price="" data-pdp-url="{{ p_h4_url }}">
+          <div class="sv-shelf-card__media">
+            <a class="sv-shelf-card__link" href="{{ p_h4_url }}" data-route-key="route.product_detail">
+              {{#if p_h4.featured_image}}
+                <img src="{{ p_h4.featured_image | image_url(width=640) }}" alt="{{ p_h4_title }}" loading="lazy" />
+              {{#else/}}
+                <svg viewBox="0 0 320 400" role="img" aria-label="{{ p_h4_title }}"><rect width="320" height="400" fill="var(--sv-paper-subtle, var(--svd-paper-2))"/><rect x="78" y="122" width="164" height="164" rx="8" fill="var(--sv-paper, var(--svd-paper))" stroke="var(--sv-border, var(--svd-line))" stroke-width="1.5"/></svg>
+              {{/if}}
+            </a>
+            <a class="sv-shelf-card__add" href="{{ p_h4_url }}" data-sv-shelf-add data-action="quick-add" aria-label="Quick add {{ p_h4_title }}">
+              <svg data-icon-plus width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <svg data-icon-check width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" hidden><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <a class="sv-shelf-card__link sv-shelf-card__info" href="{{ p_h4_url }}" data-route-key="route.product_detail">
+            <h3 class="sv-shelf-card__title" data-sv-slot="sku_title">{{ p_h4_title }}</h3>
+            <p class="sv-shelf-card__spec" data-sv-slot="sku_spec">{{ section.settings.h4_spec | default("Set of 3 · natural flax") }}</p>
+            {{#if p_h4.price}}<p class="sv-shelf-card__price" data-sv-slot="sku_price">{{ p_h4.price | money() }}</p>{{/if}}
+          </a>
+        </article>
+      </div>
+    </div>
+
+    <p class="sv-shelf__inline-notice" data-sv-shelf-notice role="status" hidden></p>
+
+    <footer class="sv-shelf__foot">
+      <p class="sv-shelf__disclosure" data-sv-slot="currency_disclosure">
+        Prices shown and charged in local market currency (default HKD). Processed via Stripe with automatic HKD settlement by <span translate="no" class="notranslate">Space Vanta</span>.
+      </p>
+    </footer>
+  </div>
+
+  <div class="sv-shelf-toast" data-sv-shelf-toast role="status" hidden></div>
+  <div class="sr-only" data-sv-shelf-live aria-live="polite" aria-atomic="true"></div>
+</section>
+
+{{#component "sv-cart/sv-cart-quick-select" /}}
+{{#component "script" src="sv-cart/sv-cart.js" | asset_url() /}}
+{{#component "script" src="sv-catalog-shelf/sv-catalog-shelf.js" | asset_url() /}}
+
+{{#schema}}
+{
+  "name": "Home Catalog Shelf (L5@v01)",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "PANTRY & HOME ESSENTIALS" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Curated Daily Catalog" },
+    { "type": "text", "id": "view_all_label", "label": "View all label", "default": "Shop All →" },
+    { "type": "url", "id": "route_collection_all", "label": "All products route" },
+    { "type": "checkbox", "id": "allow_season_override", "label": "Allow seasonal accent (E2)", "default": true },
+    { "type": "text", "id": "cat_01_label", "label": "Category 1 label", "default": "Breakfast & Drinks" },
+    { "type": "text", "id": "cat_02_label", "label": "Category 2 label", "default": "Snacks & Treats" },
+    { "type": "text", "id": "cat_03_label", "label": "Category 3 label", "default": "Home Essentials" },
+    { "type": "product", "id": "b1_product", "label": "Breakfast SKU 1" },
+    { "type": "text", "id": "b1_spec", "label": "Breakfast SKU 1 spec", "default": "180 g · 6 sachets" },
+    { "type": "product", "id": "b2_product", "label": "Breakfast SKU 2" },
+    { "type": "text", "id": "b2_spec", "label": "Breakfast SKU 2 spec", "default": "120 g · 10 pour-over bags" },
+    { "type": "product", "id": "b3_product", "label": "Breakfast SKU 3" },
+    { "type": "text", "id": "b3_spec", "label": "Breakfast SKU 3 spec", "default": "320 g · resealable pouch" },
+    { "type": "product", "id": "b4_product", "label": "Breakfast SKU 4" },
+    { "type": "text", "id": "b4_spec", "label": "Breakfast SKU 4 spec", "default": "6 × 250 ml · lightly carbonated" },
+    { "type": "product", "id": "s1_product", "label": "Snacks SKU 1" },
+    { "type": "text", "id": "s1_spec", "label": "Snacks SKU 1 spec", "default": "150 g · oven-baked" },
+    { "type": "product", "id": "s2_product", "label": "Snacks SKU 2" },
+    { "type": "text", "id": "s2_spec", "label": "Snacks SKU 2 spec", "default": "140 g · tin canister" },
+    { "type": "product", "id": "s3_product", "label": "Snacks SKU 3" },
+    { "type": "text", "id": "s3_spec", "label": "Snacks SKU 3 spec", "default": "110 g · 12 squares" },
+    { "type": "product", "id": "s4_product", "label": "Snacks SKU 4" },
+    { "type": "text", "id": "s4_spec", "label": "Snacks SKU 4 spec", "default": "130 g · 8 individual packs" },
+    { "type": "product", "id": "h1_product", "label": "Home SKU 1" },
+    { "type": "text", "id": "h1_spec", "label": "Home SKU 1 spec", "default": "600 ml · 304 stainless steel" },
+    { "type": "product", "id": "h2_product", "label": "Home SKU 2" },
+    { "type": "text", "id": "h2_spec", "label": "Home SKU 2 spec", "default": "2 × 280 ml · matte glaze" },
+    { "type": "product", "id": "h3_product", "label": "Home SKU 3" },
+    { "type": "text", "id": "h3_spec", "label": "Home SKU 3 spec", "default": "900 ml · borosilicate glass" },
+    { "type": "product", "id": "h4_product", "label": "Home SKU 4" },
+    { "type": "text", "id": "h4_spec", "label": "Home SKU 4 spec", "default": "Set of 3 · natural flax" }
+  ],
+  "presets": [
+    {
+      "name": "Home Catalog Shelf"
+    }
+  ]
+}
+{{/schema}}
