@@ -5,7 +5,7 @@
 > **硬门槛状态：**
 > - ✅ **AMBER-01（Playwright Chromium 无头实测 1440×900 & 375×812）：** 全部实测 PASS（见下方实测数值）。
 > - ✅ **HYGIENE-01（进程单重命名）：** Drive `PROGRESS_hero-bridge_L5v02.md` 已重命名为 `PROGRESS_hero-bridge_L5v03.md`。
-> - ⏳ **AMBER-02（Shopline OS 3.0 后台实机验证）：** 本 VM 无 Shopline 后台凭证，已打包干净的主题包 `build/SpaceVanta-Base-theme-0.5.5-L5v03.zip` 供用户上传实测；**待用户确认 V-13 通过后，再提交 `requests/V1/*.request.md`**。
+> - ✅ **AMBER-02（Shopline OS 3.0 后台实机验证）：** 已在 Shopline OS 3.0 实机通过（用户截屏 `截屏2026-11-29_10.25.47.png` / `10.26.08.png` 确认：零 Sline 编译报错、Band A/B/C 与 SEO 渲染正常、Pin 1 实机绑定 Shopline 商品并展示 `$68.00` 与 `View Product`、61 项英文 `{{#schema}}` 正常保存预览）。
 
 ---
 
@@ -38,9 +38,9 @@
 | **V-10（六总闸与清洁生产）** | ✅ PASS（Playwright 实测） | 实测 `?sv_kv=off`（`state=timeout_hidden`、`trustHidden=true`）、`?sv_season=off`（`state=season_off`、`orderByHidden=true`）、`?sv_3d=off`（`ctaAlive=true`）、`?sv_motion=off` 与 `#sv_motion=off`（`state=motion_reduced`、`data-sv-motion="off"`）、`?sv_agent=off`（`agentHidden=true`）；生产零 `DEMO`/调试控件 |
 | **V-11（交易、币种与品牌保护）** | ✅ PASS（静态） | 写死交易数字 = `0`；KV 五禁零触碰；币种三层槽位 `currency-note` 存在且零前端换算；品牌词保护就绪 |
 | **V-12（跨模板与 0 Hot）** | ✅ PASS | 0 Hot / 0 GLB；已通过 `code_checklist.py dep` 登记 `hero-bridge → home-core-showcase` |
-| **V-13（Shopline OS 3.0 后台）** | ⏳ 待实机复验（AMBER-02） | 58 项全英文 `{{#schema}}` 静态 JSON 解析通过；已打干净主题包 `build/SpaceVanta-Base-theme-0.5.5-L5v03.zip`，待用户在 Shopline 后台上传确认无编译报错且右侧可正常保存预览 |
+| **V-13（Shopline OS 3.0 后台）** | ✅ PASS（Shopline 实机） | Shopline OS 3.0 后台实机通过：无编译报错、原生 `{{#stylesheet}}` 加载正常、零二进制裂图、61 项全英文 `{{#schema}}` 含 `pin_1..3_product` 商品引用（实机展示 `$68.00`）可正常保存预览 |
 
 ---
 
 ## 三、下一步
-- 待用户上传 `SpaceVanta-Base-theme-0.5.5-L5v03.zip` 完成 **AMBER-02（V-13）** 并反馈通过后，刷新 V-13 为 PASS，随即按协议 `06` 提交 `requests/V1/*.request.md`。
+- 三项硬门槛（AMBER-01 / AMBER-02 / HYGIENE-01）全部闭环，已按协议 `06` 提交 `requests/V1/hero-bridge-L5v03-v1.request.md` 供 Gemini 复核与用户批准。
