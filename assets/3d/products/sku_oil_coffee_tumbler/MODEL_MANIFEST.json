@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0",
+  "protocol": "12_模型资产与全局驱动层协议_v1.0",
+  "l5Version": "L5@v02",
+  "item": "model-product/scene-products",
+  "sku": "sku_oil_coffee_tumbler",
+  "owner": "ag",
+  "models": [
+    {
+      "file": "prod_scene_tumbler_v01.glb",
+      "id": "prod_scene_tumbler_v01",
+      "r_tier": "r3",
+      "store": "R2",
+      "bucket": "sv-models",
+      "cdn_base": "https://assets.spacevanta.com",
+      "key": "m/scene-products/prod_scene_tumbler_v01.glb",
+      "sha256": "063757cc3e83eebd3cbde453a419f5609abfbaedacb8d97b0358f5485c07c4bb",
+      "bytes": 6094452,
+      "in_repo": true,
+      "l5_budget_bytes": 8388608
+    },
+    {
+      "file": "prod_scene_tumbler_v01_lod1.glb",
+      "id": "prod_scene_tumbler_v01_lod1",
+      "r_tier": "r2",
+      "store": "R2",
+      "bucket": "sv-models",
+      "cdn_base": "https://assets.spacevanta.com",
+      "key": "m/scene-products/prod_scene_tumbler_v01_lod1.glb",
+      "sha256": "afce27b593554ce6f538d9409bcd8785407f86a8dad0928ec445ccaa6170aed0",
+      "bytes": 941700,
+      "in_repo": true,
+      "l5_budget_bytes": 2306867
+    },
+    {
+      "file": "prod_scene_tumbler_v01_lod2.glb",
+      "id": "prod_scene_tumbler_v01_lod2",
+      "r_tier": "r1",
+      "store": "R2",
+      "bucket": "sv-models",
+      "cdn_base": "https://assets.spacevanta.com",
+      "key": "m/scene-products/prod_scene_tumbler_v01_lod2.glb",
+      "sha256": "41bfa640c8f2efb9b27a82118ec1b4ffef1523e2c6c42ccca0183ac2605d8b25",
+      "bytes": 247188,
+      "in_repo": true,
+      "l5_budget_bytes": 358400
+    }
+  ]
+}
