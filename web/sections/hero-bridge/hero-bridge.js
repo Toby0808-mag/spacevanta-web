@@ -65,18 +65,17 @@
   function currentMarket() {
     if (window.SpaceVanta && window.SpaceVanta.market && typeof window.SpaceVanta.market.get === "function") {
       try {
-        return window.SpaceVanta.market.get().key || "us";
+        return window.SpaceVanta.market.get().key || "hk";
       } catch (_) {}
     }
     var m = location.pathname.match(/^\/([a-z]{2}-[a-z]{2})(\/|$)/i);
-    return m ? m[1].toLowerCase() : "us";
+    return m ? m[1].toLowerCase() : "hk";
   }
 
   // Non-PII observable events (L5@v03 §7.8)
   function emitEvent(name, detail) {
     try {
-      root.dispatchEvent(new CustomEvent(name, { bubbles: true, detail: detail }));
-      window.dispatchEvent(new CustomEvent(name, { detail: detail }));
+      root.dispatchEvent(new CustomEvent(name, { bubbles: true, composed: true, detail: detail }));
     } catch (_) {}
   }
 
@@ -238,8 +237,9 @@
 
     if (popoverNameEl) popoverNameEl.textContent = name;
     if (popoverPriceEl) {
-      var price = skuPrices[skuId] || "";
-      if (price && !isOff("sv_kv")) {
+      var shoplinePrice = (pin.getAttribute("data-sv-shopline-price") || "").trim();
+      var price = (!isOff("sv_kv") && skuPrices[skuId]) ? skuPrices[skuId] : shoplinePrice;
+      if (price) {
         popoverPriceEl.textContent = price;
         popoverPriceEl.hidden = false;
       } else {
