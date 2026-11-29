@@ -1,0 +1,5 @@
+/* MV-01 Trial Calibration (L5@v02 PALETTE v1.2.1): --sv-sage-tint #EDF3EC */
+:root {
+  --svd-sage-tint: #EDF3EC;
+  --sv-sage-tint: var(--svd-sage-tint);
+}
