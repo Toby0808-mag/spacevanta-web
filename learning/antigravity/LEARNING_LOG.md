@@ -22,6 +22,7 @@ REVIEW|2026-11-29 06:44|ag/home-catalog-shelf-L5v01|-|0
 <!-- TRIES -->
 TRY|T0001|2026-11-28 22:57|ag/hero-bridge-L5v03|PASS|2d-trust,hero-bridge,sline|Implement L5@v03 0-Hot 3-band hero-bridge baseline|Reused global SVRootPortal and sv-seam aura=true with zero raw hex, zero bare Sline placeholders, and 5 budgeted 4100K WebP assets|Moved from 3D tray architecture in L5@v02 to pure 2D 0-Hot 3-band Plan B + Trust Bridge + BrandFilmCloseBar per L5@v03
 TRY|T0002|2026-11-29 06:44|ag/home-catalog-shelf-L5v01|PASS|home-catalog-shelf,route-a-plus,sv-cart|Implement home-catalog-shelf L5@v01 baseline|Playwright 1440x900 & 375x812 verified: 4-col/76vw, 2.5s idempotency, SVRootPortal Quick Select, safe DOM notranslate brand span, 0 console errors, 0 raw hex|-
+TRY|T0003|2026-11-29 07:48|ag/home-catalog-shelf-L5v01|PASS|locales-patch,shopline-sline,v1-request|Remove {{#comment}} tags, separate locales/en.json patch, and submit V1 request (CAP=75000)|Verified 0 Sline errors, Playwright 1440/375 PASS, and Protocol 06 V1 request submitted|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）

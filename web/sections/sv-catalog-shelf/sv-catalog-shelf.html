@@ -73,7 +73,6 @@
       >{{ section.settings.cat_03_label | default("Home Essentials") }}</button>
     </div>
 
-    {{#comment}} Panel 1: Breakfast & Drinks (4 cards, SSR DOM) {{/comment}}
     <div
       id="sv-shelf-panel-breakfast"
       class="sv-shelf__panel"
@@ -207,7 +206,6 @@
       </div>
     </div>
 
-    {{#comment}} Panel 2: Snacks & Treats (4 cards, kept in SSR DOM) {{/comment}}
     <div
       id="sv-shelf-panel-snacks"
       class="sv-shelf__panel sv-shelf__panel--inactive"
@@ -324,7 +322,6 @@
       </div>
     </div>
 
-    {{#comment}} Panel 3: Home Essentials (4 cards, kept in SSR DOM) {{/comment}}
     <div
       id="sv-shelf-panel-home"
       class="sv-shelf__panel sv-shelf__panel--inactive"
@@ -455,8 +452,8 @@
 </section>
 
 {{#component "sv-cart/sv-cart-quick-select" /}}
-{{#component "script" src="sv-cart/sv-cart.js" | asset_url() /}}
-{{#component "script" src="sv-catalog-shelf/sv-catalog-shelf.js" | asset_url() /}}
+<script src="{{ "sv-cart/sv-cart.js" | asset_url() }}" defer></script>
+<script src="{{ "sv-catalog-shelf/sv-catalog-shelf.js" | asset_url() }}" defer></script>
 
 {{#schema}}
 {

@@ -6,11 +6,12 @@
   - `web/sections/sv-catalog-shelf/sv-catalog-shelf.html` + `snippets/shelf-card.html` + `snippets/shelf-empty.html`
   - `web/public/sv-catalog-shelf/sv-catalog-shelf.css` + `sv-catalog-shelf.js`
   - `web/public/sv-cart/sv-cart.js` + `web/components/sv-cart/sv-cart-quick-select.html` (planned fixed paths per `web-paths.json`, zero Checkout changes)
-  - `web/locales/en.json` (`theme.shelf.*`)
+  - `delivery/ag-home-catalog-shelf-L5v01/locales_en_patch_home-catalog-shelf.json` (pure JSON incremental patch — no overwrite `web/locales/en.json` packed in Shopline zip)
   - `links/LINKS.md` + `deferred/def-shelf-wk-catalog-01/PROPOSAL.md` + `deferred/def-site-routes-01/PROPOSAL.md`
+  - `requests/V1/home-catalog-shelf-L5v01-v1.request.md` (`CAP: 75000`, awaiting review & approval before V1 run)
 - **Cross-Template Dependency:** Registered via `code_checklist.py dep` (`hero-bridge → sv-catalog-shelf:web/sections/sv-catalog-shelf/sv-catalog-shelf.html`, root `#home-catalog-shelf`).
 
-## 1. Playwright Chromium Runtime Verification (`1440×900` & `375×812`)
+## 1. Playwright Chromium Runtime Verification (`1440×900` & `375×812`) & Sline Static Audit
 
 | ID | Criterion | Measured Result | Status |
 | :--- | :--- | :--- | :---: |
@@ -22,9 +23,11 @@
 | **V-06** | PALETTE v1.2.1 & Zero Raw Hex | `STRICT_HEX=1` 0 raw hex, 0 Hot / 0 GLB (`canvasCount: 0`), `alpha <= 6%`, 0 literal `/pages/`, 0 hardcoded prices | **PASS** |
 | **V-07** | Six Kill-Switches & G-0 Socket | `?sv_season=off&sv_motion=off&sv_agent=off` → `seasonAttr: "off"`, `motionAttr: "off"`, `g0Hidden: true` | **PASS** |
 | **V-08** | Paths, Links & Checkout Exclusion | `paths_check.py` PASS, `links_check.py` PASS (`market-festival=LINKED`, `catalog`/`routes=DEFERRED`), 0 Checkout modifications | **PASS** |
-| **V-09** | D-09 Order & Shopline Sline Compliance | Trust → Motivate → Remember (0 countdown/discount/people); native `{{#stylesheet}}`, 0 binary `asset_url()` images, full English `{{#schema}}`; **pending user upload of `home-catalog-shelf_L5v01_increment_shopline.zip` for live Shopline OS 3.0 backend save/preview confirmation** | **PASS (Code/Playwright) · Pending Shopline Upload** |
+| **V-09** | D-09 Order & Sline Remediation | Trust → Motivate → Remember; all `{{#comment}}` & Liquid `{% ... %}` tags = **0**; full `web/locales/en.json` removed (replaced by `locales_en_patch_home-catalog-shelf.json`); native `{{#stylesheet}}`, deferred `<script>`, 0 binary `asset_url()` images, full English self-contained `{{#schema}}` | **PASS (Code/Playwright/Sline) · Awaiting V1 Approval** |
 
 ## 2. Artifacts Synced to Drive (`theme/home-catalog-shelf/antigravity/`)
 - `VERIFY_home-catalog-shelf_v01.md`
 - `shelf_1440_idle.png`, `shelf_1440_quickselect.png`, `shelf_375_idle.png`
-- `home-catalog-shelf_L5v01_increment_shopline.zip` (`--strip web/` code-only incremental package)
+- `home-catalog-shelf_L5v01_increment_shopline.zip` (`--strip web/` code-only incremental package, zero `locales/en.json`)
+- `locales_en_patch_home-catalog-shelf.json` (pure JSON incremental patch)
+- `home-catalog-shelf-L5v01-v1.request.md` (`CAP: 75000`)
