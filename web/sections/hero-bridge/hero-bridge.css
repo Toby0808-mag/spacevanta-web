@@ -181,7 +181,9 @@
   overflow: hidden;
   background: var(--sv-hb-warm-mid);
 }
-.sv-hb-canvas__img {
+.sv-hb-canvas__picture,
+.sv-hb-canvas__img,
+.sv-hb-placeholder-svg {
   display: block;
   width: 100%;
   height: 100%;
