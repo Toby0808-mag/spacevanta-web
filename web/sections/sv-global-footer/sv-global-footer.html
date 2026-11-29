@@ -12,7 +12,6 @@
   data-sv-season-allow="{{ section.settings.allow_season_override }}"
 >
   <div class="sv-ftr__inner">
-    {{#comment}} BAND 1 · 4 Balanced Navigation Columns (20 Links · Single SSR DOM) {{/comment}}
     <nav class="sv-ftr-nav" aria-label="Footer Navigation">
       <details class="sv-ftr-col" open>
         <summary class="sv-ftr-col__summary">
@@ -71,7 +70,6 @@
       </details>
     </nav>
 
-    {{#comment}} BAND 2 · Wordmark, Human Support (Email & WhatsApp), Shared Market Trigger {{/comment}}
     <div class="sv-ftr-band2">
       <div class="sv-ftr-brand">
         <div class="sv-ftr-wordmark">
@@ -121,7 +119,6 @@
       </div>
     </div>
 
-    {{#comment}} BAND 3 · HK Legal Entity + Monochrome Stripe Badges + G-0 Clearance {{/comment}}
     <div class="sv-ftr-band3">
       <div class="sv-ftr-legal">
         <p class="sv-ftr-entity">
@@ -162,7 +159,7 @@
   </script>
 </footer>
 
-{{#component "script" src="sv-global-footer/sv-global-footer.js" | asset_url() /}}
+<script src="{{ "sv-global-footer/sv-global-footer.js" | asset_url() }}" defer></script>
 
 {{#schema}}
 {

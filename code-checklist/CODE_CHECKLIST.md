@@ -1,7 +1,7 @@
 # Antigravity 代码清单：全局/驱动层共用代码
 
 PULLED_SHA: d61b1fc07741637eef7d89fd3a9319b7b4b26c10
-UPDATED_AT: 2026-11-29 06:48
+UPDATED_AT: 2026-11-29 07:47
 UPDATED_BY: ag/global-footer-L5v01
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
@@ -63,6 +63,8 @@ FILE|workers/mto-status/MAINTENANCE.md|dd03329ee996|d61b1fc|L5@v01|ag
 <!-- CHANGES -->
 CHG|2026-11-28 22:57|ag/hero-bridge-L5v03|L5@v03|无文件变动
 CHG|2026-11-29 06:48|ag/global-footer-L5v01|L5@v01|无文件变动
+CHG|2026-11-29 07:46|ag/global-footer-L5v01|L5@v01|无文件变动
+CHG|2026-11-29 07:47|ag/global-footer-L5v01|L5@v01|无文件变动
 <!-- /CHANGES -->
 
 ## 4. 拉取记录

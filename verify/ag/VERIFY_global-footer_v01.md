@@ -6,10 +6,10 @@
 - **Scope:**
   - `web/sections/sv-global-footer/sv-global-footer.html` + `snippets/footer-nav-columns.html` + `snippets/footer-payment-badges.html`
   - `web/public/sv-global-footer/sv-global-footer.css` + `sv-global-footer.js`
-  - `web/locales/en.json` (`theme.footer.*`)
+  - `delivery/ag-global-footer-L5v01/locales_en_patch_global-footer.json` (pure JSON incremental patch — no overwrite `web/locales/en.json` packed in Shopline zip)
   - `links/LINKS.md` + `deferred/def-site-routes-01/PROPOSAL.md`
 
-## 1. Playwright Chromium Runtime Verification (`1440×900` & `375×812`)
+## 1. Playwright Chromium Runtime Verification (`1440×900` & `375×812`) & Sline Static Audit
 
 | ID | Criterion | Measured Result | Status |
 | :--- | :--- | :--- | :---: |
@@ -21,9 +21,10 @@
 | **V-06** | PALETTE v1.2.1 & Lowest Compatible Tier | `STRICT_HEX=1` 0 raw hex, `alpha = 0%` (`--sv-paper-subtle` main surface), 0 seam blue link text, `canvasOrVideoCount: 0`, 0 Hot / 0 GLB | **PASS** |
 | **V-07** | G-0 Clearance & Six Kill-Switches | Desktop Band 3 `padding-right: 128px` (`>= 120px`); Mobile `padding-bottom: 64px + safe-area`; `?sv_season=off&sv_motion=off&sv_agent=off` → `seasonAttr: "off"`, `motionAttr: "off"`, `g0Hidden: true` | **PASS** |
 | **V-08** | Paths, Links, `NO_VARIANT` & Checkout | `paths_check.py` PASS, `links_check.py` PASS (`shipping-intelligence`/`mto-status`/`market-festival` = `LINKED`, 20 routes = `DEFERRED`), 0 variant requests (`NO_VARIANT`), Checkout untouched | **PASS** |
-| **V-09** | Shopline Sline & Pre-Final Delivery | Native `{{#stylesheet}}`, 0 binary `asset_url()` refs, full English `{{#schema}}`; **pending user upload of `global-footer_L5v01_increment_shopline.zip` and L4 engineering review before `FINAL.md` three-end delivery** | **PASS (Code/Playwright) · Pending Shopline Upload** |
+| **V-09** | Sline Remediation & Shopline Package | All `{{#comment}}` / `{{/comment}}` & Liquid `{% ... %}` tags = **0** across `sv-global-footer.html` & `snippets/`; full `web/locales/en.json` removed (replaced by `locales_en_patch_global-footer.json`); native `{{#stylesheet}}`, 0 binary `asset_url()` refs, full English self-contained `{{#schema}}`; **ready for Shopline OS 3.0 re-upload & L4 re-review** | **PASS (Code/Playwright/Sline) · Ready for Re-Upload** |
 
 ## 2. Artifacts Synced to Drive (`theme/global-footer/antigravity/`)
 - `VERIFY_global-footer_v01.md`
 - `footer_1440_idle.png`, `footer_375_idle.png`
-- `global-footer_L5v01_increment_shopline.zip` (`--strip web/` code-only incremental package)
+- `global-footer_L5v01_increment_shopline.zip` (`--strip web/` code-only incremental package, zero `locales/en.json`)
+- `locales_en_patch_global-footer.json` (pure JSON incremental patch)
