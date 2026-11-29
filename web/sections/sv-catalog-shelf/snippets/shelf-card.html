@@ -1,0 +1,23 @@
+<article class="sv-shelf-card" data-sv-shelf-card data-sku-id="{{ sku_id }}" data-sku-title="{{ sku_title }}" data-pdp-url="{{ sku_url }}">
+  <div class="sv-shelf-card__media">
+    <a class="sv-shelf-card__link" href="{{ sku_url }}" data-route-key="route.product_detail">
+      {{#if sku_image}}
+        <img src="{{ sku_image | image_url(width=640) }}" alt="{{ sku_title }}" loading="lazy" />
+      {{#else/}}
+        <svg viewBox="0 0 320 400" role="img" aria-label="{{ sku_title }}">
+          <rect width="320" height="400" fill="var(--sv-paper-subtle, var(--svd-paper-2))"/>
+          <rect x="76" y="108" width="168" height="196" rx="10" fill="var(--sv-paper, var(--svd-paper))" stroke="var(--sv-border, var(--svd-line))" stroke-width="1.5"/>
+        </svg>
+      {{/if}}
+    </a>
+    <a class="sv-shelf-card__add" href="{{ sku_url }}" data-sv-shelf-add data-action="{{ add_action | default("quick-add") }}" aria-label="Quick add {{ sku_title }}">
+      <svg data-icon-plus width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <svg data-icon-check width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" hidden><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+  <a class="sv-shelf-card__link sv-shelf-card__info" href="{{ sku_url }}" data-route-key="route.product_detail">
+    <h3 class="sv-shelf-card__title" data-sv-slot="sku_title">{{ sku_title }}</h3>
+    {{#if sku_spec}}<p class="sv-shelf-card__spec" data-sv-slot="sku_spec">{{ sku_spec }}</p>{{/if}}
+    {{#if sku_price}}<p class="sv-shelf-card__price" data-sv-slot="sku_price">{{ sku_price }}</p>{{/if}}
+  </a>
+</article>
