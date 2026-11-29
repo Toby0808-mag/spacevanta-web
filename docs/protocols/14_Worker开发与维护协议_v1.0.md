@@ -21,6 +21,8 @@ workers/<name>/
   tests/                  测试
   DEPLOY.md               每次发布的部署与回滚清单
 ```
+**SQL、wrangler.toml、测试、CHANGELOG、DEPLOY 由 Antigravity 在施工各 worker 时重新配（2026-11-30 你确认，不用你再发）**：以仓库里的基线源码为准重建——表结构从源码里的 `CREATE TABLE`/`ensureSchema` 与查询语句整理成 `migrations/`；绑定与变量从 `REGISTRY.md` 的名字整理成 `wrangler.toml`（不含密钥）；测试按各 worker 的路由与契约重写。与线上 D1 对账只用**只读**查询（如 `PRAGMA table_info`、`SELECT count(*)`），**不得对线上库跑建表/改表/删数据**，那是 CFOPS 操作，要你批准。重建出的内容不能改变现有行为；与基线不一致处写进验证报告。
+
 命名：Cloudflare 名 `space-vanta-<name>`，仓库目录 `<name>`。未开放的 worker 在 `deferred/<id>/` 施工，开放后才移入 `workers/`（移入需 BACKEND 批准）。
 
 ## 3. 写法规范

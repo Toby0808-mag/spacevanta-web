@@ -72,7 +72,7 @@ catalog（未开放）：设计目标是成为"商品识别与归属"的单一�
 
 ## 5. 待核对（Antigravity 施工时补全；影响收款/运费的先做）
 1. **基线与线上是否一致**：控制台里 mto-status 有 `MTO_MODEL`、`MTO_QUOTA_KV`、`MTO_QUOTA_PEPPER`、`MTO_UPSTREAM*` 但基线源码没用到它们，源码里的 `DRAFT_*`、`MAIL_*` 控制台又没设——说明要么是为后续开发预配，要么线上不是这份源码。请从控制台"编辑代码"导出线上版本对比。
-2. **CORS**：各 worker 的公共路由是否放行 `https://spacevanta.com`（源码里 bundle/catalog/mto-status 有 `ALLOWED_ORIGINS`，festival/shipping 有各自白名单）。
-3. **bundle 的 Cron**：源码 `planFor()` 以北京时间 03:00（UTC 19:00）作为日检、周日周检、每月 1 日月检，额外时段做复查；控制台列出的是 03:00(月1日)、每 19 分钟、17:00、11:00（UTC，且限月份），**没有看到每天 UTC 19:00 的日检**。请确认日检是否在运行（bundle `/admin/status` 的最近一次同步时间可以看出）。
+2. **CORS**：R2 桶 `sv-models` 已核对（2026-11-30）：允许 `https://spacevanta.com`、`https://www.spacevanta.com`、`https://space-206e.myshopline.com`，方法 GET/HEAD，无生命周期清理规则（仅 7 天中止未完成分片上传）。各 worker 的公共路由是否放行 `https://spacevanta.com`（源码里 bundle/catalog/mto-status 有 `ALLOWED_ORIGINS`，festival/shipping 有各自白名单）。
+3. **bundle 的 Cron：已确认在跑**（2026-11-30，你看了 `/admin/status`：每天 UTC 19:00 起以约 19 分钟间隔连续几次 `daily` 同步，即北京时间 03:00–04:00，最近为 11-29 19:57 UTC）。所以控制台里"每 19 分钟"那条负责的就是这个窗口。仍留意：`signals14d` 里 **JP 市场 apply_fail=83 / apply_ok=17**（折扣码应用失败占多数），`codes` 里有一条已退役的 combo 码曾因 `percent 3.9` 不是整数而失败——前者建议让 Antigravity 排查（JP 是否在售/币种/折扣码规则）。
 4. promotion 与 catalog 的 Cron 设置、promotion 的被截断的密钥名全称。
-5. 各 worker 的 `wrangler.toml`（不含密钥）补入 `workers/<name>/`。
+5. SQL 迁移、`wrangler.toml`、测试、CHANGELOG、DEPLOY：由 Antigravity 施工各 worker 时重新配（14 §2，只读对账线上 D1）。
