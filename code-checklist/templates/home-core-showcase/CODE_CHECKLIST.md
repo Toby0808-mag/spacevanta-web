@@ -1,0 +1,43 @@
+# Antigravity 代码清单：模板「home-core-showcase」内部代码
+
+PULLED_SHA: f9f35068c2f4fb50ceeaa4c5e3bcdcdc82ef1ff7
+UPDATED_AT: 2026-11-29 03:17
+UPDATED_BY: ag/home-core-showcase-L5v01
+
+规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
+
+## 1. 在途施工锁
+<!-- LOCKS -->
+LOCK|ag/home-core-showcase-L5v01|web/sections/home-core-showcase/|f9f35068c2|2026-11-29 03:14|DONE
+LOCK|ag/home-core-showcase-L5v01|web/templates/home-core-showcase.json|f9f35068c2|2026-11-29 03:14|DONE
+<!-- /LOCKS -->
+
+## 2. 文件台账
+<!-- FILES -->
+FILE|web/sections/home-core-showcase/home-core-showcase.css|96b43f59b752|c50919d|L5@v01|ag
+FILE|web/sections/home-core-showcase/home-core-showcase.html|b27c34c13dd3|c50919d|L5@v01|ag
+FILE|web/sections/home-core-showcase/home-core-showcase.js|a45b179956c9|c50919d|L5@v01|ag
+FILE|web/templates/home-core-showcase.json|d85742d12072|c50919d|L5@v01|ag
+<!-- /FILES -->
+
+## 3. 变更记录
+<!-- CHANGES -->
+CHG|2026-11-29 03:16|ag/home-core-showcase-L5v01|L5@v01|A:web/sections/home-core-showcase/home-core-showcase.css A:web/sections/home-core-showcase/home-core-showcase.html A:web/sections/home-core-showcase/home-core-showcase.js A:web/templates/home-core-showcase.json
+CHG|2026-11-29 03:17|ag/home-core-showcase-L5v01|L5@v01|A:web/sections/home-core-showcase/home-core-showcase.css A:web/sections/home-core-showcase/home-core-showcase.html A:web/sections/home-core-showcase/home-core-showcase.js A:web/templates/home-core-showcase.json
+<!-- /CHANGES -->
+
+## 4. 拉取记录
+<!-- PULLS -->
+PULL|ag/home-core-showcase-L5v01|f9f35068c2|2026-11-29 03:14|无重叠
+<!-- /PULLS -->
+
+## 5. 依赖其他模板内部组件（DEP|被依赖模板|路径|被依赖方基线SHA|时间）
+<!-- DEPS -->
+DEP|hero-bridge|web/sections/hero-bridge/hero-bridge.html|f9f35068c2f4fb50ceeaa4c5e3bcdcdc82ef1ff7|2026-11-29 03:14
+<!-- /DEPS -->
+
+## 6. 已保留的源实现（SRC|批次|分支|路径|修改前基线SHA|KEPT/HOLD；仅全局/驱动层）
+<!-- SOURCES -->
+<!-- /SOURCES -->
+
+## 7. 异常与人工备注
