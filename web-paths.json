@@ -3,17 +3,71 @@
   "_重要": "你上传的 SpaceVantaBase 里的路径【不是】正式采用的路径，可自定义，仅作为命名与写法的参考。",
   "repo_prefix": "web/",
   "fixed": [
-    { "id": "dna",        "path": "public/sv-dna/",        "status": "EXISTING", "note": "DNA 样式与 sv-core" },
-    { "id": "vendor",     "path": "public/sv-vendor/",     "status": "EXISTING", "note": "three 等第三方库" },
-    { "id": "dna-head",   "path": "components/sv-dna-head.html", "status": "EXISTING", "note": "全局头部注入" },
-    { "id": "dna-body",   "path": "components/sv-dna-body.html", "status": "EXISTING", "note": "全局配置节点与 core 加载" },
-    { "id": "driver",     "path": "public/sv-driver/",     "status": "PLANNED",  "note": "全局驱动层（模型资产、软特效）" },
-    { "id": "driver-ui",  "path": "components/sv-driver/", "status": "PLANNED",  "note": "驱动层的标记与样式组件" },
-    { "id": "cart",       "path": "public/sv-cart/",       "status": "PLANNED",  "note": "我们的购物车扩展脚本；不得改平台 Checkout" },
-    { "id": "cart-ui",    "path": "components/sv-cart/",   "status": "PLANNED",  "note": "我们的购物车扩展组件" }
+    {
+      "id": "dna",
+      "path": "public/sv-dna/",
+      "status": "EXISTING",
+      "note": "DNA 样式与 sv-core"
+    },
+    {
+      "id": "vendor",
+      "path": "public/sv-vendor/",
+      "status": "EXISTING",
+      "note": "three 等第三方库"
+    },
+    {
+      "id": "dna-head",
+      "path": "components/sv-dna-head.html",
+      "status": "EXISTING",
+      "note": "全局头部注入"
+    },
+    {
+      "id": "dna-body",
+      "path": "components/sv-dna-body.html",
+      "status": "EXISTING",
+      "note": "全局配置节点与 core 加载"
+    },
+    {
+      "id": "driver",
+      "path": "public/sv-driver/",
+      "status": "PLANNED",
+      "note": "全局驱动层（模型资产、软特效）"
+    },
+    {
+      "id": "driver-ui",
+      "path": "components/sv-driver/",
+      "status": "PLANNED",
+      "note": "驱动层的标记与样式组件"
+    },
+    {
+      "id": "cart",
+      "path": "public/sv-cart/",
+      "status": "EXISTING_IN_PRODUCTION",
+      "note": "生产主题已有 public/sv-cart/*（购物车页与迷你购物车，见项目文档 00）；当前 Base 里没有，待并入；不得改平台 Checkout"
+    },
+    {
+      "id": "cart-ui",
+      "path": "components/sv-cart/",
+      "status": "PLANNED",
+      "note": "我们的购物车扩展组件"
+    },
+    {
+      "id": "market",
+      "path": "public/sv-market/",
+      "status": "EXISTING_IN_PRODUCTION",
+      "note": "节日公告条（生产主题已有；Base 里没有，待并入）"
+    },
+    {
+      "id": "model",
+      "path": "public/sv-model/",
+      "status": "EXISTING_IN_PRODUCTION",
+      "note": "MTO/首页 hero 共用的模型文件（生产主题已有；Base 里没有，待并入）"
+    }
   ],
   "free_examples": [
-    "sections/sv-<模版名>/", "public/sv-<模版名>/", "blocks/…（模版私有）",
+    "sections/sv-<模版名>/",
+    "public/sv-<模版名>/",
+    "blocks/…（模版私有）",
     "当前 Base 里的 sv-bundle、sv-hero-bridge、sv-slot 属于模版私有，不固定"
   ],
   "naming": "目录与文件 kebab-case，我们自己的前缀 sv-；平台自带目录（components/cart、sections/main-cart、public/cart 等）不是我们的路径，按平台规则，且不得改 Checkout。"

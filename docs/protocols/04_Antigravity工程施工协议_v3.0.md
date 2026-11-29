@@ -30,6 +30,8 @@ V1/V2/P1/P2 变体与精细度，不必等每代结尾：提交申请 → Gemini
 - 模型资产按 12（.glb、技术闸、Cloudflare、全局驱动层）。
 - 默认一并配置 worker 链接与模型调用链接（`links/LINKS.md`）；未开放者标 DEFERRED，经用户批准后在 `deferred/<id>/` 专项区域做。
 
+- Worker 的开发、维护、更改按 14；登记在 `workers/REGISTRY.md`，端点契约在 `contracts/ENDPOINTS.md`。
+
 ## 7. 记录义务
 按 09：代码清单、学习记录、交付清单；被退回重交付须过链路验证。
 
