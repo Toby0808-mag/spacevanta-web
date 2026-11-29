@@ -5,11 +5,12 @@
   <id>.request.md   申请（Antigravity 写；只能新增，提交后不得改）
   <id>.review.md    Gemini 复核（design 分支写）
   <id>.approval.md  用户批准（gov 分支写；含 APPROVED_BY: user）
-类型：V1 V2 P1 P2 POSS BACKEND
+类型：V1 V2 P1 P2 POSS BACKEND CFOPS
 必填字段（缺一不予提交）：
   V1/V2/P1/P2：BASE_ASSET（已落地资产 id）、HYPOTHESIS、BENEFIT、CAP（token 上限）、WHY_WORTH
   POSS：BENEFITS（利益）、RISKS（风险）、DIRECTION（探索方向）、APPROACH（思路）、STATEMENT（声明：不改变 L5、不作为变体偷跑）
   BACKEND：KIND（MECHANISM/ABOLISH_WORKER/NEW_WORKER）、TARGET、REASON、BENEFITS、RISKS、ROLLBACK
+  CFOPS（Cloudflare 额外配置操作明细：KV、CORS、生命周期、Access、绑定等）：TARGET、OPERATIONS（逐步操作）、WHY、RISKS、ROLLBACK；无需 Gemini 复核，用户批准即可
 并且：同步声明 DRIVE_SYNCED: yes（Drive 与 GitHub 双端一致，附 SHA256）"""
 import re, sys, subprocess, os, json, fnmatch
 
@@ -20,6 +21,7 @@ REQ = {
     'P2': ['BASE_ASSET', 'HYPOTHESIS', 'BENEFIT', 'CAP', 'WHY_WORTH'],
     'POSS': ['BENEFITS', 'RISKS', 'DIRECTION', 'APPROACH', 'STATEMENT'],
     'BACKEND': ['KIND', 'TARGET', 'REASON', 'BENEFITS', 'RISKS', 'ROLLBACK'],
+    'CFOPS': ['TARGET', 'OPERATIONS', 'WHY', 'RISKS', 'ROLLBACK'],
 }
 COMMON = ['DRIVE_SYNCED', 'SHA256']
 
@@ -71,7 +73,7 @@ def main(base, head, branch):
     changed = [l.split('\t') for l in git('diff', '--name-status', '-M', '%s...%s' % (base, head)).splitlines() if l]
     for c in changed:
         st, f = c[0][0], c[-1]
-        m = re.match(r'^requests/(V1|V2|P1|P2|POSS|BACKEND)/([^/]+)\.(request|review|approval)\.md$', f)
+        m = re.match(r'^requests/(V1|V2|P1|P2|POSS|BACKEND|CFOPS)/([^/]+)\.(request|review|approval)\.md$', f)
         if f.startswith('requests/') and f.endswith('/README.md'):
             continue
         if f.startswith('requests/') and not m:
@@ -94,7 +96,7 @@ def main(base, head, branch):
                 err.append('%s：批准只能由用户（gov 分支）写' % f)
             elif 'APPROVED_BY: user' not in git('show', '%s:%s' % (head, f), ok=True):
                 err.append('%s：批准文件缺少 APPROVED_BY: user' % f)
-            if not git('show', '%s:requests/%s/%s.review.md' % (head, typ, rid), ok=True):
+            if typ != 'CFOPS' and not git('show', '%s:requests/%s/%s.review.md' % (head, typ, rid), ok=True):
                 err.append('%s：没有 Gemini 复核（%s.review.md）不得批准' % (f, rid))
     # 跑之前必须有批准：V/P 的沙箱运行
     for c in changed:

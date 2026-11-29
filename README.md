@@ -20,6 +20,8 @@ requests/{V1,V2,P1,P2,POSS,BACKEND}/ 申请 / 复核 / 批准
 protected-data.json                  受保护的现有源数据
 web/  assets/3d/{products,ecosystem,smart}/
 workers/  contracts/                 Cloudflare 与后端（Antigravity）
+links/LINKS.md  deferred/<id>/       worker/模型调用的连接登记；未开放项经批准后的专项区域
+model-gate.json  web-paths.json       模型技术闸配置；固定路径配置（gov 维护）
 track/  verify/{ag,cu}/  change/
 learning/  delivery/  code-checklist/
 u-runs/{ag,cu}/                      U 系列自动运行产出（沙箱）

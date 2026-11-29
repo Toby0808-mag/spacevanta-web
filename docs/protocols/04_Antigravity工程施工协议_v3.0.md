@@ -23,6 +23,12 @@ V1/V2/P1/P2 变体与精细度，不必等每代结尾：提交申请 → Gemini
 - 一律先提交 BACKEND 申请（KIND：MECHANISM / ABOLISH_WORKER / NEW_WORKER；TARGET、REASON、BENEFITS、RISKS、ROLLBACK 必填）→ Gemini 复核 → 用户批准。
 - 施工分支在 `delivery/<分支>/BACKEND_APPROVAL.txt` 写 `REQUEST: <id>`，CI 校验 base 上已有批准。
 - 回滚方案必须可执行。
+- **Cloudflare 默认之外的配置**（KV、CORS、生命周期、Access、绑定、新域名等）先提交 CFOPS 操作明细，用户批准后执行（12 §3）。
+
+## 6A. 交付与连接
+- 交付按 11（三端；L4 通过后清理 `_trial/`；对话直接给增量包）。
+- 模型资产按 12（.glb、技术闸、Cloudflare、全局驱动层）。
+- 默认一并配置 worker 链接与模型调用链接（`links/LINKS.md`）；未开放者标 DEFERRED，经用户批准后在 `deferred/<id>/` 专项区域做。
 
 ## 7. 记录义务
 按 09：代码清单、学习记录、交付清单；被退回重交付须过链路验证。

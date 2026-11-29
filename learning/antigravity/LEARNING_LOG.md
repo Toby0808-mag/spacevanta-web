@@ -14,11 +14,13 @@ BASE|B005|sv-core|window.SpaceVanta：market/season/api/slots；失败静默回�
 
 ## 2. 施工前已读 REVIEWS（REVIEW|时间|分支|标签|看到的失败条数）
 <!-- REVIEWS -->
+REVIEW|2026-11-28 22:57|ag/hero-bridge-L5v03|2d-trust,hero-bridge,sline|0
 REVIEW|2026-11-28 23:01|ag-u/bundle-U1|cloudflare,cold-p2,damping,glb,hotspot,material-merge,pbr,smart-model|0
 <!-- /REVIEWS -->
 
 ## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
 <!-- TRIES -->
+TRY|T0001|2026-11-28 22:57|ag/hero-bridge-L5v03|PASS|2d-trust,hero-bridge,sline|Implement L5@v03 0-Hot 3-band hero-bridge baseline|Reused global SVRootPortal and sv-seam aura=true with zero raw hex, zero bare Sline placeholders, and 5 budgeted 4100K WebP assets|Moved from 3D tray architecture in L5@v02 to pure 2D 0-Hot 3-band Plan B + Trust Bridge + BrandFilmCloseBar per L5@v03
 TRY|T0001|2026-11-28 23:11|ag-u/bundle-U1|PASS|glb,mother-rig|D1显式导出Bundle_MOTHER三锚点|GLB显式导出anchor_A/B/C空节点与坐标0误差对齐，0三角0材质0阴影0Rotor，GLTFLoader往返100%匹配getMotherInspection|-
 TRY|T0002|2026-11-28 23:11|ag-u/bundle-U1|PASS|glb,thin-shell,vp5|D2剥离34KB程序化几何收口纯GLB薄壳|移除bundle-geometry.js后舞台JS净降88.6%至7.5KB，dispose几何差值为0，404/超300MB/损坏GLB全部直退V-P5零白屏零转圈|-
 TRY|T0003|2026-11-28 23:11|ag-u/bundle-U1|PASS|autofit,damping,glb|D3六格外部SKU自动居中贴底与容差缩放|Box3统一等比缩放与min.y=0贴底通过9款现役+2款异形超大偏心GLB，clip_slot_swap临界阻尼300ms零穿底|-
