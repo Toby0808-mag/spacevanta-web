@@ -34,6 +34,7 @@ allowed(){ # $1=path
   case "$p" in
     change/CR-*.md) return 0;;
     track/TRACK_*.md) { [ "$ROLE" = ag ] || [ "$ROLE" = cu ]; } && return 0; return 1;;
+    requests/*/README.md) [ "$ROLE" = gov ] && return 0; return 1;;
     requests/*/*.request.md) { [ "$ROLE" = ag ] || [ "$ROLE" = cu ]; } && return 0; return 1;;
     requests/*/*.review.md) [ "$ROLE" = design ] && return 0; return 1;;
     requests/*/*.approval.md) [ "$ROLE" = gov ] && return 0; return 1;;
@@ -52,7 +53,7 @@ allowed(){ # $1=path
     cu) case "$p" in verify/cu/*|learning/cursor/*|delivery/*|code-checklist/*) return 0;; esac
         takeover_ok "$p" && return 0;;
     design) case "$p" in design/*|docs/brand/*) return 0;; esac;;
-    gov) case "$p" in .github/*|.cursor/*|.agent/*|scripts/*|docs/*|AGENTS.md|README.md|.gitignore|.gitattributes|protected-data.json|model-gate.json|links/*|deferred/*|code-checklist/scopes.json) return 0;; esac;;
+    gov) case "$p" in .github/*|.cursor/*|.agent/*|scripts/*|docs/*|AGENTS.md|README.md|.gitignore|.gitattributes|protected-data.json|model-gate.json|web-paths.json|links/*|deferred/*|code-checklist/scopes.json) return 0;; esac;;
   esac
   return 1
 }
@@ -86,6 +87,7 @@ python3 "$D/request_check.py" check "$BASE" "$HEAD" "$BRANCH" || fail=1
 # 模型技术闸 A（.glb）与链接登记（worker/模型调用的 LINKED/DEFERRED）
 python3 "$D/model_gate.py" check "$BASE" "$HEAD" || fail=1
 python3 "$D/links_check.py" check "$BASE" "$HEAD" "$BRANCH" || fail=1
+python3 "$D/paths_check.py" check "$BASE" "$HEAD" "$BRANCH" || fail=1
 
 # U 系列：token 限额与空转闸
 while IFS= read -r sheet; do

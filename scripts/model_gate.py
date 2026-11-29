@@ -6,12 +6,18 @@
   2. .glb：魔数 glTF、版本 2、头部长度=文件大小、首块为 JSON、asset.version=2.0、
      extensionsRequired ⊆ 允许表、buffers/images 不得引用外部 uri（须自包含）
   3. 同目录 MODEL_MANIFEST.json 必须登记每个 glb（_trial/ 下除外）：
-     {"models":[{"file","id","r_tier":"r1|r2|r3","store":"R2|KV|ARTIFACTS|OTHER","key","sha256","bytes"}]}
-     sha256/bytes 必须与文件一致；bytes 不超过该 r 档上限
+     {"models":[{"file","id","r_tier":"r1|r2|r3","store":"R2|KV|ARTIFACTS|OTHER","key","sha256","bytes",
+                 "in_repo":true|false,"l5_budget_bytes":可选}]}
+     sha256/bytes 必须与文件一致
+  4. 体积：硬上限 300MB（Cloudflare 控制台单文件上传上限，超过即失败）；r 档只给"建议值"警告，不阻塞迭代；
+     只有 L5 明确写了 l5_budget_bytes 时，超出才失败
+  5. 仓库限制：GitHub 单文件 100MB 硬上限、网页上传 25MB。仓库内 .glb 不得超过 repo_max_bytes（90MB）；
+     更大的模型登记 in_repo:false（只登记 sha256/bytes/key，文件本体放 Cloudflare 与 Drive）
 深度检查（Khronos glTF-Validator / glTF-Transform / three.js GLTFLoader / react-three-fiber）见协议 12 的 B、C 闸。"""
-import sys, json, struct, hashlib, subprocess, os, posixpath
+import sys, json, struct, hashlib, subprocess, os, posixpath, re
 
-CFG_DEFAULT = {"max_bytes": {"r1": 2097152, "r2": 6291456, "r3": 15728640}, "allowed_extensions_required": [],
+CFG_DEFAULT = {"hard_max_bytes": 314572800, "repo_max_bytes": 94371840, "warn_bytes": {"r1": 10485760, "r2": 41943040, "r3": 104857600},
+               "allowed_extensions_required": [],
                "allowed_stores": ["R2", "KV", "ARTIFACTS", "OTHER"], "forbidden_main_ext": [".gltf", ".fbx", ".obj"]}
 
 
@@ -60,6 +66,41 @@ def check_glb(path, b, cfg):
     return err, j
 
 
+def manifest_check(f, d, head, cfg, b):
+    err = []
+    raw = run('show', '%s:%s/MODEL_MANIFEST.json' % (head, d))
+    if raw is None:
+        return ['%s：同目录缺少 MODEL_MANIFEST.json 登记' % f]
+    try:
+        mf = json.loads(raw.decode('utf-8'))
+    except Exception as ex:
+        return ['%s/MODEL_MANIFEST.json 不是合法 JSON：%s' % (d, ex)]
+    ent = [m for m in mf.get('models', []) if m.get('file') == posixpath.basename(f)]
+    if not ent:
+        return ['%s：未在 MODEL_MANIFEST.json 登记' % f]
+    m = ent[0]
+    for k in ('id', 'r_tier', 'store', 'key', 'sha256', 'bytes'):
+        if m.get(k) in (None, ''):
+            err.append('%s 的登记缺少 %s' % (f, k))
+    if m.get('in_repo', True) is False:
+        err.append('%s：登记为 in_repo:false 但文件却在仓库里，请二选一' % f)
+    if m.get('store') and m['store'] not in cfg.get('allowed_stores', []):
+        err.append('%s 的 store 必须是 %s' % (f, '/'.join(cfg.get('allowed_stores', []))))
+    if m.get('sha256') and m['sha256'] != hashlib.sha256(b).hexdigest():
+        err.append('%s：sha256 与登记不一致' % f)
+    if m.get('bytes') is not None and int(m['bytes']) != len(b):
+        err.append('%s：bytes 与登记不一致（文件 %d）' % (f, len(b)))
+    tiers = cfg.get('warn_bytes', {})
+    if m.get('r_tier') not in tiers:
+        err.append('%s 的 r_tier 必须是 %s' % (f, '/'.join(tiers)))
+    else:
+        if len(b) > tiers[m['r_tier']]:
+            print('WARN: %s：%d 字节超过 %s 档建议值 %d（仅提示，不阻塞；以 L5 预算为准）' % (f, len(b), m['r_tier'], tiers[m['r_tier']]))
+        if m.get('l5_budget_bytes') and len(b) > int(m['l5_budget_bytes']):
+            err.append('%s：%d 字节超过 L5 写明的预算 %d' % (f, len(b), int(m['l5_budget_bytes'])))
+    return err
+
+
 def main(base, head):
     cfg = json.loads((run('show', '%s:model-gate.json' % head) or b'null') or b'null') or CFG_DEFAULT
     out = run('diff', '--name-status', '-M', '%s...%s' % (base, head)) or b''
@@ -83,35 +124,29 @@ def main(base, head):
         err += ['%s：%s' % (f, x) for x in e]
         if '/_trial/' in '/' + f:
             continue
+        if len(b) > cfg.get('hard_max_bytes', 314572800):
+            err.append('%s：%d 字节超过 300MB 硬上限' % (f, len(b)))
+        if len(b) > cfg.get('repo_max_bytes', 94371840):
+            err.append('%s：超过 GitHub 仓库单文件限制（>90MB），请改为 in_repo:false，只登记不入库' % f)
         d = posixpath.dirname(f)
-        raw = run('show', '%s:%s/MODEL_MANIFEST.json' % (head, d))
-        if raw is None:
-            err.append('%s：同目录缺少 MODEL_MANIFEST.json 登记' % f)
-            continue
-        try:
-            mf = json.loads(raw.decode('utf-8'))
-        except Exception as ex:
-            err.append('%s/MODEL_MANIFEST.json 不是合法 JSON：%s' % (d, ex))
-            continue
-        ent = [m for m in mf.get('models', []) if m.get('file') == posixpath.basename(f)]
-        if not ent:
-            err.append('%s：未在 MODEL_MANIFEST.json 登记' % f)
-            continue
-        m = ent[0]
-        for k in ('id', 'r_tier', 'store', 'key', 'sha256', 'bytes'):
-            if m.get(k) in (None, ''):
-                err.append('%s 的登记缺少 %s' % (f, k))
-        if m.get('store') and m['store'] not in cfg.get('allowed_stores', []):
-            err.append('%s 的 store 必须是 %s' % (f, '/'.join(cfg.get('allowed_stores', []))))
-        if m.get('sha256') and m['sha256'] != hashlib.sha256(b).hexdigest():
-            err.append('%s：sha256 与登记不一致' % f)
-        if m.get('bytes') is not None and int(m['bytes']) != len(b):
-            err.append('%s：bytes 与登记不一致（文件 %d）' % (f, len(b)))
-        cap = cfg.get('max_bytes', {}).get(m.get('r_tier'))
-        if m.get('r_tier') not in cfg.get('max_bytes', {}):
-            err.append('%s 的 r_tier 必须是 %s' % (f, '/'.join(cfg.get('max_bytes', {}))))
-        elif len(b) > cap:
-            err.append('%s：%d 字节超过 %s 档上限 %d' % (f, len(b), m['r_tier'], cap))
+        err += manifest_check(f, d, head, cfg, b)
+    # 只登记不入库的大模型：本次改动的 MODEL_MANIFEST.json 里的 in_repo:false 条目
+    for line in out.decode('utf-8').splitlines():
+        p = line.split('\t'); f = p[-1]
+        if line[0] != 'D' and f.startswith('assets/3d/') and f.endswith('/MODEL_MANIFEST.json') and '/_trial/' not in '/' + f:
+            try:
+                mf = json.loads(run('show', '%s:%s' % (head, f)).decode('utf-8'))
+            except Exception as ex:
+                err.append('%s 不是合法 JSON：%s' % (f, ex)); continue
+            for m in mf.get('models', []):
+                if m.get('in_repo', True) is False:
+                    for k in ('id', 'r_tier', 'store', 'key', 'sha256', 'bytes'):
+                        if m.get(k) in (None, ''):
+                            err.append('%s：%s（in_repo:false）缺少 %s' % (f, m.get('file'), k))
+                    if m.get('bytes') and int(m['bytes']) > cfg.get('hard_max_bytes', 314572800):
+                        err.append('%s：%s 超过 300MB 硬上限' % (f, m.get('file')))
+                    if m.get('sha256') and not re.fullmatch(r'[0-9a-f]{64}', str(m['sha256'])):
+                        err.append('%s：%s 的 sha256 不合法' % (f, m.get('file')))
     for e in err:
         print('FAIL:', e)
     if not err:

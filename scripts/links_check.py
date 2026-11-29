@@ -5,8 +5,8 @@
   LINK|<id>|<kind: worker|model|page>|<target>|<status: LINKED|DEFERRED>|<defer_id 或 ->|<说明>
 规则：
   - LINKED：target 不得为空（已开放、已直连）
-  - DEFERRED：未开放，必须带 defer_id，且 base 中已有 deferred/<defer_id>/DEFERRED_APPROVAL.md（用户批准 deferred）
-  - deferred/<id>/ 专项区域：除 PROPOSAL.md 外，写入前 base 必须已有该 id 的批准文件
+  - DEFERRED：未开放，必须带 defer_id，且 deferred/<defer_id>/PROPOSAL.md 存在（批准前只登记+提案）
+  - deferred/<id>/ 专项区域施工：除 PROPOSAL.md 外，写入前 base 必须已有用户批准文件 DEFERRED_APPROVAL.md
   - 批准文件只能由用户（gov 分支）写，须含 APPROVED_BY: user"""
 import sys, re, subprocess
 
@@ -57,8 +57,8 @@ def main(base, head, branch):
             elif status == 'DEFERRED':
                 if not did or did == '-':
                     err.append('%s：DEFERRED 必须带 defer_id' % lid)
-                elif not git('show', '%s:deferred/%s/DEFERRED_APPROVAL.md' % (base, did)):
-                    err.append('%s：deferred/%s 尚无用户批准（base 缺 DEFERRED_APPROVAL.md）' % (lid, did))
+                elif not (git('show', '%s:deferred/%s/PROPOSAL.md' % (head, did)) or git('show', '%s:deferred/%s/DEFERRED_APPROVAL.md' % (head, did))):
+                    err.append('%s：DEFERRED 须在 deferred/%s/PROPOSAL.md 写明理由（批准前只登记与提案，不施工）' % (lid, did))
             else:
                 err.append('%s：status 必须是 LINKED 或 DEFERRED' % lid)
     for e in err:
