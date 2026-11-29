@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <title>SpaceVanta MTO — Real Physical GPU HiDPI 200% Verification (U1-mto-R1 D6)</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #F7F7F5; color: #1C1D21; padding: 20px; }
+    .bar { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+    button { padding: 8px 14px; border: 1px solid #313540; background: #fff; cursor: pointer; }
+    button.active { background: #313540; color: #fff; }
+    canvas { border: 1px solid #d8d3c8; background: #F7F7F5; display: block; }
+    #hud { font-family: monospace; font-size: 13px; margin-top: 10px; background: #EDF3EC; padding: 10px; border-left: 2px solid #1D6BFF; }
+  </style>
+</head>
+<body>
+  <h1><span translate="no" class="notranslate">SpaceVanta</span> MTO Tri-Hybrid — Real GPU HiDPI 200% Verify</h1>
+  <div class="bar">
+    <button id="b-block" class="active">BLOCK (<=800 tris)</button>
+    <button id="b-prism">PRISM (876 tris)</button>
+    <button id="b-folio">FOLIO (232 tris)</button>
+    <button id="b-100">Zoom 100%</button>
+    <button id="b-200">Zoom 200%</button>
+  </div>
+  <canvas id="stage" width="960" height="600"></canvas>
+  <div id="hud">Loading Three.js GLTFLoader... Open via local HTTP server (e.g. python3 -m http.server) on a physical GPU HiDPI display.</div>
+  <script type="module">
+    import * as THREE from 'https://unpkg.com/three@0.170.0/build/three.module.js';
+    import { GLTFLoader } from 'https://unpkg.com/three@0.170.0/examples/jsm/loaders/GLTFLoader.js';
+    const canvas = document.getElementById('stage');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(960, 600, false);
+    const gl = renderer.getContext();
+    const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+    const gpu = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : 'unknown';
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#F7F7F5');
+    const camera = new THREE.PerspectiveCamera(35, 960 / 600, 0.01, 10);
+    camera.position.set(0.32, 0.24, 0.42);
+    camera.lookAt(0, 0.05, 0);
+    scene.add(new THREE.AmbientLight(0xfffbf3, 1.15));
+    const dl = new THREE.DirectionalLight(0xfff7ea, 1.25);
+    dl.position.set(0.4, 0.7, 0.4);
+    scene.add(dl);
+    const loader = new GLTFLoader();
+    let current = null;
+    async function show(file) {
+      if (current) scene.remove(current);
+      const gltf = await loader.loadAsync('./' + file);
+      current = gltf.scene;
+      scene.add(current);
+      document.getElementById('hud').textContent = `Model: ${file} | DPR: ${window.devicePixelRatio} | GPU: ${gpu}`;
+    }
+    document.getElementById('b-block').onclick = () => show('SV_MP_MTO_BLOCK_v01.glb');
+    document.getElementById('b-prism').onclick = () => show('SV_MP_MTO_PRISM_v01.glb');
+    document.getElementById('b-folio').onclick = () => show('SV_MP_MTO_FOLIO_v01.glb');
+    document.getElementById('b-100').onclick = () => { camera.position.set(0.32, 0.24, 0.42); camera.lookAt(0, 0.05, 0); };
+    document.getElementById('b-200').onclick = () => { camera.position.set(0.16, 0.13, 0.21); camera.lookAt(0, 0.05, 0); };
+    show('SV_MP_MTO_BLOCK_v01.glb');
+    (function loop() {
+      if (current) current.rotation.y += 0.004;
+      renderer.render(scene, camera);
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>

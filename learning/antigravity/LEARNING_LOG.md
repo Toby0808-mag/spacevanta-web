@@ -15,13 +15,16 @@ BASE|B005|sv-core|window.SpaceVanta：market/season/api/slots；失败静默回�
 ## 2. 施工前已读 REVIEWS（REVIEW|时间|分支|标签|看到的失败条数）
 <!-- REVIEWS -->
 REVIEW|2026-11-28 22:57|ag/hero-bridge-L5v03|2d-trust,hero-bridge,sline|0
+REVIEW|2026-11-29 03:07|ag-u/mto-U1|glb,mto,mto-status,r2,sv-driver,u1|0
 <!-- /REVIEWS -->
 
 ## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
 <!-- TRIES -->
 TRY|T0001|2026-11-28 22:57|ag/hero-bridge-L5v03|PASS|2d-trust,hero-bridge,sline|Implement L5@v03 0-Hot 3-band hero-bridge baseline|Reused global SVRootPortal and sv-seam aura=true with zero raw hex, zero bare Sline placeholders, and 5 budgeted 4100K WebP assets|Moved from 3D tray architecture in L5@v02 to pure 2D 0-Hot 3-band Plan B + Trust Bridge + BrandFilmCloseBar per L5@v03
+TRY|T0002|2026-11-29 03:11|ag-u/mto-U1|PASS|glb,mto,mto-status,r2,sv-driver,u1|Execute U1-mto-R1 D1-D8 in ag-u/mto-U1 sandbox with deployable physical handoff zip & Drive backup|D1-D8 all conclusive positive (492k/750k, SUBMIT_RESERVE 50k untouched); D6 BLOCK=668<=800 tris, PRISM=876, FOLIO=232->176->108 (4 PBR slots); Gate A/B/C 25/25 PASS; mto-status 4/4 PASS; deployable handoff zip built & synced|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）
 <!-- SUCCESS -->
+SUCC|T0002|2026-11-29 03:11|glb,mto,mto-status,r2,sv-driver,u1|Await U3 item-by-item approval (批准 U3-D1..D8) -> clean _trial/ -> issue FINAL.md 3-end pack
 <!-- /SUCCESS -->

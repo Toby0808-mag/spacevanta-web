@@ -1,0 +1,4 @@
+/* D7 TV-01 Template Refinement (L5@v02 D-08/D-09 + #EDF3EC) */
+.sv-mm-inplace-ack { background: var(--sv-sage-tint); border-left: 2px solid var(--sv-seam); padding: 12px 16px; }
+.sv-mm-sat-grid, .sv-mm-scenario-grid { gap: 10px; }
+.sv-mm-remember { padding: 14px 20px; }

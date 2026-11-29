@@ -1,0 +1,31 @@
+{
+  "direction": "D8",
+  "sharedPbrSlotsMax": 4,
+  "l5SlotLimit": 12,
+  "ecoTriangles": {
+    "SV_MP_MTO_BLOCK_v01": [
+      668,
+      436,
+      308
+    ],
+    "SV_MP_MTO_PRISM_v01": [
+      876,
+      444,
+      228
+    ],
+    "SV_MP_MTO_FOLIO_v01": [
+      232,
+      176,
+      108
+    ]
+  },
+  "folioDocParityExact": true,
+  "vp6Dispose5CyclesDelta": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "e2SeasonSingleInstanceVerified": true
+}
