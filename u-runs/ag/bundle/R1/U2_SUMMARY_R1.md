@@ -9,10 +9,10 @@
 | 池名称 | 核定额度 | R1 实耗 | 剩余缓冲 | 状态 |
 |---|---:|---:|---:|---|
 | `POOL_OVERHEAD` | 50,000 | — | 50,000 | 正常 |
-| `POOL_DIRECTIONS` | 750,000 | **372,000** | 378,000 | PASS（占方向池 49.6%，零超单方向上限） |
+| `POOL_DIRECTIONS` | 750,000 | **516,000**（D9 增补轮后；首轮 372,000） | 234,000 | PASS（占方向池 68.8%，零超单方向上限） |
 | `POOL_FOLLOWUP` | 150,000 | **0** | 150,000（预留 20k 可选给 D6 真机 GPU 接管） | PASS |
 | `POOL_SUBMIT_RESERVE` | 50,000 | **0（严禁挪用）** | 50,000 | LOCKED |
-| **合计（1M 总盘）** | **1,000,000** | **372,000** | **628,000** | **非空转（8/8 有结论·正向）** |
+| **合计（1M 总盘）** | **1,000,000** | **516,000** | **484,000** | **非空转（9/9 有结论；D9 = PARTIAL）** |
 
 ## 二、D1–D8 逐方向成果与 U3 审批清单
 
@@ -32,3 +32,42 @@
    - 一键零配置本地真机验真页：`u-runs/ag/bundle/R1/D6/hidpi_real_device_verify.html`（打开即显示真实 `UNMASKED_RENDERER_WEBGL` 并跑 8 帧防闪烁测试）；
    - 按总协议 v3.0 准备的窄范围 `track/TRACK_bundle_U1_R1_D6_hidpi.md`（`STATUS: HANDOVER`，仅授权 Cursor 在本地物理 GPU 机上写入 `u-runs/cu/bundle/R1/D6_hidpi_gpu/`，预算 `≤ 20k` 走 `POOL_FOLLOWUP`）。
 2. **Drive 原版方向单 D2 行格式失真说明**：Google Docs 原件第 28 行因管道符被解析为 Markdown 表格分隔符 `|---|---|---|---|---|bundle-geometry.js...`，已在 `u-runs/ag/bundle/R1/U1_bundle_方向单.md` 按 §二表格原意恢复为 `DIR|D2|缺陷|ag|M|75000|...`，确保 `u_quota.py check-sheet` 与 `check-runs` 严格按 8 条方向 `605,000 ≤ 750,000` 核算。
+
+## 四、D9 增补轮（方向单 v2 · D1–D9 合计 680k ≤ 750k · `check-sheet` OK · `check-runs` OK 516,000）
+
+### 4.1 各方向本轮增量与累计 TOKENS
+| 方向 | 累计 TOKENS | 本轮增量要点 |
+|---|---:|---|
+| D1 | 36,000 | BRAND_TERMS `translate="no"` 巡检：默认市场 `us` PASS；渲染 8 处中 7 处未保护 → 5 处静态位补丁 `staged/patches/D1_brand_notranslate.patch`（`git apply --check` OK），剩 hero-bridge 2 处属设置默认值，需 L5 裁定（CR R4） |
+| D2 | 52,000 | 保留既有 `public/sv-bundle/` 专属驱动路径不动（只读核对） |
+| D3 | 98,000 | 2 款异形占位 GLB 移入 `_trial/D3/`（L4 PASS 后清理） |
+| D4 | 60,000 | R2 `assets.spacevanta.com/m/bundle/*` 实测 31 键：1×200（旧版 lod0 Child_Tray，46,416 B ≠ 主干 154,996 B）、30×404；r2.dev 0 命中 → 需用户按 MODEL_MANIFEST 上传（CR R3） |
+| D5 | 32,000 | 契约条目草案 `staged/design/smart-model/D5_entry_for_smart_model_registry.draft.md`（受保护基名规避，由 Gemini 经 design/ 落 SMART_MODEL_REGISTRY） |
+| D6 | 64,000 | accessor 包围盒修正后 sha：lod0 `0d694000…`（122,004 B）、lod1/2 `06664ad2…`（116,044 B）；**高 DPI 真机 70° 验真仍待签收**（非 SwiftShader 证据尚缺） |
+| D7 | 47,000 | 三层闸复核（无新资产） |
+| D8 | 63,000 | 材质 12 / draw calls 27（Gate C 实测）；修正后 sha：lod0 `5162969e…`（108,804 B）、lod1/2 `af7e8e3d…`（101,636 B） |
+| D9 | 64,000 | **PARTIAL**：见 4.2 |
+
+> 注：首轮表二中 D6 `120.7 KB` / D8 `108.1 KB` 为包围盒修正前体积，修正仅改 JSON 块（BIN 字节一致），以上为现值；旧 sha 以 `*_before_bounds_fix` 保留在 `D6_asset.json` / `D8_asset.json`。
+
+### 4.2 D9 bundle Worker 实机连通（只读 GET，未改 Worker）
+- Worker `space-vanta-bundle.huzetao.workers.dev`（BUNDLE-WORKER-010K）根路由 ×20：全 200，p50 32 ms / p95 145.5 ms。
+- L3 契约业务路由 31 条全 404（其中 11 条 >3s）；CORS 仅放行 `https://spacevanta.com`；仓库 / Drive / Base 均无 `endpoints.json`。
+- 驱动 `D9/bundleWorkerBayFeed.mjs`（`SpaceVanta.api.get` 键名取址、无 SKU 字面量、永不抛错）：夹具 6/6 挂载 `bay_1..6`、min.y = 0；超时 3001 ms 中止；503 / 畸形 / 未配置 / CORS+404 全部静默降级。
+- 待办：`change/CR-bundle-U1R1-D9-endpoints.md`（R1 提供 endpoints.json；R2 路由未实现则走 BACKEND 申请）。
+
+### 4.3 三层技术闸（每目录 MODEL_MANIFEST.json）
+| 闸 | 结果 | 证据 |
+|---|---|---|
+| A `model_gate.py`（镜像临时仓 40 GLB） | OK EXIT=0 | `gates/gate_A_model_gate.txt` |
+| B glTF-Validator 2.0.0-dev.3.10 | 修正前 641 错（全 accessor min/max）→ 修正后 39 文件 0 错 0 警 | `gates/gate_B_*` |
+| C GLTFLoader r187 + R3F useGLTF | 各 40/40；404/损坏/503/>3s 4/4 无白屏回退（SwiftShader） | `gates/gate_C_dual_engine.json` |
+| links_check.py（staged LINKS，临时 ag/ 分支） | OK | `gates/links_check_staged.txt` |
+
+已知局限：D6 / D8 的 lod1 与 lod2 为同一文件。
+
+### 4.4 staged（L4 PASS 后由 ag/ 分支落盘，Gemini 落 SMART_MODEL_REGISTRY）
+- `staged/links/LINKS.md`（`bundle-worker-data` / `bundle-models-child-tray` = LINKED）
+- `staged/verify/ag/VERIFY_bundle.md`（闸 / D9 / D4 / D6 / D1 实测）
+- `staged/assets/3d/**`：30 个包围盒修正版生产 GLB + 14 份生产 MODEL_MANIFEST.json
+- `staged/patches/D1_brand_notranslate.patch`

@@ -1,0 +1,605 @@
+{
+  "summary": {
+    "worker_reachable": true,
+    "worker_root_p50_ms": 32,
+    "worker_root_p95_ms": 145.5,
+    "worker_root_max_ms": 145.5,
+    "business_routes_live": false,
+    "cors_allows_nonprod_origin": false,
+    "fixture_drives_6_of_6": true,
+    "timeout_aborts_near_3000ms": true,
+    "all_degrade_cases_silent": true,
+    "zero_undefined_zero_dots": true,
+    "d9_result": "PARTIAL_ROUTES_404"
+  },
+  "live": {
+    "worker": "https://space-vanta-bundle.huzetao.workers.dev",
+    "at": "2026-11-29T02:23:15.014Z",
+    "root": [
+      {
+        "status": 200,
+        "ms": 145.5,
+        "bytes": 83,
+        "acao": "https://spacevanta.com",
+        "body": "{\"ok\":true,\"service\":\"space-vanta-bundle\",\"version\":\"BUNDLE-WORKER-010K\",\"db\":true}"
+      },
+      {
+        "status": 200,
+        "ms": 38.1,
+        "bytes": 83,
+        "acao": "https://spacevanta.com",
+        "body": "{\"ok\":true,\"service\":\"space-vanta-bundle\",\"version\":\"BUNDLE-WORKER-010K\",\"db\":true}"
+      },
+      {
+        "status": 200,
+        "ms": 33.1,
+        "bytes": 83,
+        "acao": "https://spacevanta.com",
+        "body": "{\"ok\":true,\"service\":\"space-vanta-bundle\",\"version\":\"BUNDLE-WORKER-010K\",\"db\":true}"
+      },
+      {
+        "status": 200,
+        "ms": 19.3,
+        "bytes": 83,
+        "acao": "https://spacevanta.com",
+        "body": "{\"ok\":true,\"service\":\"space-vanta-bundle\",\"version\":\"BUNDLE-WORKER-010K\",\"db\":true}"
+      },
+      {
+        "status": 200,
+        "ms": 36.5,
+        "bytes": 83,
+        "acao": "https://spacevanta.com",
+        "body": "{\"ok\":true,\"service\":\"space-vanta-bundle\",\"version\":\"BUNDLE-WORKER-010K\",\"db\":true}"
+      },
+      {
+        "status": 200,
+        "ms": 19.2,
+        "bytes": 83,
+        "acao": "https://spacevanta.com",
+        "body": "{\"ok\":true,\"service\":\"space-vanta-bundle\",\"version\":\"BUNDLE-WORKER-010K\",\"db\":true}"
+      },
+      {
+        "status": 200,
+        "ms": 19.1,
+        "bytes": 83,
+        "acao": "https://spacevanta.com",
+        "body": "{\"ok\":true,\"service\":\"space-vanta-bundle\",\"version\":\"BUNDLE-WORKER-010K\",\"db\":true}"
+      },
+      {
+        "status": 200,
+        "ms": 32.1,
+        "bytes": 83,
+        "acao": "https://spacevanta.com",
+        "body": "{\"ok\":true,\"service\":\"space-vanta-bundle\",\"version\":\"BUNDLE-WORKER-010K\",\"db\":true}"
+      },
+      {
+        "status": 200,
+        "ms": 21.2,
+        "bytes": 83,
+        "acao": "https://spacevanta.com",
+        "body": "{\"ok\":true,\"service\":\"space-vanta-bundle\",\"version\":\"BUNDLE-WORKER-010K\",\"db\":true}"
+      },
+      {
+        "status": 200,
+        "ms": 21.6,
+        "bytes": 83,
+        "acao": "https://spacevanta.com",
+        "body": "{\"ok\":true,\"service\":\"space-vanta-bundle\",\"version\":\"BUNDLE-WORKER-010K\",\"db\":true}"
+      },
+      {
+        "status": 200,
+        "ms": 18.5,
+        "bytes": 83,
+        "acao": "https://spacevanta.com",
+        "body": "{\"ok\":true,\"service\":\"space-vanta-bundle\",\"version\":\"BUNDLE-WORKER-010K\",\"db\":true}"
+      },
+      {
+        "status": 200,
+        "ms": 34.1,
+        "bytes": 83,
+        "acao": "https://spacevanta.com",
+        "body": "{\"ok\":true,\"service\":\"space-vanta-bundle\",\"version\":\"BUNDLE-WORKER-010K\",\"db\":true}"
+      },
+      {
+        "status": 200,
+        "ms": 20,
+        "bytes": 83,
+        "acao": "https://spacevanta.com",
+        "body": "{\"ok\":true,\"service\":\"space-vanta-bundle\",\"version\":\"BUNDLE-WORKER-010K\",\"db\":true}"
+      },
+      {
+        "status": 200,
+        "ms": 32,
+        "bytes": 83,
+        "acao": "https://spacevanta.com",
+        "body": "{\"ok\":true,\"service\":\"space-vanta-bundle\",\"version\":\"BUNDLE-WORKER-010K\",\"db\":true}"
+      },
+      {
+        "status": 200,
+        "ms": 32.3,
+        "bytes": 83,
+        "acao": "https://spacevanta.com",
+        "body": "{\"ok\":true,\"service\":\"space-vanta-bundle\",\"version\":\"BUNDLE-WORKER-010K\",\"db\":true}"
+      },
+      {
+        "status": 200,
+        "ms": 32.6,
+        "bytes": 83,
+        "acao": "https://spacevanta.com",
+        "body": "{\"ok\":true,\"service\":\"space-vanta-bundle\",\"version\":\"BUNDLE-WORKER-010K\",\"db\":true}"
+      },
+      {
+        "status": 200,
+        "ms": 18,
+        "bytes": 83,
+        "acao": "https://spacevanta.com",
+        "body": "{\"ok\":true,\"service\":\"space-vanta-bundle\",\"version\":\"BUNDLE-WORKER-010K\",\"db\":true}"
+      },
+      {
+        "status": 200,
+        "ms": 32.2,
+        "bytes": 83,
+        "acao": "https://spacevanta.com",
+        "body": "{\"ok\":true,\"service\":\"space-vanta-bundle\",\"version\":\"BUNDLE-WORKER-010K\",\"db\":true}"
+      },
+      {
+        "status": 200,
+        "ms": 19.1,
+        "bytes": 83,
+        "acao": "https://spacevanta.com",
+        "body": "{\"ok\":true,\"service\":\"space-vanta-bundle\",\"version\":\"BUNDLE-WORKER-010K\",\"db\":true}"
+      },
+      {
+        "status": 200,
+        "ms": 18.5,
+        "bytes": 83,
+        "acao": "https://spacevanta.com",
+        "body": "{\"ok\":true,\"service\":\"space-vanta-bundle\",\"version\":\"BUNDLE-WORKER-010K\",\"db\":true}"
+      }
+    ],
+    "routes": {
+      "bundle.resolve": {
+        "path": "api/bundle/pool",
+        "status": [
+          404
+        ],
+        "ms": {
+          "n": 3,
+          "min": 19.1,
+          "p50": 213.3,
+          "p95": 259.7,
+          "max": 259.7,
+          "mean": 164
+        },
+        "body": "{\"ok\":false,\"error\":\"not-found\"}",
+        "aborted": 0
+      },
+      "bundle.rules": {
+        "path": "api/bundle/pool",
+        "status": [
+          404
+        ],
+        "ms": {
+          "n": 3,
+          "min": 16.8,
+          "p50": 23.4,
+          "p95": 37.2,
+          "max": 37.2,
+          "mean": 25.8
+        },
+        "body": "{\"ok\":false,\"error\":\"not-found\"}",
+        "aborted": 0
+      },
+      "bundle.cross_pool": {
+        "path": "api/bundle/pool",
+        "status": [
+          404
+        ],
+        "ms": {
+          "n": 3,
+          "min": 17.2,
+          "p50": 17.9,
+          "p95": 32.9,
+          "max": 32.9,
+          "mean": 22.7
+        },
+        "body": "{\"ok\":false,\"error\":\"not-found\"}",
+        "aborted": 0
+      },
+      "bundle.assigned_pool": {
+        "path": "api/bundle/assigned-pool",
+        "status": [
+          404
+        ],
+        "ms": {
+          "n": 3,
+          "min": 20,
+          "p50": 32.6,
+          "p95": 42.7,
+          "max": 42.7,
+          "mean": 31.8
+        },
+        "body": "{\"ok\":false,\"error\":\"not-found\"}",
+        "aborted": 0
+      },
+      "bundle.curated_sets": {
+        "path": "api/bundle/cold-cards",
+        "status": [
+          404
+        ],
+        "ms": {
+          "n": 3,
+          "min": 18.5,
+          "p50": 32.4,
+          "p95": 43.2,
+          "max": 43.2,
+          "mean": 31.4
+        },
+        "body": "{\"ok\":false,\"error\":\"not-found\"}",
+        "aborted": 0
+      },
+      "bundle.quote": {
+        "skipped": "POST not called (read-only D9)"
+      }
+    },
+    "root_stats": {
+      "n": 20,
+      "min": 18,
+      "p50": 32,
+      "p95": 145.5,
+      "max": 145.5,
+      "mean": 32.1
+    },
+    "root_status": [
+      200
+    ],
+    "root_sample": "{\"ok\":true,\"service\":\"space-vanta-bundle\",\"version\":\"BUNDLE-WORKER-010K\",\"db\":true}",
+    "root_over_3s": 0
+  },
+  "browserRuns": [
+    {
+      "scenario": "A_live_worker_from_nonprod_origin",
+      "endpoint": "https://space-vanta-bundle.huzetao.workers.dev",
+      "wallMs": 355,
+      "res": {
+        "state": "degraded_vp5",
+        "reason": "null_or_timeout",
+        "httpMs": 97,
+        "mounted": 0,
+        "results": []
+      },
+      "states": [
+        "fetching",
+        "degraded_vp5"
+      ],
+      "bayMinY": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "market": {
+        "key": "us",
+        "slug": "en-us",
+        "code": "en-us",
+        "country": "US",
+        "hasUrlPrefix": false
+      },
+      "posterShown": true,
+      "textHasUndefined": false,
+      "textHasDanglingDots": false,
+      "whiteScreen": false,
+      "pageErrors": [],
+      "corsOrNetConsole": 3,
+      "network": [
+        {
+          "url": "https://space-vanta-bundle.huzetao.workers.dev/api/bundle/assigned-pool?locale=en-us&market=en-us&country=US",
+          "failed": "net::ERR_FAILED"
+        }
+      ]
+    },
+    {
+      "scenario": "B_fixture_contract_shape_trial",
+      "endpoint": "http://127.0.0.1:35249/fx",
+      "wallMs": 398,
+      "res": {
+        "state": "live_6_of_6",
+        "reason": "",
+        "httpMs": 12,
+        "totalMs": 61,
+        "mounted": 6,
+        "results": [
+          {
+            "bay": "bay_1",
+            "ok": true,
+            "url": "http://127.0.0.1:35249/m/bundle/products/SV_MP_SKU_01/SV_MP_SKU_01_v01.glb",
+            "skuId": "fx-a",
+            "mProtoId": "SV_MP_SKU_01"
+          },
+          {
+            "bay": "bay_2",
+            "ok": true,
+            "url": "http://127.0.0.1:35249/m/bundle/products/SV_MP_SKU_02/SV_MP_SKU_02_v01.glb",
+            "skuId": "fx-b",
+            "mProtoId": "SV_MP_SKU_02"
+          },
+          {
+            "bay": "bay_3",
+            "ok": true,
+            "url": "http://127.0.0.1:35249/m/bundle/products/SV_MP_SKU_03/SV_MP_SKU_03_v01.glb",
+            "skuId": "fx-c",
+            "mProtoId": "SV_MP_SKU_03"
+          },
+          {
+            "bay": "bay_4",
+            "ok": true,
+            "url": "http://127.0.0.1:35249/m/bundle/products/SV_MP_SKU_04/SV_MP_SKU_04_v01.glb",
+            "skuId": "fx-d",
+            "mProtoId": "SV_MP_SKU_04"
+          },
+          {
+            "bay": "bay_5",
+            "ok": true,
+            "url": "http://127.0.0.1:35249/m/bundle/products/SV_MP_SKU_05/SV_MP_SKU_05_v01.glb",
+            "skuId": "fx-e",
+            "mProtoId": "SV_MP_SKU_05"
+          },
+          {
+            "bay": "bay_6",
+            "ok": true,
+            "url": "http://127.0.0.1:35249/m/bundle/products/SV_MP_SKU_06/SV_MP_SKU_06_v01.glb",
+            "skuId": "fx-f",
+            "mProtoId": "SV_MP_SKU_06"
+          }
+        ]
+      },
+      "states": [
+        "fetching",
+        "plan_ready",
+        "live_6_of_6"
+      ],
+      "bayMinY": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "market": {
+        "key": "us",
+        "slug": "en-us",
+        "code": "en-us",
+        "country": "US",
+        "hasUrlPrefix": false
+      },
+      "posterShown": false,
+      "textHasUndefined": false,
+      "textHasDanglingDots": false,
+      "whiteScreen": false,
+      "pageErrors": [],
+      "corsOrNetConsole": 0,
+      "network": [
+        {
+          "url": "<local>/fx/api/bundle/assigned-pool?locale=en-us&market=en-us&country=US",
+          "status": 200,
+          "ms": 5
+        }
+      ]
+    },
+    {
+      "scenario": "C_timeout_4500ms",
+      "endpoint": "http://127.0.0.1:35249/slow",
+      "wallMs": 3234,
+      "res": {
+        "state": "degraded_vp5",
+        "reason": "null_or_timeout",
+        "httpMs": 3001,
+        "mounted": 0,
+        "results": []
+      },
+      "states": [
+        "fetching",
+        "degraded_vp5"
+      ],
+      "bayMinY": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "market": {
+        "key": "us",
+        "slug": "en-us",
+        "code": "en-us",
+        "country": "US",
+        "hasUrlPrefix": false
+      },
+      "posterShown": true,
+      "textHasUndefined": false,
+      "textHasDanglingDots": false,
+      "whiteScreen": false,
+      "pageErrors": [],
+      "corsOrNetConsole": 0,
+      "network": [
+        {
+          "url": "<local>/slow/api/bundle/assigned-pool?locale=en-us&market=en-us&country=US",
+          "failed": "net::ERR_ABORTED"
+        }
+      ]
+    },
+    {
+      "scenario": "D_http_503",
+      "endpoint": "http://127.0.0.1:35249/e503",
+      "wallMs": 266,
+      "res": {
+        "state": "degraded_vp5",
+        "reason": "null_or_timeout",
+        "httpMs": 14,
+        "mounted": 0,
+        "results": []
+      },
+      "states": [
+        "fetching",
+        "degraded_vp5"
+      ],
+      "bayMinY": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "market": {
+        "key": "us",
+        "slug": "en-us",
+        "code": "en-us",
+        "country": "US",
+        "hasUrlPrefix": false
+      },
+      "posterShown": true,
+      "textHasUndefined": false,
+      "textHasDanglingDots": false,
+      "whiteScreen": false,
+      "pageErrors": [],
+      "corsOrNetConsole": 1,
+      "network": []
+    },
+    {
+      "scenario": "E_malformed_200_html",
+      "endpoint": "http://127.0.0.1:35249/html",
+      "wallMs": 252,
+      "res": {
+        "state": "degraded_vp5",
+        "reason": "null_or_timeout",
+        "httpMs": 14,
+        "mounted": 0,
+        "results": []
+      },
+      "states": [
+        "fetching",
+        "degraded_vp5"
+      ],
+      "bayMinY": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "market": {
+        "key": "us",
+        "slug": "en-us",
+        "code": "en-us",
+        "country": "US",
+        "hasUrlPrefix": false
+      },
+      "posterShown": true,
+      "textHasUndefined": false,
+      "textHasDanglingDots": false,
+      "whiteScreen": false,
+      "pageErrors": [],
+      "corsOrNetConsole": 0,
+      "network": [
+        {
+          "url": "<local>/html/api/bundle/assigned-pool?locale=en-us&market=en-us&country=US",
+          "status": 200,
+          "ms": 7.7
+        }
+      ]
+    },
+    {
+      "scenario": "F_endpoint_unset",
+      "endpoint": "",
+      "wallMs": 266,
+      "res": {
+        "state": "degraded_vp5",
+        "reason": "null_or_timeout",
+        "httpMs": 0,
+        "mounted": 0,
+        "results": []
+      },
+      "states": [
+        "fetching",
+        "degraded_vp5"
+      ],
+      "bayMinY": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "market": {
+        "key": "us",
+        "slug": "en-us",
+        "code": "en-us",
+        "country": "US",
+        "hasUrlPrefix": false
+      },
+      "posterShown": true,
+      "textHasUndefined": false,
+      "textHasDanglingDots": false,
+      "whiteScreen": false,
+      "pageErrors": [],
+      "corsOrNetConsole": 0,
+      "network": []
+    }
+  ],
+  "endpoints_used": {
+    "_说明": "D9 拟定的 bundle Worker 键名→路径映射（PROPOSED）。仓库/Drive/Base 主题 0.5.4 中均未找到 endpoints.json；此处路径取自 L3 工程稿段 5 CONTRACT（GET /api/bundle/pool、/api/bundle/assigned-pool、/api/bundle/cold-cards）。实测（2026-11-29）这些路径在 BUNDLE-WORKER-010K 上均返回 404，待用户提供正式 endpoints.json 后替换（见 change/CR-bundle-U1R1-D9-endpoints.md）。",
+    "status": "PROPOSED_PENDING_USER_ENDPOINTS_JSON",
+    "worker_link_id": "bundle",
+    "base": "https://space-vanta-bundle.huzetao.workers.dev",
+    "theme_setting": "sv_endpoint_bundle -> [data-sv-dna] data-endpoint-bundle -> SpaceVanta.config.endpoints.bundle",
+    "keys": {
+      "bundle.resolve": {
+        "method": "GET",
+        "path": "api/bundle/pool",
+        "query": [
+          "locale",
+          "poolId"
+        ]
+      },
+      "bundle.rules": {
+        "method": "GET",
+        "path": "api/bundle/pool",
+        "field": "rules"
+      },
+      "bundle.cross_pool": {
+        "method": "GET",
+        "path": "api/bundle/pool",
+        "field": "crossPoolSkus"
+      },
+      "bundle.assigned_pool": {
+        "method": "GET",
+        "path": "api/bundle/assigned-pool",
+        "query": [
+          "locale",
+          "surface"
+        ]
+      },
+      "bundle.curated_sets": {
+        "method": "GET",
+        "path": "api/bundle/cold-cards",
+        "query": [
+          "locale",
+          "surface",
+          "handle"
+        ]
+      },
+      "bundle.quote": {
+        "method": "POST",
+        "path": "api/bundle/quote",
+        "note": "D9 只读实测不调用（POST）"
+      }
+    }
+  }
+}

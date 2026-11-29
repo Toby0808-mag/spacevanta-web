@@ -1,7 +1,7 @@
 SHEET: u-runs/ag/bundle/R1/U1_bundle_方向单.md
 DIR_ID: D1
 POOL: DIRECTIONS
-TOKENS_USED: 24000
+TOKENS_USED: 36000
 RESULT: 有结论·正向
 
 # U1 运行记录 · D1（Bundle_MOTHER.glb 显式导出 anchor_A / anchor_B / anchor_C）
@@ -26,3 +26,9 @@ RESULT: 有结论·正向
 ## 3. 停止条件与 U3 建议
 - 达到早停条件：「导出清单与运行时 `getMotherInspection()` 100% 匹配即停」。
 - **建议批复**：`批准 U3-D1`（合入时仅替换 `assets/3d/ecosystem/ag/Bundle_MOTHER/Bundle_MOTHER.glb` 与 `asset.json`）。
+
+## R1 增补 · 协议 v3.0+11/12/13（2026-11-29，方向单 D9 增补版）
+- **MODEL_MANIFEST.json**：`D1/MODEL_MANIFEST.json` 登记 `Bundle_MOTHER_D1.glb`（r1 / R2 / key `m/bundle/Bundle_MOTHER.glb` / sha / bytes）；主干 `Bundle_MOTHER.glb` 的暂存清单在 `staged/assets/3d/ecosystem/ag/Bundle_MOTHER/`。闸 A 通过；闸 B 0 错误；闸 C 双引擎 0 三角 0 材质，加载成功。
+- **默认市场 us**：sv-core 回退 `en-us` → key `us`，只按 URL 前缀解析：PASS。
+- **品牌词 translate="no"**：web/ 渲染文本 8 处，**7 处缺保护**（bundle-statement ×2、bundle-mother ×2、global-header ×1、hero-bridge 设置默认值 ×2）。补丁 `staged/patches/D1_brand_notranslate.patch` 修复 5 处静态文本（`git apply --check` 通过，修后复检剩 2 处）；hero-bridge 的 2 处需要 L5 决定（CR-bundle-U1R1-D9-endpoints R4）。沙箱不改 web/，补丁待 ag/ 落盘。
+- 停止条件：锚点 100% 匹配 ✅、默认市场 ✅；品牌词需补丁落盘后才全绿，已如实标注。证据：`gates/gate_A_model_gate.txt`、`gates/gate_B_gltf_validator_after_fix.json`、`gates/gate_C_dual_engine.json`；汇总见 `staged/verify/ag/VERIFY_bundle.md`。

@@ -1,7 +1,7 @@
 SHEET: u-runs/ag/bundle/R1/U1_bundle_方向单.md
 DIR_ID: D5
 POOL: DIRECTIONS
-TOKENS_USED: 26000
+TOKENS_USED: 32000
 RESULT: 有结论·正向
 
 # U1 运行记录 · D5（智能模型 / 伪智能体 G-0 入口槽位与只读事件契约）
@@ -31,3 +31,6 @@ RESULT: 有结论·正向
 ## 3. 停止条件与 U3 建议
 - 达到早停条件：「事件契约与注册表对齐且 `?sv_agent=off` 实测通过即停」。
 - **建议批复**：`批准 U3-D5`。
+
+## R1 增补 · 协议 v3.0+11/12/13（2026-11-29，方向单 D9 增补版）
+- **SMART_MODEL_REGISTRY**：施工方无权写 `SMART_MODEL_REGISTRY*`。待落盘条目放在 `staged/design/smart-model/D5_entry_for_smart_model_registry.draft.md`，L4 PASS 后由 Gemini 经 design/ 分支落盘（用户 2026-11-29 裁定）。旧 AGENT_ASSET_REGISTRY 未动。零 LLM 调用、零化身、零 fact 与上轮实测一致。

@@ -1,0 +1,77 @@
+{
+  "brand_terms": [
+    "SpaceVanta",
+    "Space Vanta"
+  ],
+  "occurrences_total": 8,
+  "protected": 1,
+  "unprotected": 7,
+  "unprotected_list": [
+    {
+      "file": "web/sections/bundle-statement/bundle-statement.html",
+      "line": 7,
+      "term": "SpaceVanta",
+      "protected": false,
+      "context": "header class=\"sv-bms__head\">     <p class=\"sv-bms__eyebrow\">SpaceVanta Bundle Architecture"
+    },
+    {
+      "file": "web/sections/bundle-statement/bundle-statement.html",
+      "line": 18,
+      "term": "SpaceVanta",
+      "protected": false,
+      "context": "&amp; Custom 6-Bay Arrangement</h2>       <p>         Every SpaceVanta modular tray houses"
+    },
+    {
+      "file": "web/sections/hero-bridge/hero-bridge.html",
+      "line": 249,
+      "term": "SpaceVanta",
+      "protected": false,
+      "context": "__heading\">{{ section.settings.seo_heading | default(\"About SpaceVanta\") }}</h2>         <"
+    },
+    {
+      "file": "web/sections/hero-bridge/hero-bridge.html",
+      "line": 253,
+      "term": "SpaceVanta",
+      "protected": false,
+      "context": "  <summary>{{ section.settings.seo_heading | default(\"About SpaceVanta\") }}</summary>     "
+    },
+    {
+      "file": "web/sections/global-header/global-header.html",
+      "line": 297,
+      "term": "SpaceVanta",
+      "protected": false,
+      "context": "ta-sv-deferred=\"true\" data-i18n=\"header.drawer.about\">About SpaceVanta</a></li>           "
+    },
+    {
+      "file": "web/sections/bundle-mother/bundle-mother.html",
+      "line": 58,
+      "term": "SpaceVanta",
+      "protected": false,
+      "context": " <p class=\"sv-bm-eyebrow\" data-i18n=\"bundle.mother.eyebrow\">SpaceVanta Modular Bundle</p> "
+    },
+    {
+      "file": "web/sections/bundle-mother/bundle-mother.html",
+      "line": 178,
+      "term": "SpaceVanta",
+      "protected": false,
+      "context": "oscript>         <div class=\"sv-bm-noscript\">           <h2>SpaceVanta 6-Bay Curated Bundl"
+    }
+  ],
+  "sample_protected": [
+    {
+      "file": "web/sections/hero-bridge/hero-bridge.html",
+      "line": 26,
+      "term": "SpaceVanta",
+      "protected": true,
+      "context": "lse/}}             <span translate=\"no\" class=\"notranslate\">SpaceVanta</span> — Built for "
+    }
+  ],
+  "default_market": {
+    "sv_core_fallback_slug": "en-us",
+    "sv_core_fallback_market_key": "us",
+    "dna_body_attr": null,
+    "market_from_url_prefix_only": true,
+    "pass": true
+  },
+  "brand_pass": false
+}

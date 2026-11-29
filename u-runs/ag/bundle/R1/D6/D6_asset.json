@@ -8,29 +8,35 @@
     "lod0": {
       "file": "D6_Child_Tray_hybrid.glb",
       "triangles": 1560,
-      "bytes": 120736,
+      "bytes": 122004,
       "materialsCount": 36,
       "meshesCount": 92,
       "uniqueGlbMeshes": 72,
-      "sha256": "f5f951d389054fe3006fce24532be6871143480cf38ec05c6c754e808d61e90f"
+      "sha256": "0d694000ed2c5a4182eb8c3cc6a8e8082d169dc891ffc5d41fe52b2c91da4449",
+      "bytes_before_bounds_fix": 120736,
+      "sha256_before_bounds_fix": "f5f951d389054fe3006fce24532be6871143480cf38ec05c6c754e808d61e90f"
     },
     "lod1": {
       "file": "D6_Child_Tray_hybrid_lod1.glb",
       "triangles": 1368,
-      "bytes": 114740,
+      "bytes": 116044,
       "materialsCount": 36,
       "meshesCount": 92,
       "uniqueGlbMeshes": 72,
-      "sha256": "6db7fa86a32ca6daf43863477f9b072fcaadd8d0d983b14a9c804b2e4cb38ec4"
+      "sha256": "06664ad2723a60400fc6b20df40401c43a0f44c81e883836ae89dffd08c40403",
+      "bytes_before_bounds_fix": 114740,
+      "sha256_before_bounds_fix": "6db7fa86a32ca6daf43863477f9b072fcaadd8d0d983b14a9c804b2e4cb38ec4"
     },
     "lod2": {
       "file": "D6_Child_Tray_hybrid_lod2.glb",
       "triangles": 1368,
-      "bytes": 114740,
+      "bytes": 116044,
       "materialsCount": 36,
       "meshesCount": 92,
       "uniqueGlbMeshes": 72,
-      "sha256": "6db7fa86a32ca6daf43863477f9b072fcaadd8d0d983b14a9c804b2e4cb38ec4"
+      "sha256": "06664ad2723a60400fc6b20df40401c43a0f44c81e883836ae89dffd08c40403",
+      "bytes_before_bounds_fix": 114740,
+      "sha256_before_bounds_fix": "6db7fa86a32ca6daf43863477f9b072fcaadd8d0d983b14a9c804b2e4cb38ec4"
     }
   },
   "animations": [

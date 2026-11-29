@@ -1,7 +1,7 @@
 SHEET: u-runs/ag/bundle/R1/U1_bundle_方向单.md
 DIR_ID: D2
 POOL: DIRECTIONS
-TOKENS_USED: 48000
+TOKENS_USED: 52000
 RESULT: 有结论·正向
 
 # U1 运行记录 · D2（剥离 34KB bundle-geometry.js，收口为 100% 纯 GLB 薄壳 + V-P5 降级）
@@ -29,3 +29,7 @@ RESULT: 有结论·正向
 ## 3. 停止条件与 U3 建议
 - 达到早停条件：剥离后核心回归与 V-P5 全故障链路零断链通过即停。
 - **建议批复**：`批准 U3-D2`（保留 `bundle-geometry.js` 仅作为离线 GLB 构建脚本依赖，不再打包入生产 `web/public/sv-bundle/` 运行时）。
+
+## R1 增补 · 协议 v3.0+11/12/13（2026-11-29，方向单 D9 增补版）
+- **专属驱动路径保持不动**：`git diff origin/main -- web/ assets/ design/ scripts/ protected-data.json` 为空；薄壳 `D2/BundleScene3D_thin_shell.mjs` 直接 import `/web/public/sv-bundle/glbMount.js` 和 `motherRig.js`，没有迁到 `public/sv-driver/`（协议 12 §4、13 §4）。
+- 3 s 静默回退：闸 C 双引擎对 404、损坏、503、>3 s 四类故障全部回退海报，零白屏。证据：`gates/gate_A_model_gate.txt`、`gates/gate_B_gltf_validator_after_fix.json`、`gates/gate_C_dual_engine.json`；汇总见 `staged/verify/ag/VERIFY_bundle.md`。

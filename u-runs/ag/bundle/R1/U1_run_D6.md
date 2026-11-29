@@ -1,7 +1,7 @@
 SHEET: u-runs/ag/bundle/R1/U1_bundle_方向单.md
 DIR_ID: D6
 POOL: DIRECTIONS
-TOKENS_USED: 58000
+TOKENS_USED: 64000
 RESULT: 有结论·正向
 
 # U1 运行记录 · D6（方案 1 双合体：MV-02 轻量化临界阻尼母本 + MV-01 三处精雕嫁接）
@@ -15,7 +15,7 @@ RESULT: 有结论·正向
 
 ## 2. 沙箱产出与同机位对比证据
 - 合体模型（LOD0/1/2）：
-  - `u-runs/ag/bundle/R1/D6/D6_Child_Tray_hybrid.glb`（`1,560 tris` / `120,736 B` / SHA-256 `f5f951d3...`）
+  - `u-runs/ag/bundle/R1/D6/D6_Child_Tray_hybrid.glb`（`1,560 tris` / `122,004 B` / SHA-256 `0d694000...`；R1 增补 Gate B 无损修正 accessor min/max，BIN 块逐字节不变，修前 `120,736 B` / `f5f951d3...`）
   - `u-runs/ag/bundle/R1/D6/D6_Child_Tray_hybrid_lod1.glb` & `lod2.glb`（`1,368 tris` / `114,740 B`）
 - 对比图集：
   - `u-runs/ag/bundle/R1/D6/compare_D6_tray_100pct.png`（B0 vs MV-01 vs MV-02 vs D6 100% 开盖 72°）
@@ -44,3 +44,8 @@ RESULT: 有结论·正向
 
 ## 5. U3 建议
 - **建议批复**：`批准 U3-D6（合体几何与阻尼架构）`，并与 `U3-D8` 合并材质终版联合在真实物理高 DPI 屏完成最终目视签收后合入。
+
+## R1 增补 · 协议 v3.0+11/12/13（2026-11-29，方向单 D9 增补版）
+- **MODEL_MANIFEST.json**：`D6/MODEL_MANIFEST.json`。闸 A 通过；闸 B 修复 42 个 accessor bounds 错误后为 0；闸 C 双引擎运行时 **1,560 tris / 36 材质 / 92 draw calls**。
+- 已知限制：lod1 和 lod2 是同一文件（未单独减面）。
+- **高 DPI 真机 70° SV 无闪烁验证：仍未完成。** 云端只有 SwiftShader，结论待真机签收（`D6/hidpi_real_device_verify.html` + `track/TRACK_bundle_U1_R1_D6_hidpi.md` HANDOVER）。U3 建议附带条件批复。证据：`gates/gate_A_model_gate.txt`、`gates/gate_B_gltf_validator_after_fix.json`、`gates/gate_C_dual_engine.json`；汇总见 `staged/verify/ag/VERIFY_bundle.md`。

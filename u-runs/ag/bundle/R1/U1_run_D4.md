@@ -1,7 +1,7 @@
 SHEET: u-runs/ag/bundle/R1/U1_bundle_方向单.md
 DIR_ID: D4
 POOL: DIRECTIONS
-TOKENS_USED: 46000
+TOKENS_USED: 60000
 RESULT: 有结论·正向
 
 # U1 运行记录 · D4（Cloudflare 多后端存储热切换与超时 V-P5 熔断压测）
@@ -28,3 +28,8 @@ RESULT: 有结论·正向
 ## 3. 停止条件与 U3 建议
 - 达到早停条件：「三后端切换均达首帧预算且断网/超时走 V-P5 即停」。
 - **建议批复**：`批准 U3-D4`（正式落地时若涉及修改 `workers/` 路由，将严格按总协议 v3.0 §4 与 04 §6 先行提交 `requests/BACKEND/` 申请，不越权直改）。
+
+## R1 增补 · 协议 v3.0+11/12/13（2026-11-29，方向单 D9 增补版）
+- **实测默认 R2**（`https://assets.spacevanta.com/`）：31 个登记键只读 GET，**1 个 200 / 30 个 404**。`m/bundle/child/lod0/Child_Tray.glb` 能取到，但**是旧版**（46,416 B ≠ 主干 154,996 B）。CORS 只放行 `https://spacevanta.com`；Content-Type 是 octet-stream。`r2.dev` 0 处。证据 `D4/d4_r2_live_report.json`。
+- **links/LINKS.md**：待落盘稿新增 `bundle-models-child-tray`（model, LINKED），真实 `links_check.py` 通过（`gates/links_check_staged.txt`）。
+- 上传由用户执行（协议 11 §6）；改 Content-Type 走 `requests/CFOPS/`（未执行任何 CF 操作）。早停条件中「默认 R2 路由实测」已拿到结论（负向事实：内容陈旧或缺失），降级实测通过。证据：`gates/gate_A_model_gate.txt`、`gates/gate_B_gltf_validator_after_fix.json`、`gates/gate_C_dual_engine.json`；汇总见 `staged/verify/ag/VERIFY_bundle.md`。

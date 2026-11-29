@@ -1,0 +1,18 @@
+{
+  "_说明": "主干模型登记（D3 全量补齐；沙箱暂存版，L4 PASS 后由 ag/ 分支落盘到 assets/3d/ecosystem/ag/Child_Tray/lod1/）",
+  "protocol": "docs/protocols/12_模型资产与全局驱动层协议_v1.0.md §1",
+  "models_base": "https://assets.spacevanta.com/",
+  "models": [
+    {
+      "file": "Child_Tray_lod1.glb",
+      "id": "Child_Tray_lod1",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "m/bundle/child/lod1/Child_Tray_lod1.glb",
+      "sha256": "eea3c89c6a08cd3087bb01013fcfc46f37a8deb57f0109ba3c8c6e9112c573f8",
+      "bytes": 141836,
+      "in_repo": true,
+      "status": "IN_MAIN_REGISTERED_BOUNDS_FIXED"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "_说明": "D9 拟定的 bundle Worker 键名→路径映射（PROPOSED）。仓库/Drive/Base 主题 0.5.4 中均未找到 endpoints.json；此处路径取自 L3 工程稿段 5 CONTRACT（GET /api/bundle/pool、/api/bundle/assigned-pool、/api/bundle/cold-cards）。实测（2026-11-29）这些路径在 BUNDLE-WORKER-010K 上均返回 404，待用户提供正式 endpoints.json 后替换（见 change/CR-bundle-U1R1-D9-endpoints.md）。",
+  "status": "PROPOSED_PENDING_USER_ENDPOINTS_JSON",
+  "worker_link_id": "bundle",
+  "base": "https://space-vanta-bundle.huzetao.workers.dev",
+  "theme_setting": "sv_endpoint_bundle -> [data-sv-dna] data-endpoint-bundle -> SpaceVanta.config.endpoints.bundle",
+  "keys": {
+    "bundle.resolve":       { "method": "GET",  "path": "api/bundle/pool",          "query": ["locale", "poolId"] },
+    "bundle.rules":         { "method": "GET",  "path": "api/bundle/pool",          "field": "rules" },
+    "bundle.cross_pool":    { "method": "GET",  "path": "api/bundle/pool",          "field": "crossPoolSkus" },
+    "bundle.assigned_pool": { "method": "GET",  "path": "api/bundle/assigned-pool", "query": ["locale", "surface"] },
+    "bundle.curated_sets":  { "method": "GET",  "path": "api/bundle/cold-cards",    "query": ["locale", "surface", "handle"] },
+    "bundle.quote":         { "method": "POST", "path": "api/bundle/quote",         "note": "D9 只读实测不调用（POST）" }
+  }
+}

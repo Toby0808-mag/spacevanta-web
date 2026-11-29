@@ -1,0 +1,16 @@
+{
+  "_FIXTURE": "试验件：仅用于在业务路由 404 期间验证『Worker 形状数据 → bay_1..6 挂载』链路；不是 Worker 实际返回，不得进入主干。字段形状取自 L3 段 5 CONTRACT。",
+  "poolId": "fixture-pool",
+  "poolName": "Fixture Pool",
+  "rules": { "minSkus": 3, "maxQty": 6, "maxPerSku": 2, "crossPoolLimit": 2 },
+  "curatedDefaultIds": ["fx-a", "fx-b", "fx-c", "fx-d", "fx-e", "fx-f"],
+  "currentPoolSkus": [
+    { "skuId": "fx-a", "mProtoId": "SV_MP_SKU_01", "isMto": false },
+    { "skuId": "fx-b", "mProtoId": "SV_MP_SKU_02", "isMto": false },
+    { "skuId": "fx-c", "mProtoId": "SV_MP_SKU_03", "isMto": false },
+    { "skuId": "fx-d", "mProtoId": "SV_MP_SKU_04", "isMto": true },
+    { "skuId": "fx-e", "mProtoId": "SV_MP_SKU_05", "isMto": false },
+    { "skuId": "fx-f", "mProtoId": "SV_MP_SKU_06", "isMto": false }
+  ],
+  "crossPoolSkus": [ { "skuId": "fx-x", "mProtoId": "SV_MP_SKU_07", "poolGroup": "fixture-cross", "isMto": false } ]
+}

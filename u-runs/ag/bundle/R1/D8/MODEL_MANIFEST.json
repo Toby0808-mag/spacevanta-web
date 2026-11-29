@@ -1,0 +1,40 @@
+{
+  "_说明": "U1-bundle-R1 沙箱候选模型登记（未上传 R2；key 为拟定键，U3 批准 + L4 PASS 后由用户上传 R2 sv-models）",
+  "protocol": "docs/protocols/12_模型资产与全局驱动层协议_v1.0.md §1",
+  "models_base": "https://assets.spacevanta.com/",
+  "models": [
+    {
+      "file": "D8_Child_Tray_merged.glb",
+      "id": "D8_Child_Tray_merged",
+      "r_tier": "r3",
+      "store": "R2",
+      "key": "m/bundle/_candidates/U1R1/D8_Child_Tray_merged.glb",
+      "sha256": "5162969ed263f14fcbcd8fe9a35c831c93fd25a7d231c4f876a7a5f1c27f2962",
+      "bytes": 108804,
+      "in_repo": true,
+      "status": "U1_R1_CANDIDATE_NOT_UPLOADED"
+    },
+    {
+      "file": "D8_Child_Tray_merged_lod1.glb",
+      "id": "D8_Child_Tray_merged_lod1",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "m/bundle/_candidates/U1R1/D8_Child_Tray_merged_lod1.glb",
+      "sha256": "af7e8e3d47ad272235e66dced11e50ddd8f5a1470f78eb709d83f6173f988163",
+      "bytes": 101636,
+      "in_repo": true,
+      "status": "U1_R1_CANDIDATE_NOT_UPLOADED"
+    },
+    {
+      "file": "D8_Child_Tray_merged_lod2.glb",
+      "id": "D8_Child_Tray_merged_lod2",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "m/bundle/_candidates/U1R1/D8_Child_Tray_merged_lod2.glb",
+      "sha256": "af7e8e3d47ad272235e66dced11e50ddd8f5a1470f78eb709d83f6173f988163",
+      "bytes": 101636,
+      "in_repo": true,
+      "status": "U1_R1_CANDIDATE_NOT_UPLOADED"
+    }
+  ]
+}

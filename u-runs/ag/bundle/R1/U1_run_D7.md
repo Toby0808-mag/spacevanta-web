@@ -1,7 +1,7 @@
 SHEET: u-runs/ag/bundle/R1/U1_bundle_方向单.md
 DIR_ID: D7
 POOL: DIRECTIONS
-TOKENS_USED: 44000
+TOKENS_USED: 47000
 RESULT: 有结论·正向
 
 # U1 运行记录 · D7（Cold P2 90° 俯视 2D 映射卡色差校准 ΔE≤2 与 375px 首屏体积优化）
@@ -27,3 +27,6 @@ RESULT: 有结论·正向
 ## 3. 停止条件与 U3 建议
 - 达到早停条件：「实测 `max ΔE2000 = 0.261 ≤ 2`、375px 零横滚且首屏体积净降 `-83.9%` 即停」。
 - **建议批复**：`批准 U3-D7`。
+
+## R1 增补 · 协议 v3.0+11/12/13（2026-11-29，方向单 D9 增补版）
+- 增补核对：Cold P2 映射卡是 WebP，不是 .glb，不进 MODEL_MANIFEST；S0 仍是 0 WebGL / 0 GLB（未改动）。复核了 7 张 D7 资产的 SHA256SUMS。

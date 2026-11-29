@@ -1,7 +1,7 @@
 SHEET: u-runs/ag/bundle/R1/U1_bundle_方向单.md
 DIR_ID: D8
 POOL: DIRECTIONS
-TOKENS_USED: 54000
+TOKENS_USED: 63000
 RESULT: 有结论·正向
 
 # U1 运行记录 · D8（合并 Child_Tray.glb 37 个冗余 PBR 材质槽至 12 个共享标准材质槽）
@@ -19,7 +19,7 @@ RESULT: 有结论·正向
 
 ## 2. 沙箱产出与对比证据
 - 终版合体合并模型（LOD0/1/2）：
-  - `u-runs/ag/bundle/R1/D8/D8_Child_Tray_merged.glb`（`1,560 tris` / `108,140 B` / **`12` 材质** / **`27` 网格** / SHA-256 `c80710ca...`）
+  - `u-runs/ag/bundle/R1/D8/D8_Child_Tray_merged.glb`（`1,560 tris` / `108,804 B` / **`12` 材质** / **`27` 网格** / SHA-256 `5162969e...`；R1 增补 Gate B 无损修正 accessor min/max，BIN 块逐字节不变，修前 `108,140 B` / `c80710ca...`）
   - `u-runs/ag/bundle/R1/D8/D8_Child_Tray_merged_lod1.glb` & `lod2.glb`（`1,368 tris` / `100,960 B` / `12` 材质）
 - 同机位 100%/200% 对比图集：
   - `u-runs/ag/bundle/R1/D8/compare_D8_vs_D6_vs_MV02_100pct.png`
@@ -43,3 +43,7 @@ RESULT: 有结论·正向
 ## 4. 停止条件与 U3 建议
 - 达到早停条件：「材质槽实测 `12 ≤ 12`、Draw Call 下降 `-70.3%`（`185 → 55`）、视觉对比零退化、E0 锁死令牌零污染、`dispose()` 差值为 `0` 即停」。
 - **建议批复**：`批准 U3-D8`（作为 `D6 + D8` 方案 1 双合体终版正式生产 GLB）。
+
+## R1 增补 · 协议 v3.0+11/12/13（2026-11-29，方向单 D9 增补版）
+- **MODEL_MANIFEST.json**：`D8/MODEL_MANIFEST.json`。闸 A 通过；闸 B 修复 32 个 bounds 错误后为 0（BIN 不变）。**闸 C 双引擎实测**：**12 材质**（主干 53）、**27 draw calls**（主干 91，−70.3%）、1,560 tris；GLTFLoader 加载 14.4 ms，useGLTF 135.3 ms（SwiftShader）。
+- 已知限制：lod1 和 lod2 是同一文件。证据：`gates/gate_A_model_gate.txt`、`gates/gate_B_gltf_validator_after_fix.json`、`gates/gate_C_dual_engine.json`；汇总见 `staged/verify/ag/VERIFY_bundle.md`。
