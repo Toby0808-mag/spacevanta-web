@@ -15,13 +15,16 @@ BASE|B005|sv-core|window.SpaceVanta：market/season/api/slots；失败静默回�
 ## 2. 施工前已读 REVIEWS（REVIEW|时间|分支|标签|看到的失败条数）
 <!-- REVIEWS -->
 REVIEW|2026-11-28 22:57|ag/hero-bridge-L5v03|2d-trust,hero-bridge,sline|0
+REVIEW|2026-11-29 13:14|ag/sv-dna-global-kit-L5v01|fallback,global-kit,portal,sline,sv-dna,trust-strip|0
 <!-- /REVIEWS -->
 
 ## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
 <!-- TRIES -->
 TRY|T0001|2026-11-28 22:57|ag/hero-bridge-L5v03|PASS|2d-trust,hero-bridge,sline|Implement L5@v03 0-Hot 3-band hero-bridge baseline|Reused global SVRootPortal and sv-seam aura=true with zero raw hex, zero bare Sline placeholders, and 5 budgeted 4100K WebP assets|Moved from 3D tray architecture in L5@v02 to pure 2D 0-Hot 3-band Plan B + Trust Bridge + BrandFilmCloseBar per L5@v03
+TRY|T0002|2026-11-29 13:20|ag/sv-dna-global-kit-L5v01|PASS|fallback,global-kit,portal,sline,sv-dna,trust-strip|Implement sv-dna-global-kit L5@v01 6 global primitives|Passed Playwright 1440x900 & 375x812 (0 overflow, 44px tap, 2.5s 3-click lock, 5-round Portal Esc focus return, CSS adjacent middot, V-P5 Zero-Reset, 6 kill switches) and STRICT_HEX=1 with rgb() tokens|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）
 <!-- SUCCESS -->
+SUCC|T0002|2026-11-29 13:20|fallback,global-kit,portal,sline,sv-dna,trust-strip|Upload incremental package to Shopline OS 3.0 for compile check then submit L4 review
 <!-- /SUCCESS -->
