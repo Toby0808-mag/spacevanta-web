@@ -9,3 +9,6 @@ LINK|promotion|worker|https://space-vanta-promotion.huzetao.workers.dev|LINKED|-
 LINK|mto-model|worker|-|DEFERRED|mto-model|未开放
 LINK|catalog|worker|-|DEFERRED|catalog|未开放
 LINK|models-base|model|https://assets.spacevanta.com/m/bundle|LINKED|-|R2 sv-models 自定义域；主题设置 sv_models_base
+LINK|scene-products-tumbler|model|https://assets.spacevanta.com/m/scene-products/prod_scene_tumbler_v01.glb|LINKED|-|R2 sv-models 自定义域（L5@v02 Batch 1 满 r3，含 LOD0/1/2，详见 assets/3d/products/sku_oil_coffee_tumbler/MODEL_MANIFEST.json）
+LINK|scene-products-choco|model|https://assets.spacevanta.com/m/scene-products/prod_scene_choco_v01.glb|LINKED|-|R2 sv-models 自定义域（L5@v02 Batch 2 弱 r3 + 全局驱动层 web/public/sv-driver/，含 LOD0/1/2，详见 assets/3d/products/sku_handmade_filled_choco/MODEL_MANIFEST.json）
+LINK|theme-scene-caller|page|-|DEFERRED|theme-scene|L5@v02 方案 A 仅交付模型资产与全局驱动层，未开放的 theme/scene/ 调用端待后续专项页面模版立项获批后接入
