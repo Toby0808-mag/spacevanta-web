@@ -1,7 +1,7 @@
 # Antigravity 代码清单：模板「sv-global-footer」内部代码
 
 PULLED_SHA: d61b1fc07741637eef7d89fd3a9319b7b4b26c10
-UPDATED_AT: 2026-11-29 14:37
+UPDATED_AT: 2026-11-29 21:47
 UPDATED_BY: ag/global-footer-L5v01
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
@@ -14,10 +14,10 @@ LOCK|ag/global-footer-L5v01|web/sections/sv-global-footer/|d61b1fc077|2026-11-29
 ## 2. 文件台账
 <!-- FILES -->
 FILE|web/public/sv-global-footer/sv-global-footer.css|50ea830b0d3b|35c0fff|L5@v01|ag
-FILE|web/public/sv-global-footer/sv-global-footer.js|91bc96f2d77a|35c0fff|L5@v01|ag
+FILE|web/public/sv-global-footer/sv-global-footer.js|5bdf1768d811|f8ccd80|L5@v01|ag
 FILE|web/sections/sv-global-footer/snippets/footer-nav-columns.html|a2af81ceaa0d|64dc8cd|L5@v01|ag
 FILE|web/sections/sv-global-footer/snippets/footer-payment-badges.html|18e9068e7704|64dc8cd|L5@v01|ag
-FILE|web/sections/sv-global-footer/sv-global-footer.html|044528c3514f|64dc8cd|L5@v01|ag
+FILE|web/sections/sv-global-footer/sv-global-footer.html|9d30fec9649e|f8ccd80|L5@v01|ag
 <!-- /FILES -->
 
 ## 3. 变更记录
@@ -26,6 +26,7 @@ CHG|2026-11-29 06:48|ag/global-footer-L5v01|L5@v01|A:web/public/sv-global-footer
 CHG|2026-11-29 07:46|ag/global-footer-L5v01|L5@v01|A:web/public/sv-global-footer/sv-global-footer.css A:web/public/sv-global-footer/sv-global-footer.js A:web/sections/sv-global-footer/snippets/footer-nav-columns.html A:web/sections/sv-global-footer/snippets/footer-payment-badges.html A:web/sections/sv-global-footer/sv-global-footer.html
 CHG|2026-11-29 07:47|ag/global-footer-L5v01|L5@v01|A:web/public/sv-global-footer/sv-global-footer.css A:web/public/sv-global-footer/sv-global-footer.js A:web/sections/sv-global-footer/snippets/footer-nav-columns.html A:web/sections/sv-global-footer/snippets/footer-payment-badges.html A:web/sections/sv-global-footer/sv-global-footer.html
 CHG|2026-11-29 14:37|ag/global-footer-L5v01|L5@v01|A:web/public/sv-global-footer/sv-global-footer.css A:web/public/sv-global-footer/sv-global-footer.js A:web/sections/sv-global-footer/snippets/footer-nav-columns.html A:web/sections/sv-global-footer/snippets/footer-payment-badges.html A:web/sections/sv-global-footer/sv-global-footer.html
+CHG|2026-11-29 21:47|ag/global-footer-L5v01|L5@v01|A:web/public/sv-global-footer/sv-global-footer.css A:web/public/sv-global-footer/sv-global-footer.js A:web/sections/sv-global-footer/snippets/footer-nav-columns.html A:web/sections/sv-global-footer/snippets/footer-payment-badges.html A:web/sections/sv-global-footer/sv-global-footer.html
 <!-- /CHANGES -->
 
 ## 4. 拉取记录
