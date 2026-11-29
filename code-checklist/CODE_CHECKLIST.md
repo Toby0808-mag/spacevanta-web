@@ -1,7 +1,7 @@
 # Antigravity 代码清单：全局/驱动层共用代码
 
 PULLED_SHA: d61b1fc07741637eef7d89fd3a9319b7b4b26c10
-UPDATED_AT: 2026-11-29 14:37
+UPDATED_AT: 2026-11-29 21:47
 UPDATED_BY: ag/global-footer-L5v01
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
@@ -61,11 +61,11 @@ FILE|workers/mto-status/MAINTENANCE.md|dd03329ee996|d61b1fc|L5@v01|ag
 
 ## 3. 变更记录
 <!-- CHANGES -->
-CHG|2026-11-28 22:57|ag/hero-bridge-L5v03|L5@v03|无文件变动
 CHG|2026-11-29 06:48|ag/global-footer-L5v01|L5@v01|无文件变动
 CHG|2026-11-29 07:46|ag/global-footer-L5v01|L5@v01|无文件变动
 CHG|2026-11-29 07:47|ag/global-footer-L5v01|L5@v01|无文件变动
 CHG|2026-11-29 14:37|ag/global-footer-L5v01|L5@v01|M:contracts/ENDPOINTS.md M:workers/README.md M:workers/REGISTRY.md D:workers/bundle/src/index.js M:workers/market-festival/BRIEF.md D:workers/market-festival/src/index.js M:workers/mto-status/MAINTENANCE.md D:workers/mto-status/src/index.js D:workers/promotion/BRIEF.md D:workers/promotion/src/index.js D:workers/shipping-intelligence/src/index.js
+CHG|2026-11-29 21:47|ag/global-footer-L5v01|L5@v01|M:contracts/ENDPOINTS.md M:workers/README.md M:workers/REGISTRY.md M:workers/market-festival/BRIEF.md M:workers/mto-status/MAINTENANCE.md
 <!-- /CHANGES -->
 
 ## 4. 拉取记录
@@ -91,6 +91,11 @@ SRC|20261129-143725_ag-global-footer-L5v01|ag/global-footer-L5v01|workers/mto-st
 SRC|20261129-143725_ag-global-footer-L5v01|ag/global-footer-L5v01|workers/promotion/BRIEF.md|feaccea420|HOLD
 SRC|20261129-143725_ag-global-footer-L5v01|ag/global-footer-L5v01|workers/promotion/src/index.js|feaccea420|HOLD
 SRC|20261129-143725_ag-global-footer-L5v01|ag/global-footer-L5v01|workers/shipping-intelligence/src/index.js|feaccea420|HOLD
+SRC|20261129-214736_ag-global-footer-L5v01|ag/global-footer-L5v01|contracts/ENDPOINTS.md|feaccea420|HOLD
+SRC|20261129-214736_ag-global-footer-L5v01|ag/global-footer-L5v01|workers/README.md|feaccea420|HOLD
+SRC|20261129-214736_ag-global-footer-L5v01|ag/global-footer-L5v01|workers/REGISTRY.md|feaccea420|HOLD
+SRC|20261129-214736_ag-global-footer-L5v01|ag/global-footer-L5v01|workers/market-festival/BRIEF.md|feaccea420|HOLD
+SRC|20261129-214736_ag-global-footer-L5v01|ag/global-footer-L5v01|workers/mto-status/MAINTENANCE.md|feaccea420|HOLD
 <!-- /SOURCES -->
 
 ## 7. 异常与人工备注

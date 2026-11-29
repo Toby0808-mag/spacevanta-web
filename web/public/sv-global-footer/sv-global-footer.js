@@ -28,8 +28,14 @@
       root.setAttribute('data-sv-season-active', 'false');
     }
     if (readQueryFlag('sv_agent') === 'off') {
-      var g0 = document.querySelector('[data-sv-agent-slot]');
-      if (g0) g0.setAttribute('hidden', '');
+      document.documentElement.setAttribute('data-sv-agent', 'off');
+      var sv = global.SpaceVanta || global.SV;
+      if (sv && sv.kit && sv.kit.g0 && typeof sv.kit.g0.enforce === 'function') {
+        sv.kit.g0.enforce();
+      } else {
+        var g0 = document.querySelector('[data-sv-agent-slot]');
+        if (g0) g0.setAttribute('hidden', '');
+      }
     }
   }
 

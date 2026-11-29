@@ -86,7 +86,7 @@
         <div class="sv-ftr-support-group">
           {{#var email_addr = "support@spacevanta.com" /}}
           {{#if section.settings.support_email}}{{#set email_addr = section.settings.support_email /}}{{/if}}
-          <a class="sv-ftr-support-btn" href="mailto:{{ email_addr }}" data-sv-support-channel="email">
+          <a class="sv-act sv-act--a4 sv-ftr-support-btn" href="mailto:{{ email_addr }}" data-sv-support-channel="email">
             <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <rect x="1.5" y="3" width="13" height="10" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
               <path d="M2 4L8 8.5L14 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -96,7 +96,7 @@
 
           {{#var wa_url = "https://wa.me/" /}}
           {{#if section.settings.support_whatsapp_url}}{{#set wa_url = section.settings.support_whatsapp_url /}}{{/if}}
-          <a class="sv-ftr-support-btn" href="{{ wa_url }}" target="_blank" rel="noopener noreferrer" data-sv-support-channel="whatsapp">
+          <a class="sv-act sv-act--a4 sv-ftr-support-btn" href="{{ wa_url }}" target="_blank" rel="noopener noreferrer" data-sv-support-channel="whatsapp">
             <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M8 1.8A6.2 6.2 0 0 0 2.6 11.1L1.8 14.2L5 13.4A6.2 6.2 0 1 0 8 1.8Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
             </svg>
@@ -106,7 +106,7 @@
 
         <button
           type="button"
-          class="sv-ftr-market-btn"
+          class="sv-act sv-act--a4 sv-ftr-market-btn"
           data-sv-footer-market-trigger
           aria-label="Change shipping market and language"
         >

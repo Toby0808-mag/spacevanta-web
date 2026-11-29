@@ -10,6 +10,6 @@ VERIFY_REF: verify/ag/VERIFY_global-footer_v01.md
 DRIVE_SYNCED: yes
 TRIAL_CLEANED: yes
 INCREMENT_ZIP: global-footer_L5v01_final_shopline.zip
-INCREMENT_SHA256: 15ba7f428318a3ed3e0e0b09c7e19d2bf3845250fbf598e1ee7c10b9a3d3151a
+INCREMENT_SHA256: 050ad0c7f3e3d8d67832a6840696ab65a17ccd5fea7e9c90e2f64e07fc7c1ce2
 LOCALES_PATCH: delivery/ag-global-footer-L5v01/locales_en_patch_global-footer.json
 DEFERRED_BOUNDARY: 20 internal storefront routes (def-site-routes-01) remain DEFERRED until full-site route closure
