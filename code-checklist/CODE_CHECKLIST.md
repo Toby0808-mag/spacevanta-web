@@ -1,7 +1,7 @@
 # Antigravity 代码清单：全局/驱动层共用代码
 
 PULLED_SHA: d61b1fc07741637eef7d89fd3a9319b7b4b26c10
-UPDATED_AT: 2026-11-29 14:36
+UPDATED_AT: 2026-11-29 21:45
 UPDATED_BY: ag/home-catalog-shelf-L5v01
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
@@ -19,7 +19,7 @@ LOCK|ag/home-catalog-shelf-L5v01|web/components/sv-cart/|d61b1fc077|2026-11-29 0
 FILE|contracts/ENDPOINTS.md|822ccd211d5f|d61b1fc|L5@v01|ag
 FILE|web/components/sv-agent-slot-g0/sv-agent-slot-g0.css|458a4006b52c|35c7726|L5@v01|ag
 FILE|web/components/sv-agent-slot-g0/sv-agent-slot-g0.html|0b57150ecaad|35c7726|L5@v01|ag
-FILE|web/components/sv-cart/sv-cart-quick-select.html|6506b19dd720|0d86504|L5@v01|ag
+FILE|web/components/sv-cart/sv-cart-quick-select.html|dba3904c55e0|8b9fe4c|L5@v01|ag
 FILE|web/components/sv-dna-body.html|a6756e2a0374|d61b1fc|L5@v01|ag
 FILE|web/components/sv-promote-portal/sv-promote-portal.css|110926c1c373|35c7726|L5@v01|ag
 FILE|web/components/sv-promote-portal/sv-promote-portal.js|8cd5f631d5ca|35c7726|L5@v01|ag
@@ -42,7 +42,7 @@ FILE|web/public/sv-bundle/PromoteController.js|8ecc85d4c382|35c7726|L5@v01|ag
 FILE|web/public/sv-bundle/bundle-geometry.js|33d4e40e2b2a|35c7726|L5@v01|ag
 FILE|web/public/sv-bundle/glbMount.js|c9e9f98b651f|35c7726|L5@v01|ag
 FILE|web/public/sv-bundle/motherRig.js|24cb949622db|35c7726|L5@v01|ag
-FILE|web/public/sv-cart/sv-cart.js|76048331c28c|521e5ca|L5@v01|ag
+FILE|web/public/sv-cart/sv-cart.js|27845e5fc589|8b9fe4c|L5@v01|ag
 FILE|web/public/sv-dna/dna.css|8cb6933c49a4|35c7726|L5@v01|ag
 FILE|web/public/sv-dna/sv-core.js|fa4dd04cab53|d61b1fc|L5@v01|ag
 FILE|web/public/sv-header/sv-logo-wordmark.svg|d6dbf130b208|35c7726|L5@v01|ag
@@ -65,11 +65,11 @@ FILE|workers/mto-status/MAINTENANCE.md|dd03329ee996|d61b1fc|L5@v01|ag
 
 ## 3. 变更记录
 <!-- CHANGES -->
-CHG|2026-11-28 22:57|ag/hero-bridge-L5v03|L5@v03|无文件变动
 CHG|2026-11-29 06:44|ag/home-catalog-shelf-L5v01|L5@v01|A:web/components/sv-cart/sv-cart-quick-select.html A:web/public/sv-cart/sv-cart.js
 CHG|2026-11-29 06:45|ag/home-catalog-shelf-L5v01|L5@v01|A:web/components/sv-cart/sv-cart-quick-select.html A:web/public/sv-cart/sv-cart.js
 CHG|2026-11-29 07:48|ag/home-catalog-shelf-L5v01|L5@v01|A:web/components/sv-cart/sv-cart-quick-select.html A:web/public/sv-cart/sv-cart.js
 CHG|2026-11-29 14:36|ag/home-catalog-shelf-L5v01|L5@v01|M:contracts/ENDPOINTS.md A:web/components/sv-cart/sv-cart-quick-select.html A:web/public/sv-cart/sv-cart.js M:workers/README.md M:workers/REGISTRY.md D:workers/bundle/src/index.js M:workers/market-festival/BRIEF.md D:workers/market-festival/src/index.js M:workers/mto-status/MAINTENANCE.md D:workers/mto-status/src/index.js D:workers/promotion/BRIEF.md D:workers/promotion/src/index.js D:workers/shipping-intelligence/src/index.js
+CHG|2026-11-29 21:45|ag/home-catalog-shelf-L5v01|L5@v01|M:contracts/ENDPOINTS.md A:web/components/sv-cart/sv-cart-quick-select.html A:web/public/sv-cart/sv-cart.js M:workers/README.md M:workers/REGISTRY.md M:workers/market-festival/BRIEF.md M:workers/mto-status/MAINTENANCE.md
 <!-- /CHANGES -->
 
 ## 4. 拉取记录
@@ -95,6 +95,11 @@ SRC|20261129-143624_ag-home-catalog-shelf-L5v01|ag/home-catalog-shelf-L5v01|work
 SRC|20261129-143624_ag-home-catalog-shelf-L5v01|ag/home-catalog-shelf-L5v01|workers/promotion/BRIEF.md|feaccea420|HOLD
 SRC|20261129-143624_ag-home-catalog-shelf-L5v01|ag/home-catalog-shelf-L5v01|workers/promotion/src/index.js|feaccea420|HOLD
 SRC|20261129-143624_ag-home-catalog-shelf-L5v01|ag/home-catalog-shelf-L5v01|workers/shipping-intelligence/src/index.js|feaccea420|HOLD
+SRC|20261129-214550_ag-home-catalog-shelf-L5v01|ag/home-catalog-shelf-L5v01|contracts/ENDPOINTS.md|feaccea420|HOLD
+SRC|20261129-214550_ag-home-catalog-shelf-L5v01|ag/home-catalog-shelf-L5v01|workers/README.md|feaccea420|HOLD
+SRC|20261129-214550_ag-home-catalog-shelf-L5v01|ag/home-catalog-shelf-L5v01|workers/REGISTRY.md|feaccea420|HOLD
+SRC|20261129-214550_ag-home-catalog-shelf-L5v01|ag/home-catalog-shelf-L5v01|workers/market-festival/BRIEF.md|feaccea420|HOLD
+SRC|20261129-214550_ag-home-catalog-shelf-L5v01|ag/home-catalog-shelf-L5v01|workers/mto-status/MAINTENANCE.md|feaccea420|HOLD
 <!-- /SOURCES -->
 
 ## 7. 异常与人工备注

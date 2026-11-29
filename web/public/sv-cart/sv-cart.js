@@ -1,7 +1,7 @@
 /**
  * SpaceVanta Global Cart Runtime (public/sv-cart/sv-cart.js)
- * Planned fixed-path runtime per web-paths.json & L5@v01.
- * Provides 2.5s idempotent add-to-cart, 3s timeout degradation, and header bag sync.
+ * Aligned to sv-dna-global-kit (dna.runtime.js SV.kit.cart / action.guard 2.5s lock)
+ * with standalone fallback when dna.runtime.js is not yet loaded.
  * Strictly never touches Shopline Checkout.
  */
 (function (global) {
@@ -45,6 +45,17 @@
         delete inflightLocks[lockKey];
       }
     }, IDEMPOTENCY_MS);
+
+    var sv = global.SpaceVanta || global.SV;
+    if (sv && sv.kit && sv.kit.cart && typeof sv.kit.cart.add === 'function') {
+      return sv.kit.cart.add(variantId, qty).then(function (res) {
+        if (res && res.ok) {
+          syncBagBadges(qty);
+          return { ok: true, skuId: skuId, variantId: variantId, qty: qty, intentKey: lockKey + ':' + now, source: res.source };
+        }
+        return { ok: false, intentKey: lockKey + ':' + now };
+      });
+    }
 
     var endpoint = opts.endpoint || '/cart/add.js';
     var isRealVariant = /^\d+$/.test(variantId) && global.location && /^https?:/.test(global.location.protocol);

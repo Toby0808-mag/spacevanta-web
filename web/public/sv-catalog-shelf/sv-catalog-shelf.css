@@ -344,25 +344,6 @@
   max-width: 72ch;
 }
 
-/* Non-blocking Toast (gunmetal + 1px seam-aura top line, aura=true) */
-.sv-shelf-toast {
-  position: fixed;
-  left: 50%;
-  bottom: calc(20px + env(safe-area-inset-bottom));
-  transform: translateX(-50%);
-  z-index: 60;
-  min-width: 240px;
-  max-width: calc(100vw - 32px);
-  padding: var(--svd-s3, 12px) var(--svd-s4, 16px);
-  background: var(--sv-shelf-gunmetal);
-  color: var(--sv-shelf-paper);
-  border-top: 1px solid var(--sv-shelf-aura);
-  border-radius: var(--svd-r-sm, 6px);
-  font-size: 13px;
-  line-height: 1.4;
-  text-align: center;
-}
-
 /* Quick Select Drawer (Desktop 400px right) / Half-Sheet (Mobile <=720px) */
 .sv-qs-backdrop {
   position: fixed;

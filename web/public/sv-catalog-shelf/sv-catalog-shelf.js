@@ -62,13 +62,16 @@
 
     var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
     var panels = Array.prototype.slice.call(root.querySelectorAll('[role="tabpanel"]'));
-    var toastEl = root.querySelector('[data-sv-shelf-toast]');
-    var liveEl = root.querySelector('[data-sv-shelf-live]');
+    var liveEl = document.querySelector('[data-sv-sr-live]') || root.querySelector('[data-sv-shelf-live]');
     var noticeEl = root.querySelector('[data-sv-shelf-notice]');
     var currencyEl = root.querySelector('[data-sv-slot="currency_disclosure"]');
-    var toastTimer = null;
 
     function announce(msg) {
+      var sv = global.SpaceVanta || global.SV;
+      if (sv && sv.kit && sv.kit.toast && typeof sv.kit.toast.announce === 'function') {
+        sv.kit.toast.announce(msg);
+        return;
+      }
       if (liveEl) {
         liveEl.textContent = '';
         liveEl.textContent = msg;
@@ -76,15 +79,12 @@
     }
 
     function showToast(msg) {
-      if (!toastEl) return;
-      toastEl.textContent = msg;
-      toastEl.removeAttribute('hidden');
+      var sv = global.SpaceVanta || global.SV;
+      if (sv && sv.kit && sv.kit.toast && typeof sv.kit.toast.show === 'function') {
+        sv.kit.toast.show(msg);
+        return;
+      }
       announce(msg);
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () {
-        toastEl.setAttribute('hidden', '');
-        if (state === 'cart_added_notice') setState('shelf_idle');
-      }, TOAST_MS);
     }
 
     function updateCurrencyDisclosure() {
