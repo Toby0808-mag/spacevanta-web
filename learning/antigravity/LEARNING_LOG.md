@@ -20,6 +20,7 @@ REVIEW|2026-11-29 06:44|ag/home-catalog-shelf-L5v01|-|0
 REVIEW|2026-11-29 06:48|ag/global-footer-L5v01|-|0
 REVIEW|2026-11-29 07:51|ag/home-core-showcase-L5v02|-|0
 REVIEW|2026-11-29 13:14|ag/sv-dna-global-kit-L5v01|fallback,global-kit,portal,sline,sv-dna,trust-strip|0
+REVIEW|2026-11-30 12:53|ag/sv-dna-global-kit-fix|fix,global-kit,portal,sv-cart,sv-dna|0
 <!-- /REVIEWS -->
 
 ## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
@@ -37,9 +38,11 @@ TRY|T0002|2026-11-29 07:51|ag/home-core-showcase-L5v02|PASS|home-core-showcase,l
 TRY|T0003|2026-11-29 21:46|ag/home-core-showcase-L5v02|PASS|light-alignment,sv-dna-global-kit,v04-preserved|Align home-core-showcase L5@v02 to sv-dna-global-kit (remove private toast/sr-live, delegate to SpaceVanta.kit.toast)|V04 metrics preserved (peek=15.8%, mtoTop=542px, 375 visiblePrimaryCtaCount=1, scrollWidth=375, 0 console errors)|-
 TRY|T0002|2026-11-29 13:20|ag/sv-dna-global-kit-L5v01|PASS|fallback,global-kit,portal,sline,sv-dna,trust-strip|Implement sv-dna-global-kit L5@v01 6 global primitives|Passed Playwright 1440x900 & 375x812 (0 overflow, 44px tap, 2.5s 3-click lock, 5-round Portal Esc focus return, CSS adjacent middot, V-P5 Zero-Reset, 6 kill switches) and STRICT_HEX=1 with rgb() tokens|-
 TRY|T0003|2026-11-29 21:44|ag/sv-dna-global-kit-L5v01|PASS|400px-drawer,ov-1a,sv-dna-global-kit|Align Desktop OV-1A to 400px right slide-out drawer per L5@v01|Playwright 1440x900 verified ovWidth=400, ovHeight=900, ovRight=1440, 375x812 bottom 82vh sheet, g0 90x90 empty, 0 console errors|-
+TRY|T0014|2026-11-30 12:55|ag/sv-dna-global-kit-fix|PASS|fix,global-kit,portal,sv-cart,sv-dna|Isolated non-destructive fix for 4 global-layer bugs (P0x2 + P1x2)|Placed 3 _trial fix candidates inside fixed global paths without touching live source files; Playwright 1440x900 & 375x812 verified unified SVRootPortal callbacks & mutual exclusion, SVCart preview guard & SV.cart badge bridge, and inline display:none removal|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）
 <!-- SUCCESS -->
 SUCC|T0002|2026-11-29 13:20|fallback,global-kit,portal,sline,sv-dna,trust-strip|Upload incremental package to Shopline OS 3.0 for compile check then submit L4 review
+SUCC|T0014|2026-11-30 12:55|fix,global-kit,portal,sv-cart,sv-dna|Perform 1:1 unified cutover per REPLACEMENT_PLAN.md after all templates complete baseline testing
 <!-- /SUCCESS -->
