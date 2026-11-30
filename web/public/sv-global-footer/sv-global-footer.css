@@ -1,0 +1,333 @@
+/* Global Footer · L5@v01 · NO_VARIANT (alpha = 0% · Zero Raw Hex · G-0 Clearance) */
+
+.sv-ftr {
+  --sv-ftr-bg: var(--sv-paper-subtle, var(--svd-paper-2));
+  --sv-ftr-surface: var(--sv-paper, var(--svd-paper));
+  --sv-ftr-ink: var(--sv-ink, var(--svd-ink));
+  --sv-ftr-muted: var(--sv-ink-muted, var(--sv-ink-soft, var(--svd-ink-soft)));
+  --sv-ftr-border: var(--sv-border, var(--sv-line, var(--svd-line)));
+  --sv-ftr-seam: var(--sv-seam, var(--svd-seam));
+  --sv-ftr-dur: var(--sv-dur, var(--svd-dur, 200ms));
+  position: relative;
+  background: var(--sv-ftr-bg);
+  color: var(--sv-ftr-ink);
+  border-top: 1px solid var(--sv-ftr-border);
+  overflow-x: clip;
+}
+
+.sv-ftr[data-sv-season-active="true"] {
+  border-top-color: var(--sv-ftr-seam);
+}
+
+[data-sv-season="off"] .sv-ftr {
+  border-top-color: var(--sv-ftr-border) !important;
+}
+
+.sv-ftr,
+.sv-ftr * {
+  box-sizing: border-box;
+}
+
+.sv-ftr [hidden] {
+  display: none !important;
+}
+
+.sv-ftr__inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: var(--svd-s6, 40px) clamp(16px, 4vw, 64px) var(--svd-s5, 24px);
+}
+
+/* Focus ring (strictly var(--sv-seam) 2px) */
+.sv-ftr a:focus-visible,
+.sv-ftr button:focus-visible,
+.sv-ftr summary:focus-visible {
+  outline: 2px solid var(--sv-ftr-seam);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   BAND 1 · 4 Balanced Navigation Columns (20 Links · Single SSR DOM)
+   ========================================================= */
+.sv-ftr-nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--svd-s5, 24px);
+  padding-bottom: var(--svd-s6, 40px);
+  border-bottom: 1px solid var(--sv-ftr-border);
+}
+
+.sv-ftr-col {
+  margin: 0;
+  padding: 0;
+}
+
+.sv-ftr-col__summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sv-ftr-ink);
+  margin-bottom: var(--svd-s3, 12px);
+  cursor: default;
+}
+
+.sv-ftr-col__summary::-webkit-details-marker {
+  display: none;
+}
+
+.sv-ftr-col__chev {
+  display: none;
+  width: 16px;
+  height: 16px;
+  transition: transform var(--sv-ftr-dur) var(--svd-ease, ease);
+}
+
+.sv-ftr-col__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--svd-s2, 8px);
+}
+
+.sv-ftr-col__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--sv-ftr-ink);
+  text-decoration: none;
+  transition: opacity var(--sv-ftr-dur) var(--svd-ease, ease);
+}
+
+.sv-ftr-col__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* =========================================================
+   BAND 2 · Wordmark, Human Support (Email/WhatsApp), Shared Market Trigger
+   ========================================================= */
+.sv-ftr-band2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--svd-s5, 24px);
+  padding: var(--svd-s5, 24px) 0;
+  border-bottom: 1px solid var(--sv-ftr-border);
+}
+
+.sv-ftr-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 220px;
+}
+
+.sv-ftr-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sv-ftr-ink);
+}
+
+.sv-ftr-tagline {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--sv-ftr-muted);
+  max-width: 44ch;
+}
+
+.sv-ftr-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--svd-s3, 12px);
+}
+
+.sv-ftr-support-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--svd-s2, 8px);
+}
+
+.sv-ftr-support-btn,
+.sv-ftr-market-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 var(--svd-s4, 16px);
+  background: var(--sv-ftr-surface);
+  color: var(--sv-ftr-ink);
+  border: 1px solid var(--sv-ftr-border);
+  border-radius: var(--svd-r-sm, 6px);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color var(--sv-ftr-dur) var(--svd-ease, ease);
+}
+
+.sv-ftr-support-btn:hover,
+.sv-ftr-market-btn:hover {
+  border-color: var(--sv-ftr-ink);
+}
+
+/* =========================================================
+   BAND 3 · HK Legal Entity + Monochrome Stripe Badges + G-0 Clearance
+   ========================================================= */
+.sv-ftr-band3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--svd-s4, 16px);
+  padding-top: var(--svd-s5, 24px);
+  /* G-0 Desktop Clearance: >= 120px right space so bottom-right G-0 socket never overlaps */
+  padding-right: 128px;
+}
+
+.sv-ftr-legal {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sv-ftr-entity {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--sv-ftr-ink);
+}
+
+.sv-ftr-settlement {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--sv-ftr-muted);
+}
+
+.sv-ftr-payments {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.sv-ftr-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 9px;
+  background: var(--sv-ftr-surface);
+  color: var(--sv-ftr-ink);
+  border: 1px solid var(--sv-ftr-border);
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.sv-ftr-badge--stripe {
+  letter-spacing: 0.02em;
+  border-color: var(--sv-ftr-ink);
+}
+
+/* =========================================================
+   RESPONSIVE: 1024px Multi-Lang Wrap & Mobile 375px Accordion
+   ========================================================= */
+@media (max-width: 1024px) {
+  .sv-ftr-band2 {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 720px) {
+  .sv-ftr {
+    /* Mobile G-0 + bottom bar clearance: 64px + safe-area-inset-bottom */
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+  .sv-ftr__inner {
+    padding: var(--svd-s5, 24px) var(--svd-s4, 16px) var(--svd-s4, 16px);
+  }
+  .sv-ftr-nav {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-bottom: var(--svd-s4, 16px);
+  }
+  .sv-ftr-col {
+    border-bottom: 1px solid var(--sv-ftr-border);
+  }
+  .sv-ftr-col:last-child {
+    border-bottom: 0;
+  }
+  .sv-ftr-col__summary {
+    min-height: 48px;
+    margin-bottom: 0;
+    cursor: pointer;
+  }
+  .sv-ftr-col__chev {
+    display: inline-block;
+  }
+  .sv-ftr-col[open] .sv-ftr-col__chev {
+    transform: rotate(180deg);
+  }
+  .sv-ftr-col__list {
+    padding: 0 0 var(--svd-s3, 12px);
+  }
+  .sv-ftr-col__link {
+    min-height: 44px;
+  }
+  .sv-ftr-controls {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sv-ftr-support-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  .sv-ftr-market-btn {
+    width: 100%;
+  }
+  .sv-ftr-band3 {
+    padding-right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-ftr-col__chev,
+  .sv-ftr-col__link,
+  .sv-ftr-support-btn,
+  .sv-ftr-market-btn {
+    transition: none;
+  }
+}
+
+[data-sv-motion="off"] .sv-ftr-col__chev,
+[data-sv-motion="off"] .sv-ftr-col__link,
+[data-sv-motion="off"] .sv-ftr-support-btn,
+[data-sv-motion="off"] .sv-ftr-market-btn {
+  transition: none;
+}

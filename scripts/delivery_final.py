@@ -8,10 +8,18 @@ FINAL.md 字段：ITEM: <类别>/<事项>；SCOPE: <路径前缀>（可多行）
   1. base 中该 ITEM 的 design/<ITEM>/L4/*.md 含 L4_RESULT: PASS（L4 复核通过）
   2. SCOPE 前缀下不得存在任何 _trial/ 路径（测试/失败预留占位已清理）
   3. 已声明 Drive 备份同步，且记录增量包名与 sha256
+  4. TREE_PATH 符合固定路径 sv-models/<大类>/<类别>/…（模型侧）或 sv-theme/<模版>/…、sv-softfx/<特效>/…（其后 <迭代>/[<U>/]<跑动>/L5@vNN/正式交付/）（11 v2.0 §2）；SCOPE 内无残留旧文件
+子命令 drivepack <head> <节点目录> <out.zip>：Drive 包 = 节点各层 对齐事项/ + 该 L5 的 正式交付/（路径与三端一致）
+pack --kind chat：对话框包，只含 web/ workers/ cloudflare/ 下的文件
 增量包内含 INCREMENT_MANIFEST.md，逐项标明：新增 / 替换 / 删除；删除项只列清单（需你在仓库手动删除）。"""
 import sys, re, subprocess, zipfile, hashlib, argparse
 
 EXCL = ('delivery/', 'learning/', 'code-checklist/')
+CHAT_ROOTS = ('web/', 'workers/', 'cloudflare/')
+BIG = ('生态业务模型', '商品模型', '智能模型')
+TREE_RE = re.compile(r'^(sv-models/(?:%s)/[^/]+/(?:[A-Z]|X)/(?:U[123]/)?(?:V1|V2|P1|P2|X)/L5@v\d+/正式交付/?'
+                     r'|sv-(?:theme|softfx)/[^/]+/(?:[A-Z]|X)/(?:U[123]/)?(?:V1|V2|P1|P2|X)/L5@v\d+/正式交付/?)$' % '|'.join(BIG))
+JUNK = re.compile(r'(\.(bak|old|orig|tmp)$|~$|(^|/)\.DS_Store$|(^|/)Thumbs\.db$)')
 
 
 def git(*a, raw=False):
@@ -56,7 +64,7 @@ def check(base, head, branch):
         return 0
     F = fields(t)
     err = []
-    for k in ('ITEM', 'SCOPE', 'L4_REF', 'DRIVE_SYNCED', 'INCREMENT_ZIP', 'INCREMENT_SHA256'):
+    for k in ('ITEM', 'TREE_PATH', 'SCOPE', 'L4_REF', 'DRIVE_SYNCED', 'INCREMENT_ZIP', 'INCREMENT_SHA256'):
         if not F.get(k) or not F[k][0]:
             err.append('FINAL.md 缺少 %s' % k)
     if err:
@@ -67,6 +75,8 @@ def check(base, head, branch):
         err.append('未声明 Drive 备份已同步（DRIVE_SYNCED: yes）')
     if not re.fullmatch(r'[0-9a-f]{64}', F['INCREMENT_SHA256'][0]):
         err.append('INCREMENT_SHA256 不是合法 sha256')
+    if not TREE_RE.match(F['TREE_PATH'][0]):
+        err.append('TREE_PATH 不符合固定路径：sv-models/<大类>/<类别>/ 或 sv-theme/<模版>/ 或 sv-softfx/<特效>/ 之后接 <迭代 A.. 或 X>/[U1-3/]<V1|V2|P1|P2 或 X>/L5@vNN/正式交付/（11 §2）：%s' % F['TREE_PATH'][0])
     item = F['ITEM'][0]
     ok = False
     for f in git('ls-tree', '-r', '--name-only', base, '--', 'design/%s/L4/' % item).splitlines():
@@ -79,6 +89,9 @@ def check(base, head, branch):
         left = [x for x in tree if x.startswith(s) and re.search(r'(^|/)_trial/', x)]
         if left:
             err.append('SCOPE %s 下仍有测试/失败预留占位：%s（L4 通过后必须清理）' % (s, left[0]))
+        junk = [x for x in tree if x.startswith(s) and JUNK.search(x)]
+        if junk:
+            err.append('SCOPE %s 下仍有残留/旧文件：%s（交付前必须清理；L5 除外）' % (s, junk[0]))
     for e in err:
         print('FAIL:', e)
     if not err:
@@ -86,8 +99,24 @@ def check(base, head, branch):
     return 1 if err else 0
 
 
-def pack(base, head, out, strip, scopes):
+def drivepack(head, node, out):
+    """node = 含 L3/L4/L5@vNN 的节点目录（如 sv-models/生态业务模型/bundle/A/U2/V1）；
+    取 L1–L4 的 对齐事项/ 与每个 L5@vNN 的 对齐事项/、正式交付/。"""
+    node = node.rstrip('/') + '/'
+    n = 0
+    with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
+        for f in git('ls-tree', '-r', '--name-only', head, '--', node).splitlines():
+            rel = f[len(node):]
+            if re.match(r'^(L[1-4]|L5@v\d+)/对齐事项/', rel) or re.match(r'^L5@v\d+/正式交付/', rel):
+                z.writestr(f, git('show', '%s:%s' % (head, f), raw=True)); n += 1
+    print('已生成 Drive 包 %s：%d 个文件（对齐事项 + 完整上传文件）' % (out, n))
+    return 0 if n else 1
+
+
+def pack(base, head, out, strip, scopes, kind=''):
     items = diff_items(base, head)
+    if kind == 'chat':
+        items = [(k, f) for k, f in items if f.startswith(CHAT_ROOTS)]
     if scopes:
         items = [(k, f) for k, f in items if f.startswith(tuple(scopes))]
     L = ['# 增量包清单（只含本次改动；未改动的文件不在包内）', '', 'BASE: %s' % base, 'HEAD: %s' % head]
@@ -117,6 +146,11 @@ if __name__ == '__main__':
     sp = ap.add_subparsers(dest='c', required=True)
     c = sp.add_parser('check'); c.add_argument('base'); c.add_argument('head'); c.add_argument('branch')
     p = sp.add_parser('pack'); p.add_argument('base'); p.add_argument('head'); p.add_argument('out')
-    p.add_argument('--strip', default=''); p.add_argument('--scope', nargs='*', default=[])
+    p.add_argument('--strip', default=''); p.add_argument('--scope', nargs='*', default=[]); p.add_argument('--kind', default='', choices=['', 'chat'])
+    d = sp.add_parser('drivepack'); d.add_argument('head'); d.add_argument('node'); d.add_argument('out')
     x = ap.parse_args()
-    sys.exit(check(x.base, x.head, x.branch) if x.c == 'check' else pack(x.base, x.head, x.out, x.strip, x.scope))
+    if x.c == 'check':
+        sys.exit(check(x.base, x.head, x.branch))
+    if x.c == 'drivepack':
+        sys.exit(drivepack(x.head, x.node, x.out))
+    sys.exit(pack(x.base, x.head, x.out, x.strip, x.scope, x.kind))

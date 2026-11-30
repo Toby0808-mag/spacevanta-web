@@ -28,4 +28,4 @@ Gemini 复核 V/P/POSS/BACKEND 申请：只给 `review.md`（通过/不通过/�
 任何设计稿不得要求改 Checkout 的功能或布局（10 §3）；购物车页、结账前后页面可设计，结账页本身不可。
 
 ## 6. 交付到仓库
-`design/<类别>/<事项>/…`；Drive 同步一份，路径 `<类别>/<事项>/<角色>/…`。类别：theme、model-product、model-ecosystem、smart-model、softfx、cloudflare。
+**交付到 Drive（v3.7，详见 11 §1）**：每次先尝试链接 Drive，可链接则自动直传（主选）；30 秒内链接/上传未成功则改**文字输出**（`=== FILE: 路径 ===` 文字包，或直接给 zip），由用户手动上传 Drive；同一份交给施工方落盘并三端对接、更新进度。「Gemini 上传 Drive」职责暂停保留（`GEMINI_DRIVE_UPLOAD: SUSPENDED`），Drive 修复后恢复。仓库内设计件仍在 `design/<类别>/<事项>/…`（类别：theme、model-product、model-ecosystem、smart-model、softfx、cloudflare）。

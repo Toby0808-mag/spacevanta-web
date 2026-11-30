@@ -1,0 +1,23 @@
+{{#var sv_dna_tokens_css = "sv-dna/dna.tokens.css" | asset_url() /}}
+{{#stylesheet sv_dna_tokens_css unique_key=sv_dna_tokens_css preload=true rel="stylesheet" /}}
+{{#var sv_dna_primitives_css = "sv-dna/dna.primitives.css" | asset_url() /}}
+{{#stylesheet sv_dna_primitives_css unique_key=sv_dna_primitives_css preload=true rel="stylesheet" /}}
+{{#var sv_dna_legacy_css = "sv-dna/dna.css" | asset_url() /}}
+{{#stylesheet sv_dna_legacy_css unique_key=sv_dna_legacy_css rel="stylesheet" /}}
+<style>
+  :root {
+    --svd-paper: rgb({{ settings.sv_dna_paper.red }}, {{ settings.sv_dna_paper.green }}, {{ settings.sv_dna_paper.blue }});
+    --svd-ink: rgb({{ settings.sv_dna_ink.red }}, {{ settings.sv_dna_ink.green }}, {{ settings.sv_dna_ink.blue }});
+    --svd-seam: rgb({{ settings.sv_dna_seam.red }}, {{ settings.sv_dna_seam.green }}, {{ settings.sv_dna_seam.blue }});
+  }
+</style>
+{{#var sv_three_url = "sv-vendor/three/build/three.module.js" | asset_url() /}}
+{{#var sv_gltf_url = "sv-vendor/three/examples/jsm/loaders/GLTFLoader.js" | asset_url() /}}
+<script type="importmap">
+{
+  "imports": {
+    "three": "{{ sv_three_url }}",
+    "three/examples/jsm/loaders/GLTFLoader.js": "{{ sv_gltf_url }}"
+  }
+}
+</script>
