@@ -1,6 +1,7 @@
 BRANCH: ag/mto-u1-final-L5v02
-BASE_SHA: 3862b09bb3
-REDELIVERY: no
+BASE_SHA: 59cfad82d7
+REDELIVERY: yes
+RETURNED_REASON: public下不支持mjs/json格式，修正并确认R2链路
 
 ## 新增
 A|assets/3d/ecosystem/bundle/MODEL_MANIFEST.json
@@ -51,8 +52,7 @@ A|verify/ag/VERIFY_mto_U1_R1_final.md
 A|web/components/sv-driver/sv-driver-mto.css
 A|web/components/sv-driver/sv-driver-mto.html
 A|web/public/sv-driver/MtoGlobalDriver.js
-A|web/public/sv-model/mto/MODEL_MANIFEST.json
-A|web/public/sv-model/mto/smartModelMtoG0Contract.mjs
+A|web/public/sv-model/mto/smartModelMtoG0Contract.js
 A|web/public/sv-model/mto/sv-mto-template-refinement.css
 
 ## 删除
