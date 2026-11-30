@@ -36,3 +36,12 @@ LINK|hcs-pg-bundle|page|{{ROUTE_BUNDLE_MASTER}}|DEFERRED|def-hcs-routes-01|待�
 LINK|hcs-pg-mto|page|{{ROUTE_MTO_MOTHER}}|DEFERRED|def-hcs-routes-01|待全站模版跑完统一绑定路由
 LINK|hcs-pg-shipping|page|{{ROUTE_SHIPPING_POLICY}}|DEFERRED|def-hcs-routes-01|待全站模版跑完统一绑定路由
 LINK|site-routes|page|-|DEFERRED|def-site-routes-01|站内固定路由表待统一开放；未开放前只保留安全占位，不伪造重定向
+
+# global-pdp (L5@v01 · 2026-11-30)
+LINK|pdp-wk-shipping|worker|shipping-intelligence|LINKED|-|只读注入 TS-3 {{DUTY}} / {{LEADTIME}} / {{CURRENCY_SETTLE_NOTE}}，默认市场 hk，3-4s 超时折叠动态行
+LINK|pdp-wk-bundle|worker|bundle|LINKED|-|只读注入 TS-3 {{THRESHOLD}} 与次级入口 Bundle 轻卡 {{BUNDLE_TIER_TAG}}
+LINK|pdp-wk-season|worker|market-festival|LINKED|-|只读注入 {{SEASON_TAG}} / {{ORDER_BY}} 与 E2 三令牌（兼容标准 6 位色值与 rgb），受 ?sv_season=off 熔断，严禁节日食物
+LINK|pdp-wk-mto-status|worker|mto-status|LINKED|-|只读辅助次级入口 MTO 零预扣承诺态（批准报价前零价格）
+LINK|pdp-md-submodels|model|sv-model/bundle|DEFERRED|def-pdp-submodels-01|PDP 内恒锁 COLD 16:9 沉睡线框槽位(0 GLB / Hot=0)，点击透传 wake_submodel 交目标业务页唤醒
+LINK|pdp-wk-catalog|worker|catalog|DEFERRED|def-pdp-wk-catalog-01|未开放；开放前单品价格/原厂/变体与快选由 Shopline Storefront 原生对象与 public/sv-cart/ 实时接口承接
+LINK|pdp-pg-routes|page|route.*|DEFERRED|def-site-routes-01|待全站独立页模版完工后统一绑定真实路由表
