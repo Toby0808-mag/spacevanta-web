@@ -1,0 +1,40 @@
+{
+  "models": [
+    {
+      "file": "prod_scene_matcha_v01.glb",
+      "id": "prod_scene_matcha_v01",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "m/scene-products/prod_scene_matcha_v01.glb",
+      "sha256": "1da241377bdb0af3d226d082907484bc7e0752006d6189ab74e5622a794a35fb",
+      "bytes": 1405808,
+      "in_repo": true,
+      "l5_budget_bytes": 2097152,
+      "note": ""
+    },
+    {
+      "file": "prod_scene_matcha_v01_lod1.glb",
+      "id": "prod_scene_matcha_v01_lod1",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "m/scene-products/prod_scene_matcha_v01_lod1.glb",
+      "sha256": "0e42c3480e25dd668c9d506a32c8fe7bae0820e8b46896a232550bf14efb8ea7",
+      "bytes": 261440,
+      "in_repo": true,
+      "l5_budget_bytes": 819200,
+      "note": ""
+    },
+    {
+      "file": "prod_scene_matcha_v01_lod2.glb",
+      "id": "prod_scene_matcha_v01_lod2",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "m/scene-products/prod_scene_matcha_v01_lod2.glb",
+      "sha256": "791e9ea51b3228976a7d8d59f4e0f392b499b1d67010eb58baaafb96a84cf05e",
+      "bytes": 51808,
+      "in_repo": true,
+      "l5_budget_bytes": 184320,
+      "note": "weak r1; pure 50g mini pouch only; crisp & crumbs stripped; bbox.min.y=0"
+    }
+  ]
+}

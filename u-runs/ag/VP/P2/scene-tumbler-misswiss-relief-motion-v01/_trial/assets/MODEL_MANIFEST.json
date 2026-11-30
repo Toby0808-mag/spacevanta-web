@@ -1,0 +1,40 @@
+{
+  "models": [
+    {
+      "file": "prod_scene_tumbler_v01.glb",
+      "id": "prod_scene_tumbler_v01",
+      "r_tier": "r3",
+      "store": "R2",
+      "key": "m/scene-products/prod_scene_tumbler_v01.glb",
+      "sha256": "86a1053eb6bb8307db4cc18102525482261d0c4613baea15550668c9a8f176f0",
+      "bytes": 6594496,
+      "in_repo": true,
+      "l5_budget_bytes": 8388608,
+      "note": ""
+    },
+    {
+      "file": "prod_scene_tumbler_v01_lod1.glb",
+      "id": "prod_scene_tumbler_v01_lod1",
+      "r_tier": "r3",
+      "store": "R2",
+      "key": "m/scene-products/prod_scene_tumbler_v01_lod1.glb",
+      "sha256": "f816a7d9f1e236a671361390e1db0e7b1af47dbbc3e5b936eba3893d402936d5",
+      "bytes": 1009916,
+      "in_repo": true,
+      "l5_budget_bytes": 2306867,
+      "note": ""
+    },
+    {
+      "file": "prod_scene_tumbler_v01_lod2.glb",
+      "id": "prod_scene_tumbler_v01_lod2",
+      "r_tier": "r3",
+      "store": "R2",
+      "key": "m/scene-products/prod_scene_tumbler_v01_lod2.glb",
+      "sha256": "89a711cb742120e91dff35407e2357ac8ef3ddd8d8283c615cec31506de137bf",
+      "bytes": 264020,
+      "in_repo": true,
+      "l5_budget_bytes": 358400,
+      "note": "r3StageAuraPresent: false"
+    }
+  ]
+}
