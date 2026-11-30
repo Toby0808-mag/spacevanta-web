@@ -1,0 +1,12 @@
+ITEM: model-ecosystem/bundle
+SCOPE: assets/3d/
+SCOPE: links/
+SCOPE: verify/ag/
+SCOPE: web/sections/bundle-statement/
+SCOPE: web/sections/bundle-mother/
+SCOPE: web/sections/global-header/
+SCOPE: u-runs/ag/bundle/R1/
+L4_REF: design/model-ecosystem/bundle/L4/L4_REVIEW_bundle_series_a_U1_R1.md
+DRIVE_SYNCED: yes
+INCREMENT_ZIP: U1-bundle-R1_series_A_increment.zip
+INCREMENT_SHA256: 152d7d87aa585cee4554a5be8b87948f9aa0642235deeba672d306ad83910e31
