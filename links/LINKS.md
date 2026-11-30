@@ -36,3 +36,7 @@ LINK|hcs-pg-bundle|page|{{ROUTE_BUNDLE_MASTER}}|DEFERRED|def-hcs-routes-01|待�
 LINK|hcs-pg-mto|page|{{ROUTE_MTO_MOTHER}}|DEFERRED|def-hcs-routes-01|待全站模版跑完统一绑定路由
 LINK|hcs-pg-shipping|page|{{ROUTE_SHIPPING_POLICY}}|DEFERRED|def-hcs-routes-01|待全站模版跑完统一绑定路由
 LINK|site-routes|page|-|DEFERRED|def-site-routes-01|站内固定路由表待统一开放；未开放前只保留安全占位，不伪造重定向
+LINK|pf-wk-ship|worker|shipping-intelligence|LINKED|-|只读注入 FAQ 关税、时效与运费门槛摘要，默认 hk
+LINK|pf-wk-mto|worker|mto-status|LINKED|-|只读注入 FAQ MTO 响应与修订说明
+LINK|pf-wk-promo|worker|promotion|LINKED|-|承接 Founding Privilege 邮箱登记（2.5s 幂等锁保护）
+LINK|pf-pg-routes|page|route.privilege_join / route.privilege_policy / route.faq / route.policy_shipping|DEFERRED|def-site-routes-01|【已批 AMBER-01】待全站独立页完工后统一绑定
