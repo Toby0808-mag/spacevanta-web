@@ -1,16 +1,23 @@
 {
   "direction": "D1",
+  "protocolAlign": "v3.5 (10_\u5168\u5c40\u534f\u8bae_v2.0 + BRAND_TERMS.json + pre-publish/GLOBAL_CHECKLIST.md)",
   "sageTintHex": "#EDF3EC",
   "sageTintHueDeg": 111.4,
   "contrastInk": 13.89,
   "contrastInkMuted": 5.12,
   "paperGunmetalContrast": 11.47,
-  "defaultMarket": "us",
+  "defaultMarket": "hk",
+  "contentCopyAlign": "US English",
+  "settlementCurrency": "HKD",
   "brandTermsProtected": [
     "SpaceVanta",
-    "Space Vanta"
+    "Space Vanta",
+    "Bundle",
+    "MTO",
+    "Scene"
   ],
   "brandHtmlAttrs": "translate=\"no\" class=\"notranslate\"",
+  "enJsonPatchOnly": true,
   "bareHexOutsideDnaCss": 0,
   "pathsCheckPassed": true
 }

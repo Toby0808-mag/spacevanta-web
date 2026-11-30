@@ -1,20 +1,80 @@
 {
   "direction": "D4",
-  "mtoStatusLink": "LINKED",
-  "mtoModelLink": "DEFERRED (defer_id: mto-model-worker)",
+  "mtoStatusBaselineVersion": "MTO-WORKER-014 (workers/mto-status/src/index.js on main)",
+  "mtoStatusEndpointsVerified": [
+    "GET /health",
+    "GET /mto/status",
+    "GET /mto/mine",
+    "POST /mto/request",
+    "POST /mto/confirm",
+    "POST /mto/decline",
+    "POST /mto/reopen",
+    "POST /mto/more",
+    "POST /mto/ship",
+    "POST /mto/cancel"
+  ],
+  "mtoModelLink": "DEFERRED (defer_id: mto-model)",
+  "catalogLink": "DEFERRED (defer_id: catalog)",
+  "r2CustomDomainStatus": "https://assets.spacevanta.com/ reachable (404 until user uploads R2 objects + CFOPS cache rule)",
   "workersMtoTouched": false,
   "protectedDataTouched": false,
   "checkoutTouched": false,
-  "mtoStatusUnitTestsPassed": 4,
-  "mtoStatusUnitTestsFailed": 0,
-  "testOutputSummary": [
-    "# tests 4",
-    "# suites 0",
-    "# pass 4",
-    "# fail 0",
-    "# cancelled 0",
-    "# skipped 0",
-    "# todo 0",
-    "# duration_ms 353.508259"
+  "liveProbes": [
+    {
+      "url": "https://space-vanta-mto-status.huzetao.workers.dev/health",
+      "method": "GET",
+      "status": 200,
+      "ok": true,
+      "sample": "{\"ok\":true,\"version\":\"MTO-WORKER-014\"}"
+    },
+    {
+      "url": "https://space-vanta-mto-status.huzetao.workers.dev/mto/status?code=SV-TEST-0000",
+      "method": "GET",
+      "status": 404,
+      "ok": true,
+      "sample": "{\"ok\":false,\"error\":\"not_found\"}"
+    },
+    {
+      "url": "https://space-vanta-shipping-intelligence.huzetao.workers.dev/geo",
+      "method": "GET",
+      "status": 200,
+      "ok": true,
+      "sample": "{\"ok\":true,\"country\":\"US\"}"
+    },
+    {
+      "url": "https://space-vanta-shipping-intelligence.huzetao.workers.dev/markets",
+      "method": "GET",
+      "status": 200,
+      "ok": true,
+      "sample": "{\"ok\":true,\"version\":\"001G-R39-FESTIVAL-POOL\",\"markets\":[{\"market\":\"hk\",\"front\":\"HK\",\"path\":\"/\",\"country\":\"HK\",\"currency\":\"HKD\",\"quoted\":true,\"languagePaths\":[\"/es/\",\"/zh-hant-tw/\"]},{\"market\":\"us\",\"front\":\"US\",\"path\":\"/en-us/\",\"country\":\"US\",\"currency\":\"USD\","
+    },
+    {
+      "url": "https://space-vanta-shipping-intelligence.huzetao.workers.dev/deadline",
+      "method": "POST",
+      "status": 200,
+      "ok": true,
+      "sample": "{\"ok\":true,\"version\":\"001G-R39-FESTIVAL-POOL\",\"country\":\"US\",\"market\":{\"market\":\"us\",\"front\":\"US\",\"path\":\"/en-us/\",\"country\":\"US\",\"currency\":\"USD\",\"quoted\":true,\"languagePaths\":[\"/ar-us/\",\"/es-us/\",\"/zh-hant-tw-us/\"]},\"event\":\"2026-12-25\",\"today\":\"2026-11-30\","
+    },
+    {
+      "url": "https://space-vanta-market-festival.huzetao.workers.dev/market/active?market=hk",
+      "method": "GET",
+      "status": 200,
+      "ok": true,
+      "sample": "{\"market\":\"hk\",\"country\":\"HK\",\"as_of\":\"2026-11-30T04:16:05.657Z\",\"primary\":{\"festival_id\":\"christmas\",\"name\":\"Christmas\",\"role\":\"primary\",\"headline\":\"Christmas gifts by air \u00b7 order by Dec 21\",\"event_date\":\"2026-12-25\",\"ends_at\":\"2026-12-25\",\"cutoffs\":{\"air\":\"2"
+    },
+    {
+      "url": "https://space-vanta-bundle.huzetao.workers.dev/bundle/offer?count=2",
+      "method": "GET",
+      "status": 200,
+      "ok": true,
+      "sample": "{\"ok\":true,\"active\":true,\"cycle\":\"01\",\"count\":2,\"tiers\":[{\"code\":\"SV-01-B1-3\",\"min\":3,\"percent\":3,\"endsAt\":null},{\"code\":\"SV-01-B1-4\",\"min\":4,\"percent\":5,\"endsAt\":null},{\"code\":\"SV-01-B1-6\",\"min\":6,\"percent\":7,\"endsAt\":null}],\"pick\":null,\"next\":{\"code\":\"SV-01-"
+    },
+    {
+      "url": "https://assets.spacevanta.com/sv-model/assets/mto/MODEL_MANIFEST.json",
+      "method": "GET",
+      "status": 404,
+      "ok": true,
+      "sample": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <link rel=\"icon\" href=\"https://www.cloudflare.com/favicon.ico\" />\n    <title>Not Found</title>\n    <style>\n "
+    }
   ]
 }

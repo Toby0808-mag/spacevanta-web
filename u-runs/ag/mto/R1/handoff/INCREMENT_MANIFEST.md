@@ -1,10 +1,11 @@
-# INCREMENT_MANIFEST.md (U1-mto-R1 Deployable Physical Handoff Package)
+# INCREMENT_MANIFEST.md (U1-mto-R1 Deployable Physical Handoff Package · v3.5/v3.6 Aligned)
 
 DRIVE_SYNCED: yes
 
-新增|D1/d1_brand_market_audit.json|sha256=761abec439c079397359d02d2f11f3fd75c596b698c97ce48f768dbfe1434a55|bytes=377
+新增|D1/d1_brand_market_audit.json|sha256=5eb5859688e23f13d71a94a9192e574230754d4fcdf827159b772af83a1a16fa|bytes=624
 新增|D1/dna_d1_calibrated.css|sha256=7b553bdce5cfa5182bfa20676bf09c4cf161585ea48a84e45a4961b0fd3a3225|bytes=209
-新增|D1/sv-core_d1_us_default.js|sha256=126282eac623986d3b2ed04b104fb46bac654a3882d8c868292bd8c10b8a05bb|bytes=335
+新增|D1/locales_en_patch_mto.json|sha256=241c5be31a86acd901a13a160f894ad1b9a70cdacbb0e27f627ae6e35a74dd1c|bytes=195
+新增|D1/sv-core_d1_hk_default.js|sha256=fecc89fbcf8b777a6ae0b9295c3c0858bb1ac07e56281183ee0d33d84ee3b422|bytes=363
 新增|D2/d2_driver_verification.json|sha256=4d809cfe364d5e3c216ad88fca7775b424cbd85793cbcd6bb66078096dedfe95|bytes=307
 新增|D2/web/components/sv-driver/sv-driver-mto.css|sha256=06ea67fbc2dfad9568e82d6f07801f279811bba2b346637130bc883ae497fee0|bytes=208
 新增|D2/web/components/sv-driver/sv-driver-mto.html|sha256=89e5f0766c31cf95b0cbfa7704aff42f066bae3f643009108364e0f23a28842b|bytes=363
@@ -26,7 +27,7 @@ DRIVE_SYNCED: yes
 新增|D3/SV_MTO_SKU_05_v01.glb|sha256=22bebe3e579ad6b9554a84f7453f5b44ce4894b8ce7fb3bb6285ac6917787c04|bytes=9392
 新增|D3/SV_MTO_SKU_05_v01_lod1.glb|sha256=2f7d1905402eb555a804342c13d08a6ca21741ec2c4578f06a89f739b5ab685e|bytes=6168
 新增|D3/SV_MTO_SKU_05_v01_lod2.glb|sha256=b14f50f8a90aff15ff189926c177da760efc0dd35d0254e67a89e54cca7fea67|bytes=5000
-新增|D4/d4_mto_status_integration_report.json|sha256=09c6ffc2427dfabc5523d527998466dd1be0811f4b72c4e748da7a38203c544c|bytes=453
+新增|D4/d4_mto_status_integration_report.json|sha256=65c44a9c29f070c89221978db8f0c36c69b275eb710ef4082bd5625c379fcef9|bytes=3802
 新增|D5/d5_smart_model_report.json|sha256=e6829de7fc9a9b6a882be96ce5f321941ead222815efaaba2e7e9962000694e5|bytes=195
 新增|D5/smartModelMtoG0Contract.mjs|sha256=aff9e725f511ee91b7b863facab45c3c3593acf617bd49c548606f2f03db2954|bytes=706
 新增|D6/MODEL_MANIFEST.json|sha256=e5f1c9ded9358fef4e23310ed5ca6dea9d55ec1a0ba1ba01b52e7508771bcafc|bytes=3365

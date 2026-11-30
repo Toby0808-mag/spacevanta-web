@@ -22,9 +22,11 @@ REVIEW|2026-11-29 03:07|ag-u/mto-U1|glb,mto,mto-status,r2,sv-driver,u1|0
 <!-- TRIES -->
 TRY|T0001|2026-11-28 22:57|ag/hero-bridge-L5v03|PASS|2d-trust,hero-bridge,sline|Implement L5@v03 0-Hot 3-band hero-bridge baseline|Reused global SVRootPortal and sv-seam aura=true with zero raw hex, zero bare Sline placeholders, and 5 budgeted 4100K WebP assets|Moved from 3D tray architecture in L5@v02 to pure 2D 0-Hot 3-band Plan B + Trust Bridge + BrandFilmCloseBar per L5@v03
 TRY|T0002|2026-11-29 03:11|ag-u/mto-U1|PASS|glb,mto,mto-status,r2,sv-driver,u1|Execute U1-mto-R1 D1-D8 in ag-u/mto-U1 sandbox with deployable physical handoff zip & Drive backup|D1-D8 all conclusive positive (492k/750k, SUBMIT_RESERVE 50k untouched); D6 BLOCK=668<=800 tris, PRISM=876, FOLIO=232->176->108 (4 PBR slots); Gate A/B/C 25/25 PASS; mto-status 4/4 PASS; deployable handoff zip built & synced|-
+TRY|T0003|2026-11-30 04:17|ag-u/mto-U1|PASS|links,mto,r2,sv-core,u1|Re-run U1-mto-R1 aligned with v3.5/v3.6 & live LINKED Worker probes|Probed live Workers via curl: mto-status (MTO-WORKER-014) 200/404, shipping-intelligence (/geo,/markets,/deadline) 200, market-festival 200, bundle 200; calibrated D1 defaultMarket=hk + US-EN copy + locales_en_patch_mto.json; rebuilt deployable zip (498k/750k, SUBMIT_RESERVE untouched)|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）
 <!-- SUCCESS -->
 SUCC|T0002|2026-11-29 03:11|glb,mto,mto-status,r2,sv-driver,u1|Await U3 item-by-item approval (批准 U3-D1..D8) -> clean _trial/ -> issue FINAL.md 3-end pack
+SUCC|T0003|2026-11-30 04:17|links,mto,r2,sv-core,u1|Ready for U3 item-by-item approval (批准 U3-D1..D8)
 <!-- /SUCCESS -->
