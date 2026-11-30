@@ -139,16 +139,13 @@ def sculpt_parts(level):
         box(a, a, 2 * TZ - 0.004, t=(TX + WD + a / 2, WY, 0)), box(a, a, 2 * TZ - 0.004, t=(-TX - WD - a / 2, WY, 0))])
     if level == 0:
         # SV origami fold (78 x 72 mm, no plinth: all y >= 0)
-        hx, hz, rw, rh = 0.039, 0.036, 0.0012, 0.0008
-        S['sculpt_sv_fold_rim_layer'] = ('mat_metal_recess', 'svLogoGroup', [
-            box(2 * hx, rh, rw, t=(0, rh / 2, hz - rw / 2)), box(2 * hx, rh, rw, t=(0, rh / 2, -hz + rw / 2)),
-            box(rw, rh, 2 * hz - 2 * rw, t=(hx - rw / 2, rh / 2, 0)), box(rw, rh, 2 * hz - 2 * rw, t=(-hx + rw / 2, rh / 2, 0))])
+        # v2: rectangular rim frame dropped (read as a foreign square; SV footprint is not rectangular)
         seams = [((-0.01625, -0.01735), 0.0), ((-0.01365, 0.0162), 70.69), ((-0.00335, 0.0185), 4.42), ((0.00995, 0.01275), 22.94)]
         ridges = []
         for (x, z), yaw in seams:  # fold-crest highlight either side of each seam core
             for side in (-1, 1):
                 R = rot('y', yaw)
-                ridges.append(box(0.018, 0.0005, 0.0006, R, tuple(np.array([x, 0.00425, z]) + R @ np.array([0, 0, side * 0.0011]))))
+                ridges.append(box(0.0006, 0.0005, 0.016, R, tuple(np.array([x, 0.00425, z]) + R @ np.array([side * 0.0011, 0, 0]))))  # parallel to seam core (local z)
         S['sculpt_sv_fold_ridge_layer'] = ('mat_metal_pewter', 'svLogoGroup', ridges)
     return S
 

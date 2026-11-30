@@ -9,8 +9,8 @@
       "r_tier": "r3",
       "store": "R2",
       "key": "sv-model/assets/bundle/_candidates/VP/bundle-child-u1-rerun-v01/Child_Tray_VP01.glb",
-      "sha256": "7111a263628c6d44be7aae0201b8482dec5d83f80d415147ff8246eaef279ff0",
-      "bytes": 131580,
+      "sha256": "1ad11f5e89a89fca8678f6c2fbf6ab4135460286a4eae9a35d0fcf50bc299179",
+      "bytes": 128228,
       "in_repo": true,
       "status": "VP_CANDIDATE_NOT_UPLOADED"
     },

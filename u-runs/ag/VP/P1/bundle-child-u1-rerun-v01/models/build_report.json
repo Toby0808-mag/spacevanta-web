@@ -70,37 +70,20 @@
         ]
       },
       {
-        "node": "sculpt_sv_fold_rim_layer",
-        "parent": "svLogoGroup",
-        "material": "mat_metal_recess",
-        "strips": 4,
-        "triangles": 48,
-        "bbox_min": [
-          -0.039,
-          0.0,
-          -0.036
-        ],
-        "bbox_max": [
-          0.039,
-          0.0008,
-          0.036
-        ]
-      },
-      {
         "node": "sculpt_sv_fold_ridge_layer",
         "parent": "svLogoGroup",
         "material": "mat_metal_pewter",
         "strips": 8,
         "triangles": 96,
         "bbox_min": [
-          -0.02525,
+          -0.02166,
           0.004,
-          -0.01875
+          -0.02535
         ],
         "bbox_max": [
-          0.01878,
+          0.01436,
           0.0045,
-          0.02516
+          0.02658
         ]
       }
     ],

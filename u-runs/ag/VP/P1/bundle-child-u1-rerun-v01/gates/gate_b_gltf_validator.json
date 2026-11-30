@@ -16,8 +16,8 @@
       "messages": [],
       "stats": {
         "materials": 12,
-        "drawCalls": 33,
-        "tris": 1896,
+        "drawCalls": 32,
+        "tris": 1848,
         "generator": "SpaceVanta-VP-bundle-child-u1-rerun-v01"
       }
     },

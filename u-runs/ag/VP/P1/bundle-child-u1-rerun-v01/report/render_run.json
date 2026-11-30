@@ -39,9 +39,9 @@
       ]
     },
     "VP01": {
-      "tris": 1896,
+      "tris": 1848,
       "materials": 12,
-      "meshes": 33,
+      "meshes": 32,
       "matNames": [
         "mat_mproto_natural_matte",
         "mat_mproto_satin_accent",
@@ -92,28 +92,28 @@
       "view": "tray_view_open72",
       "dpr": 1,
       "file": "VP01_tray_view_open72_100pct.png",
-      "drawCalls": 67
+      "drawCalls": 65
     },
     {
       "model": "VP01",
       "view": "bay_grid_open72",
       "dpr": 1,
       "file": "VP01_bay_grid_open72_100pct.png",
-      "drawCalls": 66
+      "drawCalls": 64
     },
     {
       "model": "VP01",
       "view": "sv_fold_open72",
       "dpr": 1,
       "file": "VP01_sv_fold_open72_100pct.png",
-      "drawCalls": 66
+      "drawCalls": 64
     },
     {
       "model": "VP01",
       "view": "chamfer_waist_closeup",
       "dpr": 1,
       "file": "VP01_chamfer_waist_closeup_100pct.png",
-      "drawCalls": 65
+      "drawCalls": 63
     },
     {
       "model": "D8",
@@ -148,28 +148,28 @@
       "view": "tray_view_open72",
       "dpr": 2,
       "file": "VP01_tray_view_open72_200pct.png",
-      "drawCalls": 67
+      "drawCalls": 65
     },
     {
       "model": "VP01",
       "view": "bay_grid_open72",
       "dpr": 2,
       "file": "VP01_bay_grid_open72_200pct.png",
-      "drawCalls": 66
+      "drawCalls": 64
     },
     {
       "model": "VP01",
       "view": "sv_fold_open72",
       "dpr": 2,
       "file": "VP01_sv_fold_open72_200pct.png",
-      "drawCalls": 66
+      "drawCalls": 64
     },
     {
       "model": "VP01",
       "view": "chamfer_waist_closeup",
       "dpr": 2,
       "file": "VP01_chamfer_waist_closeup_200pct.png",
-      "drawCalls": 65
+      "drawCalls": 63
     },
     {
       "model": "D8",
@@ -204,28 +204,28 @@
       "view": "tray_view_open72",
       "dpr": 3,
       "file": "VP01_tray_view_open72_300pct.png",
-      "drawCalls": 67
+      "drawCalls": 65
     },
     {
       "model": "VP01",
       "view": "bay_grid_open72",
       "dpr": 3,
       "file": "VP01_bay_grid_open72_300pct.png",
-      "drawCalls": 66
+      "drawCalls": 64
     },
     {
       "model": "VP01",
       "view": "sv_fold_open72",
       "dpr": 3,
       "file": "VP01_sv_fold_open72_300pct.png",
-      "drawCalls": 66
+      "drawCalls": 64
     },
     {
       "model": "VP01",
       "view": "chamfer_waist_closeup",
       "dpr": 3,
       "file": "VP01_chamfer_waist_closeup_300pct.png",
-      "drawCalls": 65
+      "drawCalls": 63
     }
   ],
   "p1": [

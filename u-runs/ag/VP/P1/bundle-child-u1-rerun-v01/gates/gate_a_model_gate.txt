@@ -1,11 +1,11 @@
 # Gate A · scripts/model_gate.py（真实脚本，镜像到 assets/3d/vp/ 临时仓库）
 FILES:
-total 376
-drwxr-xr-x 2 antigravity antigravity   4096 Nov 30 14:52 .
-drwxr-xr-x 3 antigravity antigravity   4096 Nov 30 14:52 ..
--rw-r--r-- 1 antigravity antigravity 131580 Nov 30 14:52 Child_Tray_VP01.glb
--rw-r--r-- 1 antigravity antigravity 115096 Nov 30 14:52 Child_Tray_VP01_lod1.glb
--rw-r--r-- 1 antigravity antigravity 115096 Nov 30 14:52 Child_Tray_VP01_lod2.glb
--rw-r--r-- 1 antigravity antigravity   1526 Nov 30 14:52 MODEL_MANIFEST.json
+total 372
+drwxr-xr-x 2 antigravity antigravity   4096 Nov 30 15:00 .
+drwxr-xr-x 3 antigravity antigravity   4096 Nov 30 15:00 ..
+-rw-r--r-- 1 antigravity antigravity 128228 Nov 30 15:00 Child_Tray_VP01.glb
+-rw-r--r-- 1 antigravity antigravity 115096 Nov 30 15:00 Child_Tray_VP01_lod1.glb
+-rw-r--r-- 1 antigravity antigravity 115096 Nov 30 15:00 Child_Tray_VP01_lod2.glb
+-rw-r--r-- 1 antigravity antigravity   1526 Nov 30 15:00 MODEL_MANIFEST.json
 OK: model-gate passed
 EXIT=0

@@ -21,10 +21,10 @@
 ## 2. 实测：面数、体积、材质
 | 指标 | D8 基线 | VP01 | 闸门 |
 |---|---|---|---|
-| 三角面（lod0） | 1,560 | **1,896**（+336，全部来自雕刻） | — |
-| 体积 lod0 / lod1 / lod2 | 108,804 / 101,636 / 101,636 B | **131,580 / 115,096 / 115,096 B** | 单 `.glb` ≤ 300MB ✅ |
+| 三角面（lod0） | 1,560 | **1,848**（+288，全部来自雕刻） | — |
+| 体积 lod0 / lod1 / lod2 | 108,804 / 101,636 / 101,636 B | **128,228 / 115,096 / 115,096 B** | 单 `.glb` ≤ 300MB ✅ |
 | 材质槽 | 12 | **12**（雕刻全部复用现有槽） | ≤ 12 ✅ |
-| Mesh 数 / draw calls（含阴影 pass） | 27 / 53–55 | 33 / 65–67 | — |
+| Mesh 数 / draw calls（含阴影 pass） | 27 / 53–55 | 32 / 见 render_run.json | — |
 | Bundle_MOTHER | 0 三角 / 0 材质，`anchor_A/B/C` | **未触碰**（main 仍是 0 mesh / 0 材质 / 4 节点） | 冻结 ✅ |
 
 ## 3. 细节雕刻节点
@@ -36,8 +36,9 @@
 | `sculpt_chamfer45_lid` | lidPivot | mat_metal_pewter | 4 | 48 | 盒盖外沿 45° 倒角，跟随开合 |
 | `sculpt_waist_seam_groove` | Child_Tray | mat_metal_recess | 4 | 48 | 腰线槽：y = 18mm、高 1.6mm、外凸 0.5mm，四角连续 |
 | `sculpt_waist_seam_aura` | Child_Tray | mat_e0_seam_aura_locked | 4 | 48 | 深金属父级叠 seam-aura 发丝线，0.3mm |
-| `sculpt_sv_fold_rim_layer` | svLogoGroup | mat_metal_recess | 4 | 48 | SV 78×72mm 折纸底缘层；所有 y ≥ 0，保持无底座 |
-| `sculpt_sv_fold_ridge_layer` | svLogoGroup | mat_metal_pewter | 8 | 96 | 4 条接缝两侧的折峰高光（偏转角 0 / 70.69 / 4.42 / 22.94°） |
+| `sculpt_sv_fold_ridge_layer` | svLogoGroup | mat_metal_pewter | 8 | 96 | 4 条接缝两侧的折峰高光，平行于接缝芯（偏转角 0 / 70.69 / 4.42 / 22.94°）；所有 y ≥ 0，保持无底座 |
+
+> 修订记录：首版另有 `sculpt_sv_fold_rim_layer`（78×72mm 矩形底缘框）。自检对比图发现它读起来像一块外来方框（SV 外形不是矩形），而且折峰高光与接缝垂直，因此删除底缘框、把高光改为平行，并重跑全部渲染和三层闸。
 
 - lod1 和 lod2 只含前 4 个节点，lod2 与 D8 一样和 lod1 相同。
 - **已知小瑕疵**：100% 近景下倒角四角能看到细小的斜接三角缝。原因是斜接留隙，没有交叉穿插。如需完全闭合，可在采用前补一个角块。
