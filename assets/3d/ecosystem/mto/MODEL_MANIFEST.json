@@ -1,0 +1,127 @@
+{
+  "l5Version": "L5@v02",
+  "protocolAlign": "12_v1.0 \u00a73 (sv-model/assets/mto/)",
+  "r2Base": "https://assets.spacevanta.com/",
+  "models": [
+    {
+      "file": "SV_MOTHER_MTO_v01.glb",
+      "id": "SV_MOTHER_MTO_v01",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/assets/mto/SV_MOTHER_MTO_v01.glb",
+      "sha256": "fe38fb07809ce6fdcca297cbc92cc336312f164c61db472aa72d02eade3adf58",
+      "bytes": 648,
+      "in_repo": true,
+      "triangles": 0,
+      "materials": 0
+    },
+    {
+      "file": "SV_MP_MTO_BLOCK_v01.glb",
+      "id": "SV_MP_MTO_BLOCK_v01_lod0",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/assets/mto/SV_MP_MTO_BLOCK_v01.glb",
+      "sha256": "509395fff74b4cabfda9b5864ef5f9302e6688ca7d3860093450e8fef2f271a5",
+      "bytes": 36276,
+      "in_repo": true,
+      "triangles": 668,
+      "materials": 4
+    },
+    {
+      "file": "SV_MP_MTO_BLOCK_v01_lod1.glb",
+      "id": "SV_MP_MTO_BLOCK_v01_lod1",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/assets/mto/SV_MP_MTO_BLOCK_v01_lod1.glb",
+      "sha256": "1067f455c574f9c467941e17bdb85493b1e5993e6a646592e3006b3d716436c8",
+      "bytes": 13956,
+      "in_repo": true,
+      "triangles": 372,
+      "materials": 4
+    },
+    {
+      "file": "SV_MP_MTO_BLOCK_v01_lod2.glb",
+      "id": "SV_MP_MTO_BLOCK_v01_lod2",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/assets/mto/SV_MP_MTO_BLOCK_v01_lod2.glb",
+      "sha256": "5347ecc2ef63ad2f63a8ff8fd8d96363ccc900c2d81c5c7bada23f51300c9947",
+      "bytes": 25032,
+      "in_repo": true,
+      "triangles": 308,
+      "materials": 4
+    },
+    {
+      "file": "SV_MP_MTO_PRISM_v01.glb",
+      "id": "SV_MP_MTO_PRISM_v01_lod0",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/assets/mto/SV_MP_MTO_PRISM_v01.glb",
+      "sha256": "6d3d61acb4c9205d8ff8191bacc760de6f5f589116ed0fdadc9eefe0346f25a8",
+      "bytes": 23568,
+      "in_repo": true,
+      "triangles": 588,
+      "materials": 4
+    },
+    {
+      "file": "SV_MP_MTO_PRISM_v01_lod1.glb",
+      "id": "SV_MP_MTO_PRISM_v01_lod1",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/assets/mto/SV_MP_MTO_PRISM_v01_lod1.glb",
+      "sha256": "cd29bab37fe21820008578be4225b267f4a0ffdf1e92af5120ed17817832b6fa",
+      "bytes": 21288,
+      "in_repo": true,
+      "triangles": 444,
+      "materials": 4
+    },
+    {
+      "file": "SV_MP_MTO_PRISM_v01_lod2.glb",
+      "id": "SV_MP_MTO_PRISM_v01_lod2",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/assets/mto/SV_MP_MTO_PRISM_v01_lod2.glb",
+      "sha256": "7dbb48490f85cd5818034b79b9faecd7b0492fbfc788b5b49c37c64db8d25b28",
+      "bytes": 14876,
+      "in_repo": true,
+      "triangles": 228,
+      "materials": 4
+    },
+    {
+      "file": "SV_MP_MTO_FOLIO_v01.glb",
+      "id": "SV_MP_MTO_FOLIO_v01_lod0",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/assets/mto/SV_MP_MTO_FOLIO_v01.glb",
+      "sha256": "5840022d718645e5b061fbc7c44ca9d8097fe767df703f990045c966e781b773",
+      "bytes": 17252,
+      "in_repo": true,
+      "triangles": 232,
+      "materials": 4
+    },
+    {
+      "file": "SV_MP_MTO_FOLIO_v01_lod1.glb",
+      "id": "SV_MP_MTO_FOLIO_v01_lod1",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/assets/mto/SV_MP_MTO_FOLIO_v01_lod1.glb",
+      "sha256": "b240d812f1ae661fe4f93842fa876edce49c4f3e3798673511ab07c391dda1fd",
+      "bytes": 15592,
+      "in_repo": true,
+      "triangles": 176,
+      "materials": 4
+    },
+    {
+      "file": "SV_MP_MTO_FOLIO_v01_lod2.glb",
+      "id": "SV_MP_MTO_FOLIO_v01_lod2",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/assets/mto/SV_MP_MTO_FOLIO_v01_lod2.glb",
+      "sha256": "5c0ed85e705ed47d0c9fec5d22e660eb567b4e6d5e89f217ee7e7709a1396f67",
+      "bytes": 12680,
+      "in_repo": true,
+      "triangles": 108,
+      "materials": 4
+    }
+  ]
+}

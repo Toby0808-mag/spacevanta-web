@@ -1,0 +1,43 @@
+{
+  "l5Version": "L5@v02",
+  "protocolAlign": "12_v1.0 \u00a73 (sv-model/product/mto-sku-01/)",
+  "r2Base": "https://assets.spacevanta.com/",
+  "models": [
+    {
+      "file": "SV_MTO_SKU_01_v01.glb",
+      "id": "SV_MTO_SKU_01_v01_lod0",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/product/mto-sku-01/SV_MTO_SKU_01_v01.glb",
+      "sha256": "143e145f3dee8f5bcfacf4b311f8df4d5f35d3137349879247a7f93e8c066f27",
+      "bytes": 15700,
+      "in_repo": true,
+      "triangles": 432,
+      "materials": 3
+    },
+    {
+      "file": "SV_MTO_SKU_01_v01_lod1.glb",
+      "id": "SV_MTO_SKU_01_v01_lod1",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/product/mto-sku-01/SV_MTO_SKU_01_v01_lod1.glb",
+      "sha256": "c720f29c017eeb365654533b3f8428da6ec32cf3c952d1318d3b9ed43489335f",
+      "bytes": 9932,
+      "in_repo": true,
+      "triangles": 240,
+      "materials": 3
+    },
+    {
+      "file": "SV_MTO_SKU_01_v01_lod2.glb",
+      "id": "SV_MTO_SKU_01_v01_lod2",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/product/mto-sku-01/SV_MTO_SKU_01_v01_lod2.glb",
+      "sha256": "629fe788ed0524d063f1428902b9c3de5703e0c32d9bd2bfcc7677a5de747b39",
+      "bytes": 6408,
+      "in_repo": true,
+      "triangles": 120,
+      "materials": 3
+    }
+  ]
+}
