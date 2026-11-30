@@ -1,6 +1,7 @@
 BRANCH: ag/home-privilege-faq-L5v01
 BASE_SHA: a5d4643060
-REDELIVERY: no
+REDELIVERY: yes
+RETURNED_REASON: yes
 
 ## 新增
 A|verify/ag/VERIFY_home-privilege-faq_v01.md

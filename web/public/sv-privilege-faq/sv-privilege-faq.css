@@ -138,7 +138,7 @@
   padding: var(--svd-s5, 24px);
   background: var(--sv-paper-subtle, var(--svd-paper-2));
   border: 1px solid var(--sv-line, var(--svd-line));
-  border-radius: var(--svd-r-md, 10px);
+  border-radius: var(--sv-radius, var(--svd-chamfer, 2px));
 }
 
 .sv-pf-card__copy {

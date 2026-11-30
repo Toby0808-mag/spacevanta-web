@@ -1,7 +1,7 @@
 # Antigravity 代码清单：全局/驱动层共用代码
 
 PULLED_SHA: a5d4643060e956f0d948d0a80df17458f24e33eb
-UPDATED_AT: 2026-11-30 03:11
+UPDATED_AT: 2026-11-30 04:12
 UPDATED_BY: ag/home-privilege-faq-L5v01
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
@@ -77,11 +77,11 @@ FILE|workers/shipping-intelligence/src/index.js|a4cd4208bfde|feaccea|L5@v01|ag
 
 ## 3. 变更记录
 <!-- CHANGES -->
-CHG|2026-11-28 22:57|ag/hero-bridge-L5v03|L5@v03|无文件变动
 CHG|2026-11-29 13:20|ag/sv-dna-global-kit-L5v01|L5@v01|M:web/components/sv-dna-body.html
 CHG|2026-11-29 21:44|ag/sv-dna-global-kit-L5v01|L5@v01|M:web/components/sv-dna-body.html A:web/components/sv-dna-head.html A:web/public/sv-dna/dna.primitives.css A:web/public/sv-dna/dna.runtime.js A:web/public/sv-dna/dna.tokens.css
 CHG|2026-11-29 22:24|ag/home-catalog-shelf-L5v01|L5@v01|A:web/components/sv-cart/sv-cart-quick-select.html A:web/public/sv-cart/sv-cart.js
 CHG|2026-11-30 03:11|ag/home-privilege-faq-L5v01|L5@v01|无文件变动
+CHG|2026-11-30 04:12|ag/home-privilege-faq-L5v01|L5@v01|无文件变动
 <!-- /CHANGES -->
 
 ## 4. 拉取记录

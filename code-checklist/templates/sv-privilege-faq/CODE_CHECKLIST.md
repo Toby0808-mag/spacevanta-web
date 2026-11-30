@@ -1,7 +1,7 @@
 # Antigravity 代码清单：模板「sv-privilege-faq」内部代码
 
 PULLED_SHA: a5d4643060e956f0d948d0a80df17458f24e33eb
-UPDATED_AT: 2026-11-30 03:11
+UPDATED_AT: 2026-11-30 04:12
 UPDATED_BY: ag/home-privilege-faq-L5v01
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
@@ -13,14 +13,15 @@ LOCK|ag/home-privilege-faq-L5v01|web/sections/sv-privilege-faq/|a5d4643060|2026-
 
 ## 2. 文件台账
 <!-- FILES -->
-FILE|web/public/sv-privilege-faq/sv-privilege-faq.css|20614802318c|1d86bfc|L5@v01|ag
-FILE|web/public/sv-privilege-faq/sv-privilege-faq.js|916f7edb4519|1d86bfc|L5@v01|ag
-FILE|web/sections/sv-privilege-faq/sv-privilege-faq.html|f2588c3e8d06|1d86bfc|L5@v01|ag
+FILE|web/public/sv-privilege-faq/sv-privilege-faq.css|90ab7ab713e4|3ed874b|L5@v01|ag
+FILE|web/public/sv-privilege-faq/sv-privilege-faq.js|4a7473df2e0f|3ed874b|L5@v01|ag
+FILE|web/sections/sv-privilege-faq/sv-privilege-faq.html|ec128198713f|3ed874b|L5@v01|ag
 <!-- /FILES -->
 
 ## 3. 变更记录
 <!-- CHANGES -->
 CHG|2026-11-30 03:11|ag/home-privilege-faq-L5v01|L5@v01|A:web/public/sv-privilege-faq/sv-privilege-faq.css A:web/public/sv-privilege-faq/sv-privilege-faq.js A:web/sections/sv-privilege-faq/sv-privilege-faq.html
+CHG|2026-11-30 04:12|ag/home-privilege-faq-L5v01|L5@v01|A:web/public/sv-privilege-faq/sv-privilege-faq.css A:web/public/sv-privilege-faq/sv-privilege-faq.js A:web/sections/sv-privilege-faq/sv-privilege-faq.html
 <!-- /CHANGES -->
 
 ## 4. 拉取记录

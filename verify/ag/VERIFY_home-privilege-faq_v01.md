@@ -1,28 +1,35 @@
-# Verification Report · home-privilege-faq (L5@v01 · B0 Baseline)
+# Verification Report · home-privilege-faq (L5@v01 · B0 Baseline · L4 Re-Submission)
 
-- **Branch:** `ag/home-privilege-faq-L5v01`
-- **L5 Source of Truth:** `L5_home-privilege-faq_v01_手册.md` + `AGENT_ASSET_REGISTRY_home-privilege-faq.md` + `sv-dna-global-kit` (`L5@v01`) + `PALETTE v1.2.1`
-- **Scope:**
-  - `web/sections/sv-privilege-faq/sv-privilege-faq.html`
-  - `web/public/sv-privilege-faq/sv-privilege-faq.css` + `sv-privilege-faq.js`
-  - `delivery/ag-home-privilege-faq-L5v01/GLOBAL_SCAN.md` + `locales_en_patch_home-privilege-faq.json` (pure JSON incremental patch — zero overwrite `locales/en.json`)
-  - `links/LINKS.md` (`shipping-intelligence` / `mto-status` / `promotion` = `LINKED`; `pf-pg-routes` = `DEFERRED` `def-site-routes-01`)
-  - Fixed global layer read-only reuse: `web/public/sv-dna/` & `web/components/sv-dna-head/body.html` (`#1 A1`, `#2 C2/C4`, `#5` anti-middot, `#6 FB-1/FB-6`, global G-0)
+- **Branch:** `ag/home-privilege-faq-L5v01` (PR #25)
+- **L5 Source of Truth:** `L5_home-privilege-faq_v01_手册.md` + `AGENT_ASSET_REGISTRY_home-privilege-faq.md` + `sv-dna-global-kit` (`L5@v01`) + `contracts/ENDPOINTS.md` (v3.5) + `PALETTE v1.2.1`
+- **L4 Hold Remediation Summary:**
+  - **RED Fixed:** Replaced Ecosystem nodes `01..05` in `web/sections/sv-privilege-faq/sv-privilege-faq.html` with official truth: `01 Space Vanta · Live now` / `02 Space Express · Planned` / `03 Space Life · Planned` / `04 Space Tech · Planned` / `05 Space Capital · Planned` (all brand names locked `translate="no" class="notranslate"`).
+  - **AMBER Fixed (Radius):** `.sv-pf-card` `border-radius` aligned to `var(--sv-radius, var(--svd-chamfer, 2px))`.
+  - **AMBER Fixed (Contracts & `hashchange`):** Aligned `sv-privilege-faq.js` to `contracts/ENDPOINTS.md` v3.5 (`shipping` → `GET /deadline` reading `etaText`, `mto` → `GET /health`, `promotion` → `SV.api.url('promotion', 'api/promotion/proxy/earn/checkin')` backed by `sv-dna-body.html` `data-endpoint-promotion="{{ settings.sv_endpoint_promotion }}"`); added `hashchange` listener for `?sv_motion=off`.
 
-## 1. Playwright Chromium Runtime Verification (`1440×900` & `375×812`)
+## 1. Static & Gate Verification
+
+| Gate / Check | Result | Details |
+| :--- | :---: | :--- |
+| `STRICT_HEX=1 bash scripts/check_gates.sh` | **PASS** | 0 raw hex, 0 Hot / 0 WebGL / 0 Raster, all v3.6 gates green |
+| `scripts/paths_check.py` / `scripts/links_check.py` / `scripts/global_scan.py` | **PASS** | `GLOBAL_SCAN: DONE`, `NEW_GLOBAL: none`; `pf-wk-ship`/`pf-wk-mto`/`pf-wk-promo`=`LINKED`, `pf-pg-routes`=`DEFERRED` (`def-site-routes-01`) |
+| Sline Static Audit & Brand/SEO Check | **PASS** | 0 `{{#comment}}`, 0 Liquid `{% ... %}`, 0 `<link rel="stylesheet">`; valid Sline `| asset_url()` / `| default(...)`; 0 comments exposed; `FAQPage` JSON-LD count = `1`; all `Space Vanta` & Ecosystem brand spans carry `translate="no" class="notranslate"` (`brandLockedCount: 6`) |
+| Locales Hygiene | **PASS** | Zero overwrite `locales/en.json` in Shopline zip; pure JSON patch at `delivery/ag-home-privilege-faq-L5v01/locales_en_patch_home-privilege-faq.json`; built-in US-EN defaults |
+| Shopline OS 3.0 Live Upload Check | **Ready for User Upload** | Pure code zip `home-privilege-faq_L5v01_increment_shopline.zip` updated on Drive (`1F_vtuWKSvXa56czxku-UIHcu4HfOupEF`) for live Theme Editor compile & preview sign-off |
+
+## 2. Playwright Chromium Runtime Verification (`1440×900` & `375×812`)
 
 | Criterion | Measured Result | Status |
 | :--- | :--- | :---: |
-| **Desktop 58%/42% Split & Zero Raster/3D** | `faqPct: 56.1%` / `cardPct: 40.7%` (+40px gap), `faqCount: 5`, `faqJsonLdCount: 1` (single SSR `FAQPage` JSON-LD), `h1Count: 0`, `imgOrCanvasCount: 0` (0 Hot / 0 WebGL / 0 Raster) | **PASS** |
-| **Hitboxes & Input Ergonomics** | `<summary>` `48px` (`>=48px`), `#2 C2` `.sv-input` `fontSize: 16px` (`>=16px`), `#1 A1` submit `44px` (`>=44px`, 2px chamfer + hover 1px Seam aura=true) | **PASS** |
-| **2.5s Idempotency & C4 Singleton Toast** | 3 rapid submits within 2.5s → `dispatched === 1 && blocked === 2`, singleton `toastCount === 1`, single global `srLiveCount === 1`, `state: "privilege_idempotent_locked"` | **PASS** |
-| **#5 Anti-Middot & 3s Timeout** | Middle slot hidden → `firstBefore: "none"`, `thirdBefore: "·"` (0 orphan `· ·`); 3s timeout collapses `.sv-pf-meta` while preserving static Q&A | **PASS** |
-| **Mobile 375px & G-0 Clearance** | `scrollWidth === 375`, Desktop Ecosystem `ecoPadRightPx: 128px` (`>=120px`), Mobile `padBottomPx: 64px` (`+ env(safe-area-inset-bottom)`), G-0 `childNodes.length === 0`, `Space Vanta` `translate="no" class="notranslate"` (`brandLockedCount: 2`) | **PASS** |
-| **Six Kill-Switches (`search` + `hash`)** | `?sv_season=off&sv_agent=off#?sv_motion=off&sv_kv=off&sv_3d=off` → `g0Count === 0`, `motionAttr === "off"`, `seasonAttr === "off"` | **PASS** |
-| **Static Gates & Sline Hygiene** | `SLINE_CLEAN=0_ERRORS` (0 `{{#comment}}` / 0 Liquid), `STRICT_HEX=1 check_gates.sh` PASS, `paths_check.py` PASS, `links_check.py` PASS, `console_errors === 0` | **PASS** |
+| **Desktop 58%/42% Split & Zero Raster/3D** | `faqPct: 56.1%` / `cardPct: 40.7%`, `faqCount: 5`, `faqJsonLdCount: 1`, `h1Count: 0`, `imgOrCanvasCount: 0` | **PASS** |
+| **Hitboxes & Input Ergonomics** | `<summary>` `48px`, `#2 C2` `.sv-input` `16px`, `#1 A1` submit `44px`, `.sv-pf-card` `border-radius: 2px` | **PASS** |
+| **3 Rapid Clicks 2.5s Idempotency & C4 Toast** | `dispatched === 1 && blocked === 2`, singleton `toastCount === 1`, global `srLiveCount === 1` | **PASS** |
+| **#5 Anti-Middot & 3s Timeout** | Middle slot hidden → `firstBefore: "none"`, `thirdBefore: "·"` (0 orphan `· ·`); static Q&A intact on timeout | **PASS** |
+| **Mobile 375px & G-0 Clearance** | `scrollWidth === 375`, Desktop Ecosystem `ecoPadRightPx: 128px` (`>=120px`), Mobile `padBottomPx: 64px` (`+ safe-area`), G-0 `childNodes.length === 0` | **PASS** |
+| **Six Kill-Switches (`search` + `hash`)** | `?sv_season=off&sv_agent=off#?sv_motion=off&sv_kv=off&sv_3d=off` → `g0Count === 0`, `motionAttr === "off"`, `seasonAttr === "off"`, `console_errors === 0` | **PASS** |
 
-## 2. Artifacts Synced to Drive (`theme/home-privilege-faq/antigravity/`)
-- `VERIFY_home-privilege-faq_v01.md`
-- `home-privilege-faq_L5v01_increment_shopline.zip` (`--strip web/` pure code incremental package, zero `locales/en.json`)
-- `locales_en_patch_home-privilege-faq.json`
+## 3. Artifacts Synced to Drive (`theme/home-privilege-faq/antigravity/`)
+- `VERIFY_home-privilege-faq_v01.md` (`18IeR4NOJuOyBf1Z-WO1YevohJAGLHjCf`)
+- `home-privilege-faq_L5v01_increment_shopline.zip` (`1F_vtuWKSvXa56czxku-UIHcu4HfOupEF`)
+- `locales_en_patch_home-privilege-faq.json` (`1f8pI8_LvKMe4xTwSDv-uOMsWQ_EUHcE5`)
 - `pf_1440_idle.png`, `pf_375_idle.png`

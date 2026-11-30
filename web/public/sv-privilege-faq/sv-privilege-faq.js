@@ -57,7 +57,9 @@
       emit('sv:pf:dispatched', { ok: true });
 
       var sv = global.SpaceVanta || global.SV;
-      var url = (sv && sv.api && typeof sv.api.url === 'function') ? sv.api.url('promotion', 'privilege/join') : '';
+      var url = (sv && sv.api && typeof sv.api.url === 'function')
+        ? sv.api.url('promotion', 'api/promotion/proxy/earn/checkin')
+        : '';
       var finish = function () {
         if (emailInput) emailInput.value = '';
         if (hintEl) {
@@ -137,12 +139,12 @@
       });
     }
 
-    /* ---- Read-only metadata hydration (shipping-intelligence & mto-status, 3s timeout silent) ---- */
+    /* ---- Read-only metadata hydration per contracts/ENDPOINTS.md (GET /deadline & GET /health, 3s timeout silent) ---- */
     var sv = global.SpaceVanta || global.SV;
     if (metaStrip && sv && sv.api && typeof sv.api.get === 'function') {
       var shipSlot = root.querySelector('[data-sv-slot="pf_ship_summary"]');
       var mtoSlot = root.querySelector('[data-sv-slot="pf_mto_summary"]');
-      var m = (sv.market && typeof sv.market.get === 'function') ? sv.market.get() : { key: 'hk' };
+      var m = (sv.market && typeof sv.market.get === 'function') ? sv.market.get() : { key: 'hk', country: 'HK' };
       var timedOut = false;
       var timer = setTimeout(function () {
         timedOut = true;
@@ -151,19 +153,21 @@
       }, TIMEOUT_MS);
 
       Promise.all([
-        sv.api.get('shipping', 'quote', { market: m.key || 'hk' }, { timeout: TIMEOUT_MS }),
-        sv.api.get('mto', 'mto/status', { summary: '1' }, { timeout: TIMEOUT_MS })
+        sv.api.get('shipping', 'deadline', { country: m.country || 'HK', basis: 'typical' }, { timeout: TIMEOUT_MS }),
+        sv.api.get('mto', 'health', {}, { timeout: TIMEOUT_MS })
       ]).then(function (results) {
         clearTimeout(timer);
         if (timedOut) return;
         var shipData = results[0];
         var mtoData = results[1];
-        if (shipSlot && shipData && shipData.summary) {
-          shipSlot.textContent = String(shipData.summary);
+        var etaText = shipData && (shipData.etaText || shipData.summary);
+        if (shipSlot && etaText) {
+          shipSlot.textContent = String(etaText);
           shipSlot.removeAttribute('hidden');
         }
-        if (mtoSlot && mtoData && mtoData.summary) {
-          mtoSlot.textContent = String(mtoData.summary);
+        var mtoOk = mtoData && (mtoData.ok === true || mtoData.status === 'ok' || mtoData.summary);
+        if (mtoSlot && mtoOk) {
+          mtoSlot.textContent = mtoData.summary ? String(mtoData.summary) : 'MTO desk online · 0 upfront charge';
           mtoSlot.removeAttribute('hidden');
         }
         var vis = metaStrip.querySelectorAll('.sv-trust-strip__item:not([hidden])');
@@ -176,6 +180,13 @@
         }
       });
     }
+
+    global.addEventListener('hashchange', function () {
+      if (readQueryFlag('sv_motion') === 'off') {
+        document.documentElement.setAttribute('data-sv-motion', 'off');
+        setState('pf_motion_zero');
+      }
+    });
   }
 
   function boot() {
