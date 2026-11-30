@@ -1,0 +1,4 @@
+a149863d290fa169ed2923736015ea2a06a08303140abbf9dd24372761d9951e  sv-softfx/sv-seam-field/X/X/L1/对齐事项/L1_测试任务单.md
+802b875ed019517b314e4f96bc427f3a61d01bc63710d35882c45abe83a60c58  sv-softfx/sv-seam-field/X/X/L2/对齐事项/L2_概念变体与评估.md
+8f1b8023378c97d105da2b3b85b206926d41e85fdfb071ee52eb3793af32d476  sv-softfx/sv-seam-field/X/X/L3/对齐事项/L3_交互预演与实机测试说明.md
+8b3c5d8c1d082ca753b9f0484f9c144f7d52c7826d0586ffeb06b0400004c065  sv-softfx/sv-seam-field/X/X/L3/对齐事项/PRESENT_LOG.md
