@@ -27,7 +27,13 @@
 
 ## 2. Artifacts Synced to Drive (`theme/home-catalog-shelf/antigravity/`)
 - `VERIFY_home-catalog-shelf_v01.md`
-- `shelf_1440_idle.png`, `shelf_1440_quickselect.png`, `shelf_375_idle.png`
-- `home-catalog-shelf_L5v01_increment_shopline.zip` (`--strip web/` code-only incremental package, zero `locales/en.json`)
+- `home-catalog-shelf_L5v01_V02_final_shopline.zip` (`--strip web/` pure code V02 final package, zero `_trial/`, zero `locales/en.json`)
+- `FINAL_home-catalog-shelf_L5v01_V02.md`
 - `locales_en_patch_home-catalog-shelf.json` (pure JSON incremental patch)
-- `home-catalog-shelf-L5v01-v1.request.md` (`CAP: 75000`)
+
+## 3. V1 Winner Promotion (`V02` · `L4_RESULT: PASS` · `_trial/` Cleaned)
+- **Promoted Parameters (private `web/public/sv-catalog-shelf/sv-catalog-shelf.css` only):** `4:5` still-life ratio, `20px` card gap, `44px` vertical padding, `flex-start` tabs, warm subtle `[+]` fill (`var(--sv-shelf-subtle)`, `44×44px`), `160ms` motion (`?sv_motion=off` locked `0ms`), `2px` industrial chamfer (`var(--sv-radius, var(--svd-chamfer, 2px))`).
+- **Fixed Layer & Checkout Untouched:** `public/sv-dna/`, `components/sv-dna-*` (`NO_VARIANT`), and Shopline Checkout zero diff.
+- **`_trial/` Cleanup:** All `_trial/` build/comparison artifacts cleared (`0` `_trial/` paths in repo/sandbox).
+- **Gate & Sline Verification:** `STRICT_HEX=1 check_gates.sh` PASS, `paths_check.py` PASS, `links_check.py` PASS, `global_scan.py` PASS, `SLINE_CLEAN=0_ERRORS` (0 `{{#comment}}` / 0 Liquid / 0 comments exposed).
+- **Shopline OS 3.0 Upload:** V02 clean zip (`home-catalog-shelf_L5v01_V02_final_shopline.zip`, zero `_trial/`, zero `locales/en.json`) uploaded to Drive for final live Theme Editor compile & preview confirmation.
