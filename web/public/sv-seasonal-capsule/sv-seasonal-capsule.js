@@ -70,8 +70,10 @@
         setState('capsule_dormant_zero_px');
         return;
       }
-      if (data.accent && /^rgb\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*\)$/i.test(data.accent)) {
-        root.style.setProperty('--sv-season-accent', data.accent);
+      var hexAccentRe = new RegExp('^\\x23[0-9a-fA-F]{6}$');
+      var rgbAccentRe = /^rgb\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*\)$/i;
+      if (data.accent && (hexAccentRe.test(String(data.accent).trim()) || rgbAccentRe.test(String(data.accent).trim()))) {
+        root.style.setProperty('--sv-season-accent', String(data.accent).trim());
       }
       if (headingEl && data.title) {
         headingEl.textContent = String(data.title);
@@ -118,7 +120,7 @@
       return;
     }
 
-    /* ---- Hydrate silently from market-festival (3s timeout -> 0px) ---- */
+    /* ---- Hydrate silently from market-festival (GET /market/active per contracts/ENDPOINTS.md, 3s timeout -> 0px) ---- */
     var sv = global.SpaceVanta || global.SV;
     if (!sv || !sv.api || typeof sv.api.get !== 'function') {
       setState('capsule_dormant_zero_px');
@@ -133,7 +135,7 @@
     }, TIMEOUT_MS);
 
     var ctx = resolveMarket();
-    sv.api.get('market', 'season', { market: ctx.code.toLowerCase() }, { timeout: TIMEOUT_MS })
+    sv.api.get('market', 'market/active', { market: ctx.code.toLowerCase() }, { timeout: TIMEOUT_MS })
       .then(function (data) {
         clearTimeout(timer);
         if (timedOut) return;
@@ -145,6 +147,9 @@
       });
 
     global.addEventListener('hashchange', function () {
+      if (readQueryFlag('sv_motion') === 'off') {
+        document.documentElement.setAttribute('data-sv-motion', 'off');
+      }
       if (isSeasonKilled()) {
         setState('capsule_season_off');
       }

@@ -1,6 +1,7 @@
 BRANCH: ag/home-seasonal-capsule-L5v01
 BASE_SHA: a5d4643060
-REDELIVERY: no
+REDELIVERY: yes
+RETURNED_REASON: yes
 
 ## 新增
 A|deferred/def-sc-wk-catalog-01/PROPOSAL.md

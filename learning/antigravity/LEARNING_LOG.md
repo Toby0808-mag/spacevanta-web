@@ -37,6 +37,7 @@ TRY|T0003|2026-11-29 21:46|ag/home-core-showcase-L5v02|PASS|light-alignment,sv-d
 TRY|T0002|2026-11-29 13:20|ag/sv-dna-global-kit-L5v01|PASS|fallback,global-kit,portal,sline,sv-dna,trust-strip|Implement sv-dna-global-kit L5@v01 6 global primitives|Passed Playwright 1440x900 & 375x812 (0 overflow, 44px tap, 2.5s 3-click lock, 5-round Portal Esc focus return, CSS adjacent middot, V-P5 Zero-Reset, 6 kill switches) and STRICT_HEX=1 with rgb() tokens|-
 TRY|T0003|2026-11-29 21:44|ag/sv-dna-global-kit-L5v01|PASS|400px-drawer,ov-1a,sv-dna-global-kit|Align Desktop OV-1A to 400px right slide-out drawer per L5@v01|Playwright 1440x900 verified ovWidth=400, ovHeight=900, ovRight=1440, 375x812 bottom 82vh sheet, g0 90x90 empty, 0 console errors|-
 TRY|T0013|2026-11-30 03:08|ag/home-seasonal-capsule-L5v01|PASS|0px-gate,home-seasonal-capsule,non-food,p1-1|Implement home-seasonal-capsule L5@v01 consuming sv-dna-global-kit|Playwright 1440/375 PASS: dormant height=0px, enabled+reviewed active with 4 non-food PC-2 cards & 0 [+] buttons, 6 kill-switches search+hash PASS, 0 Sline errors, 0 raw hex|-
+TRY|T0014|2026-11-30 04:13|ag/home-seasonal-capsule-L5v01|PASS|endpoints,hex-accent,home-seasonal-capsule,l4-remediation|Fix L4 HOLD items: support 6-digit hex + rgb() accent without STRICT_HEX false positive, 2px radius, GET /market/active, hashchange sv_motion=off|Playwright 1440/375 PASS (#2468E8 hex accent applied, dormant 0px, 375 scrollWidth=375, g0 childNodes=0), all gates PASS|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）
