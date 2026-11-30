@@ -1,0 +1,43 @@
+# Antigravity 学习记录
+
+用途：每次新尝试的失败点与通过点；每次施工前先过一遍；"基本盘"是已验证可用的写法/语言，新路线跑不通时的最后保底。
+标签用英文小写、逗号分隔（如 shopline-syntax,hotspot,glb）。行内不要写 `|`。
+
+## 1. 基本盘 BASELINE（BASE|id|标签|可用写法/语言|验证证据|来源）
+<!-- BASELINE -->
+BASE|B001|shopline-syntax|输出 {{ x }} 转义 / {{{ x }}} 不转义；引用 {{#component "名" /}}、{{#section "名" /}}、{{#sections "组" /}}；文案 {{ "a.b" ／ t() }}|来源：官方 Fashion 1.1.14 源码（Treat5）通读|种子
+BASE|B002|shopline-schema|区块必须在末尾 {{#schema}}…{{/schema}} 里声明 presets，否则不出现在编辑器"添加区块"|来源：官方源码 + 项目 doc 08|种子
+BASE|B003|shopline-comment|源码里没有 {{!-- --}} 注释写法：新文件不用模板注释|来源：官方源码全文检索未出现|种子
+BASE|B004|shopline-asset|public/ 是 asset_url() 的根；区块里 ./x.css 相对该文件所在目录|来源：官方源码|种子
+BASE|B005|sv-core|window.SpaceVanta：market/season/api/slots；失败静默回退；3 秒超时；仅 https|来源：SpaceVanta-Base 0.1.0，真实浏览器测过|种子
+<!-- /BASELINE -->
+
+## 2. 施工前已读 REVIEWS（REVIEW|时间|分支|标签|看到的失败条数）
+<!-- REVIEWS -->
+REVIEW|2026-11-28 22:57|ag/hero-bridge-L5v03|2d-trust,hero-bridge,sline|0
+REVIEW|2026-11-29 06:44|ag/home-catalog-shelf-L5v01|-|0
+REVIEW|2026-11-29 06:48|ag/global-footer-L5v01|-|0
+REVIEW|2026-11-29 07:51|ag/home-core-showcase-L5v02|-|0
+REVIEW|2026-11-29 13:14|ag/sv-dna-global-kit-L5v01|fallback,global-kit,portal,sline,sv-dna,trust-strip|0
+<!-- /REVIEWS -->
+
+## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
+<!-- TRIES -->
+TRY|T0001|2026-11-28 22:57|ag/hero-bridge-L5v03|PASS|2d-trust,hero-bridge,sline|Implement L5@v03 0-Hot 3-band hero-bridge baseline|Reused global SVRootPortal and sv-seam aura=true with zero raw hex, zero bare Sline placeholders, and 5 budgeted 4100K WebP assets|Moved from 3D tray architecture in L5@v02 to pure 2D 0-Hot 3-band Plan B + Trust Bridge + BrandFilmCloseBar per L5@v03
+TRY|T0002|2026-11-29 06:44|ag/home-catalog-shelf-L5v01|PASS|home-catalog-shelf,route-a-plus,sv-cart|Implement home-catalog-shelf L5@v01 baseline|Playwright 1440x900 & 375x812 verified: 4-col/76vw, 2.5s idempotency, SVRootPortal Quick Select, safe DOM notranslate brand span, 0 console errors, 0 raw hex|-
+TRY|T0003|2026-11-29 07:48|ag/home-catalog-shelf-L5v01|PASS|locales-patch,shopline-sline,v1-request|Remove {{#comment}} tags, separate locales/en.json patch, and submit V1 request (CAP=75000)|Verified 0 Sline errors, Playwright 1440/375 PASS, and Protocol 06 V1 request submitted|-
+TRY|T0004|2026-11-29 14:36|ag/home-catalog-shelf-L5v01|PASS|hidden-css,p0-fix,quick-select,shopline|Fix Quick Select drawer open-on-load and unclickable X in Shopline preview|Enforced [hidden]/[data-sv-open=false] display:none !important, added standalone backdrop/X/Esc close fallback when SVRootPortal is absent, and verified getComputedStyle(qs).display==='none' in Playwright|-
+TRY|T0005|2026-11-29 21:45|ag/home-catalog-shelf-L5v01|PASS|alignment,ov-1a,sv-dna-global-kit,toast|Align home-catalog-shelf & sv-cart to sv-dna-global-kit (dna.tokens.css, dna.primitives.css, dna.runtime.js)|Playwright 1440/375 verified with 0 console errors, [hidden] display:none !important preserved, private toast/sr-only removed|-
+TRY|T0002|2026-11-29 06:48|ag/global-footer-L5v01|PASS|g0-clearance,global-footer,no-variant|Implement global-footer L5@v01 baseline (NO_VARIANT)|Playwright 1440x900 & 375x812 verified: 4 cols/20 links SSR DOM, <details> mobile accordion, shared SVRootPortal market drawer, alpha=0%, 128px/64px+safe-area G-0 clearance, 0 console errors, 0 raw hex|-
+TRY|T0003|2026-11-29 07:46|ag/global-footer-L5v01|PASS|global-footer,locales-patch,shopline-sline|Remove invalid {{#comment}} tags and separate locales/en.json into incremental JSON patch|Verified 0 Sline errors and Playwright 1440/375 PASS after remediation|-
+TRY|T0004|2026-11-29 21:47|ag/global-footer-L5v01|PASS|light-alignment,no-variant,sv-dna-global-kit|Light-align global-footer L5@v01 to sv-dna-global-kit (sv-act--a4 + sv.kit.g0.enforce)|Playwright 1440/375 PASS, alpha=0%, 128px/64px+safe-area G-0 clearance, 0 console errors|-
+TRY|T0002|2026-11-29 07:51|ag/home-core-showcase-L5v02|PASS|home-core-showcase,l5v02,sline-clean,v04-winner|Land V04 winning parameters (84:16, 52/32px, MTO 236px, 180ms, 375 single CTA) as L5@v02 final delivery|Playwright 1440x900 (mtoTop=542px, peek=15.8%) & 375x812 (visiblePrimaryCtaCount=1, scrollWidth=375) PASS, 0 Sline errors, 0 raw hex, _trial cleaned|-
+TRY|T0003|2026-11-29 21:46|ag/home-core-showcase-L5v02|PASS|light-alignment,sv-dna-global-kit,v04-preserved|Align home-core-showcase L5@v02 to sv-dna-global-kit (remove private toast/sr-live, delegate to SpaceVanta.kit.toast)|V04 metrics preserved (peek=15.8%, mtoTop=542px, 375 visiblePrimaryCtaCount=1, scrollWidth=375, 0 console errors)|-
+TRY|T0002|2026-11-29 13:20|ag/sv-dna-global-kit-L5v01|PASS|fallback,global-kit,portal,sline,sv-dna,trust-strip|Implement sv-dna-global-kit L5@v01 6 global primitives|Passed Playwright 1440x900 & 375x812 (0 overflow, 44px tap, 2.5s 3-click lock, 5-round Portal Esc focus return, CSS adjacent middot, V-P5 Zero-Reset, 6 kill switches) and STRICT_HEX=1 with rgb() tokens|-
+TRY|T0003|2026-11-29 21:44|ag/sv-dna-global-kit-L5v01|PASS|400px-drawer,ov-1a,sv-dna-global-kit|Align Desktop OV-1A to 400px right slide-out drawer per L5@v01|Playwright 1440x900 verified ovWidth=400, ovHeight=900, ovRight=1440, 375x812 bottom 82vh sheet, g0 90x90 empty, 0 console errors|-
+<!-- /TRIES -->
+
+## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）
+<!-- SUCCESS -->
+SUCC|T0002|2026-11-29 13:20|fallback,global-kit,portal,sline,sv-dna,trust-strip|Upload incremental package to Shopline OS 3.0 for compile check then submit L4 review
+<!-- /SUCCESS -->

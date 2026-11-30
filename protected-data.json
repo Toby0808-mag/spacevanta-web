@@ -1,0 +1,11 @@
+{
+  "_说明": "受保护的现有源数据：任何施工方（ag/cu）不得修改，只有 gov 可改。范围见 docs/protocols/10 §6：shipping details / 机制设置 / 链路配置。CI 只能封死仓库里的文件；D1 里的数据靠 BACKEND/CFOPS 流程。",
+  "globs": [
+    "workers/shipping-intelligence/*"
+  ],
+  "categories": {
+    "shipping_details": "workers/shipping-intelligence/ 与 shipping 的 D1（已封死仓库文件）",
+    "mechanism_settings": "各 worker 的 D1 机制数据（Bundle 档位、MTO 状态与时限、节日货运规则与商品池、奖品与权重）；仓库里没有，靠流程",
+    "link_config": "links/、contracts/、主题 sv_endpoint_*；未封死，因为连接 LINKED/DEFERRED 与契约更新需要施工方按流程改，改动仍须 BACKEND 批准"
+  }
+}

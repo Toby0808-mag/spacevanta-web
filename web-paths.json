@@ -1,0 +1,110 @@
+{
+  "_说明": "主题路径配置（gov 维护）。路径均相对主题根（仓库里加前缀 web/）。fixed = 提前固定的全局路径，施工方不得删除或改名；模版私有路径不固定，由各模版 L5 自定。",
+  "_重要": "你上传的 SpaceVantaBase 里的路径【不是】正式采用的路径，可自定义，仅作为命名与写法的参考。",
+  "repo_prefix": "web/",
+  "fixed": [
+    {
+      "id": "dna",
+      "path": "public/sv-dna/",
+      "status": "EXISTING",
+      "note": "DNA 样式与 sv-core"
+    },
+    {
+      "id": "vendor",
+      "path": "public/sv-vendor/",
+      "status": "EXISTING",
+      "note": "three 等第三方库"
+    },
+    {
+      "id": "dna-head",
+      "path": "components/sv-dna-head.html",
+      "status": "EXISTING",
+      "note": "全局头部注入"
+    },
+    {
+      "id": "dna-body",
+      "path": "components/sv-dna-body.html",
+      "status": "EXISTING",
+      "note": "全局配置节点与 core 加载"
+    },
+    {
+      "id": "driver",
+      "path": "public/sv-driver/",
+      "status": "PLANNED",
+      "note": "全局驱动层（模型资产调用、软特效）；2026-11-29 确认独立为 sv-driver，只固定开头路径"
+    },
+    {
+      "id": "driver-ui",
+      "path": "components/sv-driver/",
+      "status": "PLANNED",
+      "note": "驱动层的标记与样式组件"
+    },
+    {
+      "id": "cart",
+      "path": "public/sv-cart/",
+      "status": "EXISTING_IN_PRODUCTION",
+      "note": "生产主题已有 public/sv-cart/*（购物车页与迷你购物车，见项目文档 00）；当前 Base 里没有，待并入；不得改平台 Checkout"
+    },
+    {
+      "id": "cart-ui",
+      "path": "components/sv-cart/",
+      "status": "PLANNED",
+      "note": "我们的购物车扩展组件"
+    },
+    {
+      "id": "market",
+      "path": "public/sv-market/",
+      "status": "EXISTING_IN_PRODUCTION",
+      "note": "节日公告条（生产主题已有；Base 里没有，待并入）"
+    },
+    {
+      "id": "model",
+      "path": "public/sv-model/",
+      "status": "EXISTING_IN_PRODUCTION",
+      "note": "父目录。生产主题已有 mto.js 在此层，后续单独施工迁入 mto/"
+    },
+    {
+      "id": "model-bundle",
+      "path": "public/sv-model/bundle/",
+      "status": "PLANNED",
+      "note": "Bundle 的模型资源（2026-11-29 确认）"
+    },
+    {
+      "id": "model-mto",
+      "path": "public/sv-model/mto/",
+      "status": "PLANNED",
+      "note": "MTO 的模型资源（2026-11-29 确认）；生产的 mto.js 后续迁入"
+    }
+  ],
+  "free_examples": [
+    "sections/sv-<模版名>/",
+    "public/sv-<模版名>/",
+    "blocks/…（模版私有）",
+    "当前 Base 里的 sv-bundle、sv-hero-bridge、sv-slot 属于模版私有，不固定"
+  ],
+  "naming": "目录与文件 kebab-case，我们自己的前缀 sv-；平台自带目录（components/cart、sections/main-cart、public/cart 等）不是我们的路径，按平台规则，且不得改 Checkout。",
+  "_规则": "全局的驱动层与资源调用只固定开头路径，其下由施工方按 L5 定；模版私有资源路径自定。",
+  "r2_keys": [
+    {
+      "id": "r2-bundle",
+      "prefix": "sv-model/assets/bundle/"
+    },
+    {
+      "id": "r2-mto",
+      "prefix": "sv-model/assets/mto/"
+    },
+    {
+      "id": "r2-product",
+      "prefix": "sv-model/product/<商品>/"
+    },
+    {
+      "id": "r2-smart",
+      "prefix": "sv-smart/assets/"
+    },
+    {
+      "id": "r2-driver",
+      "prefix": "sv-driver/"
+    }
+  ],
+  "r2_note": "桶 sv-models，域 assets.spacevanta.com。旧前缀 m/ 仍在使用；迁移与缓存规则走 CFOPS（12 §3）。"
+}

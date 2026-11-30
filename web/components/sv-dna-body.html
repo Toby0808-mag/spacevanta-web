@@ -1,0 +1,38 @@
+<div
+  hidden
+  data-sv-dna
+  data-kit-version="L5@v01"
+  data-variant-policy="NO_VARIANT"
+  data-endpoint-market="{{ settings.sv_endpoint_market }}"
+  data-endpoint-shipping="{{ settings.sv_endpoint_shipping }}"
+  data-endpoint-bundle="{{ settings.sv_endpoint_bundle }}"
+  data-endpoint-mto="{{ settings.sv_endpoint_mto }}"
+  data-endpoint-promotion="{{ settings.sv_endpoint_promotion }}"
+  data-models-base="{{ settings.sv_models_base }}"
+  data-default-market="{{ settings.sv_default_market }}"
+  data-season-enabled="{{ settings.sv_season_enabled }}"
+  data-country="{{ localization.country.iso_code }}"
+  data-currency="{{ localization.country.currency.iso_code }}"
+  data-locale="{{ request.locale.iso_code }}"
+  data-page-type="{{ request.page_type }}"
+></div>
+<div
+  class="sv-sr-only"
+  data-sv-sr-live
+  role="status"
+  aria-live="polite"
+  aria-atomic="true"
+></div>
+<div
+  class="sv-toast-region"
+  data-sv-toast-region
+  aria-live="polite"
+></div>
+<aside
+  class="sv-g0-slot"
+  data-sv-agent-slot="g0"
+  aria-label="Space Vanta Agent Safe Zone G-0"
+  aria-hidden="true"
+></aside>
+<script src="{{ "sv-dna/sv-core.js" | asset_url() }}" defer></script>
+<script src="{{ "sv-dna/dna.runtime.js" | asset_url() }}" defer></script>
