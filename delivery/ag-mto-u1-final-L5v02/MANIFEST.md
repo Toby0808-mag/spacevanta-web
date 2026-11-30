@@ -3,28 +3,7 @@ BASE_SHA: 3862b09bb3
 REDELIVERY: no
 
 ## 新增
-A|assets/3d/ecosystem/bundle/Bundle_MOTHER.asset.json
-A|assets/3d/ecosystem/bundle/Bundle_MOTHER.glb
-A|assets/3d/ecosystem/bundle/Child_Tray.asset.json
-A|assets/3d/ecosystem/bundle/Child_Tray.glb
-A|assets/3d/ecosystem/bundle/Child_Tray_lod1.glb
-A|assets/3d/ecosystem/bundle/Child_Tray_lod2.glb
 A|assets/3d/ecosystem/bundle/MODEL_MANIFEST.json
-A|assets/3d/ecosystem/bundle/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_01_v01.png
-A|assets/3d/ecosystem/bundle/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_01_v01.svg
-A|assets/3d/ecosystem/bundle/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_02_v01.png
-A|assets/3d/ecosystem/bundle/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_02_v01.svg
-A|assets/3d/ecosystem/bundle/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_03_v01.png
-A|assets/3d/ecosystem/bundle/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_03_v01.svg
-A|assets/3d/ecosystem/bundle/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_04_v01.png
-A|assets/3d/ecosystem/bundle/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_04_v01.svg
-A|assets/3d/ecosystem/bundle/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_05_v01.png
-A|assets/3d/ecosystem/bundle/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_05_v01.svg
-A|assets/3d/ecosystem/bundle/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_06_v01.png
-A|assets/3d/ecosystem/bundle/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_06_v01.svg
-A|assets/3d/ecosystem/bundle/SV_CHILD_COLD_P2/asset.json
-A|assets/3d/ecosystem/bundle/poster_child_tray_1600.png
-A|assets/3d/ecosystem/bundle/poster_mother_1600.png
 A|assets/3d/ecosystem/mto/MODEL_MANIFEST.json
 A|assets/3d/ecosystem/mto/SV_MOTHER_MTO_v01.glb
 A|assets/3d/ecosystem/mto/SV_MP_MTO_BLOCK_v01.glb
@@ -77,28 +56,28 @@ A|web/public/sv-model/mto/smartModelMtoG0Contract.mjs
 A|web/public/sv-model/mto/sv-mto-template-refinement.css
 
 ## 删除
-D|assets/3d/ecosystem/ag/Bundle_MOTHER/Bundle_MOTHER.glb
-D|assets/3d/ecosystem/ag/Bundle_MOTHER/asset.json
-D|assets/3d/ecosystem/ag/Bundle_MOTHER/poster_mother_1600.png
-D|assets/3d/ecosystem/ag/Child_Tray/asset.json
-D|assets/3d/ecosystem/ag/Child_Tray/lod0/Child_Tray.glb
-D|assets/3d/ecosystem/ag/Child_Tray/lod1/Child_Tray_lod1.glb
-D|assets/3d/ecosystem/ag/Child_Tray/lod2/Child_Tray_lod2.glb
-D|assets/3d/ecosystem/ag/Child_Tray/poster_child_tray_1600.png
-D|assets/3d/ecosystem/ag/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_01_v01.png
-D|assets/3d/ecosystem/ag/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_01_v01.svg
-D|assets/3d/ecosystem/ag/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_02_v01.png
-D|assets/3d/ecosystem/ag/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_02_v01.svg
-D|assets/3d/ecosystem/ag/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_03_v01.png
-D|assets/3d/ecosystem/ag/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_03_v01.svg
-D|assets/3d/ecosystem/ag/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_04_v01.png
-D|assets/3d/ecosystem/ag/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_04_v01.svg
-D|assets/3d/ecosystem/ag/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_05_v01.png
-D|assets/3d/ecosystem/ag/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_05_v01.svg
-D|assets/3d/ecosystem/ag/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_06_v01.png
-D|assets/3d/ecosystem/ag/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_06_v01.svg
-D|assets/3d/ecosystem/ag/SV_CHILD_COLD_P2/asset.json
 
 ## 修改
+M|assets/3d/ecosystem/ag/Bundle_MOTHER/Bundle_MOTHER.glb -> assets/3d/ecosystem/bundle/Bundle_MOTHER.glb
+M|assets/3d/ecosystem/ag/Bundle_MOTHER/asset.json -> assets/3d/ecosystem/bundle/Bundle_MOTHER.asset.json
+M|assets/3d/ecosystem/ag/Bundle_MOTHER/poster_mother_1600.png -> assets/3d/ecosystem/bundle/poster_mother_1600.png
+M|assets/3d/ecosystem/ag/Child_Tray/asset.json -> assets/3d/ecosystem/bundle/Child_Tray.asset.json
+M|assets/3d/ecosystem/ag/Child_Tray/lod0/Child_Tray.glb -> assets/3d/ecosystem/bundle/Child_Tray.glb
+M|assets/3d/ecosystem/ag/Child_Tray/lod1/Child_Tray_lod1.glb -> assets/3d/ecosystem/bundle/Child_Tray_lod1.glb
+M|assets/3d/ecosystem/ag/Child_Tray/lod2/Child_Tray_lod2.glb -> assets/3d/ecosystem/bundle/Child_Tray_lod2.glb
+M|assets/3d/ecosystem/ag/Child_Tray/poster_child_tray_1600.png -> assets/3d/ecosystem/bundle/poster_child_tray_1600.png
+M|assets/3d/ecosystem/ag/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_01_v01.png -> assets/3d/ecosystem/bundle/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_01_v01.png
+M|assets/3d/ecosystem/ag/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_01_v01.svg -> assets/3d/ecosystem/bundle/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_01_v01.svg
+M|assets/3d/ecosystem/ag/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_02_v01.png -> assets/3d/ecosystem/bundle/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_02_v01.png
+M|assets/3d/ecosystem/ag/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_02_v01.svg -> assets/3d/ecosystem/bundle/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_02_v01.svg
+M|assets/3d/ecosystem/ag/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_03_v01.png -> assets/3d/ecosystem/bundle/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_03_v01.png
+M|assets/3d/ecosystem/ag/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_03_v01.svg -> assets/3d/ecosystem/bundle/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_03_v01.svg
+M|assets/3d/ecosystem/ag/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_04_v01.png -> assets/3d/ecosystem/bundle/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_04_v01.png
+M|assets/3d/ecosystem/ag/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_04_v01.svg -> assets/3d/ecosystem/bundle/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_04_v01.svg
+M|assets/3d/ecosystem/ag/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_05_v01.png -> assets/3d/ecosystem/bundle/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_05_v01.png
+M|assets/3d/ecosystem/ag/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_05_v01.svg -> assets/3d/ecosystem/bundle/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_05_v01.svg
+M|assets/3d/ecosystem/ag/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_06_v01.png -> assets/3d/ecosystem/bundle/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_06_v01.png
+M|assets/3d/ecosystem/ag/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_06_v01.svg -> assets/3d/ecosystem/bundle/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_06_v01.svg
+M|assets/3d/ecosystem/ag/SV_CHILD_COLD_P2/asset.json -> assets/3d/ecosystem/bundle/SV_CHILD_COLD_P2/asset.json
 M|links/LINKS.md
 M|web/public/sv-dna/dna.css
