@@ -328,7 +328,7 @@ export async function mountGlbStage(container, opts) {
   }
   if (lidNode) lidNode.rotation.x = targetLidRad;
 
-  // Live update 3D product cards inside Bundle 6 bays or MTO 4 satellite blocks!
+  // Live update 3D product cards inside Bundle 6 bays or MTO 4 satellite blocks (zero clipping!)
   async function updateSlotItems(slotItems) {
     const arr = Array.isArray(slotItems) ? slotItems : [];
     if (kind === 'bundle') {
@@ -345,8 +345,8 @@ export async function mountGlbStage(container, opts) {
           const tex = await loadProductTexture(item.image || '');
           const cardMesh = createLiveProductCardMesh(tex, i === selectedSlotIdx ? 0x1d6bff : 0x313540);
           cardMesh.userData.bayIdx = i;
-          cardMesh.position.y = 0.018; // gentle drop-in start
-          cardMesh.userData.targetY = 0.0;
+          cardMesh.userData.baseY = 0.0;
+          cardMesh.position.y = 0.032; // spring drop-in from above
           slot.mountNode.add(cardMesh);
           slot.liveCard = cardMesh;
         }
@@ -362,10 +362,30 @@ export async function mountGlbStage(container, opts) {
         }
         const item = arr[i] || null;
         if (item) {
+          // Compute exact local top of satellite mesh so the 3D card NEVER clips into the cylinder/pad!
+          let localMaxY = 0.045;
+          try {
+            slot.satNode.updateMatrixWorld(true);
+            const tmpBox = new THREE.Box3();
+            slot.satNode.traverse((ch) => {
+              if (ch.isMesh && ch.geometry) {
+                ch.geometry.computeBoundingBox();
+                if (ch.geometry.boundingBox) {
+                  tmpBox.union(ch.geometry.boundingBox);
+                }
+              }
+            });
+            if (isFinite(tmpBox.max.y) && tmpBox.max.y > 0) {
+              localMaxY = Math.max(localMaxY, tmpBox.max.y);
+            }
+          } catch (_) {}
+
           const tex = await loadProductTexture(item.image || '');
           const cardMesh = createLiveProductCardMesh(tex, i === selectedSlotIdx ? 0x1d6bff : 0x232833);
-          cardMesh.scale.setScalar(1.35);
-          cardMesh.position.set(0, 0.028, 0);
+          cardMesh.scale.setScalar(1.25);
+          const safeY = localMaxY + 0.018;
+          cardMesh.position.set(0, safeY + 0.025, 0);
+          cardMesh.userData.baseY = safeY;
           cardMesh.userData.mtoSlotIdx = i;
           slot.satNode.add(cardMesh);
           slot.liveCard = cardMesh;
@@ -391,17 +411,27 @@ export async function mountGlbStage(container, opts) {
     updateSlotItems(cfg.slotItems);
   }
 
+  // Optional seamless surface background matching parent card (--svd-paper-2)
+  if (cfg.seamlessSurface) {
+    try {
+      const raw2 = getComputedStyle(document.documentElement).getPropertyValue('--svd-paper-2').trim();
+      const m2 = raw2.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
+      if (m2) scene.background = new THREE.Color(Number(m2[1]) / 255, Number(m2[2]) / 255, Number(m2[3]) / 255);
+    } catch (_) {}
+  }
+
   pivot.rotation.y = typeof cfg.initialRotY === 'number' ? cfg.initialRotY : (isMulti ? 0.08 : (kind === 'bundle' ? 0.0 : 0.42));
   pivot.rotation.x = typeof cfg.initialRotX === 'number' ? cfg.initialRotX : (kind === 'bundle' ? 0.56 : (kind === 'mto' ? 0.48 : 0.16));
   scene.add(pivot);
 
   const camera = new THREE.PerspectiveCamera(34, width / height, 0.05, 50);
-  const baseCamZ = isMulti ? 4.35 : (kind === 'bundle' ? 2.85 : 3.05);
-  const baseCamY = isMulti ? 0.72 : (kind === 'bundle' ? 0.92 : 0.68);
+  const baseCamZ = isMulti ? 4.35 : (kind === 'bundle' ? 2.8 : 3.0);
+  const baseCamY = isMulti ? 0.72 : (kind === 'bundle' ? 0.92 : 0.65);
   camera.position.set(0, baseCamY, baseCamZ);
   let targetCamX = 0;
   let targetCamZ = baseCamZ;
   let activeFocusIdx = -1;
+  let hoveredSlotIdx = -1;
 
   const raycaster = new THREE.Raycaster();
   const pointerNdc = new THREE.Vector2();
@@ -415,6 +445,8 @@ export async function mountGlbStage(container, opts) {
   let movedDist = 0;
   let targetRotY = pivot.rotation.y;
   let targetRotX = pivot.rotation.x;
+  let velRotY = 0;
+  let velRotX = 0;
   const reduced = isReducedMotion();
 
   function playNextClip(slotIdx) {
@@ -435,6 +467,7 @@ export async function mountGlbStage(container, opts) {
     if (!lidNode) return;
     lidOpen = typeof forceOpen === 'boolean' ? forceOpen : !lidOpen;
     targetLidRad = lidOpen ? (-72 * Math.PI / 180) : 0;
+    if (!lidOpen) selectedSlotIdx = -1;
     if (typeof cfg.onLidToggle === 'function') {
       try { cfg.onLidToggle(lidOpen ? 72 : 0); } catch (_) {}
     }
@@ -446,7 +479,7 @@ export async function mountGlbStage(container, opts) {
       if (!s || !s.satNode || !s.satNode.userData.basePos) return;
       const bp = s.satNode.userData.basePos;
       const f = mtoExpandedToggle ? 1.32 : 1.0;
-      s.satNode.userData.targetPos = new THREE.Vector3(bp.x * f, bp.y + (mtoExpandedToggle ? 0.028 : 0), bp.z * f);
+      s.satNode.userData.targetPos = new THREE.Vector3(bp.x * f, bp.y + (mtoExpandedToggle ? 0.024 : 0), bp.z * f);
     });
     mtoPrismLayers.forEach((n) => {
       const bp = n.userData.basePos;
@@ -469,6 +502,8 @@ export async function mountGlbStage(container, opts) {
     const hits = raycastAtClientXY(clientX, clientY);
     if (!hits.length) {
       if (isMulti && activeFocusIdx !== -1) handle.focusIndex(-1);
+      if (kind === 'bundle' && selectedSlotIdx !== -1) highlightSlot(-1);
+      targetCamZ = baseCamZ;
       return;
     }
     const hitObj = hits[0].object;
@@ -497,7 +532,8 @@ export async function mountGlbStage(container, opts) {
           ? hitBay.userData.bayIdx
           : (Number(String(hitBay.name).split('_')[1]) - 1);
         if (!lidOpen) toggleBundleLid(true);
-        highlightSlot(bayIdx);
+        // Toggle focus-lift on same bay, or lift new bay
+        highlightSlot(selectedSlotIdx === bayIdx ? -1 : bayIdx);
         if (typeof cfg.onBaySelect === 'function') {
           try { cfg.onBaySelect(bayIdx, bayIdx + 1); } catch (_) {}
         }
@@ -514,7 +550,7 @@ export async function mountGlbStage(container, opts) {
           ? hitSat.userData.mtoSlotIdx
           : (Number(String(hitSat.name).slice(-1)) - 1);
         toggleMtoExpand(true);
-        highlightSlot(sIdx);
+        highlightSlot(selectedSlotIdx === sIdx ? -1 : sIdx);
         if (typeof cfg.onMtoSlotSelect === 'function') {
           try { cfg.onMtoSlotSelect(sIdx); } catch (_) {}
         }
@@ -528,15 +564,14 @@ export async function mountGlbStage(container, opts) {
       return;
     }
 
-    // Scene single product: cycle animation clip + subtle inspection tilt
+    // Scene single product: cycle animation clip + smooth inertial spin kick
     const clipName = playNextClip(0);
-    targetRotY += 0.35;
+    velRotY = 0.045;
     if (typeof cfg.onSceneInteract === 'function') {
       try { cfg.onSceneInteract(clipName || 'tap'); } catch (_) {}
     }
   }
 
-  // HTML5 Drag-and-Drop onto 3D Canvas (drag a product card directly into a 3D Bay or MTO Satellite!)
   function onDragOver(e) {
     if (kind !== 'bundle' && kind !== 'mto') return;
     e.preventDefault();
@@ -554,14 +589,10 @@ export async function mountGlbStage(container, opts) {
       const hitObj = hits[0].object;
       if (kind === 'bundle') {
         const hb = findAncestorMatch(hitObj, (n) => /^bay_[1-6]$/.test(n.name || '') || typeof n.userData.bayIdx === 'number');
-        if (hb) {
-          targetIdx = typeof hb.userData.bayIdx === 'number' ? hb.userData.bayIdx : (Number(String(hb.name).split('_')[1]) - 1);
-        }
+        if (hb) targetIdx = typeof hb.userData.bayIdx === 'number' ? hb.userData.bayIdx : (Number(String(hb.name).split('_')[1]) - 1);
       } else {
         const hs = findAncestorMatch(hitObj, (n) => /^HS_MTO_01_SAT_0[1-4]$/.test(n.name || '') || typeof n.userData.mtoSlotIdx === 'number');
-        if (hs) {
-          targetIdx = typeof hs.userData.mtoSlotIdx === 'number' ? hs.userData.mtoSlotIdx : (Number(String(hs.name).slice(-1)) - 1);
-        }
+        if (hs) targetIdx = typeof hs.userData.mtoSlotIdx === 'number' ? hs.userData.mtoSlotIdx : (Number(String(hs.name).slice(-1)) - 1);
       }
     }
     if (kind === 'bundle' && !lidOpen) toggleBundleLid(true);
@@ -576,19 +607,44 @@ export async function mountGlbStage(container, opts) {
     lastX = e.clientX;
     lastY = e.clientY;
     movedDist = 0;
+    velRotY = 0;
+    velRotX = 0;
     canvas.style.cursor = 'grabbing';
   }
   function onPointerMove(e) {
-    if (!dragging) return;
-    const dx = e.clientX - lastX;
-    const dy = e.clientY - lastY;
-    movedDist += Math.hypot(dx, dy);
-    lastX = e.clientX;
-    lastY = e.clientY;
-    if (movedDist > 4) {
-      targetRotY += dx * 0.01;
-      targetRotX = Math.max(-0.35, Math.min(0.95, targetRotX + dy * 0.008));
+    if (dragging) {
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      movedDist += Math.hypot(dx, dy);
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (movedDist > 4) {
+        velRotY = dx * 0.011;
+        velRotX = dy * 0.008;
+        targetRotY += velRotY;
+        targetRotX = Math.max(-0.35, Math.min(0.95, targetRotX + velRotX));
+      }
+      return;
     }
+    // Live hover-lift feedback on Bundle bays & MTO satellites
+    if (kind === 'bundle' || kind === 'mto') {
+      const hits = raycastAtClientXY(e.clientX, e.clientY);
+      let nextHover = -1;
+      if (hits.length) {
+        const h = hits[0].object;
+        if (kind === 'bundle' && lidOpen) {
+          const hb = findAncestorMatch(h, (n) => /^bay_[1-6]$/.test(n.name || '') || typeof n.userData.bayIdx === 'number');
+          if (hb) nextHover = typeof hb.userData.bayIdx === 'number' ? hb.userData.bayIdx : (Number(String(hb.name).split('_')[1]) - 1);
+        } else if (kind === 'mto') {
+          const hs = findAncestorMatch(h, (n) => /^HS_MTO_01_SAT_0[1-4]$/.test(n.name || '') || typeof n.userData.mtoSlotIdx === 'number');
+          if (hs) nextHover = typeof hs.userData.mtoSlotIdx === 'number' ? hs.userData.mtoSlotIdx : (Number(String(hs.name).slice(-1)) - 1);
+        }
+      }
+      hoveredSlotIdx = nextHover;
+    }
+  }
+  function onPointerLeave() {
+    hoveredSlotIdx = -1;
   }
   function onPointerUp(e) {
     if (!dragging) return;
@@ -596,10 +652,17 @@ export async function mountGlbStage(container, opts) {
     canvas.style.cursor = 'pointer';
     if (movedDist < 6) handleStageTap(e.clientX, e.clientY);
   }
+  function onWheel(e) {
+    if (!e.ctrlKey && Math.abs(e.deltaY) < 120) {
+      targetCamZ = Math.max(1.85, Math.min(baseCamZ + 0.9, targetCamZ + e.deltaY * 0.0025));
+    }
+  }
 
   canvas.addEventListener('pointerdown', onPointerDown);
+  canvas.addEventListener('pointerleave', onPointerLeave);
   canvas.addEventListener('dragover', onDragOver);
   canvas.addEventListener('drop', onDrop);
+  canvas.addEventListener('wheel', onWheel, { passive: true });
   window.addEventListener('pointermove', onPointerMove);
   window.addEventListener('pointerup', onPointerUp);
 
@@ -622,31 +685,55 @@ export async function mountGlbStage(container, opts) {
     mixers.forEach((m) => m.mixer.update(dt));
 
     if (lidNode) {
-      lidNode.rotation.x += (targetLidRad - lidNode.rotation.x) * (reduced ? 1 : 0.16);
+      lidNode.rotation.x += (targetLidRad - lidNode.rotation.x) * (reduced ? 1 : 0.14);
     }
-    bundleBayMounts.forEach((s) => {
-      if (s && s.liveCard && typeof s.liveCard.userData.targetY === 'number') {
-        s.liveCard.position.y += (s.liveCard.userData.targetY - s.liveCard.position.y) * (reduced ? 1 : 0.2);
-      }
+    // Bundle bay cards: hover lift + selected focus-lift & tilt toward viewer!
+    bundleBayMounts.forEach((s, i) => {
+      if (!s || !s.liveCard) return;
+      const baseY = typeof s.liveCard.userData.baseY === 'number' ? s.liveCard.userData.baseY : 0;
+      const isSel = i === selectedSlotIdx && lidOpen;
+      const isHov = i === hoveredSlotIdx && lidOpen;
+      const wantY = baseY + (isSel ? 0.036 : (isHov ? 0.012 : 0));
+      const wantTiltX = isSel ? 0.32 : (isHov ? 0.1 : 0);
+      const k = reduced ? 1 : 0.18;
+      s.liveCard.position.y += (wantY - s.liveCard.position.y) * k;
+      s.liveCard.rotation.x += (wantTiltX - s.liveCard.rotation.x) * k;
     });
-    mtoSlotMounts.forEach((s) => {
+    // MTO satellite cards: zero-clip hover lift & selected tilt
+    mtoSlotMounts.forEach((s, i) => {
       if (s && s.satNode && s.satNode.userData.targetPos) {
-        s.satNode.position.lerp(s.satNode.userData.targetPos, reduced ? 1 : 0.16);
+        s.satNode.position.lerp(s.satNode.userData.targetPos, reduced ? 1 : 0.15);
+      }
+      if (s && s.liveCard) {
+        const baseY = typeof s.liveCard.userData.baseY === 'number' ? s.liveCard.userData.baseY : 0.06;
+        const isSel = i === selectedSlotIdx;
+        const isHov = i === hoveredSlotIdx;
+        const wantY = baseY + (isSel ? 0.028 : (isHov ? 0.01 : 0));
+        const wantTiltX = isSel ? 0.25 : 0;
+        const k = reduced ? 1 : 0.18;
+        s.liveCard.position.y += (wantY - s.liveCard.position.y) * k;
+        s.liveCard.rotation.x += (wantTiltX - s.liveCard.rotation.x) * k;
       }
     });
     mtoPrismLayers.forEach((n) => {
       if (n.userData.targetPos) n.position.lerp(n.userData.targetPos, reduced ? 1 : 0.16);
     });
 
-    if (!dragging && !reduced) {
-      if (isMulti) {
-        loadedHolders.forEach((h, i) => { h.rotation.y += (i === activeFocusIdx ? 0.007 : 0.0025); });
-      } else if (kind === 'scene') {
-        targetRotY += 0.0022;
+    if (!dragging) {
+      // Smooth inertial glide after release
+      if (Math.abs(velRotY) > 0.0002) {
+        targetRotY += velRotY;
+        velRotY *= 0.92;
+      } else if (!reduced) {
+        if (isMulti) {
+          loadedHolders.forEach((h, i) => { h.rotation.y += (i === activeFocusIdx ? 0.007 : 0.0025); });
+        } else if (kind === 'scene') {
+          targetRotY += 0.0022;
+        }
       }
     }
-    pivot.rotation.y += (targetRotY - pivot.rotation.y) * 0.14;
-    pivot.rotation.x += (targetRotX - pivot.rotation.x) * 0.14;
+    pivot.rotation.y += (targetRotY - pivot.rotation.y) * 0.15;
+    pivot.rotation.x += (targetRotX - pivot.rotation.x) * 0.15;
     camera.position.x += (targetCamX - camera.position.x) * 0.14;
     camera.position.z += (targetCamZ - camera.position.z) * 0.14;
     camera.lookAt(camera.position.x * 0.85, 0, 0);
@@ -683,8 +770,10 @@ export async function mountGlbStage(container, opts) {
       disposed = true;
       if (raf) cancelAnimationFrame(raf);
       canvas.removeEventListener('pointerdown', onPointerDown);
+      canvas.removeEventListener('pointerleave', onPointerLeave);
       canvas.removeEventListener('dragover', onDragOver);
       canvas.removeEventListener('drop', onDrop);
+      canvas.removeEventListener('wheel', onWheel);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
       if (resizeObs) resizeObs.disconnect();

@@ -755,3 +755,51 @@
   background: var(--svd-ink);
   border-color: var(--svd-ink);
 }
+
+/* Scene Theater Seamless Warm-Paper Stage & Bottom Floating Dock */
+.sv-hcs-scene-pane__visual {
+  background: var(--svd-paper-2);
+  border-radius: var(--svd-r-md);
+  overflow: hidden;
+}
+
+.sv-hcs-scene-dock {
+  position: absolute;
+  left: 50%;
+  bottom: var(--svd-s3);
+  transform: translateX(-50%);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: rgba(251, 247, 240, 0.88);
+  border: 1px solid var(--svd-line);
+  border-radius: var(--svd-r-pill);
+  backdrop-filter: blur(6px);
+}
+
+.sv-hcs-scene-dock__btn {
+  padding: 5px 11px;
+  min-height: 30px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--svd-ink-soft);
+  background: transparent;
+  border: none;
+  border-radius: var(--svd-r-pill);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sv-hcs-scene-dock__btn[aria-pressed="true"] {
+  color: var(--svd-paper);
+  background: var(--svd-ink);
+}
+
+.sv-hcs-scene-dock__btn--promote {
+  color: var(--svd-seam);
+  border-left: 1px solid var(--svd-line);
+  border-radius: 0 var(--svd-r-pill) var(--svd-r-pill) 0;
+  padding-left: 12px;
+}

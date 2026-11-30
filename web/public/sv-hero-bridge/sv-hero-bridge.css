@@ -751,3 +751,82 @@
   background: var(--svd-paper-2);
   border-radius: var(--svd-r-pill);
 }
+
+/* Hero Bridge Seamless Studio Plinth Presentation (borderless depth staging, 0 raw hex) */
+.sv-hb-plinth {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.92fr 1.16fr 0.92fr;
+  align-items: end;
+  gap: var(--svd-s2);
+  padding: var(--svd-s5) var(--svd-s4) var(--svd-s4);
+  min-height: 340px;
+  background: radial-gradient(ellipse at 50% 82%, var(--svd-paper) 0%, var(--svd-paper-2) 72%);
+  border-radius: var(--svd-r-md);
+  overflow: hidden;
+}
+
+.sv-hb-plinth::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 28px;
+  height: 1px;
+  background: var(--svd-line);
+  pointer-events: none;
+}
+
+.sv-hb-plinth__item {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: transform var(--svd-dur) var(--svd-ease);
+}
+
+.sv-hb-plinth__item--hero {
+  z-index: 3;
+  transform: translateY(-8px) scale(1.06);
+}
+
+.sv-hb-plinth__item:hover,
+.sv-hb-plinth__item:focus-visible {
+  transform: translateY(-10px) scale(1.05);
+}
+
+.sv-hb-plinth__item--hero:hover,
+.sv-hb-plinth__item--hero:focus-visible {
+  transform: translateY(-14px) scale(1.1);
+}
+
+.sv-hb-plinth__img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 14px 18px rgba(37, 35, 33, 0.14));
+  display: block;
+}
+
+.sv-hb-plinth__cap {
+  margin-top: var(--svd-s2);
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--svd-ink-soft);
+  opacity: 0.85;
+  transition: color var(--svd-dur) var(--svd-ease), opacity var(--svd-dur) var(--svd-ease);
+}
+
+.sv-hb-plinth__item:hover .sv-hb-plinth__cap,
+.sv-hb-plinth__item--hero .sv-hb-plinth__cap {
+  color: var(--svd-ink);
+  opacity: 1;
+}

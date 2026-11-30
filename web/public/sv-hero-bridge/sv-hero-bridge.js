@@ -521,44 +521,42 @@
     var ds = (dnaEl && dnaEl.dataset) || {};
     if (!mediaEl) return;
 
-    // Render 3 crisp 2D-mapped 3D baked product cards (0 WebGL on first screen!)
-    var grid = document.createElement("div");
-    grid.className = "sv-hb-2dmap-grid";
+    // Hide misaligned legacy 1/2/3 pin dots; each 3D-mapped studio figure is directly interactive
+    root.querySelectorAll("[data-sv-pin]").forEach(function (pinBtn) {
+      pinBtn.setAttribute("hidden", "");
+    });
+
+    // Seamless Studio Plinth: 3 depth-staged baked 3D objects on one unified warm-paper stage (0 WebGL on paint)
+    var plinth = document.createElement("div");
+    plinth.className = "sv-hb-plinth";
     HB_3D_SKUS.forEach(function (it, idx) {
-      var card = document.createElement("button");
-      card.type = "button";
-      card.className = "sv-hb-2dmap-card" + (idx === 1 ? " sv-hb-2dmap-card--center" : "");
-      card.setAttribute("aria-label", "Inspect " + it.label + " in interactive 3D");
+      var fig = document.createElement("button");
+      fig.type = "button";
+      fig.className = "sv-hb-plinth__item" + (idx === 1 ? " sv-hb-plinth__item--hero" : "");
+      fig.setAttribute("aria-label", "Inspect " + it.label + " in interactive 3D");
       var posterSrc = ds[it.posterKey] || "";
       if (posterSrc) {
         var img = document.createElement("img");
-        img.className = "sv-hb-2dmap-card__img";
+        img.className = "sv-hb-plinth__img";
         img.src = posterSrc;
         img.alt = it.label;
         img.decoding = "async";
-        card.appendChild(img);
+        fig.appendChild(img);
       }
-      var tag = document.createElement("span");
-      tag.className = "sv-hb-2dmap-card__tag";
-      tag.textContent = "3D ↗";
-      card.appendChild(tag);
+      var cap = document.createElement("span");
+      cap.className = "sv-hb-plinth__cap";
+      cap.textContent = it.label;
+      fig.appendChild(cap);
 
-      card.addEventListener("click", function (ev) {
+      fig.addEventListener("click", function (ev) {
         ev.stopPropagation();
-        openHeroPromoteModal(idx, card);
+        openHeroPromoteModal(idx, fig);
       });
-      grid.appendChild(card);
+      plinth.appendChild(fig);
     });
 
     mediaEl.innerHTML = "";
-    mediaEl.appendChild(grid);
-
-    // Sync numbered pins 1 / 2 / 3 so clicking a pin also offers instant 3D promote
-    root.querySelectorAll("[data-sv-pin]").forEach(function (pinBtn, idx) {
-      pinBtn.addEventListener("dblclick", function () {
-        if (idx < HB_3D_SKUS.length) openHeroPromoteModal(idx, pinBtn);
-      });
-    });
+    mediaEl.appendChild(plinth);
   }
 
   applyKillSwitches();

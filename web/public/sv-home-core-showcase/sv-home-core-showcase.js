@@ -968,11 +968,11 @@
       visualEl.appendChild(stageBox);
 
       var switcher = document.createElement("div");
-      switcher.className = "sv-hcs-scene-switcher";
+      switcher.className = "sv-hcs-scene-dock";
       SCENE_PRODUCTS.forEach(function (p, pIdx) {
         var b = document.createElement("button");
         b.type = "button";
-        b.className = "sv-hcs-scene-switcher__btn";
+        b.className = "sv-hcs-scene-dock__btn";
         b.setAttribute("data-scene-sku-idx", String(pIdx));
         b.setAttribute("aria-pressed", pIdx === activeSceneIdx ? "true" : "false");
         b.textContent = p.label;
@@ -982,6 +982,18 @@
         });
         switcher.appendChild(b);
       });
+      var expBtn = document.createElement("button");
+      expBtn.type = "button";
+      expBtn.className = "sv-hcs-scene-dock__btn sv-hcs-scene-dock__btn--promote";
+      expBtn.textContent = "Full 3D ↗";
+      expBtn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var cur = SCENE_PRODUCTS[activeSceneIdx] || SCENE_PRODUCTS[0];
+        if (models.scene && typeof models.scene.promoteModal === "function") {
+          models.scene.promoteModal(cur.sku, "SpaceVanta · " + cur.label, expBtn);
+        }
+      });
+      switcher.appendChild(expBtn);
       visualEl.appendChild(switcher);
     } else {
       visualEl.querySelectorAll("[data-scene-sku-idx]").forEach(function (b, bIdx) {
@@ -989,7 +1001,7 @@
       });
     }
 
-    models.scene.mountHot(stageBox, currentProd.sku, { lod: "lod0" }).catch(function () {
+    models.scene.mountHot(stageBox, currentProd.sku, { lod: "lod0", seamlessSurface: true }).catch(function () {
       models.scene.mountCold(stageBox, currentProd.sku);
     });
   }
