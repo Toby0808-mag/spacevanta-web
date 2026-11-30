@@ -36,3 +36,7 @@ LINK|hcs-pg-bundle|page|{{ROUTE_BUNDLE_MASTER}}|DEFERRED|def-hcs-routes-01|待�
 LINK|hcs-pg-mto|page|{{ROUTE_MTO_MOTHER}}|DEFERRED|def-hcs-routes-01|待全站模版跑完统一绑定路由
 LINK|hcs-pg-shipping|page|{{ROUTE_SHIPPING_POLICY}}|DEFERRED|def-hcs-routes-01|待全站模版跑完统一绑定路由
 LINK|site-routes|page|-|DEFERRED|def-site-routes-01|站内固定路由表待统一开放；未开放前只保留安全占位，不伪造重定向
+LINK|sc-wk-season|worker|market-festival|LINKED|-|读取 enabled/reviewed、E2 三令牌与 {{ORDER_BY}}，受 ?sv_season=off 熔断
+LINK|sc-wk-ship|worker|shipping-intelligence|LINKED|-|读取市场配送与关税摘要，默认 hk
+LINK|sc-wk-catalog|worker|catalog|DEFERRED|def-sc-wk-catalog-01|【已批 AMBER-01】开放前由 Shopline Storefront 原生非食品集合承接
+LINK|sc-pg-routes|page|route.season_collection / route.product_detail|DEFERRED|def-site-routes-01|【已批 AMBER-02】待全站独立页完工后统一绑定

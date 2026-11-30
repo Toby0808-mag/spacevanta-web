@@ -1,0 +1,167 @@
+/**
+ * SpaceVanta Home Seasonal Capsule (L5@v01)
+ * 0px dormant gate on regular days & ?sv_season=off.
+ * Expands ONLY when market-festival returns enabled === true && reviewed === true.
+ * Non-food PC-2 cards (OQ-01=A whole card native <a> to PDP, NO [+] button).
+ * Reuses sv-dna-global-kit (dna.runtime.js) — zero private toast/G-0/aria-live.
+ */
+(function (global) {
+  'use strict';
+
+  var TIMEOUT_MS = 3000;
+
+  function readQueryFlag(key) {
+    var search = (global.location && global.location.search) || '';
+    var hash = (global.location && global.location.hash) || '';
+    var combined = search + '&' + (hash.indexOf('?') >= 0 ? hash.slice(hash.indexOf('?') + 1) : '');
+    var re = new RegExp('(?:^|[?&])' + key + '=([^&#]*)');
+    var m = combined.match(re);
+    return m ? decodeURIComponent(m[1]) : '';
+  }
+
+  function isSeasonKilled() {
+    return (
+      readQueryFlag('sv_season') === 'off' ||
+      document.documentElement.getAttribute('data-sv-season') === 'off'
+    );
+  }
+
+  function resolveMarket() {
+    var sv = global.SpaceVanta || global.SV;
+    var m = (sv && sv.market && typeof sv.market.get === 'function') ? sv.market.get() : null;
+    var code = (m && (m.code || m.key)) ? String(m.code || m.key).toUpperCase() : 'HK';
+    var currency = (m && m.currency) ? String(m.currency).toUpperCase() : 'HKD';
+    return { code: code, currency: currency, lang: 'English' };
+  }
+
+  function initCapsule(root) {
+    if (!root || root.getAttribute('data-sv-sc-init') === 'true') return;
+    root.setAttribute('data-sv-sc-init', 'true');
+
+    var orderChipEl = root.querySelector('[data-sv-slot="order_by"]');
+    var headingEl = root.querySelector('[data-sv-slot="season_headline"]');
+    var shipEl = root.querySelector('[data-sv-slot="season_shipping"]');
+    var marketEl = root.querySelector('[data-sv-slot="season_market"]');
+    var stripEl = root.querySelector('[data-sv-sc-strip]');
+
+    function setState(next) {
+      root.setAttribute('data-sv-state', next);
+      if (next === 'capsule_e2_active') {
+        root.removeAttribute('hidden');
+      } else {
+        root.setAttribute('hidden', '');
+      }
+    }
+
+    function updateMarketMeta() {
+      var ctx = resolveMarket();
+      if (marketEl) {
+        marketEl.textContent = ctx.code + ' · ' + ctx.currency + ' (Stripe HKD settlement)';
+        marketEl.removeAttribute('hidden');
+      }
+    }
+
+    function applyPayload(data) {
+      if (isSeasonKilled()) {
+        setState('capsule_season_off');
+        return;
+      }
+      if (!data || data.enabled !== true || data.reviewed !== true) {
+        setState('capsule_dormant_zero_px');
+        return;
+      }
+      if (data.accent && /^rgb\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*\)$/i.test(data.accent)) {
+        root.style.setProperty('--sv-season-accent', data.accent);
+      }
+      if (headingEl && data.title) {
+        headingEl.textContent = String(data.title);
+      }
+      if (orderChipEl) {
+        if (data.orderBy) {
+          orderChipEl.textContent = 'Order by ' + String(data.orderBy);
+          orderChipEl.removeAttribute('hidden');
+        } else {
+          orderChipEl.textContent = '';
+          orderChipEl.setAttribute('hidden', '');
+        }
+      }
+      if (shipEl) {
+        if (data.shippingSummary) {
+          shipEl.textContent = String(data.shippingSummary);
+          shipEl.removeAttribute('hidden');
+        } else {
+          shipEl.textContent = '';
+          shipEl.setAttribute('hidden', '');
+        }
+      }
+      updateMarketMeta();
+      if (stripEl) {
+        var visibleItems = stripEl.querySelectorAll('.sv-trust-strip__item:not([hidden])');
+        if (visibleItems.length > 0) stripEl.removeAttribute('hidden');
+        else stripEl.setAttribute('hidden', '');
+      }
+      setState('capsule_e2_active');
+    }
+
+    root.svApplySeasonPayload = applyPayload;
+
+    /* ---- Card PDP click telemetry (OQ-01=A) ---- */
+    root.addEventListener('click', function (e) {
+      var link = e.target && e.target.closest ? e.target.closest('.sv-sc-card__link') : null;
+      if (link) {
+        root.setAttribute('data-sv-state', 'capsule_card_pdp_deferred');
+      }
+    });
+
+    if (isSeasonKilled()) {
+      setState('capsule_season_off');
+      return;
+    }
+
+    /* ---- Hydrate silently from market-festival (3s timeout -> 0px) ---- */
+    var sv = global.SpaceVanta || global.SV;
+    if (!sv || !sv.api || typeof sv.api.get !== 'function') {
+      setState('capsule_dormant_zero_px');
+      return;
+    }
+
+    setState('capsule_hydrating_silent');
+    var timedOut = false;
+    var timer = setTimeout(function () {
+      timedOut = true;
+      setState('capsule_timeout_collapsed');
+    }, TIMEOUT_MS);
+
+    var ctx = resolveMarket();
+    sv.api.get('market', 'season', { market: ctx.code.toLowerCase() }, { timeout: TIMEOUT_MS })
+      .then(function (data) {
+        clearTimeout(timer);
+        if (timedOut) return;
+        applyPayload(data);
+      })
+      .catch(function () {
+        clearTimeout(timer);
+        if (!timedOut) setState('capsule_timeout_collapsed');
+      });
+
+    global.addEventListener('hashchange', function () {
+      if (isSeasonKilled()) {
+        setState('capsule_season_off');
+      }
+    });
+  }
+
+  function boot() {
+    var nodes = document.querySelectorAll('[data-sv-module="home-seasonal-capsule"]');
+    for (var i = 0; i < nodes.length; i++) {
+      initCapsule(nodes[i]);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+  document.addEventListener('shopline:section:load', boot);
+})(window);
