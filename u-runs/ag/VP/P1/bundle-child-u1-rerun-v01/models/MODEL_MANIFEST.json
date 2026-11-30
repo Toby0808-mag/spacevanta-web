@@ -1,0 +1,40 @@
+{
+  "_说明": "bundle-child-u1-rerun-v01 VP 沙箱候选（未上传 R2；采用批准后按 sv-model/assets/bundle/ 前缀上传，禁 r2.dev）",
+  "protocol": "docs/protocols/12_模型资产与全局驱动层协议_v1.0.md §1",
+  "models_base": "https://assets.spacevanta.com/",
+  "models": [
+    {
+      "file": "Child_Tray_VP01.glb",
+      "id": "Child_Tray_VP01",
+      "r_tier": "r3",
+      "store": "R2",
+      "key": "sv-model/assets/bundle/_candidates/VP/bundle-child-u1-rerun-v01/Child_Tray_VP01.glb",
+      "sha256": "7111a263628c6d44be7aae0201b8482dec5d83f80d415147ff8246eaef279ff0",
+      "bytes": 131580,
+      "in_repo": true,
+      "status": "VP_CANDIDATE_NOT_UPLOADED"
+    },
+    {
+      "file": "Child_Tray_VP01_lod1.glb",
+      "id": "Child_Tray_VP01_lod1",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/assets/bundle/_candidates/VP/bundle-child-u1-rerun-v01/Child_Tray_VP01_lod1.glb",
+      "sha256": "bf1328cd9dd0b22895cab03db787b9086f529baec3dce4365ae60c90b0325aae",
+      "bytes": 115096,
+      "in_repo": true,
+      "status": "VP_CANDIDATE_NOT_UPLOADED"
+    },
+    {
+      "file": "Child_Tray_VP01_lod2.glb",
+      "id": "Child_Tray_VP01_lod2",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "sv-model/assets/bundle/_candidates/VP/bundle-child-u1-rerun-v01/Child_Tray_VP01_lod2.glb",
+      "sha256": "bf1328cd9dd0b22895cab03db787b9086f529baec3dce4365ae60c90b0325aae",
+      "bytes": 115096,
+      "in_repo": true,
+      "status": "VP_CANDIDATE_NOT_UPLOADED"
+    }
+  ]
+}

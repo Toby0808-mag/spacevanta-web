@@ -1,0 +1,53 @@
+{
+  "summary": {
+    "validator": "gltf-validator 2.0.0-dev.3.10",
+    "files": 3,
+    "errors": 0,
+    "warnings": 0,
+    "pass": true
+  },
+  "results": [
+    {
+      "file": "u-runs/ag/VP/P1/bundle-child-u1-rerun-v01/models/Child_Tray_VP01.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 18,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 12,
+        "drawCalls": 33,
+        "tris": 1896,
+        "generator": "SpaceVanta-VP-bundle-child-u1-rerun-v01"
+      }
+    },
+    {
+      "file": "u-runs/ag/VP/P1/bundle-child-u1-rerun-v01/models/Child_Tray_VP01_lod1.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 18,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 12,
+        "drawCalls": 31,
+        "tris": 1560,
+        "generator": "SpaceVanta-VP-bundle-child-u1-rerun-v01"
+      }
+    },
+    {
+      "file": "u-runs/ag/VP/P1/bundle-child-u1-rerun-v01/models/Child_Tray_VP01_lod2.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 18,
+      "hints": 0,
+      "messages": [],
+      "stats": {
+        "materials": 12,
+        "drawCalls": 31,
+        "tris": 1560,
+        "generator": "SpaceVanta-VP-bundle-child-u1-rerun-v01"
+      }
+    }
+  ]
+}

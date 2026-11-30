@@ -1,0 +1,255 @@
+{
+  "cold_p2": {
+    "cards": [
+      {
+        "file": "SV_CHILD_COLD_P2_01_VP01.webp",
+        "bytes": 3540,
+        "sha256": "e3b1a73f5d34f09b16c9f9298bb98634a5aa21ee3c5e2e33d3ceeed07984d482",
+        "borderAlphaMax": 0,
+        "edgeWhitePixelRatio": 0.0,
+        "opaqueCoverage": 0.787,
+        "webpEncodeDeltaE2000": 0.335
+      },
+      {
+        "file": "SV_CHILD_COLD_P2_02_VP01.webp",
+        "bytes": 3478,
+        "sha256": "318c307b980fba33a131f56d4fe44bfa1f813fdd3f0f3d5fd6b227af0b3373cc",
+        "borderAlphaMax": 0,
+        "edgeWhitePixelRatio": 0.0,
+        "opaqueCoverage": 0.787,
+        "webpEncodeDeltaE2000": 0.259
+      },
+      {
+        "file": "SV_CHILD_COLD_P2_03_VP01.webp",
+        "bytes": 3614,
+        "sha256": "196bf9d0351b96d726017d9b130687edce40705b5e921ccfeff48ffdf1c5c485",
+        "borderAlphaMax": 0,
+        "edgeWhitePixelRatio": 0.0,
+        "opaqueCoverage": 0.787,
+        "webpEncodeDeltaE2000": 0.281
+      },
+      {
+        "file": "SV_CHILD_COLD_P2_04_VP01.webp",
+        "bytes": 4554,
+        "sha256": "8f42c72b80d2af74411dbf779707c8a9915a4a5cf3c62a5bc8086a9e466516a3",
+        "borderAlphaMax": 0,
+        "edgeWhitePixelRatio": 0.0,
+        "opaqueCoverage": 0.787,
+        "webpEncodeDeltaE2000": 0.309
+      },
+      {
+        "file": "SV_CHILD_COLD_P2_05_VP01.webp",
+        "bytes": 3442,
+        "sha256": "d0b98617fe330734c9d720b55e8f9dab89b1a1e256d605249285af984dad85fc",
+        "borderAlphaMax": 0,
+        "edgeWhitePixelRatio": 0.0,
+        "opaqueCoverage": 0.787,
+        "webpEncodeDeltaE2000": 0.329
+      },
+      {
+        "file": "SV_CHILD_COLD_P2_06_VP01.webp",
+        "bytes": 3604,
+        "sha256": "df7021d94ea164720dd2680580e690645fa2e77ad3993c1d35a002b3d398fd35",
+        "borderAlphaMax": 0,
+        "edgeWhitePixelRatio": 0.0,
+        "opaqueCoverage": 0.787,
+        "webpEncodeDeltaE2000": 0.279
+      }
+    ],
+    "deltaE2000_same_source": {
+      "paper_floor_bay2": 0.0,
+      "metal_rim_left": 0.0,
+      "tray_center": 0.0
+    },
+    "maxDeltaE": 0.0,
+    "note": "Rendered offline from Child_Tray_VP01.glb (orthographic 90 deg, lid hidden, bay N populated); consumers stay 0 WebGL."
+  },
+  "palette": {
+    "params": {
+      "tier": "bundle_mto",
+      "alpha": 0.16,
+      "beta": 0.42,
+      "delta": 0.0
+    },
+    "ramp": [
+      {
+        "tier": "mat_metal_recess",
+        "srgb_before": [
+          31,
+          34,
+          42
+        ],
+        "srgb_after": [
+          24,
+          26,
+          33
+        ],
+        "L_before": 13.25,
+        "L_after": 9.34,
+        "rough_before": 0.44,
+        "rough_after": 0.54,
+        "deltaE2000": 2.55
+      },
+      {
+        "tier": "mat_metal_gunmetal",
+        "srgb_before": [
+          49,
+          53,
+          64
+        ],
+        "srgb_after": [
+          49,
+          53,
+          64
+        ],
+        "L_before": 22.19,
+        "L_after": 22.19,
+        "rough_before": 0.43,
+        "rough_after": 0.45,
+        "deltaE2000": 0.0
+      },
+      {
+        "tier": "mat_metal_slate",
+        "srgb_before": [
+          90,
+          96,
+          110
+        ],
+        "srgb_after": [
+          90,
+          97,
+          111
+        ],
+        "L_before": 40.68,
+        "L_after": 41.01,
+        "rough_before": 0.34,
+        "rough_after": 0.37,
+        "deltaE2000": 0.59
+      },
+      {
+        "tier": "mat_metal_steel",
+        "srgb_before": [
+          139,
+          146,
+          158
+        ],
+        "srgb_after": [
+          139,
+          146,
+          158
+        ],
+        "L_before": 60.35,
+        "L_after": 60.35,
+        "rough_before": 0.35,
+        "rough_after": 0.3,
+        "deltaE2000": 0.0
+      },
+      {
+        "tier": "mat_metal_pewter",
+        "srgb_before": [
+          183,
+          188,
+          196
+        ],
+        "srgb_after": [
+          184,
+          189,
+          197
+        ],
+        "L_before": 76.08,
+        "L_after": 76.45,
+        "rough_before": 0.34,
+        "rough_after": 0.25,
+        "deltaE2000": 0.26
+      }
+    ],
+    "L_steps_after": [
+      12.85,
+      18.82,
+      19.34,
+      16.1
+    ],
+    "L_steps_before": [
+      8.94,
+      18.49,
+      19.67,
+      15.73
+    ],
+    "monotonic_L": true,
+    "monotonic_rough": true,
+    "paper": {
+      "wall": {
+        "before": {
+          "rough": 0.88
+        },
+        "after": {
+          "rough": 0.76,
+          "rgb_locked": [
+            0.89627,
+            0.86316,
+            0.80695
+          ]
+        }
+      },
+      "floor": {
+        "before": {
+          "rough": 0.92
+        },
+        "after": {
+          "rough": 0.94,
+          "rgb_locked": [
+            0.96469,
+            0.93011,
+            0.87137
+          ]
+        }
+      },
+      "e0_locked_unchanged": true
+    },
+    "seam_beta": {
+      "before": {
+        "emissive": [
+          0.00676,
+          0.08086,
+          0.55
+        ]
+      },
+      "after": {
+        "emissive": [
+          0.00516,
+          0.06175,
+          0.42
+        ],
+        "beta": 0.42
+      }
+    },
+    "contrast_seam_aura_over_gunmetal": 11.72,
+    "contrast_aa_req": 11.72,
+    "contrast_seam_aura_over_recess": 16.61,
+    "pewter_vs_DBD9DA_deltaE": 8.3
+  },
+  "warm_cool": {
+    "method": "luminance-weighted warm(r>b) / cool(b>r) pixels",
+    "staged_frame_tray_view": {
+      "D8": 5.152,
+      "VP01": 5.2
+    },
+    "staged_frame_bay_grid": {
+      "D8": 3.398,
+      "VP01": 3.681
+    },
+    "req": ">=1.60",
+    "pass_staged": true,
+    "object_only_VP01": 0.753,
+    "object_only_D8": 0.746,
+    "cool_pixel_share_VP01": 0.66,
+    "cool_pixel_share_D8": 0.67
+  },
+  "metalRampGuard": {
+    "DBD9DA_pixels": 5665,
+    "E5FFFF_pixels": 0,
+    "adjacent_within_2px": 0,
+    "pass_": true,
+    "note": "No CSS gradient introduced by this VP; GLB pewter tier sits deltaE>8.3 away from #DBD9DA."
+  }
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>VP bundle-child-u1-rerun-v01 render</title>
+<script type="importmap">{"imports":{"three":"/web/public/sv-vendor/three/build/three.module.js","three/addons/":"/web/public/sv-vendor/three/examples/jsm/"}}</script>
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { getCameraPreset, HOTSPOT_GROUPS } from '/web/public/sv-bundle/motherRig.js';
+import * as P1 from '/u-runs/ag/VP/P1/bundle-child-u1-rerun-v01/p1/hotspot_p1.js';
+const W = +(new URLSearchParams(location.search).get('w') || 800), H = +(new URLSearchParams(location.search).get('h') || 600);
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, alpha: true });
+renderer.setPixelRatio(window.devicePixelRatio); renderer.setSize(W, H);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.14;
+const gl = renderer.getContext(); const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+window.__gpu = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+const paper = new THREE.Color('rgb(251,247,240)');
+const scene = new THREE.Scene(); scene.background = paper;
+const pmrem = new THREE.PMREMGenerator(renderer); const env = new THREE.Scene(); env.background = paper;
+for (const [s, c, p, rx, la] of [[[4, 4], 'rgb(255,250,240)', [0, 1.8, 0], Math.PI / 2, null], [[3.2, 2.4], 'rgb(255,245,230)', [1.8, 0.85, 1.4], null, [0, 0.03, 0]], [[3.0, 2.2], 'rgb(252,244,232)', [-1.7, 0.75, 1.2], null, [0, 0.03, 0]], [[3.4, 2.0], 'rgb(245,247,250)', [0, 1.1, -1.8], null, [0, 0.03, 0]], [[5, 5], 'rgb(251,247,240)', [0, -1.1, 0], -Math.PI / 2, null]]) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(...s), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide })); m.position.set(...p); if (rx != null) m.rotation.x = rx; if (la) m.lookAt(...la); env.add(m);
+}
+scene.environment = pmrem.fromScene(env, 0.035).texture; scene.environmentIntensity = 0.96; pmrem.dispose();
+scene.add(new THREE.HemisphereLight('rgb(255,251,243)', 'rgb(243,239,232)', 0.82));
+const key = new THREE.DirectionalLight('rgb(255,247,234)', 1.28); key.position.set(0.42, 0.68, 0.38); key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
+Object.assign(key.shadow.camera, { left: -0.32, right: 0.32, top: 0.32, bottom: -0.32 }); key.shadow.bias = -0.0004; scene.add(key);
+const fill = new THREE.DirectionalLight('rgb(251,247,240)', 0.62); fill.position.set(-0.38, 0.36, 0.24); scene.add(fill);
+const rim = new THREE.DirectionalLight('rgb(244,247,252)', 0.54); rim.position.set(-0.12, 0.48, -0.44); scene.add(rim);
+const floor = new THREE.Mesh(new THREE.CircleGeometry(0.46, 56), new THREE.MeshStandardMaterial({ color: paper, metalness: 0, roughness: 0.94 }));
+floor.rotation.x = -Math.PI / 2; floor.position.y = -0.0002; floor.receiveShadow = true; scene.add(floor);
+const cam = new THREE.PerspectiveCamera(34, W / H, 0.005, 12);
+const ortho = new THREE.OrthographicCamera(-0.16, 0.16, 0.12, -0.12, 0.01, 2);
+let root = null; const loader = new GLTFLoader();
+window.load = (url) => new Promise((res, rej) => loader.load(url, (g) => {
+  if (root) { scene.remove(root); root.traverse((o) => { if (o.isMesh) o.geometry.dispose(); }); }
+  root = g.scene; root.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); scene.add(root);
+  let tris = 0; const mats = new Set(); let meshes = 0; root.traverse((o) => { if (o.isMesh) { meshes++; mats.add(o.material.name); tris += o.geometry.index.count / 3; } });
+  res({ tris, materials: mats.size, meshes, matNames: [...mats] });
+}, undefined, (e) => rej(String(e))));
+function setLid(deg) { const h = root.getObjectByName('lid_hinge'); if (h) h.rotation.x = THREE.MathUtils.degToRad(-deg); }
+const CUSTOM = {
+  chamfer_waist: { position: [0.20, 0.07, 0.19], target: [0.12, 0.02, 0.09], fov: 26 },
+  sv_fold: { position: [0.03, 0.30, 0.12], target: [0.0, 0.25, -0.04], fov: 22 },
+};
+window.view = ({ preset, lid = 72, mobile = false, transparent = false, top = false, focusBay = null, hideLid = false }) => {
+  setLid(lid); scene.background = transparent ? null : paper; floor.visible = !transparent;
+  const lp = root.getObjectByName('lidPivot'); if (lp) lp.visible = !hideLid;
+  if (focusBay) for (let i = 1; i <= 6; i++) { const m = root.getObjectByName(`bay_${i}_item_mount`); if (m) m.visible = (`bay_${i}` === focusBay); }
+  else for (let i = 1; i <= 6; i++) { const m = root.getObjectByName(`bay_${i}_item_mount`); if (m) m.visible = true; }
+  let camera = cam;
+  if (top) { ortho.position.set(0, 1, 0.0001); ortho.lookAt(0, 0, 0); ortho.updateProjectionMatrix(); camera = ortho; }
+  else {
+    let p = CUSTOM[preset];
+    if (preset === 'sv_fold') { // look straight at the lid top when open (SV crest on lid)
+      root.updateWorldMatrix(true, true); const sv = root.getObjectByName('svLogoGroup'); const c = new THREE.Vector3(); sv.getWorldPosition(c);
+      const nrm = new THREE.Vector3(0, 1, 0).applyQuaternion(sv.getWorldQuaternion(new THREE.Quaternion()));
+      p = { position: c.clone().addScaledVector(nrm, 0.16).add(new THREE.Vector3(0.03, 0.02, 0.0)).toArray(), target: c.toArray(), fov: 30 };
+    }
+    p = p || getCameraPreset(preset, mobile);
+    cam.fov = p.fov; cam.aspect = W / H; cam.position.set(...p.position); cam.lookAt(...p.target); cam.updateProjectionMatrix();
+  }
+  renderer.render(scene, camera); window.__cam = camera; return renderer.info.render.calls;
+};
+// P1 checks against the real rig + real model
+window.p1check = ({ mobile }) => {
+  const res = { mobile, hotspotIds: HOTSPOT_GROUPS.map((g) => g.id), bays: [] };
+  const auto0 = P1.lidForHotspot('HS_BAY_GRID', 0), auto12 = P1.lidForHotspot('HS_BAY_GRID', 12), crest = P1.lidForHotspot('HS_SV_CREST', 0);
+  res.autoOpen = { from0: auto0, from12: auto12, crest };
+  window.view({ preset: 'bay_grid', lid: auto0.targetDeg, mobile });
+  const boxes = P1.bayHitBoxes(THREE, root); const rc = new THREE.Raycaster();
+  for (const b of boxes) {
+    const s = P1.screenSizePx(THREE, b.box, cam, W, H);
+    rc.setFromCamera(new THREE.Vector2(s.cx / W * 2 - 1, -(s.cy / H * 2 - 1)), cam);
+    res.bays.push({ id: b.id, wPx: +s.w.toFixed(1), hPx: +s.h.toFixed(1), hit: P1.pickBay(THREE, boxes, rc.ray), ge44: s.w >= 44 && s.h >= 44 });
+  }
+  let cur = 'bay_1'; const seq = ['ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowDown', 'ArrowLeft', 'End', 'Home']; const path = [];
+  for (const k of seq) { cur = P1.nextBay(cur, k); path.push(cur); }
+  res.keyboardPath = path;
+  res.pass = res.hotspotIds.join() === P1.P1_TUNING.groups.join() && auto0.targetDeg === 72 && auto12.targetDeg === 72 && !crest.autoOpen &&
+    res.bays.length === 6 && res.bays.every((b) => b.ge44 && b.hit === b.id) && path.join() === 'bay_2,bay_3,bay_1,bay_4,bay_6,bay_6,bay_1';
+  return res;
+};
+window.__ready = true;
+</script></body></html>

@@ -1,0 +1,383 @@
+{
+  "env": {
+    "dpr1": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "dpr": 1,
+      "pageErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    "dpr2": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "dpr": 2,
+      "pageErrors": []
+    },
+    "dpr3": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "dpr": 3,
+      "pageErrors": []
+    }
+  },
+  "stats": {
+    "D8": {
+      "tris": 1560,
+      "materials": 12,
+      "meshes": 27,
+      "matNames": [
+        "mat_mproto_natural_matte",
+        "mat_mproto_satin_accent",
+        "mat_sv_specular_silver",
+        "mat_metal_slate",
+        "mat_metal_gunmetal",
+        "mat_metal_recess",
+        "mat_e2_seam_blue",
+        "mat_e0_seam_aura_locked",
+        "mat_metal_steel",
+        "mat_paper_warm_wall",
+        "mat_paper_warm_floor",
+        "mat_metal_pewter"
+      ]
+    },
+    "VP01": {
+      "tris": 1896,
+      "materials": 12,
+      "meshes": 33,
+      "matNames": [
+        "mat_mproto_natural_matte",
+        "mat_mproto_satin_accent",
+        "mat_sv_specular_silver",
+        "mat_metal_slate",
+        "mat_metal_gunmetal",
+        "mat_metal_recess",
+        "mat_e2_seam_blue",
+        "mat_e0_seam_aura_locked",
+        "mat_metal_pewter",
+        "mat_metal_steel",
+        "mat_paper_warm_wall",
+        "mat_paper_warm_floor"
+      ]
+    }
+  },
+  "shots": [
+    {
+      "model": "D8",
+      "view": "tray_view_open72",
+      "dpr": 1,
+      "file": "D8_tray_view_open72_100pct.png",
+      "drawCalls": 55
+    },
+    {
+      "model": "D8",
+      "view": "bay_grid_open72",
+      "dpr": 1,
+      "file": "D8_bay_grid_open72_100pct.png",
+      "drawCalls": 54
+    },
+    {
+      "model": "D8",
+      "view": "sv_fold_open72",
+      "dpr": 1,
+      "file": "D8_sv_fold_open72_100pct.png",
+      "drawCalls": 54
+    },
+    {
+      "model": "D8",
+      "view": "chamfer_waist_closeup",
+      "dpr": 1,
+      "file": "D8_chamfer_waist_closeup_100pct.png",
+      "drawCalls": 53
+    },
+    {
+      "model": "VP01",
+      "view": "tray_view_open72",
+      "dpr": 1,
+      "file": "VP01_tray_view_open72_100pct.png",
+      "drawCalls": 67
+    },
+    {
+      "model": "VP01",
+      "view": "bay_grid_open72",
+      "dpr": 1,
+      "file": "VP01_bay_grid_open72_100pct.png",
+      "drawCalls": 66
+    },
+    {
+      "model": "VP01",
+      "view": "sv_fold_open72",
+      "dpr": 1,
+      "file": "VP01_sv_fold_open72_100pct.png",
+      "drawCalls": 66
+    },
+    {
+      "model": "VP01",
+      "view": "chamfer_waist_closeup",
+      "dpr": 1,
+      "file": "VP01_chamfer_waist_closeup_100pct.png",
+      "drawCalls": 65
+    },
+    {
+      "model": "D8",
+      "view": "tray_view_open72",
+      "dpr": 2,
+      "file": "D8_tray_view_open72_200pct.png",
+      "drawCalls": 55
+    },
+    {
+      "model": "D8",
+      "view": "bay_grid_open72",
+      "dpr": 2,
+      "file": "D8_bay_grid_open72_200pct.png",
+      "drawCalls": 54
+    },
+    {
+      "model": "D8",
+      "view": "sv_fold_open72",
+      "dpr": 2,
+      "file": "D8_sv_fold_open72_200pct.png",
+      "drawCalls": 54
+    },
+    {
+      "model": "D8",
+      "view": "chamfer_waist_closeup",
+      "dpr": 2,
+      "file": "D8_chamfer_waist_closeup_200pct.png",
+      "drawCalls": 53
+    },
+    {
+      "model": "VP01",
+      "view": "tray_view_open72",
+      "dpr": 2,
+      "file": "VP01_tray_view_open72_200pct.png",
+      "drawCalls": 67
+    },
+    {
+      "model": "VP01",
+      "view": "bay_grid_open72",
+      "dpr": 2,
+      "file": "VP01_bay_grid_open72_200pct.png",
+      "drawCalls": 66
+    },
+    {
+      "model": "VP01",
+      "view": "sv_fold_open72",
+      "dpr": 2,
+      "file": "VP01_sv_fold_open72_200pct.png",
+      "drawCalls": 66
+    },
+    {
+      "model": "VP01",
+      "view": "chamfer_waist_closeup",
+      "dpr": 2,
+      "file": "VP01_chamfer_waist_closeup_200pct.png",
+      "drawCalls": 65
+    },
+    {
+      "model": "D8",
+      "view": "tray_view_open72",
+      "dpr": 3,
+      "file": "D8_tray_view_open72_300pct.png",
+      "drawCalls": 55
+    },
+    {
+      "model": "D8",
+      "view": "bay_grid_open72",
+      "dpr": 3,
+      "file": "D8_bay_grid_open72_300pct.png",
+      "drawCalls": 54
+    },
+    {
+      "model": "D8",
+      "view": "sv_fold_open72",
+      "dpr": 3,
+      "file": "D8_sv_fold_open72_300pct.png",
+      "drawCalls": 54
+    },
+    {
+      "model": "D8",
+      "view": "chamfer_waist_closeup",
+      "dpr": 3,
+      "file": "D8_chamfer_waist_closeup_300pct.png",
+      "drawCalls": 53
+    },
+    {
+      "model": "VP01",
+      "view": "tray_view_open72",
+      "dpr": 3,
+      "file": "VP01_tray_view_open72_300pct.png",
+      "drawCalls": 67
+    },
+    {
+      "model": "VP01",
+      "view": "bay_grid_open72",
+      "dpr": 3,
+      "file": "VP01_bay_grid_open72_300pct.png",
+      "drawCalls": 66
+    },
+    {
+      "model": "VP01",
+      "view": "sv_fold_open72",
+      "dpr": 3,
+      "file": "VP01_sv_fold_open72_300pct.png",
+      "drawCalls": 66
+    },
+    {
+      "model": "VP01",
+      "view": "chamfer_waist_closeup",
+      "dpr": 3,
+      "file": "VP01_chamfer_waist_closeup_300pct.png",
+      "drawCalls": 65
+    }
+  ],
+  "p1": [
+    {
+      "mobile": false,
+      "hotspotIds": [
+        "HS_BAY_GRID",
+        "HS_SV_CREST"
+      ],
+      "bays": [
+        {
+          "id": "bay_1",
+          "wPx": 273,
+          "hPx": 225.5,
+          "hit": "bay_1",
+          "ge44": true
+        },
+        {
+          "id": "bay_2",
+          "wPx": 289.9,
+          "hPx": 253.6,
+          "hit": "bay_2",
+          "ge44": true
+        },
+        {
+          "id": "bay_3",
+          "wPx": 314.4,
+          "hPx": 288.5,
+          "hit": "bay_3",
+          "ge44": true
+        },
+        {
+          "id": "bay_4",
+          "wPx": 312.7,
+          "hPx": 267,
+          "hit": "bay_4",
+          "ge44": true
+        },
+        {
+          "id": "bay_5",
+          "wPx": 331.4,
+          "hPx": 305.2,
+          "hit": "bay_5",
+          "ge44": true
+        },
+        {
+          "id": "bay_6",
+          "wPx": 356.6,
+          "hPx": 353.9,
+          "hit": "bay_6",
+          "ge44": true
+        }
+      ],
+      "autoOpen": {
+        "from0": {
+          "targetDeg": 72,
+          "autoOpen": true
+        },
+        "from12": {
+          "targetDeg": 72,
+          "autoOpen": true
+        },
+        "crest": {
+          "targetDeg": 0,
+          "autoOpen": false
+        }
+      },
+      "keyboardPath": [
+        "bay_2",
+        "bay_3",
+        "bay_1",
+        "bay_4",
+        "bay_6",
+        "bay_6",
+        "bay_1"
+      ],
+      "pass": true
+    },
+    {
+      "mobile": true,
+      "hotspotIds": [
+        "HS_BAY_GRID",
+        "HS_SV_CREST"
+      ],
+      "bays": [
+        {
+          "id": "bay_1",
+          "wPx": 285.9,
+          "hPx": 234.4,
+          "hit": "bay_1",
+          "ge44": true
+        },
+        {
+          "id": "bay_2",
+          "wPx": 302.9,
+          "hPx": 261.6,
+          "hit": "bay_2",
+          "ge44": true
+        },
+        {
+          "id": "bay_3",
+          "wPx": 326.8,
+          "hPx": 294.7,
+          "hit": "bay_3",
+          "ge44": true
+        },
+        {
+          "id": "bay_4",
+          "wPx": 321.7,
+          "hPx": 272.5,
+          "hit": "bay_4",
+          "ge44": true
+        },
+        {
+          "id": "bay_5",
+          "wPx": 340.3,
+          "hPx": 308.1,
+          "hit": "bay_5",
+          "ge44": true
+        },
+        {
+          "id": "bay_6",
+          "wPx": 364.6,
+          "hPx": 352.5,
+          "hit": "bay_6",
+          "ge44": true
+        }
+      ],
+      "autoOpen": {
+        "from0": {
+          "targetDeg": 72,
+          "autoOpen": true
+        },
+        "from12": {
+          "targetDeg": 72,
+          "autoOpen": true
+        },
+        "crest": {
+          "targetDeg": 0,
+          "autoOpen": false
+        }
+      },
+      "keyboardPath": [
+        "bay_2",
+        "bay_3",
+        "bay_1",
+        "bay_4",
+        "bay_6",
+        "bay_6",
+        "bay_1"
+      ],
+      "pass": true
+    }
+  ]
+}

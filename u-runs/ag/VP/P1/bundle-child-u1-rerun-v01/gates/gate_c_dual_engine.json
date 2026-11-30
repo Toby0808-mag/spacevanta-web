@@ -1,0 +1,207 @@
+{
+  "environment": {
+    "three_GLTFLoader_r187": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "versions": {
+        "three": "r187 vendor"
+      },
+      "pageErrors": []
+    },
+    "r3f_useGLTF": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "versions": {
+        "react": "18.3.1",
+        "three": "181"
+      },
+      "pageErrors": []
+    }
+  },
+  "engines": {
+    "three_GLTFLoader_r187": {
+      "models_loaded": 4,
+      "models_total": 4,
+      "degrade_all_fallback_no_whitescreen": true,
+      "rows": [
+        {
+          "file": "/assets/3d/ecosystem/ag/Bundle_MOTHER/Bundle_MOTHER.glb",
+          "ok": true,
+          "loadMs": 13.6,
+          "firstFrameMs": 19.2,
+          "fps": 60.8,
+          "drawCalls": 0,
+          "tris": 0,
+          "meshes": 0,
+          "materials": 0,
+          "posterShown": false,
+          "whiteScreen": false
+        },
+        {
+          "file": "/u-runs/ag/VP/P1/bundle-child-u1-rerun-v01/models/Child_Tray_VP01.glb",
+          "ok": true,
+          "loadMs": 25.2,
+          "firstFrameMs": 103.2,
+          "fps": 7.1,
+          "drawCalls": 33,
+          "tris": 1896,
+          "meshes": 33,
+          "materials": 12,
+          "posterShown": false,
+          "whiteScreen": false
+        },
+        {
+          "file": "/u-runs/ag/VP/P1/bundle-child-u1-rerun-v01/models/Child_Tray_VP01_lod1.glb",
+          "ok": true,
+          "loadMs": 15.7,
+          "firstFrameMs": 62.4,
+          "fps": 8.1,
+          "drawCalls": 31,
+          "tris": 1560,
+          "meshes": 31,
+          "materials": 12,
+          "posterShown": false,
+          "whiteScreen": false
+        },
+        {
+          "file": "/u-runs/ag/VP/P1/bundle-child-u1-rerun-v01/models/Child_Tray_VP01_lod2.glb",
+          "ok": true,
+          "loadMs": 16.1,
+          "firstFrameMs": 44.8,
+          "fps": 8.1,
+          "drawCalls": 31,
+          "tris": 1560,
+          "meshes": 31,
+          "materials": 12,
+          "posterShown": false,
+          "whiteScreen": false
+        },
+        {
+          "file": "/__404_missing.glb",
+          "ok": false,
+          "reason": "load_error",
+          "detail": "fetch for \"http://127.0.0.1:38707/__404_missing.glb\" responded with 404: Not Found",
+          "loadMs": 5.1,
+          "posterShown": true,
+          "whiteScreen": false
+        },
+        {
+          "file": "/__corrupt.glb",
+          "ok": false,
+          "reason": "load_error",
+          "detail": "Offset is outside the bounds of the DataView",
+          "loadMs": 4.6,
+          "posterShown": true,
+          "whiteScreen": false
+        },
+        {
+          "file": "/__503.glb",
+          "ok": false,
+          "reason": "load_error",
+          "detail": "fetch for \"http://127.0.0.1:38707/__503.glb\" responded with 503: Service Unavailable",
+          "loadMs": 3.8,
+          "posterShown": true,
+          "whiteScreen": false
+        },
+        {
+          "file": "/__slow.glb",
+          "ok": false,
+          "reason": "timeout_3000ms",
+          "posterShown": true,
+          "whiteScreen": false
+        }
+      ]
+    },
+    "r3f_useGLTF": {
+      "models_loaded": 4,
+      "models_total": 4,
+      "degrade_all_fallback_no_whitescreen": true,
+      "rows": [
+        {
+          "file": "/assets/3d/ecosystem/ag/Bundle_MOTHER/Bundle_MOTHER.glb",
+          "ok": true,
+          "loadMs": 182.2,
+          "fps": 60.8,
+          "drawCalls": 0,
+          "tris": 0,
+          "meshes": 0,
+          "materials": 0,
+          "posterShown": false,
+          "whiteScreen": false
+        },
+        {
+          "file": "/u-runs/ag/VP/P1/bundle-child-u1-rerun-v01/models/Child_Tray_VP01.glb",
+          "ok": true,
+          "loadMs": 140,
+          "fps": 28,
+          "drawCalls": 33,
+          "tris": 1896,
+          "meshes": 33,
+          "materials": 12,
+          "posterShown": false,
+          "whiteScreen": false
+        },
+        {
+          "file": "/u-runs/ag/VP/P1/bundle-child-u1-rerun-v01/models/Child_Tray_VP01_lod1.glb",
+          "ok": true,
+          "loadMs": 123.3,
+          "fps": 31.6,
+          "drawCalls": 31,
+          "tris": 1560,
+          "meshes": 31,
+          "materials": 12,
+          "posterShown": false,
+          "whiteScreen": false
+        },
+        {
+          "file": "/u-runs/ag/VP/P1/bundle-child-u1-rerun-v01/models/Child_Tray_VP01_lod2.glb",
+          "ok": true,
+          "loadMs": 117.1,
+          "fps": 32,
+          "drawCalls": 31,
+          "tris": 1560,
+          "meshes": 31,
+          "materials": 12,
+          "posterShown": false,
+          "whiteScreen": false
+        },
+        {
+          "file": "/__404_missing.glb",
+          "ok": false,
+          "reason": "load_error",
+          "detail": "Could not load /__404_missing.glb: fetch for \"http://127.0.0.1:38707/__404_missing.glb\" responded with 404: Not Found",
+          "loadMs": 140.3,
+          "posterShown": true,
+          "whiteScreen": false
+        },
+        {
+          "file": "/__corrupt.glb",
+          "ok": false,
+          "reason": "load_error",
+          "detail": "Could not load /__corrupt.glb: Offset is outside the bounds of the DataView",
+          "loadMs": 126.6,
+          "posterShown": true,
+          "whiteScreen": false
+        },
+        {
+          "file": "/__503.glb",
+          "ok": false,
+          "reason": "load_error",
+          "detail": "Could not load /__503.glb: fetch for \"http://127.0.0.1:38707/__503.glb\" responded with 503: Service Unavailable",
+          "loadMs": 112,
+          "posterShown": true,
+          "whiteScreen": false
+        },
+        {
+          "file": "/__slow.glb",
+          "ok": false,
+          "reason": "timeout_3000ms",
+          "posterShown": true,
+          "whiteScreen": false
+        }
+      ]
+    }
+  },
+  "summary": {
+    "pass": true,
+    "note": "Headless Chrome + SwiftShader software rasterizer (no physical GPU in cloud VM). FPS here is a software-render lower bound, not a device benchmark."
+  }
+}

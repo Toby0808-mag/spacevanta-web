@@ -1,0 +1,436 @@
+{
+  "lod0": {
+    "sculpt": [
+      {
+        "node": "sculpt_chamfer45_tray",
+        "parent": "Child_Tray",
+        "material": "mat_metal_pewter",
+        "strips": 4,
+        "triangles": 48,
+        "bbox_min": [
+          -0.14061,
+          0.03381,
+          -0.10581
+        ],
+        "bbox_max": [
+          0.14061,
+          0.03621,
+          0.10581
+        ]
+      },
+      {
+        "node": "sculpt_chamfer45_lid",
+        "parent": "lidPivot",
+        "material": "mat_metal_pewter",
+        "strips": 4,
+        "triangles": 48,
+        "bbox_min": [
+          -0.14021,
+          0.00401,
+          -0.00021
+        ],
+        "bbox_max": [
+          0.14021,
+          0.00641,
+          0.21021
+        ]
+      },
+      {
+        "node": "sculpt_waist_seam_groove",
+        "parent": "Child_Tray",
+        "material": "mat_metal_recess",
+        "strips": 4,
+        "triangles": 48,
+        "bbox_min": [
+          -0.1409,
+          0.0172,
+          -0.1061
+        ],
+        "bbox_max": [
+          0.1409,
+          0.0188,
+          0.1061
+        ]
+      },
+      {
+        "node": "sculpt_waist_seam_aura",
+        "parent": "Child_Tray",
+        "material": "mat_e0_seam_aura_locked",
+        "strips": 4,
+        "triangles": 48,
+        "bbox_min": [
+          -0.1412,
+          0.01785,
+          -0.1064
+        ],
+        "bbox_max": [
+          0.1412,
+          0.01815,
+          0.1064
+        ]
+      },
+      {
+        "node": "sculpt_sv_fold_rim_layer",
+        "parent": "svLogoGroup",
+        "material": "mat_metal_recess",
+        "strips": 4,
+        "triangles": 48,
+        "bbox_min": [
+          -0.039,
+          0.0,
+          -0.036
+        ],
+        "bbox_max": [
+          0.039,
+          0.0008,
+          0.036
+        ]
+      },
+      {
+        "node": "sculpt_sv_fold_ridge_layer",
+        "parent": "svLogoGroup",
+        "material": "mat_metal_pewter",
+        "strips": 8,
+        "triangles": 96,
+        "bbox_min": [
+          -0.02525,
+          0.004,
+          -0.01875
+        ],
+        "bbox_max": [
+          0.01878,
+          0.0045,
+          0.02516
+        ]
+      }
+    ],
+    "materials": 12
+  },
+  "lod1": {
+    "sculpt": [
+      {
+        "node": "sculpt_chamfer45_tray",
+        "parent": "Child_Tray",
+        "material": "mat_metal_pewter",
+        "strips": 4,
+        "triangles": 48,
+        "bbox_min": [
+          -0.14061,
+          0.03381,
+          -0.10581
+        ],
+        "bbox_max": [
+          0.14061,
+          0.03621,
+          0.10581
+        ]
+      },
+      {
+        "node": "sculpt_chamfer45_lid",
+        "parent": "lidPivot",
+        "material": "mat_metal_pewter",
+        "strips": 4,
+        "triangles": 48,
+        "bbox_min": [
+          -0.14021,
+          0.00401,
+          -0.00021
+        ],
+        "bbox_max": [
+          0.14021,
+          0.00641,
+          0.21021
+        ]
+      },
+      {
+        "node": "sculpt_waist_seam_groove",
+        "parent": "Child_Tray",
+        "material": "mat_metal_recess",
+        "strips": 4,
+        "triangles": 48,
+        "bbox_min": [
+          -0.1409,
+          0.0172,
+          -0.1061
+        ],
+        "bbox_max": [
+          0.1409,
+          0.0188,
+          0.1061
+        ]
+      },
+      {
+        "node": "sculpt_waist_seam_aura",
+        "parent": "Child_Tray",
+        "material": "mat_e0_seam_aura_locked",
+        "strips": 4,
+        "triangles": 48,
+        "bbox_min": [
+          -0.1412,
+          0.01785,
+          -0.1064
+        ],
+        "bbox_max": [
+          0.1412,
+          0.01815,
+          0.1064
+        ]
+      }
+    ],
+    "materials": 12
+  },
+  "lod2": {
+    "sculpt": [
+      {
+        "node": "sculpt_chamfer45_tray",
+        "parent": "Child_Tray",
+        "material": "mat_metal_pewter",
+        "strips": 4,
+        "triangles": 48,
+        "bbox_min": [
+          -0.14061,
+          0.03381,
+          -0.10581
+        ],
+        "bbox_max": [
+          0.14061,
+          0.03621,
+          0.10581
+        ]
+      },
+      {
+        "node": "sculpt_chamfer45_lid",
+        "parent": "lidPivot",
+        "material": "mat_metal_pewter",
+        "strips": 4,
+        "triangles": 48,
+        "bbox_min": [
+          -0.14021,
+          0.00401,
+          -0.00021
+        ],
+        "bbox_max": [
+          0.14021,
+          0.00641,
+          0.21021
+        ]
+      },
+      {
+        "node": "sculpt_waist_seam_groove",
+        "parent": "Child_Tray",
+        "material": "mat_metal_recess",
+        "strips": 4,
+        "triangles": 48,
+        "bbox_min": [
+          -0.1409,
+          0.0172,
+          -0.1061
+        ],
+        "bbox_max": [
+          0.1409,
+          0.0188,
+          0.1061
+        ]
+      },
+      {
+        "node": "sculpt_waist_seam_aura",
+        "parent": "Child_Tray",
+        "material": "mat_e0_seam_aura_locked",
+        "strips": 4,
+        "triangles": 48,
+        "bbox_min": [
+          -0.1412,
+          0.01785,
+          -0.1064
+        ],
+        "bbox_max": [
+          0.1412,
+          0.01815,
+          0.1064
+        ]
+      }
+    ],
+    "materials": 12
+  },
+  "palette": {
+    "mat_metal_recess": {
+      "before": {
+        "rgb": [
+          0.0137,
+          0.016,
+          0.02315
+        ],
+        "rough": 0.44,
+        "metal": 0.5
+      },
+      "after": {
+        "rgb": [
+          0.00898,
+          0.01048,
+          0.01517
+        ],
+        "rough": 0.54,
+        "metal": 0.5,
+        "Y": 0.0105,
+        "srgb": [
+          24,
+          26,
+          33
+        ]
+      }
+    },
+    "mat_metal_gunmetal": {
+      "before": {
+        "rgb": [
+          0.03071,
+          0.0356,
+          0.05127
+        ],
+        "rough": 0.43,
+        "metal": 0.52
+      },
+      "after": {
+        "rgb": [
+          0.03029,
+          0.03511,
+          0.05056
+        ],
+        "rough": 0.45,
+        "metal": 0.54,
+        "Y": 0.0352,
+        "srgb": [
+          49,
+          53,
+          64
+        ]
+      }
+    },
+    "mat_metal_slate": {
+      "before": {
+        "rgb": [
+          0.10224,
+          0.11697,
+          0.15593
+        ],
+        "rough": 0.34,
+        "metal": 0.6
+      },
+      "after": {
+        "rgb": [
+          0.10342,
+          0.11832,
+          0.15773
+        ],
+        "rough": 0.37,
+        "metal": 0.6,
+        "Y": 0.118,
+        "srgb": [
+          90,
+          97,
+          111
+        ]
+      }
+    },
+    "mat_metal_steel": {
+      "before": {
+        "rgb": [
+          0.25818,
+          0.28744,
+          0.34191
+        ],
+        "rough": 0.35,
+        "metal": 0.64
+      },
+      "after": {
+        "rgb": [
+          0.25804,
+          0.28729,
+          0.34173
+        ],
+        "rough": 0.3,
+        "metal": 0.64,
+        "Y": 0.285,
+        "srgb": [
+          139,
+          146,
+          158
+        ]
+      }
+    },
+    "mat_metal_pewter": {
+      "before": {
+        "rgb": [
+          0.47353,
+          0.50289,
+          0.55201
+        ],
+        "rough": 0.34,
+        "metal": 0.65
+      },
+      "after": {
+        "rgb": [
+          0.47808,
+          0.50772,
+          0.55731
+        ],
+        "rough": 0.25,
+        "metal": 0.66,
+        "Y": 0.505,
+        "srgb": [
+          184,
+          189,
+          197
+        ]
+      }
+    },
+    "mat_paper_warm_wall": {
+      "before": {
+        "rough": 0.88
+      },
+      "after": {
+        "rough": 0.76,
+        "rgb_locked": [
+          0.89627,
+          0.86316,
+          0.80695
+        ]
+      }
+    },
+    "mat_paper_warm_floor": {
+      "before": {
+        "rough": 0.92
+      },
+      "after": {
+        "rough": 0.94,
+        "rgb_locked": [
+          0.96469,
+          0.93011,
+          0.87137
+        ]
+      }
+    },
+    "mat_e2_seam_blue": {
+      "before": {
+        "emissive": [
+          0.00676,
+          0.08086,
+          0.55
+        ]
+      },
+      "after": {
+        "emissive": [
+          0.00516,
+          0.06175,
+          0.42
+        ],
+        "beta": 0.42
+      }
+    }
+  },
+  "params": {
+    "tier": "bundle_mto",
+    "alpha": 0.16,
+    "beta": 0.42,
+    "delta": 0.0
+  }
+}
