@@ -1,0 +1,419 @@
+{
+  "summary": {
+    "validator": "gltf-validator 2.0.0-dev.3.10",
+    "files": 13,
+    "errors": 0,
+    "warnings": 0,
+    "pass": true
+  },
+  "results": [
+    {
+      "file": "u-runs/ag/VP/P1/mto-child-p1-clipping-and-detail-v01/_trial/models/SV_MOTHER_MTO_v01.glb",
+      "validatorVersion": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 6,
+      "hints": 0,
+      "info": {
+        "version": "2.0",
+        "generator": "SpaceVanta-Antigravity-MTO-U1-R1",
+        "animationCount": 0,
+        "materialCount": 0,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": false,
+        "hasDefaultScene": true,
+        "drawCallCount": 0,
+        "totalVertexCount": 0,
+        "totalTriangleCount": 0,
+        "maxUVs": 0,
+        "maxInfluences": 0,
+        "maxAttributes": 0
+      }
+    },
+    {
+      "file": "u-runs/ag/VP/P1/mto-child-p1-clipping-and-detail-v01/_trial/models/SV_MP_MTO_BLOCK_P1_v01.glb",
+      "validatorVersion": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 4,
+      "hints": 0,
+      "info": {
+        "version": "2.0",
+        "generator": "SpaceVanta-MTO-P1-ZeroClip",
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 18168
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 4,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": false,
+        "hasDefaultScene": true,
+        "drawCallCount": 8,
+        "totalVertexCount": 622,
+        "totalTriangleCount": 540,
+        "maxUVs": 0,
+        "maxInfluences": 0,
+        "maxAttributes": 2
+      }
+    },
+    {
+      "file": "u-runs/ag/VP/P1/mto-child-p1-clipping-and-detail-v01/_trial/models/SV_MP_MTO_BLOCK_P1_v01_lod1.glb",
+      "validatorVersion": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 4,
+      "hints": 0,
+      "info": {
+        "version": "2.0",
+        "generator": "SpaceVanta-MTO-P1-ZeroClip",
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 10872
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 4,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": false,
+        "hasDefaultScene": true,
+        "drawCallCount": 8,
+        "totalVertexCount": 374,
+        "totalTriangleCount": 316,
+        "maxUVs": 0,
+        "maxInfluences": 0,
+        "maxAttributes": 2
+      }
+    },
+    {
+      "file": "u-runs/ag/VP/P1/mto-child-p1-clipping-and-detail-v01/_trial/models/SV_MP_MTO_BLOCK_P1_v01_lod2.glb",
+      "validatorVersion": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 4,
+      "hints": 0,
+      "info": {
+        "version": "2.0",
+        "generator": "SpaceVanta-MTO-P1-ZeroClip",
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 6408
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 4,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": false,
+        "hasDefaultScene": true,
+        "drawCallCount": 7,
+        "totalVertexCount": 222,
+        "totalTriangleCount": 180,
+        "maxUVs": 0,
+        "maxInfluences": 0,
+        "maxAttributes": 2
+      }
+    },
+    {
+      "file": "u-runs/ag/VP/P1/mto-child-p1-clipping-and-detail-v01/_trial/models/SV_MP_MTO_PRISM_P1_v01.glb",
+      "validatorVersion": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "info": {
+        "version": "2.0",
+        "generator": "SpaceVanta-MTO-P1-Prism",
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 23544
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 4,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": false,
+        "hasDefaultScene": true,
+        "drawCallCount": 12,
+        "totalVertexCount": 796,
+        "totalTriangleCount": 740,
+        "maxUVs": 0,
+        "maxInfluences": 0,
+        "maxAttributes": 2
+      }
+    },
+    {
+      "file": "u-runs/ag/VP/P1/mto-child-p1-clipping-and-detail-v01/_trial/models/SV_MP_MTO_PRISM_P1_v01_lod1.glb",
+      "validatorVersion": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "info": {
+        "version": "2.0",
+        "generator": "SpaceVanta-MTO-P1-Prism",
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 14544
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 4,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": false,
+        "hasDefaultScene": true,
+        "drawCallCount": 12,
+        "totalVertexCount": 496,
+        "totalTriangleCount": 440,
+        "maxUVs": 0,
+        "maxInfluences": 0,
+        "maxAttributes": 2
+      }
+    },
+    {
+      "file": "u-runs/ag/VP/P1/mto-child-p1-clipping-and-detail-v01/_trial/models/SV_MP_MTO_PRISM_P1_v01_lod2.glb",
+      "validatorVersion": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "info": {
+        "version": "2.0",
+        "generator": "SpaceVanta-MTO-P1-Prism",
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 8064
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 4,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": false,
+        "hasDefaultScene": true,
+        "drawCallCount": 12,
+        "totalVertexCount": 276,
+        "totalTriangleCount": 240,
+        "maxUVs": 0,
+        "maxInfluences": 0,
+        "maxAttributes": 2
+      }
+    },
+    {
+      "file": "u-runs/ag/VP/V1/mto-child-v1-interaction-variants-v01/_trial/models/SV_MP_MTO_BLOCK_V1A_v01.glb",
+      "validatorVersion": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 4,
+      "hints": 0,
+      "info": {
+        "version": "2.0",
+        "generator": "SpaceVanta-MTO-V1A-Orbital",
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 20256
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 4,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": false,
+        "hasDefaultScene": true,
+        "drawCallCount": 11,
+        "totalVertexCount": 694,
+        "totalTriangleCount": 600,
+        "maxUVs": 0,
+        "maxInfluences": 0,
+        "maxAttributes": 2
+      }
+    },
+    {
+      "file": "u-runs/ag/VP/V1/mto-child-v1-interaction-variants-v01/_trial/models/SV_MP_MTO_BLOCK_V1A_v01_lod1.glb",
+      "validatorVersion": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 4,
+      "hints": 0,
+      "info": {
+        "version": "2.0",
+        "generator": "SpaceVanta-MTO-V1A-Orbital",
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 14580
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 4,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": false,
+        "hasDefaultScene": true,
+        "drawCallCount": 11,
+        "totalVertexCount": 500,
+        "totalTriangleCount": 430,
+        "maxUVs": 0,
+        "maxInfluences": 0,
+        "maxAttributes": 2
+      }
+    },
+    {
+      "file": "u-runs/ag/VP/V1/mto-child-v1-interaction-variants-v01/_trial/models/SV_MP_MTO_BLOCK_V1A_v01_lod2.glb",
+      "validatorVersion": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 4,
+      "hints": 0,
+      "info": {
+        "version": "2.0",
+        "generator": "SpaceVanta-MTO-V1A-Orbital",
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 9336
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 4,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": false,
+        "hasDefaultScene": true,
+        "drawCallCount": 10,
+        "totalVertexCount": 322,
+        "totalTriangleCount": 268,
+        "maxUVs": 0,
+        "maxInfluences": 0,
+        "maxAttributes": 2
+      }
+    },
+    {
+      "file": "u-runs/ag/VP/V1/mto-child-v1-interaction-variants-v01/_trial/models/SV_MP_MTO_BLOCK_V1B_v01.glb",
+      "validatorVersion": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 4,
+      "hints": 0,
+      "info": {
+        "version": "2.0",
+        "generator": "SpaceVanta-MTO-V1B-Stepped",
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 22368
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 4,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": false,
+        "hasDefaultScene": true,
+        "drawCallCount": 20,
+        "totalVertexCount": 782,
+        "totalTriangleCount": 598,
+        "maxUVs": 0,
+        "maxInfluences": 0,
+        "maxAttributes": 2
+      }
+    },
+    {
+      "file": "u-runs/ag/VP/V1/mto-child-v1-interaction-variants-v01/_trial/models/SV_MP_MTO_BLOCK_V1B_v01_lod1.glb",
+      "validatorVersion": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 4,
+      "hints": 0,
+      "info": {
+        "version": "2.0",
+        "generator": "SpaceVanta-MTO-V1B-Stepped",
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 17472
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 4,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": false,
+        "hasDefaultScene": true,
+        "drawCallCount": 20,
+        "totalVertexCount": 614,
+        "totalTriangleCount": 454,
+        "maxUVs": 0,
+        "maxInfluences": 0,
+        "maxAttributes": 2
+      }
+    },
+    {
+      "file": "u-runs/ag/VP/V1/mto-child-v1-interaction-variants-v01/_trial/models/SV_MP_MTO_BLOCK_V1B_v01_lod2.glb",
+      "validatorVersion": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 4,
+      "hints": 0,
+      "info": {
+        "version": "2.0",
+        "generator": "SpaceVanta-MTO-V1B-Stepped",
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 12816
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 4,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": false,
+        "hasDefaultScene": true,
+        "drawCallCount": 19,
+        "totalVertexCount": 452,
+        "totalTriangleCount": 328,
+        "maxUVs": 0,
+        "maxInfluences": 0,
+        "maxAttributes": 2
+      }
+    }
+  ]
+}

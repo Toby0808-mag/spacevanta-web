@@ -1,0 +1,191 @@
+{
+  "l5Version": "L5@v02",
+  "requestId": "mto-child-v1-interaction-variants-v01",
+  "anchorSpec": "sat_01..04_card_mount (sat_mount_top retired)",
+  "r2Base": "https://assets.spacevanta.com/",
+  "models": [
+    {
+      "file": "SV_MP_MTO_BLOCK_V1A_v01.glb",
+      "id": "SV_MP_MTO_BLOCK_V1A_v01",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/assets/mto/SV_MP_MTO_BLOCK_V1A_v01.glb",
+      "sha256": "a2b114ae67369bdb99ac9cde68ab3bd01a3bfbd2f3448b5cd0bf4570e4e2e773",
+      "bytes": 27664,
+      "in_repo": true,
+      "triangles": 780,
+      "materials": 4,
+      "anchors": [
+        "sat_01_card_mount",
+        "sat_02_card_mount",
+        "sat_03_card_mount",
+        "sat_04_card_mount"
+      ],
+      "hotspots": [
+        "HS_MTO_01_SAT_01",
+        "HS_MTO_01_SAT_02",
+        "HS_MTO_01_SAT_03",
+        "HS_MTO_01_SAT_04"
+      ],
+      "deprecatedAnchorsRemoved": [
+        "sat_mount_top"
+      ],
+      "cardMountClearanceMm": 1.5,
+      "recessDepthMm": 3.5
+    },
+    {
+      "file": "SV_MP_MTO_BLOCK_V1A_v01_lod1.glb",
+      "id": "SV_MP_MTO_BLOCK_V1A_v01_lod1",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/assets/mto/SV_MP_MTO_BLOCK_V1A_v01_lod1.glb",
+      "sha256": "f111540f122fc137970aefff6cbb1da224a5aba6205d204b6ad017a27906caa0",
+      "bytes": 21976,
+      "in_repo": true,
+      "triangles": 538,
+      "materials": 4,
+      "anchors": [
+        "sat_01_card_mount",
+        "sat_02_card_mount",
+        "sat_03_card_mount",
+        "sat_04_card_mount"
+      ],
+      "hotspots": [
+        "HS_MTO_01_SAT_01",
+        "HS_MTO_01_SAT_02",
+        "HS_MTO_01_SAT_03",
+        "HS_MTO_01_SAT_04"
+      ],
+      "deprecatedAnchorsRemoved": [
+        "sat_mount_top"
+      ],
+      "cardMountClearanceMm": 1.5,
+      "recessDepthMm": 3.5
+    },
+    {
+      "file": "SV_MP_MTO_BLOCK_V1A_v01_lod2.glb",
+      "id": "SV_MP_MTO_BLOCK_V1A_v01_lod2",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/assets/mto/SV_MP_MTO_BLOCK_V1A_v01_lod2.glb",
+      "sha256": "d5237fa71e91c5e587fab9bd34ef625b714085249928be8eb958650ba38c5676",
+      "bytes": 16196,
+      "in_repo": true,
+      "triangles": 328,
+      "materials": 4,
+      "anchors": [
+        "sat_01_card_mount",
+        "sat_02_card_mount",
+        "sat_03_card_mount",
+        "sat_04_card_mount"
+      ],
+      "hotspots": [
+        "HS_MTO_01_SAT_01",
+        "HS_MTO_01_SAT_02",
+        "HS_MTO_01_SAT_03",
+        "HS_MTO_01_SAT_04"
+      ],
+      "deprecatedAnchorsRemoved": [
+        "sat_mount_top"
+      ],
+      "cardMountClearanceMm": 1.5,
+      "recessDepthMm": 3.5
+    },
+    {
+      "file": "SV_MP_MTO_BLOCK_V1B_v01.glb",
+      "id": "SV_MP_MTO_BLOCK_V1B_v01",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/assets/mto/SV_MP_MTO_BLOCK_V1B_v01.glb",
+      "sha256": "c84ae3dc24040cc8e80fd90018ffd80c52c4943b6fbe14a964482aaa2e4ee8d9",
+      "bytes": 34476,
+      "in_repo": true,
+      "triangles": 778,
+      "materials": 4,
+      "anchors": [
+        "sat_01_card_mount",
+        "sat_02_card_mount",
+        "sat_03_card_mount",
+        "sat_04_card_mount"
+      ],
+      "hotspots": [
+        "HS_MTO_02_FORM",
+        "HS_MTO_02_FINISH",
+        "HS_MTO_02_SPEC",
+        "HS_MTO_01_SAT_01",
+        "HS_MTO_01_SAT_02",
+        "HS_MTO_01_SAT_03",
+        "HS_MTO_01_SAT_04"
+      ],
+      "deprecatedAnchorsRemoved": [
+        "sat_mount_top"
+      ],
+      "cardMountClearanceMm": 1.5,
+      "recessDepthMm": 3.5
+    },
+    {
+      "file": "SV_MP_MTO_BLOCK_V1B_v01_lod1.glb",
+      "id": "SV_MP_MTO_BLOCK_V1B_v01_lod1",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/assets/mto/SV_MP_MTO_BLOCK_V1B_v01_lod1.glb",
+      "sha256": "b7b6f73085cc1e5ba7ff9b32ded0edb56ba2c02e88916541228b4a024f034b71",
+      "bytes": 29564,
+      "in_repo": true,
+      "triangles": 562,
+      "materials": 4,
+      "anchors": [
+        "sat_01_card_mount",
+        "sat_02_card_mount",
+        "sat_03_card_mount",
+        "sat_04_card_mount"
+      ],
+      "hotspots": [
+        "HS_MTO_02_FORM",
+        "HS_MTO_02_FINISH",
+        "HS_MTO_02_SPEC",
+        "HS_MTO_01_SAT_01",
+        "HS_MTO_01_SAT_02",
+        "HS_MTO_01_SAT_03",
+        "HS_MTO_01_SAT_04"
+      ],
+      "deprecatedAnchorsRemoved": [
+        "sat_mount_top"
+      ],
+      "cardMountClearanceMm": 1.5,
+      "recessDepthMm": 3.5
+    },
+    {
+      "file": "SV_MP_MTO_BLOCK_V1B_v01_lod2.glb",
+      "id": "SV_MP_MTO_BLOCK_V1B_v01_lod2",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/assets/mto/SV_MP_MTO_BLOCK_V1B_v01_lod2.glb",
+      "sha256": "f9991de1c3a53458f9873ef73203f276a7cb2654a21b8c7fda974d6356e7e4ba",
+      "bytes": 24292,
+      "in_repo": true,
+      "triangles": 388,
+      "materials": 4,
+      "anchors": [
+        "sat_01_card_mount",
+        "sat_02_card_mount",
+        "sat_03_card_mount",
+        "sat_04_card_mount"
+      ],
+      "hotspots": [
+        "HS_MTO_02_FORM",
+        "HS_MTO_02_FINISH",
+        "HS_MTO_02_SPEC",
+        "HS_MTO_01_SAT_01",
+        "HS_MTO_01_SAT_02",
+        "HS_MTO_01_SAT_03",
+        "HS_MTO_01_SAT_04"
+      ],
+      "deprecatedAnchorsRemoved": [
+        "sat_mount_top"
+      ],
+      "cardMountClearanceMm": 1.5,
+      "recessDepthMm": 3.5
+    }
+  ]
+}

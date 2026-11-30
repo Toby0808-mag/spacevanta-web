@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpaceVanta MTO Cold Child S0 — 0 WebGL / 0 GLB Verification</title>
+  <link rel="stylesheet" href="/web/public/sv-dna/dna.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--sv-paper);
+      color: var(--sv-ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--sv-paper);
+      border: 1px solid var(--sv-line);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      display: block;
+      background: var(--sv-paper);
+    }
+    .card button {
+      min-height: 44px;
+      border: 1px solid var(--sv-gunmetal);
+      background: var(--sv-paper);
+      color: var(--sv-ink);
+      font-size: 12px;
+      cursor: pointer;
+      padding: 8px 10px;
+    }
+    .card button:focus-visible {
+      outline: 2px solid var(--sv-seam);
+      outline-offset: 2px;
+    }
+    #modal {
+      margin: 16px auto 0;
+      max-width: 1280px;
+      padding: 14px;
+      border: 1px solid var(--sv-line);
+      border-left: 2px solid var(--sv-seam);
+      background: var(--sv-paper-subtle);
+    }
+    @media (max-width: 640px) {
+      body { padding: 12px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <script>
+    window.__SV_WEBGL_CALLS__ = 0;
+    const origGetCtx = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function(type, ...rest) {
+      if (String(type).includes('webgl')) window.__SV_WEBGL_CALLS__++;
+      return origGetCtx.call(this, type, ...rest);
+    };
+  </script>
+  <main>
+    <div class="grid" aria-label="SpaceVanta MTO Cold 01MAP Cards">
+      <article class="card">
+        <img src="./SV_CHILD_COLD_MTO_01MAP_01_P1_v01.webp" alt="MTO Zero-Clip Cradle Overview" decoding="async">
+        <button type="button" id="card-btn-01" data-card="01">01 · Vessel Cradle</button>
+      </article>
+      <article class="card">
+        <img src="./SV_CHILD_COLD_MTO_01MAP_02_P1_v01.webp" alt="MTO 3-Tier Prism Stack" decoding="async">
+        <button type="button" id="card-btn-02" data-card="02">02 · Prism Stack</button>
+      </article>
+      <article class="card">
+        <img src="./SV_CHILD_COLD_MTO_01MAP_03_P1_v01.webp" alt="MTO Micro-Recessed Tray Detail" decoding="async">
+        <button type="button" id="card-btn-03" data-card="03">03 · Chamfer Tray</button>
+      </article>
+      <article class="card">
+        <img src="./SV_CHILD_COLD_MTO_01MAP_04_P1_v01.webp" alt="MTO Orbital Ring Presentation" decoding="async">
+        <button type="button" id="card-btn-04" data-card="04">04 · Orbital Ring</button>
+      </article>
+      <article class="card">
+        <img src="./SV_CHILD_COLD_MTO_01MAP_05_P1_v01.webp" alt="MTO Stepped Terrace Layout" decoding="async">
+        <button type="button" id="card-btn-05" data-card="05">05 · Stepped Terrace</button>
+      </article>
+    </div>
+    <section id="modal" hidden tabindex="-1" aria-label="Cold Preview Detail">
+      <p style="margin:0;font-size:13px;"><span translate="no" class="notranslate">SpaceVanta</span> <span translate="no" class="notranslate">MTO</span> Cold Preview — Press Esc to return focus to card.</p>
+    </section>
+  </main>
+  <script>
+    let lastTrigger = null;
+    const modal = document.getElementById('modal');
+    document.querySelectorAll('.card button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        lastTrigger = btn;
+        modal.hidden = false;
+        modal.focus();
+      });
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.hidden) {
+        modal.hidden = true;
+        if (lastTrigger) lastTrigger.focus();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+{
+  "p1": {
+    "b0_clipping_100": {
+      "avgFrameMs": 1.76,
+      "fpsEst": 60,
+      "pureBlackPct": 0,
+      "wcRatio": 13.26,
+      "drawCalls": 14,
+      "triangles": 564,
+      "clearanceReport": {
+        "anchorName": "NONE (B0 legacy protruding cylinder)",
+        "trayTopWorldY": 0.06,
+        "cardBottomWorldY": 0.028,
+        "signedClearanceMm": -32.0,
+        "zeroClippingPass": false
+      },
+      "zeroMotionSnapOk": true,
+      "embeddedFormCount": 0,
+      "priceTextDetected": false
+    },
+    "p1_zero_clip_100": {
+      "avgFrameMs": 0.57,
+      "fpsEst": 60,
+      "pureBlackPct": 0,
+      "wcRatio": 3.74,
+      "drawCalls": 19,
+      "triangles": 732,
+      "clearanceReport": {
+        "anchorName": "sat_04_card_mount",
+        "trayRecessBedWorldY": 0.0145,
+        "trayOuterRimWorldY": 0.018,
+        "cardBottomWorldY": 0.0195,
+        "signedRimClearanceMm": 1.5,
+        "signedBedClearanceMm": 5.0,
+        "zeroClippingPass": true
+      },
+      "zeroMotionSnapOk": true,
+      "embeddedFormCount": 0,
+      "priceTextDetected": false
+    },
+    "p1_zero_clip_200": {
+      "avgFrameMs": 1.39,
+      "fpsEst": 60,
+      "pureBlackPct": 0,
+      "wcRatio": 7.66,
+      "drawCalls": 13,
+      "triangles": 646,
+      "clearanceReport": {
+        "anchorName": "sat_04_card_mount",
+        "trayRecessBedWorldY": 0.0145,
+        "trayOuterRimWorldY": 0.018,
+        "cardBottomWorldY": 0.0195,
+        "signedRimClearanceMm": 1.5,
+        "signedBedClearanceMm": 5.0,
+        "zeroClippingPass": true
+      },
+      "zeroMotionSnapOk": true,
+      "embeddedFormCount": 0,
+      "priceTextDetected": false
+    },
+    "p1_prism_100": {
+      "avgFrameMs": 0.27,
+      "fpsEst": 60,
+      "pureBlackPct": 0,
+      "wcRatio": 4.73,
+      "drawCalls": 13,
+      "triangles": 788,
+      "clearanceReport": null,
+      "zeroMotionSnapOk": true,
+      "embeddedFormCount": 0,
+      "priceTextDetected": false
+    },
+    "p1_prism_200": {
+      "avgFrameMs": 0.97,
+      "fpsEst": 60,
+      "pureBlackPct": 0,
+      "wcRatio": 1.89,
+      "drawCalls": 13,
+      "triangles": 788,
+      "clearanceReport": null,
+      "zeroMotionSnapOk": true,
+      "embeddedFormCount": 0,
+      "priceTextDetected": false
+    },
+    "p1_mobile_375": {
+      "avgFrameMs": 0.9,
+      "fpsEst": 60,
+      "pureBlackPct": 0,
+      "wcRatio": 7.35,
+      "drawCalls": 15,
+      "triangles": 672,
+      "clearanceReport": {
+        "anchorName": "sat_04_card_mount",
+        "trayRecessBedWorldY": 0.0145,
+        "trayOuterRimWorldY": 0.018,
+        "cardBottomWorldY": 0.0195,
+        "signedRimClearanceMm": 1.5,
+        "signedBedClearanceMm": 5.0,
+        "zeroClippingPass": true
+      },
+      "zeroMotionSnapOk": true,
+      "embeddedFormCount": 0,
+      "priceTextDetected": false
+    }
+  },
+  "cold_01map": [
+    {
+      "id": "SV_CHILD_COLD_MTO_01MAP_01_P1_v01",
+      "dimensions": "800x800",
+      "pngBytes": 44546,
+      "webpBytes": 20210,
+      "borderMaxDeltaE": 0.0,
+      "wcRatio": 10.55,
+      "pureBlackPct": 0
+    },
+    {
+      "id": "SV_CHILD_COLD_MTO_01MAP_02_P1_v01",
+      "dimensions": "800x800",
+      "pngBytes": 54001,
+      "webpBytes": 21196,
+      "borderMaxDeltaE": 0.0,
+      "wcRatio": 4.13,
+      "pureBlackPct": 0
+    },
+    {
+      "id": "SV_CHILD_COLD_MTO_01MAP_03_P1_v01",
+      "dimensions": "800x800",
+      "pngBytes": 38140,
+      "webpBytes": 21728,
+      "borderMaxDeltaE": 0.347,
+      "wcRatio": 5.21,
+      "pureBlackPct": 0
+    },
+    {
+      "id": "SV_CHILD_COLD_MTO_01MAP_04_P1_v01",
+      "dimensions": "800x800",
+      "pngBytes": 53119,
+      "webpBytes": 29942,
+      "borderMaxDeltaE": 0.0,
+      "wcRatio": 9.43,
+      "pureBlackPct": 0
+    },
+    {
+      "id": "SV_CHILD_COLD_MTO_01MAP_05_P1_v01",
+      "dimensions": "800x800",
+      "pngBytes": 58369,
+      "webpBytes": 32410,
+      "borderMaxDeltaE": 0.0,
+      "wcRatio": 4.18,
+      "pureBlackPct": 0
+    }
+  ]
+}

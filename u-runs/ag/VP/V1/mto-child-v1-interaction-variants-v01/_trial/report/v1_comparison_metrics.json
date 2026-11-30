@@ -1,0 +1,110 @@
+{
+  "v1a_100": {
+    "avgFrameMs": 0.25,
+    "fpsEst": 60,
+    "pureBlackPct": 0,
+    "wcRatio": 8.94,
+    "drawCalls": 26,
+    "triangles": 852,
+    "clearanceReport": {
+      "anchorName": "sat_04_card_mount (V1-A Hero Lift y=0.038m)",
+      "trayOuterRimWorldY": 0.056,
+      "cardBottomWorldY": 0.0575,
+      "signedRimClearanceMm": 1.5,
+      "zeroClippingPass": true
+    },
+    "zeroMotionSnapOk": true,
+    "embeddedFormCount": 0,
+    "priceTextDetected": false
+  },
+  "v1b_100": {
+    "avgFrameMs": 0.17,
+    "fpsEst": 60,
+    "pureBlackPct": 0,
+    "wcRatio": 3.79,
+    "drawCalls": 35,
+    "triangles": 850,
+    "clearanceReport": {
+      "anchorName": "sat_04_card_mount (V1-B Front Terrace y=0.007m)",
+      "trayOuterRimWorldY": 0.025,
+      "cardBottomWorldY": 0.0265,
+      "signedRimClearanceMm": 1.5,
+      "zeroClippingPass": true
+    },
+    "zeroMotionSnapOk": true,
+    "embeddedFormCount": 0,
+    "priceTextDetected": false
+  },
+  "v1a_200": {
+    "avgFrameMs": 0.6,
+    "fpsEst": 60,
+    "pureBlackPct": 0,
+    "wcRatio": 3.04,
+    "drawCalls": 22,
+    "triangles": 792,
+    "clearanceReport": {
+      "anchorName": "sat_04_card_mount (V1-A Hero Lift y=0.038m)",
+      "trayOuterRimWorldY": 0.056,
+      "cardBottomWorldY": 0.0575,
+      "signedRimClearanceMm": 1.5,
+      "zeroClippingPass": true
+    },
+    "zeroMotionSnapOk": true,
+    "embeddedFormCount": 0,
+    "priceTextDetected": false
+  },
+  "v1b_200": {
+    "avgFrameMs": 0.2,
+    "fpsEst": 60,
+    "pureBlackPct": 0,
+    "wcRatio": 1.96,
+    "drawCalls": 33,
+    "triangles": 824,
+    "clearanceReport": {
+      "anchorName": "sat_04_card_mount (V1-B Front Terrace y=0.007m)",
+      "trayOuterRimWorldY": 0.025,
+      "cardBottomWorldY": 0.0265,
+      "signedRimClearanceMm": 1.5,
+      "zeroClippingPass": true
+    },
+    "zeroMotionSnapOk": true,
+    "embeddedFormCount": 0,
+    "priceTextDetected": false
+  },
+  "v1a_mobile_375": {
+    "avgFrameMs": 0.15,
+    "fpsEst": 60,
+    "pureBlackPct": 0,
+    "wcRatio": 8.03,
+    "drawCalls": 22,
+    "triangles": 792,
+    "clearanceReport": {
+      "anchorName": "sat_04_card_mount (V1-A Hero Lift y=0.038m)",
+      "trayOuterRimWorldY": 0.056,
+      "cardBottomWorldY": 0.0575,
+      "signedRimClearanceMm": 1.5,
+      "zeroClippingPass": true
+    },
+    "zeroMotionSnapOk": true,
+    "embeddedFormCount": 0,
+    "priceTextDetected": false
+  },
+  "v1b_mobile_375": {
+    "avgFrameMs": 0.19,
+    "fpsEst": 60,
+    "pureBlackPct": 0,
+    "wcRatio": 3.43,
+    "drawCalls": 29,
+    "triangles": 764,
+    "clearanceReport": {
+      "anchorName": "sat_04_card_mount (V1-B Front Terrace y=0.007m)",
+      "trayOuterRimWorldY": 0.025,
+      "cardBottomWorldY": 0.0265,
+      "signedRimClearanceMm": 1.5,
+      "zeroClippingPass": true
+    },
+    "zeroMotionSnapOk": true,
+    "embeddedFormCount": 0,
+    "priceTextDetected": false
+  }
+}
