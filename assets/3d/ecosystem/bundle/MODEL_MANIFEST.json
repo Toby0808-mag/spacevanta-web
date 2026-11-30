@@ -1,0 +1,55 @@
+{
+  "l5Version": "L5@v02",
+  "protocolAlign": "12_v1.0 \u00a73 (sv-model/assets/bundle/)",
+  "r2Base": "https://assets.spacevanta.com/",
+  "models": [
+    {
+      "file": "Bundle_MOTHER.glb",
+      "id": "Bundle_MOTHER",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/assets/bundle/Bundle_MOTHER.glb",
+      "sha256": "e69ccea493b838dd5c5a1f607a706237606fe96f80c15c7f9a1f5dda8ea85cc7",
+      "bytes": 428,
+      "in_repo": true,
+      "triangles": 0,
+      "materials": 0
+    },
+    {
+      "file": "Child_Tray.glb",
+      "id": "Child_Tray_lod0",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/assets/bundle/Child_Tray.glb",
+      "sha256": "abd72e8e6cfe83accd27edf3fc7e137ab8c686ac6e4d26c15d7983a09455d9d1",
+      "bytes": 154996,
+      "in_repo": true,
+      "triangles": 1722,
+      "materials": 59
+    },
+    {
+      "file": "Child_Tray_lod1.glb",
+      "id": "Child_Tray_lod1",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/assets/bundle/Child_Tray_lod1.glb",
+      "sha256": "4f744408b02603e37b364cf6a5311a3b7b4599deeb66394d94c79795b37ab358",
+      "bytes": 140364,
+      "in_repo": true,
+      "triangles": 1326,
+      "materials": 59
+    },
+    {
+      "file": "Child_Tray_lod2.glb",
+      "id": "Child_Tray_lod2",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/assets/bundle/Child_Tray_lod2.glb",
+      "sha256": "f7f1d8263518fc03984bcaffd67aa4e4822ad8ca75131e6d6b55a8ef2bc8fa93",
+      "bytes": 135356,
+      "in_repo": true,
+      "triangles": 1206,
+      "materials": 59
+    }
+  ]
+}
