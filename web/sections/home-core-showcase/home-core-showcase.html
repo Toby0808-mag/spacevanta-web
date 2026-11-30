@@ -1,4 +1,4 @@
-{{#var hcs_css_src = "./home-core-showcase.css" | asset_url() /}}
+{{#var hcs_css_src = "sv-home-core-showcase/sv-home-core-showcase.css" | asset_url() /}}
 {{#stylesheet hcs_css_src unique_key=hcs_css_src preload=true rel="stylesheet" /}}
 
 {{#var b1_p = section.settings.bundle_product_1 /}}
@@ -204,7 +204,6 @@
           <div class="sv-hcs-lid-controls">
             <button type="button" class="sv-hcs-pill" data-action="mto-mode" data-mode="mto_orbit_dock_01" aria-pressed="true"><span>01 · Orbit-Dock</span></button>
             <button type="button" class="sv-hcs-pill" data-action="mto-mode" data-mode="mto_layer_split_02" aria-pressed="false"><span>02 · Layer Split</span></button>
-            <button type="button" class="sv-hcs-pill" data-action="sim-lod-fault" aria-pressed="false"><span>View Full Poster</span></button>
           </div>
         </div>
 
@@ -277,7 +276,7 @@
   </div>
 </section>
 
-<script src="{{ "./home-core-showcase.js" | asset_url() }}" defer></script>
+<script src="{{ "sv-home-core-showcase/sv-home-core-showcase.js" | asset_url() }}" defer></script>
 
 {{#schema}}
 {

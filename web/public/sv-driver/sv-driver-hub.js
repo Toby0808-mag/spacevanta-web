@@ -162,6 +162,7 @@
         var glbUrl = registry.mto.hotUrl(mode, options && options.lod);
         return loadGlbStage().then(function (mod) {
           return mod.mountGlbStage(container, Object.assign({
+            kind: 'mto',
             glbUrl: glbUrl,
             ariaLabel: 'SpaceVanta Made to Order 3D model (' + (mode || 'block') + ')'
           }, options || {}));
@@ -201,9 +202,10 @@
         var glbUrl = registry.bundle.hotUrl(options && options.lod);
         return loadGlbStage().then(function (mod) {
           return mod.mountGlbStage(container, Object.assign({
+            kind: 'bundle',
             glbUrl: glbUrl,
-            initialRotX: 0.38,
-            initialRotY: 0.55,
+            initialRotX: 0.46,
+            initialRotY: 0.48,
             ariaLabel: 'SpaceVanta 6-Bay Curated Bundle 3D Tray'
           }, options || {}));
         }).catch(function () {
@@ -252,9 +254,11 @@
         var glbUrl = registry.scene.hotUrl(skuId, options && options.lod);
         return loadGlbStage().then(function (mod) {
           return mod.mountGlbStage(container, Object.assign({
+            kind: 'scene',
+            sku: skuId,
             glbUrl: glbUrl,
-            initialRotX: 0.18,
-            initialRotY: 0.4,
+            initialRotX: 0.16,
+            initialRotY: 0.38,
             ariaLabel: 'SpaceVanta Scene 3D Product (' + skuId + ')'
           }, options || {}));
         }).catch(function () {
@@ -273,6 +277,7 @@
         });
         return loadGlbStage().then(function (mod) {
           return mod.mountGlbStage(container, Object.assign({
+            kind: 'scene',
             items: items,
             ariaLabel: 'SpaceVanta 3-Product 3D Showcase'
           }, options || {}));
