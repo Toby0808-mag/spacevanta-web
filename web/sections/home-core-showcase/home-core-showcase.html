@@ -122,13 +122,6 @@
             <p class="sv-hcs-eyebrow">ASSIGNED BUNDLE POOL · 6-BAY TRAY</p>
             <p class="sv-hcs-slot-line" data-sv-slot="hcs-bundle-pool" hidden></p>
           </div>
-          <div class="sv-hcs-lid-controls">
-            <button type="button" class="sv-hcs-pill" data-action="lid-deg" data-deg="0" aria-pressed="false"><span>Closed 0°</span></button>
-            <button type="button" class="sv-hcs-pill" data-action="lid-deg" data-deg="12" aria-pressed="false"><span>Peek 12°</span></button>
-            <button type="button" class="sv-hcs-pill" data-action="lid-deg" data-deg="72" aria-pressed="true"><span>Open 72°</span></button>
-            <button type="button" class="sv-hcs-pill" data-action="lid-top-sv" aria-pressed="false"><span>Top SV Close-Up</span></button>
-            <button type="button" class="sv-hcs-pill" data-action="sim-lod-fault" aria-pressed="false"><span>View Full Poster</span></button>
-          </div>
         </div>
 
         <div class="sv-hcs-stage-host" data-sv-stage-host="bundle"></div>
@@ -198,24 +191,14 @@
       <div class="sv-hcs-mto-expanded" data-sv-mto-expanded hidden>
         <div class="sv-hcs-mto-modes">
           <div>
-            <p class="sv-hcs-eyebrow">MADE TO ORDER · M1 PREVIEW</p>
+            <p class="sv-hcs-eyebrow">MADE TO ORDER · M1 STUDIO</p>
             <p class="sv-hcs-mto-trust-2l">{{ section.settings.mto_trust_1 | default("Zero charge until design approval.") }} · {{ section.settings.mto_trust_2 | default("Tracked craft scheduling per batch.") }}</p>
           </div>
-          <div class="sv-hcs-lid-controls">
-            <button type="button" class="sv-hcs-pill" data-action="mto-mode" data-mode="mto_orbit_dock_01" aria-pressed="true"><span>01 · Orbit-Dock</span></button>
-            <button type="button" class="sv-hcs-pill" data-action="mto-mode" data-mode="mto_layer_split_02" aria-pressed="false"><span>02 · Layer Split</span></button>
-          </div>
-        </div>
-
-        <div class="sv-hcs-moments" role="group" aria-label="MTO categories">
-          <button type="button" class="sv-hcs-pill" data-action="mto-cat" data-cat="Desk" aria-pressed="true"><span>{{ section.settings.mto_cat_1 | default("Desk") }}</span></button>
-          <button type="button" class="sv-hcs-pill" data-action="mto-cat" data-cat="Carry" aria-pressed="false"><span>{{ section.settings.mto_cat_2 | default("Carry") }}</span></button>
-          <button type="button" class="sv-hcs-pill" data-action="mto-cat" data-cat="Insert" aria-pressed="false"><span>{{ section.settings.mto_cat_3 | default("Insert") }}</span></button>
-          <button type="button" class="sv-hcs-pill" data-action="mto-cat" data-cat="Shell" aria-pressed="false"><span>{{ section.settings.mto_cat_4 | default("Shell") }}</span></button>
-          <button type="button" class="sv-hcs-pill" data-action="mto-cat" data-cat="Studio" aria-pressed="false"><span>{{ section.settings.mto_cat_5 | default("Studio") }}</span></button>
         </div>
 
         <div class="sv-hcs-stage-host" data-sv-stage-host="mto"></div>
+
+        <div class="sv-hcs-tray-cards" data-sv-mto-cards></div>
 
         <div class="sv-hcs-mto-prefill" data-sv-mto-prefill hidden>
           <label class="sv-hcs-field">

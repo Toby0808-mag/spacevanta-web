@@ -151,35 +151,167 @@
     root.setAttribute("data-sv-geometries", String(stageState.geometries));
   }
 
-  var liveBundleLoaded = false;
+  var workerPoolCache = null;
+  var bundleSlots = [null, null, null, null, null, null];
+  var bundlePoolCandidates = [];
+  var bundleStageHandle = null;
+  var mtoSlots = [null, null, null, null];
+  var mtoPoolCandidates = [];
+  var mtoStageHandle = null;
+  var selectedMtoSlotIdx = 0;
 
-  function renderWorkerBundleCards(setObj) {
-    var trayCardsEl = root.querySelector("[data-sv-tray-cards]");
-    if (!trayCardsEl || !setObj || !Array.isArray(setObj.items) || !setObj.items.length) return;
-    var poolLine = root.querySelector('[data-sv-slot="hcs-bundle-pool"]');
-    if (poolLine) {
-      var unlockText = setObj.unlock ? (" · Pick " + setObj.unlock.n + "+ to unlock " + setObj.unlock.percent + "% off") : "";
-      poolLine.textContent = (setObj.title || "Curated Bundle Pool") + unlockText;
-      poolLine.hidden = false;
+  function fetchSharedWorkerSets() {
+    if (workerPoolCache) return Promise.resolve(workerPoolCache);
+    var models = window.SpaceVanta && window.SpaceVanta.models;
+    if (!models || !models.bundle || typeof models.bundle.fetchPool !== "function") {
+      return Promise.resolve([]);
     }
-    trayCardsEl.innerHTML = "";
-    var items = setObj.items.slice(0, 6);
-    items.forEach(function (item, idx) {
+    return models.bundle.fetchPool().then(function (res) {
+      var sets = (res && res.ok && Array.isArray(res.sets)) ? res.sets : [];
+      workerPoolCache = sets;
+      return sets;
+    }).catch(function () { return []; });
+  }
+
+  function syncBundle3DSlots() {
+    if (bundleStageHandle && typeof bundleStageHandle.updateSlotItems === "function") {
+      bundleStageHandle.updateSlotItems(bundleSlots);
+    }
+  }
+
+  function syncMto3DSlots() {
+    if (mtoStageHandle && typeof mtoStageHandle.updateSlotItems === "function") {
+      mtoStageHandle.updateSlotItems(mtoSlots);
+    }
+  }
+
+  function renderSlotDeck(opts) {
+    var container = opts.container;
+    var slots = opts.slots;
+    var candidates = opts.candidates;
+    var slotPrefix = opts.slotPrefix || "BAY";
+    var allowCartAdd = opts.allowCartAdd !== false;
+    var onChanged = opts.onChanged;
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    slots.forEach(function (item, idx) {
       var card = document.createElement("div");
       card.className = "sv-hcs-tray-card sv-hcs-tray-card--live";
       card.setAttribute("data-slot-index", String(idx));
-      card.setAttribute("data-sku", String(item.id || ""));
+      card.draggable = Boolean(item);
 
+      // Drag & Drop between slot cards (move / swap) or from candidate pool
+      card.addEventListener("dragstart", function (ev) {
+        if (!item || !ev.dataTransfer) return;
+        ev.dataTransfer.setData("text/plain", JSON.stringify({ kind: "slot", fromIdx: idx }));
+      });
+      card.addEventListener("dragover", function (ev) {
+        ev.preventDefault();
+        card.style.outline = "2px dashed var(--svd-seam)";
+      });
+      card.addEventListener("dragleave", function () {
+        card.style.outline = "";
+      });
+      card.addEventListener("drop", function (ev) {
+        ev.preventDefault();
+        card.style.outline = "";
+        var raw = "";
+        try { raw = ev.dataTransfer.getData("text/plain") || ""; } catch (_) {}
+        if (!raw) return;
+        try {
+          var payload = JSON.parse(raw);
+          if (payload.kind === "slot" && typeof payload.fromIdx === "number" && payload.fromIdx !== idx) {
+            var tmp = slots[idx];
+            slots[idx] = slots[payload.fromIdx];
+            slots[payload.fromIdx] = tmp;
+            onChanged("Moved " + slotPrefix + " 0" + (payload.fromIdx + 1) + " ↔ 0" + (idx + 1));
+          } else if (payload.kind === "pool" && typeof payload.poolIdx === "number" && candidates[payload.poolIdx]) {
+            slots[idx] = candidates[payload.poolIdx];
+            onChanged("Placed " + slots[idx].title + " into " + slotPrefix + " 0" + (idx + 1));
+          }
+        } catch (_) {}
+      });
+
+      var topRow = document.createElement("div");
+      topRow.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:6px;";
       var bay = document.createElement("span");
       bay.className = "sv-hcs-tray-card__slot";
-      bay.textContent = "BAY 0" + (idx + 1);
-      card.appendChild(bay);
+      bay.textContent = slotPrefix + " 0" + (idx + 1);
+      topRow.appendChild(bay);
+
+      var ops = document.createElement("div");
+      ops.style.cssText = "display:flex;gap:4px;";
+
+      if (item) {
+        // Swap button (cycles next unused/available candidate from Worker pool)
+        var swapBtn = document.createElement("button");
+        swapBtn.type = "button";
+        swapBtn.className = "sv-hcs-slot-op";
+        swapBtn.textContent = "⇄ Swap";
+        swapBtn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          if (!candidates.length) return;
+          var curPos = candidates.findIndex(function (c) { return c.id === item.id; });
+          var nextItem = candidates[(curPos + 1) % candidates.length];
+          slots[idx] = nextItem;
+          onChanged("Swapped " + slotPrefix + " 0" + (idx + 1) + " → " + nextItem.title);
+        });
+        ops.appendChild(swapBtn);
+
+        // Remove button (empties this 3D bay/module)
+        var rmBtn = document.createElement("button");
+        rmBtn.type = "button";
+        rmBtn.className = "sv-hcs-slot-op";
+        rmBtn.textContent = "×";
+        rmBtn.setAttribute("aria-label", "Remove item from " + slotPrefix + " 0" + (idx + 1));
+        rmBtn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          slots[idx] = null;
+          onChanged("Cleared " + slotPrefix + " 0" + (idx + 1));
+        });
+        ops.appendChild(rmBtn);
+      }
+      topRow.appendChild(ops);
+      card.appendChild(topRow);
+
+      if (!item) {
+        // Empty slot: + Add selector from live Worker candidates
+        var emptyBox = document.createElement("div");
+        emptyBox.className = "sv-hcs-slot-empty";
+        emptyBox.textContent = "Empty slot — drag item here or pick below:";
+        card.appendChild(emptyBox);
+
+        var addSel = document.createElement("select");
+        addSel.className = "sv-hcs-tray-card__select";
+        var defOp = document.createElement("option");
+        defOp.value = "";
+        defOp.textContent = "+ Add product to " + slotPrefix + " 0" + (idx + 1) + "…";
+        addSel.appendChild(defOp);
+        candidates.forEach(function (c, cIdx) {
+          var op = document.createElement("option");
+          op.value = String(cIdx);
+          op.textContent = c.title;
+          addSel.appendChild(op);
+        });
+        addSel.addEventListener("change", function () {
+          var cIdx = parseInt(addSel.value, 10);
+          if (!isNaN(cIdx) && candidates[cIdx]) {
+            slots[idx] = candidates[cIdx];
+            onChanged("Added " + candidates[cIdx].title + " to " + slotPrefix + " 0" + (idx + 1));
+          }
+        });
+        card.appendChild(addSel);
+        container.appendChild(card);
+        return;
+      }
 
       if (item.image) {
         var img = document.createElement("img");
         img.className = "sv-hcs-tray-card__img";
         img.src = item.image;
-        img.alt = item.title || "Bundle item";
+        img.alt = item.title || "Item";
         img.loading = "lazy";
         img.decoding = "async";
         card.appendChild(img);
@@ -188,16 +320,15 @@
       var title = document.createElement("a");
       title.className = "sv-hcs-tray-card__name";
       title.href = item.url || "#";
-      title.textContent = item.title || ("Bundle Item " + (idx + 1));
+      title.textContent = item.title || (slotPrefix + " Item " + (idx + 1));
       card.appendChild(title);
 
       var chosenVariantId = String(item.variantId || "");
-      var opts = Array.isArray(item.options) ? item.options : [];
-      if (opts.length > 1) {
+      var optList = Array.isArray(item.options) ? item.options : [];
+      if (optList.length > 1) {
         var sel = document.createElement("select");
         sel.className = "sv-hcs-tray-card__select";
-        sel.setAttribute("aria-label", "Select variant for " + (item.title || "item"));
-        opts.forEach(function (o) {
+        optList.forEach(function (o) {
           var op = document.createElement("option");
           op.value = String(o.id || "");
           op.textContent = o.title || "Option";
@@ -205,37 +336,112 @@
           if (String(o.id) === chosenVariantId) op.selected = true;
           sel.appendChild(op);
         });
-        sel.addEventListener("change", function () {
-          chosenVariantId = sel.value;
-        });
+        sel.addEventListener("change", function () { chosenVariantId = sel.value; });
         card.appendChild(sel);
       }
 
-      var addBtn = document.createElement("button");
-      addBtn.type = "button";
-      addBtn.className = "sv-hcs-tray-card__add";
-      addBtn.disabled = item.available === false;
-      addBtn.textContent = item.available === false ? "Sold Out" : "+ Add to Bag";
-      addBtn.addEventListener("click", function (ev) {
-        ev.stopPropagation();
-        if (!chosenVariantId) return;
-        if (window.SVCart && typeof window.SVCart.add === "function") {
+      if (allowCartAdd) {
+        var addBtn = document.createElement("button");
+        addBtn.type = "button";
+        addBtn.className = "sv-hcs-tray-card__add";
+        addBtn.disabled = item.available === false;
+        addBtn.textContent = item.available === false ? "Sold Out" : "+ Add to Bag";
+        addBtn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          if (!chosenVariantId || !window.SVCart) return;
           window.SVCart.add({ skuId: String(item.id || ""), variantId: chosenVariantId, qty: 1 }).then(function (r) {
-            if (r && r.deduped) {
-              showToast("Already queued — please wait a moment.");
-            } else if (r && r.ok) {
-              showToast("Added " + (item.title || "item") + " to bag.");
-              announce("Added " + (item.title || "item") + " to bag");
-            } else {
-              showToast("Could not add item right now.");
-            }
+            if (r && r.deduped) showToast("Already queued — please wait a moment.");
+            else if (r && r.ok) showToast("Added " + (item.title || "item") + " to bag.");
           });
-        }
-      });
-      card.appendChild(addBtn);
-      trayCardsEl.appendChild(card);
+        });
+        card.appendChild(addBtn);
+      } else {
+        var cfgBtn = document.createElement("button");
+        cfgBtn.type = "button";
+        cfgBtn.className = "sv-hcs-tray-card__add";
+        cfgBtn.textContent = "Configure MTO Spec";
+        cfgBtn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          selectedMtoSlotIdx = idx;
+          if (mtoPrefillEl) mtoPrefillEl.hidden = false;
+          if (mtoStageHandle && typeof mtoStageHandle.highlightSlot === "function") {
+            mtoStageHandle.highlightSlot(idx);
+          }
+          if (mtoWhisperEl) {
+            mtoWhisperEl.textContent = "Configuring MTO Module 0" + (idx + 1) + ": " + item.title + " — zero charge until design approval.";
+          }
+        });
+        card.appendChild(cfgBtn);
+      }
+
+      container.appendChild(card);
     });
-    liveBundleLoaded = true;
+
+    // Draggable spare pool strip below slots so users can also drag new items directly onto the 3D box/satellites!
+    if (candidates.length > slots.length) {
+      var poolStrip = document.createElement("div");
+      poolStrip.className = "sv-hcs-pool-strip";
+      var poolLabel = document.createElement("span");
+      poolLabel.className = "sv-hcs-tray-card__slot";
+      poolLabel.textContent = "DRAG OR TAP SPARE POOL TO REPLACE / ADD INTO 3D SLOTS:";
+      poolStrip.appendChild(poolLabel);
+
+      var pills = document.createElement("div");
+      pills.className = "sv-hcs-pool-strip__items";
+      candidates.forEach(function (cand, pIdx) {
+        var chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "sv-hcs-pool-chip";
+        chip.draggable = true;
+        chip.textContent = "+ " + cand.title;
+        chip.addEventListener("dragstart", function (ev) {
+          if (ev.dataTransfer) {
+            ev.dataTransfer.setData("text/plain", JSON.stringify({ kind: "pool", poolIdx: pIdx }));
+          }
+        });
+        chip.addEventListener("click", function () {
+          var emptyIdx = slots.findIndex(function (s) { return !s; });
+          var targetIdx = emptyIdx >= 0 ? emptyIdx : 0;
+          slots[targetIdx] = cand;
+          onChanged("Placed " + cand.title + " into " + slotPrefix + " 0" + (targetIdx + 1));
+        });
+        pills.appendChild(chip);
+      });
+      poolStrip.appendChild(pills);
+      container.appendChild(poolStrip);
+    }
+  }
+
+  function refreshBundleDeck(toastMsg) {
+    var trayCardsEl = root.querySelector("[data-sv-tray-cards]");
+    renderSlotDeck({
+      container: trayCardsEl,
+      slots: bundleSlots,
+      candidates: bundlePoolCandidates,
+      slotPrefix: "BAY",
+      allowCartAdd: true,
+      onChanged: function (msg) {
+        refreshBundleDeck(msg);
+      }
+    });
+    syncBundle3DSlots();
+    if (toastMsg) showToast(toastMsg);
+  }
+
+  function refreshMtoDeck(toastMsg) {
+    var mtoCardsEl = root.querySelector("[data-sv-mto-cards]");
+    renderSlotDeck({
+      container: mtoCardsEl,
+      slots: mtoSlots,
+      candidates: mtoPoolCandidates,
+      slotPrefix: "MOD",
+      allowCartAdd: false,
+      onChanged: function (msg) {
+        refreshMtoDeck(msg);
+      }
+    });
+    syncMto3DSlots();
+    if (toastMsg) showToast(toastMsg);
   }
 
   function mountPersistentStage(hostEl, owner) {
@@ -247,60 +453,123 @@
       return false;
     }
 
-    // Real Global Driver Hub wiring (Bundle Hot Child_Tray.glb + Worker /bundle/pool)
+    // 1. Real Bundle 3D Stage + Live Worker Product Cards IN 3D Bays + Touch/Drag Curation
     if (models && owner === "bundle" && typeof models.bundle.mountHot === "function") {
       stageState.owner = "bundle";
-      models.bundle.mountHot(hostEl, {
-        lod: "lod0",
-        onLidToggle: function (deg) {
-          stageState.lidDeg = deg;
-          var statusEl = root.querySelector("[data-sv-bundle-touch-status]");
-          if (statusEl) {
-            statusEl.textContent = deg > 0
-              ? "Lid open (72°) · Tap any 3D bay to focus item or tap lid to close"
-              : "Lid closed (0°) · Tap 3D lid to open 6-bay tray";
+      fetchSharedWorkerSets().then(function (sets) {
+        var s0 = sets[0] || { items: [] };
+        if (!bundlePoolCandidates.length && Array.isArray(s0.items) && s0.items.length) {
+          bundlePoolCandidates = s0.items.slice();
+          for (var i = 0; i < 6; i++) {
+            bundleSlots[i] = bundlePoolCandidates[i] || null;
           }
-          announce(deg > 0 ? "Bundle tray lid opened" : "Bundle tray lid closed");
-        },
-        onBaySelect: function (bayIdx, bayNum) {
-          var cards = root.querySelectorAll("[data-sv-tray-cards] .sv-hcs-tray-card");
-          cards.forEach(function (c, i) {
-            c.style.outline = i === bayIdx ? "2px solid var(--svd-seam)" : "";
-            if (i === bayIdx && typeof c.scrollIntoView === "function") {
-              c.scrollIntoView({ behavior: "smooth", block: "nearest" });
-            }
-          });
-          showToast("Bay 0" + bayNum + " selected on 3D tray");
+          var poolLine = root.querySelector('[data-sv-slot="hcs-bundle-pool"]');
+          if (poolLine) {
+            var unlockText = s0.unlock ? (" · Pick " + s0.unlock.n + "+ to unlock " + s0.unlock.percent + "% off") : "";
+            poolLine.textContent = (s0.title || "Curated Bundle Pool") + unlockText;
+            poolLine.hidden = false;
+          }
         }
+        return models.bundle.mountHot(hostEl, {
+          lod: "lod0",
+          slotItems: bundleSlots,
+          onLidToggle: function (deg) {
+            stageState.lidDeg = deg;
+            announce(deg > 0 ? "Bundle tray lid opened" : "Bundle tray lid closed");
+          },
+          onBaySelect: function (bayIdx, bayNum) {
+            var cards = root.querySelectorAll("[data-sv-tray-cards] .sv-hcs-tray-card");
+            cards.forEach(function (c, i) {
+              c.style.outline = i === bayIdx ? "2px solid var(--svd-seam)" : "";
+              if (i === bayIdx && typeof c.scrollIntoView === "function") {
+                c.scrollIntoView({ behavior: "smooth", block: "nearest" });
+              }
+            });
+            showToast("Touched 3D Bay 0" + bayNum + " — drag or swap below");
+          },
+          onSlotDrop: function (bayIdx, rawJson) {
+            try {
+              var p = JSON.parse(rawJson);
+              if (p.kind === "pool" && bundlePoolCandidates[p.poolIdx]) {
+                bundleSlots[bayIdx] = bundlePoolCandidates[p.poolIdx];
+                refreshBundleDeck("Dropped " + bundleSlots[bayIdx].title + " directly into 3D Bay 0" + (bayIdx + 1));
+              } else if (p.kind === "slot" && typeof p.fromIdx === "number" && p.fromIdx !== bayIdx) {
+                var t = bundleSlots[bayIdx];
+                bundleSlots[bayIdx] = bundleSlots[p.fromIdx];
+                bundleSlots[p.fromIdx] = t;
+                refreshBundleDeck("Swapped 3D Bay 0" + (p.fromIdx + 1) + " ↔ 0" + (bayIdx + 1));
+              }
+            } catch (_) {}
+          }
+        }).then(function (h) {
+          bundleStageHandle = h;
+          refreshBundleDeck();
+        });
       }).catch(function () {
         models.bundle.mountCold(hostEl, 1);
       });
-      if (!liveBundleLoaded && typeof models.bundle.fetchPool === "function") {
-        models.bundle.fetchPool().then(function (res) {
-          if (res && res.ok && Array.isArray(res.sets) && res.sets.length) {
-            root.setAttribute("data-sv-bundle-live-id", String(res.sets[0].id || ""));
-            renderWorkerBundleCards(res.sets[0]);
-          }
-        }).catch(function () {});
-      }
       return true;
     }
 
-    // Real Global Driver Hub wiring (MTO Hot BLOCK / PRISM .glb)
+    // 2. Real MTO 3D Stage + Live Worker Ondemand/Hardware Cards ON 3D Satellites + Real Config
     if (models && owner === "mto" && typeof models.mto.mountHot === "function") {
       stageState.owner = "mto";
-      var mtoMode = stageState.mtoMode === "mto_layer_split_02" ? "prism" : "block";
-      models.mto.mountHot(hostEl, mtoMode, {
-        lod: "lod0",
-        onPartSelect: function (partName, expanded) {
-          if (mtoPrefillEl && expanded) mtoPrefillEl.hidden = false;
-          if (mtoWhisperEl) {
-            mtoWhisperEl.textContent = expanded
-              ? ("3D module (" + partName + ") expanded via touch — customize tolerance & finish below.")
-              : "3D module docked — tap any module or layer on the 3D stage to inspect.";
+      fetchSharedWorkerSets().then(function (sets) {
+        if (!mtoPoolCandidates.length) {
+          var hwSet = sets[2] || sets[0] || { items: [] };
+          var allItems = Array.isArray(hwSet.items) ? hwSet.items : [];
+          var ondemandFirst = allItems.filter(function (x) { return x.mode === "ondemand"; }).concat(
+            allItems.filter(function (x) { return x.mode !== "ondemand"; })
+          );
+          mtoPoolCandidates = ondemandFirst.length ? ondemandFirst : allItems;
+          for (var j = 0; j < 4; j++) {
+            mtoSlots[j] = mtoPoolCandidates[j] || null;
           }
-          announce(expanded ? "MTO 3D module expanded" : "MTO 3D module docked");
         }
+        return models.mto.mountHot(hostEl, "block", {
+          lod: "lod0",
+          slotItems: mtoSlots,
+          onMtoSlotSelect: function (sIdx) {
+            selectedMtoSlotIdx = sIdx;
+            if (mtoPrefillEl) mtoPrefillEl.hidden = false;
+            var curItem = mtoSlots[sIdx];
+            if (mtoWhisperEl) {
+              mtoWhisperEl.textContent = curItem
+                ? ("Touched MTO Module 0" + (sIdx + 1) + " (" + curItem.title + ") — edit Form/Finish/Spec below.")
+                : ("Touched empty MTO Module 0" + (sIdx + 1) + " — add or drag a module below.");
+            }
+            var cards = root.querySelectorAll("[data-sv-mto-cards] .sv-hcs-tray-card");
+            cards.forEach(function (c, i) {
+              c.style.outline = i === sIdx ? "2px solid var(--svd-seam)" : "";
+            });
+          },
+          onPartSelect: function (_partName, expanded) {
+            if (mtoPrefillEl) mtoPrefillEl.hidden = !expanded;
+            if (mtoWhisperEl) {
+              mtoWhisperEl.textContent = expanded
+                ? "MTO modules expanded via touch — tap any satellite card or drag to customize."
+                : "MTO modules docked — tap center or any satellite block on 3D stage.";
+            }
+          },
+          onSlotDrop: function (sIdx, rawJson) {
+            try {
+              var p = JSON.parse(rawJson);
+              if (p.kind === "pool" && mtoPoolCandidates[p.poolIdx]) {
+                mtoSlots[sIdx] = mtoPoolCandidates[p.poolIdx];
+                refreshMtoDeck("Dropped " + mtoSlots[sIdx].title + " onto 3D MTO Module 0" + (sIdx + 1));
+              } else if (p.kind === "slot" && typeof p.fromIdx === "number" && p.fromIdx !== sIdx) {
+                var t = mtoSlots[sIdx];
+                mtoSlots[sIdx] = mtoSlots[p.fromIdx];
+                mtoSlots[p.fromIdx] = t;
+                refreshMtoDeck("Swapped 3D MTO Module 0" + (p.fromIdx + 1) + " ↔ 0" + (sIdx + 1));
+              }
+            } catch (_) {}
+          }
+        }).then(function (h) {
+          mtoStageHandle = h;
+          if (mtoPrefillEl) mtoPrefillEl.hidden = false;
+          refreshMtoDeck();
+        });
       }).catch(function () {
         models.mto.mountCold(hostEl);
       });
@@ -609,8 +878,45 @@
 
     if (act === "mto-exit") {
       if (!checkIdempotent("mto-exit")) { e.preventDefault(); return; }
-      var nextM = persistMtoHandoff(btn.getAttribute("href"));
-      if (nextM) btn.setAttribute("href", nextM);
+      var rawHref = btn.getAttribute("href") || "";
+      var nextM = persistMtoHandoff(rawHref);
+      if (nextM && nextM.indexOf("#") !== 0) {
+        btn.setAttribute("href", nextM);
+        return;
+      }
+      // Submit real MTO configuration directly to MTO Worker (/mto/request)
+      e.preventDefault();
+      var sv = window.SpaceVanta || {};
+      var mtoBase = (sv.config && sv.config.endpoints && sv.config.endpoints.mto) || "";
+      var formVal = (root.querySelector('[data-sv-prefill="form"]') || {}).value || "prism-low";
+      var finVal = (root.querySelector('[data-sv-prefill="finish"]') || {}).value || "gunmetal";
+      var specVal = (root.querySelector('[data-sv-prefill="spec"]') || {}).value || "Standard Tolerance";
+      var noteVal = (root.querySelector('[data-sv-prefill="note"]') || {}).value || "";
+      var chosenTitles = mtoSlots.filter(Boolean).map(function (x) { return x.title; });
+      if (mtoBase) {
+        fetch(mtoBase.replace(/\/+$/, "") + "/mto/request", {
+          method: "POST",
+          mode: "cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            kind: "customize",
+            market: currentMarket(),
+            category: stageState.mtoCat || "Desk",
+            qty: Math.max(1, chosenTitles.length),
+            text: "Modules: " + (chosenTitles.join(", ") || "Custom") + " | Form: " + formVal + " | Finish: " + finVal + " | Spec: " + specVal + (noteVal ? (" | Note: " + noteVal) : "")
+          })
+        }).then(function (r) { return r.json(); }).then(function (d) {
+          var code = (d && (d.code || d.id)) ? (" · Ref " + (d.code || d.id)) : "";
+          showToast("MTO configuration submitted (zero charge until approval)" + code);
+          if (mtoWhisperEl) {
+            mtoWhisperEl.textContent = "MTO configuration submitted" + code + " — our studio will review before any payment.";
+          }
+        }).catch(function () {
+          showToast("MTO configuration saved locally — ready for studio handoff.");
+        });
+      } else {
+        showToast("MTO configuration saved.");
+      }
       return;
     }
   });
@@ -634,20 +940,57 @@
     root.querySelectorAll("[data-sv-slot]").forEach(function (el) { el.hidden = true; });
   }
 
-  // Real R2 Scene 3-Batch model switcher (Morning -> Tumbler, Afternoon -> Choco, Evening -> Matcha)
-  var SCENE_BATCH_MAP = {
-    "1": "sku_oil_coffee_tumbler",
-    "2": "sku_handmade_filled_choco",
-    "3": "sku_matcha_nut_crisps"
-  };
+  // Real R2 Scene Multi-Product 3D Switcher (Tumbler / Choco / Matcha)
+  var SCENE_PRODUCTS = [
+    { sku: "sku_oil_coffee_tumbler", label: "01 · Tumbler" },
+    { sku: "sku_handmade_filled_choco", label: "02 · Choco" },
+    { sku: "sku_matcha_nut_crisps", label: "03 · Matcha" }
+  ];
+  var activeSceneIdx = 0;
 
-  function mountSceneBatchModel(momentIdx) {
+  function mountSceneBatchModel(momentOrIdx) {
     var visualEl = root.querySelector(".sv-hcs-scene-pane__visual");
     var models = window.SpaceVanta && window.SpaceVanta.models;
     if (!visualEl || !models || !models.scene) return;
-    var sku = SCENE_BATCH_MAP[String(momentIdx || "1")] || "sku_oil_coffee_tumbler";
-    models.scene.mountHot(visualEl, sku, { lod: "lod0" }).catch(function () {
-      models.scene.mountCold(visualEl, sku);
+
+    var idx = Number(momentOrIdx) - 1;
+    if (isNaN(idx) || idx < 0 || idx >= SCENE_PRODUCTS.length) idx = 0;
+    activeSceneIdx = idx;
+    var currentProd = SCENE_PRODUCTS[activeSceneIdx];
+
+    var stageBox = visualEl.querySelector("[data-sv-scene-3d-box]");
+    if (!stageBox) {
+      visualEl.innerHTML = "";
+      visualEl.style.position = "relative";
+      stageBox = document.createElement("div");
+      stageBox.setAttribute("data-sv-scene-3d-box", "true");
+      stageBox.style.cssText = "width:100%;height:100%;min-height:320px;";
+      visualEl.appendChild(stageBox);
+
+      var switcher = document.createElement("div");
+      switcher.className = "sv-hcs-scene-switcher";
+      SCENE_PRODUCTS.forEach(function (p, pIdx) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "sv-hcs-scene-switcher__btn";
+        b.setAttribute("data-scene-sku-idx", String(pIdx));
+        b.setAttribute("aria-pressed", pIdx === activeSceneIdx ? "true" : "false");
+        b.textContent = p.label;
+        b.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          mountSceneBatchModel(pIdx + 1);
+        });
+        switcher.appendChild(b);
+      });
+      visualEl.appendChild(switcher);
+    } else {
+      visualEl.querySelectorAll("[data-scene-sku-idx]").forEach(function (b, bIdx) {
+        b.setAttribute("aria-pressed", bIdx === activeSceneIdx ? "true" : "false");
+      });
+    }
+
+    models.scene.mountHot(stageBox, currentProd.sku, { lod: "lod0" }).catch(function () {
+      models.scene.mountCold(stageBox, currentProd.sku);
     });
   }
 
@@ -665,8 +1008,8 @@
       coldImg.decoding = "async";
       peekSvg.parentNode.replaceChild(coldImg, peekSvg);
     }
-    // 2. Mount real Scene Batch 1 3D GLB model into Scene Theater
-    mountSceneBatchModel("1");
+    // 2. Mount real Scene Multi-Product 3D Showcase
+    mountSceneBatchModel(1);
   }
 
   if (document.readyState === "loading") {

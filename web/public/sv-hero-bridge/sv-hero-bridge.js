@@ -454,51 +454,109 @@
     }
   });
 
-  // Hero Bridge Right Canvas Real 3D Product Showcase
-  // Stage 1: Single 3D model | Stage 2: 3 models side-by-side | Stage 3: Click switch focus & Promote to Portal
+  // Hero Bridge Right Canvas: 0-WebGL 2D-Mapped 3D Product Showcase -> Click to Promote to Real 3D Stage (with Multi-Product Switcher)
   var HB_3D_SKUS = [
-    { sku: "sku_oil_coffee_tumbler", label: "01 Tumbler" },
-    { sku: "sku_handmade_filled_choco", label: "02 Choco" },
-    { sku: "sku_matcha_nut_crisps", label: "03 Matcha" }
+    { sku: "sku_oil_coffee_tumbler", label: "Oil Coffee Tumbler", posterKey: "posterTumbler" },
+    { sku: "sku_handmade_filled_choco", label: "Handmade Filled Choco", posterKey: "posterChoco" },
+    { sku: "sku_matcha_nut_crisps", label: "Matcha Nut Crisps", posterKey: "posterMatcha" }
   ];
 
-  function mountHeroBridge3DShowcase() {
-    var mediaEl = root.querySelector(".sv-hb-canvas__media");
-    var canvasWrap = root.querySelector("[data-sv-planb-canvas]");
+  function openHeroPromoteModal(initialIdx, triggerEl) {
     var models = window.SpaceVanta && window.SpaceVanta.models;
-    if (!mediaEl || !canvasWrap || !models || !models.scene) return;
-    if (isSwitchOff("sv_3d")) return;
+    if (!models || !models.scene || !window.SVRootPortal) return;
 
-    mediaEl.style.minHeight = "340px";
-    var activeIdx = 0;
-    var stageHandle = null;
+    var curIdx = Math.max(0, Math.min(HB_3D_SKUS.length - 1, initialIdx || 0));
+    var slotId = "sv-hb-promote-3d-modal";
+    var modal = document.getElementById(slotId);
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.id = slotId;
+      modal.className = "sv-overlay";
+      modal.setAttribute("data-sv-open", "false");
+      modal.setAttribute("hidden", "");
+      modal.innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--svd-line);">' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;" data-hb-modal-tabs></div>' +
+          '<button type="button" class="sv-act sv-act--a3" data-portal-close aria-label="Close 3D stage">Close</button>' +
+        '</div>' +
+        '<div data-hb-modal-stage style="width:100%;height:min(68vh,540px);min-height:340px;"></div>';
+    }
 
-    models.scene.mountGroup(
-      mediaEl,
-      HB_3D_SKUS.map(function (x) { return x.sku; }),
-      {
-        lod: "lod0",
-        onSelectIndex: function (idx) {
-          activeIdx = idx;
-        },
-        onPromoteIndex: function (idx) {
-          var item = HB_3D_SKUS[idx] || HB_3D_SKUS[0];
-          models.scene.promoteModal(item.sku, "SpaceVanta · " + item.label, canvasWrap);
+    var tabsWrap = modal.querySelector("[data-hb-modal-tabs]");
+    var stageHost = modal.querySelector("[data-hb-modal-stage]");
+
+    function renderModalSku(idx) {
+      curIdx = idx;
+      if (tabsWrap) {
+        tabsWrap.innerHTML = "";
+        HB_3D_SKUS.forEach(function (it, i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "sv-hb-3d-bar__btn";
+          b.setAttribute("aria-pressed", i === curIdx ? "true" : "false");
+          b.textContent = "0" + (i + 1) + " · " + it.label;
+          b.addEventListener("click", function () { renderModalSku(i); });
+          tabsWrap.appendChild(b);
+        });
+      }
+      var target = HB_3D_SKUS[curIdx];
+      models.scene.mountHot(stageHost, target.sku, { lod: "lod0" });
+    }
+
+    var portal = window.SVRootPortal.create({
+      onClose: function () {
+        if (stageHost && stageHost.__svGlbStage && typeof stageHost.__svGlbStage.dispose === "function") {
+          stageHost.__svGlbStage.dispose();
         }
       }
-    ).then(function (h) {
-      stageHandle = h;
-    }).catch(function () {});
+    });
+    portal.registerSlot(slotId, modal);
+    portal.open(slotId, triggerEl);
+    renderModalSku(curIdx);
+  }
 
-    // Sync pins 1 / 2 / 3 with 3D stage focus
+  function mountHeroBridge2DMappedShowcase() {
+    var mediaEl = root.querySelector(".sv-hb-canvas__media");
+    var dnaEl = document.querySelector("[data-sv-dna]");
+    var ds = (dnaEl && dnaEl.dataset) || {};
+    if (!mediaEl) return;
+
+    // Render 3 crisp 2D-mapped 3D baked product cards (0 WebGL on first screen!)
+    var grid = document.createElement("div");
+    grid.className = "sv-hb-2dmap-grid";
+    HB_3D_SKUS.forEach(function (it, idx) {
+      var card = document.createElement("button");
+      card.type = "button";
+      card.className = "sv-hb-2dmap-card" + (idx === 1 ? " sv-hb-2dmap-card--center" : "");
+      card.setAttribute("aria-label", "Inspect " + it.label + " in interactive 3D");
+      var posterSrc = ds[it.posterKey] || "";
+      if (posterSrc) {
+        var img = document.createElement("img");
+        img.className = "sv-hb-2dmap-card__img";
+        img.src = posterSrc;
+        img.alt = it.label;
+        img.decoding = "async";
+        card.appendChild(img);
+      }
+      var tag = document.createElement("span");
+      tag.className = "sv-hb-2dmap-card__tag";
+      tag.textContent = "3D ↗";
+      card.appendChild(tag);
+
+      card.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        openHeroPromoteModal(idx, card);
+      });
+      grid.appendChild(card);
+    });
+
+    mediaEl.innerHTML = "";
+    mediaEl.appendChild(grid);
+
+    // Sync numbered pins 1 / 2 / 3 so clicking a pin also offers instant 3D promote
     root.querySelectorAll("[data-sv-pin]").forEach(function (pinBtn, idx) {
-      pinBtn.addEventListener("click", function () {
-        if (idx < HB_3D_SKUS.length) {
-          activeIdx = idx;
-          if (stageHandle && typeof stageHandle.focusIndex === "function") {
-            stageHandle.focusIndex(idx);
-          }
-        }
+      pinBtn.addEventListener("dblclick", function () {
+        if (idx < HB_3D_SKUS.length) openHeroPromoteModal(idx, pinBtn);
       });
     });
   }
@@ -506,8 +564,8 @@
   applyKillSwitches();
   renderTrust();
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", mountHeroBridge3DShowcase);
+    document.addEventListener("DOMContentLoaded", mountHeroBridge2DMappedShowcase);
   } else {
-    mountHeroBridge3DShowcase();
+    mountHeroBridge2DMappedShowcase();
   }
 })();
