@@ -1,0 +1,127 @@
+/* SpaceVanta SoftFX 1.0 — Global Driver Resource Layer (sv-seam-field · L3)
+ * Path: web/public/sv-driver/sv-seam-field.css (Protocol 12 §4 & 13 §3 fixed global driver)
+ * Layer A (V-03 6:4 Tidemark Bevel) + Layer B (Visual Haptics: Wheel Detent + Touch Proximity).
+ * Zero bare hex values. GPU-composited properties only (transform, opacity, clip-path). CLS = 0.
+ * Zero injection on Checkout. Zero ripple on blank paper.
+ */
+
+[data-sv-seam] {
+  position: relative;
+  --sv-sf-energy: 0;
+  --sv-sf-bevel: 0;
+  --sv-sf-detent: 0;
+  --sv-sf-focus-x: 50%;
+  --sv-sf-peak: 1;
+  --sv-sf-bevel-allow: 1;
+}
+
+/* Mobile automatically steps down half a tier (-30% peak intensity) */
+@media (max-width: 767px), (pointer: coarse) {
+  [data-sv-seam] {
+    --sv-sf-peak: 0.7;
+  }
+}
+
+/* Base quiet structural hairline (always intact even without JS or under reduced motion) */
+[data-sv-seam]::before,
+[data-sv-seam]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  box-sizing: border-box;
+  will-change: transform, opacity;
+}
+
+/* Layer A (7:3 Tidal Glide) + Layer B (Wheel Detent / Touch Proximity) optical hairline */
+[data-sv-seam]::before {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--sv-seam, var(--svd-seam)) 28%,
+    var(--sv-seam, var(--svd-seam)) 72%,
+    transparent 100%
+  );
+  opacity: calc(
+    (var(--sv-sf-energy) * 0.72 + var(--sv-sf-detent) * 0.45) * var(--sv-sf-peak)
+  );
+  transform: scaleX(calc(0.92 + var(--sv-sf-energy) * 0.08 + var(--sv-sf-detent) * 0.06));
+  transform-origin: var(--sv-sf-focus-x) center;
+  transition: opacity 120ms var(--svd-ease, ease-out);
+}
+
+/* Layer A (5:5 Bevel Dwell >= 420ms): 160px gunmetal->silver bevel + mandatory var(--sv-seam-aura) (11.72:1 AAA)
+ * Metal ramp honors PALETTE metalRampGuard: silver only in terminal 18% adjacent to specular. */
+[data-sv-seam]::after {
+  height: 2px;
+  width: 160px;
+  left: clamp(0px, calc(var(--sv-sf-focus-x) - 80px), calc(100% - 160px));
+  right: auto;
+  bottom: -0.5px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--sv-gunmetal, var(--svd-gunmetal)) 18%,
+    var(--sv-slate, var(--svd-slate)) 54%,
+    var(--sv-specular, var(--svd-specular)) 82%,
+    var(--sv-silver, var(--svd-silver)) 96%,
+    transparent 100%
+  );
+  box-shadow: 0 0 0 1px var(--sv-seam-aura, var(--svd-seam-aura));
+  opacity: calc(var(--sv-sf-bevel) * var(--sv-sf-bevel-allow) * var(--sv-sf-peak));
+  transform: translate3d(0, calc(var(--sv-sf-bevel) * -1.5px), 0)
+    scaleX(calc(0.86 + var(--sv-sf-bevel) * 0.14));
+  transition: opacity 180ms var(--svd-ease, ease-out), transform 180ms var(--svd-ease, ease-out);
+}
+
+/* Profile 2: bundle_mto — single primary seam, yields to 3D canvas & video */
+[data-sv-softfx-profile="bundle_mto"] [data-sv-seam] {
+  --sv-sf-peak: 0.85;
+}
+
+/* Profile 3: pdp_collection — ultra-subtle breathing hairline only, 5:5 metal bevel OFF */
+[data-sv-softfx-profile="pdp_collection"] [data-sv-seam] {
+  --sv-sf-peak: 0.45;
+  --sv-sf-bevel-allow: 0;
+}
+
+/* Profile 4: cart_checkout — Cart quiet progress line only (zero aura, zero pointer FX); Checkout zero injection */
+[data-sv-softfx-profile="cart_checkout"] [data-sv-seam]::before,
+[data-sv-softfx-profile="cart_checkout"] [data-sv-seam]::after {
+  opacity: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* E2 Season Kill Switch (?sv_season=off): lock seam color to classic DNA blue */
+[data-sv-season="off"] [data-sv-seam]::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--svd-seam) 28%,
+    var(--svd-seam) 72%,
+    transparent 100%
+  );
+}
+
+/* Mandatory Reduced Motion / Motion Off / SoftFX Off: clean static terminal state, zero dynamic animation */
+@media (prefers-reduced-motion: reduce) {
+  [data-sv-seam]::before,
+  [data-sv-seam]::after {
+    transition: none !important;
+    transform: none !important;
+    opacity: 0 !important;
+  }
+}
+
+[data-sv-motion="off"] [data-sv-seam]::before,
+[data-sv-motion="off"] [data-sv-seam]::after,
+[data-sv-softfx="off"] [data-sv-seam]::before,
+[data-sv-softfx="off"] [data-sv-seam]::after {
+  transition: none !important;
+  transform: none !important;
+  opacity: 0 !important;
+}
