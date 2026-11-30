@@ -1,80 +1,39 @@
 {
-  "direction": "D4",
-  "mtoStatusBaselineVersion": "MTO-WORKER-014 (workers/mto-status/src/index.js on main)",
-  "mtoStatusEndpointsVerified": [
-    "GET /health",
-    "GET /mto/status",
-    "GET /mto/mine",
-    "POST /mto/request",
-    "POST /mto/confirm",
-    "POST /mto/decline",
-    "POST /mto/reopen",
-    "POST /mto/more",
-    "POST /mto/ship",
-    "POST /mto/cancel"
-  ],
-  "mtoModelLink": "DEFERRED (defer_id: mto-model)",
-  "catalogLink": "DEFERRED (defer_id: catalog)",
-  "r2CustomDomainStatus": "https://assets.spacevanta.com/ reachable (404 until user uploads R2 objects + CFOPS cache rule)",
-  "workersMtoTouched": false,
-  "protectedDataTouched": false,
-  "checkoutTouched": false,
+  "direction": "D4-R",
+  "protocolAlign": "v3.5/v3.6 (12 §3 sv-model/assets/mto/ + sv-model/product/<商品>/ + MTO-WORKER-014 + CFOPS)",
+  "r2PrefixUnified": {
+    "ecosystem": "https://assets.spacevanta.com/sv-model/assets/mto/",
+    "productSku": "https://assets.spacevanta.com/sv-model/product/mto-sku-0X/",
+    "legacyPrefixRetainedUntilMigration": "m/",
+    "cfopsRequest": "requests/CFOPS/mto-r2-prefix-cache.request.md"
+  },
+  "mergedManifest": {
+    "path": "u-runs/ag/mto/R1/MODEL_MANIFEST.json",
+    "totalModels": 25,
+    "d3Models": 16,
+    "d6Models": 9,
+    "sha256": "cfcd2e8a6b957a8413405743a4fa15641c92489d08b7c334d95bc5236728b8f5"
+  },
+  "linksAndDeferred": {
+    "linksStaged": "u-runs/ag/mto/R1/D4/links/LINKS.md",
+    "deferredProposalStaged": "u-runs/ag/mto/R1/D4/deferred/mto-model-worker/PROPOSAL.md",
+    "mtoModelStatus": "DEFERRED (defer_id: mto-model-worker)",
+    "workersMtoTouched": false
+  },
+  "workerBaseUrl": "https://space-vanta-mto-status.huzetao.workers.dev",
+  "workerVersion": "MTO-WORKER-014",
   "liveProbes": [
-    {
-      "url": "https://space-vanta-mto-status.huzetao.workers.dev/health",
-      "method": "GET",
-      "status": 200,
-      "ok": true,
-      "sample": "{\"ok\":true,\"version\":\"MTO-WORKER-014\"}"
-    },
-    {
-      "url": "https://space-vanta-mto-status.huzetao.workers.dev/mto/status?code=SV-TEST-0000",
-      "method": "GET",
-      "status": 404,
-      "ok": true,
-      "sample": "{\"ok\":false,\"error\":\"not_found\"}"
-    },
-    {
-      "url": "https://space-vanta-shipping-intelligence.huzetao.workers.dev/geo",
-      "method": "GET",
-      "status": 200,
-      "ok": true,
-      "sample": "{\"ok\":true,\"country\":\"US\"}"
-    },
-    {
-      "url": "https://space-vanta-shipping-intelligence.huzetao.workers.dev/markets",
-      "method": "GET",
-      "status": 200,
-      "ok": true,
-      "sample": "{\"ok\":true,\"version\":\"001G-R39-FESTIVAL-POOL\",\"markets\":[{\"market\":\"hk\",\"front\":\"HK\",\"path\":\"/\",\"country\":\"HK\",\"currency\":\"HKD\",\"quoted\":true,\"languagePaths\":[\"/es/\",\"/zh-hant-tw/\"]},{\"market\":\"us\",\"front\":\"US\",\"path\":\"/en-us/\",\"country\":\"US\",\"currency\":\"USD\","
-    },
-    {
-      "url": "https://space-vanta-shipping-intelligence.huzetao.workers.dev/deadline",
-      "method": "POST",
-      "status": 200,
-      "ok": true,
-      "sample": "{\"ok\":true,\"version\":\"001G-R39-FESTIVAL-POOL\",\"country\":\"US\",\"market\":{\"market\":\"us\",\"front\":\"US\",\"path\":\"/en-us/\",\"country\":\"US\",\"currency\":\"USD\",\"quoted\":true,\"languagePaths\":[\"/ar-us/\",\"/es-us/\",\"/zh-hant-tw-us/\"]},\"event\":\"2026-12-25\",\"today\":\"2026-11-30\","
-    },
-    {
-      "url": "https://space-vanta-market-festival.huzetao.workers.dev/market/active?market=hk",
-      "method": "GET",
-      "status": 200,
-      "ok": true,
-      "sample": "{\"market\":\"hk\",\"country\":\"HK\",\"as_of\":\"2026-11-30T04:16:05.657Z\",\"primary\":{\"festival_id\":\"christmas\",\"name\":\"Christmas\",\"role\":\"primary\",\"headline\":\"Christmas gifts by air \u00b7 order by Dec 21\",\"event_date\":\"2026-12-25\",\"ends_at\":\"2026-12-25\",\"cutoffs\":{\"air\":\"2"
-    },
-    {
-      "url": "https://space-vanta-bundle.huzetao.workers.dev/bundle/offer?count=2",
-      "method": "GET",
-      "status": 200,
-      "ok": true,
-      "sample": "{\"ok\":true,\"active\":true,\"cycle\":\"01\",\"count\":2,\"tiers\":[{\"code\":\"SV-01-B1-3\",\"min\":3,\"percent\":3,\"endsAt\":null},{\"code\":\"SV-01-B1-4\",\"min\":4,\"percent\":5,\"endsAt\":null},{\"code\":\"SV-01-B1-6\",\"min\":6,\"percent\":7,\"endsAt\":null}],\"pick\":null,\"next\":{\"code\":\"SV-01-"
-    },
-    {
-      "url": "https://assets.spacevanta.com/sv-model/assets/mto/MODEL_MANIFEST.json",
-      "method": "GET",
-      "status": 404,
-      "ok": true,
-      "sample": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <link rel=\"icon\" href=\"https://www.cloudflare.com/favicon.ico\" />\n    <title>Not Found</title>\n    <style>\n "
-    }
-  ]
+    { "method": "GET", "path": "/health", "http": 200, "timeSec": 2.206, "body": "{\"ok\":true,\"version\":\"MTO-WORKER-014\"}" },
+    { "method": "GET", "path": "/mto/status?code=SV-TEST-0000", "http": 404, "timeSec": 3.224, "body": "{\"ok\":false,\"error\":\"not_found\"}" },
+    { "method": "GET", "path": "/mto/mine", "http": 200, "timeSec": 2.531, "body": "{\"ok\":true,\"requests\":[]}" },
+    { "method": "POST", "path": "/mto/request", "http": 400, "timeSec": 0.389, "body": "{\"ok\":false,\"error\":\"text_required\"}" },
+    { "method": "POST", "path": "/mto/confirm", "http": 404, "timeSec": 0.421, "body": "{\"ok\":false,\"error\":\"not_found\"}" },
+    { "method": "POST", "path": "/mto/decline", "http": 404, "timeSec": 2.456, "body": "{\"ok\":false,\"error\":\"not_found\"}" },
+    { "method": "POST", "path": "/mto/reopen", "http": 404, "timeSec": 2.524, "body": "{\"ok\":false,\"error\":\"not_found\"}" }
+  ],
+  "fallbackTests": {
+    "timeoutGt3s": { "ok": false, "silentFallback": true, "reason": "timeout_gt_3s", "ms": 3008 },
+    "http5xx": { "ok": false, "silentFallback": true, "reason": "http_503", "ms": 18 }
+  },
+  "probeLog": "u-runs/ag/mto/R1/D4/d4_r_probe_and_fallback_log.txt"
 }

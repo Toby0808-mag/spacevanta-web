@@ -1,0 +1,15 @@
+=== 1. scripts/paths_check.py ===
+EXIT: 0
+OK: paths passed
+
+=== 2. Zero Bare Hex Scan (code lines, excl dna*.css & sv-vendor) ===
+HITS: 0
+
+=== 3. BRAND_TERMS 5-word notranslate check ===
+BRAND_TERMS.json confirmed: ['SpaceVanta', 'Space Vanta']
+5-word protected list: ['SpaceVanta', 'Space Vanta', 'Bundle', 'MTO', 'Scene']
+u-runs/ag/mto/R1/D1/locales_en_patch_mto.json: missing_terms=[], has_notranslate_attrs=True
+u-runs/ag/mto/R1/D1/d1_brand_market_audit.json: missing_terms=[], has_notranslate_attrs=True
+
+=== 4. PALETTE v1.2.1 --sv-ink-muted Calibration ===
+dna_d1_calibrated.css has #6B655C and no #595C66: True

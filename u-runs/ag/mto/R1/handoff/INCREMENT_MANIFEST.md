@@ -1,47 +1,16 @@
-# INCREMENT_MANIFEST.md (U1-mto-R1 Deployable Physical Handoff Package · v3.5/v3.6 Aligned)
-
-DRIVE_SYNCED: yes
-
-新增|D1/d1_brand_market_audit.json|sha256=5eb5859688e23f13d71a94a9192e574230754d4fcdf827159b772af83a1a16fa|bytes=624
-新增|D1/dna_d1_calibrated.css|sha256=7b553bdce5cfa5182bfa20676bf09c4cf161585ea48a84e45a4961b0fd3a3225|bytes=209
-新增|D1/locales_en_patch_mto.json|sha256=241c5be31a86acd901a13a160f894ad1b9a70cdacbb0e27f627ae6e35a74dd1c|bytes=195
-新增|D1/sv-core_d1_hk_default.js|sha256=fecc89fbcf8b777a6ae0b9295c3c0858bb1ac07e56281183ee0d33d84ee3b422|bytes=363
-新增|D2/d2_driver_verification.json|sha256=4d809cfe364d5e3c216ad88fca7775b424cbd85793cbcd6bb66078096dedfe95|bytes=307
-新增|D2/web/components/sv-driver/sv-driver-mto.css|sha256=06ea67fbc2dfad9568e82d6f07801f279811bba2b346637130bc883ae497fee0|bytes=208
-新增|D2/web/components/sv-driver/sv-driver-mto.html|sha256=89e5f0766c31cf95b0cbfa7704aff42f066bae3f643009108364e0f23a28842b|bytes=363
-新增|D2/web/public/sv-driver/MtoGlobalDriver.js|sha256=a163136b6ce2329ee9d11d7f38d2a0c2da0c10728c7ed600590d650f2881cee5|bytes=2909
-新增|D3/MODEL_MANIFEST.json|sha256=a796fd406cc39ec0e6e0c4adfef5b7a047492294caffb611af5f0885d2238e0c|bytes=5843
-新增|D3/SV_MOTHER_MTO_v01.glb|sha256=fe38fb07809ce6fdcca297cbc92cc336312f164c61db472aa72d02eade3adf58|bytes=648
-新增|D3/SV_MTO_SKU_01_v01.glb|sha256=143e145f3dee8f5bcfacf4b311f8df4d5f35d3137349879247a7f93e8c066f27|bytes=15700
-新增|D3/SV_MTO_SKU_01_v01_lod1.glb|sha256=c720f29c017eeb365654533b3f8428da6ec32cf3c952d1318d3b9ed43489335f|bytes=9932
-新增|D3/SV_MTO_SKU_01_v01_lod2.glb|sha256=629fe788ed0524d063f1428902b9c3de5703e0c32d9bd2bfcc7677a5de747b39|bytes=6408
-新增|D3/SV_MTO_SKU_02_v01.glb|sha256=0d89d1c1661a60e268538a1572756dc827419aa94c04f862e0cd68ceb778d13c|bytes=9336
-新增|D3/SV_MTO_SKU_02_v01_lod1.glb|sha256=39ec11c99bb5dc2dbd874649b6d1e4d68d9198b92253785b8009c19b93b6430b|bytes=6112
-新增|D3/SV_MTO_SKU_02_v01_lod2.glb|sha256=84e00d4b87fb02c4dbb0584f15d19e37924decf6c0bfdb7086d56627676305ea|bytes=4940
-新增|D3/SV_MTO_SKU_03_v01.glb|sha256=5f8af1f45b4efdfe932f765b07fab16ed581933d7e15734cc5c69dabd116ec39|bytes=15716
-新增|D3/SV_MTO_SKU_03_v01_lod1.glb|sha256=3a05a27bb9d30fe6b21238a698b2af1def15943a16190007327f78ae14aa6fb6|bytes=9944
-新增|D3/SV_MTO_SKU_03_v01_lod2.glb|sha256=d8c8826dc0e6db69a60b3087760057a1b4ec7b8ca80b43ca895c5320d67a5b9c|bytes=6424
-新增|D3/SV_MTO_SKU_04_v01.glb|sha256=288b9147bdb586790fc93591ed22305e6c50209aeb1e49c493d4bb4c4c9067c0|bytes=9352
-新增|D3/SV_MTO_SKU_04_v01_lod1.glb|sha256=d4455b92bc3f5ce69e3cee506f7237861345833871e97a72c2f8cb1437940a02|bytes=6128
-新增|D3/SV_MTO_SKU_04_v01_lod2.glb|sha256=f850322d1c71681099d38fc47d420b434ce170cf35e3ef43c8e197a57207ff2f|bytes=4956
-新增|D3/SV_MTO_SKU_05_v01.glb|sha256=22bebe3e579ad6b9554a84f7453f5b44ce4894b8ce7fb3bb6285ac6917787c04|bytes=9392
-新增|D3/SV_MTO_SKU_05_v01_lod1.glb|sha256=2f7d1905402eb555a804342c13d08a6ca21741ec2c4578f06a89f739b5ab685e|bytes=6168
-新增|D3/SV_MTO_SKU_05_v01_lod2.glb|sha256=b14f50f8a90aff15ff189926c177da760efc0dd35d0254e67a89e54cca7fea67|bytes=5000
-新增|D4/d4_mto_status_integration_report.json|sha256=65c44a9c29f070c89221978db8f0c36c69b275eb710ef4082bd5625c379fcef9|bytes=3802
-新增|D5/d5_smart_model_report.json|sha256=e6829de7fc9a9b6a882be96ce5f321941ead222815efaaba2e7e9962000694e5|bytes=195
-新增|D5/smartModelMtoG0Contract.mjs|sha256=aff9e725f511ee91b7b863facab45c3c3593acf617bd49c548606f2f03db2954|bytes=706
-新增|D6/MODEL_MANIFEST.json|sha256=e5f1c9ded9358fef4e23310ed5ca6dea9d55ec1a0ba1ba01b52e7508771bcafc|bytes=3365
-新增|D6/SV_MP_MTO_BLOCK_v01.glb|sha256=509395fff74b4cabfda9b5864ef5f9302e6688ca7d3860093450e8fef2f271a5|bytes=36276
-新增|D6/SV_MP_MTO_BLOCK_v01_lod1.glb|sha256=9afb2177a503163a462a4025c3eb3fb0750676dd438add9df01612a7cf9a4968|bytes=28884
-新增|D6/SV_MP_MTO_BLOCK_v01_lod2.glb|sha256=5347ecc2ef63ad2f63a8ff8fd8d96363ccc900c2d81c5c7bada23f51300c9947|bytes=25032
-新增|D6/SV_MP_MTO_FOLIO_v01.glb|sha256=5840022d718645e5b061fbc7c44ca9d8097fe767df703f990045c966e781b773|bytes=17252
-新增|D6/SV_MP_MTO_FOLIO_v01_lod1.glb|sha256=b240d812f1ae661fe4f93842fa876edce49c4f3e3798673511ab07c391dda1fd|bytes=15592
-新增|D6/SV_MP_MTO_FOLIO_v01_lod2.glb|sha256=5c0ed85e705ed47d0c9fec5d22e660eb567b4e6d5e89f217ee7e7709a1396f67|bytes=12680
-新增|D6/SV_MP_MTO_PRISM_v01.glb|sha256=e5e48931c32b758c6eb0db029257e711e31ab65a46642a0b9a7a8f618be61675|bytes=34112
-新增|D6/SV_MP_MTO_PRISM_v01_lod1.glb|sha256=cd29bab37fe21820008578be4225b267f4a0ffdf1e92af5120ed17817832b6fa|bytes=21288
-新增|D6/SV_MP_MTO_PRISM_v01_lod2.glb|sha256=7dbb48490f85cd5818034b79b9faecd7b0492fbfc788b5b49c37c64db8d25b28|bytes=14876
-新增|D6/hidpi_real_gpu_verify_mto.html|sha256=6dd8dde16a284850c40bd03dbd6f645db78882b6d45fad911bc0b979ff55e32a|bytes=3544
-新增|D7/d7_cold_template_report.json|sha256=c6797aeddaa56fe4736e2eac32fda0dd8d9b13bcc2467331e047aef626ab8ea6|bytes=243
-新增|D7/sv-mto-template-refinement.css|sha256=fe64a430bdac2fa08f81a3c0c43f950d629e6cc711af3ba0374c59d9738296d9|bytes=272
-新增|D8/d8_material_dispose_season_report.json|sha256=db51be9cfcbd4ffc70571e315501cae411d0300a0a428511f09abbc64b22ce2b|bytes=441
-新增|GATE_C_U1_R1.json|sha256=a7a14bea0f83caeaaa721a7105318c0a15d2d7b23ce5e4f4ad45a648db5a3030|bytes=6951
+# INCREMENT_MANIFEST.md (U1-mto-R1 Round 1-F · D1-R / D4-R / D6-R)
+- **Archive**: `mto_u1_r1_deployable_handoff.zip`
+- **Size**: `405,753 B`
+- **SHA-256**: `4f02aa630801857c6f12ff9e71afa030e75106802e6342be81e1bee82c85e21c`
+- **Files Packed**: `57` files
+- **Locked (U3-D2/D3/D5/D7/D8)**: Retained intact (`498,000 / 750,000` `POOL_DIRECTIONS`)
+- **Round 1-F (`POOL_FOLLOWUP`)**: `D1-R (24,000)` + `D4-R (48,000)` + `D6-R (58,000)` = `130,000 / 150,000`
+- **Key Included Deliverables**:
+  - `MODEL_MANIFEST.json` (merged 25 models: D3 16 + D6 9, aligned to `sv-model/assets/mto/` & `sv-model/product/mto-sku-0X/`)
+  - `links/LINKS.md` (with `mto-model` `DEFERRED`, `mto-status` `LINKED`, `models-base` aligned)
+  - `deferred/mto-model-worker/PROPOSAL.md`
+  - `requests/CFOPS/mto-r2-prefix-cache.request.md`
+  - `D1/dna_d1_calibrated.css` (`--sv-ink-muted: #6B655C`, `H=36.0 deg`) + `D1/d1_r_validation_log.txt`
+  - `D4/d4_mto_status_integration_report.json` + `D4/d4_r_probe_and_fallback_log.txt`
+  - `D6/SV_MP_MTO_PRISM_v01.glb` (`588 tris`, `60fps`) + `D6/SV_MP_MTO_BLOCK_v01_lod1.glb` (`372 tris`, `60fps`) + `D6/hidpi_real_gpu_evidence/*.png` (6 PNGs, `pureBlackPct = 0.00%`)
+  - `GATE_C_U1_R1.json` (`25/25 PASS`, `60fps`, `pureBlackPct = 0%`)

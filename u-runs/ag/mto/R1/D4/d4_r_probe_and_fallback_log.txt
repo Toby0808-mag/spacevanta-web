@@ -1,0 +1,27 @@
+=== MTO-WORKER-014 Live Route Probes (curl) ===
+[GET] https://space-vanta-mto-status.huzetao.workers.dev/health (health check)
+  -> {"ok":true,"version":"MTO-WORKER-014"}
+HTTP:200 TIME:2.206176s
+[GET] https://space-vanta-mto-status.huzetao.workers.dev/mto/status?code=SV-TEST-0000 (status lookup (expected 404 not_found))
+  -> {"ok":false,"error":"not_found"}
+HTTP:404 TIME:3.224280s
+[GET] https://space-vanta-mto-status.huzetao.workers.dev/mto/mine (my requests (no auth/empty -> expected 400/401/200))
+  -> {"ok":true,"requests":[]}
+HTTP:200 TIME:2.531005s
+[POST] https://space-vanta-mto-status.huzetao.workers.dev/mto/request (request validation (empty body -> expected 400))
+  -> {"ok":false,"error":"text_required"}
+HTTP:400 TIME:0.389456s
+[POST] https://space-vanta-mto-status.huzetao.workers.dev/mto/confirm (confirm validation (empty body -> expected 400))
+  -> {"ok":false,"error":"not_found"}
+HTTP:404 TIME:0.421120s
+[POST] https://space-vanta-mto-status.huzetao.workers.dev/mto/decline (decline validation (empty body -> expected 400))
+  -> {"ok":false,"error":"not_found"}
+HTTP:404 TIME:2.456461s
+[POST] https://space-vanta-mto-status.huzetao.workers.dev/mto/reopen (reopen validation (empty body -> expected 400))
+  -> {"ok":false,"error":"not_found"}
+HTTP:404 TIME:2.524356s
+
+=== >3s Timeout & 5xx Silent Degradation Test (Node) ===
+EXIT: 0
+TIMEOUT_3S_TEST: {"ok":false,"silentFallback":true,"reason":"timeout_gt_3s","ms":3008}
+HTTP_5XX_TEST: {"ok":false,"silentFallback":true,"reason":"http_503","ms":18}
