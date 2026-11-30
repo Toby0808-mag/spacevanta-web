@@ -1,16 +1,16 @@
 # 增量包清单（只含本次改动；未改动的文件不在包内）
 
 BASE: gov/v36
-HEAD: gov/v37b
+HEAD: gov/v37d
 
 新增 2 / 替换 7 / 删除 1
 
 删除|docs/protocols/11_交付协议_三端_v1.0.md|（请在仓库中删除此文件）
-新增|docs/protocols/11_交付协议_三端_v2.0.md|sha256=87bff45e7d974434e13a266e7b6b26da111705a3ae81fe589d6a51f19878fdae
+新增|docs/protocols/11_交付协议_三端_v2.0.md|sha256=02cf8c9f1139bada5907c360493294218f403caaa68b0449e698fcb9c30c08b3
 新增|scripts/gemini_unpack.py|sha256=57f3a403cfa8efe653c18425529372beddf1d18a4f6ab4d04537d66a116e0261
-替换|.agent/rules/ownership.md|sha256=cc291f478aeee68e3097cdffac9e75e2b47c5ce44d9e83a7cc45b31bf99313b8
-替换|docs/protocols/00_总协议_v3.0.md|sha256=7b8cea93807216031380e28130aa002b26d03efc27eb939c5ad36d92a977fc8a
-替换|docs/protocols/01_Gemini设计协议_v3.0.md|sha256=062ad3fcc712bc889d9ab49a5855dbf9a94679ecf27714c5ff610137680cfa8e
+替换|.agent/rules/ownership.md|sha256=5a9524b1b4eb0c91bc1916c5cc41091736a84e6d0c4b0e7ac5a12fb177428c19
+替换|docs/protocols/00_总协议_v3.0.md|sha256=4b3566edb560f8b366897344ee9c2a38eca199a38d179f9a16898ce82656d464
+替换|docs/protocols/01_Gemini设计协议_v3.0.md|sha256=0d69f0b7ae3d13fabd98f7100de75f4f7cb67d2a22d95c5c16b39f0397da9844
 替换|docs/protocols/04_Antigravity工程施工协议_v3.0.md|sha256=033b2d9e00c43bf21d54fdf9372b9b632645fd57aafbba8a8e0a48ab46a8df77
 替换|docs/protocols/05_Cursor辅助接管协议_v3.0.md|sha256=cbc0e90ca389750872ebbc1da61f6a7a0f7fe625719578a36a4d7ef8d08ed514
 替换|docs/protocols/09_施工记录协议_v2.0.md|sha256=0578a99d985b2215b663ab9f05251de731ee436464ff80d99374e417bb7122a5
