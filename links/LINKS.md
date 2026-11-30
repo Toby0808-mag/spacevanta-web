@@ -36,3 +36,5 @@ LINK|hcs-pg-bundle|page|{{ROUTE_BUNDLE_MASTER}}|DEFERRED|def-hcs-routes-01|待�
 LINK|hcs-pg-mto|page|{{ROUTE_MTO_MOTHER}}|DEFERRED|def-hcs-routes-01|待全站模版跑完统一绑定路由
 LINK|hcs-pg-shipping|page|{{ROUTE_SHIPPING_POLICY}}|DEFERRED|def-hcs-routes-01|待全站模版跑完统一绑定路由
 LINK|site-routes|page|-|DEFERRED|def-site-routes-01|站内固定路由表待统一开放；未开放前只保留安全占位，不伪造重定向
+LINK|bundle-worker-data|worker|bundle|LINKED|-|U1-bundle-R1 D9：对齐 contracts/ENDPOINTS.md v3.5，经 SpaceVanta.api.get('bundle', …) 只读调用 GET /bundle/pool?count=6（p50 1007.5ms，3组套装×6格=18真实商品）与 /bundle/offer?count=6（p50 38.0ms），实时驱动 bay_1..bay_6 挂载（min.y=0）；>3s(3001ms中止)/503/畸形/CORS/未配置全静默回退 V-P5；CORS 放行 https://spacevanta.com
+LINK|bundle-models-child-tray|model|https://assets.spacevanta.com/m/bundle/child/lod0/Child_Tray.glb|LINKED|-|U1-bundle-R1 D4：R2 sv-models 自定义域实测 200，但内容为旧版（46,416B，sha 833cbc4d…）≠ 主干 L5@v02（154,996B）；lod1/lod2、9 款 SKU 与 Bundle_MOTHER 共 30 个键 404，待用户按 MODEL_MANIFEST.json 上传（协议 11 §6）；禁 r2.dev
