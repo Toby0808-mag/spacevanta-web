@@ -1,0 +1,9 @@
+{
+  "mtoStatusWorker": "https://space-vanta-mto-status.huzetao.workers.dev",
+  "workerVersion": "MTO-WORKER-014",
+  "r2AssetsBase": "https://assets.spacevanta.com/",
+  "mtoProductPrefix": "sv-model/product/mto/",
+  "mtoAssetsPrefix": "sv-model/assets/mto/",
+  "defaultMarket": "hk",
+  "defaultLocale": "en-US"
+}

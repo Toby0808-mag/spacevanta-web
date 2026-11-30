@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpaceVanta MTO V1-C — Shopline OS 3.0 Simulation Host</title>
+  <link rel="stylesheet" href="/web/public/sv-dna/dna.css">
+  <!-- Hostile Shopline OS 3.0 Base Theme Reset Conflict Test (must be defeated by .shopline-section .sv-mto-v1c) -->
+  <style id="shopline-base-reset-conflict">
+    body { margin: 0; background: var(--sv-paper); }
+    .shopline-section button {
+      all: unset;
+      background: tomato;
+      border: 3px dotted limegreen;
+      padding: 0;
+      min-height: 0;
+      color: royalblue;
+    }
+    .shopline-section a {
+      color: magenta;
+      text-decoration: underline;
+      background: transparent;
+      padding: 0;
+    }
+  </style>
+  <link rel="stylesheet" href="../build/sv-mto-v1c.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/web/public/sv-vendor/three/build/three.module.js",
+      "three/addons/": "/web/public/sv-vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+  <script>
+    window.__SV_WEBGL_CONTEXT_CALLS__ = 0;
+    window.__SV_PAGE_ERRORS__ = [];
+    window.addEventListener("error", (e) => window.__SV_PAGE_ERRORS__.push(String(e.message || e)));
+    window.addEventListener("unhandledrejection", (e) => window.__SV_PAGE_ERRORS__.push(String(e.reason || e)));
+    const _origGetCtx = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function(type, ...args) {
+      if (String(type).toLowerCase().includes("webgl")) {
+        window.__SV_WEBGL_CONTEXT_CALLS__ += 1;
+      }
+      return _origGetCtx.call(this, type, ...args);
+    };
+  </script>
+</head>
+<body>
+  <div id="shopline-theme-root">
+    <div id="shopline-section-mto_v1c_01" class="shopline-section" data-section-id="mto_v1c_01" data-section-type="sv-mto-showcase">
+      <section class="sv-mto-v1c" data-sv-mto-v1c data-sv-market="hk" data-sv-mode="hot" data-sv-models-base="../models/" data-sv-endpoints="./endpoints.json" aria-label="SpaceVanta Bespoke Made-to-Order Showcase">
+        <header class="sv-mto-v1c__head">
+          <p class="sv-mto-v1c__eyebrow"><span translate="no" class="notranslate">SpaceVanta</span> · <span translate="no" class="notranslate">MTO</span> Bespoke Hardware</p>
+          <h2 class="sv-mto-v1c__title">4100K Architectural <span translate="no" class="notranslate">MTO</span> Showcase</h2>
+          <p class="sv-mto-v1c__sub">Crafted beyond standard <span translate="no" class="notranslate">Scene</span> &amp; <span translate="no" class="notranslate">Bundle</span> editions by <span translate="no" class="notranslate">Space Vanta</span> — select an edition to inspect on the central brushed pedestal.</p>
+        </header>
+
+        <div class="sv-mto-v1c__grid" role="tablist" aria-label="Featured MTO Products">
+          <div class="sv-mto-v1c__col">
+            <button type="button" class="sv-mto-v1c__card" role="tab" id="mto-card-01" aria-selected="true" data-mto-index="0">
+              <span class="sv-mto-v1c__collection">Bespoke Tea Architecture</span>
+              <span class="sv-mto-v1c__name">Architectural Tea Caddy</span>
+              <span class="sv-mto-v1c__craft">Double-Wall Anodized · 45° Pewter Lid</span>
+            </button>
+            <button type="button" class="sv-mto-v1c__card" role="tab" id="mto-card-02" aria-selected="false" data-mto-index="1">
+              <span class="sv-mto-v1c__collection">Atelier Scent Hardware</span>
+              <span class="sv-mto-v1c__name">Modular Incense Monolith</span>
+              <span class="sv-mto-v1c__craft">5-Step Brushed Louvers · Seam Slot</span>
+            </button>
+          </div>
+
+          <div class="sv-mto-v1c__stage-wrap">
+            <div class="sv-mto-v1c__stage">
+              <img class="sv-mto-v1c__poster" src="../cold_01map/SV_CHILD_COLD_MTO_V1C_01.webp" alt="Architectural Tea Caddy — Bespoke Tea Architecture" width="800" height="800" decoding="sync">
+              <div class="sv-mto-v1c__stage-caption">
+                <span data-sv-stage-name>Architectural Tea Caddy</span>
+                <span>hero_mto_mount · 4100K</span>
+              </div>
+            </div>
+            <a class="sv-mto-v1c__cta" id="mto-customize-cta" href="/hk/pages/made-to-order?sku=mto-caddy-01&amp;collection=bespoke-tea-architecture&amp;zero_reset=1">
+              Customize <span translate="no" class="notranslate">&nbsp;MTO&nbsp;</span> Specification →
+            </a>
+          </div>
+
+          <div class="sv-mto-v1c__col">
+            <button type="button" class="sv-mto-v1c__card" role="tab" id="mto-card-03" aria-selected="false" data-mto-index="2">
+              <span class="sv-mto-v1c__collection">Precision Brew Vessels</span>
+              <span class="sv-mto-v1c__name">Bespoke Pour-Over Carafe</span>
+              <span class="sv-mto-v1c__craft">Tapered Thermal Collar · Flared Spout</span>
+            </button>
+            <button type="button" class="sv-mto-v1c__card" role="tab" id="mto-card-04" aria-selected="false" data-mto-index="3">
+              <span class="sv-mto-v1c__collection">Signature Desk Objects</span>
+              <span class="sv-mto-v1c__name">Presentation Valet Coffret</span>
+              <span class="sv-mto-v1c__craft">360° Seam Reveal · Stepped Lid</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <script type="application/json" data-sv-mto-schema>
+      {
+        "market": "hk",
+        "locale": "en-US",
+        "mode": "hot",
+        "stageGlb": "SV_MP_MTO_STAGE_V1C_v01.glb",
+        "modelsBase": "../models/",
+        "endpointsUrl": "./endpoints.json",
+        "items": [
+          {
+            "sku": "mto-caddy-01",
+            "collectionSlug": "bespoke-tea-architecture",
+            "collectionLabel": "Bespoke Tea Architecture",
+            "title": "Architectural Tea Caddy",
+            "glbFile": "SV_MTO_PROD_01_v01.glb",
+            "coldImage": "../cold_01map/SV_CHILD_COLD_MTO_V1C_01.webp"
+          },
+          {
+            "sku": "mto-monolith-02",
+            "collectionSlug": "atelier-scent-hardware",
+            "collectionLabel": "Atelier Scent Hardware",
+            "title": "Modular Incense Monolith",
+            "glbFile": "SV_MTO_PROD_02_v01.glb",
+            "coldImage": "../cold_01map/SV_CHILD_COLD_MTO_V1C_02.webp"
+          },
+          {
+            "sku": "mto-carafe-03",
+            "collectionSlug": "precision-brew-vessels",
+            "collectionLabel": "Precision Brew Vessels",
+            "title": "Bespoke Pour-Over Carafe",
+            "glbFile": "SV_MTO_PROD_03_v01.glb",
+            "coldImage": "../cold_01map/SV_CHILD_COLD_MTO_V1C_03.webp"
+          },
+          {
+            "sku": "mto-coffret-04",
+            "collectionSlug": "signature-desk-objects",
+            "collectionLabel": "Signature Desk Objects",
+            "title": "Presentation Valet Coffret",
+            "glbFile": "SV_MTO_PROD_04_v01.glb",
+            "coldImage": "../cold_01map/SV_CHILD_COLD_MTO_V1C_04.webp"
+          }
+        ]
+      }
+      </script>
+    </div>
+  </div>
+
+  <script type="module">
+    import {
+      mountMtoSection,
+      unmountMtoSection,
+      getActiveInstance,
+      bindShoplineLifecycle,
+      fetchWithSilentTimeout,
+      buildMadeToOrderUrl
+    } from "../build/sv-mto-v1c.js";
+
+    const params = new URLSearchParams(location.search);
+    const mode = (params.get("mode") || "hot").toLowerCase();
+    const market = params.get("market") || "hk";
+    const sectionEl = document.getElementById("shopline-section-mto_v1c_01");
+    const rootEl = sectionEl.querySelector("[data-sv-mto-v1c]");
+    rootEl.setAttribute("data-sv-mode", mode);
+    rootEl.setAttribute("data-sv-market", market);
+
+    bindShoplineLifecycle({ mode });
+    window.__SV_MTO_API__ = {
+      mountMtoSection,
+      unmountMtoSection,
+      getActiveInstance,
+      fetchWithSilentTimeout,
+      buildMadeToOrderUrl
+    };
+
+    (async () => {
+      await mountMtoSection(sectionEl, { mode });
+      if (mode === "cold") {
+        const imgs = Array.from(document.images);
+        await Promise.all(imgs.map((img) => img.decode().catch(() => {})));
+      }
+      window.__SV_HOST_READY__ = true;
+    })();
+  </script>
+</body>
+</html>

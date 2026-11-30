@@ -1,0 +1,90 @@
+{
+  "pass": true,
+  "allImagesDecoded": true,
+  "coldBakes": [
+    {
+      "id": "SV_CHILD_COLD_MTO_V1C_01",
+      "dimensions": "800x800",
+      "pngBytes": 54129,
+      "webpBytes": 17186,
+      "borderMaxDeltaE": 0.0,
+      "wcRatio": 324.67,
+      "pureBlackPct": 0.0
+    },
+    {
+      "id": "SV_CHILD_COLD_MTO_V1C_02",
+      "dimensions": "800x800",
+      "pngBytes": 42686,
+      "webpBytes": 16034,
+      "borderMaxDeltaE": 0.0,
+      "wcRatio": 425.34,
+      "pureBlackPct": 0.0
+    },
+    {
+      "id": "SV_CHILD_COLD_MTO_V1C_03",
+      "dimensions": "800x800",
+      "pngBytes": 60182,
+      "webpBytes": 18006,
+      "borderMaxDeltaE": 0.0,
+      "wcRatio": 255.35,
+      "pureBlackPct": 0.0
+    },
+    {
+      "id": "SV_CHILD_COLD_MTO_V1C_04",
+      "dimensions": "800x800",
+      "pngBytes": 44516,
+      "webpBytes": 17886,
+      "borderMaxDeltaE": 0.0,
+      "wcRatio": 132.49,
+      "pureBlackPct": 0.0
+    }
+  ],
+  "results": [
+    {
+      "canvasCount": 0,
+      "webglContextCalls": 0,
+      "scrollWidth": 1440,
+      "allImagesDecoded": true,
+      "images": [
+        {
+          "src": "../cold_01map/SV_CHILD_COLD_MTO_V1C_01.webp",
+          "complete": true,
+          "naturalWidth": 800,
+          "naturalHeight": 800
+        }
+      ],
+      "ctaHref": "/hk/pages/made-to-order?sku=mto-caddy-01&collection=bespoke-tea-architecture&zero_reset=1",
+      "pageErrors": [],
+      "viewport": "1440x900@2x",
+      "glbRequests": 0,
+      "card2SwitchedHref": "/hk/pages/made-to-order?sku=mto-monolith-02&collection=atelier-scent-hardware&zero_reset=1",
+      "activeIdAfterEsc": "mto-card-02",
+      "escFocusReturnOk": true,
+      "zeroWebGL": true,
+      "noHScroll": true
+    },
+    {
+      "canvasCount": 0,
+      "webglContextCalls": 0,
+      "scrollWidth": 375,
+      "allImagesDecoded": true,
+      "images": [
+        {
+          "src": "../cold_01map/SV_CHILD_COLD_MTO_V1C_01.webp",
+          "complete": true,
+          "naturalWidth": 800,
+          "naturalHeight": 800
+        }
+      ],
+      "ctaHref": "/hk/pages/made-to-order?sku=mto-caddy-01&collection=bespoke-tea-architecture&zero_reset=1",
+      "pageErrors": [],
+      "viewport": "375x812@3x",
+      "glbRequests": 0,
+      "card2SwitchedHref": "/hk/pages/made-to-order?sku=mto-monolith-02&collection=atelier-scent-hardware&zero_reset=1",
+      "activeIdAfterEsc": "mto-card-02",
+      "escFocusReturnOk": true,
+      "zeroWebGL": true,
+      "noHScroll": true
+    }
+  ]
+}

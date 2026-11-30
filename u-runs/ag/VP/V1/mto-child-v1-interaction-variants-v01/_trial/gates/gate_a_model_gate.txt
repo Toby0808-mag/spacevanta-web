@@ -1,4 +1,4 @@
 # Gate A · scripts/model_gate.py (mirrored strict check without _trial/ exemption)
-P1 + V1 total GLBs: 13
+V1-C total GLBs: 16
 OK: model-gate passed
 EXIT=0

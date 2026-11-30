@@ -41,6 +41,7 @@ TRY|T0002|2026-11-29 13:20|ag/sv-dna-global-kit-L5v01|PASS|fallback,global-kit,p
 TRY|T0003|2026-11-29 21:44|ag/sv-dna-global-kit-L5v01|PASS|400px-drawer,ov-1a,sv-dna-global-kit|Align Desktop OV-1A to 400px right slide-out drawer per L5@v01|Playwright 1440x900 verified ovWidth=400, ovHeight=900, ovRight=1440, 375x812 bottom 82vh sheet, g0 90x90 empty, 0 console errors|-
 TRY|T0014|2026-11-30 14:53|ag/home-catalog-shelf-L5v01-v02|PASS|final-delivery,home-catalog-shelf,v1-v02-winner|Promote V02 winning E1 parameters (4:5, 20px gap, 44px pad, flex-start tabs, subtle [+], 160ms, 2px chamfer) and clean _trial/|All gates PASS (STRICT_HEX=1, paths, links, global-scan), 0 _trial/ remaining, 0 Sline errors, pure-code V02 zip packed|-
 TRY|T0015|2026-11-30 15:34|ag-u/mto-child-vp-v01|PASS|mto,p1,v1,vp|MTO R2 P1零穿模精雕 + V1-A/V1-B变体 + 4100K Cold 2D烘焙|消除B0凸起圆柱(-32mm穿模)，改为平整微凹托盘并锁死sat_01..04_card_mount(+1.50mm净空)；完成V1-A环轨12度微倾与V1-B三层拆解轻预览及5张Cold 01MAP(ΔE<=0.347, 0 WebGL)|-
+TRY|T0016|2026-11-30 21:38|ag-u/mto-child-vp-v01|PASS|mto,s0,shopline,v1c|V1-C 中央主推MTO商品+四周原生DOM商品卡重构与Shopline OS 3.0 SL-01..SL-06门禁全绿|退役3D卫星方块与卡片贴图，改用hero_mto_mount底座+4款MTO专属3D商品与原生暖纸DOM卡片；修复/{market}/pages/made-to-order路由与Cold S0 img.decode() 100%解码；通过SL-01..SL-06三轮重挂载零泄漏与五端0偏差|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）

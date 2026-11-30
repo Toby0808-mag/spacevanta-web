@@ -1,0 +1,133 @@
+{
+  "requestId": "mto-child-v1-interaction-variants-v01 (Amendment V1-C)",
+  "pass": true,
+  "gates": {
+    "SL-01_lifecycle_3cycles_no_leak": {
+      "baselineGeometries": 9,
+      "cycles": [
+        {
+          "cycle": 1,
+          "selectedAttr": true,
+          "clickedCardId": "mto-card-02",
+          "ariaSelected": true,
+          "ctaHref": "/hk/pages/made-to-order?sku=mto-monolith-02&collection=atelier-scent-hardware&zero_reset=1",
+          "geometries": 9,
+          "deltaFromBaseline": 0,
+          "whiteScreen": false
+        },
+        {
+          "cycle": 2,
+          "selectedAttr": true,
+          "clickedCardId": "mto-card-03",
+          "ariaSelected": true,
+          "ctaHref": "/hk/pages/made-to-order?sku=mto-carafe-03&collection=precision-brew-vessels&zero_reset=1",
+          "geometries": 9,
+          "deltaFromBaseline": 0,
+          "whiteScreen": false
+        },
+        {
+          "cycle": 3,
+          "selectedAttr": true,
+          "clickedCardId": "mto-card-04",
+          "ariaSelected": true,
+          "ctaHref": "/hk/pages/made-to-order?sku=mto-coffret-04&collection=signature-desk-objects&zero_reset=1",
+          "geometries": 9,
+          "deltaFromBaseline": 0,
+          "whiteScreen": false
+        }
+      ],
+      "maxAbsGeometryDelta": 0,
+      "pass": true
+    },
+    "SL-02_schema_worker_and_gt3s_fallback": {
+      "endpointsLoaded": true,
+      "slowTimeoutAborted": true,
+      "slowElapsedMs": 3000.3,
+      "http503SilentDegraded": true,
+      "pageErrorsCount": 0,
+      "pass": true,
+      "liveWorkerHealthProbe": "{\"ok\":true,\"version\":\"MTO-WORKER-014\"}",
+      "liveWorkerOk": true
+    },
+    "SL-03_css_isolation_brand_375px_touch": {
+      "pass": true,
+      "computedStyles": {
+        "inactiveCardBg": "rgb(243, 239, 232)",
+        "inactiveCardBorderWidth": "1px",
+        "inactiveCardBorderColor": "rgb(228, 221, 208)",
+        "activeCardBorderWidth": "2px",
+        "activeCardBorderColor": "rgb(29, 107, 255)",
+        "ctaBg": "rgb(49, 53, 64)",
+        "ctaTextDecoration": "none",
+        "unprotectedBrandTerms": [],
+        "embeddedFormElements": 0,
+        "hardcodedPriceDetected": false,
+        "ctaHref": "/hk/pages/made-to-order?sku=mto-coffret-04&collection=signature-desk-objects&zero_reset=1",
+        "usMarketSampleUrl": "/us/pages/made-to-order?sku=mto-caddy-01&collection=bespoke-tea-architecture&zero_reset=1"
+      },
+      "mobile375": {
+        "viewportWidth": 375,
+        "scrollWidth": 375,
+        "zeroHorizontalScroll": true,
+        "touchTargets": [
+          {
+            "id": "mto-card-01",
+            "width": 172,
+            "height": 99
+          },
+          {
+            "id": "mto-card-02",
+            "width": 172,
+            "height": 99
+          },
+          {
+            "id": "mto-customize-cta",
+            "width": 351,
+            "height": 46
+          },
+          {
+            "id": "mto-card-03",
+            "width": 172,
+            "height": 115
+          },
+          {
+            "id": "mto-card-04",
+            "width": 172,
+            "height": 86
+          }
+        ],
+        "allTargetsGe44px": true
+      },
+      "tsFilesCount": 0,
+      "mockStringHits": 0,
+      "bareHexHits": 0
+    },
+    "SL-04_market_route_zero_form_zero_price": {
+      "pass": true,
+      "activeCtaHref": "/hk/pages/made-to-order?sku=mto-coffret-04&collection=signature-desk-objects&zero_reset=1",
+      "usMarketCtaHref": "/us/pages/made-to-order?sku=mto-caddy-01&collection=bespoke-tea-architecture&zero_reset=1",
+      "deadPagesMtoLinks": 0,
+      "embeddedFormElements": 0,
+      "hardcodedPriceDetected": false
+    },
+    "SL-05_cold_s0_decoded_and_zero_webgl": {
+      "pass": true,
+      "allImagesDecoded": true,
+      "maxBorderDeltaE": 0.0,
+      "minWcRatio": 132.49
+    },
+    "SL-06_five_end_zero_drift_and_gates_abc": {
+      "pass": true,
+      "gateA_model_gate": "PASS (EXIT=0, 16/16)",
+      "gateB_gltf_validator": "PASS (0 Errors, 0 Warnings, 16/16)",
+      "gateC_dual_engine": "PASS (16/16, 60fps, pureBlackPct=0.000%)",
+      "hidpi200Closeup": {
+        "pureBlackPct": 0,
+        "wcRatio": 8.23
+      },
+      "fiveEndTotalAssets": 22,
+      "fiveEndMaxByteDrift": 0,
+      "fiveEndPass": true
+    }
+  }
+}

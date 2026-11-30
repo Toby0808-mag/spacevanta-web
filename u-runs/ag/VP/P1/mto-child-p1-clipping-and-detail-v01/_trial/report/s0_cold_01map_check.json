@@ -1,12 +1,13 @@
 {
-  "pass": false,
+  "pass": true,
+  "allImagesDecoded": true,
   "results": [
     {
       "canvasCount": 0,
       "webglContextCalls": 0,
       "activeIdAfterEsc": "card-btn-02",
       "scrollWidth": 375,
-      "allImagesDecoded": false,
+      "allImagesDecoded": true,
       "viewport": "375x812@3x",
       "glbRequests": 0,
       "zeroWebGL": true,
@@ -18,7 +19,7 @@
       "webglContextCalls": 0,
       "activeIdAfterEsc": "card-btn-02",
       "scrollWidth": 1440,
-      "allImagesDecoded": false,
+      "allImagesDecoded": true,
       "viewport": "1440x900@2x",
       "glbRequests": 0,
       "zeroWebGL": true,
