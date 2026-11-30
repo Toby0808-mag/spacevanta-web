@@ -267,7 +267,7 @@
         "sv_endpoint_promotion": "https://space-vanta-promotion.huzetao.workers.dev",
         "sv_default_market": "hk",
         "sv_season_enabled": true,
-        "sv_models_base": "https://assets.spacevanta.com/m/bundle"
+        "sv_models_base": "https://assets.spacevanta.com/assets/bundle"
       }
     }
   }

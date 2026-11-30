@@ -1,0 +1,212 @@
+{{#var sv_pf_css = "sv-privilege-faq/sv-privilege-faq.css" | asset_url() /}}
+{{#stylesheet sv_pf_css unique_key=sv_pf_css preload=true rel="stylesheet" /}}
+
+<section
+  id="home-privilege-faq"
+  class="sv-pf"
+  aria-labelledby="sv-pf-faq-heading"
+  data-sv-module="home-privilege-faq"
+  data-sv-state="pf_idle"
+  data-sv-l5="L5@v01"
+>
+  <div class="sv-pf__inner">
+    <div class="sv-pf__grid">
+      <div class="sv-pf__faq">
+        <p class="sv-pf__eyebrow">{{ section.settings.faq_eyebrow | default("CROSS-BORDER CLARITY") }}</p>
+        <h2 id="sv-pf-faq-heading" class="sv-pf__heading">{{ section.settings.faq_heading | default("Frequently Asked Questions") }}</h2>
+
+        <div class="sv-trust-strip sv-pf-meta" hidden>
+          <span class="sv-trust-strip__item" data-sv-slot="pf_market_summary">HK · HKD · English</span>
+          <span class="sv-trust-strip__item" data-sv-slot="pf_ship_summary" hidden></span>
+          <span class="sv-trust-strip__item" data-sv-slot="pf_mto_summary" hidden></span>
+        </div>
+
+        <div class="sv-pf-faq">
+          <details class="sv-pf-faq__item" open>
+            <summary class="sv-pf-faq__summary">
+              <span>{{ section.settings.q1 | default("How are shipping duties and local taxes handled?") }}</span>
+              <svg class="sv-pf-faq__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+            </summary>
+            <div class="sv-pf-faq__body">
+              <p>{{ section.settings.a1 | default("Duties and shipping rules are displayed transparently for your selected market before checkout. Orders are fulfilled with full customs documentation.") }}</p>
+            </div>
+          </details>
+
+          <details class="sv-pf-faq__item">
+            <summary class="sv-pf-faq__summary">
+              <span>{{ section.settings.q2 | default("Which currency am I charged in at checkout?") }}</span>
+              <svg class="sv-pf-faq__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+            </summary>
+            <div class="sv-pf-faq__body">
+              <p>{{ section.settings.a2 | default("Prices are shown and charged in your local market currency (default HKD) via Stripe, with automatic HKD settlement by Space Vanta.") }}</p>
+            </div>
+          </details>
+
+          <details class="sv-pf-faq__item">
+            <summary class="sv-pf-faq__summary">
+              <span>{{ section.settings.q3 | default("How does Made to Order (MTO) work before I pay?") }}</span>
+              <svg class="sv-pf-faq__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+            </summary>
+            <div class="sv-pf-faq__body">
+              <p>{{ section.settings.a3 | default("Submitting an MTO brief incurs zero upfront charge. Our Hong Kong sourcing team confirms specifications, lead time, and final quote before any payment is requested.") }}</p>
+            </div>
+          </details>
+
+          <details class="sv-pf-faq__item">
+            <summary class="sv-pf-faq__summary">
+              <span>{{ section.settings.q4 | default("Can I combine Bundle items with regular catalog items?") }}</span>
+              <svg class="sv-pf-faq__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+            </summary>
+            <div class="sv-pf-faq__body">
+              <p>{{ section.settings.a4 | default("Yes. Scene bundles and everyday catalog products share your shopping bag while maintaining separate curated pools and clear dispatch estimates.") }}</p>
+            </div>
+          </details>
+
+          <details class="sv-pf-faq__item">
+            <summary class="sv-pf-faq__summary">
+              <span>{{ section.settings.q5 | default("How do I reach human customer support if an order needs help?") }}</span>
+              <svg class="sv-pf-faq__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+            </summary>
+            <div class="sv-pf-faq__body">
+              <p>{{ section.settings.a5 | default("Every inquiry is answered by our Hong Kong support team via Email or WhatsApp—never an automated bot.") }}</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="sv-pf__links-row">
+          <a class="sv-pf__link" href="{{ section.settings.route_faq | default("#home-privilege-faq") }}" data-route-key="route.faq">Read Full FAQ →</a>
+          <a class="sv-pf__link" href="{{ section.settings.route_policy_shipping | default("#home-privilege-faq") }}" data-route-key="route.policy_shipping">Shipping &amp; Duties Policy →</a>
+        </div>
+      </div>
+
+      <div class="sv-pf__privilege">
+        <div class="sv-pf-card">
+          <p class="sv-pf__eyebrow">{{ section.settings.priv_eyebrow | default("FOUNDING PRIVILEGE") }}</p>
+          <h2 class="sv-pf__heading">{{ section.settings.priv_heading | default("Quiet Access to New Releases") }}</h2>
+          <p class="sv-pf-card__copy">
+            {{ section.settings.priv_copy | default("Receive early dispatch notices for limited batches, seasonal non-food objects, and MTO allocation windows—no spam, no popups.") }}
+          </p>
+
+          <form class="sv-pf-form" action="{{ section.settings.route_privilege_join | default("#home-privilege-faq") }}" method="post" novalidate data-sv-pf-form>
+            <label class="sv-pf-form__label" for="sv-pf-email">Email Address</label>
+            <input
+              id="sv-pf-email"
+              class="sv-input sv-pf-form__input"
+              type="email"
+              name="email"
+              autocomplete="email"
+              inputmode="email"
+              placeholder="name@example.com"
+              aria-describedby="sv-pf-email-hint"
+              required
+            />
+            <p id="sv-pf-email-hint" class="sv-pf-form__hint" data-sv-pf-hint role="status" hidden></p>
+            <button type="submit" class="sv-act sv-act--a1 sv-pf-form__submit" data-sv-pf-submit>
+              <span>{{ section.settings.priv_cta | default("Join Founding Privilege") }}</span>
+            </button>
+          </form>
+
+          <p class="sv-pf-card__note">
+            Managed directly by <span translate="no" class="notranslate">Space Vanta</span>. Review our
+            <a class="sv-pf__link" href="{{ section.settings.route_privilege_policy | default("#home-privilege-faq") }}" data-route-key="route.privilege_policy">Privilege Program Terms</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sv-pf-eco" aria-label="The Space Ecosystem">
+      <p class="sv-pf-eco__label">The Space Ecosystem</p>
+      <ul class="sv-pf-eco__nodes">
+        <li class="sv-pf-eco__node sv-pf-eco__node--live">
+          <span class="sv-pf-eco__dot" aria-hidden="true"></span>
+          <span>01 <span translate="no" class="notranslate">Space Vanta</span> · Live now</span>
+        </li>
+        <li class="sv-pf-eco__node">
+          <span class="sv-pf-eco__dot" aria-hidden="true"></span>
+          <span>02 <span translate="no" class="notranslate">Space Express</span> · Planned</span>
+        </li>
+        <li class="sv-pf-eco__node">
+          <span class="sv-pf-eco__dot" aria-hidden="true"></span>
+          <span>03 <span translate="no" class="notranslate">Space Life</span> · Planned</span>
+        </li>
+        <li class="sv-pf-eco__node">
+          <span class="sv-pf-eco__dot" aria-hidden="true"></span>
+          <span>04 <span translate="no" class="notranslate">Space Tech</span> · Planned</span>
+        </li>
+        <li class="sv-pf-eco__node">
+          <span class="sv-pf-eco__dot" aria-hidden="true"></span>
+          <span>05 <span translate="no" class="notranslate">Space Capital</span> · Planned</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How are shipping duties and local taxes handled?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Duties and shipping rules are displayed transparently for your selected market before checkout." }
+      },
+      {
+        "@type": "Question",
+        "name": "Which currency am I charged in at checkout?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Prices are shown and charged in your local market currency (default HKD) via Stripe with automatic HKD settlement." }
+      },
+      {
+        "@type": "Question",
+        "name": "How does Made to Order (MTO) work before I pay?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Submitting an MTO brief incurs zero upfront charge until specifications and final quote are confirmed." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I combine Bundle items with regular catalog items?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Scene bundles and everyday catalog products share your shopping bag with clear dispatch estimates." }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I reach human customer support if an order needs help?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Every inquiry is answered directly by our Hong Kong support team via Email or WhatsApp." }
+      }
+    ]
+  }
+  </script>
+</section>
+
+<script src="{{ "sv-privilege-faq/sv-privilege-faq.js" | asset_url() }}" defer></script>
+
+{{#schema}}
+{
+  "name": "Home Privilege & FAQ (L5@v01)",
+  "settings": [
+    { "type": "text", "id": "faq_eyebrow", "label": "FAQ eyebrow", "default": "CROSS-BORDER CLARITY" },
+    { "type": "text", "id": "faq_heading", "label": "FAQ heading", "default": "Frequently Asked Questions" },
+    { "type": "text", "id": "q1", "label": "Question 1", "default": "How are shipping duties and local taxes handled?" },
+    { "type": "textarea", "id": "a1", "label": "Answer 1", "default": "Duties and shipping rules are displayed transparently for your selected market before checkout. Orders are fulfilled with full customs documentation." },
+    { "type": "text", "id": "q2", "label": "Question 2", "default": "Which currency am I charged in at checkout?" },
+    { "type": "textarea", "id": "a2", "label": "Answer 2", "default": "Prices are shown and charged in your local market currency (default HKD) via Stripe, with automatic HKD settlement by Space Vanta." },
+    { "type": "text", "id": "q3", "label": "Question 3", "default": "How does Made to Order (MTO) work before I pay?" },
+    { "type": "textarea", "id": "a3", "label": "Answer 3", "default": "Submitting an MTO brief incurs zero upfront charge. Our Hong Kong sourcing team confirms specifications, lead time, and final quote before any payment is requested." },
+    { "type": "text", "id": "q4", "label": "Question 4", "default": "Can I combine Bundle items with regular catalog items?" },
+    { "type": "textarea", "id": "a4", "label": "Answer 4", "default": "Yes. Scene bundles and everyday catalog products share your shopping bag while maintaining separate curated pools and clear dispatch estimates." },
+    { "type": "text", "id": "q5", "label": "Question 5", "default": "How do I reach human customer support if an order needs help?" },
+    { "type": "textarea", "id": "a5", "label": "Answer 5", "default": "Every inquiry is answered by our Hong Kong support team via Email or WhatsApp—never an automated bot." },
+    { "type": "text", "id": "priv_eyebrow", "label": "Privilege eyebrow", "default": "FOUNDING PRIVILEGE" },
+    { "type": "text", "id": "priv_heading", "label": "Privilege heading", "default": "Quiet Access to New Releases" },
+    { "type": "textarea", "id": "priv_copy", "label": "Privilege description", "default": "Receive early dispatch notices for limited batches, seasonal non-food objects, and MTO allocation windows—no spam, no popups." },
+    { "type": "text", "id": "priv_cta", "label": "Privilege submit label", "default": "Join Founding Privilege" },
+    { "type": "url", "id": "route_privilege_join", "label": "Route: Privilege join" },
+    { "type": "url", "id": "route_privilege_policy", "label": "Route: Privilege policy" },
+    { "type": "url", "id": "route_faq", "label": "Route: Full FAQ" },
+    { "type": "url", "id": "route_policy_shipping", "label": "Route: Shipping & Duties policy" }
+  ],
+  "presets": [
+    {
+      "name": "Home Privilege & FAQ"
+    }
+  ]
+}
+{{/schema}}

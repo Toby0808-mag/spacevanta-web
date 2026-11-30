@@ -12,6 +12,18 @@
 /* ==========================================================================
    Shared Utilities & Click Reliability
    ========================================================================== */
+[hidden],
+[data-sv-open="false"],
+[data-portal-slot][hidden],
+[data-sv-portal-slot][hidden] {
+  display: none !important;
+}
+
+[data-sv-seam-aura="true"] {
+  outline: 1px solid var(--svd-seam-aura);
+  outline-offset: -1px;
+}
+
 .sv-sr-only,
 [data-sv-sr-live] {
   position: absolute !important;
