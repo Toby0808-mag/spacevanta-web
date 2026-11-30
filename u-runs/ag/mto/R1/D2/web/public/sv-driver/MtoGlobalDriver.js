@@ -4,7 +4,7 @@
  * - Retires legacy procedural `mto-geometry.js` completely; loads self-contained `.glb` + local Poster V-P5 fallback.
  * - Critical damping zeta=1.0, 3000ms silent timeout, zero uncaught exceptions, zero touch on `public/sv-bundle/`.
  */
-export const MTO_MODELS_BASE_DEFAULT = "https://assets.spacevanta.com/m/mto/";
+export const MTO_MODELS_BASE_DEFAULT = "https://assets.spacevanta.com/sv-model/assets/mto/";
 export const MTO_DRIVER_TIMEOUT_MS = 3000;
 export const MTO_CLIP_BUDGETS_MS = Object.freeze({
   clip_track_morph: 320,
@@ -35,7 +35,16 @@ export function resolveModelUrl(modelsBase, key) {
     throw new Error("FORBIDDEN_R2_DEV_URL");
   }
   const cleanKey = String(key || "").replace(/^\/+/, "");
-  return base + cleanKey.replace(/^m\/mto\//, "");
+  if (cleanKey.startsWith("sv-model/")) {
+    let origin = "https://assets.spacevanta.com";
+    try {
+      origin = new URL(base).origin;
+    } catch (_e) {
+      origin = "https://assets.spacevanta.com";
+    }
+    return origin.replace(/\/+$/, "") + "/" + cleanKey;
+  }
+  return base + cleanKey.replace(/^(?:m\/mto|sv-model\/assets\/mto)\//, "");
 }
 
 export async function loadManifestWithFallback(modelsBase, timeoutMs = MTO_DRIVER_TIMEOUT_MS) {
