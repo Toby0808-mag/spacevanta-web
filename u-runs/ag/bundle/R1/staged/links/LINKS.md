@@ -9,5 +9,5 @@ LINK|promotion|worker|https://space-vanta-promotion.huzetao.workers.dev|LINKED|-
 LINK|mto-model|worker|-|DEFERRED|mto-model|未开放
 LINK|catalog|worker|-|DEFERRED|catalog|未开放
 LINK|models-base|model|https://assets.spacevanta.com/m/bundle|LINKED|-|R2 sv-models 自定义域；主题设置 sv_models_base
-LINK|bundle-worker-data|worker|bundle|LINKED|-|U1-bundle-R1 D9：endpoints 键 bundle → https://space-vanta-bundle.huzetao.workers.dev（GET / 200，p50≈44ms）；Bundle Mother/Hot/Cold 6 格商品经 SpaceVanta.api.get('bundle', …) 只读拉取驱动 bay_1..6；业务路由（pool/assigned-pool/cold-cards）实测 404，待正式 endpoints.json（CR-bundle-U1R1-D9-endpoints）；3s 超时/5xx/畸形响应静默回退 V-P5；CORS 仅放行 https://spacevanta.com
+LINK|bundle-worker-data|worker|bundle|LINKED|-|U1-bundle-R1 D9：对齐 contracts/ENDPOINTS.md v3.5，经 SpaceVanta.api.get('bundle', …) 只读调用 GET /bundle/pool?count=6（p50 1007.5ms，3组套装×6格=18真实商品）与 /bundle/offer?count=6（p50 38.0ms），实时驱动 bay_1..bay_6 挂载（min.y=0）；>3s(3001ms中止)/503/畸形/CORS/未配置全静默回退 V-P5；CORS 放行 https://spacevanta.com
 LINK|bundle-models-child-tray|model|https://assets.spacevanta.com/m/bundle/child/lod0/Child_Tray.glb|LINKED|-|U1-bundle-R1 D4：R2 sv-models 自定义域实测 200，但内容为旧版（46,416B，sha 833cbc4d…）≠ 主干 L5@v02（154,996B）；lod1/lod2、9 款 SKU 与 Bundle_MOTHER 共 30 个键 404，待用户按 MODEL_MANIFEST.json 上传（协议 11 §6）；禁 r2.dev
