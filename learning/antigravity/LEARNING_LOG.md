@@ -37,6 +37,7 @@ TRY|T0003|2026-11-29 21:46|ag/home-core-showcase-L5v02|PASS|light-alignment,sv-d
 TRY|T0002|2026-11-29 13:20|ag/sv-dna-global-kit-L5v01|PASS|fallback,global-kit,portal,sline,sv-dna,trust-strip|Implement sv-dna-global-kit L5@v01 6 global primitives|Passed Playwright 1440x900 & 375x812 (0 overflow, 44px tap, 2.5s 3-click lock, 5-round Portal Esc focus return, CSS adjacent middot, V-P5 Zero-Reset, 6 kill switches) and STRICT_HEX=1 with rgb() tokens|-
 TRY|T0003|2026-11-29 21:44|ag/sv-dna-global-kit-L5v01|PASS|400px-drawer,ov-1a,sv-dna-global-kit|Align Desktop OV-1A to 400px right slide-out drawer per L5@v01|Playwright 1440x900 verified ovWidth=400, ovHeight=900, ovRight=1440, 375x812 bottom 82vh sheet, g0 90x90 empty, 0 console errors|-
 TRY|T0013|2026-11-30 05:59|ag/mto-u1-final-L5v02|PASS|driver,glb,mto,r2|U1-mto-R1 L5@v02 正式收口与 Bundle/商品模型路径迁移|修复 MtoGlobalDriver sv-model/ 域根解析防双前缀 404；刷新 D8/HiDPI 面数；清理 _trial/；完成 MTO 25 模型与 Bundle/商品模型 12 §3 路径迁移并三端同发|-
+TRY|T0014|2026-11-30 07:01|ag/mto-u1-final-L5v02|PASS|public,r2,shopline|修正 Shopline public/ 不支持 .mjs/.json 并锁定 R2 链路|移除 web/public/sv-model/mto/MODEL_MANIFEST.json（改由 R2 下发）并将 smartModelMtoG0Contract.mjs 改为 .js；MtoGlobalDriver 固定经域根解析 sv-model/assets/mto/MODEL_MANIFEST.json，防旧 /m/bundle 污染|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）

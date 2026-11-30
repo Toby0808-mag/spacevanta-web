@@ -51,7 +51,7 @@ export async function loadManifestWithFallback(modelsBase, timeoutMs = MTO_DRIVE
   const controller = typeof AbortController === "function" ? new AbortController() : null;
   const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
   try {
-    const url = resolveModelUrl(modelsBase, "MODEL_MANIFEST.json");
+    const url = resolveModelUrl(modelsBase, "sv-model/assets/mto/MODEL_MANIFEST.json");
     const res = await fetch(url, controller ? { signal: controller.signal } : undefined);
     if (!res.ok) return { ok: false, fallback: "poster", reason: "http_" + res.status };
     const data = await res.json();
