@@ -1,4 +1,4 @@
-/* Hero Bridge · L5@v03 (0 Hot / 0 GLB / 3 Bands / Zero Raw Hex)
+/* Hero Bridge · L5@v04 (V11) (0 Hot / 0 GLB / 3 Bands / Zero Raw Hex)
    Consumes global tokens from web/public/sv-dna/dna.css (--sv-* / --svd-*)
    and global <Seam aura="true"/> from web/components/sv-seam/sv-seam.css. */
 
@@ -40,9 +40,9 @@
    ========================================================= */
 .sv-hb-band-a {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
   align-items: center;
-  gap: clamp(20px, 3.5vw, 48px);
+  gap: var(--svd-s4);
 }
 .sv-hb-band-a__copy {
   display: flex;
@@ -59,7 +59,7 @@
 }
 .sv-hb-title {
   margin: 0;
-  font-size: clamp(28px, 3.6vw, 48px);
+  font-size: calc(clamp(28px, 3.6vw, 48px) * 1.02);
   font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.015em;
@@ -98,7 +98,7 @@
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: background var(--svd-dur) var(--svd-ease);
+  transition: background 160ms var(--svd-ease);
 }
 .sv-hb-cta-primary:hover {
   background: var(--sv-gunmetal, var(--svd-gunmetal));
@@ -123,7 +123,7 @@
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
-  transition: border-color var(--svd-dur) var(--svd-ease);
+  transition: border-color 160ms var(--svd-ease);
 }
 .sv-hb-cta-secondary:hover {
   border-color: var(--sv-ink, var(--svd-ink));
@@ -176,12 +176,14 @@
 .sv-hb-canvas__media {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   border-radius: var(--svd-r-md);
   overflow: hidden;
   background: var(--sv-hb-warm-mid);
 }
-.sv-hb-canvas__img {
+.sv-hb-canvas__picture,
+.sv-hb-canvas__img,
+.sv-hb-placeholder-svg {
   display: block;
   width: 100%;
   height: 100%;
@@ -206,7 +208,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 140ms var(--svd-ease);
+  transition: transform 160ms var(--svd-ease);
 }
 .sv-hb-pin:hover,
 .sv-hb-pin[aria-expanded="true"] {

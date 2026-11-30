@@ -1,15 +1,63 @@
-{{#component "stylesheet" src="./hero-bridge.css" | asset_url() /}}
+{{#var hb_css_src = "./hero-bridge.css" | asset_url() /}}
+{{#stylesheet hb_css_src unique_key=hb_css_src preload=true rel="stylesheet" /}}
+
+{{#var pin_1_prod = section.settings.pin_1_product /}}
+{{#var pin_1_var = pin_1_prod.selected_or_first_available_variant /}}
+{{#var pin_1_title = section.settings.pin_1_name | default(pin_1_prod.title) | default("Signature Core Unit") /}}
+{{#var pin_1_url = pin_1_prod.url | default(section.settings.route_pdp_01) /}}
+{{#var pin_1_sku = pin_1_var.sku | default(pin_1_prod.handle) | default(section.settings.pin_1_sku) | default("SV_PIN_01") /}}
+{{#var pin_1_price = "" /}}
+{{#if pin_1_var.price}}
+  {{#set pin_1_price = pin_1_var.price | money() /}}
+{{#else if pin_1_prod.price /}}
+  {{#set pin_1_price = pin_1_prod.price | money() /}}
+{{/if}}
+
+{{#var pin_2_prod = section.settings.pin_2_product /}}
+{{#var pin_2_var = pin_2_prod.selected_or_first_available_variant /}}
+{{#var pin_2_title = section.settings.pin_2_name | default(pin_2_prod.title) | default("Precision Tray Base") /}}
+{{#var pin_2_url = pin_2_prod.url | default(section.settings.route_pdp_02) /}}
+{{#var pin_2_sku = pin_2_var.sku | default(pin_2_prod.handle) | default(section.settings.pin_2_sku) | default("SV_PIN_02") /}}
+{{#var pin_2_price = "" /}}
+{{#if pin_2_var.price}}
+  {{#set pin_2_price = pin_2_var.price | money() /}}
+{{#else if pin_2_prod.price /}}
+  {{#set pin_2_price = pin_2_prod.price | money() /}}
+{{/if}}
+
+{{#var pin_3_prod = section.settings.pin_3_product /}}
+{{#var pin_3_var = pin_3_prod.selected_or_first_available_variant /}}
+{{#var pin_3_title = section.settings.pin_3_name | default(pin_3_prod.title) | default("Companion Insert") /}}
+{{#var pin_3_url = pin_3_prod.url | default(section.settings.route_pdp_03) /}}
+{{#var pin_3_sku = pin_3_var.sku | default(pin_3_prod.handle) | default(section.settings.pin_3_sku) | default("SV_PIN_03") /}}
+{{#var pin_3_price = "" /}}
+{{#if pin_3_var.price}}
+  {{#set pin_3_price = pin_3_var.price | money() /}}
+{{#else if pin_3_prod.price /}}
+  {{#set pin_3_price = pin_3_prod.price | money() /}}
+{{/if}}
+
+{{#var planb_desktop_img = section.settings.planb_desktop_image | default(pin_1_prod.featured_image) /}}
+{{#var planb_mobile_img = section.settings.planb_mobile_image | default(planb_desktop_img) /}}
+{{#var cert_preview_src = "" /}}
+{{#if section.settings.cert_preview_image}}
+  {{#set cert_preview_src = section.settings.cert_preview_image | image_url() /}}
+{{/if}}
+{{#var film_poster_src = "" /}}
+{{#if section.settings.film_poster_image}}
+  {{#set film_poster_src = section.settings.film_poster_image | image_url() /}}
+{{/if}}
 
 <section
   class="sv-hb color-{{ section.settings.color_scheme.id | default("scheme-1") }}"
   data-sv-hero-bridge
   data-sv-state="idle"
-  data-sv-l5="L5@v03"
+  data-sv-l5="L5@v04"
   data-sv-anchor-target="home-core-showcase"
   data-sv-season-allow="{{ section.settings.allow_season_override }}"
-  data-sv-cert-preview-src="{{ section.settings.cert_preview_image | image_url() | default("hero-bridge/cert-preview.webp" | asset_url()) }}"
+  data-sv-cert-preview-src="{{ cert_preview_src }}"
   data-sv-film-src="{{ section.settings.film_video_url }}"
-  data-sv-film-poster-src="{{ section.settings.film_poster_image | image_url() | default("hero-bridge/film-poster.webp" | asset_url()) }}"
+  data-sv-film-poster-src="{{ film_poster_src }}"
   data-sv-route-care="{{ section.settings.route_customer_care }}"
 >
   <div class="sv-hb__inner">
@@ -58,30 +106,47 @@
       </div>
 
       <div class="sv-hb-canvas" data-sv-planb-canvas>
-        <picture class="sv-hb-canvas__media">
-          <source media="(max-width: 720px)" srcset="{{ section.settings.planb_mobile_image | image_url() | default("hero-bridge/planb-still-16x10.webp" | asset_url()) }}" />
-          <img
-            class="sv-hb-canvas__img"
-            src="{{ section.settings.planb_desktop_image | image_url() | default("hero-bridge/planb-still-4x3.webp" | asset_url()) }}"
-            alt="{{ section.settings.planb_alt | default("SpaceVanta curated warm-studio product pairing on brushed metal tray") }}"
-            width="1200"
-            height="900"
-            loading="eager"
-            fetchpriority="high"
-          />
-        </picture>
+        <div class="sv-hb-canvas__media">
+          {{#if planb_desktop_img}}
+            <picture class="sv-hb-canvas__picture">
+              {{#if planb_mobile_img}}
+                <source media="(max-width: 720px)" srcset="{{ planb_mobile_img | image_url() }}" />
+              {{/if}}
+              <img
+                class="sv-hb-canvas__img"
+                src="{{ planb_desktop_img | image_url() }}"
+                alt="{{ section.settings.planb_alt | default("SpaceVanta curated warm-studio product pairing on brushed metal tray") }}"
+                width="1200"
+                height="900"
+                loading="eager"
+                fetchpriority="high"
+              />
+            </picture>
+          {{#else/}}
+            <svg class="sv-hb-placeholder-svg" viewBox="0 0 600 450" role="img" aria-label="{{ section.settings.planb_alt | default("SpaceVanta curated warm-studio product pairing on brushed metal tray") }}">
+              <rect width="600" height="450" fill="var(--sv-paper-subtle)" />
+              <rect y="292" width="600" height="158" fill="var(--sv-line)" />
+              <rect x="138" y="210" width="324" height="106" rx="10" fill="var(--sv-deep-metal)" stroke="var(--sv-gunmetal)" stroke-width="2" />
+              <line x1="158" y1="220" x2="442" y2="220" stroke="var(--sv-seam)" stroke-width="2" />
+              <rect x="130" y="140" width="76" height="114" rx="8" fill="var(--sv-paper)" stroke="var(--sv-gunmetal)" stroke-width="1.5" />
+              <rect x="252" y="102" width="96" height="140" rx="8" fill="var(--sv-silver)" stroke="var(--sv-gunmetal)" stroke-width="1.5" />
+              <rect x="394" y="150" width="72" height="106" rx="8" fill="var(--sv-paper)" stroke="var(--sv-gunmetal)" stroke-width="1.5" />
+            </svg>
+          {{/if}}
+        </div>
 
         <button
           type="button"
           class="sv-hb-pin"
           style="--pin-x: {{ section.settings.pin_1_x | default(28) }}%; --pin-y: {{ section.settings.pin_1_y | default(44) }}%;"
           data-sv-pin="1"
-          data-sv-sku-id="{{ section.settings.pin_1_sku | default("SV_PIN_01") }}"
-          data-sv-pin-name="{{ section.settings.pin_1_name | default("Signature Core Unit") }}"
-          data-sv-pin-url="{{ section.settings.route_pdp_01 }}"
+          data-sv-sku-id="{{ pin_1_sku }}"
+          data-sv-pin-name="{{ pin_1_title }}"
+          data-sv-pin-url="{{ pin_1_url }}"
+          data-sv-shopline-price="{{ pin_1_price }}"
           aria-expanded="false"
           aria-controls="sv-hb-popover"
-          aria-label="Inspect {{ section.settings.pin_1_name | default("item 1") }}"
+          aria-label="Inspect {{ pin_1_title }}"
         >1</button>
 
         <button
@@ -89,12 +154,13 @@
           class="sv-hb-pin"
           style="--pin-x: {{ section.settings.pin_2_x | default(50) }}%; --pin-y: {{ section.settings.pin_2_y | default(38) }}%;"
           data-sv-pin="2"
-          data-sv-sku-id="{{ section.settings.pin_2_sku | default("SV_PIN_02") }}"
-          data-sv-pin-name="{{ section.settings.pin_2_name | default("Precision Tray Base") }}"
-          data-sv-pin-url="{{ section.settings.route_pdp_02 }}"
+          data-sv-sku-id="{{ pin_2_sku }}"
+          data-sv-pin-name="{{ pin_2_title }}"
+          data-sv-pin-url="{{ pin_2_url }}"
+          data-sv-shopline-price="{{ pin_2_price }}"
           aria-expanded="false"
           aria-controls="sv-hb-popover"
-          aria-label="Inspect {{ section.settings.pin_2_name | default("item 2") }}"
+          aria-label="Inspect {{ pin_2_title }}"
         >2</button>
 
         <button
@@ -102,12 +168,13 @@
           class="sv-hb-pin"
           style="--pin-x: {{ section.settings.pin_3_x | default(72) }}%; --pin-y: {{ section.settings.pin_3_y | default(46) }}%;"
           data-sv-pin="3"
-          data-sv-sku-id="{{ section.settings.pin_3_sku | default("SV_PIN_03") }}"
-          data-sv-pin-name="{{ section.settings.pin_3_name | default("Companion Insert") }}"
-          data-sv-pin-url="{{ section.settings.route_pdp_03 }}"
+          data-sv-sku-id="{{ pin_3_sku }}"
+          data-sv-pin-name="{{ pin_3_title }}"
+          data-sv-pin-url="{{ pin_3_url }}"
+          data-sv-shopline-price="{{ pin_3_price }}"
           aria-expanded="false"
           aria-controls="sv-hb-popover"
-          aria-label="Inspect {{ section.settings.pin_3_name | default("item 3") }}"
+          aria-label="Inspect {{ pin_3_title }}"
         >3</button>
 
         <div class="sv-hb-popover" id="sv-hb-popover" data-sv-popover role="region" aria-label="Selected item details" hidden>
@@ -136,18 +203,25 @@
                 playsinline
                 autoplay
                 preload="metadata"
-                poster="{{ section.settings.macro_poster_image | image_url() | default("hero-bridge/macro-poster.webp" | asset_url()) }}"
+                {{#if section.settings.macro_poster_image}}poster="{{ section.settings.macro_poster_image | image_url() }}"{{/if}}
                 src="{{ section.settings.macro_video_url }}"
               ></video>
               <button type="button" class="sv-hb-sound-btn" data-sv-sound-toggle aria-pressed="false">Tap for sound</button>
-            {{#else/}}
+            {{#else if section.settings.macro_poster_image /}}
               <img
-                src="{{ section.settings.macro_poster_image | image_url() | default("hero-bridge/macro-poster.webp" | asset_url()) }}"
+                src="{{ section.settings.macro_poster_image | image_url() }}"
                 alt="{{ section.settings.macro_alt | default("In-house macro detail shot of SpaceVanta finish") }}"
                 width="960"
                 height="600"
                 loading="lazy"
               />
+            {{#else/}}
+              <svg class="sv-hb-placeholder-svg" viewBox="0 0 480 300" role="img" aria-label="{{ section.settings.macro_alt | default("In-house macro detail shot of SpaceVanta finish") }}">
+                <rect width="480" height="300" fill="var(--sv-paper-subtle)" />
+                <rect x="64" y="48" width="352" height="204" rx="12" fill="var(--sv-paper)" stroke="var(--sv-gunmetal)" stroke-width="1.5" />
+                <circle cx="240" cy="146" r="64" fill="var(--sv-line)" stroke="var(--sv-ink-soft)" stroke-width="1.5" />
+                <line x1="92" y1="226" x2="388" y2="226" stroke="var(--sv-seam)" stroke-width="2" />
+              </svg>
             {{/if}}
           </div>
           <div class="sv-hb-card__body">
@@ -156,8 +230,8 @@
             <p class="sv-hb-card__desc">{{ section.settings.macro_desc | default("Shot under 4100K neutral studio light without retouching.") }}</p>
             <p class="sv-hb-card__note">Filmed in-house · Not a review</p>
             <div class="sv-hb-card__foot">
-              {{#if section.settings.route_pdp_01}}
-                <a class="sv-hb-text-link" href="{{ section.settings.route_pdp_01 }}" data-sv-outbound-cta="macro-sku">Inspect featured piece</a>
+              {{#if pin_1_url}}
+                <a class="sv-hb-text-link" href="{{ pin_1_url }}" data-sv-outbound-cta="macro-sku">Inspect featured piece</a>
               {{/if}}
             </div>
           </div>
@@ -165,13 +239,27 @@
 
         <article class="sv-hb-card sv-hb-card-storage" data-sv-evidence-card="storage">
           <div class="sv-hb-card__media">
-            <img
-              src="{{ section.settings.storage_image | image_url() | default("hero-bridge/storage-still.webp" | asset_url()) }}"
-              alt="{{ section.settings.storage_alt | default("Clean organized SpaceVanta fulfillment shelves without people") }}"
-              width="960"
-              height="600"
-              loading="lazy"
-            />
+            {{#if section.settings.storage_image}}
+              <img
+                src="{{ section.settings.storage_image | image_url() }}"
+                alt="{{ section.settings.storage_alt | default("Clean organized SpaceVanta fulfillment shelves without people") }}"
+                width="960"
+                height="600"
+                loading="lazy"
+              />
+            {{#else/}}
+              <svg class="sv-hb-placeholder-svg" viewBox="0 0 480 300" role="img" aria-label="{{ section.settings.storage_alt | default("Clean organized SpaceVanta fulfillment shelves without people") }}">
+                <rect width="480" height="300" fill="var(--sv-paper)" />
+                <rect y="226" width="480" height="74" fill="var(--sv-paper-subtle)" />
+                <rect x="44" y="88" width="392" height="8" fill="var(--sv-gunmetal)" />
+                <rect x="44" y="156" width="392" height="8" fill="var(--sv-gunmetal)" />
+                <rect x="44" y="224" width="392" height="8" fill="var(--sv-gunmetal)" />
+                <rect x="64" y="42" width="66" height="44" rx="4" fill="var(--sv-paper-subtle)" stroke="var(--sv-line)" stroke-width="1.5" />
+                <rect x="156" y="42" width="66" height="44" rx="4" fill="var(--sv-paper-subtle)" stroke="var(--sv-line)" stroke-width="1.5" />
+                <rect x="248" y="42" width="66" height="44" rx="4" fill="var(--sv-paper-subtle)" stroke="var(--sv-line)" stroke-width="1.5" />
+                <rect x="340" y="42" width="66" height="44" rx="4" fill="var(--sv-paper-subtle)" stroke="var(--sv-line)" stroke-width="1.5" />
+              </svg>
+            {{/if}}
           </div>
           <div class="sv-hb-card__body">
             <p class="sv-hb-card__index">02 · CLEAN FULFILLMENT</p>
@@ -190,13 +278,26 @@
 
         <article class="sv-hb-card sv-hb-card-certs" data-sv-evidence-card="certs">
           <div class="sv-hb-card__media">
-            <img
-              src="{{ section.settings.cert_thumb_image | image_url() | default("hero-bridge/cert-thumb.webp" | asset_url()) }}"
-              alt="{{ section.settings.cert_alt | default("English summary of third-party lab inspection report") }}"
-              width="640"
-              height="400"
-              loading="lazy"
-            />
+            {{#if section.settings.cert_thumb_image}}
+              <img
+                src="{{ section.settings.cert_thumb_image | image_url() }}"
+                alt="{{ section.settings.cert_alt | default("English summary of third-party lab inspection report") }}"
+                width="640"
+                height="400"
+                loading="lazy"
+              />
+            {{#else/}}
+              <svg class="sv-hb-placeholder-svg" viewBox="0 0 480 300" role="img" aria-label="{{ section.settings.cert_alt | default("English summary of third-party lab inspection report") }}">
+                <rect width="480" height="300" fill="var(--sv-paper)" />
+                <rect x="44" y="28" width="392" height="244" rx="8" fill="var(--sv-paper-subtle)" stroke="var(--sv-line)" stroke-width="1.5" />
+                <rect x="44" y="28" width="392" height="40" fill="var(--sv-deep-metal)" />
+                <line x1="44" y1="68" x2="436" y2="68" stroke="var(--sv-seam)" stroke-width="2" />
+                <line x1="68" y1="108" x2="412" y2="108" stroke="var(--sv-line)" stroke-width="2" />
+                <line x1="68" y1="146" x2="412" y2="146" stroke="var(--sv-line)" stroke-width="2" />
+                <line x1="68" y1="184" x2="412" y2="184" stroke="var(--sv-line)" stroke-width="2" />
+                <line x1="68" y1="222" x2="412" y2="222" stroke="var(--sv-line)" stroke-width="2" />
+              </svg>
+            {{/if}}
           </div>
           <div class="sv-hb-card__body">
             <p class="sv-hb-card__index">03 · LAB VERIFICATION</p>
@@ -219,14 +320,22 @@
       <span class="sv-seam-aura-bar" data-sv-seam-aura="true" aria-hidden="true"></span>
       <div class="sv-hb-band-c__inner">
         <div class="sv-hb-band-c__poster-wrap">
-          <img
-            class="sv-hb-band-c__poster"
-            src="{{ section.settings.film_poster_image | image_url() | default("hero-bridge/film-poster.webp" | asset_url()) }}"
-            alt="{{ section.settings.film_alt | default("SpaceVanta brand film still frame") }}"
-            width="960"
-            height="540"
-            loading="lazy"
-          />
+          {{#if section.settings.film_poster_image}}
+            <img
+              class="sv-hb-band-c__poster"
+              src="{{ section.settings.film_poster_image | image_url() }}"
+              alt="{{ section.settings.film_alt | default("SpaceVanta brand film still frame") }}"
+              width="960"
+              height="540"
+              loading="lazy"
+            />
+          {{#else/}}
+            <svg class="sv-hb-placeholder-svg" viewBox="0 0 320 180" role="img" aria-label="{{ section.settings.film_alt | default("SpaceVanta brand film still frame") }}">
+              <rect width="320" height="180" fill="var(--sv-deep-metal)" />
+              <rect x="44" y="30" width="232" height="120" rx="8" fill="var(--sv-gunmetal)" stroke="var(--sv-silver)" stroke-width="1.5" />
+              <polygon points="148,72 148,108 182,90" fill="var(--sv-paper)" />
+            </svg>
+          {{/if}}
         </div>
         <div class="sv-hb-band-c__meta">
           <p class="sv-hb-band-c__duration" data-sv-slot="video-duration">
@@ -261,11 +370,11 @@
   <div class="svd-visually-hidden" role="status" aria-live="polite" data-sv-sr-live></div>
 </section>
 
-{{#component "script" src="./hero-bridge.js" | asset_url() /}}
+<script src="{{ "./hero-bridge.js" | asset_url() }}" defer></script>
 
 {{#schema}}
 {
-  "name": "Hero Bridge (L5@v03)",
+  "name": "Hero Bridge (L5@v04)",
   "icon": "generalSection",
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "SpaceVanta · Trust & Proof" },
@@ -277,19 +386,22 @@
     { "type": "image", "id": "planb_desktop_image", "label": "Band A Plan B still (Desktop 4:3, <=140KB)" },
     { "type": "image", "id": "planb_mobile_image", "label": "Band A Plan B still (Mobile 16:10, <=140KB)" },
     { "type": "text", "id": "planb_alt", "label": "Plan B still alt text", "default": "SpaceVanta curated warm-studio product pairing on brushed metal tray" },
-    { "type": "text", "id": "pin_1_name", "label": "Pin 1 product name", "default": "Signature Core Unit" },
-    { "type": "text", "id": "pin_1_sku", "label": "Pin 1 SKU ID", "default": "SV_PIN_01" },
-    { "type": "url", "id": "route_pdp_01", "label": "Pin 1 PDP route (ROUTE_PDP_01)" },
+    { "type": "product", "id": "pin_1_product", "label": "Pin 1 Shopline product (auto-imports title, price & PDP URL)" },
+    { "type": "text", "id": "pin_1_name", "label": "Pin 1 name override (optional)", "default": "" },
+    { "type": "text", "id": "pin_1_sku", "label": "Pin 1 SKU fallback", "default": "SV_PIN_01" },
+    { "type": "url", "id": "route_pdp_01", "label": "Pin 1 PDP route fallback (ROUTE_PDP_01)" },
     { "type": "range", "id": "pin_1_x", "label": "Pin 1 X (%)", "min": 10, "max": 90, "step": 1, "default": 28 },
     { "type": "range", "id": "pin_1_y", "label": "Pin 1 Y (%)", "min": 10, "max": 90, "step": 1, "default": 44 },
-    { "type": "text", "id": "pin_2_name", "label": "Pin 2 product name", "default": "Precision Tray Base" },
-    { "type": "text", "id": "pin_2_sku", "label": "Pin 2 SKU ID", "default": "SV_PIN_02" },
-    { "type": "url", "id": "route_pdp_02", "label": "Pin 2 PDP route (ROUTE_PDP_02)" },
+    { "type": "product", "id": "pin_2_product", "label": "Pin 2 Shopline product (auto-imports title, price & PDP URL)" },
+    { "type": "text", "id": "pin_2_name", "label": "Pin 2 name override (optional)", "default": "" },
+    { "type": "text", "id": "pin_2_sku", "label": "Pin 2 SKU fallback", "default": "SV_PIN_02" },
+    { "type": "url", "id": "route_pdp_02", "label": "Pin 2 PDP route fallback (ROUTE_PDP_02)" },
     { "type": "range", "id": "pin_2_x", "label": "Pin 2 X (%)", "min": 10, "max": 90, "step": 1, "default": 50 },
     { "type": "range", "id": "pin_2_y", "label": "Pin 2 Y (%)", "min": 10, "max": 90, "step": 1, "default": 38 },
-    { "type": "text", "id": "pin_3_name", "label": "Pin 3 product name", "default": "Companion Insert" },
-    { "type": "text", "id": "pin_3_sku", "label": "Pin 3 SKU ID", "default": "SV_PIN_03" },
-    { "type": "url", "id": "route_pdp_03", "label": "Pin 3 PDP route (ROUTE_PDP_03)" },
+    { "type": "product", "id": "pin_3_product", "label": "Pin 3 Shopline product (auto-imports title, price & PDP URL)" },
+    { "type": "text", "id": "pin_3_name", "label": "Pin 3 name override (optional)", "default": "" },
+    { "type": "text", "id": "pin_3_sku", "label": "Pin 3 SKU fallback", "default": "SV_PIN_03" },
+    { "type": "url", "id": "route_pdp_03", "label": "Pin 3 PDP route fallback (ROUTE_PDP_03)" },
     { "type": "range", "id": "pin_3_x", "label": "Pin 3 X (%)", "min": 10, "max": 90, "step": 1, "default": 72 },
     { "type": "range", "id": "pin_3_y", "label": "Pin 3 Y (%)", "min": 10, "max": 90, "step": 1, "default": 46 },
     { "type": "text", "id": "band_b_heading", "label": "Band B section heading", "default": "Verified Craft & Fulfillment" },
@@ -330,7 +442,7 @@
   "presets": [
     {
       "category": "Space Vanta",
-      "name": "Hero Bridge (L5@v03)",
+      "name": "Hero Bridge (L5@v04)",
       "settings": {}
     }
   ]
