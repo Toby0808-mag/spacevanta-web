@@ -3,7 +3,7 @@
 Cursor 是**辅助工程施工**：Antigravity 算力不够时暂时接手，不是并行主力。
 
 ## 1. 平时
-只做自己的验证（`verify/cu/`）、学习记录（`learning/cursor/`）、交付清单与代码清单。不碰 `web/`、`workers/`、`assets/3d/`。
+接管（TRACK `STATUS: HANDOVER`）期间，三端对接与进度更新同 04 §6A（11 v2.0），范围限 `SCOPE:`。只做自己的验证（`verify/cu/`）、学习记录（`learning/cursor/`）、交付清单与代码清单。不碰 `web/`、`workers/`、`assets/3d/`。
 
 ## 2. 接管条件
 Antigravity 算力限额触顶，在 `track/TRACK_*.md` 写：
