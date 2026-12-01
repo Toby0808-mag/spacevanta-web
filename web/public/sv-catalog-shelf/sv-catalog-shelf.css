@@ -1,4 +1,4 @@
-/* Home Catalog Shelf · L5@v01 (Route A+ · 0 Hot · alpha <= 6% · Zero Raw Hex) */
+/* Home Catalog Shelf · L5@v01 · V02 Winner (4:5 · 20px gap · 44px pad · subtle [+] · 160ms · 2px chamfer · Zero Raw Hex) */
 
 .sv-shelf {
   --sv-shelf-paper: var(--sv-paper, var(--svd-paper));
@@ -9,11 +9,11 @@
   --sv-shelf-gunmetal: var(--sv-gunmetal, var(--svd-gunmetal));
   --sv-shelf-seam: var(--sv-seam, var(--svd-seam));
   --sv-shelf-aura: var(--sv-seam-aura, var(--svd-seam-aura));
-  --sv-shelf-dur: var(--sv-dur, var(--svd-dur, 200ms));
+  --sv-shelf-dur: 160ms;
   position: relative;
   background: var(--sv-shelf-paper);
   color: var(--sv-shelf-ink);
-  padding: 48px 0 56px;
+  padding: 44px 0 48px;
   overflow-x: clip;
 }
 
@@ -126,6 +126,7 @@
 .sv-shelf__tabs {
   display: flex;
   flex-wrap: nowrap;
+  justify-content: flex-start;
   gap: var(--svd-s5, 24px);
   border-bottom: 1px solid var(--sv-shelf-border);
   margin-bottom: var(--svd-s5, 24px);
@@ -178,11 +179,11 @@
   border: 0;
 }
 
-/* 4-Column Desktop Single Row */
+/* 4-Column Desktop Single Row (V02 Locked: 20px gap) */
 .sv-shelf__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--svd-s5, 24px);
+  gap: 20px;
   align-items: stretch;
 }
 
@@ -209,7 +210,7 @@
   width: 100%;
   background: var(--sv-shelf-subtle);
   border: 1px solid var(--sv-shelf-border);
-  border-radius: var(--svd-r-sm, 6px);
+  border-radius: var(--sv-radius, var(--svd-chamfer, 2px));
   overflow: hidden;
   margin-bottom: var(--svd-s3, 12px);
 }
@@ -222,7 +223,7 @@
   object-fit: cover;
 }
 
-/* Route A+ 44x44px Quick Add / Select Button */
+/* Route A+ 44x44px Quick Add / Select Button (V02 Locked: warm subtle fill) */
 .sv-shelf-card__add {
   position: absolute;
   right: 10px;
@@ -234,7 +235,7 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  background: var(--sv-shelf-paper);
+  background: var(--sv-shelf-subtle);
   color: var(--sv-shelf-ink);
   border: 1px solid var(--sv-shelf-border);
   border-radius: var(--svd-r-pill, 999px);
