@@ -42,3 +42,10 @@ LINK|pdp-tpl-default|page|web/templates/product.json|LINKED|-|默认商品详情
 LINK|col-tpl-default|page|web/templates/collection.json|LINKED|-|默认商品集合页模版 sv-global-collection（旧占位已移除）
 LINK|col-all-redirect|page|/collections/all|LINKED|-|collections_all.json (sv-collections-redirect) 禁用 /collections 总表并重定向至 /collections/all
 LINK|cart-tpl-default|page|web/templates/cart.json|LINKED|-|默认购物车模版 sv-global-cart（零触碰 Checkout）
+LINK|trust-wk-shipping|worker|shipping-intelligence|LINKED|-|只读注入 Edge DDP Passport 与 Policy TL;DR {{DUTY_POLICY}} / {{LEADTIME}} / {{CURRENCY_SETTLE_NOTE}}，默认 hk，3-4s 超时静默折叠
+LINK|trust-wk-bundle|worker|bundle|LINKED|-|只读注入合箱免运门槛与阶梯口径 {{THRESHOLD}}，严禁写死金额
+LINK|trust-wk-mto-status|worker|mto-status|LINKED|-|只读链接 MTO 进度与批准报价前零扣款口径
+LINK|trust-pg-routes|page|route.home / route.collection_all / route.trust_hub / route.shipping_policy / route.shipping_by_market / route.return_policy / route.order_tracking / route.payment_security / route.customer_care / route.mto_status / route.bundle / route.privacy_policy / route.terms_of_service|DEFERRED|def-site-routes-01|待全站独立页上线统一绑定真实路由表，未绑期走 2.5s 幂等轻回执
+LINK|trust-doc-reports|page|lab-reports-manifest|DEFERRED|def-trust-reports-01|CNAS/PONY 正式扫描件就绪前走离线结构化占位抽屉（含编号、英文参考说明与 Message us 索取原件）
+LINK|trust-social-media|page|social-cold-2d-stills|DEFERRED|def-trust-social-01|4 格自托管 Cold 2D 包材/覆标实拍图源就绪前走标准化离线占位图，0 第三方社媒 SDK
+
