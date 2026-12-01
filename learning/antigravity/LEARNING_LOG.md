@@ -21,6 +21,7 @@ REVIEW|2026-11-29 06:48|ag/global-footer-L5v01|-|0
 REVIEW|2026-11-29 07:51|ag/home-core-showcase-L5v02|-|0
 REVIEW|2026-11-29 13:14|ag/sv-dna-global-kit-L5v01|fallback,global-kit,portal,sline,sv-dna,trust-strip|0
 REVIEW|2026-11-30 14:53|ag/home-catalog-shelf-L5v01-v02|-|0
+REVIEW|2026-12-01 03:00|ag/global-collection-L5v01|-|0
 <!-- /REVIEWS -->
 
 ## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
