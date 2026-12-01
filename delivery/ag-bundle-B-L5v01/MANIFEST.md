@@ -1,6 +1,7 @@
 BRANCH: ag/bundle-B-L5v01
-BASE_SHA: 2cf3d5e2a6
+BASE_SHA: c71dbd543e
 REDELIVERY: no
+GEMINI_DRIVE_UPLOAD: ACTIVE
 
 ## 新增
 A|assets/3d/ecosystem/ag/Bundle_MOTHER/MODEL_MANIFEST.json
