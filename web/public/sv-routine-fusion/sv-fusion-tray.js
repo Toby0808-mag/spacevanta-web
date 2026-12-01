@@ -44,7 +44,7 @@
       var out = [];
       for (var i = 0; i < 6; i++) {
         var it = Draft.getItem(list[i]);
-        out.push(it ? { sku: it.id, title: it.title, image: it.image || '' } : null);
+        out.push(it ? { id: it.id, sku: it.id, title: it.title, image: it.image || '', url: it.url || '', options: it.options || [] } : null);
       }
       return out;
     }
@@ -129,6 +129,29 @@
               focusedIndex = bayIdx;
               render(Draft.getDraft());
             }
+          },
+          onBayRemove: function (bayIdx) {
+            if (typeof bayIdx === 'number' && bayIdx >= 0 && bayIdx < 6) {
+              removeBay(bayIdx);
+            }
+          },
+          onBaySwap: function (fromIdx, toIdx) {
+            if (typeof Draft.swapBays === 'function') {
+              focusedIndex = toIdx;
+              Draft.swapBays(fromIdx, toIdx);
+            }
+          },
+          onSlotDrop: function (bayIdx, rawJson) {
+            try {
+              var p = JSON.parse(rawJson);
+              if (p.kind === 'pool' && p.itemId) {
+                focusedIndex = bayIdx;
+                Draft.setBay(bayIdx, p.itemId);
+              } else if (p.kind === 'slot' && typeof p.fromIdx === 'number' && p.fromIdx !== bayIdx && typeof Draft.swapBays === 'function') {
+                focusedIndex = bayIdx;
+                Draft.swapBays(p.fromIdx, bayIdx);
+              }
+            } catch (e) {}
           }
         })).then(function (res) {
           if (hotMountTimer) { clearTimeout(hotMountTimer); hotMountTimer = null; }
@@ -138,6 +161,9 @@
           }
           hotMounted = true;
           hotHandle = res;
+          if (typeof res.preloadTextures === 'function' && Array.isArray(Draft.CATALOG)) {
+            res.preloadTextures(Draft.CATALOG.map(function (c) { return c && c.image; }).filter(Boolean));
+          }
           if (hotBadge) hotBadge.textContent = 'Hot 3D · Child_Tray_B';
           setState('fusion_hot_active');
         }).catch(function () {
@@ -178,11 +204,25 @@
       if (!focusText) return;
       var id = draft.bays[idx];
       var item = Draft.getItem(id);
+      focusText.textContent = '';
       if (!item) {
-        focusText.textContent = 'Bay 0' + (idx + 1) + ' is open — select any SKU from the pool rail to calibrate.';
+        focusText.textContent = 'Bay 0' + (idx + 1) + ' is open — drag any product card into this bay or tap + Bay.';
         return;
       }
-      focusText.textContent = 'Bay 0' + (idx + 1) + ' · ' + item.title + ' · Maker: ' + item.maker + ' · Lab: ' + item.lab;
+      focusText.appendChild(document.createTextNode('Bay 0' + (idx + 1) + ' · '));
+      if (item.url) {
+        var link = document.createElement('a');
+        link.href = item.url;
+        link.textContent = item.title;
+        link.style.color = 'inherit';
+        link.style.fontWeight = '600';
+        link.style.textDecoration = 'underline';
+        focusText.appendChild(link);
+      } else {
+        focusText.appendChild(document.createTextNode(item.title));
+      }
+      var extra = ' · ' + (item.maker || 'SpaceVanta') + (item.url ? ' · Open Product ↗' : (' · Lab: ' + item.lab));
+      focusText.appendChild(document.createTextNode(extra));
     }
 
     function render(draft) {

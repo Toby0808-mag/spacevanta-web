@@ -1,29 +1,24 @@
-GOAL: 拉取新开模版（`ag/trust-system-L5v01` + `ag/scene-bundle-fusion-L5v01`），与主线公共资源、驱动层及已合入的 Bundle 序列 B（`L3r2-B & V1/P1/P2` -> `L5@v01`）完成全量替换对齐并跑测打包（v17）。
+GOAL: 重构 Bundle 3D 交互机制（真实 Worker 链接、3D 内直接拉出/互换/拖入、0ms 零延迟同步、消除防误触与抖动）、优化 MTO 中心块点击弹出 Short Info Intro，并将新开模版（`trust-system` + `scene-bundle-fusion`）与全部改动带 `NOTIFY`（V1 跑动与全部模版后续升级变动）批准合入 `main`。
 
 PROGRESS:
-- [已完成 · Step 1 新开模版拉取与公共资源/驱动层对齐]
-  - 拉入 `ag/trust-system-L5v01`（`sv-trust-hub`、`sv-policy-care-doc`、`sv-trust-kit`、`page.trust/policy-doc/customer-care.json`）与 `ag/scene-bundle-fusion-L5v01`（`sv-scene-routine`、`sv-bundle-workspace`、`sv-routine-fusion`、`page.scene/routines/bundles.json`、统一版 `window.SVCart` 含 `addBatch`）。
-  - 全量修复 7 个新模版中 31 处 Sline 禁用单引号表达式（`'...'` -> `"..."`），避免 Shopline OS 3.0 `InvalidSyntaxInSline` 报错。
-  - 更新 `sv-seam-field.js` `detectProfile()`：`/pages/(trust|customer-care|policy|...)` 自动命中 `pdp_collection` 静谧档，`/pages/bundles` 命中 `bundle_mto`，`/pages/routines|scene` 命中 `home_scene_season`。
-- [已完成 · Step 2 Bundle 序列 B（`L3r2-B & V1/P1/P2`）替换对齐]
-  - 同步 `origin/main` 已合入的 PR #44–#50（`Child_Tray_B.glb` 单层 0 烘焙假块、`SV_COLD_B_T1A_isometric_3q_scene_01..04.webp`、24 款 `bundle_B_mproto`、`sv-driver-hub.js` Series B）。
-  - 修复 `sv-fusion-tray.html` / `sv-fusion-tray.js` / `sv-routine-fusion.css` 原先调用不存在 `driver.mountStage()` 导致 3 秒超时锁死的问题：接入 `SpaceVanta.models.bundle.mountCold`（T1-A WebP）与 `mountHot`（`Child_Tray_B.glb` + 实时 6 格同步 + 72° 盒盖联动）。
-  - 校准 `sv-glb-stage.js` Series B 单层 80×86×28.5mm 腔体商品卡尺寸（`0.068 × 0.016 × 0.072`）并重新 esbuild 打包 `sv-glb-stage.bundle.js`。
-  - 探活发现 R2 线上 `https://assets.spacevanta.com/assets/bundle/B/lod0/Child_Tray_B.glb` 仍返回 `404`，需用户将 `r2_upload_bundle_B_L5v01_sv-model.zip`（Drive ID: `1v4gRC0gFu4dFp4vwXB-TNOQ_McGTU21W`）上传至 R2 桶根。
-- [已完成 · Step 3 静态闸与 Playwright WebGL 跑测]
-  - 36 个 SV HTML 文件 `0` Sline 错误、`0` 单引号、`0` 裸 hex、`0` 缺失资产；`paths_check.py` & `links_check.py` PASS；Playwright WebGL 实测 `Child_Tray_B.glb` Hot（`1368×320`、`lid=open`、`hubSeries=B`）与 T1-A Cold（`1200px`）及 `/pages/trust/`（`scrollW=375`）全部 PASS。
+- [已完成 · Bundle 交互重构]
+  - `sv-glb-stage.js` -> `sv-glb-stage.bundle.js`：为 `bay_1..bay_6` 挂载静态不可见 `bayHitMeshes`（消除边缘/空槽穿透与误合盒盖）；仅点击 `lid_panel/lidPivot/lid_hinge/HS_SV_CREST/svLogoGroup` 才开关盒盖；改用起止点 `12px` 直线位移死区且悬停倾角归零（消除抖动与选中变成旋转模型）；按槽位同步 diff + `gen` 防竞态 + 纹理缓存预热实现 **0ms 瞬时删除/替换**；支持直接按住 3D 盒内商品卡拉出托盘外/拖至 `Don't want it` 移除或拖向另一槽位互换，并支持从页面卡片直接拖入任意 3D 槽位。
+  - `sv-home-core-showcase.js` + `sv-routine-draft.js` + `sv-fusion-tray.js` + `sv-bundle-workspace.js`：首页与新开的 Bundle/Scene 独立页均接入 `/bundle/pool` 真实 Worker 数据，3D 盒中点击与页面商品卡均直连真实 `/products/...` 链接与实图。
+- [已完成 · MTO 中心块 Short Info Intro]
+  - 四周 4 块独立小方块负责切换中心主方块商品；点击中心主方块不再切换下一件，改为触发 `onMtoCenterInfo` 展开当前商品 **Short Info Intro** 精简简介卡（真实商品图、规格标签、`/products/...` 详情入口与定制参数直达）。
+- [已完成 · 新开模版批准合入 `main`（`NOTIFY`）]
+  - 更新 `pre-publish/STATUS_MATRIX.md`、`pre-publish/NOTIFY_PRE_INITIAL_RELEASE.md`，明确标注 **`NOTIFY`：V1 跑动与全部模版后续升级变动仍在进行中**，并合入 `main` 且打包上传 `spacevanta-treat5-live-v18-notify.zip`。
 
 CONSTRAINTS:
 - 严格遵循 `AGENTS.md`、`docs/protocols/00_总协议_v3.0.md`、`contracts/GLOBAL_LAYER_CONTRACT.md`。
-- 不碰 Checkout；品牌词锁 `translate="no" class="notranslate"`；零裸 hex；`sv-cart.js` 保持单源 `window.SVCart` 兼容全站。
+- 不碰 Checkout；品牌词锁 `translate="no" class="notranslate"`；零裸 hex；R2 `Child_Tray_B.glb`（lod0/1/2）已实测 `200 OK`。
 
 BRANCH_OR_PATH:
-- 分支：`ag/global-resources-v01`
-- 最新 Drive 主题包：`spacevanta-treat5-live-v17.zip`（Parent: `0AGu6DP2umvJSUk9PVA`）
-- 待上传 R2 的 Bundle B 包：`r2_upload_bundle_B_L5v01_sv-model.zip`（Drive ID: `1v4gRC0gFu4dFp4vwXB-TNOQ_McGTU21W`）
+- 主线与分支：`main`（已带 `NOTIFY` 合入）& `ag/global-resources-v01`
+- 最新 Drive 主题包：`spacevanta-treat5-live-v18-notify.zip`（Parent: `0AGu6DP2umvJSUk9PVA`）
 
 NEXT:
-1. 用户将 `r2_upload_bundle_B_L5v01_sv-model.zip` 上传至 R2 `sv-model` 桶根，并上传 `spacevanta-treat5-live-v17.zip` 至 Shopline OS 3.0 实机验收。
-2. 实机确认通过后合入 `main`。
+1. 用户上传 `spacevanta-treat5-live-v18-notify.zip` 至 Shopline OS 3.0 实机验收 Bundle 3D 直接拉出/拖入 0ms 响应与 MTO 中心块 Short Info Intro。
+2. 推进各模版 V1 跑动与后续升级变动。
 
-UPDATED: 2026-12-01 22:16
+UPDATED: 2026-12-01 22:45

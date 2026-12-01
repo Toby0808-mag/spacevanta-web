@@ -379,11 +379,135 @@
     return { market: m, flags: flags };
   }
 
+  function swapBays(fromIdx, toIdx) {
+    if (fromIdx < 0 || fromIdx >= MAX_BAYS || toIdx < 0 || toIdx >= MAX_BAYS || fromIdx === toIdx) return getDraft();
+    var nextBays = state.bays.slice();
+    var tmp = nextBays[toIdx];
+    nextBays[toIdx] = nextBays[fromIdx];
+    nextBays[fromIdx] = tmp;
+    return updateDraft({ bays: nextBays }, 'bay-swap');
+  }
+
+  var workerHydrated = false;
+  var workerHydratePromise = null;
+
+  function fetchWorkerPoolSets() {
+    function directFetch() {
+      var dna = document.querySelector('[data-sv-dna]');
+      var base = (dna && dna.dataset && dna.dataset.endpointBundle) || 'https://space-vanta-bundle.huzetao.workers.dev';
+      if (!base || typeof fetch !== 'function') return Promise.resolve([]);
+      var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+      var t = setTimeout(function () { if (ctl) ctl.abort(); }, 3000);
+      return fetch(base.replace(/\/+$/, '') + '/bundle/pool', {
+        method: 'GET',
+        mode: 'cors',
+        credentials: 'omit',
+        signal: ctl ? ctl.signal : undefined
+      }).then(function (r) {
+        clearTimeout(t);
+        return r.ok ? r.json() : null;
+      }).then(function (d) {
+        return (d && d.ok && Array.isArray(d.sets)) ? d.sets : [];
+      }).catch(function () {
+        clearTimeout(t);
+        return [];
+      });
+    }
+    var hub = global.SpaceVanta && global.SpaceVanta.models && global.SpaceVanta.models.bundle;
+    if (hub && typeof hub.fetchPool === 'function') {
+      return Promise.resolve(hub.fetchPool()).then(function (res) {
+        var sets = (res && res.ok && Array.isArray(res.sets)) ? res.sets : [];
+        return sets.length ? sets : directFetch();
+      }).catch(directFetch);
+    }
+    return directFetch();
+  }
+
+  function hydrateFromWorker() {
+    if (workerHydratePromise) return workerHydratePromise;
+    workerHydratePromise = fetchWorkerPoolSets().then(function (sets) {
+      if (!sets || !sets.length) return false;
+      var nextPools = [];
+      var nextCatalog = [];
+      var nextById = Object.create(null);
+
+      sets.forEach(function (s, sIdx) {
+        var pid = 'worker_pool_' + (sIdx + 1);
+        var handle = String(s.handle || '').toLowerCase();
+        var isEdible = !/(essential|vessel|hardware|tool|desk)/.test(handle);
+        if (isEdible) CA_ISOLATED_POOLS[pid] = true;
+        else delete CA_ISOLATED_POOLS[pid];
+        nextPools.push({
+          id: pid,
+          code: 'Pool ' + (sIdx + 1),
+          label: s.title || ('Curated Pool ' + (sIdx + 1)),
+          handle: s.handle || '',
+          edible: isEdible,
+          unlock: s.unlock || null
+        });
+        var rawItems = Array.isArray(s.items) ? s.items : [];
+        rawItems.forEach(function (it, iIdx) {
+          if (!it || !it.id) return;
+          var item = {
+            id: String(it.id),
+            pool: pid,
+            title: it.title || 'SpaceVanta Item',
+            image: it.image || '',
+            url: it.url || '',
+            variantId: String(it.variantId || it.id),
+            variants: it.variants || 1,
+            options: Array.isArray(it.options) ? it.options : [],
+            mode: it.mode || 'regular',
+            available: it.available !== false,
+            maker: s.title || 'SpaceVanta Workshop',
+            lab: 'CNAS-2026-W' + (sIdx + 1) + '0' + (iIdx + 1),
+            diet: ['zero-added-sugar'],
+            laser48h: it.mode === 'ondemand'
+          };
+          nextCatalog.push(item);
+          nextById[item.id] = item;
+        });
+      });
+
+      if (!nextCatalog.length) return false;
+
+      POOLS.length = 0;
+      nextPools.forEach(function (p) { POOLS.push(p); });
+      CATALOG.length = 0;
+      nextCatalog.forEach(function (c) { CATALOG.push(c); });
+      Object.keys(nextById).forEach(function (k) { catalogById[k] = nextById[k]; });
+      workerHydrated = true;
+
+      // Upgrade any empty or static-placeholder bays to real Worker items (respecting /en-ca/ non-edible rule)
+      var m = resolveMarketFromUrl();
+      var eligible = CATALOG.filter(function (c) { return !(m.isCA && CA_ISOLATED_POOLS[c.pool]); });
+      var hasLiveBay = state.bays.some(function (id) { return id && nextById[id]; });
+      if (!hasLiveBay && eligible.length) {
+        var seeded = [];
+        for (var b = 0; b < MAX_BAYS; b++) {
+          seeded.push(eligible[b] ? eligible[b].id : null);
+        }
+        state = sanitizeForMarket(Object.assign({}, state, { bays: seeded }), m);
+        persist();
+      } else {
+        state = sanitizeForMarket(state, m);
+      }
+
+      notify('worker-hydrated');
+      return true;
+    }).catch(function () { return false; });
+    return workerHydratePromise;
+  }
+
   parseKillSwitches();
   global.addEventListener('hashchange', function () {
     parseKillSwitches();
     notify('hashchange');
   });
+
+  if (global.location && /^https?:$/.test(global.location.protocol) && !/[?&]sv_mock=1\b/.test(global.location.search || '')) {
+    setTimeout(hydrateFromWorker, 0);
+  }
 
   global.SVRoutineDraft = {
     version: 1,
@@ -400,6 +524,7 @@
     updateDraft: updateDraft,
     seedFromScene: seedFromScene,
     setBay: setBay,
+    swapBays: swapBays,
     addItemToFirstOpenBay: addItemToFirstOpenBay,
     toggleCrossPool: toggleCrossPool,
     hasPool5InDraft: hasPool5InDraft,
@@ -410,6 +535,8 @@
     buildBatchPayload: buildBatchPayload,
     subscribe: subscribe,
     refreshMarketAndGates: refreshMarketAndGates,
+    hydrateFromWorker: hydrateFromWorker,
+    isWorkerHydrated: function () { return workerHydrated; },
     getLlmCallsCount: function () { return llmCallsCount; }
   };
 })(window);

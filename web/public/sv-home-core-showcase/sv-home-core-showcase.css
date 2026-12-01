@@ -937,3 +937,190 @@
   border-color: var(--svd-seam);
   box-shadow: 0 0 0 1px var(--svd-seam);
 }
+
+.sv-hcs-remove-zone__text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 240px;
+}
+
+.sv-hcs-remove-zone__thumb {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid var(--svd-line);
+  background: var(--svd-paper);
+  flex: 0 0 auto;
+}
+
+.sv-hcs-remove-zone__meta {
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--svd-ink);
+}
+
+.sv-hcs-remove-zone__link {
+  color: var(--svd-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.sv-hcs-remove-zone__sub {
+  color: var(--svd-ink-soft);
+}
+
+.sv-hcs-remove-zone__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sv-hcs-remove-zone__pdp {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 11px;
+  border-radius: var(--svd-r-pill);
+  border: 1px solid var(--svd-line);
+  background: var(--svd-paper);
+  color: var(--svd-ink);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* MTO Center Independent Block Short Info Intro Panel (Zero Raw Hex) */
+.sv-hcs-mto-intro {
+  margin-top: var(--svd-s3);
+  padding: var(--svd-s4);
+  border-radius: var(--svd-r-md);
+  border: 1px solid var(--svd-seam);
+  background: var(--svd-paper);
+  color: var(--svd-ink);
+  display: flex;
+  flex-direction: column;
+  gap: var(--svd-s3);
+}
+
+.sv-hcs-mto-intro[hidden] {
+  display: none !important;
+}
+
+.sv-hcs-mto-intro__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sv-hcs-mto-intro__badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--svd-seam);
+}
+
+.sv-hcs-mto-intro__close {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--svd-r-pill);
+  border: 1px solid var(--svd-line);
+  background: var(--svd-paper-2);
+  color: var(--svd-ink);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sv-hcs-mto-intro__body {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--svd-s4);
+  flex-wrap: wrap;
+}
+
+.sv-hcs-mto-intro__img {
+  width: 96px;
+  height: 96px;
+  border-radius: var(--svd-r-sm);
+  object-fit: cover;
+  border: 1px solid var(--svd-line);
+  background: var(--svd-paper-2);
+  flex: 0 0 auto;
+}
+
+.sv-hcs-mto-intro__info {
+  flex: 1 1 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sv-hcs-mto-intro__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--svd-ink);
+}
+
+.sv-hcs-mto-intro__desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--svd-ink-soft);
+}
+
+.sv-hcs-mto-intro__opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sv-hcs-mto-intro__chip {
+  padding: 3px 9px;
+  font-size: 11px;
+  border-radius: var(--svd-r-pill);
+  border: 1px solid var(--svd-line);
+  background: var(--svd-paper-2);
+  color: var(--svd-ink);
+}
+
+.sv-hcs-mto-intro__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.sv-hcs-mto-intro__cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--svd-r-sm);
+  background: var(--svd-gunmetal);
+  color: var(--svd-paper);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sv-hcs-mto-intro__ghost {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--svd-r-sm);
+  border: 1px solid var(--svd-line);
+  background: var(--svd-paper-2);
+  color: var(--svd-ink);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}

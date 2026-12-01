@@ -87,14 +87,41 @@
         card.className = 'sv-bw-sku-card';
         card.setAttribute('role', 'listitem');
         card.setAttribute('data-sv-sku-card', item.id);
+        card.draggable = true;
+        card.addEventListener('dragstart', function (ev) {
+          if (!ev.dataTransfer) return;
+          ev.dataTransfer.effectAllowed = 'copy';
+          try { ev.dataTransfer.setData('text/plain', JSON.stringify({ kind: 'pool', itemId: item.id })); } catch (e) {}
+        });
+
+        if (item.image) {
+          var img = document.createElement('img');
+          img.className = 'sv-bw-sku-card__img';
+          img.src = item.image;
+          img.alt = item.title || 'Bundle product';
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          card.appendChild(img);
+        }
 
         var title = document.createElement('h3');
         title.className = 'sv-bw-sku-card__title';
-        title.textContent = item.title;
+        if (item.url) {
+          var titleLink = document.createElement('a');
+          titleLink.className = 'sv-bw-sku-card__link';
+          titleLink.href = item.url;
+          titleLink.textContent = item.title;
+          title.appendChild(titleLink);
+        } else {
+          title.textContent = item.title;
+        }
 
         var meta = document.createElement('div');
         meta.className = 'sv-bw-sku-card__meta';
-        meta.textContent = item.maker + ' · ' + item.lab;
+        var optMeta = (Array.isArray(item.options) && item.options.length)
+          ? (item.options[0].title + (item.options.length > 1 ? ' (+' + (item.options.length - 1) + ')' : ''))
+          : (item.maker + ' · ' + item.lab);
+        meta.textContent = optMeta;
 
         var actions = document.createElement('div');
         actions.className = 'sv-bw-sku-card__actions';
