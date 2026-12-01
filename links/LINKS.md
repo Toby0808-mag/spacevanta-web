@@ -36,3 +36,8 @@ LINK|hcs-pg-bundle|page|{{ROUTE_BUNDLE_MASTER}}|DEFERRED|def-hcs-routes-01|待�
 LINK|hcs-pg-mto|page|{{ROUTE_MTO_MOTHER}}|DEFERRED|def-hcs-routes-01|待全站模版跑完统一绑定路由
 LINK|hcs-pg-shipping|page|{{ROUTE_SHIPPING_POLICY}}|DEFERRED|def-hcs-routes-01|待全站模版跑完统一绑定路由
 LINK|site-routes|page|-|DEFERRED|def-site-routes-01|站内固定路由表待统一开放；未开放前只保留安全占位，不伪造重定向
+# links/LINKS.md · global-collection 登记段（L5@v01 · 2026-12-01）
+LINK|col-wk-season|worker|market-festival|LINKED|-|只读注入非食品 Home Essentials 的 {{SEASON_TAG}} 与 E2 令牌，食品类目强制忽略，受 ?sv_season=off 熔断
+LINK|col-wk-bundle|worker|bundle|LINKED|-|只读辅助 SVCart M-02 免运进度缝回执，绝不混入类目树
+LINK|col-wk-catalog|worker|catalog|DEFERRED|def-col-wk-catalog-01|未开放；开放前由 Shopline Storefront 原生 Collection/Product/Pagination 与 public/sv-cart/ 承接
+LINK|col-pg-routes|page|route.home / route.collection_* / route.product_detail_* / route.cart / route.bundle / route.scene / route.mto|DEFERRED|def-site-routes-01|待全站独立页模版完工后统一绑定真实路由表
