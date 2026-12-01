@@ -42,3 +42,9 @@ LINK|pdp-tpl-default|page|web/templates/product.json|LINKED|-|默认商品详情
 LINK|col-tpl-default|page|web/templates/collection.json|LINKED|-|默认商品集合页模版 sv-global-collection（旧占位已移除）
 LINK|col-all-redirect|page|/collections/all|LINKED|-|collections_all.json (sv-collections-redirect) 禁用 /collections 总表并重定向至 /collections/all
 LINK|cart-tpl-default|page|web/templates/cart.json|LINKED|-|默认购物车模版 sv-global-cart（零触碰 Checkout）
+LINK|fusion-md-l3r2b|model|public/sv-model/bundle/L3r2-B|DEFERRED|def-fusion-l3r2b-01|唯一 B 代母模型 L3r2-B (V1/P1/P2)，未就绪或 ?sv_3d=off 锁 V1 Cold 2D
+LINK|fusion-wk-shipping|worker|shipping-intelligence|LINKED|-|只读注入 Edge DDP Passport，3000ms 超时静默折叠
+LINK|fusion-wk-bundle|worker|bundle|LINKED|-|只读校验 5 Pool 45 SKU、T1..T4 阶梯与 crossPoolLimit=2
+LINK|fusion-wk-catalog|worker|catalog|DEFERRED|def-fusion-wk-catalog-01|动态价格与库存开放前由 Shopline Storefront 原生对象与 public/sv-cart/ 承接
+LINK|fusion-pg-routes|page|route.routines / route.bundles / route.quality_lab_reports / route.mto / route.cart|DEFERRED|def-site-routes-01|全站路由表统一绑定前保持参数化透传 /{market}/
+

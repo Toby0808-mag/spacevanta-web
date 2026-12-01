@@ -1,0 +1,129 @@
+{{#var sv_motion_css = "sv-driver/sv-motion.css" | asset_url() /}}
+{{#stylesheet sv_motion_css unique_key=sv_motion_css preload=true rel="stylesheet" /}}
+{{#var sv_rf_css = "sv-routine-fusion/sv-routine-fusion.css" | asset_url() /}}
+{{#stylesheet sv_rf_css unique_key=sv_rf_css preload=true rel="stylesheet" /}}
+{{#var sv_bw_css = "sv-bundle-workspace/sv-bundle-workspace.css" | asset_url() /}}
+{{#stylesheet sv_bw_css unique_key=sv_bw_css preload=true rel="stylesheet" /}}
+
+<section
+  id="sv-bundle-workspace-{{ section.id }}"
+  class="sv-bw-page"
+  data-sv-module="sv_bundle_workspace_v01"
+  data-sv-l5="L5@v01"
+  data-sv-state="bundle_studio_active"
+  data-sv-variant-view="{{ section.settings.view_variant | default('three_quarter') }}"
+>
+  <div class="sv-bw-inner">
+    <header class="sv-bw-w1" data-sv-seam="primary">
+      <div class="sv-bw-w1__top">
+        <div>
+          <span class="sv-rf-c3-chip"><span translate="no" class="notranslate">SpaceVanta</span> · 6-Bay Precision Studio</span>
+          <h1 class="sv-bw-h1">
+            {{ section.settings.heading | default('Build Your 6-Bay') }} <span translate="no" class="notranslate">Bundle</span> Box
+          </h1>
+        </div>
+        <div class="sv-bw-w1__meta">
+          <span class="sv-rf-c3-chip" data-sv-source-scene-echo hidden></span>
+          <span class="sv-rf-c3-chip" data-sv-bw-privilege hidden>Privilege Bonus Tasting Unlocked</span>
+        </div>
+      </div>
+
+      <div class="sv-bw-tier-rail" data-sv-tier-rail role="status" aria-live="polite">
+        <div class="sv-bw-tier-steps">
+          <span class="sv-bw-tier" data-sv-tier="1">T1 · 4 Items</span>
+          <span class="sv-bw-tier" data-sv-tier="2">T2 · 5 Items</span>
+          <span class="sv-bw-tier" data-sv-tier="3">T3 · 6 Full Bays</span>
+          <span class="sv-bw-tier" data-sv-tier="4">T4 · + Cross-Pool</span>
+        </div>
+        <div class="sv-m02-track" aria-hidden="true">
+          <span class="sv-m02-fill" data-sv-tier-fill></span>
+        </div>
+      </div>
+
+      {{#component "sv-routine-fusion/sv-ddp-passport" /}}
+    </header>
+
+    <div class="sv-bw-w2" data-sv-seam="secondary">
+      <div class="sv-bw-stage-col">
+        {{#component "sv-routine-fusion/sv-fusion-tray" view_mode="three_quarter" /}}
+      </div>
+
+      <div class="sv-bw-panel-col">
+        <div class="sv-bw-pool-rail" data-sv-pool-rail role="tablist" aria-label="Curated SKU Pools"></div>
+
+        {{#component "sv-routine-fusion/sv-fusion-controls" /}}
+
+        <div class="sv-bw-sku-grid" data-sv-sku-grid role="list" aria-label="Pool Catalog"></div>
+
+        <aside class="sv-bw-checkout-dock" aria-label="Bundle Box Summary">
+          <div class="sv-bw-dock-head">
+            <span class="sv-rf-c3-chip">Space Express · One DDP Parcel</span>
+            <span class="sv-bw-dock-count" data-sv-dock-count>0 / 6 Bays Filled</span>
+          </div>
+          <button
+            type="button"
+            class="sv-act sv-act--a1 sv-m04-checkout sv-bw-btn-a1"
+            data-sv-add-bundle-box
+          >Add Routine Box to Bag</button>
+          <p class="sv-bw-a1-feedback" data-sv-bw-feedback aria-live="polite"></p>
+        </aside>
+      </div>
+    </div>
+
+    <section class="sv-bw-w3" data-sv-seam="edge" aria-label="Cross-Pool Companion Cold Grid">
+      <header class="sv-bw-w3__head">
+        <div>
+          <span class="sv-rf-c3-chip">Static Cold P2 · 0 GLB · Max 2 Cross-Pool Additions</span>
+          <h2 class="sv-bw-h2">Cross-Pool Companion Additions</h2>
+        </div>
+        <span class="sv-rf-c3-chip" data-sv-crosspool-counter>0 / 2 Selected</span>
+      </header>
+
+      <div class="sv-bw-crosspool-nudge-slot" aria-live="polite">
+        <p class="sv-rf-nudge" data-sv-crosspool-nudge hidden>
+          Cross-pool limit reached (2 / 2). Remove one companion item to add another without breaking DDP parcel geometry.
+        </p>
+      </div>
+
+      <div class="sv-bw-crosspool-grid" data-sv-crosspool-grid data-sv-role="COLD" role="list"></div>
+    </section>
+  </div>
+
+  {{#component "sv-routine-fusion/sv-what-arrives-drawer" /}}
+</section>
+
+<script src="{{ "sv-routine-fusion/sv-routine-draft.js" | asset_url() }}" defer></script>
+<script src="{{ "sv-routine-fusion/sv-fusion-tray.js" | asset_url() }}" defer></script>
+<script src="{{ "sv-routine-fusion/sv-fusion-controls.js" | asset_url() }}" defer></script>
+<script src="{{ "sv-routine-fusion/sv-what-arrives.js" | asset_url() }}" defer></script>
+<script src="{{ "sv-routine-fusion/sv-ddp-passport.js" | asset_url() }}" defer></script>
+<script src="{{ "sv-bundle-workspace/sv-bundle-workspace.js" | asset_url() }}" defer></script>
+
+{{#schema}}
+{
+  "name": "SV Bundle Workspace (L5@v01)",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading Prefix",
+      "default": "Build Your 6-Bay"
+    },
+    {
+      "type": "select",
+      "id": "view_variant",
+      "label": "V-BDL-VIEW Variant Slot",
+      "default": "three_quarter",
+      "options": [
+        { "value": "three_quarter", "label": "3/4 Isometric Micro-Tilt (Default)" },
+        { "value": "top_ortho", "label": "Top Orthographic Cut (V1 Option)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "SV Bundle Workspace (L5@v01)"
+    }
+  ]
+}
+{{/schema}}
