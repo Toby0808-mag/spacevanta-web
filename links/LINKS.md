@@ -36,3 +36,9 @@ LINK|hcs-pg-bundle|page|{{ROUTE_BUNDLE_MASTER}}|DEFERRED|def-hcs-routes-01|待�
 LINK|hcs-pg-mto|page|{{ROUTE_MTO_MOTHER}}|DEFERRED|def-hcs-routes-01|待全站模版跑完统一绑定路由
 LINK|hcs-pg-shipping|page|{{ROUTE_SHIPPING_POLICY}}|DEFERRED|def-hcs-routes-01|待全站模版跑完统一绑定路由
 LINK|site-routes|page|-|DEFERRED|def-site-routes-01|站内固定路由表待统一开放；未开放前只保留安全占位，不伪造重定向
+
+# global-cart (L5@v01 · 2026-12-01)
+LINK|cart-wk-shipping|worker|shipping-intelligence|LINKED|-|只读注入 TS-3 {{DUTY}} / {{LEADTIME}} / {{CURRENCY_SETTLE_NOTE}} 与免运门槛基准，默认 hk，3-4s 超时折叠
+LINK|cart-wk-bundle|worker|bundle|LINKED|-|只读注入 {{THRESHOLD}} 与 M-02 三点免运/阶梯进度比例(0..100)，零前端换算
+LINK|cart-wk-catalog|worker|catalog|DEFERRED|def-cart-wk-catalog-01|未开放；开放前独立 Cart 页 1A 伴随补齐行走 Shopline 原生集合与 public/sv-cart/
+LINK|cart-pg-routes|page|route.cart|DEFERRED|def-site-routes-01|待全站模版完工后统一绑定真实路由表
