@@ -1,0 +1,39 @@
+{
+  "id": "prod_scene_matcha_v01",
+  "sku": "sku_matcha_nut_crisps",
+  "l5_version": "L5@v03",
+  "r_target": "weak_r2",
+  "cdn_base": "https://assets.spacevanta.com",
+  "poster": {
+    "file": "poster1600.png",
+    "bytes": 88109,
+    "sha256": "ced3b24c26e1fc787d497d80c054df6193f3f0c0ca2bb1cd67ca02fdd134fdf6"
+  },
+  "lods": {
+    "lod0": {
+      "file": "prod_scene_matcha_v01.glb",
+      "key": "m/scene-products/prod_scene_matcha_v01.glb",
+      "target_r2_key_v35": "sv-model/product/matcha-nut-crisps/prod_scene_matcha_v01.glb",
+      "bytes": 2439716,
+      "sha256": "551d5e4524b4f75c95d8a582b44bf53b24dc4714ddb2f67bf59db4489a7bb8be",
+      "triangles": 14031
+    },
+    "lod1": {
+      "file": "prod_scene_matcha_v01_lod1.glb",
+      "key": "m/scene-products/prod_scene_matcha_v01_lod1.glb",
+      "target_r2_key_v35": "sv-model/product/matcha-nut-crisps/prod_scene_matcha_v01_lod1.glb",
+      "bytes": 709008,
+      "sha256": "0938cceaef613c2a921eee60520b3196f24af52683e724578fb84a0e3ad2df3f",
+      "triangles": 6801
+    },
+    "lod2": {
+      "file": "prod_scene_matcha_v01_lod2.glb",
+      "key": "m/scene-products/prod_scene_matcha_v01_lod2.glb",
+      "target_r2_key_v35": "sv-model/product/matcha-nut-crisps/prod_scene_matcha_v01_lod2.glb",
+      "bytes": 83876,
+      "sha256": "442f9086f08c2fc058aba2e9cd714aecb40ee504f4d3b2641e030e6bbe38ccde",
+      "triangles": 1290,
+      "purePouchOnly": true
+    }
+  }
+}

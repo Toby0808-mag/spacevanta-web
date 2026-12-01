@@ -15,13 +15,16 @@ BASE|B005|sv-core|window.SpaceVanta：market/season/api/slots；失败静默回�
 ## 2. 施工前已读 REVIEWS（REVIEW|时间|分支|标签|看到的失败条数）
 <!-- REVIEWS -->
 REVIEW|2026-11-28 22:57|ag/hero-bridge-L5v03|2d-trust,hero-bridge,sline|0
+REVIEW|2026-12-01 01:04|ag/scene-tumbler-vp-final-and-matcha-notify|-|0
 <!-- /REVIEWS -->
 
 ## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
 <!-- TRIES -->
 TRY|T0001|2026-11-28 22:57|ag/hero-bridge-L5v03|PASS|2d-trust,hero-bridge,sline|Implement L5@v03 0-Hot 3-band hero-bridge baseline|Reused global SVRootPortal and sv-seam aura=true with zero raw hex, zero bare Sline placeholders, and 5 budgeted 4100K WebP assets|Moved from 3D tray architecture in L5@v02 to pure 2D 0-Hot 3-band Plan B + Trust Bridge + BrandFilmCloseBar per L5@v03
+TRY|T0002|2026-12-01 01:04|ag/scene-tumbler-vp-final-and-matcha-notify|PASS|matcha-notify,tumbler-vp|Tumbler VP-R2 final + Matcha NOTIFY freeze|L4 PASS; 366.3ms LOD0; 10.31% r3; Matcha DEFERRED|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）
 <!-- SUCCESS -->
+SUCC|scene-tumbler-vp-r2|2026-12-01|tumbler-misswiss-raycast-366ms|Tumbler VP-R2 L4 PASS; Matcha NOTIFY_scene_products_matcha_v01 freeze
 <!-- /SUCCESS -->
