@@ -27,12 +27,12 @@ LINK|hcs-wk-season|worker|market-festival|LINKED|-|已通过 SpaceVanta.api 对�
 LINK|hcs-drv-global|model|web/public/sv-driver/sv-driver-hub.js|LINKED|-|全局驱动总控已收拢 MTO / Bundle / Scene 沉睡与活跃模型直调
 LINK|hcs-mdl-scene-props|model|https://assets.spacevanta.com/product/prod_scene_tumbler_v01.glb|LINKED|-|Scene 3 Batch 商品模型实测 200 OK
 LINK|hcs-mdl-bundle-cold|model|https://assets.spacevanta.com/assets/bundle/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_01_v01.png|LINKED|-|Bundle 沉睡子模型 P2（0 WebGL）实测 200 OK
-LINK|hcs-mdl-bundle-hot|model|https://assets.spacevanta.com/assets/bundle/Child_Tray.glb|LINKED|-|Bundle 活跃子模型（Child_Tray.glb）实测 200 OK
-LINK|hcs-mdl-mto-cold|model|https://assets.spacevanta.com/assets/mto/poster_mto_1600.png|LINKED|-|MTO 沉睡子模型（0 WebGL）
-LINK|hcs-mdl-mto-block|model|https://assets.spacevanta.com/assets/mto/SV_MP_MTO_BLOCK_v01.glb|LINKED|-|MTO 活跃子模型 Mode A1 实测 200 OK
-LINK|hcs-mdl-mto-prism|model|https://assets.spacevanta.com/assets/mto/SV_MP_MTO_PRISM_v01.glb|LINKED|-|MTO 活跃子模型 Mode A2 实测 200 OK
+LINK|hcs-mdl-bundle-hot|model|https://assets.spacevanta.com/assets/bundle/child/lod0/Child_Tray.glb|LINKED|-|Bundle 活跃子模型（child/lod0/Child_Tray.glb）实测 200 OK
+LINK|hcs-mdl-mto-cold|model|web/public/sv-mto-showcase/SV_CHILD_COLD_MTO_V1C_01.webp|LINKED|-|MTO 沉睡子模型（0 WebGL，Shopline CDN 静态资产）
+LINK|hcs-mdl-mto-stage|model|https://assets.spacevanta.com/assets/mto/SV_MP_MTO_STAGE_V1C_v01.glb|LINKED|-|MTO 活跃子模型 V1-C 舞台（含 lod1/lod2 + MODEL_MANIFEST.json）实测 200 OK
 LINK|hcs-pg-scene|page|{{ROUTE_SCENE_HUB}}|DEFERRED|def-hcs-routes-01|待全站模版跑完统一绑定路由
 LINK|hcs-pg-bundle|page|{{ROUTE_BUNDLE_MASTER}}|DEFERRED|def-hcs-routes-01|待全站模版跑完统一绑定路由
 LINK|hcs-pg-mto|page|{{ROUTE_MTO_MOTHER}}|DEFERRED|def-hcs-routes-01|待全站模版跑完统一绑定路由
 LINK|hcs-pg-shipping|page|{{ROUTE_SHIPPING_POLICY}}|DEFERRED|def-hcs-routes-01|待全站模版跑完统一绑定路由
 LINK|site-routes|page|-|DEFERRED|def-site-routes-01|站内固定路由表待统一开放；未开放前只保留安全占位，不伪造重定向
+LINK|sv-seam-field|page|web/public/sv-driver/sv-seam-field.js|LINKED|-|Global SoftFX 1.0 driver (Layer A V-03 + Layer B Tidal Haptics)

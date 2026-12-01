@@ -13,6 +13,8 @@ BASE|B005|sv-core|window.SpaceVanta：market/season/api/slots；失败静默回�
 BASE|B006|shopline-sline|Sline 严禁空 if 分支（{{#if cond}}{{#else /}}X{{/if}} 报 is empty branch），必须取反为 {{#if !(cond)}}X{{/if}}；分支用 {{#else /}} 非 {{else}}|来源：Shopline OS 3.0 v11-v12 实机编译|实测
 BASE|B007|shopline-sline|Sline 表达式禁用单引号与嵌套管道：用双引号 "..."、| default("...")，嵌套资产先 {{#var d = "a" | asset_url() /}} 再 | default(d)|来源：Shopline OS 3.0 实机编译|实测
 BASE|B008|shopline-cdn,threejs|Shopline asset_url() 带哈希改名导致 ES 相对 import 404；3D 舞台用 esbuild 单文件 sv-glb-stage.bundle.js + data-* 注入 Draco URL|来源：Shopline OS 3.0 实机编译|实测
+BASE|B009|shopline-sline|Sline {{#for}} 严禁 Liquid 尾部修饰符 limit:N / offset:N / reversed（报 tag for statement error: build strict expression error）；必须改用循环内 {{#if forloop.index > N}}{{#break/}}{{/if}} 或 get_product_pagination(N)|来源：Shopline OS 3.0 v12-v13 实机编译 + Treat5 cart-coupon.html|实测
+BASE|B010|r2-path,glb|assets.spacevanta.com 自定义域直接映射 R2 sv-model 桶根，URL 不得带 sv-model/ 前缀；Bundle 路径为 assets/bundle/child/lod0..2/Child_Tray*.glb，MTO 路径为 assets/mto/ 与 product/mto/|来源：curl -I 实机探活 200 OK|实测
 <!-- /BASELINE -->
 
 ## 2. 施工前已读 REVIEWS（REVIEW|时间|分支|标签|看到的失败条数）
@@ -43,10 +45,12 @@ TRY|T0002|2026-11-29 13:20|ag/sv-dna-global-kit-L5v01|PASS|fallback,global-kit,p
 TRY|T0003|2026-11-29 21:44|ag/sv-dna-global-kit-L5v01|PASS|400px-drawer,ov-1a,sv-dna-global-kit|Align Desktop OV-1A to 400px right slide-out drawer per L5@v01|Playwright 1440x900 verified ovWidth=400, ovHeight=900, ovRight=1440, 375x812 bottom 82vh sheet, g0 90x90 empty, 0 console errors|-
 TRY|T0014|2026-11-30 14:53|ag/home-catalog-shelf-L5v01-v02|PASS|final-delivery,home-catalog-shelf,v1-v02-winner|Promote V02 winning E1 parameters (4:5, 20px gap, 44px pad, flex-start tabs, subtle [+], 160ms, 2px chamfer) and clean _trial/|All gates PASS (STRICT_HEX=1, paths, links, global-scan), 0 _trial/ remaining, 0 Sline errors, pure-code V02 zip packed|-
 TRY|T0015|2026-12-01 13:50|ag/global-resources-v01|PASS|r2-path,shopline-sline,sv-global-cart,sv-global-collection,sv-global-pdp|Fix 5 Shopline Sline empty if branches across sv-global-cart/collection/pdp and align MTO r2ProductBase to product/mto|Replaced {{#if cond}}{{#else /}}X{{/if}} with {{#if !(cond)}}X{{/if}} across 5 lines; verified R2 product/mto/SV_MTO_PROD_01..04_v01.glb=200 and flagged assets/bundle/Child_Tray.glb=404|Negated single-branch Sline condition instead of empty true branch
+TRY|T0016|2026-12-01 14:30|ag/global-resources-v01|PASS|r2-path,shopline-sline,softfx,sv-global-cart,sv-seam-field|Fix v12 Sline {{#for ... limit:4}} error, align R2 Bundle/MTO paths, and integrate SoftFX 1.0 sv-seam-field into global layer (v13)|Replaced limit:4 in sv-global-cart.html:93 with {{#if forloop.index > 4}}{{#break/}}{{/if}} after full-repo {{#for}} scan; verified R2 assets/bundle/child/lod0..2/Child_Tray*.glb=200 & assets/mto/MODEL_MANIFEST.json=200 & stripped sv-model/ bucket prefix in MtoGlobalDriver.js + sv-driver-hub.js; mounted SoftFX 1.0 sv-seam-field in sv-dna-head.html|Used Treat5 native forloop.index + {{#break/}} instead of Liquid limit: modifier
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）
 <!-- SUCCESS -->
 SUCC|T0002|2026-11-29 13:20|fallback,global-kit,portal,sline,sv-dna,trust-strip|Upload incremental package to Shopline OS 3.0 for compile check then submit L4 review
 SUCC|T0015|2026-12-01 13:50|r2-path,shopline-sline,sv-global-cart,sv-global-collection,sv-global-pdp|Re-pack spacevanta-treat5-live-v12.zip and upload to Shopline OS 3.0 for compile verification
+SUCC|T0016|2026-12-01 14:30|r2-path,shopline-sline,softfx,sv-global-cart,sv-seam-field|Pack spacevanta-treat5-live-v13.zip, upload to Drive, and run Shopline OS 3.0 live compile verification
 <!-- /SUCCESS -->

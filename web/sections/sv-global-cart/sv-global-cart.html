@@ -90,7 +90,8 @@
         </h2>
         <div class="sv-cart-companion__grid">
           {{#if section.settings.companion_collection.products}}
-            {{#for item in section.settings.companion_collection.products limit:4}}
+            {{#for item in section.settings.companion_collection.products}}
+              {{#if forloop.index > 4}}{{#break/}}{{/if}}
               <article class="sv-cart-pcard" data-sv-role="COLD">
                 <div class="sv-cart-pcard__media">{{item.title}}</div>
                 <div class="sv-cart-pcard__foot">

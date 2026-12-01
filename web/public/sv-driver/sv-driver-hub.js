@@ -14,7 +14,7 @@
   'use strict';
 
   var SV = (global.SpaceVanta = global.SpaceVanta || {});
-  if (SV.models && SV.models.__version === '1.1.0') return;
+  if (SV.models && SV.models.__version === '1.2.0') return;
 
   var DEFAULT_R2_ROOT = 'https://assets.spacevanta.com';
   var loaderCache = Object.create(null);
@@ -32,7 +32,7 @@
   }
 
   function resolveR2(subpath) {
-    var clean = String(subpath || '').replace(/^\/+/, '');
+    var clean = String(subpath || '').replace(/^\/+/, '').replace(/^sv-model\//, '');
     return getR2Root() + (clean ? '/' + clean : '');
   }
 
@@ -95,6 +95,12 @@
     return '';
   }
 
+  function bundleLodPath(lod) {
+    if (lod === 'lod1' || lod === 1) return 'assets/bundle/child/lod1/Child_Tray_lod1.glb';
+    if (lod === 'lod2' || lod === 2) return 'assets/bundle/child/lod2/Child_Tray_lod2.glb';
+    return 'assets/bundle/child/lod0/Child_Tray.glb';
+  }
+
   var SCENE_FILE_PREFIX = {
     sku_oil_coffee_tumbler: 'prod_scene_tumbler_v01',
     sku_handmade_filled_choco: 'prod_scene_choco_v01'
@@ -102,10 +108,7 @@
 
   var MTO_MODE_FILE = {
     v1c: 'SV_MP_MTO_STAGE_V1C_v01',
-    stage: 'SV_MP_MTO_STAGE_V1C_v01',
-    block: 'SV_MP_MTO_BLOCK_v01',
-    folio: 'SV_MP_MTO_FOLIO_v01',
-    prism: 'SV_MP_MTO_PRISM_v01'
+    stage: 'SV_MP_MTO_STAGE_V1C_v01'
   };
 
   function loadGlbStage() {
@@ -138,7 +141,7 @@
   }
 
   var registry = Object.freeze({
-    /* ---- 1. MTO (Mother + Hot Child V1-C/BLOCK/PRISM + Cold 0-WebGL + Worker) ---- */
+    /* ---- 1. MTO (Mother + Hot Child V1-C + Product 01..04 + Cold 0-WebGL + Worker) ---- */
     mto: Object.freeze({
       r2AssetsBase: function () { return resolveR2('assets/mto'); },
       r2ProductBase: function () { return resolveR2('product/mto'); },
@@ -148,8 +151,14 @@
         var base = MTO_MODE_FILE[String(mode || 'v1c').toLowerCase()] || MTO_MODE_FILE.v1c;
         return resolveR2('assets/mto/' + base + lodSuffix(lod) + '.glb');
       },
+      productUrl: function (index, lod) {
+        var idx = Math.max(1, Math.min(4, parseInt(index, 10) || 1));
+        var pad = idx < 10 ? '0' + idx : String(idx);
+        return resolveR2('product/mto/SV_MTO_PROD_' + pad + '_v01' + lodSuffix(lod) + '.glb');
+      },
       coldUrl: function () {
-        return resolveR2('assets/mto/poster_mto_1600.png');
+        var ds = getHostDataset();
+        return ds.mtoColdPoster || resolveR2('assets/mto/poster_mto_1600.png');
       },
       workerKey: 'mto',
       loadDriver: function () {
@@ -161,7 +170,7 @@
       mountHot: function (container, mode, options) {
         if (getFlags().no3d) return Promise.resolve(registry.mto.mountCold(container));
         var glbUrl = registry.mto.hotUrl(mode || 'v1c', options && options.lod);
-        var fallbackUrl = registry.mto.hotUrl('block', options && options.lod);
+        var fallbackUrl = registry.mto.hotUrl('v1c', 'lod2');
         return loadGlbStage().then(function (mod) {
           return mod.mountGlbStage(container, Object.assign({
             kind: 'mto',
@@ -172,7 +181,7 @@
               return mod.mountGlbStage(container, Object.assign({
                 kind: 'mto',
                 glbUrl: fallbackUrl,
-                ariaLabel: 'SpaceVanta Made to Order 3D model (block)'
+                ariaLabel: 'SpaceVanta Made to Order 3D model (v1c lod2)'
               }, options || {}));
             }
             throw new Error('MTO_GLB_FAILED');
@@ -186,17 +195,19 @@
       }
     }),
 
-    /* ---- 2. Bundle (Mother + Hot Child_Tray + Cold P2 01..06 0-WebGL + Worker) ---- */
+    /* ---- 2. Bundle (Mother + Hot Child_Tray lod0..2 + Cold P2 01..06 0-WebGL + Worker) ---- */
     bundle: Object.freeze({
       r2AssetsBase: function () { return resolveR2('assets/bundle'); },
       r2ProductBase: function (sku) { return resolveR2('product/' + toKebabSku(sku)); },
       manifestUrl: function () { return resolveR2('assets/bundle/MODEL_MANIFEST.json'); },
       motherUrl: function () { return resolveR2('assets/bundle/Bundle_MOTHER.glb'); },
       hotUrl: function (lod) {
-        return resolveR2('assets/bundle/Child_Tray' + lodSuffix(lod) + '.glb');
+        return resolveR2(bundleLodPath(lod));
       },
       coldUrl: function (index, ext) {
         var idx = Math.max(1, Math.min(6, parseInt(index, 10) || 1));
+        var ds = getHostDataset();
+        if (idx === 1 && ds.bundleColdPoster) return ds.bundleColdPoster;
         var pad = idx < 10 ? '0' + idx : String(idx);
         var fmt = ext === 'svg' ? 'svg' : 'png';
         return resolveR2('assets/bundle/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_' + pad + '_v01.' + fmt);
@@ -234,10 +245,13 @@
       }
     }),
 
-    /* ---- 3. Scene Products (3 Batches: Single, 3-Up Group, Click Promote Modal + Worker) ---- */
+    /* ---- 3. Scene Products (Tumbler + Choco; Matcha permanently cancelled) ---- */
     scene: Object.freeze({
       r2ProductBase: function () { return resolveR2('product'); },
       coldUrl: function (sku) {
+        var ds = getHostDataset();
+        if (sku === 'sku_oil_coffee_tumbler' && ds.posterTumbler) return ds.posterTumbler;
+        if (sku === 'sku_handmade_filled_choco' && ds.posterChoco) return ds.posterChoco;
         var prefix = SCENE_FILE_PREFIX[sku] || (sku + '_v01');
         return resolveR2('product/' + prefix + '_poster1600.png');
       },
@@ -279,8 +293,7 @@
       mountGroup: function (container, skuList, options) {
         var list = Array.isArray(skuList) && skuList.length ? skuList : [
           'sku_oil_coffee_tumbler',
-          'sku_handmade_filled_choco',
-          'sku_matcha_nut_crisps'
+          'sku_handmade_filled_choco'
         ];
         if (getFlags().no3d) return Promise.resolve(registry.scene.mountCold(container, list[0]));
         var items = list.map(function (sku) {
@@ -332,7 +345,7 @@
   });
 
   SV.models = Object.freeze({
-    __version: '1.1.0',
+    __version: '1.2.0',
     r2Root: getR2Root,
     resolveR2: resolveR2,
     flags: getFlags,

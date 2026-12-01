@@ -5,7 +5,7 @@
  *   + bespoke MTO 3D products (`sv-model/product/mto/SV_MTO_PROD_01..04_v01.glb`) + 4 surrounding native warm-paper DOM cards.
  * - Critical damping zeta=1.0, 3000ms silent timeout, zero uncaught exceptions, zero bare hex, zero touch on `public/sv-bundle/`.
  */
-export const MTO_MODELS_BASE_DEFAULT = "https://assets.spacevanta.com/sv-model/assets/mto/";
+export const MTO_MODELS_BASE_DEFAULT = "https://assets.spacevanta.com/assets/mto/";
 export const MTO_DRIVER_TIMEOUT_MS = 3000;
 export const MTO_SWITCH_DURATION_MS = 280;
 export const MTO_CLIP_BUDGETS_MS = Object.freeze({
@@ -47,9 +47,9 @@ export function resolveModelUrl(modelsBase, key) {
     } catch (_e) {
       origin = "https://assets.spacevanta.com";
     }
-    return origin.replace(/\/+$/, "") + "/" + cleanKey;
+    return origin.replace(/\/+$/, "") + "/" + cleanKey.replace(/^sv-model\//, "");
   }
-  return base + cleanKey.replace(/^(?:m\/mto|sv-model\/assets\/mto)\//, "");
+  return base + cleanKey.replace(/^(?:m\/mto|sv-model\/assets\/mto|assets\/mto)\//, "");
 }
 
 export function normalizeMarketCode(raw) {

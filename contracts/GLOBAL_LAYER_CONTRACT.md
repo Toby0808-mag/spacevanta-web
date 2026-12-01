@@ -16,7 +16,8 @@
      1. `public/sv-dna/sv-core.js` → 挂载 `window.SpaceVanta`（`config` / `market` / `season` / `api` / `slots`）
      2. `public/sv-dna/dna.runtime.js` → 挂载 `window.SpaceVanta.kit` + 统一桥接 `window.SVRootPortal`（浮层互斥、Esc、焦点归还、inert、Toast、SR、2.5s 防重锁、G-0 守卫、6 大总闸）
      3. `public/sv-cart/sv-cart.js` → 挂载 `window.SVCart`（2.5s 幂等加购 + 顶栏角标同步，绝不触碰 Checkout）
-     4. `public/sv-driver/sv-driver-hub.js` → 挂载 `window.SpaceVanta.models`（统一收拢 MTO / Bundle / Scene 三条模型与 Worker 链路，0-WebGL 页零加载）
+      4. `public/sv-driver/sv-driver-hub.js` → 挂载 `window.SpaceVanta.models`（统一收拢 MTO / Bundle / Scene 三条模型与 Worker 链路，0-WebGL 页零加载）
+      5. `components/sv-driver/sv-seam-field-mount.html`（`public/sv-driver/sv-seam-field.{css,js}`）→ 挂载 SoftFX 1.0 `window.SV.seamField`（全局潮汐微隙软特效，模板层 + 运行时双重 Checkout 零注入）
 2. **`<body>` 顶部唯一 DOM 锚点**：`{{#component "sv-dna-body" /}}`（位于 `header-group` 之前）
    - `[data-sv-dna]`：全站唯一配置节点（Theme Settings 注入的 Worker 端点、R2 根路径、驱动模块 `asset_url()`）
    - `#sv-root-portal`：全站唯一浮层/抽屉根容器（`data-open="false"`）
@@ -33,9 +34,10 @@
 | **浮层 / 抽屉 / 弹窗** | `SpaceVanta.kit.portal` 或 `SVRootPortal.create({ onOpen, onClose })`；默认 DOM 必须带 `hidden` | 严禁自建独立遮罩/z-index，严禁覆盖全局 `[hidden]` |
 | **提示 / 无障碍播报** | `SpaceVanta.kit.toast(msg)` / `SpaceVanta.kit.sr(msg)` | 严禁模版内自建私有 toast DOM |
 | **加购与幂等锁** | `SVCart.add({ skuId, variantId, qty })`（2.5s 防重） | 严禁改动 Shopline Checkout 源码/布局 |
-| **1. MTO 模型与数据** | `SpaceVanta.models.mto`：`motherUrl()` / `coldUrl()` / `mountCold(el)` / `hotUrl(mode, lod)` / `mountHot(el, mode, opts)` / `fetchStatus()` | 严禁使用 `r2.dev` 或静态写死 MTO 业务数据 |
+| **1. MTO 模型与数据** | `SpaceVanta.models.mto`：`motherUrl()` / `coldUrl()` / `mountCold(el)` / `hotUrl(mode, lod)` / `productUrl(1..4, lod)` / `mountHot(el, mode, opts)` / `fetchStatus()` | 严禁使用 `r2.dev` 或静态写死 MTO 业务数据 |
 | **2. Bundle 模型与数据** | `SpaceVanta.models.bundle`：`motherUrl()` / `coldUrl(1..6)` / `mountCold(el, 1..6)` / `hotUrl(lod)` / `mountHot(el, opts)` / `fetchPool()` / `fetchFeatured()` / `fetchOffer()` | 严禁使用旧 `/m/bundle` 路径或写死池内商品 |
 | **3. Scene 3 个 Batch 商品** | `SpaceVanta.models.scene`：`coldUrl(sku)` / `mountCold(el, sku)` / `hotUrl(sku, lod)` / `mountHot(el, sku, opts)` / `fetchItems(collectionId)` | 严禁在 0-WebGL 页提前加载 Three.js / GLB |
+| **4. SoftFX 1.0 潮汐微隙** | `window.SV.seamField`（别名 `SpaceVanta.driver.seamField`）：`init()` / `refresh()` / `setProfile()` / `yieldHotspot()` / `getState()` / `destroy()` | 严禁在 Checkout 页注入；严禁硬编码 hex |
 
 ---
 
@@ -46,24 +48,28 @@
 
 ---
 
-## 四、Shopline OS 3.0 Sline 已实机验证合法语法与红线（v01–v12 实机跑测沉淀）
+## 四、Shopline OS 3.0 Sline 已实机验证合法语法与红线（v01–v13 实机跑测沉淀）
 
 1. **禁止空 `if` 分支（`is empty branch` 报错红线）**：
    - 严禁 `{{#if cond}}{{#else /}}...{{/if}}`（Shopline Sline 编译器报 `InvalidSyntaxInSline: if tag ... is empty branch`）。
    - **合法写法**：必须取反写为单分支 `{{#if !(cond)}}...{{/if}}`（例：`{{#if !(cart.item_count)}}hidden{{/if}}`）。
-2. **分支关键字**：
+2. **禁止 `{{#for}}` 尾部 Liquid 修饰符（`build strict expression error` 红线）**：
+   - 严禁 `{{#for item in list limit:4}}` / `offset:` / `reversed`（Shopline Sline 报 `tag for statement error: build strict expression error`）。
+   - **合法写法**：`{{#for item in list}}` 后在循环体内使用 `{{#if forloop.index > 4}}{{#break/}}{{/if}}`（参照 Treat5 官方 `cart-coupon.html`），或使用 `collection | get_product_pagination(4)`。
+3. **分支关键字**：
    - 只用 `{{#if ...}}...{{#else /}}...{{/if}}` 或 `{{#else/}}`；**严禁** Liquid 风格的 `{{else}}` 或 `{% ... %}`。
-3. **字符串与 `default()` 传参**：
+4. **字符串与 `default()` 传参**：
    - 表达式内字符串**必须用双引号 `"..."`**，**严禁单引号 `'...'`** 与反斜杠转义。
    - 默认值**必须用函数调用** `| default("...")`，**严禁** Liquid 过滤参数 `| default: "..."`。
    - **严禁嵌套管道**：`| default("a" | asset_url())` 会报 `missing ',' separator`；必须先用 `{{#var def = "a" | asset_url() /}}` 赋值，再 `| default(def)`。
-4. **注释与打包路径**：
+5. **注释与打包路径**：
    - **严禁** `{{!-- ... --}}` 或 `{{#comment}}` 模板注释。
    - **严禁**在主题 `.zip` 根目录放置 `README.md` 或 `.DS_Store`（`InvalidFilePath`）。
-5. **CDN 脚本加载（Three.js / ES Module）**：
+6. **CDN 脚本加载（Three.js / ES Module）**：
    - Shopline `asset_url()` 会为文件名追加内容哈希，导致静态 `import './three.core.js'` 相对路径 404。
    - 3D 渲染引擎必须使用单文件 `esbuild` bundle（`sv-glb-stage.bundle.js`），Draco 解码器 URL 通过 `sv-dna-body` 的 `asset_url()` 注入。
-6. **R2 模型路径对齐**：
-   - MTO 舞台：`assets/mto/SV_MP_MTO_STAGE_V1C_v01.glb`；MTO 子商品：`product/mto/SV_MTO_PROD_01..04_v01.glb`。
-   - Scene 商品：`product/prod_scene_tumbler_v01.glb`、`product/prod_scene_choco_v01.glb`。
+7. **R2 模型路径对齐（`https://assets.spacevanta.com`，不含桶名 `sv-model/` 前缀）**：
+   - **MTO**：`assets/mto/MODEL_MANIFEST.json`（200）、`assets/mto/SV_MOTHER_MTO_v01.glb`（200）、`assets/mto/SV_MP_MTO_STAGE_V1C_v01[_lod1|_lod2].glb`（200）、`product/mto/SV_MTO_PROD_01..04_v01[_lod1|_lod2].glb`（200）。
+   - **Bundle**：`assets/bundle/Bundle_MOTHER.glb`（200）、`assets/bundle/child/lod0/Child_Tray.glb`（200）、`assets/bundle/child/lod1/Child_Tray_lod1.glb`（200）、`assets/bundle/child/lod2/Child_Tray_lod2.glb`（200）。
+   - **Scene**：`product/prod_scene_tumbler_v01.glb`（200）、`product/prod_scene_choco_v01.glb`（200）；`Matcha Nut Crisps` 已永久取消。
 
