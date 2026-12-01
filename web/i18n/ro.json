@@ -1,0 +1,676 @@
+{
+  "customer": {
+    "general": {
+      "email_empty_hint": "Introduceți adresa de e-mail",
+      "enter_verification_code": "Introduceți codul de verificare",
+      "phone_empty_message": "Introduceți numărul de telefon mobil",
+      "repeat_passport_error": "Parolele introduse nu se potrivesc",
+      "send_error": "Trimiteți mai întâi codul de verificare",
+      "username_empty_hint": "Introduceți adresa de e-mail sau numărul de telefon mobil",
+      "sign_out": "Deconectare",
+      "orders": "Comenzi",
+      "and_button": "și cu",
+      "password": "Parolă",
+      "verification_code": "Cod de verificare",
+      "send": "Trimite",
+      "resend": "Retrimite",
+      "title": "Titlul paginii",
+      "cancel": "ANULEAZĂ",
+      "save": "ECONOMISEȘTE",
+      "email_tip": "Veți primi un E-mail pentru a vă reseta parola",
+      "phone_tip": "Veți primi un SMS pentru a vă reseta parola",
+      "email": "Adresă de e-mail",
+      "phone": "Număr de telefon mobil",
+      "password_empty_hint": "Introduceți parola",
+      "repeat_password": "Reintroduceți parola",
+      "sign_in": "AUTENTIFICARE",
+      "register": "Înscriere",
+      "login_method": "Sau autentificați-vă prin următoarele metode",
+      "sign_in_activate": "Codul de verificare a fost trimis în contul dvs. {{account}}. Puteți activa contul dvs. după verificare",
+      "sign_in_activate_title": "Activare cont",
+      "sign_up": "ÎNSCRIERE",
+      "bind_email": "Legare e-mail",
+      "cancel_common": "Anulează",
+      "new_email": "E-mail nou",
+      "bind_phone": "Legare telefon mobil",
+      "subscription_desc": "Obțineți cele mai recente știri despre activitatea de afaceri",
+      "verification_code_success": "Un cod de verificare a fost trimis la {{type}} <em>{{value}}</em> tău de autentificare, vă rugăm introduceți-l mai jos."
+    },
+    "account": {
+      "unregister": "Deconectare din cont",
+      "revoke_message": "Acest con teste sub procesare pentru închidere, datele contului vor fi șterse la {{time}}, puteți anula acest process înainte de acea dată",
+      "revoke_btn": "Anulare deconectare",
+      "personal_information": "Informaţii personale",
+      "phone": "Telefon mobil",
+      "email": "E-mail",
+      "first_name": "Prenume",
+      "last_name": "Nume",
+      "birthday": "Zi de naştere",
+      "gender": "Sex",
+      "gender_secret": "Păstrează secret",
+      "gender_male": "Bărbat",
+      "gender_female": "Femeie",
+      "delete_deadline_tip": "Datele de utilizator vor fi șterse pe {{time}}",
+      "delete_account": "Închideți contul",
+      "verify_email_message": "Înainte de a închide contul, trebuie să verificăm identitatea dvs. \nVeți primi pe e-mailul dvs. {{email}} un e-mail pentru verificare",
+      "verify_phone_message": "Înainte de a închide contul, trebuie să verificăm identitatea dvs. \nTelefonul dvs. mobil {{phone}} va primi un mesaj de notificare",
+      "delete_account_notify": "Puteți aplica pentru închiderea acestui cont. O data închis, orice informație pentru identificarea acestui cont va fi ștearsă, incluzând:",
+      "name": "Numele",
+      "delete_account_email": "E-mail",
+      "ip_address": "Adresa IP",
+      "credit_card_number": "Nr. credit card",
+      "deadline": "Cu scop de raport afacere, comanda dvs. va fi în continuare vizibilă. Datele contul dvs. vor fi șterse la 9 zile mai târziu, puteți anula acest process înainte de data",
+      "modify_email": "Modifică e-mail",
+      "next": "Următorul",
+      "confirm_btn": "Confirmați",
+      "modify_phone": "Modifică telefon",
+      "account_binding": "Asociere cont",
+      "username": "Nume",
+      "not_set": "Nu setat",
+      "account_information": "Cont",
+      "select_date": "Selectați dată",
+      "entry": {
+        "center": "Accesați contul dvs.",
+        "login": "Conectați-vă la contul dvs."
+      }
+    },
+    "register": {
+      "tips_agree_with_the_shop": "Sunt de acord cu",
+      "privacy_policy": "Politica de confidențialitate",
+      "terms_of_service": "Condițiile de utilizare a site-ului",
+      "go_to_login": "Accesați autentificarea"
+    },
+    "subscription": {
+      "subscribe_button": "ABONARE",
+      "email": "E-mail",
+      "subscription_hint": "Abonat",
+      "unsubscribe_confirm_text": "Dezabonare",
+      "unsubscribe_title": "Dezabonare",
+      "unsubscribe_subtitle": "Ne pare rău că plecați! Vă rugăm să ne spuneți de ce v-ați dezabonat:",
+      "reason_other_placeholder": "Conținut de intrare",
+      "email_subscribe_error_tip": "Această adresă de e-mail a fost legată de un alt cont",
+      "email_subscription_text": "Obțineți informațiile despre promoția pentru abonament pe e-mail",
+      "save_button": "ECONOMISEȘTE",
+      "phone": "Telefon mobil",
+      "unsubscribe_tip": "După dezabonare, nu veți mai primi ultimele promoții.",
+      "phone_subscribe_error_tip": "Această telefonie mobilă a fost legată de un alt cont",
+      "phone_subscription_text": "Abonare promoție prin telefon",
+      "subscription_title": "Abonament",
+      "unsubscribe_reason1": "Nu vreau să mai primesc astfel de e-mailuri",
+      "unsubscribe_reason2": "Am primit prea multe e-mailuri",
+      "unsubscribe_reason3": "Nu m-am abonat la aceste e-mailuri",
+      "unsubscribe_reason4": "E-mailurile nu sunt relevante pentru mine",
+      "unsubscribe_reason5": "Conținutul e-mailului este prea lung",
+      "unsubscribe_reason6": "Altele"
+    },
+    "email": {
+      "mail_common": "Adresă poștală"
+    },
+    "activate": {
+      "normal_title_with_discount_code": "Activează contul și primește cod de reducere",
+      "normal_title": "Activează contul",
+      "button": "Activa"
+    },
+    "address": {
+      "edit_shipping_address": "EDITEAZĂ ADRESA DE LIVRARE",
+      "first_name": "Nume ",
+      "last_name": "Nume de familie",
+      "company": "Companie ",
+      "address1": "Adresa detaliată ",
+      "address2": "Adresa detaliată 2",
+      "country": "Țară/Regiune",
+      "province": "Provincie ",
+      "city": "Oraș",
+      "district": "District ",
+      "zip_code": "Cod poștal ",
+      "phone": "Număr de telefon",
+      "set_default_address": "Setează ca adresa principală",
+      "no_address_data": "Momentan, nu există nicio adresă de livrare",
+      "add_address": "Adaugă adresă nouă",
+      "address_full_tip": "50 adrese au fost salvate deja și nu mai pot fi adăugate altele momentan",
+      "default": "Principal",
+      "delete_address": "Șterge adresă"
+    },
+    "company": {
+      "register": {
+        "success": {
+          "title": "Vă mulțumim că l-ați completat!",
+          "description": "Formularul a fost trimis cu succes."
+        },
+        "title": "Cerere de cont de firmă",
+        "button": "Trimiteți"
+      },
+      "email": {
+        "placeholder": "Cutia poștală"
+      },
+      "first_name": {
+        "placeholder": "Nume de familie"
+      },
+      "last_name": {
+        "placeholder": "Nume"
+      },
+      "company_name": {
+        "placeholder": "Numele companiei"
+      },
+      "account": {
+        "shipping": "Adresa de livrare a companiei",
+        "billTitle": "Adresa de facturare a companiei",
+        "link": "Cerere pentru contul companiei"
+      },
+      "phone": {
+        "placeholder": "Număr de telefon mobil"
+      },
+      "country": {
+        "placeholder": "Țară/Regiune"
+      },
+      "province": {
+        "placeholder": "Provincie"
+      },
+      "city": {
+        "placeholder": "Oraș"
+      },
+      "district": {
+        "placeholder": "Districtul"
+      },
+      "zip": {
+        "placeholder": "Cod poștal"
+      },
+      "address": {
+        "placeholder": "Adresa detaliată"
+      },
+      "address2": {
+        "placeholder": "Adresa detaliată 2"
+      },
+      "billingSameAsShipping": {
+        "placeholder": "Adresa de facturare a companiei este aceeași cu adresa de expediere"
+      },
+      "billing": {
+        "phone": {
+          "placeholder": "Număr de telefon mobil"
+        },
+        "country": {
+          "placeholder": "Țară/Regiune"
+        },
+        "province": {
+          "placeholder": "Provincie"
+        },
+        "city": {
+          "placeholder": "Oraș"
+        },
+        "district": {
+          "placeholder": "Districtul"
+        },
+        "zip": {
+          "placeholder": "Cod poștal"
+        },
+        "address": {
+          "placeholder": "Adresa detaliată"
+        },
+        "address2": {
+          "placeholder": "Adresa detaliată 2"
+        }
+      }
+    },
+    "forget_password": {
+      "forget_password_tips": "Parolă uitată",
+      "reset_password": "RESETAȚI PAROLA"
+    },
+    "login": {
+      "member_login_common": "Autentificare membru"
+    },
+    "phone": {
+      "mobile_common": "Număr de telefon"
+    }
+  },
+  "general": {
+    "404": {
+      "title": "404 pagini nu au fost găsite",
+      "subtext": "Pagina pe care o cauți nu există."
+    },
+    "footer": {
+      "subscribe_success": "Abonare reușită"
+    },
+    "modal": {
+      "close": "Închideți fereastra de dialog"
+    },
+    "slideshow": {
+      "pagination": {
+        "previous": "Vizualizați diapozitivul anterior",
+        "next": "Vizualizați diapozitivul următor",
+        "item": "Vizualizați diapozitivul {{index}}"
+      },
+      "autoplay": {
+        "pause": "Întrerupeți prezentarea",
+        "play": "Redați prezentarea"
+      },
+      "carousel": {
+        "track_label": "Prezentare de diapozitive"
+      }
+    },
+    "general": {
+      "proofing_tip": "NE PARE RĂU, MAGAZINUL LA CARE TE UIȚI ACUM ESTE ÎNCHIS MOMENTAN, <br/> TE RUGĂM SĂ ÎNCERCI MAI TÂRZIU.",
+      "all_products": "Toate Produsele",
+      "collections": "Colecții",
+      "home": "Pagina principala",
+      "loading": "Încărcare",
+      "username": "Nume",
+      "email": "email",
+      "tel_phone": "Număr de telefon"
+    },
+    "breadcrumb": {
+      "label": "Fir de navigare"
+    },
+    "header": {
+      "cart": "Coșul dvs.",
+      "menu": {
+        "open": "Deschideți meniul principal de navigare"
+      },
+      "search": {
+        "open": "Căutați"
+      },
+      "login": "Autentificare"
+    },
+    "quantity_selector": {
+      "decrease": "Reduceți cantitatea",
+      "input": "Cantitate",
+      "increase": "Măriți cantitatea"
+    },
+    "order_tracking": {
+      "other_phone": "Număr de telefon mobil",
+      "email": "E-mail",
+      "phone": "Telefon mobil",
+      "other_email": "Adresă de e-mail",
+      "orderId": "Comanda ID"
+    },
+    "video": {
+      "play": "Redați videoclipul"
+    },
+    "share_button_text": "Împărtășiți",
+    "copy_success_text": "Linkul a fost copiat în Clipboard",
+    "share": {
+      "modal": {
+        "close": "Închideți fereastra de distribuire"
+      },
+      "to_platform": "Distribuiți pe {{platform}}",
+      "more": "Mai multe opțiuni de partajare"
+    },
+    "copy_button_text": "Copiază",
+    "announcement_bar": {
+      "carousel": {
+        "track_label": "Carusel de anunțuri",
+        "previous": "Vizualizați anunțul anterior",
+        "next": "Vizualizați anunțul următor"
+      }
+    },
+    "contact_us": {
+      "success_feedback": "Mulțumim că ne-ați contactat, vom reveni cu un răspuns cât de curând posibil."
+    },
+    "image": {
+      "link": "Vizualizați imaginea"
+    },
+    "password": {
+      "you_are_admin": "Ești proprietarul?",
+      "log_in_here": "Conectează-te aici",
+      "use_password_enter": "Folosește parola pentru a intra în magazin",
+      "modal": {
+        "close": "Închideți fereastra pentru parolă"
+      },
+      "entry_store": "Accesați magazinul"
+    },
+    "search": {
+      "search": "Introduceți aici și apăsați pe Caută",
+      "search_hint": "Caută pentru “{{key}}”"
+    },
+    "before_after": {
+      "link": "Vizualizați comparația înainte și după",
+      "slider": "Trageți pentru a compara înainte și după"
+    },
+    "countdown": {
+      "days": "Zi",
+      "hours": "Oră",
+      "minutes": "Minut",
+      "seconds": "Secundă"
+    },
+    "address": {
+      "address": "Adresa"
+    },
+    "handle_success": "Operațiune cu succes",
+    "localization": {
+      "current_language": "Selectați limba, în prezent {{language}}",
+      "current_country": "Selectați țara/regiunea, în prezent {{country}}",
+      "select_language": "Selectați limba: {{language}}",
+      "select_country": "Selectați țara/regiunea: {{country}}"
+    },
+    "map": {
+      "label": "Hartă cu locația",
+      "open_google": "Deschideți în Google Maps"
+    },
+    "select": {
+      "placeholder": "Alege..."
+    },
+    "text_columns_with_image": {
+      "card_group": "Carduri cu imagine și text"
+    }
+  },
+  "products": {
+    "product_list": {
+      "card": {
+        "product_detail_link": "Vizualizați detaliile pentru {{product}}"
+      },
+      "price_break_tag": "Preț vrac disponibil",
+      "sale": "Vânzare",
+      "save_byjs": "Reducere {{priceDom}}",
+      "save_ratio": "Reducere {{price}}%",
+      "quick_add": {
+        "add_to_cart": "Adăugați {{product}} în coș",
+        "select_variant": "Selectați opțiunile pentru {{product}}"
+      },
+      "carousel": {
+        "previous_group": "Produse anterioare",
+        "next_group": "Produse următoare",
+        "track_label": "Listă de produse"
+      },
+      "filters_selected": "{{count}} au fost selectate",
+      "quick_shop": "Cumpărături rapide",
+      "add_to_cart": "ADAUGĂ LA COȘ",
+      "select_product_all_options": "Varianta de produs selectată este incompletă sau indisponibilă. Vă rugăm să alegeți din nou",
+      "no_product": "Nu există produse în această colecție",
+      "products": "produsele"
+    },
+    "product_details": {
+      "inventory_low_stock_show_count": "Inventar scăzut: Rămas {{ quantity }}",
+      "inventory_low_stock": "Inventar scăzut",
+      "inventory_in_stock_show_count": "Inventar: Rămas {{ quantity }}",
+      "inventory_in_stock": "Bunuri în stoc",
+      "inventory_out_of_stock_continue_selling": "Bunuri în stoc",
+      "inventory_out_of_stock": "Stoc epuizat",
+      "taxes_included": "Taxa este inclusă",
+      "shipping_policy": "Calculul <a href=\"{{ link }}\">taxelor de expediere </a> la finalizare",
+      "amount": "Cantitate",
+      "each_price": "{{price}}/fiecare",
+      "moq_increment": "Multiplu de {{num}}",
+      "moq_minimum": "Achiziție minimă de {{num}}",
+      "moq_maximum": "Achiziție maximă de {{num}}",
+      "price_break_title": "Preț vrac",
+      "price_breaks_view_more": "Arată mai mult",
+      "price_breaks_view_less": "Ascundeți",
+      "default_placeholder": "Selectați {{attrName}}",
+      "expander_view_more": "Arată mai mult",
+      "expander_view_less": "Ascundeți",
+      "media": {
+        "item": "Vizualizați elementul media {{index}}",
+        "preview": {
+          "track_label": "Listă de previzualizare media a produsului",
+          "close": "Închideți galeria media"
+        },
+        "previous": "Vizualizați elementul media anterior",
+        "next": "Vizualizați elementul media următor"
+      },
+      "message": "Mesajul dvs.",
+      "view_details": "Vezi detalii",
+      "enter_email_address": "Introduceți adresa de e-mail"
+    },
+    "general": {
+      "variant_property_color": "Culoare",
+      "suffix": {
+        "unavailable": "Nu se poate cumpăra"
+      },
+      "sold_out": "Vândut",
+      "unavailable": "Bunurile nu există",
+      "from_price_html": "Începând de la {{price}}",
+      "no_product_data_found": "Nu a fost găsită nicio informație despre produs. Vă rugăm să încercați din nou mai târziu"
+    },
+    "giftcard": {
+      "seoTitle": "Soldul cardului dvs. cadou {{ shop }} este {{ value }}!",
+      "title": "Cardul tău cadou",
+      "invalid_tip": "Cardul tău cadou nu este valid, cumpără altul",
+      "receive_tip": "Primește cardul tău cadou",
+      "balance": "Balanță",
+      "expired_date": "Dată expirare",
+      "receive_at": "Expiră la",
+      "permanent": "Pemanent",
+      "buy_giftcard": "Cumpără un card cadou",
+      "use_giftcard": "Folosește cardul cadou",
+      "use_giftcard_tip": "Poți să introduci numărul cardului cadou la ieșire pentru reducere"
+    },
+    "filters": {
+      "price": {
+        "label": "Preț"
+      },
+      "more_than": "mai mult decât",
+      "less_than": "mai puțin decât",
+      "filter_button": "Ecran",
+      "clear": "Clar",
+      "confirm": "confirma",
+      "sort_button": "Evaluare"
+    },
+    "product_search": {
+      "search": "Caută",
+      "search_no_results": "Căutarea dvs. pentru „{{keyword}}” nu a generat niciun rezultat",
+      "ount_results": "{{count}} (de) rezultate"
+    }
+  },
+  "onboarding": {
+    "product_title": "Exemplu de titlu al produsului"
+  },
+  "footer": {
+    "social_media": {
+      "link": "Vizitați {{shop}} pe {{platform}}"
+    }
+  },
+  "blog": {
+    "blog_list": {
+      "readmore": "Citeste mai mult"
+    },
+    "general": {
+      "back": "Înapoi la blog"
+    },
+    "comment": {
+      "single_count": "{{count}}comentarii",
+      "title": "{{comment_length}} comentarii",
+      "comment_audit_tip": "Comentariul dvs. a fost trimis și trebuie revizuit.",
+      "success": "Comentariul a fost publicat cu succes",
+      "post_comment": "Posteaza comentariu",
+      "moderated_tip": "Rețineți, comentariile trebuie aprobate înainte de a fi publicate"
+    }
+  },
+  "cart": {
+    "cart_bubble": {
+      "view_cart_with_count": "Coș, {{count}} articole",
+      "view_cart": "Vizualizați coșul"
+    },
+    "cart_drawer": {
+      "close": "Închideți coșul"
+    },
+    "cart_notification": {
+      "close": "Închideți notificarea coșului"
+    },
+    "cart": {
+      "added_to_cart": "Adăugat la coșul dvs.",
+      "cart_subtotal": "Subtotal coș",
+      "cart_view": "Vizualizare coș"
+    },
+    "cart_quantity_error": "Poți adăuga doar {{quantity}} obiecte la coșul tău.",
+    "item": {
+      "click_to_view": "Clic pentru vizualizare",
+      "empty_cart": "Coșul dvs. este gol momentan.",
+      "selling_plan": {
+        "name": "Informații despre abonament",
+        "discount": "Reducere la abonament"
+      },
+      "remove": "Eliminați acest articol din coș"
+    },
+    "payment": {
+      "subtotal_price": "Subtotal",
+      "total_sum": "Total"
+    },
+    "checkout_proceeding": {
+      "subtotal": "Subtotal",
+      "checkout": "FINALIZARE COMANDĂ",
+      "continue_shopping": "CONTINUAȚI CUMPĂRĂTURILE"
+    },
+    "error": {
+      "coupon_code_expired": "Codul de reducere a expirat"
+    },
+    "next_step": {
+      "taxes_included_and_shipping_policy": "Taxe incluse. <a href=\"{{link}}\">Livrare</a> calculată la ieșire.",
+      "taxes_included_and_shipping_at_checkout": "Taxele sunt incluse la casă și transportul este calculat",
+      "taxes_not_included_and_shipping_policy_at_checkout": "Taxele și <a href=\"{{ link }}\">costurile de livrare</a> vor fi calculate la finalizarea comenzii",
+      "calculated_taxes_fees": "Taxele și livrarea vor fi calculate la finalizarea comenzii"
+    }
+  },
+  "filters": {
+    "max_price": "Prețul maxim este {{ price }}",
+    "reset": "Reseta",
+    "clear_all_filter": "Ștergeți totul",
+    "product_count": "{{product_count}} părțil produs",
+    "price": {
+      "label": "Preț"
+    }
+  },
+  "pagination": {
+    "page": {
+      "label": "Paginare",
+      "previous": "Pagina anterioară",
+      "next": "Pagina următoare"
+    },
+    "offset_info": "{{current_offset}} ~ {{last_current_offset}} din {{total}} obiecte"
+  },
+  "unvisiable": {
+    "customer": {
+      "error_message_1": "Înscrie-mă pentru e-mailuri pentru a primi actualizări, acces la oferte exclusive și multe altele.",
+      "error_message_1001": "Eroare parolă",
+      "error_message_1002": "Utilizator inexistent",
+      "error_message_1003": "Contul dvs. este dezactivat din cauza unor probleme; contactați comerciantul pentru înlăturarea interdicției",
+      "error_message_1004": "Operați frecvent. Vă rugăm să reîncercați mai târziu",
+      "error_message_1005": "Cod expirat",
+      "error_message_1006": "Eroare cod",
+      "error_message_1007": "Utilizați frecvent codul de verificare. Vă rugăm să recâștigați codul de verificare",
+      "error_message_1008": "Conectați-vă fără a configura canalele terță parte",
+      "error_message_1009": "Nu se poate apela interfața terță parte",
+      "error_message_1010": "Trimiterea eșuată",
+      "error_message_1011": "Contul nu este activat. Vă rugăm să vă înregistrați pentru a completa parola și alte informații.",
+      "error_message_1012": "Service pentru excepții",
+      "error_message_1013": "Service pentru excepții",
+      "error_message_1014": "Nu se verifică codul de verificare",
+      "error_message_1015": "Vă rugăm să verificați codul de verificare dinamică",
+      "error_message_1016": "Service pentru excepții",
+      "error_message_1017": "Există un risc pentru numărul de cont",
+      "error_message_1018": "Cutia poștală a fost legată",
+      "error_message_1020": "Autentificarea a expirat",
+      "error_message_1021": "Autentificarea a expirat",
+      "error_message_1022": "Numărul de cont a fost legat",
+      "error_message_1023": "Service pentru excepții",
+      "error_message_1024": "Service pentru excepții",
+      "error_message_1035": "Vă rugăm să trimiteți codul de verificare",
+      "error_message_2": "Service pentru excepții",
+      "error_message_2001": "Mobilul a fost înregistrat",
+      "error_message_2002": "E-mailul a fost înregistrat",
+      "error_message_2003": "Nu încercați atât de frecvent",
+      "error_message_2004": "Cod expirat",
+      "error_message_2005": "Eroare cod",
+      "error_message_2006": "Prea multe dăți de verificare, obțineți alt cod",
+      "error_message_2007": "Întreruperea serviciului. Vă rugăm să încercați din nou mai târziu.",
+      "error_message_2014": "Contul este în risc",
+      "error_message_2016": "Contul este în risc",
+      "error_message_2020": "Sistemul este ocupat, vă rugăm să încercați din nou mai târziu",
+      "error_message_3": "Șederea este prea lungă, vă rugăm să actualizați pagina.",
+      "error_message_3001": "Întreruperea serviciului. Vă rugăm să încercați din nou mai târziu.",
+      "error_message_3002": "Utilizatorii care nu sunt asociați cu telefoanele mobile/adresele electronice încearcă să-și schimbe parolele",
+      "error_message_3003": "Nu încercați atât de frecvent",
+      "error_message_3004": "Cod expirat",
+      "error_message_3005": "Eroare cod",
+      "error_message_3006": "Prea multe dăți de verificare, obțineți alt cod",
+      "error_message_3007": "Mobilul nu există",
+      "error_message_3008": "E-mailul nu există",
+      "error_message_3009": "Mobilul a fost asociat cu alte conturi",
+      "error_message_3010": "E-mailul a fost asociat cu alte conturi",
+      "error_message_3014": "Transmitere nereușită mesaj text/șablon de e-mail",
+      "error_message_3015": "Contul a fost activat",
+      "error_message_3021": "Sistemul este ocupat, vă rugăm să încercați din nou mai târziu",
+      "error_message_3022": "Link expirat",
+      "error_message_3023": "Link-ul este incorect",
+      "error_message_3024": "Eroare link parametru",
+      "error_message_3026": "Eroare de format de cont",
+      "error_message_3027": "Parola nu poate fi aceeași ca cea anterioară。",
+      "error_message_3029": "Deocamdată nu suportăm activarea numărului de telefon mobil",
+      "error_message_4": "Service pentru excepții",
+      "error_message_5": "Service pentru excepții",
+      "error_message_6": "Service pentru excepții",
+      "error_message_7": "Parola trebuie să aibă 5-40 caractere, compuse din cifre, litere mari și minuscule"
+    }
+  },
+  "order": {
+    "order_status": {
+      "sequence": "Nr. {{id}}",
+      "canceled": "Anulat",
+      "contact_us": "Contactați-ne",
+      "help_tips": "Aveți nevoie de ajutor? Contactați-ne: {{email}}"
+    },
+    "order_details": {
+      "time": "Comandat la:",
+      "products": {
+        "quantity": "Cantitate"
+      },
+      "adjust": "Rotunjire",
+      "remark": "Observații comandă"
+    },
+    "shipping": {
+      "information": "Informații"
+    },
+    "order_list": {
+      "item_amount": "produsele ({{item}})",
+      "total_amount": "Articol {{transPackages}} în total",
+      "no_record": "Momentan, nu există nicio înregistrare a comenzii, accesați cumpărături"
+    },
+    "fulfillment": {
+      "createTime": "Timp de livrare:{{time}}"
+    },
+    "payment": {
+      "payment": "Plată",
+      "payment_status": "Stare plată",
+      "billing_address": "Adresă de facturare"
+    }
+  },
+  "transaction": {
+    "general": {
+      "shipping_fee": "Livrare",
+      "free_charge": "Livrare gratuită",
+      "order_tip": "Sfat",
+      "order_tax": "Impozit",
+      "trade_coupon_discount": "Reducere"
+    },
+    "payment": {
+      "total": "Total",
+      "continue_shopping": "Continuă cumpărăturile",
+      "saved": "salvat"
+    },
+    "order": {
+      "rebuy": "Cumpărați-l din nou"
+    },
+    "discount": {
+      "coupon_code": "Cod de cupon"
+    }
+  },
+  "trade": {
+    "reduction_code": {
+      "giftcard": "Carduri cadou"
+    }
+  },
+  "infinite_scroll": {
+    "button_desc": "{{last_current_offset}} din {{total}} obiecte",
+    "load_more": "Încărcați mai mult",
+    "load_more_items": "Încărcare {{current_offset}} ~ {{last_current_offset}} din {{total}} obiecte"
+  },
+  "search": {
+    "count_results": "{{count}} (de) rezultate",
+    "product_list": {
+      "title": "produsele"
+    }
+  },
+  "sales": {
+    "general": {
+      "apply_common": "Aplică"
+    }
+  }
+}

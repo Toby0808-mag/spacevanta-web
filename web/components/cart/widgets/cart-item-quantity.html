@@ -1,0 +1,47 @@
+
+
+{{#component "script" src="./cart-item-remove.js" | asset_url() /}}
+
+{{#var variant = props.item | get_variant() /}}
+
+<div class="cart-item__amount">
+  <div class="cart-item__amount-operator">
+    
+    {{#if props.item.enable_quantity_adjust }}
+      {{#component
+        "input/input-number"
+        value=props.item.quantity
+        min=variant.quantity_rule.min
+        max=variant.quantity_rule.max
+        step=variant.quantity_rule.increment
+        name="quantity"
+      /}}
+    {{#else/}}
+      {{#component
+        "input/input-number"
+        value=props.item.quantity
+        min=props.item.quantity
+        max=props.item.quantity
+        step=variant.quantity_rule.increment
+        name="quantity"
+        disabled=true
+      /}}
+    {{/if}}
+
+    
+    {{#if props.item.enable_delete }}
+      <theme-cart-item-remove class="cart-item__remove" aria-label="{{ `cart.item.remove` | t() }}">
+        {{#component "icons/delete" /}}
+      </theme-cart-item-remove>
+    {{/if}}
+  </div>
+
+  
+  {{#component "./cart-item-volume-pricing" item=props.item /}}
+
+  
+  <div class="cart-item__fail" role="alert" aria-live="assertive">
+    <span class="cart-item__fail-tip body5"></span>
+    {{#component "icons/warning" /}}
+  </div>
+</div>

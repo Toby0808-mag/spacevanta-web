@@ -1,0 +1,676 @@
+{
+  "customer": {
+    "general": {
+      "email_empty_hint": "請輸入電子郵件地址",
+      "enter_verification_code": "請輸入驗證碼",
+      "phone_empty_message": "請輸入行動電話號碼",
+      "repeat_passport_error": "您輸入的密碼不相符",
+      "send_error": "請先傳送驗證碼",
+      "username_empty_hint": "請輸入電子郵件地址或行動電話號碼",
+      "sign_out": "登出",
+      "orders": "訂單",
+      "and_button": "和",
+      "password": "密碼",
+      "verification_code": "驗證碼",
+      "send": "傳送",
+      "resend": "再次傳送",
+      "title": "頁面標題",
+      "cancel": "取消",
+      "save": "儲存",
+      "email_tip": "我們將向您發送用於重置密碼的電子郵件",
+      "phone_tip": "我們將向您發送用於重置密碼的手機短信",
+      "email": "電子郵件地址",
+      "phone": "行動電話號碼",
+      "password_empty_hint": "請輸入密碼",
+      "repeat_password": "重新輸入密碼",
+      "sign_in": "登入",
+      "register": "註冊",
+      "login_method": "或使用下列方式登入",
+      "sign_in_activate": "驗證碼已發送至您的帳戶{{account}}，驗證後即可啟動帳戶。",
+      "sign_in_activate_title": "帳號激活",
+      "sign_up": "註冊",
+      "bind_email": "綁定信箱",
+      "cancel_common": "取消",
+      "new_email": "新信箱",
+      "bind_phone": "綁定手機",
+      "subscription_desc": "可以獲取店舖的最新活動消息",
+      "verification_code_success": "驗證碼已傳送至您的登入{{type}} <em>{{value}}</em>，請在下方輸入驗證碼。"
+    },
+    "account": {
+      "unregister": "賬號註銷",
+      "revoke_message": "賬號處於註銷中，賬戶數據將於{{time}}被刪除，您可在該日期之前撤銷此註銷流程",
+      "revoke_btn": "取消註銷",
+      "personal_information": "個人資訊",
+      "phone": "行動電話",
+      "email": "電子郵件",
+      "first_name": "名字",
+      "last_name": "姓氏",
+      "birthday": "生日",
+      "gender": "性別",
+      "gender_secret": "保密",
+      "gender_male": "男性",
+      "gender_female": "女性",
+      "delete_deadline_tip": "用戶數據將在{{time}}刪除",
+      "delete_account": "註銷賬戶",
+      "verify_email_message": "在進行註銷操作前，我們需要驗證您的身份\n您的郵箱{{email}}將收到驗證碼郵件",
+      "verify_phone_message": "在進行註銷操作前，我們需要驗證您的身份\n您的手機{{phone}}將收到驗證短信",
+      "delete_account_notify": "您可申請註銷此賬戶。賬戶註銷後，任何用於識別此賬戶的信息將被刪除，包括：",
+      "name": "名稱",
+      "delete_account_email": "電子郵件",
+      "ip_address": "IP地址",
+      "credit_card_number": "信用卡號",
+      "deadline": "出於業務報告的目的，您的訂單仍將可見。您的賬戶數據將於9天后被刪除，您可在該日期之前取消此過程",
+      "modify_email": "修改電子郵件",
+      "next": "下一步",
+      "confirm_btn": "確認",
+      "modify_phone": "修改電話",
+      "account_binding": "帳戶綁定",
+      "username": "姓名",
+      "not_set": "未設置",
+      "account_information": "賬戶",
+      "select_date": "選取日期",
+      "entry": {
+        "center": "進入帳戶中心",
+        "login": "登入帳戶"
+      }
+    },
+    "register": {
+      "tips_agree_with_the_shop": "我同意",
+      "privacy_policy": "隱私政策",
+      "terms_of_service": "服務條款",
+      "go_to_login": "前往登入"
+    },
+    "subscription": {
+      "subscribe_button": "訂閱",
+      "email": "電子郵件",
+      "subscription_hint": "已訂閱",
+      "unsubscribe_confirm_text": "取消訂閱",
+      "unsubscribe_title": "取消訂閱",
+      "unsubscribe_subtitle": "我們對您的離開感到遺憾！ 請告訴我們您取消訂閱的原因：",
+      "reason_other_placeholder": "輸入內容",
+      "email_subscribe_error_tip": "此郵箱已綁定至其他帳號",
+      "email_subscription_text": "訂閱電子郵件促銷活動訊息",
+      "save_button": "儲存",
+      "phone": "行動電話",
+      "unsubscribe_tip": "取消訂閱後，您將無法再收到最新促銷活動訊息。",
+      "phone_subscribe_error_tip": "此手機已綁定至其他帳號",
+      "phone_subscription_text": "訂閱手機促銷活動訊息",
+      "subscription_title": "訂閱",
+      "unsubscribe_reason1": "我不想接收此類郵件",
+      "unsubscribe_reason2": "我收到的郵件數量過多",
+      "unsubscribe_reason3": "我未訂閱過此類郵件",
+      "unsubscribe_reason4": "郵件內容與我無關",
+      "unsubscribe_reason5": "郵件內容過長",
+      "unsubscribe_reason6": "其他"
+    },
+    "email": {
+      "mail_common": "郵件"
+    },
+    "activate": {
+      "normal_title_with_discount_code": "啟動帳號並取得折扣碼",
+      "normal_title": "激活賬號",
+      "button": "激活"
+    },
+    "address": {
+      "edit_shipping_address": "編輯運送地址",
+      "first_name": "名",
+      "last_name": "姓",
+      "company": "公司",
+      "address1": "詳細地址",
+      "address2": "詳細地址2",
+      "country": "國家/地區",
+      "province": "省份",
+      "city": "城市",
+      "district": "區",
+      "zip_code": "郵編",
+      "phone": "手機號碼",
+      "set_default_address": "設為預設地址",
+      "no_address_data": "目前沒有運送地址",
+      "add_address": "新增地址",
+      "address_full_tip": "已儲存 50 個地址，目前無法再新增地址",
+      "default": "預設",
+      "delete_address": "刪除地址"
+    },
+    "company": {
+      "register": {
+        "success": {
+          "title": "感謝填寫！",
+          "description": "表單已提交成功。"
+        },
+        "title": "公司帳號申請",
+        "button": "提交"
+      },
+      "email": {
+        "placeholder": "郵箱"
+      },
+      "first_name": {
+        "placeholder": "名字"
+      },
+      "last_name": {
+        "placeholder": "姓氏"
+      },
+      "company_name": {
+        "placeholder": "公司名稱"
+      },
+      "account": {
+        "shipping": "公司收貨地址",
+        "billTitle": "公司帳單地址",
+        "link": "公司帳號申請"
+      },
+      "phone": {
+        "placeholder": "手機號碼"
+      },
+      "country": {
+        "placeholder": "國家/地區"
+      },
+      "province": {
+        "placeholder": "省份"
+      },
+      "city": {
+        "placeholder": "城市"
+      },
+      "district": {
+        "placeholder": "區"
+      },
+      "zip": {
+        "placeholder": "郵政編碼"
+      },
+      "address": {
+        "placeholder": "詳細地址"
+      },
+      "address2": {
+        "placeholder": "詳細地址2"
+      },
+      "billingSameAsShipping": {
+        "placeholder": "公司帳單地址與收貨地址相同"
+      },
+      "billing": {
+        "phone": {
+          "placeholder": "手機號碼"
+        },
+        "country": {
+          "placeholder": "國家/地區"
+        },
+        "province": {
+          "placeholder": "省份"
+        },
+        "city": {
+          "placeholder": "城市"
+        },
+        "district": {
+          "placeholder": "區"
+        },
+        "zip": {
+          "placeholder": "郵遞區號"
+        },
+        "address": {
+          "placeholder": "詳細地址"
+        },
+        "address2": {
+          "placeholder": "詳細地址2"
+        }
+      }
+    },
+    "forget_password": {
+      "forget_password_tips": "忘記密碼",
+      "reset_password": "重置密碼"
+    },
+    "login": {
+      "member_login_common": "會員登入"
+    },
+    "phone": {
+      "mobile_common": "電話號碼"
+    }
+  },
+  "general": {
+    "404": {
+      "title": "404頁面不存在",
+      "subtext": "您要查找的頁面不存在。"
+    },
+    "footer": {
+      "subscribe_success": "已訂閱"
+    },
+    "modal": {
+      "close": "關閉目前彈窗"
+    },
+    "slideshow": {
+      "pagination": {
+        "previous": "查看上一張輪播圖",
+        "next": "查看下一張輪播圖",
+        "item": "查看第 {{index}} 張輪播圖"
+      },
+      "autoplay": {
+        "pause": "暫停輪播圖",
+        "play": "播放輪播圖"
+      },
+      "carousel": {
+        "track_label": "輪播圖"
+      }
+    },
+    "general": {
+      "proofing_tip": "抱歉，您訪問的店鋪已打烊，<br/>請稍後重試",
+      "all_products": "全部商品",
+      "collections": "全部分類",
+      "home": "首頁",
+      "loading": "加載中",
+      "username": "姓名",
+      "email": "電子郵件",
+      "tel_phone": "電話號碼"
+    },
+    "breadcrumb": {
+      "label": "麵包屑導覽"
+    },
+    "header": {
+      "cart": "購物車",
+      "menu": {
+        "open": "開啟主導覽選單"
+      },
+      "search": {
+        "open": "搜尋"
+      },
+      "login": "登錄"
+    },
+    "quantity_selector": {
+      "decrease": "減少數量",
+      "input": "數量",
+      "increase": "增加數量"
+    },
+    "order_tracking": {
+      "other_phone": "行動電話號碼",
+      "email": "Email",
+      "phone": "行動電話",
+      "other_email": "電子郵件地址",
+      "orderId": "Order ID"
+    },
+    "video": {
+      "play": "播放影片"
+    },
+    "share_button_text": "分享",
+    "copy_success_text": "鏈接已復製到粘貼板",
+    "share": {
+      "modal": {
+        "close": "關閉分享彈窗"
+      },
+      "to_platform": "分享到 {{platform}}",
+      "more": "更多分享方式"
+    },
+    "copy_button_text": "複製",
+    "announcement_bar": {
+      "carousel": {
+        "track_label": "公告輪播",
+        "previous": "查看上一則公告",
+        "next": "查看下一則公告"
+      }
+    },
+    "contact_us": {
+      "success_feedback": "感謝您聯繫我們,我們會盡快回复您。"
+    },
+    "image": {
+      "link": "查看圖片"
+    },
+    "password": {
+      "you_are_admin": "您是否是店主？",
+      "log_in_here": "在此處登錄",
+      "use_password_enter": "使用密碼進入商店",
+      "modal": {
+        "close": "關閉密碼彈窗"
+      },
+      "entry_store": "進入商店"
+    },
+    "search": {
+      "search": "在此輸入後輕按搜尋",
+      "search_hint": "搜索“{{key}}”"
+    },
+    "before_after": {
+      "link": "查看前後對比內容",
+      "slider": "滑動查看前後對比"
+    },
+    "countdown": {
+      "days": "天",
+      "hours": "小時",
+      "minutes": "分鐘",
+      "seconds": "秒"
+    },
+    "address": {
+      "address": "地址"
+    },
+    "handle_success": "操作成功",
+    "localization": {
+      "current_language": "選擇語言，目前為 {{language}}",
+      "current_country": "選擇國家/地區，目前為 {{country}}",
+      "select_language": "選擇語言：{{language}}",
+      "select_country": "選擇國家/地區：{{country}}"
+    },
+    "map": {
+      "label": "位置地圖",
+      "open_google": "在 Google 地圖中開啟"
+    },
+    "select": {
+      "placeholder": "選擇..."
+    },
+    "text_columns_with_image": {
+      "card_group": "圖文卡片組"
+    }
+  },
+  "products": {
+    "product_list": {
+      "card": {
+        "product_detail_link": "查看 {{product}} 商品詳情"
+      },
+      "price_break_tag": "可批量定價",
+      "sale": "熱銷",
+      "save_byjs": "優惠 {{priceDom}}",
+      "save_ratio": "優惠 {{price}}%",
+      "quick_add": {
+        "add_to_cart": "將 {{product}} 加入購物車",
+        "select_variant": "選擇 {{product}} 的規格"
+      },
+      "carousel": {
+        "previous_group": "上一組商品",
+        "next_group": "下一組商品",
+        "track_label": "商品列表"
+      },
+      "filters_selected": "已選擇{{count}}個",
+      "quick_shop": "快速購買",
+      "add_to_cart": "加入購物車",
+      "select_product_all_options": "選擇的商品規格不完整或不可用，請重新選擇",
+      "no_product": "分類下無商品",
+      "products": "商品"
+    },
+    "product_details": {
+      "inventory_low_stock_show_count": "低庫存：剩餘 {{ quantity }}",
+      "inventory_low_stock": "低庫存",
+      "inventory_in_stock_show_count": "庫存：剩餘 {{ quantity }}",
+      "inventory_in_stock": "有貨",
+      "inventory_out_of_stock_continue_selling": "有貨",
+      "inventory_out_of_stock": "缺貨",
+      "taxes_included": "含稅費",
+      "shipping_policy": "結賬時計算<a href=\"{{ link }}\">運費</a>",
+      "amount": "數量",
+      "each_price": "{{price}}/每項",
+      "moq_increment": "{{num}}的倍數",
+      "moq_minimum": "最小購買{{num}}",
+      "moq_maximum": "最多購買 {{num}}",
+      "price_break_title": "批量定價",
+      "price_breaks_view_more": "查看更多",
+      "price_breaks_view_less": "收起",
+      "default_placeholder": "請選擇{{attrName}}",
+      "expander_view_more": "查看更多",
+      "expander_view_less": "收起",
+      "media": {
+        "item": "查看第 {{index}} 張商品媒體",
+        "preview": {
+          "track_label": "商品媒體預覽列表",
+          "close": "關閉商品媒體預覽"
+        },
+        "previous": "查看上一張商品媒體",
+        "next": "查看下一張商品媒體"
+      },
+      "message": "留言",
+      "view_details": "查看細節",
+      "enter_email_address": "請填寫郵箱"
+    },
+    "general": {
+      "variant_property_color": "顏色",
+      "suffix": {
+        "unavailable": "- 無法購買"
+      },
+      "sold_out": "已售罄",
+      "unavailable": "該商品不存在",
+      "from_price_html": "{{price}} 起",
+      "no_product_data_found": "找不到產品資料。請稍後再試"
+    },
+    "giftcard": {
+      "seoTitle": "您的 {{ shop }} 的禮品卡餘額為 {{ value }}！",
+      "title": "您的禮品卡",
+      "invalid_tip": "您的禮品卡不合法，請購買另外一個",
+      "receive_tip": "請查收您的禮品卡",
+      "balance": "面額",
+      "expired_date": "失效時期",
+      "receive_at": "失效時期",
+      "permanent": "永久生效",
+      "buy_giftcard": "購買一張禮品卡",
+      "use_giftcard": "使用禮品卡",
+      "use_giftcard_tip": "您可以在結賬頁面通過輸入禮品卡卡號來使用"
+    },
+    "filters": {
+      "price": {
+        "label": "價格"
+      },
+      "more_than": "多於",
+      "less_than": "少於",
+      "filter_button": "篩选和排序",
+      "clear": "清除",
+      "confirm": "確認",
+      "sort_button": "排序"
+    },
+    "product_search": {
+      "search": "搜索",
+      "search_no_results": "您搜索的 \"{{keyword}}\" 沒有任何記錄",
+      "ount_results": "{{count}} 條記錄"
+    }
+  },
+  "onboarding": {
+    "product_title": "產品標題示例"
+  },
+  "footer": {
+    "social_media": {
+      "link": "造訪 {{shop}} 的 {{platform}}"
+    }
+  },
+  "blog": {
+    "blog_list": {
+      "readmore": "查看更多"
+    },
+    "general": {
+      "back": "返回博客"
+    },
+    "comment": {
+      "single_count": "{{count}}評論",
+      "title": "{{comment_length}} 評論",
+      "comment_audit_tip": "您的評論已提交，但需要審核。",
+      "success": "提交成功",
+      "post_comment": "提交評論",
+      "moderated_tip": "請注意，評論需要經過審核通過後才能發布"
+    }
+  },
+  "cart": {
+    "cart_bubble": {
+      "view_cart_with_count": "購物車，{{count}} 件商品",
+      "view_cart": "查看購物車"
+    },
+    "cart_drawer": {
+      "close": "關閉購物車"
+    },
+    "cart_notification": {
+      "close": "關閉加入購物車提示"
+    },
+    "cart": {
+      "added_to_cart": "已加入購物車",
+      "cart_subtotal": "購物車總金額",
+      "cart_view": "查看購物車"
+    },
+    "cart_quantity_error": "您只能向購物車添加 {{quantity}} 件此商品。",
+    "item": {
+      "click_to_view": "點擊查看",
+      "empty_cart": "您的購物車目前是空的。",
+      "selling_plan": {
+        "name": "訂閱資訊",
+        "discount": "訂閱優惠"
+      },
+      "remove": "將此商品移出購物車"
+    },
+    "payment": {
+      "subtotal_price": "小計",
+      "total_sum": "總計"
+    },
+    "checkout_proceeding": {
+      "subtotal": "小計",
+      "checkout": "結帳",
+      "continue_shopping": "前往選購"
+    },
+    "error": {
+      "coupon_code_expired": "折扣碼已失效"
+    },
+    "next_step": {
+      "taxes_included_and_shipping_policy": "含稅費。結賬時計算 <a href=\"{{link}}\">運費</a>",
+      "taxes_included_and_shipping_at_checkout": "結賬時包含的稅費和計算的運費",
+      "taxes_not_included_and_shipping_policy_at_checkout": "結賬時計算的稅費和<a href=\"{{ link }}\">運費</a>",
+      "calculated_taxes_fees": "將在下一個步驟計算稅金和運費"
+    }
+  },
+  "filters": {
+    "max_price": "最高價格為 {{ price }}",
+    "reset": "重置",
+    "clear_all_filter": "全部刪除",
+    "product_count": "{{product_count}} 件產品",
+    "price": {
+      "label": "價格"
+    }
+  },
+  "pagination": {
+    "page": {
+      "label": "分頁導覽",
+      "previous": "上一頁",
+      "next": "下一頁"
+    },
+    "offset_info": "{{current_offset}} ~ {{last_current_offset}} / {{total}} 項目"
+  },
+  "unvisiable": {
+    "customer": {
+      "error_message_1": "註冊電子郵件以獲取更新和獨家優惠等信息",
+      "error_message_1001": "密碼錯誤",
+      "error_message_1002": "使用者不存在",
+      "error_message_1003": "帳戶暫時受到鎖定",
+      "error_message_1004": "操作頻繁，請稍後重試",
+      "error_message_1005": "代碼過期",
+      "error_message_1006": "驗證碼錯誤",
+      "error_message_1007": "驗證碼操作頻繁，請重新獲取驗證碼",
+      "error_message_1008": "未配置第三方渠道登錄",
+      "error_message_1009": "調用第三方接口失敗",
+      "error_message_1010": "發送失敗",
+      "error_message_1011": "帳號未激活，請進行註冊以完善密碼等信息",
+      "error_message_1012": "服務異常",
+      "error_message_1013": "服務異常",
+      "error_message_1014": "校驗驗證碼失敗",
+      "error_message_1015": "請校驗動態驗證碼",
+      "error_message_1016": "服務異常",
+      "error_message_1017": "我們無法完成您的登入請求，請確認您的帳號狀態",
+      "error_message_1018": "郵箱已綁定",
+      "error_message_1020": "登錄超時",
+      "error_message_1021": "登錄超時",
+      "error_message_1022": "賬號已綁定",
+      "error_message_1023": "服務異常",
+      "error_message_1024": "服務異常",
+      "error_message_1035": "請發送驗證碼",
+      "error_message_2": "服務異常",
+      "error_message_2001": "該手機已經註冊",
+      "error_message_2002": "該電子郵件已經註冊",
+      "error_message_2003": "請勿太頻繁嘗試",
+      "error_message_2004": "代碼過期",
+      "error_message_2005": "驗證碼錯誤",
+      "error_message_2006": "驗證次數過多，請取得另一組代碼",
+      "error_message_2007": "服務異常，稍後重試",
+      "error_message_2014": "賬號有風險",
+      "error_message_2016": "賬號有風險",
+      "error_message_2020": "系統繁忙，請稍後再試",
+      "error_message_3": "停留時間過長，請重新整理頁面。",
+      "error_message_3001": "服務異常，稍後重試",
+      "error_message_3002": "不正當操作",
+      "error_message_3003": "請勿太頻繁嘗試",
+      "error_message_3004": "代碼過期",
+      "error_message_3005": "驗證碼錯誤",
+      "error_message_3006": "驗證次數過多，請取得另一組代碼",
+      "error_message_3007": "該手機不存在",
+      "error_message_3008": "該電子郵件不存在",
+      "error_message_3009": "該手機已和其他帳戶綁定",
+      "error_message_3010": "該電子郵件已和其他帳戶綁定",
+      "error_message_3014": "傳送代碼失敗",
+      "error_message_3015": "該賬號已激活",
+      "error_message_3021": "系統繁忙，請稍後再試",
+      "error_message_3022": "鏈接已失效",
+      "error_message_3023": "鏈接格式錯誤",
+      "error_message_3024": "鏈接參數錯誤",
+      "error_message_3026": "帳號格式錯誤",
+      "error_message_3027": "密碼不能與上次相同。",
+      "error_message_3029": "暫不支援手機號激活",
+      "error_message_4": "服務異常",
+      "error_message_5": "服務異常",
+      "error_message_6": "服務異常",
+      "error_message_7": "請設置5-40位密碼，支持輸入大小寫字母及數字"
+    }
+  },
+  "order": {
+    "order_status": {
+      "sequence": "編號 {{id}}",
+      "canceled": "已取消",
+      "contact_us": "聯繫我們",
+      "help_tips": "需要幫助？請聯繫我們：{{email}}"
+    },
+    "order_details": {
+      "time": "訂購於：",
+      "products": {
+        "quantity": "數量"
+      },
+      "adjust": "舍入",
+      "remark": "訂單備註"
+    },
+    "shipping": {
+      "information": "資訊"
+    },
+    "order_list": {
+      "item_amount": "商品 ({{item}})",
+      "total_amount": "共 {{transPackages}} 個品項",
+      "no_record": "目前沒有訂單紀錄，請前往選購"
+    },
+    "fulfillment": {
+      "createTime": " 配送時間:{{time}}"
+    },
+    "payment": {
+      "payment": "付款",
+      "payment_status": "付款狀態",
+      "billing_address": "帳單地址"
+    }
+  },
+  "transaction": {
+    "general": {
+      "shipping_fee": "運送",
+      "free_charge": "免運費",
+      "order_tip": "小費",
+      "order_tax": "稅費",
+      "trade_coupon_discount": "折扣"
+    },
+    "payment": {
+      "total": "總計",
+      "continue_shopping": "繼續購物",
+      "saved": "已節省"
+    },
+    "order": {
+      "rebuy": "再購買"
+    },
+    "discount": {
+      "coupon_code": "優惠券代碼"
+    }
+  },
+  "trade": {
+    "reduction_code": {
+      "giftcard": "禮品卡"
+    }
+  },
+  "infinite_scroll": {
+    "button_desc": "{{last_current_offset}} / {{total}} 項目",
+    "load_more": "加載更多",
+    "load_more_items": "加載 {{current_offset}} ~ {{last_current_offset}} / {{total}} 項目"
+  },
+  "search": {
+    "count_results": "{{count}} 條記錄",
+    "product_list": {
+      "title": "商品"
+    }
+  },
+  "sales": {
+    "general": {
+      "apply_common": "套用"
+    }
+  }
+}

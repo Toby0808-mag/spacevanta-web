@@ -1,0 +1,676 @@
+{
+  "customer": {
+    "general": {
+      "email_empty_hint": "Ange e-postadressen",
+      "enter_verification_code": "Ange verifieringskoden",
+      "phone_empty_message": "Ange mobilnumret",
+      "repeat_passport_error": "De lösenord du angav matchar inte",
+      "send_error": "Skicka först verifieringskoden",
+      "username_empty_hint": "Ange e-postadressen eller mobilnumret",
+      "sign_out": "Logga Ut",
+      "orders": "Beställningar",
+      "and_button": "och",
+      "password": "Lösenord",
+      "verification_code": "Verifieringskoden",
+      "send": "Att skicka",
+      "resend": "Återvänd",
+      "title": "Sidans titel",
+      "cancel": "AVBRYT",
+      "save": "SPARA",
+      "email_tip": "Vi skickar ett E-post för att återställa ditt lösenord",
+      "phone_tip": "Vi skickar ett SMS för att återställa ditt lösenord",
+      "email": "E-postadress",
+      "phone": "Cellnummer",
+      "password_empty_hint": "Ange lösenord",
+      "repeat_password": "Ange igen lösenord",
+      "sign_in": "LOGGA IN",
+      "register": "Skriva på",
+      "login_method": "Eller börja sintura med följande metoder",
+      "sign_in_activate": "verifiering kod har skickats till ditt {{account}} -konto. Du kan aktivera ditt konto efter verifiering",
+      "sign_in_activate_title": "Kontonaktivering",
+      "sign_up": "SKRIVA PÅ",
+      "bind_email": "Anslut e-post",
+      "cancel_common": "Avbryt",
+      "new_email": "Ny brevlåda",
+      "bind_phone": "Anslut mobiltelefon",
+      "subscription_desc": "Få de senaste nyheterna om butiken",
+      "verification_code_success": "Bekräftelseskod skickad för att logga in {{type}} <em>{{value}}</em>, ange koden nedan."
+    },
+    "account": {
+      "unregister": "Konto utloggning",
+      "revoke_message": "Det här kontot håller på att stängas, kontodata kommer att raderas vid {{time}}, du kan avbryta processen före det datumet",
+      "revoke_btn": "Avbryt utloggning",
+      "personal_information": "Personlig information",
+      "phone": "Mobiltelefon",
+      "email": "E-post",
+      "first_name": "Namn",
+      "last_name": "Efternamn",
+      "birthday": "Födelsedag",
+      "gender": "Snäll",
+      "gender_secret": "Håll det hemligt",
+      "gender_male": "Man",
+      "gender_female": "Kvinna",
+      "delete_deadline_tip": "Användarens uppgifter raderas på{{time}}",
+      "delete_account": "Avsluta konto",
+      "verify_email_message": "Före avslutning av konto måste vi verifiera er identitet\nEtt verifieringsmail kommer skickas till er epost {{email}}",
+      "verify_phone_message": "Före avslutning av kontot måste vi verifiera din identitet\nVi kommer skicka ett verifieringsmedelande till er mobilnummer {{phone}}",
+      "delete_account_notify": "Du kan ansöka om att avsluta detta konto. När kontot en gång har avslutas kommer all information för identifiering av detta konto raderas, inkluderar:",
+      "name": "Namn",
+      "delete_account_email": "Epost",
+      "ip_address": "IP adress",
+      "credit_card_number": "Kreditkort Nr.",
+      "deadline": "För företagsrapportens skull kommer din beställning fortfarande att vara synlig. Dina kontouppgifter kommer att raderas efter 9 dagar och du kan avbryta processen före datumet",
+      "modify_email": "Ändra e-postmeddelandet",
+      "next": "Nästa",
+      "confirm_btn": "Bekräfta",
+      "modify_phone": "Ändra Telefonen",
+      "account_binding": "Kontolänk",
+      "username": "Namn",
+      "not_set": "Inte inställt",
+      "account_information": "Kontoen",
+      "select_date": "Välj ett Datum",
+      "entry": {
+        "center": "Gå till ditt konto",
+        "login": "Logga in på ditt konto"
+      }
+    },
+    "register": {
+      "tips_agree_with_the_shop": "Jag håller med",
+      "privacy_policy": "Sekretesspolicy",
+      "terms_of_service": "Servicevillkor",
+      "go_to_login": "Gå prenumerera"
+    },
+    "subscription": {
+      "subscribe_button": "REGISTRERA",
+      "email": "E-post",
+      "subscription_hint": "Prenumerationer",
+      "unsubscribe_confirm_text": "Avsluta prenumerationen",
+      "unsubscribe_title": "Avsluta prenumerationen",
+      "unsubscribe_subtitle": "Vi är ledsna att du går! Låt oss veta varför du avregistrerad:",
+      "reason_other_placeholder": "Mata in innehåll",
+      "email_subscribe_error_tip": "Den här e-postadressen har länkats till ett annat konto",
+      "email_subscription_text": "Få kampanjinformation från prenumerationen via E-post",
+      "save_button": "SPARA",
+      "phone": "Mobiltelefon",
+      "unsubscribe_tip": "När du har skrivits ut kommer du inte längre att dra nytta av en kampanj.",
+      "phone_subscribe_error_tip": "Den här mobiltelefonen har länkats till ett annat konto",
+      "phone_subscription_text": "Registrera dig för telefonkampanjen",
+      "subscription_title": "Prenumeration",
+      "unsubscribe_reason1": "Jag kommer inte längre att få dessa e-postmeddelanden",
+      "unsubscribe_reason2": "Jag får många e-post",
+      "unsubscribe_reason3": "Jag prenumererade inte på den här listan",
+      "unsubscribe_reason4": "E-post är inte relevanta för mig",
+      "unsubscribe_reason5": "Innehållet i e-post är mycket omfattande",
+      "unsubscribe_reason6": "Övrigt"
+    },
+    "email": {
+      "mail_common": "Mail"
+    },
+    "activate": {
+      "normal_title_with_discount_code": "Aktivera konto och få rabattkoden",
+      "normal_title": "Aktivera konto",
+      "button": "Aktivera"
+    },
+    "address": {
+      "edit_shipping_address": "MODIFIERA LEVERANSADRESSEN",
+      "first_name": "Namn",
+      "last_name": "Efternamn",
+      "company": "Företag",
+      "address1": "Detaljerad adress ",
+      "address2": "Detaljerad adress 2",
+      "country": "Land/Region",
+      "province": "Provins",
+      "city": "Stad",
+      "district": "Distrikt",
+      "zip_code": "Postnummer",
+      "phone": "Telefonnummer",
+      "set_default_address": "Ställ in som standardadress",
+      "no_address_data": "Det finns ingen leveransadress just nu",
+      "add_address": "Ny adress",
+      "address_full_tip": "50 adresser har sparats och kan inte läggas till just nu",
+      "default": "Fel",
+      "delete_address": "Radera Adressen"
+    },
+    "company": {
+      "register": {
+        "success": {
+          "title": "Tack för att du fyllde i det!",
+          "description": "Formuläret har skickats in framgångsrikt."
+        },
+        "title": "Ansökan om företagskonto",
+        "button": "Skicka in"
+      },
+      "email": {
+        "placeholder": "Brevlåda"
+      },
+      "first_name": {
+        "placeholder": "Efternamn"
+      },
+      "last_name": {
+        "placeholder": "Namn"
+      },
+      "company_name": {
+        "placeholder": "Företagets namn"
+      },
+      "account": {
+        "shipping": "Företagets leveransadress",
+        "billTitle": "Företagets faktureringsadress",
+        "link": "Företagskontoansökan"
+      },
+      "phone": {
+        "placeholder": "Mobiltelefonnummer"
+      },
+      "country": {
+        "placeholder": "Land/Region"
+      },
+      "province": {
+        "placeholder": "Provins"
+      },
+      "city": {
+        "placeholder": "Stad"
+      },
+      "district": {
+        "placeholder": "Distrikt"
+      },
+      "zip": {
+        "placeholder": "Postnummer"
+      },
+      "address": {
+        "placeholder": "Detaljerad adress"
+      },
+      "address2": {
+        "placeholder": "Detaljerad adress 2"
+      },
+      "billingSameAsShipping": {
+        "placeholder": "Företagets faktureringsadress är densamma som leveransadressen"
+      },
+      "billing": {
+        "phone": {
+          "placeholder": "Mobiltelefonnummer"
+        },
+        "country": {
+          "placeholder": "Land/Region"
+        },
+        "province": {
+          "placeholder": "Provins"
+        },
+        "city": {
+          "placeholder": "Stad"
+        },
+        "district": {
+          "placeholder": "Distrikt"
+        },
+        "zip": {
+          "placeholder": "Postnummer"
+        },
+        "address": {
+          "placeholder": "Detaljerad adress"
+        },
+        "address2": {
+          "placeholder": "Detaljerad adress 2"
+        }
+      }
+    },
+    "forget_password": {
+      "forget_password_tips": "Lösenord glömt",
+      "reset_password": "ÅTERSTÄLL DITT LÖSENORD"
+    },
+    "login": {
+      "member_login_common": "Medlemsregistrering"
+    },
+    "phone": {
+      "mobile_common": "Telefonnummer"
+    }
+  },
+  "general": {
+    "404": {
+      "title": "404 Sidan hittades inte",
+      "subtext": "Sidan du letar efter finns inte."
+    },
+    "footer": {
+      "subscribe_success": "Prenumerera framgång"
+    },
+    "modal": {
+      "close": "Stäng dialogruta"
+    },
+    "slideshow": {
+      "pagination": {
+        "previous": "Visa föregående bild",
+        "next": "Visa nästa bild",
+        "item": "Visa bild {{index}}"
+      },
+      "autoplay": {
+        "pause": "Pausa bildspel",
+        "play": "Spela upp bildspel"
+      },
+      "carousel": {
+        "track_label": "Bildspel"
+      }
+    },
+    "general": {
+      "proofing_tip": "UNNSKYLD, BUTIKKEN DU SØKER OM Å STÅ I TIDE <br/> PRØVE IGJEN SENESTE.",
+      "all_products": "Alla Produkter",
+      "collections": "Kollektioner",
+      "home": "Hemsida",
+      "loading": "Laddar",
+      "username": "Efternamn",
+      "email": "e-post",
+      "tel_phone": "Telefonnummer"
+    },
+    "breadcrumb": {
+      "label": "Brödsmulor"
+    },
+    "header": {
+      "cart": "Din Korg",
+      "menu": {
+        "open": "Öppna huvudnavigeringsmenyn"
+      },
+      "search": {
+        "open": "Sök"
+      },
+      "login": "Logga in"
+    },
+    "quantity_selector": {
+      "decrease": "Minska antal",
+      "input": "Antal",
+      "increase": "Öka antal"
+    },
+    "order_tracking": {
+      "other_phone": "Cellnummer",
+      "email": "E-post",
+      "phone": "Mobiltelefon",
+      "other_email": "E-postadress",
+      "orderId": "Beställnings-ID"
+    },
+    "video": {
+      "play": "Spela upp video"
+    },
+    "share_button_text": "Att dela",
+    "copy_success_text": "Länken har kopierats till Urklipp",
+    "share": {
+      "modal": {
+        "close": "Stäng delningsfönster"
+      },
+      "to_platform": "Dela på {{platform}}",
+      "more": "Fler delningsalternativ"
+    },
+    "copy_button_text": "Kopiera",
+    "announcement_bar": {
+      "carousel": {
+        "track_label": "Meddelandekarusell",
+        "previous": "Visa föregående meddelande",
+        "next": "Visa nästa meddelande"
+      }
+    },
+    "contact_us": {
+      "success_feedback": "Tack för att du kontaktar oss. Vi kommer att svara så snart som möjligt."
+    },
+    "image": {
+      "link": "Visa bild"
+    },
+    "password": {
+      "you_are_admin": "Äger du en butiken?",
+      "log_in_here": "Logga in här",
+      "use_password_enter": "Logga in i butiken med ett lösenord",
+      "modal": {
+        "close": "Stäng lösenordsfönster"
+      },
+      "entry_store": "Gå in i butiken"
+    },
+    "search": {
+      "search": "Skriv här och tryck på sökningen",
+      "search_hint": "Sök “{{key}}”"
+    },
+    "before_after": {
+      "link": "Visa jämförelse före och efter",
+      "slider": "Dra för att jämföra före och efter"
+    },
+    "countdown": {
+      "days": "Dag",
+      "hours": "Timme",
+      "minutes": "Minut",
+      "seconds": "Sekund"
+    },
+    "address": {
+      "address": "Adress"
+    },
+    "handle_success": "Framgångsrik operation",
+    "localization": {
+      "current_language": "Välj språk, för närvarande {{language}}",
+      "current_country": "Välj land/region, för närvarande {{country}}",
+      "select_language": "Välj språk: {{language}}",
+      "select_country": "Välj land/region: {{country}}"
+    },
+    "map": {
+      "label": "Platskarta",
+      "open_google": "Öppna i Google Maps"
+    },
+    "select": {
+      "placeholder": "Utvald..."
+    },
+    "text_columns_with_image": {
+      "card_group": "Kort med bild och text"
+    }
+  },
+  "products": {
+    "product_list": {
+      "card": {
+        "product_detail_link": "Visa detaljer för {{product}}"
+      },
+      "price_break_tag": "Partipriser tillgängliga",
+      "sale": "Försäljning",
+      "save_byjs": "Rabatt {{priceDom}}",
+      "save_ratio": "{{price}}% reduktion",
+      "quick_add": {
+        "add_to_cart": "Lägg {{product}} i varukorgen",
+        "select_variant": "Välj alternativ för {{product}}"
+      },
+      "carousel": {
+        "previous_group": "Föregående produkter",
+        "next_group": "Nästa produkter",
+        "track_label": "Produktlista"
+      },
+      "filters_selected": "{{count}} har valts",
+      "quick_shop": "Snabb butik",
+      "add_to_cart": "LÄGG TILL KARTA",
+      "select_product_all_options": "Den valda produktvarianten är ofullständig eller otillgänglig. Vänligen välj igen",
+      "no_product": "tyvärr finns det ingen produkt i den här kollektionen",
+      "products": "produkter"
+    },
+    "product_details": {
+      "inventory_low_stock_show_count": "Låg lagret: {{ quantity }} kvar",
+      "inventory_low_stock": "Låg förteckning",
+      "inventory_in_stock_show_count": "Lagret: {{ quantity }} kvar",
+      "inventory_in_stock": "Spot varor",
+      "inventory_out_of_stock_continue_selling": "Spot varor",
+      "inventory_out_of_stock": "Utgången ur lagret",
+      "taxes_included": "Avgifter och skatter ingår",
+      "shipping_policy": "Beräkna <a href=\"{{ link }}\"> fraktkostnade</a> i kassan",
+      "amount": "Kvantitet",
+      "each_price": "{{price}}/ Varje",
+      "moq_increment": "Multiplar av {{num}}",
+      "moq_minimum": "Minimum köp {{num}}",
+      "moq_maximum": "Maximalt inköp {{num}}",
+      "price_break_title": "Partipriser",
+      "price_breaks_view_more": "Visa mer",
+      "price_breaks_view_less": "Dölj",
+      "default_placeholder": "Välj {{attrName}}",
+      "expander_view_more": "Visa mer",
+      "expander_view_less": "Dölj",
+      "media": {
+        "item": "Visa media {{index}}",
+        "preview": {
+          "track_label": "Förhandsvisningslista för produktmedia",
+          "close": "Stäng mediegalleri"
+        },
+        "previous": "Visa föregående media",
+        "next": "Visa nästa media"
+      },
+      "message": "Ditt meddelande",
+      "view_details": "Visa detaljer",
+      "enter_email_address": "Ange din e-postadress"
+    },
+    "general": {
+      "variant_property_color": "Färg",
+      "suffix": {
+        "unavailable": "Kan inte köpas"
+      },
+      "sold_out": "Slutsålt",
+      "unavailable": "Varorna finns inte",
+      "from_price_html": "Från {{price}}",
+      "no_product_data_found": "Inga produktdata hittades. Försök igen senare"
+    },
+    "giftcard": {
+      "seoTitle": "Din {{ shop }} presentkort balans är {{ value }}!",
+      "title": "Ditt presentkort",
+      "invalid_tip": "Ditt presentkort är inte giltigt, köp ett annat",
+      "receive_tip": "Få ditt presentkort",
+      "balance": "Balans",
+      "expired_date": "Sista giltighetsdatum",
+      "receive_at": "Utgår i",
+      "permanent": "Permanent",
+      "buy_giftcard": "Köp ett presentkort",
+      "use_giftcard": "Rädda ett presentkort",
+      "use_giftcard_tip": "Du kan ange ditt presentkortnummer vid kassan för att dra av"
+    },
+    "filters": {
+      "price": {
+        "label": "Pris"
+      },
+      "more_than": "mer än",
+      "less_than": "mindre än",
+      "filter_button": "Skärm",
+      "clear": "Klar",
+      "confirm": "Bekräfta",
+      "sort_button": "Sortera"
+    },
+    "product_search": {
+      "search": "Sök",
+      "search_no_results": "Din sökning efter \"{{keyword}}\" gav inga resultat",
+      "ount_results": "{{count}} Resultat"
+    }
+  },
+  "onboarding": {
+    "product_title": "Exempel på produkttitel"
+  },
+  "footer": {
+    "social_media": {
+      "link": "Besök {{shop}} på {{platform}}"
+    }
+  },
+  "blog": {
+    "blog_list": {
+      "readmore": "Läs mer"
+    },
+    "general": {
+      "back": "Tillbaka till bloggen"
+    },
+    "comment": {
+      "single_count": "{{count}} kommentar",
+      "title": "{{comment_length}} kommentarer",
+      "comment_audit_tip": "Din kommentar har skickats och måste granskas.",
+      "success": "Framgångsrikt inskickat",
+      "post_comment": "Skriv en kommentar",
+      "moderated_tip": "Observera att kommentarer måste godkännas innan de publiceras"
+    }
+  },
+  "cart": {
+    "cart_bubble": {
+      "view_cart_with_count": "Varukorg, {{count}} varor",
+      "view_cart": "Visa varukorg"
+    },
+    "cart_drawer": {
+      "close": "Stäng varukorg"
+    },
+    "cart_notification": {
+      "close": "Stäng varukorgsavisering"
+    },
+    "cart": {
+      "added_to_cart": "Tillagd i din korg",
+      "cart_subtotal": "Kärra delsumma",
+      "cart_view": "Visa varukorg"
+    },
+    "cart_quantity_error": "Du kan bara lägga till {{quantity}} artiklar till den här artikeln i din kundvagn.",
+    "item": {
+      "click_to_view": "Klicka för att se",
+      "empty_cart": "Din köpkorg är tom.",
+      "selling_plan": {
+        "name": "Prenumerationsinformation",
+        "discount": "Prenumerationsrabatt"
+      },
+      "remove": "Ta bort denna vara från varukorgen"
+    },
+    "payment": {
+      "subtotal_price": "Totalt",
+      "total_sum": "Totalet"
+    },
+    "checkout_proceeding": {
+      "subtotal": "Totalt",
+      "checkout": "KONTROLLERA",
+      "continue_shopping": "FORTSÄTT DIN KÖP"
+    },
+    "error": {
+      "coupon_code_expired": "Rabattkoden har gått ut"
+    },
+    "next_step": {
+      "taxes_included_and_shipping_policy": "Skatter inkluderade. <a href=\"{{link}}\"> Frakt </a> beräknat vid slutet av köpet",
+      "taxes_included_and_shipping_at_checkout": "Avgifter och skatter ingår och fraktkostnade beräknat i kassan",
+      "taxes_not_included_and_shipping_policy_at_checkout": "Skatter och <a href=\"{{ link }}\"> Frakt </a> beräknat vid slutet av köpet",
+      "calculated_taxes_fees": "Skatter och fraktkostnader beräknade i kassan"
+    }
+  },
+  "filters": {
+    "max_price": "Maximalt pris {{ price }}",
+    "reset": "Nollställa",
+    "clear_all_filter": "Radera allt",
+    "product_count": "{{product_count}} del av produkt",
+    "price": {
+      "label": "Pris"
+    }
+  },
+  "pagination": {
+    "page": {
+      "label": "Sidnumrering",
+      "previous": "Föregående sida",
+      "next": "Nästa sida"
+    },
+    "offset_info": "{{current_offset}} ~ {{last_current_offset}} av {{total}} saker"
+  },
+  "unvisiable": {
+    "customer": {
+      "error_message_1": "Registrera mig för e-post för att få uppdateringar, tillgång till exklusiva erbjudanden och mer.",
+      "error_message_1001": "Lösenordsfel",
+      "error_message_1002": "Användaren existerar inte",
+      "error_message_1003": "Ditt konto har inaktiverats efter en avvikelse; Vänligen kontakta säljaren för att upphäva förbudet",
+      "error_message_1004": "Ofta drift , försök igen senare",
+      "error_message_1005": "Utgått kod",
+      "error_message_1006": "Kodfel",
+      "error_message_1007": "Bekräftelseskoddrift är vanligt. Få verifieringskoden igen",
+      "error_message_1008": "Tredjeparts kanalloggning är inte konfigurerad",
+      "error_message_1009": "Tredjeparts Gränssnitts Samtal misslyckades",
+      "error_message_1010": "Misslyckad överföring",
+      "error_message_1011": "Kontot är inte aktiverat Vänligen registrera dig för att fylla i lösenordet och annan information.",
+      "error_message_1012": "Service Undantag",
+      "error_message_1013": "Service Undantag",
+      "error_message_1014": "Bekräftelsekoden misslyckades",
+      "error_message_1015": "Bekräfta den dynamiska autentiseringskoden",
+      "error_message_1016": "Service Undantag",
+      "error_message_1017": "Det här kontot är exponerat",
+      "error_message_1018": "Postlådan är redan bunden i",
+      "error_message_1020": "Inloggningen var tidskrävande",
+      "error_message_1021": "Inloggningen var tidskrävande",
+      "error_message_1022": "Kontonumret är bindande",
+      "error_message_1023": "Service Undantag",
+      "error_message_1024": "Service Undantag",
+      "error_message_1035": "Skicka verifieringskod",
+      "error_message_2": "Service Undantag",
+      "error_message_2001": "Mobiltelefonen sparades",
+      "error_message_2002": "E-postmeddelandet har sparats",
+      "error_message_2003": "Försök inte så ofta",
+      "error_message_2004": "Utgått kod",
+      "error_message_2005": "Kodfel",
+      "error_message_2006": "För många verifieringstider, få en annan kod",
+      "error_message_2007": "Undantag i tjänsten, försök igen senare",
+      "error_message_2014": "Konto i fara",
+      "error_message_2016": "Konto i fara",
+      "error_message_2020": "Systemet är upptaget, försök igen senare",
+      "error_message_3": "Vistelsen är för lång, vänligen uppdatera sidan.",
+      "error_message_3001": "Undantag i tjänsten, försök igen senare",
+      "error_message_3002": "Användare som inte är relaterade till mobiltelefoner / postlådor försöker ändra sitt lösenord",
+      "error_message_3003": "Försök inte så ofta",
+      "error_message_3004": "Utgått kod",
+      "error_message_3005": "Kodfel",
+      "error_message_3006": "För många verifieringstider, få en annan kod",
+      "error_message_3007": "Mobiltelefonen finns inte",
+      "error_message_3008": "E-post finns inte",
+      "error_message_3009": "Mobiltelefonen har anslutits av andra konton",
+      "error_message_3010": "E-postmeddelandet länkades av andra konton",
+      "error_message_3014": "Det gick inte att returnera textmeddelande / e-postmeddelanden",
+      "error_message_3015": "Konto är aktiverat",
+      "error_message_3021": "Systemet är upptaget, försök igen senare",
+      "error_message_3022": "Länken har upphört att gälla",
+      "error_message_3023": "Länken är i fel format",
+      "error_message_3024": "Länken är fel",
+      "error_message_3026": "Fel i konto format",
+      "error_message_3027": "Lösenordet kan inte vara samma som förra gången。",
+      "error_message_3029": "Stöder inte mobil nummer aktivering just nu",
+      "error_message_4": "Service Undantag",
+      "error_message_5": "Service Undantag",
+      "error_message_6": "Service Undantag",
+      "error_message_7": "Lösenordet måste vara 5-40 tecken bestående av siffror, versaler och gemener"
+    }
+  },
+  "order": {
+    "order_status": {
+      "sequence": "Nr.{{id}}",
+      "canceled": "Ringde tillbaka",
+      "contact_us": "Kontakta oss",
+      "help_tips": "Behöver hjälp? Kontakta oss:{{email}}"
+    },
+    "order_details": {
+      "time": "Beställd från:",
+      "products": {
+        "quantity": "Kvantitet"
+      },
+      "adjust": "Avrundning",
+      "remark": "Observation av kontroller"
+    },
+    "shipping": {
+      "information": "Information"
+    },
+    "order_list": {
+      "item_amount": "produkter ({{item}})",
+      "total_amount": "{{transPackages}} punkterna totalt",
+      "no_record": "Det finns för närvarande ingen orderrekord, shoppa"
+    },
+    "fulfillment": {
+      "createTime": "Leveranstid:{{time}}"
+    },
+    "payment": {
+      "payment": "Betalning",
+      "payment_status": "Betalningsstatus",
+      "billing_address": "Faktureringsadress"
+    }
+  },
+  "transaction": {
+    "general": {
+      "shipping_fee": "Sjöfart",
+      "free_charge": "Gratis leverans",
+      "order_tip": "Dricks",
+      "order_tax": "Beskatta",
+      "trade_coupon_discount": "Rabatt"
+    },
+    "payment": {
+      "total": "Totalet",
+      "continue_shopping": "Fortsätt handla",
+      "saved": "sparat"
+    },
+    "order": {
+      "rebuy": "Köp den igen"
+    },
+    "discount": {
+      "coupon_code": "Kampanjkod"
+    }
+  },
+  "trade": {
+    "reduction_code": {
+      "giftcard": "Presentkort"
+    }
+  },
+  "infinite_scroll": {
+    "button_desc": "{{last_current_offset}} av {{total}} saker",
+    "load_more": "Ladda mer",
+    "load_more_items": "Laddar {{current_offset}} ~ {{last_current_offset}} av {{total}} saker"
+  },
+  "search": {
+    "count_results": "{{count}} Resultat",
+    "product_list": {
+      "title": "produkter"
+    }
+  },
+  "sales": {
+    "general": {
+      "apply_common": "Applicera"
+    }
+  }
+}

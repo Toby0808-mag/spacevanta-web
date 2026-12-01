@@ -1,4 +1,4 @@
-{{#var hb_css_src = "./hero-bridge.css" | asset_url() /}}
+{{#var hb_css_src = "sv-hero-bridge/sv-hero-bridge.css" | asset_url() /}}
 {{#stylesheet hb_css_src unique_key=hb_css_src preload=true rel="stylesheet" /}}
 
 {{#var pin_1_prod = section.settings.pin_1_product /}}
@@ -51,6 +51,7 @@
 <section
   class="sv-hb color-{{ section.settings.color_scheme.id | default("scheme-1") }}"
   data-sv-hero-bridge
+  data-sv-seam="primary"
   data-sv-state="idle"
   data-sv-l5="L5@v04"
   data-sv-anchor-target="home-core-showcase"
@@ -190,7 +191,7 @@
       </div>
     </div>
 
-    <div class="sv-hb-band-b" data-sv-band="band-b">
+    <div class="sv-hb-band-b" data-sv-band="band-b" data-sv-seam="secondary">
       <h2 class="sv-hb-band-b__heading">{{ section.settings.band_b_heading | default("Verified Craft & Fulfillment") }}</h2>
       <div class="sv-hb-evidence-grid">
         <article class="sv-hb-card sv-hb-card-macro" data-sv-evidence-card="macro">
@@ -316,7 +317,7 @@
       </div>
     </div>
 
-    <div class="sv-hb-band-c" data-sv-band="band-c">
+    <div class="sv-hb-band-c" data-sv-band="band-c" data-sv-seam="secondary" data-sv-seam-metal="true">
       <span class="sv-seam-aura-bar" data-sv-seam-aura="true" aria-hidden="true"></span>
       <div class="sv-hb-band-c__inner">
         <div class="sv-hb-band-c__poster-wrap">
@@ -370,7 +371,7 @@
   <div class="svd-visually-hidden" role="status" aria-live="polite" data-sv-sr-live></div>
 </section>
 
-<script src="{{ "./hero-bridge.js" | asset_url() }}" defer></script>
+<script src="{{ "sv-hero-bridge/sv-hero-bridge.js" | asset_url() }}" defer></script>
 
 {{#schema}}
 {

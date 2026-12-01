@@ -2,8 +2,8 @@
 {{#stylesheet sv_dna_tokens_css unique_key=sv_dna_tokens_css preload=true rel="stylesheet" /}}
 {{#var sv_dna_primitives_css = "sv-dna/dna.primitives.css" | asset_url() /}}
 {{#stylesheet sv_dna_primitives_css unique_key=sv_dna_primitives_css preload=true rel="stylesheet" /}}
-{{#var sv_dna_legacy_css = "sv-dna/dna.css" | asset_url() /}}
-{{#stylesheet sv_dna_legacy_css unique_key=sv_dna_legacy_css rel="stylesheet" /}}
+{{#var sv_driver_css = "sv-driver/sv-driver.css" | asset_url() /}}
+{{#stylesheet sv_driver_css unique_key=sv_driver_css rel="stylesheet" /}}
 <style>
   :root {
     --svd-paper: rgb({{ settings.sv_dna_paper.red }}, {{ settings.sv_dna_paper.green }}, {{ settings.sv_dna_paper.blue }});
@@ -13,11 +13,20 @@
 </style>
 {{#var sv_three_url = "sv-vendor/three/build/three.module.js" | asset_url() /}}
 {{#var sv_gltf_url = "sv-vendor/three/examples/jsm/loaders/GLTFLoader.js" | asset_url() /}}
+{{#var sv_bgu_url = "sv-vendor/three/examples/jsm/utils/BufferGeometryUtils.js" | asset_url() /}}
+{{#var sv_skel_url = "sv-vendor/three/examples/jsm/utils/SkeletonUtils.js" | asset_url() /}}
 <script type="importmap">
 {
   "imports": {
     "three": "{{ sv_three_url }}",
-    "three/examples/jsm/loaders/GLTFLoader.js": "{{ sv_gltf_url }}"
+    "three/examples/jsm/loaders/GLTFLoader.js": "{{ sv_gltf_url }}",
+    "three/examples/jsm/utils/BufferGeometryUtils.js": "{{ sv_bgu_url }}",
+    "three/examples/jsm/utils/SkeletonUtils.js": "{{ sv_skel_url }}"
   }
 }
 </script>
+<script src="{{ "sv-dna/sv-core.js" | asset_url() }}" defer></script>
+<script src="{{ "sv-dna/dna.runtime.js" | asset_url() }}" defer></script>
+<script src="{{ "sv-cart/sv-cart.js" | asset_url() }}" defer></script>
+<script src="{{ "sv-driver/sv-driver-hub.js" | asset_url() }}" defer></script>
+{{#component "sv-driver/sv-seam-field-mount" /}}

@@ -1,0 +1,166 @@
+{{#component "stylesheet" src="./media-container.css" | asset_url() /}}
+{{#component "script" src="./media-container.js" | asset_url() /}}
+
+{{#var total_pages = props.total_pages /}}
+
+<div
+  class="
+    media-container {{ block.settings | class_list() }}
+    {{#if !block.settings.mobile_text_layout }}
+      media-container--text-below-image
+    {{/if}}
+  "
+>
+  {{#blocks}}
+    {{#block mobile_text_layout=block.settings.mobile_text_layout product_container_width=props.product_container_width /}}
+  {{/blocks}}
+
+  {{#var show_pause = total_pages > 1 && section.settings.auto_switch && section.settings.show_pause_button /}}
+
+  {{#if total_pages > 1 && section.settings.pagination_style == "dot" }}
+    <div class="media-container__pager media-container__pager--dots">
+      {{#if show_pause }}
+        <button class="media-container__autoplay" name="autoplay" type="button" aria-label="{{ `general.slideshow.autoplay.pause` | t() }}" data-play-label="{{ `general.slideshow.autoplay.play` | t() }}" data-pause-label="{{ `general.slideshow.autoplay.pause` | t() }}" data-state="playing">
+          <span class="media-container__autoplay-icon" aria-hidden="true">
+            {{#component "carousel-autoplay/glyph" /}}
+          </span>
+        </button>
+      {{/if}}
+      {{#for index in 1 | range(total_pages) }}
+        <button class="media-container__pager--dot" name="pager" data-index="{{ index | minus(1) }}" type="button" aria-label="{{ `general.slideshow.pagination.item` | t(index=index) }}"></button>
+      {{/for}}
+    </div>
+  {{/if}}
+
+  {{#if total_pages > 1 && section.settings.pagination_style == "progress" }}
+    <div class="media-container__pager media-container__pager--progresses">
+      {{#if show_pause }}
+        <button class="media-container__autoplay" name="autoplay" type="button" aria-label="{{ `general.slideshow.autoplay.pause` | t() }}" data-play-label="{{ `general.slideshow.autoplay.play` | t() }}" data-pause-label="{{ `general.slideshow.autoplay.pause` | t() }}" data-state="playing">
+          <span class="media-container__autoplay-icon" aria-hidden="true">
+            {{#component "carousel-autoplay/glyph" /}}
+          </span>
+        </button>
+      {{/if}}
+      {{#for index in 1 | range(total_pages) }}
+        <button class="media-container__pager--progress" name="pager" data-index="{{ index | minus(1) }}" type="button" aria-label="{{ `general.slideshow.pagination.item` | t(index=index) }}">
+          {{#if section.settings.auto_switch }}
+            <div class="media-container__pager--progress-inner"></div>
+          {{#else/}}
+            <div class="media-container__pager--progress-inner-static"></div>
+          {{/if}}
+        </button>
+      {{/for}}
+    </div>
+  {{/if}}
+
+  {{#if total_pages > 1 && section.settings.pagination_style == "arrow" }}
+    <div class="media-container__pager media-container__pager--arrows">
+      {{#if show_pause }}
+        <button class="media-container__autoplay media-container__autoplay--arrow carousel-autoplay" name="autoplay" type="button" aria-label="{{ `general.slideshow.autoplay.pause` | t() }}" data-play-label="{{ `general.slideshow.autoplay.play` | t() }}" data-pause-label="{{ `general.slideshow.autoplay.pause` | t() }}" data-state="playing">
+          {{#component "carousel-autoplay/arrow-icon" /}}
+        </button>
+      {{/if}}
+      <button class="media-container__pager--arrow" name="previous" type="button" aria-label="{{ `general.slideshow.pagination.previous` | t() }}">
+        {{#component "icons/arrow-thin" /}}
+      </button>
+      <button class="media-container__pager--arrow" name="next" type="button" aria-label="{{ `general.slideshow.pagination.next` | t() }}">
+        {{#component "icons/arrow-thin" /}}
+      </button>
+    </div>
+  {{/if}}
+</div>
+
+{{#schema}}
+{
+  "name": "t:sections.media_promotion.blocks.media_container.name",
+  "icon": "slideshow",
+  "tag": "",
+  "settings": [
+    {
+      "type": "switch",
+      "id": "mobile_text_layout",
+      "label": "t:sections.media_promotion.blocks.media_container.settings.mobile_text_layout.label",
+      "default": true,
+      "info": "t:sections.media_promotion.blocks.media_container.settings.mobile_text_layout.info"
+    },
+    {
+      "type": "style.spacing",
+      "id": "spacing",
+      "label": "t:sections.media_promotion.blocks.media_container.settings.spacing.label",
+      "default": {
+        "padding-block-start": "0px",
+        "padding-inline-end": "0px",
+        "padding-block-end": "0px",
+        "padding-inline-start": "0px",
+        "@media (--mobile)": {
+          "padding-inline-end": "0px",
+          "padding-inline-start": "0px",
+          "padding-block-start": "0px",
+          "padding-block-end": "0px"
+        }
+      }
+    }
+  ],
+  "max_blocks": 1,
+  "blocks": [
+    {
+      "type": "$video",
+      "limit": 1
+    },
+    {
+      "type": "$image",
+      "limit": 1
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.media_promotion.blocks.media_container.presets.presets_0.name",
+      "blocks": [
+        {
+          "type": "$video",
+          "settings": {},
+          "blocks": [
+            {
+              "type": "$group",
+              "settings": {},
+              "blocks": [
+                {
+                  "type": "heading",
+                  "settings": {
+                    "text": "Deep Cleaning",
+                    "text_align": "left"
+                  }
+                },
+                {
+                  "type": "description",
+                  "settings": {
+                    "content": "Rich in amino acids",
+                    "text_align": "left",
+                    "size": {
+                      "width": "auto",
+                      "height": "auto"
+                    },
+                    "spacing": {
+                      "padding": "0px",
+                      "@media (--mobile)": {
+                        "padding": "0px"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "button",
+                  "settings": {
+                    "text": "View Detail",
+                    "style": "primary"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{{/schema}}

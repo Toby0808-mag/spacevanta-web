@@ -1,7 +1,8 @@
-{{!-- SpaceVanta Global Header Section (L5@v01 · sv_flow_global_header_v01)
-     Locked scheme: 1-D1 + 2-B + 3-A | Zero metal alpha=0% | Zero 3D Hot=0/4 | Zero AI entry
-     Token-only styling · Zero hardcoded prices/freight/leadtimes · Single SSR <nav> + JSON-LD
---}}
+{{#var sv_hdr_css = "sv-header/sv-header.css" | asset_url() /}}
+{{#stylesheet sv_hdr_css unique_key=sv_hdr_css preload=true rel="stylesheet" /}}
+{{#var sv_hdr_season_icon = "sv-header/sv-season-icon.svg" | asset_url() /}}
+{{#var sv_hdr_ui_icons = "sv-header/sv-ui-icons.svg" | asset_url() /}}
+{{#var sv_hdr_scene_thumb = "sv-header/sv-scene-card-thumb.webp" | asset_url() /}}
 <a class="sv-hdr-skip" href="#main-content" data-i18n="header.a11y.skip_to_main">Skip to main content</a>
 
 <header
@@ -9,14 +10,13 @@
   class="sv-hdr"
   data-sv-section="global-header"
   data-sv-state="header_idle_top"
-  data-sv-sticky="{{#if section.settings.sticky_enabled}}true{{else}}false{{/if}}"
-  data-sv-announcement-enabled="{{#if section.settings.announcement_enabled}}true{{else}}false{{/if}}"
-  data-sv-announcement-hide-checkout="{{#if section.settings.announcement_hide_on_checkout}}true{{else}}false{{/if}}"
-  data-sv-season-allow="{{#if section.settings.season_allow_override}}true{{else}}false{{/if}}"
-  data-sv-market-default="{{market.code | default: 'en-us'}}"
-  data-sv-currency-default="{{market.currency_symbol | default: '$'}}"
+  data-sv-sticky="{{#if section.settings.sticky_enabled}}true{{#else/}}false{{/if}}"
+  data-sv-announcement-enabled="{{#if section.settings.announcement_enabled}}true{{#else/}}false{{/if}}"
+  data-sv-announcement-hide-checkout="{{#if section.settings.announcement_hide_on_checkout}}true{{#else/}}false{{/if}}"
+  data-sv-season-allow="{{#if section.settings.season_allow_override}}true{{#else/}}false{{/if}}"
+  data-sv-market-default="{{market.code | default("en-us")}}"
+  data-sv-currency-default="{{market.currency_symbol | default("$")}}"
 >
-  {{!-- Slot 1: header-announcement-bar (Desktop <=32px, Mobile 375px <=30px, 0px null on 3s timeout/missing) --}}
   <div
     class="sv-hdr-announce"
     data-sv-slot="announcement-bar"
@@ -27,7 +27,7 @@
   >
     <div class="sv-hdr-announce__inner">
       <span class="sv-hdr-announce__season-icon" data-sv-season-icon-slot hidden aria-hidden="true">
-        <img src="/public/sv-header/sv-season-icon.svg" width="16" height="16" alt="" decoding="async">
+        <img src="{{ sv_hdr_season_icon }}" width="16" height="16" alt="" decoding="async">
       </span>
       <p class="sv-hdr-announce__track" data-sv-announce-track>
         <span class="sv-hdr-announce__seg" data-sv-field="duty"></span>
@@ -42,10 +42,8 @@
     <span class="sv-seam-rail sv-hdr-announce__rail" data-sv-rail="R-01" aria-hidden="true"></span>
   </div>
 
-  {{!-- Slot 2: header-main-bar (Desktop <=64px, Mobile 375px <=56px; solid warm paper sticky, 0 glassmorphism, 0 shadow) --}}
-  <div class="sv-hdr-main" data-sv-slot="main-bar">
+  <div class="sv-hdr-main" data-sv-slot="main-bar" data-sv-seam="secondary">
     <div class="sv-hdr-main__inner">
-      {{!-- Mobile/Tablet Left Cluster: [≡] (A2) · [🔍] (A3) --}}
       <div class="sv-hdr-main__mobile-left">
         <button
           type="button"
@@ -58,7 +56,7 @@
           data-i18n-aria="header.a11y.open_menu"
         >
           <svg class="sv-hdr-ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-            <use href="/public/sv-header/sv-ui-icons.svg#sv-ico-menu"></use>
+            <use href="{{ sv_hdr_ui_icons }}#sv-ico-menu"></use>
           </svg>
         </button>
         <button
@@ -72,12 +70,11 @@
           data-i18n-aria="header.a11y.open_search"
         >
           <svg class="sv-hdr-ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-            <use href="/public/sv-header/sv-ui-icons.svg#sv-ico-search"></use>
+            <use href="{{ sv_hdr_ui_icons }}#sv-ico-search"></use>
           </svg>
         </button>
       </div>
 
-      {{!-- Brand Logo (Desktop left / Mobile center) --}}
       <div class="sv-hdr-main__brand">
         <a
           class="sv-hdr-logo"
@@ -88,7 +85,7 @@
         >
           {{#if section.settings.logo_desktop}}
             <img class="sv-hdr-logo__img sv-hdr-logo__img--desktop" src="{{section.settings.logo_desktop}}" alt="SpaceVanta" height="24" decoding="async">
-          {{else}}
+          {{#else/}}
             <svg class="sv-hdr-logo__svg" viewBox="0 0 168 24" width="140" height="20" fill="none" role="img" aria-label="SpaceVanta">
               <g fill="currentColor">
                 <path d="M4 5.5C4 4.12 5.12 3 6.5 3h8.5v2.4H6.8c-.33 0-.6.27-.6.6v3.1c0 .33.27.6.6.6h6.4c1.38 0 2.5 1.12 2.5 2.5v5.3c0 1.38-1.12 2.5-2.5 2.5H4v-2.4h9.1c.33 0 .6-.27.6-.6v-4.1c0-.33-.27-.6-.6-.6H6.5C5.12 12.3 4 11.18 4 9.8V5.5z"/>
@@ -101,7 +98,6 @@
         </a>
       </div>
 
-      {{!-- Desktop Center 4-Word Navigation (1-D1: Shop · Bundles · Made to Order · Menu) --}}
       <nav class="sv-hdr-nav-desktop" aria-label="Primary navigation" data-i18n-aria="header.a11y.primary_nav">
         <ul class="sv-hdr-nav-desktop__list">
           <li>
@@ -147,7 +143,6 @@
         </ul>
       </nav>
 
-      {{!-- Right Utility Cluster: Search (DT A3) · Market (A4, 3-A text only, 0 flag emoji) · Bag --}}
       <div class="sv-hdr-main__right">
         <button
           type="button"
@@ -160,7 +155,7 @@
           data-i18n-aria="header.a11y.open_search"
         >
           <svg class="sv-hdr-ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-            <use href="/public/sv-header/sv-ui-icons.svg#sv-ico-search"></use>
+            <use href="{{ sv_hdr_ui_icons }}#sv-ico-search"></use>
           </svg>
         </button>
 
@@ -174,9 +169,9 @@
           aria-label="Change delivery market and language"
           data-i18n-aria="header.a11y.open_market"
         >
-          <span class="sv-hdr-market-btn__code" data-sv-market-code>{{market.code_short | default: 'US'}}</span>
+          <span class="sv-hdr-market-btn__code" data-sv-market-code>{{market.code_short | default("US")}}</span>
           <span class="sv-hdr-market-btn__dot" aria-hidden="true">·</span>
-          <span class="sv-hdr-market-btn__curr" data-sv-market-currency>{{market.currency_symbol | default: '$'}}</span>
+          <span class="sv-hdr-market-btn__curr" data-sv-market-currency>{{market.currency_symbol | default("$")}}</span>
         </button>
 
         <a
@@ -188,21 +183,18 @@
           data-i18n-aria="header.a11y.open_cart"
         >
           <svg class="sv-hdr-ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-            <use href="/public/sv-header/sv-ui-icons.svg#sv-ico-bag"></use>
+            <use href="{{ sv_hdr_ui_icons }}#sv-ico-bag"></use>
           </svg>
-          <span class="sv-hdr-bag-count" data-sv-cart-count>{{cart.item_count | default: 0}}</span>
+          <span class="sv-hdr-bag-count" data-sv-cart-count>{{cart.item_count | default(0)}}</span>
         </a>
       </div>
     </div>
     <span class="sv-seam-rail sv-hdr-main__rail" data-sv-rail="R-02" aria-hidden="true"></span>
   </div>
 
-  {{!-- Non-blocking route handoff / idempotent toast (aria-live polite) --}}
   <div class="sv-hdr-toast" data-sv-toast role="status" aria-live="polite" hidden></div>
 
-  {{!-- Overlays container: mounted into <body> RootModalPortal by JS; SSR-visible fallback when JS disabled (L5) --}}
-  <div class="sv-hdr-overlays-source" data-sv-overlays-source>
-    {{!-- Slot 3 (P1): header-shop-panel (Desktop 2-col: Categories + Cold Scene card) --}}
+  <div class="sv-hdr-overlays-source" data-sv-overlays-source hidden>
     <div
       id="sv-hdr-shop-panel"
       class="sv-hdr-panel sv-hdr-shop-panel"
@@ -210,12 +202,14 @@
       aria-modal="true"
       aria-labelledby="sv-hdr-shop-title"
       data-sv-overlay="shop"
+      data-sv-open="false"
+      hidden
     >
       <div class="sv-hdr-panel__head">
         <h2 id="sv-hdr-shop-title" class="sv-hdr-panel__title" data-i18n="header.nav.shop">Shop</h2>
         <button type="button" class="sv-hdr-icon-btn" data-portal-close aria-label="Close panel" data-i18n-aria="header.a11y.close_overlay">
           <svg class="sv-hdr-ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-            <use href="/public/sv-header/sv-ui-icons.svg#sv-ico-close"></use>
+            <use href="{{ sv_hdr_ui_icons }}#sv-ico-close"></use>
           </svg>
         </button>
       </div>
@@ -235,7 +229,7 @@
             <div class="sv-hdr-scene-card__media" data-sv-scene-media>
               <img
                 class="sv-hdr-scene-card__img"
-                src="/public/sv-header/sv-scene-card-thumb.webp"
+                src="{{ sv_hdr_scene_thumb }}"
                 width="640"
                 height="400"
                 alt="SpaceVanta modular desk scene"
@@ -252,7 +246,6 @@
       </div>
     </div>
 
-    {{!-- Slot 4 (P2): header-menu-drawer (Single SSR <nav> DOM shared by Desktop & Mobile for mobile-first SEO) --}}
     <div
       id="sv-hdr-menu-drawer"
       class="sv-hdr-drawer sv-hdr-menu-drawer"
@@ -260,12 +253,14 @@
       aria-modal="true"
       aria-labelledby="sv-hdr-menu-title"
       data-sv-overlay="menu"
+      data-sv-open="false"
+      hidden
     >
       <div class="sv-hdr-panel__head">
         <h2 id="sv-hdr-menu-title" class="sv-hdr-panel__title" data-i18n="header.nav.menu">Menu</h2>
         <button type="button" class="sv-hdr-icon-btn" data-portal-close aria-label="Close panel" data-i18n-aria="header.a11y.close_overlay">
           <svg class="sv-hdr-ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-            <use href="/public/sv-header/sv-ui-icons.svg#sv-ico-close"></use>
+            <use href="{{ sv_hdr_ui_icons }}#sv-ico-close"></use>
           </svg>
         </button>
       </div>
@@ -317,7 +312,6 @@
       </div>
     </div>
 
-    {{!-- Slot 5 (P3): header-search-overlay (Native <form> survives JS-off & suggest timeout) --}}
     <div
       id="sv-hdr-search-overlay"
       class="sv-hdr-panel sv-hdr-search-overlay"
@@ -325,12 +319,14 @@
       aria-modal="true"
       aria-labelledby="sv-hdr-search-title"
       data-sv-overlay="search"
+      data-sv-open="false"
+      hidden
     >
       <div class="sv-hdr-panel__head">
         <h2 id="sv-hdr-search-title" class="sv-hdr-panel__title" data-i18n="header.search.title">Search</h2>
         <button type="button" class="sv-hdr-icon-btn" data-portal-close aria-label="Close panel" data-i18n-aria="header.a11y.close_overlay">
           <svg class="sv-hdr-ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-            <use href="/public/sv-header/sv-ui-icons.svg#sv-ico-close"></use>
+            <use href="{{ sv_hdr_ui_icons }}#sv-ico-close"></use>
           </svg>
         </button>
       </div>
@@ -359,7 +355,6 @@
       <ul class="sv-hdr-suggest-list" data-sv-suggest-list hidden></ul>
     </div>
 
-    {{!-- Slot 6 (P4): header-market-drawer (Zero flag emojis; solid ink CTA button) --}}
     <div
       id="sv-hdr-market-drawer"
       class="sv-hdr-drawer sv-hdr-market-drawer"
@@ -367,12 +362,14 @@
       aria-modal="true"
       aria-labelledby="sv-hdr-market-title"
       data-sv-overlay="market"
+      data-sv-open="false"
+      hidden
     >
       <div class="sv-hdr-panel__head">
         <h2 id="sv-hdr-market-title" class="sv-hdr-panel__title" data-i18n="header.market.title">Market &amp; Language</h2>
         <button type="button" class="sv-hdr-icon-btn" data-portal-close aria-label="Close panel" data-i18n-aria="header.a11y.close_overlay">
           <svg class="sv-hdr-ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-            <use href="/public/sv-header/sv-ui-icons.svg#sv-ico-close"></use>
+            <use href="{{ sv_hdr_ui_icons }}#sv-ico-close"></use>
           </svg>
         </button>
       </div>
@@ -413,7 +410,6 @@
   </div>
 </header>
 
-{{!-- Single SSR JSON-LD shared across Desktop & Mobile --}}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -421,15 +417,15 @@
     {
       "@type": "Organization",
       "name": "SpaceVanta",
-      "url": "{{shop.url | default: '/'}}"
+      "url": "{{shop.url | default("/")}}"
     },
     {
       "@type": "WebSite",
       "name": "SpaceVanta",
-      "url": "{{shop.url | default: '/'}}",
+      "url": "{{shop.url | default("/")}}",
       "potentialAction": {
         "@type": "SearchAction",
-        "target": "{{shop.url | default: ''}}/search?q={search_term_string}",
+        "target": "{{shop.url | default("")}}/search?q={search_term_string}",
         "query-input": "required name=search_term_string"
       }
     },
@@ -440,6 +436,8 @@
   ]
 }
 </script>
+
+<script src="{{ "sv-header/sv-header.js" | asset_url() }}" defer></script>
 
 {{#schema}}
 {

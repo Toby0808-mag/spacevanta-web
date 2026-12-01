@@ -1,8 +1,5 @@
-{{!-- SpaceVanta Bundle Child Direct-Related Hot Section (L5@v02 · sv_flow_child_promote_v01 · r2)
-     Authorized ONLY for Direct-Related templates (Home Bundle & Scene / Scene Page).
-     Strict ACL: single-pool (Worker-assigned pool only; zero cross-pool tabs; cross-pool hands off to Mother with Zero Reset).
-     Strict D-09 Order: Trust -> Motivate -> Remember. Zero bare hex, zero Liquid default filters, zero hardcoded prices.
---}}
+{{#var sv_bundle_child_hot_css = "sv-bundle-pages/bundle-child-hot.css" | asset_url() /}}
+{{#stylesheet sv_bundle_child_hot_css unique_key=sv_bundle_child_hot_css rel="stylesheet" /}}
 {{#var sv_driver_url = "sv-bundle/BundleDriver.js" | asset_url() /}}
 {{#var sv_poster_url = "bundle-mother/poster-tray-1600.png" | asset_url() /}}
 
@@ -16,7 +13,6 @@
   data-sv-driver-url="{{ sv_driver_url }}"
   data-sv-poster-url="{{ sv_poster_url }}"
 >
-  {{!-- 1. D-09 TRUST: ChildTrustHeader (Hidden unless all 3 Trust 50 fields present -> 0 "· ·") --}}
   <div
     class="sv-bch-trust"
     data-sv-slot="child-trust-header"
@@ -34,7 +30,6 @@
     <span class="sv-seam-rail sv-seam-rail--active" aria-hidden="true"></span>
   </div>
 
-  {{!-- 2. D-09 MOTIVATE: Assigned Stage (reuses single persistent Hot Canvas) + Single-Pool Panel --}}
   <div class="sv-bch-grid">
     <div class="sv-bch-stage" data-sv-slot="child-hot-assigned-stage">
       <div class="sv-bch-canvas-wrap">
@@ -59,7 +54,7 @@
     <div class="sv-bch-panel" data-sv-slot="child-hot-singlepool-panel">
       <p class="sv-bch-eyebrow" data-i18n="bundle.child_hot.eyebrow">Direct Scene Curation</p>
       <h2 class="sv-bch-title" data-sv-assigned-title>
-        {{#if section.settings.heading}}{{ section.settings.heading }}{{else}}Scene Curated 6-Bay Tray{{/if}}
+        {{#if section.settings.heading}}{{ section.settings.heading }}{{#else/}}Scene Curated 6-Bay Tray{{/if}}
       </h2>
       <p class="sv-bch-note" data-i18n="bundle.child_hot.single_pool_note">
         Direct inline swaps within this assigned pool. Cross-pool combinations continue on the Bundle page.
@@ -106,7 +101,6 @@
         </button>
       </div>
 
-      {{!-- 3. D-09 REMEMBER: Zero-Reset Handoff to Mother Bundle Page (carries poolId + activeSlotSkus) --}}
       <div class="sv-bch-handoff">
         <a
           class="sv-bch-handoff-link"
@@ -119,6 +113,8 @@
     </div>
   </div>
 </section>
+
+<script src="{{ "sv-bundle-pages/bundle-child-hot.js" | asset_url() }}" defer></script>
 
 {{#schema}}
 {

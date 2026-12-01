@@ -1,0 +1,676 @@
+{
+  "customer": {
+    "general": {
+      "email_empty_hint": "Zadejte e-mailovou adresu",
+      "enter_verification_code": "Prosím zadejte ověřovací kód",
+      "phone_empty_message": "Zadejte prosím číslo mobilního telefonu",
+      "repeat_passport_error": "Zadaná hesla se neshodují",
+      "send_error": "Nejprve prosím zašlete ověřovací kód",
+      "username_empty_hint": "Zadejte e-mailovou adresu nebo číslo mobilního telefonu",
+      "sign_out": "Odhlásit Se",
+      "orders": "Objednávky",
+      "and_button": "a",
+      "password": "Heslo",
+      "verification_code": "Ověřovací kód",
+      "send": "Poslat",
+      "resend": "Přeposlat",
+      "title": "Název stránky",
+      "cancel": "ZRUŠENÍ",
+      "save": "ULOŽIT",
+      "email_tip": "Zašleme vám E-mailové pro resetování hesla",
+      "phone_tip": "Zašleme vám SMS pro resetování hesla",
+      "email": "E-mailová adresa",
+      "phone": "Číslo mobilního telefonu",
+      "password_empty_hint": "Prosím vložte heslo",
+      "repeat_password": "Znovu zadejte heslo",
+      "sign_in": "PŘIHLÁSIT",
+      "register": "Zaregistrovat",
+      "login_method": "Nebo se přihlaste pomocí následujících metod",
+      "sign_in_activate": "Na váš účet {{account}} byl odeslán ověřovací kód. Po ověření můžete svůj účet aktivovat",
+      "sign_in_activate_title": "Aktivace účtu",
+      "sign_up": "ZAREGISTROVAT",
+      "bind_email": "Svázat e-mail",
+      "cancel_common": "Zrušení",
+      "new_email": "Nova mailová schránka",
+      "bind_phone": "Svázat mobilní telefon",
+      "subscription_desc": "Získejte nejnovější zprávy o obchodě",
+      "verification_code_success": "Na vaše přihlašovací údaje byl zaslán ověřovací kód {{type}} <em>{{value}}</em>, zadejte jej prosím níže."
+    },
+    "account": {
+      "unregister": "Odhlášení z účtu",
+      "revoke_message": "Tento účet je v procesu uzavření, data účtu budou smazána na {{time}}, proces můžete zrušit před tímto datem",
+      "revoke_btn": "Zrušit odhlášení",
+      "personal_information": "Osobní Informace",
+      "phone": "Mobilní Telefon",
+      "email": "E-mailové",
+      "first_name": "Jméno",
+      "last_name": "Příjmení",
+      "birthday": "Datum Narozenin",
+      "gender": "Pohlaví",
+      "gender_secret": "Udržet tajemství",
+      "gender_male": "Muž",
+      "gender_female": "Žena",
+      "delete_deadline_tip": "Uživatelská data budou smazána v {{time}}",
+      "delete_account": "Zavřít účet",
+      "verify_email_message": "Před uzavřením účtu, musíme ověřit vaši totožnost\nVáš e-mail {{email}} obdrží ověřovací e-mail",
+      "verify_phone_message": "Před uzavřením účtu, musíme ověřit vaši totožnost\nVáš mobilní telefon {{phone}} obdrží ověřovací zprávu",
+      "delete_account_notify": "Můžete požádat o uzavření tohoto účtu. Po uzavření budou všechny informace pro identifikaci tohoto účtu smazány, včetně:",
+      "name": "Jméno",
+      "delete_account_email": "E-mail",
+      "ip_address": "IP adresa",
+      "credit_card_number": "Č. kreditní karty",
+      "deadline": "Pro účely obchodní zprávy bude vaše objednávka stále viditelná. Údaje o vašem účtu budou smazány po 9 dnech a proces můžete zrušit před datem",
+      "modify_email": "Upravit E-mail",
+      "next": "Další",
+      "confirm_btn": "Potvrdit",
+      "modify_phone": "Upravit Telefon",
+      "account_binding": "Vázání Účtu",
+      "username": "Jméno",
+      "not_set": "Nebylo nastaveno",
+      "account_information": "Účet",
+      "select_date": "Vyberte Datum",
+      "entry": {
+        "center": "Přejít na váš účet",
+        "login": "Přihlásit se k účtu"
+      }
+    },
+    "register": {
+      "tips_agree_with_the_shop": "Souhlasím s",
+      "privacy_policy": "Zásady Ochrany Osobních Údajů",
+      "terms_of_service": "Podmínka",
+      "go_to_login": "Přejděte k přihlášení"
+    },
+    "subscription": {
+      "subscribe_button": "PŘEDPLATIT",
+      "email": "E-mailové",
+      "subscription_hint": "Odebíráno",
+      "unsubscribe_confirm_text": "Odhlásit odběr",
+      "unsubscribe_title": "Odhlásit odběr",
+      "unsubscribe_subtitle": "Je nám líto, že odcházíte! Dejte nám prosím vědět, proč jste se odhlásili:",
+      "reason_other_placeholder": "Vstupní obsah",
+      "email_subscribe_error_tip": "Tato poštovní schránka je vázána na jiný účet",
+      "email_subscription_text": "Získejte propagační informace o předplatném E-mailem",
+      "save_button": "ULOŽIT",
+      "phone": "Mobilní Telefon",
+      "unsubscribe_tip": "Po odhlášení z odběru již nebudete dostávat nejnovější propagační akce.",
+      "phone_subscribe_error_tip": "Tento mobilní telefon je vázán na jiný účet",
+      "phone_subscription_text": "Přihlaste se k odběru telefonické propagace",
+      "subscription_title": "Předplatné",
+      "unsubscribe_reason1": "Už nechci dostávat tyto e-maily",
+      "unsubscribe_reason2": "Dostávám příliš mnoho e-mailů",
+      "unsubscribe_reason3": "Nepřihlásil jsem se k odběru tohoto seznamu",
+      "unsubscribe_reason4": "E-maily pro mě nejsou relevantní",
+      "unsubscribe_reason5": "Obsah e-mailu je příliš dlouhý",
+      "unsubscribe_reason6": "Jiný"
+    },
+    "email": {
+      "mail_common": "Mail"
+    },
+    "activate": {
+      "normal_title_with_discount_code": "Aktivujte účet a získejte slevový kód",
+      "normal_title": "Aktivovat účet",
+      "button": "Aktivovat"
+    },
+    "address": {
+      "edit_shipping_address": "UPRAVIT DODACÍ ADRESU",
+      "first_name": "Jméno",
+      "last_name": "Příjmení",
+      "company": "Společnost",
+      "address1": "Podrobná adresa ",
+      "address2": "Podrobná adresa 2",
+      "country": "Země / Region",
+      "province": "Provincie",
+      "city": "Město",
+      "district": "Okres",
+      "zip_code": "PSČ",
+      "phone": "Telefon",
+      "set_default_address": "Nastavit jako výchozí adresu",
+      "no_address_data": "V současné době neexistuje žádná doručovací adresa",
+      "add_address": "Přidat Novou Adresu",
+      "address_full_tip": "50 adres bylo uloženo a nelze je v tuto chvíli přidat",
+      "default": "Výchozí",
+      "delete_address": "Smazat Adresu"
+    },
+    "company": {
+      "register": {
+        "success": {
+          "title": "Děkujeme za vyplnění!",
+          "description": "Formulář byl úspěšně odeslán."
+        },
+        "title": "Žádost o firemní účet",
+        "button": "Podání"
+      },
+      "email": {
+        "placeholder": "Poštovní schránka"
+      },
+      "first_name": {
+        "placeholder": "Jména"
+      },
+      "last_name": {
+        "placeholder": "Příjmení"
+      },
+      "company_name": {
+        "placeholder": "Název společnosti"
+      },
+      "account": {
+        "shipping": "Adresa pro doručení společnosti",
+        "billTitle": "Adresa fakturace společnosti",
+        "link": "Žádost o účet společnosti"
+      },
+      "phone": {
+        "placeholder": "Číslo mobilního telefonu"
+      },
+      "country": {
+        "placeholder": "Země/region"
+      },
+      "province": {
+        "placeholder": "Provincie"
+      },
+      "city": {
+        "placeholder": "Město"
+      },
+      "district": {
+        "placeholder": "Distrikt"
+      },
+      "zip": {
+        "placeholder": "Poštovní směrovací číslo"
+      },
+      "address": {
+        "placeholder": "Podrobná adresa"
+      },
+      "address2": {
+        "placeholder": "Podrobná adresa 2"
+      },
+      "billingSameAsShipping": {
+        "placeholder": "Fakturační adresa společnosti je stejná jako přijímací adresa"
+      },
+      "billing": {
+        "phone": {
+          "placeholder": "Číslo mobilního telefonu"
+        },
+        "country": {
+          "placeholder": "Země/region"
+        },
+        "province": {
+          "placeholder": "Provincie"
+        },
+        "city": {
+          "placeholder": "Město"
+        },
+        "district": {
+          "placeholder": "Distrikt"
+        },
+        "zip": {
+          "placeholder": "Poštovní směrovací číslo"
+        },
+        "address": {
+          "placeholder": "Podrobná adresa"
+        },
+        "address2": {
+          "placeholder": "Podrobná adresa 2"
+        }
+      }
+    },
+    "forget_password": {
+      "forget_password_tips": "Zapomenout heslo",
+      "reset_password": "OBNOVIT HESLO"
+    },
+    "login": {
+      "member_login_common": "Přihlášení člena"
+    },
+    "phone": {
+      "mobile_common": "Telefonní číslo"
+    }
+  },
+  "general": {
+    "404": {
+      "title": "404 Stránka nebyla nalezena",
+      "subtext": "Stránka, kterou jste hledali, neexistuje."
+    },
+    "footer": {
+      "subscribe_success": "Přihlásit úspěch"
+    },
+    "modal": {
+      "close": "Zavřít dialogové okno"
+    },
+    "slideshow": {
+      "pagination": {
+        "previous": "Zobrazit předchozí snímek",
+        "next": "Zobrazit další snímek",
+        "item": "Zobrazit snímek {{index}}"
+      },
+      "autoplay": {
+        "pause": "Pozastavit prezentaci",
+        "play": "Přehrát prezentaci"
+      },
+      "carousel": {
+        "track_label": "Prezentace"
+      }
+    },
+    "general": {
+      "proofing_tip": "OMLOUVÁME SE, HLEDANÝ OBCHOD JE MOMENTÁLNĚ ZAVŘENÝ, <br/> ZKUSTE TO PROSÍM POZDĚJI.",
+      "all_products": "Všechny Produkty",
+      "collections": "Kolekce",
+      "home": "Přední strana",
+      "loading": "",
+      "username": "Název",
+      "email": "e-mail",
+      "tel_phone": "Telefonní číslo"
+    },
+    "breadcrumb": {
+      "label": "Drobečková navigace"
+    },
+    "header": {
+      "cart": "Váš Košík",
+      "menu": {
+        "open": "Otevřít hlavní navigační menu"
+      },
+      "search": {
+        "open": "Hledat"
+      },
+      "login": "Přihlášení"
+    },
+    "quantity_selector": {
+      "decrease": "Snížit množství",
+      "input": "Množství",
+      "increase": "Zvýšit množství"
+    },
+    "order_tracking": {
+      "other_phone": "Číslo mobilního telefonu",
+      "email": "E-mailem",
+      "phone": "Mobilní Telefon",
+      "other_email": "E-mailová adresa",
+      "orderId": "číslo objednávky"
+    },
+    "video": {
+      "play": "Přehrát video"
+    },
+    "share_button_text": "Podíl",
+    "copy_success_text": "Odkaz byl zkopírován do schránky",
+    "share": {
+      "modal": {
+        "close": "Zavřít okno sdílení"
+      },
+      "to_platform": "Sdílet na {{platform}}",
+      "more": "Další možnosti sdílení"
+    },
+    "copy_button_text": "Kopie",
+    "announcement_bar": {
+      "carousel": {
+        "track_label": "Karusel oznámení",
+        "previous": "Zobrazit předchozí oznámení",
+        "next": "Zobrazit další oznámení"
+      }
+    },
+    "contact_us": {
+      "success_feedback": "Děkujeme, že jste nás kontaktovali. Budeme vás kontaktovat co nejdříve."
+    },
+    "image": {
+      "link": "Zobrazit obrázek"
+    },
+    "password": {
+      "you_are_admin": "Jste majitelem obchodu?",
+      "log_in_here": "Přihlášení zde",
+      "use_password_enter": "Vstupte do obchodu s heslem",
+      "modal": {
+        "close": "Zavřít okno pro heslo"
+      },
+      "entry_store": "Přihlaste se nyní"
+    },
+    "search": {
+      "search": "Sem napište a klepněte na hledat",
+      "search_hint": "Hledat “{{key}}”"
+    },
+    "before_after": {
+      "link": "Zobrazit porovnání před a po",
+      "slider": "Přetažením porovnáte před a po"
+    },
+    "countdown": {
+      "days": "Den",
+      "hours": "Hodina",
+      "minutes": "Minuta",
+      "seconds": "Sekunda"
+    },
+    "address": {
+      "address": "Adresa"
+    },
+    "handle_success": "Η λειτουργία ολοκληρώθηκε με επιτυχία",
+    "localization": {
+      "current_language": "Vybrat jazyk, aktuálně {{language}}",
+      "current_country": "Vybrat zemi/oblast, aktuálně {{country}}",
+      "select_language": "Vybrat jazyk: {{language}}",
+      "select_country": "Vybrat zemi/oblast: {{country}}"
+    },
+    "map": {
+      "label": "Mapa polohy",
+      "open_google": "Otevřít v Mapách Google"
+    },
+    "select": {
+      "placeholder": "Vybrat..."
+    },
+    "text_columns_with_image": {
+      "card_group": "Karty s obrázkem a textem"
+    }
+  },
+  "products": {
+    "product_list": {
+      "card": {
+        "product_detail_link": "Zobrazit podrobnosti o {{product}}"
+      },
+      "price_break_tag": "Dostupné hromadné ceny",
+      "sale": "Prodej",
+      "save_byjs": "Sleva {{priceDom}}",
+      "save_ratio": "{{price}}% ze ceny",
+      "quick_add": {
+        "add_to_cart": "Přidat {{product}} do košíku",
+        "select_variant": "Vybrat možnosti pro {{product}}"
+      },
+      "carousel": {
+        "previous_group": "Předchozí produkty",
+        "next_group": "Další produkty",
+        "track_label": "Seznam produktů"
+      },
+      "filters_selected": "{{count}} bylo vybráno",
+      "quick_shop": "Rychlý obchod",
+      "add_to_cart": "PŘIDAT DO KOŠÍKU",
+      "select_product_all_options": "Vybraná variant produktu je neúplná nebo nedostupná. Prosím, vyberte znovu",
+      "no_product": "v této sbírce bohužel není žádný produkt",
+      "products": "produktů"
+    },
+    "product_details": {
+      "inventory_low_stock_show_count": "Nízká skladová zásoba: {{ quantity }} zbývající položky",
+      "inventory_low_stock": "Nízká zásoba",
+      "inventory_in_stock_show_count": "Skladová zásoba: {{ quantity }} zbývající položky",
+      "inventory_in_stock": "Zboží k okamžitému dodání",
+      "inventory_out_of_stock_continue_selling": "Zboží k okamžitému dodání",
+      "inventory_out_of_stock": "Není skladem",
+      "taxes_included": "Včetně daní a cel",
+      "shipping_policy": "Vypočítejte <a href=\"{{ link }}\"> poplatek za dopravu </a> u pokladny",
+      "amount": "Množství",
+      "each_price": "{{price}} / Každý",
+      "moq_increment": "Násobky {{num}}",
+      "moq_minimum": "Minimální nákup{{num}}",
+      "moq_maximum": "Maximální nákupy {{num}}",
+      "price_break_title": "Hromadné ceny",
+      "price_breaks_view_more": "Zobrazit více",
+      "price_breaks_view_less": "Skrýt",
+      "default_placeholder": "Vyberte prosím {{attrName}}",
+      "expander_view_more": "Zobrazit více",
+      "expander_view_less": "Skrýt",
+      "media": {
+        "item": "Zobrazit médium {{index}}",
+        "preview": {
+          "track_label": "Seznam náhledů médií produktu",
+          "close": "Zavřít galerii médií"
+        },
+        "previous": "Zobrazit předchozí médium",
+        "next": "Zobrazit další médium"
+      },
+      "message": "Vaše zpráva",
+      "view_details": "Zobrazit podrobnosti",
+      "enter_email_address": "Zadejte prosím svou e-mailovou adresu"
+    },
+    "general": {
+      "variant_property_color": "Barva",
+      "suffix": {
+        "unavailable": "Nelze zakoupit"
+      },
+      "sold_out": "Vyprodáno",
+      "unavailable": "Zboží neexistuje",
+      "from_price_html": "Od {{price}}",
+      "no_product_data_found": "Nebyly nalezeny žádné údaje o produktu. Zkuste to prosím později"
+    },
+    "giftcard": {
+      "seoTitle": "Zůstatek vaše {{ shop }} dárkových karet je {{ value }}!",
+      "title": "Vaše dárková karta",
+      "invalid_tip": "Vaše dárková karta je neplatná, kupte si prosím další",
+      "receive_tip": "Prosím, obdržíte svou dárkovou kartu",
+      "balance": "Zůstatek",
+      "expired_date": "Datum expirace",
+      "receive_at": "Vypršela v",
+      "permanent": "Trvalý",
+      "buy_giftcard": "Koupit dárkovou kartu",
+      "use_giftcard": "Použijte dárkovou kartu",
+      "use_giftcard_tip": "Číslo dárkové karty můžete zadat při pokladně pro odpočet"
+    },
+    "filters": {
+      "price": {
+        "label": "Cena"
+      },
+      "more_than": "více než",
+      "less_than": "méně než",
+      "filter_button": "Obrazovka",
+      "clear": "Průhledná",
+      "confirm": "Potvrdit",
+      "sort_button": "Seřadit"
+    },
+    "product_search": {
+      "search": "Vyhledávání",
+      "search_no_results": "Vaše hledání \"{{keyword}}\" nepřineslo žádné výsledky",
+      "ount_results": "Výsledky {{count}}"
+    }
+  },
+  "onboarding": {
+    "product_title": "Příklad názvu produktu"
+  },
+  "footer": {
+    "social_media": {
+      "link": "Navštivte {{shop}} na {{platform}}"
+    }
+  },
+  "blog": {
+    "blog_list": {
+      "readmore": "Přečtěte si více"
+    },
+    "general": {
+      "back": "Zpět na blog"
+    },
+    "comment": {
+      "single_count": "{{count}} komentář ",
+      "title": "{{comment_length}} komentářů",
+      "comment_audit_tip": "Váš komentář byl odeslán a je třeba jej zkontrolovat.",
+      "success": "Úspěšně odesláno",
+      "post_comment": "Zveřejnit komentář",
+      "moderated_tip": "Vezměte prosím na vědomí, že komentáře musí být schváleny před jejich zveřejněním"
+    }
+  },
+  "cart": {
+    "cart_bubble": {
+      "view_cart_with_count": "Košík, počet položek: {{count}}",
+      "view_cart": "Zobrazit košík"
+    },
+    "cart_drawer": {
+      "close": "Zavřít košík"
+    },
+    "cart_notification": {
+      "close": "Zavřít oznámení košíku"
+    },
+    "cart": {
+      "added_to_cart": "Přidáno do košíku",
+      "cart_subtotal": "Mezisoučet košíku",
+      "cart_view": "Prohlédnout košík"
+    },
+    "cart_quantity_error": "Do košíku můžete přidat pouze {{quantity}} položky z této položky.",
+    "item": {
+      "click_to_view": "Klikněte pro zobrazení",
+      "empty_cart": "Váš nákupní košík je momentálně prázdný.",
+      "selling_plan": {
+        "name": "Informace o odběru",
+        "discount": "Sleva na předplatné"
+      },
+      "remove": "Odebrat tuto položku z košíku"
+    },
+    "payment": {
+      "subtotal_price": "Mezisoučet",
+      "total_sum": "Celkový"
+    },
+    "checkout_proceeding": {
+      "subtotal": "Mezisoučet",
+      "checkout": "POKLADNA",
+      "continue_shopping": "POKRAČOVAT V NÁKUPU"
+    },
+    "error": {
+      "coupon_code_expired": "Kód slevy vypršel"
+    },
+    "next_step": {
+      "taxes_included_and_shipping_policy": "Včetně daně. <a href=\"{{link}}\"> doprava</a> vypočteno při pokladně",
+      "taxes_included_and_shipping_at_checkout": "Včetně daní a poplatků, a poplatek za dopravu vypočítaný při pokladně",
+      "taxes_not_included_and_shipping_policy_at_checkout": "Daně a <a href=\"{{ link }}\">poštovné</a> se vypočítávají u pokladny",
+      "calculated_taxes_fees": "Daně a doprava vypočítané při pokladně"
+    }
+  },
+  "filters": {
+    "max_price": "Maximální cena je {{ price }}",
+    "reset": "Resetovat",
+    "clear_all_filter": "Smazat všechny",
+    "product_count": "{{product_count}} kus produktu",
+    "price": {
+      "label": "Cena"
+    }
+  },
+  "pagination": {
+    "page": {
+      "label": "Stránkování",
+      "previous": "Předchozí stránka",
+      "next": "Další stránka"
+    },
+    "offset_info": "{{current_offset}} ~ {{last_current_offset}} z {{total}} položek"
+  },
+  "unvisiable": {
+    "customer": {
+      "error_message_1": "Přihlaste se k odběru e-mailů, abyste mohli dostávat aktualizace, přístup k exkluzivním nabídkám a další.",
+      "error_message_1001": "Chyba hesla",
+      "error_message_1002": "Uživatel neexistuje",
+      "error_message_1003": "Váš účet je deaktivován z důvodu abnormality; Obraťte se na obchodníka a uvolněte pásmo",
+      "error_message_1004": "Časté operace, zkuste to prosím znovu později",
+      "error_message_1005": "Platnost kódu vypršela",
+      "error_message_1006": "Chyba kódu",
+      "error_message_1007": "Operace ověřovacího kódu je častá, získejte ověřovací kód znovu",
+      "error_message_1008": "Přihlášení ke kanálu třetí strany není nakonfigurované",
+      "error_message_1009": "Volání rozhraní třetí strany se nezdařilo",
+      "error_message_1010": "Nepodařilo se odeslat",
+      "error_message_1011": "Účet není aktivován, abyste doplnili heslo a další informace.",
+      "error_message_1012": "Výjimka služby",
+      "error_message_1013": "Výjimka služby",
+      "error_message_1014": "Ověřovací kód se nezdařil",
+      "error_message_1015": "Ověřte kód dynamického ověřování",
+      "error_message_1016": "Výjimka služby",
+      "error_message_1017": "Tento účet je ohrožen",
+      "error_message_1018": "Poštovní schránka je již svázána",
+      "error_message_1020": "Vypršel časový limit přihlášení",
+      "error_message_1021": "Vypršel časový limit přihlášení",
+      "error_message_1022": "Číslo účtu je vázáno",
+      "error_message_1023": "Výjimka služby",
+      "error_message_1024": "Výjimka služby",
+      "error_message_1035": "Zašlete prosím ověřovací kód",
+      "error_message_2": "Výjimka služby",
+      "error_message_2001": "Mobil byl zaregistrován",
+      "error_message_2002": "E-mail byl zaregistrován",
+      "error_message_2003": "Nezkoušejte to tak často",
+      "error_message_2004": "Platnost kódu vypršela",
+      "error_message_2005": "Chyba kódu",
+      "error_message_2006": "Příliš mnohonásobné ověření, získejte prosím jiný kód",
+      "error_message_2007": "Výjimka služby, zkuste to znovu později",
+      "error_message_2014": "Účet v ohrožení",
+      "error_message_2016": "Účet v ohrožení",
+      "error_message_2020": "Systém je obsazen, zkuste to prosím později",
+      "error_message_3": "Příliš dlouhý pobyt, prosím, obnovte stránku.",
+      "error_message_3001": "Výjimka služby, zkuste to znovu později",
+      "error_message_3002": "Uživatelé, kteří nejsou vázáni na mobilní telefony / poštovní schránky, se snaží změnit svá hesla",
+      "error_message_3003": "Nezkoušejte to tak často",
+      "error_message_3004": "Platnost kódu vypršela",
+      "error_message_3005": "Chyba kódu",
+      "error_message_3006": "Příliš mnohonásobné ověření, získejte prosím jiný kód",
+      "error_message_3007": "Mobil neexistuje",
+      "error_message_3008": "Email neexistuje",
+      "error_message_3009": "Mobil byl vázán jinými účty",
+      "error_message_3010": "E-mail byl svázán s jinými účty",
+      "error_message_3014": "Vykreslení šablony textových zpráv/ e-mailů se nezdařilo",
+      "error_message_3015": "Účet byl aktivován",
+      "error_message_3021": "Systém je obsazen, zkuste to prosím později",
+      "error_message_3022": "Platnost odkazu vypršela",
+      "error_message_3023": "Odkaz je ve špatném formátu",
+      "error_message_3024": "Odkaz je špatný",
+      "error_message_3026": "Chyba formátu účtu",
+      "error_message_3027": "Heslo nesmí být stejné jako minule。",
+      "error_message_3029": "Prozatím nepodporujeme aktivaci mobilního telefonního čísla",
+      "error_message_4": "Výjimka služby",
+      "error_message_5": "Výjimka služby",
+      "error_message_6": "Výjimka služby",
+      "error_message_7": "Heslo musí mít 5-40 znaků složených z číslic, velkých a malých písmen"
+    }
+  },
+  "order": {
+    "order_status": {
+      "sequence": "Č.{{id}}",
+      "canceled": "Zrušeno",
+      "contact_us": "Kontaktujte nás",
+      "help_tips": "Potřebujete pomoc? Kontaktujte nás prosím:{{email}}"
+    },
+    "order_details": {
+      "time": "Objednáno na:",
+      "products": {
+        "quantity": "Množství"
+      },
+      "adjust": "Zaokrouhlování",
+      "remark": "Poznámka k objednávce"
+    },
+    "shipping": {
+      "information": "Informace"
+    },
+    "order_list": {
+      "item_amount": "produktů ({{item}})",
+      "total_amount": "Celkem {{transPackages}} položek",
+      "no_record": "Momentálně neexistuje žádný záznam objednávky, přejděte na nákup"
+    },
+    "fulfillment": {
+      "createTime": "Dodací lhůta:{{time}}"
+    },
+    "payment": {
+      "payment": "Platba",
+      "payment_status": "Stav platby",
+      "billing_address": "Fakturační adresa"
+    }
+  },
+  "transaction": {
+    "general": {
+      "shipping_fee": "Doprava",
+      "free_charge": "Doprava zdarma",
+      "order_tip": "Spropitné",
+      "order_tax": "Daň",
+      "trade_coupon_discount": "Sleva"
+    },
+    "payment": {
+      "total": "Celkový",
+      "continue_shopping": "Pokračovat v nákupu",
+      "saved": "uložené"
+    },
+    "order": {
+      "rebuy": "Koupit znovu"
+    },
+    "discount": {
+      "coupon_code": "Kód kupónu"
+    }
+  },
+  "trade": {
+    "reduction_code": {
+      "giftcard": "Dárkové Poukazy"
+    }
+  },
+  "infinite_scroll": {
+    "button_desc": "{{last_current_offset}} z {{total}} položek",
+    "load_more": "Načíst více",
+    "load_more_items": "Načítání {{current_offset}} ~ {{last_current_offset}} z {{total}} položek"
+  },
+  "search": {
+    "count_results": "Výsledky {{count}}",
+    "product_list": {
+      "title": "produktů"
+    }
+  },
+  "sales": {
+    "general": {
+      "apply_common": "Použít"
+    }
+  }
+}

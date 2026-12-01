@@ -848,22 +848,48 @@
     cart: { add: addToCart }
   };
 
-  /* Backward-compatible bridge for SVRootPortal */
-  if (!global.SVRootPortal) {
-    global.SVRootPortal = {
-      create: function () {
-        ensurePortal();
-        return {
-          host: portalHost,
-          registerSlot: registerOverlay,
-          open: openOverlay,
-          close: closeOverlay,
-          getActiveSlot: function () { return activeSlotId; },
-          destroy: function () { setBackgroundInert(false); }
-        };
-      }
-    };
-  }
+  /* Unified SVRootPortal bridge (single source of truth via SpaceVanta.kit.portal) */
+  global.SVRootPortal = {
+    create: function (opts) {
+      ensurePortal();
+      var cfg = opts || {};
+      var localSlots = Object.create(null);
+      return {
+        host: portalHost,
+        registerSlot: function (id, el) {
+          var node = registerOverlay(id, el);
+          if (node) {
+            node.setAttribute('data-sv-open', 'false');
+            localSlots[id] = node;
+          }
+          return node;
+        },
+        open: function (id, triggerEl, openOpts) {
+          var ok = openOverlay(id, triggerEl, openOpts);
+          if (ok && localSlots[id]) {
+            localSlots[id].setAttribute('data-sv-open', 'true');
+            if (typeof cfg.onOpen === 'function') {
+              try { cfg.onOpen(id, localSlots[id]); } catch (e) {}
+            }
+          }
+          return ok;
+        },
+        close: function (closeOpts) {
+          var prev = activeSlotId;
+          var ok = closeOverlay(closeOpts);
+          if (prev && localSlots[prev]) {
+            localSlots[prev].setAttribute('data-sv-open', 'false');
+            if (typeof cfg.onClose === 'function') {
+              try { cfg.onClose(prev, localSlots[prev]); } catch (e) {}
+            }
+          }
+          return ok;
+        },
+        getActiveSlot: function () { return activeSlotId; },
+        destroy: function () { setBackgroundInert(false); }
+      };
+    }
+  };
 
   function init() {
     applyKillSwitches();

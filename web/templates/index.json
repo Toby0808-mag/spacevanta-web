@@ -1,0 +1,61 @@
+{
+  "sections": {
+    "hero-bridge": {
+      "type": "hero-bridge",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "allow_season_override": true
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    },
+    "home-core-showcase": {
+      "type": "home-core-showcase",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "allow_season_override": true
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    },
+    "sv-catalog-shelf": {
+      "type": "sv-catalog-shelf",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "allow_season_override": true
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    },
+    "sv-seasonal-capsule": {
+      "type": "sv-seasonal-capsule",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "allow_season_override": true
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    },
+    "sv-privilege-faq": {
+      "type": "sv-privilege-faq",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "allow_season_override": true
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    }
+  },
+  "order": [
+    "hero-bridge",
+    "home-core-showcase",
+    "sv-catalog-shelf",
+    "sv-seasonal-capsule",
+    "sv-privilege-faq"
+  ]
+}

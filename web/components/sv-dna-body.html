@@ -9,6 +9,18 @@
   data-endpoint-mto="{{ settings.sv_endpoint_mto }}"
   data-endpoint-promotion="{{ settings.sv_endpoint_promotion }}"
   data-models-base="{{ settings.sv_models_base }}"
+  data-models-r2-root="https://assets.spacevanta.com"
+  data-driver-glb-stage="{{ "sv-driver/sv-glb-stage.bundle.js" | asset_url() }}"
+  data-draco-wrapper="{{ "sv-vendor/three/examples/jsm/libs/draco/gltf/draco_wasm_wrapper.js" | asset_url() }}"
+  data-draco-wasm="{{ "sv-vendor/three/examples/jsm/libs/draco/gltf/draco_decoder.wasm" | asset_url() }}"
+  data-draco-js="{{ "sv-vendor/three/examples/jsm/libs/draco/gltf/draco_decoder.js" | asset_url() }}"
+  data-poster-tumbler="{{ "sv-scene-posters/tumbler-poster.png" | asset_url() }}"
+  data-poster-choco="{{ "sv-scene-posters/choco-poster.png" | asset_url() }}"
+  data-mto-cold-poster="{{ "sv-mto-showcase/SV_CHILD_COLD_MTO_V1C_01.webp" | asset_url() }}"
+  data-driver-scene="{{ "sv-driver/SVDriver.js" | asset_url() }}"
+  data-driver-mto="{{ "sv-driver/MtoGlobalDriver.js" | asset_url() }}"
+  data-driver-bundle="{{ "sv-bundle/BundleDriver.js" | asset_url() }}"
+  data-driver-css="{{ "sv-driver/sv-driver.css" | asset_url() }}"
   data-default-market="{{ settings.sv_default_market }}"
   data-season-enabled="{{ settings.sv_season_enabled }}"
   data-country="{{ localization.country.iso_code }}"
@@ -16,6 +28,13 @@
   data-locale="{{ request.locale.iso_code }}"
   data-page-type="{{ request.page_type }}"
 ></div>
+<div
+  id="sv-root-portal"
+  class="sv-root-portal"
+  data-open="false"
+>
+  <div class="sv-root-portal__backdrop" data-portal-backdrop="true" aria-hidden="true"></div>
+</div>
 <div
   class="sv-sr-only"
   data-sv-sr-live
@@ -34,5 +53,3 @@
   aria-label="Space Vanta Agent Safe Zone G-0"
   aria-hidden="true"
 ></aside>
-<script src="{{ "sv-dna/sv-core.js" | asset_url() }}" defer></script>
-<script src="{{ "sv-dna/dna.runtime.js" | asset_url() }}" defer></script>

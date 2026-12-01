@@ -1,0 +1,22 @@
+{{#component "script" src="./expander.js" | asset_url() /}}
+
+<theme-product-expander
+  data-collapse-mode="{{ props.collapse_mode | default(`height`) }}"
+  style="
+    --expander-max-height: {{ props.max_height | default(`150px`) }};
+    --expander-max-rows: {{ props.max_rows | default(`unset`) }};
+  "
+>
+  <div class="product-expander__content rte">
+    {{{ props.content }}}
+  </div>
+  <button
+    type="button"
+    class="product-expander__trigger button button--link body3"
+    aria-expanded="false"
+    data-show-text="{{ "products.product_details.expander_view_more" | t() }}"
+    data-less-text="{{ "products.product_details.expander_view_less" | t() }}"
+  >
+    {{#component "icons/arrow-thin" class="product-expander__arrow" /}}
+  </button>
+</theme-product-expander>

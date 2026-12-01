@@ -1,9 +1,5 @@
-{{!-- SpaceVanta Bundle Child Indirect Cold P2 Planar Grid (L5@v02 · sv_flow_child_promote_v01)
-     Authorized for Indirect / Discovery templates (PDP Related / Hero Bridge / Collection Grid).
-     Strictly S0_COLD_IDLE: 0 WebGL, 0 GLB requests, 0 shadows, 0 rotation on initial load (V-06 / V-P4).
-     3 Touch Zones >=44x44px per card: PlanarTrayTrigger (Promote S0->S3), AddCuratedSetBtn, CustomizeMotherLink.
-     Zero customization form inside Cold card. Pure Shopline OS 3.0 Sline syntax.
---}}
+{{#var sv_bundle_child_cold_css = "sv-bundle-pages/bundle-child-cold.css" | asset_url() /}}
+{{#stylesheet sv_bundle_child_cold_css unique_key=sv_bundle_child_cold_css rel="stylesheet" /}}
 {{#var sv_driver_url = "sv-bundle/BundleDriver.js" | asset_url() /}}
 {{#var sv_p2_01 = "bundle-child-cold/cold-p2-01.png" | asset_url() /}}
 {{#var sv_p2_02 = "bundle-child-cold/cold-p2-02.png" | asset_url() /}}
@@ -20,14 +16,13 @@
   <header class="sv-bcc-head">
     <p class="sv-bcc-eyebrow" data-i18n="bundle.child_cold.eyebrow">Curated 6-Bay Set · 2D Planar View</p>
     <h2 id="sv-bcc-heading" class="sv-bcc-title">
-      {{#if section.settings.heading}}{{ section.settings.heading }}{{else}}Related 6-Bay Curated Sets{{/if}}
+      {{#if section.settings.heading}}{{ section.settings.heading }}{{#else/}}Related 6-Bay Curated Sets{{/if}}
     </h2>
   </header>
 
   <div class="sv-bcc-toast" data-sv-cold-toast role="status" aria-live="polite" hidden></div>
 
   <div class="sv-bcc-grid" data-sv-slot="child-cold-p2-planar-grid">
-    {{!-- Card 1 --}}
     <article
       class="sv-bcc-card"
       data-sv-cold-card
@@ -37,7 +32,6 @@
       data-poster-url="{{ sv_p2_01 }}"
       data-skus="SV_MP_SKU_01_v01,SV_MP_SKU_02_v01,SV_MP_SKU_03_v01,SV_MP_SKU_04_v01,SV_MP_SKU_05_v01,SV_MP_SKU_06_v01"
     >
-      {{!-- Zone 1: PlanarTrayTrigger (90-deg orthographic 2D planar mapping -> Promote S0->S3 read-only 3D preview) --}}
       <button
         type="button"
         class="sv-bcc-planar-trigger"
@@ -65,7 +59,6 @@
       </div>
 
       <div class="sv-bcc-card__actions">
-        {{!-- Zone 2: AddCuratedSetBtn (Idempotent add-to-cart, >=44px) --}}
         <button
           type="button"
           class="svd-btn sv-bcc-add-btn"
@@ -74,7 +67,6 @@
           data-i18n="bundle.child_cold.add_curated_btn"
         >Add Curated Set</button>
 
-        {{!-- Zone 3: CustomizeMotherLink (Direct link to Mother page carrying poolId, >=44px) --}}
         <a
           class="sv-bcc-mother-link"
           href="/pages/bundles?poolId=pool_daily_01"
@@ -85,7 +77,6 @@
       </div>
     </article>
 
-    {{!-- Card 2 --}}
     <article
       class="sv-bcc-card"
       data-sv-cold-card
@@ -140,7 +131,6 @@
       </div>
     </article>
 
-    {{!-- Card 3 --}}
     <article
       class="sv-bcc-card"
       data-sv-cold-card
@@ -196,6 +186,8 @@
     </article>
   </div>
 </section>
+
+<script src="{{ "sv-bundle-pages/bundle-child-cold.js" | asset_url() }}" defer></script>
 
 {{#schema}}
 {

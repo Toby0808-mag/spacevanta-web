@@ -1,0 +1,676 @@
+{
+  "customer": {
+    "general": {
+      "email_empty_hint": "Vul de e-mailadres in",
+      "enter_verification_code": "Vul de verificatiecode in",
+      "phone_empty_message": "Vul de telefoonnummer in",
+      "repeat_passport_error": "De ingevoerde wachtwoorden komen niet overeen",
+      "send_error": "Verzend eerst de verificatiecode",
+      "username_empty_hint": "Vul de e-mailadress of telefoonnummer in",
+      "sign_out": "Uitloggen",
+      "orders": "Bestellingen",
+      "and_button": "en",
+      "password": "Wachtwoord",
+      "verification_code": "Verificatiecode",
+      "send": "Verzend",
+      "resend": "Verzend opnieuw",
+      "title": "Titel van de pagina",
+      "cancel": "Annuleren",
+      "save": "Bewaren",
+      "email_tip": "Wij sturen u een E-mail om uw wachtwoord opnieuw in te stellen.",
+      "phone_tip": "Voor het opnieuw instellen van uw wachtwoord, sturen wij u een sms",
+      "email": "E-mailadres",
+      "phone": "Telefoonnummer",
+      "password_empty_hint": "Vul de wachtwoord in",
+      "repeat_password": "Wachtwoord herhalen",
+      "sign_in": "Inloggen",
+      "register": "Registreren",
+      "login_method": "Of log in op de volgende manieren",
+      "sign_in_activate": "Verificatiecode is verzonden naar uw account {{account}}, u kunt uw account activeren na verificatie.",
+      "sign_in_activate_title": "Account activeren",
+      "sign_up": "Registreren",
+      "bind_email": "E-mail binden",
+      "cancel_common": "Annuleren",
+      "new_email": "Nieuwe e-mail",
+      "bind_phone": "Mobiele telefoon binden",
+      "subscription_desc": "Ontvang het laatste nieuws over de evenement van de winkel",
+      "verification_code_success": "De verificatiecode is verzonden naar uw login {{type}} <em>{{value}}</em>, voer de code hieronder in."
+    },
+    "account": {
+      "unregister": "Account verwijderen",
+      "revoke_message": "De account wordt momenteel verwijderd, de accountgegevens worden op {{time}} verwijderd en u hebt tot die datum de tijd om het verwijderingsproces te annuleren",
+      "revoke_btn": "Verwijdering ongedaan maken",
+      "personal_information": "Persoonlijke gegevens",
+      "phone": "Telefoon",
+      "email": "E-mail",
+      "first_name": "Voornaam",
+      "last_name": "Achternaam",
+      "birthday": "Geboortedatum",
+      "gender": "Geslacht",
+      "gender_secret": "Geheim",
+      "gender_male": "Man",
+      "gender_female": "Vrouw",
+      "delete_deadline_tip": "Gebruikersgegevens worden verwijderd op {{time}}",
+      "delete_account": "Account verwijderen",
+      "verify_email_message": "Voordat u uw account kunt verwijderen, moeten wij uw identiteit verifiëren.Uw emailadres {{email}} zal een verificatiecode ontvangen",
+      "verify_phone_message": "Wij moeten uw identiteit verifiëren voordat wij u kunnen verwijderen.Uw telefoon {{phone}} zal een verificatie-sms ontvangen",
+      "delete_account_notify": "U kunt een aanvraag indienen om deze rekening te verwijderen. Zodra de rekening is verwijderd, wordt alle informatie die is gebruikt om deze rekening te identificeren verwijderd, waaronder",
+      "name": "Naam",
+      "delete_account_email": "E-mail",
+      "ip_address": "IP-adres",
+      "credit_card_number": "Krediet kaart nummer",
+      "deadline": "Voor zakelijke rapportagedoeleinden blijft uw bestelling zichtbaar. Uw accountgegevens zullen worden verwijderd na 9 dagen en u kunt dit proces voor die datum annuleren",
+      "modify_email": "E-mail wijzigen",
+      "next": "Volgende stap",
+      "confirm_btn": "Bevestigen",
+      "modify_phone": "Telefoon",
+      "account_binding": "Account verbinden",
+      "username": "Naam",
+      "not_set": "Niet opgezet",
+      "account_information": "Account",
+      "select_date": "Kies de datum",
+      "entry": {
+        "center": "Naar accountcentrum gaan",
+        "login": "Inloggen op account"
+      }
+    },
+    "register": {
+      "tips_agree_with_the_shop": "Ik ga akkoord met de winkels",
+      "privacy_policy": "Privacybeleid",
+      "terms_of_service": "Dienst voorwaarden",
+      "go_to_login": "Naar inloggen"
+    },
+    "subscription": {
+      "subscribe_button": "Abonneren",
+      "email": "E-mail",
+      "subscription_hint": "Successvol abonneren",
+      "unsubscribe_confirm_text": "Abonnement opzeggen",
+      "unsubscribe_title": "Abonnement opzeggen",
+      "unsubscribe_subtitle": "Het spijt ons zeer te horen dat u ons verlaat! Laat ons alstublieft weten waarom u zich heeft uitgeschreven:",
+      "reason_other_placeholder": "Inhoud invoeren",
+      "email_subscribe_error_tip": "Dit e-mailadres is gekoppeld aan een ander account",
+      "email_subscription_text": "Ontvang geabonneerde promoties via e-mail",
+      "save_button": "Bewaren",
+      "phone": "Telefoon",
+      "unsubscribe_tip": "Als u abonnement opgezegd, ontvangt u niet langer de laatste promoties.",
+      "phone_subscribe_error_tip": "Deze mobiele telefoon is gekoppeld aan een andere account",
+      "phone_subscription_text": "Ontvang geabonneerde promoties via telefoon",
+      "subscription_title": "Abonneren",
+      "unsubscribe_reason1": "Ik wil zulke e-mails niet ontvangen",
+      "unsubscribe_reason2": "Ik ontvang te veel e-mails",
+      "unsubscribe_reason3": "Ik heb me niet geabonneerd op deze lijst",
+      "unsubscribe_reason4": "De inhoud van de e-mails is niet relevant voor mij",
+      "unsubscribe_reason5": "De inhoud van de e-mail is te lang",
+      "unsubscribe_reason6": "Andere"
+    },
+    "email": {
+      "mail_common": "E-mail"
+    },
+    "activate": {
+      "normal_title_with_discount_code": "Activeer account en ontvang een kortingscode",
+      "normal_title": "Activeer account",
+      "button": "Activeren"
+    },
+    "address": {
+      "edit_shipping_address": "Bezorgadres wijzigen",
+      "first_name": "Voornaam",
+      "last_name": "Achternaam",
+      "company": "Bedrijf",
+      "address1": "Gedetailleerd adres ",
+      "address2": "Gedetailleerd adres 2",
+      "country": "Land/regio",
+      "province": "Provincie",
+      "city": "Stad",
+      "district": "District",
+      "zip_code": "Postcode",
+      "phone": "Mobiel telefoonnummer",
+      "set_default_address": "Als standaardadres instellen",
+      "no_address_data": "Momenteel geen afleveradres",
+      "add_address": "Nieuw adres toevoegen",
+      "address_full_tip": "Al vijftig adressen opgeslagen en kunnen op dit moment niet worden toegevoegd",
+      "default": "Standaard",
+      "delete_address": "Adres verwijderen"
+    },
+    "company": {
+      "register": {
+        "success": {
+          "title": "Bedankt voor het invullen!",
+          "description": "Het formulier is succesvol verzonden."
+        },
+        "title": "Aanvraag bedrijfsaccount",
+        "button": "Verzend"
+      },
+      "email": {
+        "placeholder": "Mailbox"
+      },
+      "first_name": {
+        "placeholder": "Achternamen"
+      },
+      "last_name": {
+        "placeholder": "Namen"
+      },
+      "company_name": {
+        "placeholder": "Bedrijfsnaam"
+      },
+      "account": {
+        "shipping": "Verzendadres van bedrijf",
+        "billTitle": "Factuuradres van bedrijf",
+        "link": "Aanvraag bedrijfsaccount"
+      },
+      "phone": {
+        "placeholder": "Mobiel telefoonnummer"
+      },
+      "country": {
+        "placeholder": "Land/Regio"
+      },
+      "province": {
+        "placeholder": "Provincie"
+      },
+      "city": {
+        "placeholder": "Stad"
+      },
+      "district": {
+        "placeholder": "District"
+      },
+      "zip": {
+        "placeholder": "Postcode"
+      },
+      "address": {
+        "placeholder": "Gedetailleerd adres"
+      },
+      "address2": {
+        "placeholder": "Gedetailleerd adres 2"
+      },
+      "billingSameAsShipping": {
+        "placeholder": "Het factuuradres van het bedrijf is hetzelfde als het verzendadres"
+      },
+      "billing": {
+        "phone": {
+          "placeholder": "Mobiel telefoonnummer"
+        },
+        "country": {
+          "placeholder": "Land/Regio"
+        },
+        "province": {
+          "placeholder": "Provincie"
+        },
+        "city": {
+          "placeholder": "Stad"
+        },
+        "district": {
+          "placeholder": "District"
+        },
+        "zip": {
+          "placeholder": "Postcode"
+        },
+        "address": {
+          "placeholder": "Gedetailleerd adres"
+        },
+        "address2": {
+          "placeholder": "Gedetailleerd adres 2"
+        }
+      }
+    },
+    "forget_password": {
+      "forget_password_tips": "Wachtwoord vergeten",
+      "reset_password": "WACHTWOORD RESETTEN"
+    },
+    "login": {
+      "member_login_common": "Inloggen als lid"
+    },
+    "phone": {
+      "mobile_common": "Mobieltje"
+    }
+  },
+  "general": {
+    "404": {
+      "title": "404-pagina niet gevonden ",
+      "subtext": "De pagina die u zoekt bestaat niet"
+    },
+    "footer": {
+      "subscribe_success": "Abonneren succes"
+    },
+    "modal": {
+      "close": "Huidige modaal sluiten"
+    },
+    "slideshow": {
+      "pagination": {
+        "previous": "Vorige carrouselafbeelding bekijken",
+        "next": "Volgende carrouselafbeelding bekijken",
+        "item": "Carrouselafbeelding {{index}} bekijken"
+      },
+      "autoplay": {
+        "pause": "Carrousel pauzeren",
+        "play": "Carrousel afspelen"
+      },
+      "carousel": {
+        "track_label": "Carrousel"
+      }
+    },
+    "general": {
+      "proofing_tip": "SORRY, DE WINKEL DIE U ZOEKT IS NU GESLOTEN, <br/>PROBEER HET LATER NOG EENS.",
+      "all_products": "Alle Producten",
+      "collections": "Collecties",
+      "home": "Homepage",
+      "loading": "Laden",
+      "username": "Naam",
+      "email": "e-mail",
+      "tel_phone": "Telefoonnummer"
+    },
+    "breadcrumb": {
+      "label": "Kruimelpadnavigatie"
+    },
+    "header": {
+      "cart": "Winkelwagen",
+      "menu": {
+        "open": "Hoofdnavigatiemenu openen"
+      },
+      "search": {
+        "open": "Zoeken"
+      },
+      "login": "Inloggen"
+    },
+    "quantity_selector": {
+      "decrease": "Hoeveelheid verlagen",
+      "input": "Hoeveelheid",
+      "increase": "Hoeveelheid verhogen"
+    },
+    "order_tracking": {
+      "other_phone": "Telefoonnummer",
+      "email": "E-mail",
+      "phone": "Telefoon",
+      "other_email": "E-mailadres",
+      "orderId": "Order ID"
+    },
+    "video": {
+      "play": "Video afspelen"
+    },
+    "share_button_text": "Deel",
+    "copy_success_text": "Link is gekopieerd naar het plakbord",
+    "share": {
+      "modal": {
+        "close": "Deelvenster sluiten"
+      },
+      "to_platform": "Delen op {{platform}}",
+      "more": "Meer opties voor delen"
+    },
+    "copy_button_text": "Kopiëren",
+    "announcement_bar": {
+      "carousel": {
+        "track_label": "Aankondigingscarrousel",
+        "previous": "Vorige aankondiging bekijken",
+        "next": "Volgende aankondiging bekijken"
+      }
+    },
+    "contact_us": {
+      "success_feedback": "Bedankt dat u contact met ons opneemt, we nemen zo snel mogelijk contact met u op."
+    },
+    "image": {
+      "link": "Afbeelding bekijken"
+    },
+    "password": {
+      "you_are_admin": "Bent u een winkeleigenaar?",
+      "log_in_here": "Hier inloggen",
+      "use_password_enter": "Gebruik het wachtwoord om toegang te krijgen tot de winkel",
+      "modal": {
+        "close": "Wachtwoordvenster sluiten"
+      },
+      "entry_store": "De winkel binnengaan"
+    },
+    "search": {
+      "search": "Vul hier in en druk op zoeken",
+      "search_hint": "Zoek naar “{{key}}”"
+    },
+    "before_after": {
+      "link": "Voor-en-na-vergelijking bekijken",
+      "slider": "Veeg om voor en na te vergelijken"
+    },
+    "countdown": {
+      "days": "Dag",
+      "hours": "Uur",
+      "minutes": "Minuut",
+      "seconds": "Seconde"
+    },
+    "address": {
+      "address": "adres"
+    },
+    "handle_success": "Succesvolle bewerking",
+    "localization": {
+      "current_language": "Taal selecteren, huidige {{language}}",
+      "current_country": "Land/regio selecteren, huidige {{country}}",
+      "select_language": "Taal selecteren: {{language}}",
+      "select_country": "Land/regio selecteren: {{country}}"
+    },
+    "map": {
+      "label": "Winkelkaart",
+      "open_google": "Openen in Google Maps"
+    },
+    "select": {
+      "placeholder": "Selecteer..."
+    },
+    "text_columns_with_image": {
+      "card_group": "Groep met afbeeldings- en tekstkaarten"
+    }
+  },
+  "products": {
+    "product_list": {
+      "card": {
+        "product_detail_link": "Productdetails van {{product}} bekijken"
+      },
+      "price_break_tag": "Bulkprijzen beschikbaar",
+      "sale": "Uitverkoop",
+      "save_byjs": "Bespaar {{priceDom}}",
+      "save_ratio": "{{price}}% korting",
+      "quick_add": {
+        "add_to_cart": "{{product}} aan winkelwagen toevoegen",
+        "select_variant": "Opties voor {{product}} selecteren"
+      },
+      "carousel": {
+        "previous_group": "Vorige productgroep",
+        "next_group": "Volgende productgroep",
+        "track_label": "Productlijst"
+      },
+      "filters_selected": "{{count}} zijn geselecteerd",
+      "quick_shop": "Snel winkelen",
+      "add_to_cart": "Aan winkelwagen toevoegen",
+      "select_product_all_options": "De geselecteerde productvariant is onvolledig of niet beschikbaar. Kies alstublieft opnieuw",
+      "no_product": "Sorry, er zijn geen producten in deze categorie",
+      "products": "Producten"
+    },
+    "product_details": {
+      "inventory_low_stock_show_count": "Laag op voorraad: Resterende {{ quantity }}",
+      "inventory_low_stock": "Laag op voorraad",
+      "inventory_in_stock_show_count": "Op voorraad: Resterende {{ quantity }}",
+      "inventory_in_stock": "Op voorraad",
+      "inventory_out_of_stock_continue_selling": "Op voorraad",
+      "inventory_out_of_stock": "Niet op voorraad",
+      "taxes_included": "Inclusief belasting",
+      "shipping_policy": "Bereken <a href=\"{{ link }}\">bezorgkosten</a> bij het afrekenen",
+      "amount": "Hoeveelheid",
+      "each_price": "{{price}}/per stuk",
+      "moq_increment": "Veelvouden van {{num}}",
+      "moq_minimum": "Minimale aankoop van {{num}}",
+      "moq_maximum": "Maximale aankoop van {{num}}",
+      "price_break_title": "Bulkprijzen",
+      "price_breaks_view_more": "Meer bekijken",
+      "price_breaks_view_less": "Opbergen",
+      "default_placeholder": "Kies {{attrName}} a.u. b.",
+      "expander_view_more": "Meer bekijken",
+      "expander_view_less": "Opbergen",
+      "media": {
+        "item": "Productmedium {{index}} bekijken",
+        "preview": {
+          "track_label": "Voorbeeldweergavelijst van productmedia",
+          "close": "Voorbeeldweergave van productmedia sluiten"
+        },
+        "previous": "Vorig productmedium bekijken",
+        "next": "Volgend productmedium bekijken"
+      },
+      "message": "Berichten",
+      "view_details": "Details bekijken",
+      "enter_email_address": "Vul uw e-mailadres in"
+    },
+    "general": {
+      "variant_property_color": "Kleur",
+      "suffix": {
+        "unavailable": "Kan niet worden gekocht"
+      },
+      "sold_out": "Niet op voorraad",
+      "unavailable": "Dit artikel bestaat niet",
+      "from_price_html": "van {{price}}",
+      "no_product_data_found": "Geen gegevens van dit artikel, probeer het later nog eens"
+    },
+    "giftcard": {
+      "seoTitle": "Uw {{ shop }} cadeaukaartsaldo is {{ value }}!",
+      "title": "Uw cadeaubon",
+      "invalid_tip": "Uw cadeaubon is ongeldig, koop een andere a.u.b.",
+      "receive_tip": "Gelieve uw cadeaubon te ontvangen",
+      "balance": "Saldo",
+      "expired_date": "Vervaldatum",
+      "receive_at": "Verlopen op",
+      "permanent": "Permanent",
+      "buy_giftcard": "Koop een cadeaubon",
+      "use_giftcard": "Gebruik de cadeaubon",
+      "use_giftcard_tip": "U kunt het cadeaubonnummer invoeren bij het afrekenen"
+    },
+    "filters": {
+      "price": {
+        "label": "Prijs"
+      },
+      "more_than": "meer dan",
+      "less_than": "minder dan",
+      "filter_button": "Filteren",
+      "clear": "Verwijderen",
+      "confirm": "Bevestigen",
+      "sort_button": "Sorteren"
+    },
+    "product_search": {
+      "search": "Zoek",
+      "search_no_results": "Er zijn geen records van uw zoekopdracht voor \"{{keyword}}\"",
+      "ount_results": "{{count}} records"
+    }
+  },
+  "onboarding": {
+    "product_title": "Voorbeeld producttitel"
+  },
+  "footer": {
+    "social_media": {
+      "link": "{{shop}} bezoeken op {{platform}}"
+    }
+  },
+  "blog": {
+    "blog_list": {
+      "readmore": "Meer lezen"
+    },
+    "general": {
+      "back": "Terug naar de blog"
+    },
+    "comment": {
+      "single_count": "{{count}} commentaren",
+      "title": "{{comment_length}} reacties",
+      "comment_audit_tip": "Uw opmerking is ingediend en moet worden beoordeeld.",
+      "success": "Succesvol ingediend",
+      "post_comment": "Plaats commentaar",
+      "moderated_tip": "Let op: commentaren moeten worden goedgekeurd voordat ze geplaatst kunnen worden."
+    }
+  },
+  "cart": {
+    "cart_bubble": {
+      "view_cart_with_count": "Winkelwagen, {{count}} artikelen",
+      "view_cart": "Winkelwagen bekijken"
+    },
+    "cart_drawer": {
+      "close": "Winkelwagen sluiten"
+    },
+    "cart_notification": {
+      "close": "Melding voor toevoegen aan winkelwagen sluiten"
+    },
+    "cart": {
+      "added_to_cart": "Aan winkelwagen toegevoegd",
+      "cart_subtotal": "Winkelwagen totaal",
+      "cart_view": "Winkelwagen bekijken"
+    },
+    "cart_quantity_error": "U kunt alleen {{quantity}} van dit artikel toevoegen aan uw winkelwagen.",
+    "item": {
+      "click_to_view": "Klik om te bekijken",
+      "empty_cart": "Uw winkelwagen is momenteel leeg.",
+      "selling_plan": {
+        "name": "Abonnementsinformatie",
+        "discount": "Abonnementskorting"
+      },
+      "remove": "Dit product uit de winkelwagen verwijderen"
+    },
+    "payment": {
+      "subtotal_price": "Totale prijs van de artikelen",
+      "total_sum": "Totaal"
+    },
+    "checkout_proceeding": {
+      "subtotal": "Subtotaal",
+      "checkout": "Bestellen",
+      "continue_shopping": "Naar winkelen"
+    },
+    "error": {
+      "coupon_code_expired": "Kortingscode is verlopen"
+    },
+    "next_step": {
+      "taxes_included_and_shipping_policy": "Belasting inclusief. <a href=\"{{link}}\">Verzendkosten</a> berekend bij het afrekenen.",
+      "taxes_included_and_shipping_at_checkout": "Inclusief belasting en berekende bezorgkosten bij het afrekenen",
+      "taxes_not_included_and_shipping_policy_at_checkout": "Belastingen en <a href=\"{{ link }}\">verzendkosten</a> berekend bij het afrekenen",
+      "calculated_taxes_fees": "De volgende stap is het berekenen van belasting en bezorgkosten"
+    }
+  },
+  "filters": {
+    "max_price": "De hoogste prijs is {{ price }}",
+    "reset": "Reset",
+    "clear_all_filter": "Alles verwijderen",
+    "product_count": "{{product_count}} producten",
+    "price": {
+      "label": "Prijs"
+    }
+  },
+  "pagination": {
+    "page": {
+      "label": "Paginanavigatie",
+      "previous": "Vorige pagina",
+      "next": "Volgende pagina"
+    },
+    "offset_info": "{{current_offset}} ~ {{last_current_offset}} van {{total}} items"
+  },
+  "unvisiable": {
+    "customer": {
+      "error_message_1": "Meld u aan met e-mail om updates, exclusieve aanbiedingen en meer te krijgen",
+      "error_message_1001": "Fout wachtwoord",
+      "error_message_1002": "Gebruiker bestaat niet",
+      "error_message_1003": "Uw account is geblokkeerd als gevolg van de fout, neem contact op met de handelaar om het te deblokkeren.",
+      "error_message_1004": "Te vaak bewerken, probeer het later nog eens",
+      "error_message_1005": "Verificatiecode verlopen",
+      "error_message_1006": "Fout verificatiecode",
+      "error_message_1007": "De verificatiecode is te vaak gebruikt, vraag een nieuwe verificatiecode aan",
+      "error_message_1008": "Geen kanalen van derden login geconfigureerd",
+      "error_message_1009": "Validatie door derde partij mislukt",
+      "error_message_1010": "Code verzenden mislukt",
+      "error_message_1011": "Het account is niet geactiveerd. Registreer u om het wachtwoord en andere informatie in te vullen.",
+      "error_message_1012": "Service fout",
+      "error_message_1013": "Service fout",
+      "error_message_1014": "Verificatiecode verifiëren mislukt",
+      "error_message_1015": "Verifieer de dynamische verificatiecode",
+      "error_message_1016": "Service fout",
+      "error_message_1017": "Deze account is in gevaar",
+      "error_message_1018": "E-mailadres is gebonden",
+      "error_message_1020": "Inloggen time-out",
+      "error_message_1021": "Inloggen time-out",
+      "error_message_1022": "Account is gebonden",
+      "error_message_1023": "Service fout",
+      "error_message_1024": "Service fout",
+      "error_message_1035": "Stuur a.u.b. verificatiecode",
+      "error_message_2": "Service fout",
+      "error_message_2001": "Geregistreerd telefoonnummer",
+      "error_message_2002": "Geregistreerd e-mailadres",
+      "error_message_2003": "De verificatiecode meerdere keren versturen",
+      "error_message_2004": "Verificatiecode verlopen",
+      "error_message_2005": "Fout verificatiecode",
+      "error_message_2006": "Verificatiecode is al meerdere keren gebruikt, gebruik een andere verificatiecode",
+      "error_message_2007": "Service uitzondering, probeer later opnieuw",
+      "error_message_2014": "Account is in gevaar",
+      "error_message_2016": "Account is in gevaar",
+      "error_message_2020": "Het systeem is bezet, probeer het later opnieuw",
+      "error_message_3": "Het verblijf is te lang, vernieuw alstublieft de pagina.",
+      "error_message_3001": "Service uitzondering, probeer later opnieuw",
+      "error_message_3002": "Gebruikers die niet aan een telefoon/e-mail gebonden zijn, probeert de wachtwoord te wijzigen",
+      "error_message_3003": "De verificatiecode meerdere keren versturen",
+      "error_message_3004": "Verificatiecode verlopen",
+      "error_message_3005": "Fout verificatiecode",
+      "error_message_3006": "Verificatiecode is al meerdere keren gebruikt, gebruik een andere verificatiecode",
+      "error_message_3007": "Niet-geregistreerd telefoonnummer",
+      "error_message_3008": "Niet-geregistreerd e-mailadres",
+      "error_message_3009": "Telefoonnummer al gebonden",
+      "error_message_3010": "E-mail al gebonden",
+      "error_message_3014": "SMS/email sjabloon rendering mislukt",
+      "error_message_3015": "De account is geactiveerd",
+      "error_message_3021": "Het systeem is bezet, probeer het later opnieuw",
+      "error_message_3022": "De link is verlopen",
+      "error_message_3023": "Link formaat fout",
+      "error_message_3024": "Link parameter fout",
+      "error_message_3026": "Verkeerd formaat van het account",
+      "error_message_3027": "Het wachtwoord mag niet hetzelfde zijn als de vorige keer。",
+      "error_message_3029": "Activering via mobiele telefoon is op dit moment niet beschikbaar.",
+      "error_message_4": "Service fout",
+      "error_message_5": "Service fout",
+      "error_message_6": "Service fout",
+      "error_message_7": "Het wachtwoord moet 5-40 tekens lang zijn, bestaande uit cijfers, hoofdletters en kleine letters"
+    }
+  },
+  "order": {
+    "order_status": {
+      "sequence": "No.{{id}}",
+      "canceled": "Geannuleerd",
+      "contact_us": "Neem contact met ons op",
+      "help_tips": "Hulp nodig? Neem contact met ons op：{{email}}"
+    },
+    "order_details": {
+      "time": "Besteld op:",
+      "products": {
+        "quantity": "Hoeveelheid"
+      },
+      "adjust": "Afronding",
+      "remark": "Bestelnotitie"
+    },
+    "shipping": {
+      "information": "Informatie"
+    },
+    "order_list": {
+      "item_amount": "Producten ({{item}})",
+      "total_amount": "Totaal {{transPackages}} artikelen",
+      "no_record": "Er is momenteel geen bestelgeschiedenis, ga winkelen"
+    },
+    "fulfillment": {
+      "createTime": "Levertijd:{{time}}"
+    },
+    "payment": {
+      "payment": "Betaling",
+      "payment_status": "Betaling status",
+      "billing_address": "Factuuradres"
+    }
+  },
+  "transaction": {
+    "general": {
+      "shipping_fee": "Verzendkosten",
+      "free_charge": "Gratis bezorging",
+      "order_tip": "Tips",
+      "order_tax": "Belasting",
+      "trade_coupon_discount": "Aanbiedingen"
+    },
+    "payment": {
+      "total": "Totaal",
+      "continue_shopping": "Ga verder met winkelen",
+      "saved": "opgeslagen"
+    },
+    "order": {
+      "rebuy": "Opnieuw kopen"
+    },
+    "discount": {
+      "coupon_code": "Kortingscode"
+    }
+  },
+  "trade": {
+    "reduction_code": {
+      "giftcard": "Cadeaubonnen"
+    }
+  },
+  "infinite_scroll": {
+    "button_desc": "{{last_current_offset}} van {{total}} items",
+    "load_more": "Meer laden",
+    "load_more_items": "Laden {{current_offset}} ~ {{last_current_offset}} van {{total}} items"
+  },
+  "search": {
+    "count_results": "{{count}} records",
+    "product_list": {
+      "title": "Producten"
+    }
+  },
+  "sales": {
+    "general": {
+      "apply_common": "Toepassen"
+    }
+  }
+}

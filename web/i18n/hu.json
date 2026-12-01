@@ -1,0 +1,676 @@
+{
+  "customer": {
+    "general": {
+      "email_empty_hint": "Kérjük, adja meg az e-mail címet",
+      "enter_verification_code": "Kérjük, adja meg az ellenőrző kódot",
+      "phone_empty_message": "Kérjük, adja meg mobiltelefonszámot",
+      "repeat_passport_error": "A megadott jelszavak nem egyeznek",
+      "send_error": "Kérjük, először küldje el az ellenőrző kódot",
+      "username_empty_hint": "Kérjük, adja meg e-mail címét vagy mobiltelefonszámát",
+      "sign_out": "Kijelentkezés",
+      "orders": "Rendelések",
+      "and_button": "és",
+      "password": "Jelszó",
+      "verification_code": "Ellenőrző kód",
+      "send": "Küldés",
+      "resend": "Küldje újra",
+      "title": "Oldal címe",
+      "cancel": "MÉGSE",
+      "save": "MENTÉS",
+      "email_tip": "Egy E-mail fogunk küldeni jelszava visszaállításához",
+      "phone_tip": "Egy SMS-t fogunk küldeni jelszava visszaállításához",
+      "email": "E-mail cím",
+      "phone": "Mobiltelefonszám",
+      "password_empty_hint": "Kérjük, írja be a jelszót",
+      "repeat_password": "Írd be újra a jelszót",
+      "sign_in": "BEJELENTKEZÉS",
+      "register": "Regisztráció",
+      "login_method": "Vagy jelentkezzen be a következő módokkal",
+      "sign_in_activate": "Az ellenőrző kódot elküldtük a számlájára {{account}}. Az ellenőrzést követően aktiválhatja fiókját",
+      "sign_in_activate_title": "Fiók Aktiválás",
+      "sign_up": "REGISZTRÁCIÓ",
+      "bind_email": "E-mail összekötése",
+      "cancel_common": "Mégse",
+      "new_email": "Új e-mail",
+      "bind_phone": "Mobiltelefon összekötése",
+      "subscription_desc": "Értesülhet az üzlet tevékenységéről szóló legújabb hírekről",
+      "verification_code_success": "Az ellenőrző kód el lett küldve az Ön {{type}} <em>{{value}}</em> bejelentkezésére. Kérjük, lent írja be."
+    },
+    "account": {
+      "unregister": "Kijelentkezés a fiókból",
+      "revoke_message": "Ennek a fióknak a lezárása folyamatban van, az Ön fiókadatait a következő időpontban töröljük: {{time}}, a folyamatot ezen időpont előtt megszakíthatja",
+      "revoke_btn": "Kijelentkezés megszakítása",
+      "personal_information": "Személyes adatok",
+      "phone": "Mobiltelefon",
+      "email": "E-mail",
+      "first_name": "Név",
+      "last_name": "Vezetéknév",
+      "birthday": "Születésnap",
+      "gender": "Nem",
+      "gender_secret": "Titoktartás",
+      "gender_male": "Férfi",
+      "gender_female": "Nő",
+      "delete_deadline_tip": "A felhasználói adatok {{time}}-kor törölve lesznek.",
+      "delete_account": "Fiók lezárása",
+      "verify_email_message": "A fiók lezárása előtt ellenőriznünk kell személyazonosságát\nAz Ön e-mail-címére {{email}} küldünk egy ellenőrző e-mailt",
+      "verify_phone_message": "A fiók lezárása előtt ellenőriznünk kell személyazonosságát\nAz Ön mobiltelefonjára {{phone}} küldünk egy ellenőrző üzenetet",
+      "delete_account_notify": "Kérheti a fiók lezárását. A lezárás után, a fiókot azonosító összes információt törölni fogjuk beleértve a következőket:",
+      "name": "Név",
+      "delete_account_email": "E-mail",
+      "ip_address": "IP cím",
+      "credit_card_number": "Hitelkártya szám",
+      "deadline": "Üzleti jelentés céljából a rendelése továbbra is látható lesz. Az Ön fiókadatait 9 nap múlva töröljük, a folyamatot ezen időpont előtt megszakíthatja",
+      "modify_email": "E-mail módosítása",
+      "next": "Tovább",
+      "confirm_btn": "megerősít",
+      "modify_phone": "Telefon módosítása",
+      "account_binding": "Fiók összekapcsolása",
+      "username": "Név",
+      "not_set": "Nincs beállítva",
+      "account_information": "Fiók",
+      "select_date": "Dátum választás",
+      "entry": {
+        "center": "Ugrás a fiókjához",
+        "login": "Bejelentkezés a fiókjába"
+      }
+    },
+    "register": {
+      "tips_agree_with_the_shop": "Elfogadom az",
+      "privacy_policy": "az Adatvédelmi szabályzatát",
+      "terms_of_service": "Szolgáltatási feltételeit",
+      "go_to_login": "Tovább a bejelentkezéshez"
+    },
+    "subscription": {
+      "subscribe_button": "FELIRATKOZÁS",
+      "email": "E-mail",
+      "subscription_hint": "Előfizetve",
+      "unsubscribe_confirm_text": "Leiratkozás",
+      "unsubscribe_title": "Leiratkozás",
+      "unsubscribe_subtitle": "Sajnáljuk, hogy távozik! Kérjük, mondja el, hogy miért iratkozik le:",
+      "reason_other_placeholder": "Bemeneti tartalom",
+      "email_subscribe_error_tip": "Ezt az e-mail címet egy másik számlához kapcsolták",
+      "email_subscription_text": "Kapja meg e-mailben az előfizetéssel kapcsolatos promóciós információkat",
+      "save_button": "MENTÉS",
+      "phone": "Mobiltelefon",
+      "unsubscribe_tip": "Leiratkozás után nem fog több promóciót kapni.",
+      "phone_subscribe_error_tip": "Ezt a mobiltelefont egy másik számlához kapcsolták",
+      "phone_subscription_text": "Feliratkozás telefon promócióra",
+      "subscription_title": "Előfizetés",
+      "unsubscribe_reason1": "Nem szeretnék e-maileket kapni",
+      "unsubscribe_reason2": "Túl sok e-mailt kaptam",
+      "unsubscribe_reason3": "Nem iratkoztam fel ilyen e-mailekre",
+      "unsubscribe_reason4": "Ezek az e-mailek nem aktuálisak számomra",
+      "unsubscribe_reason5": "Az e-mail tartalma túl hosszú",
+      "unsubscribe_reason6": "Egyéb"
+    },
+    "email": {
+      "mail_common": "Levél"
+    },
+    "activate": {
+      "normal_title_with_discount_code": "Aktiválja fiókját és kedvezménykódot kap",
+      "normal_title": "Fiók aktiválás",
+      "button": "Aktiválja"
+    },
+    "address": {
+      "edit_shipping_address": "SZÁLLÍTÁSI CÍM SZERKESZTÉSE",
+      "first_name": "Keresztnév",
+      "last_name": "Vezetéknév",
+      "company": "Vállalat ",
+      "address1": "Részletes cím ",
+      "address2": "Részletes cím 2",
+      "country": "Ország / Régió",
+      "province": "Tartomány",
+      "city": "Város",
+      "district": "Körzet",
+      "zip_code": "Irányítószám",
+      "phone": "Telefonszám",
+      "set_default_address": "Alapértelemzett cím beállítása",
+      "no_address_data": "Jelenleg, nincs szállítási cím megadva",
+      "add_address": "Új cím hozzáadása",
+      "address_full_tip": "50 cím lett mentve és most nem lehet hozzáadni",
+      "default": "Alapértelmezett",
+      "delete_address": "Cím törlése"
+    },
+    "company": {
+      "register": {
+        "success": {
+          "title": "Köszönjük a kitöltést!",
+          "description": "Az űrlapot sikeresen elküldtük."
+        },
+        "title": "Cégszámla iránti kérelem",
+        "button": "Elküldés"
+      },
+      "email": {
+        "placeholder": "Postafiók"
+      },
+      "first_name": {
+        "placeholder": "Vezetéknevek"
+      },
+      "last_name": {
+        "placeholder": "Nevek"
+      },
+      "company_name": {
+        "placeholder": "A vállalat neve"
+      },
+      "account": {
+        "shipping": "A cég szállítási címe",
+        "billTitle": "Vállalati számlázási cím",
+        "link": "Vállalati számla alkalmazás"
+      },
+      "phone": {
+        "placeholder": "Mobil telefonszám"
+      },
+      "country": {
+        "placeholder": "Ország/Régió"
+      },
+      "province": {
+        "placeholder": "Tartomány"
+      },
+      "city": {
+        "placeholder": "Város"
+      },
+      "district": {
+        "placeholder": "Kerület"
+      },
+      "zip": {
+        "placeholder": "Irányítószám"
+      },
+      "address": {
+        "placeholder": "Részletes cím"
+      },
+      "address2": {
+        "placeholder": "Részletes cím 2"
+      },
+      "billingSameAsShipping": {
+        "placeholder": "A cég számlázási címe megegyezik a szállítási címmel"
+      },
+      "billing": {
+        "phone": {
+          "placeholder": "Mobil telefonszám"
+        },
+        "country": {
+          "placeholder": "Ország/Régió"
+        },
+        "province": {
+          "placeholder": "Tartomány"
+        },
+        "city": {
+          "placeholder": "Város"
+        },
+        "district": {
+          "placeholder": "Kerület"
+        },
+        "zip": {
+          "placeholder": "Irányítószám"
+        },
+        "address": {
+          "placeholder": "Részletes cím"
+        },
+        "address2": {
+          "placeholder": "Részletes cím 2"
+        }
+      }
+    },
+    "forget_password": {
+      "forget_password_tips": "Elfelejtett jelszó",
+      "reset_password": "JELSZÓ VISSZAÁLLÍTÁSA"
+    },
+    "login": {
+      "member_login_common": "Bejelentkezés tagoknak"
+    },
+    "phone": {
+      "mobile_common": "Telefonszám"
+    }
+  },
+  "general": {
+    "404": {
+      "title": "404 oldal nem található",
+      "subtext": "A keresett oldal nem létezik."
+    },
+    "footer": {
+      "subscribe_success": "Sikeres feliratkozás"
+    },
+    "modal": {
+      "close": "Párbeszédablak bezárása"
+    },
+    "slideshow": {
+      "pagination": {
+        "previous": "Előző dia megtekintése",
+        "next": "Következő dia megtekintése",
+        "item": "{{index}}. dia megtekintése"
+      },
+      "autoplay": {
+        "pause": "Diavetítés szüneteltetése",
+        "play": "Diavetítés lejátszása"
+      },
+      "carousel": {
+        "track_label": "Diavetítés"
+      }
+    },
+    "general": {
+      "proofing_tip": "SAJNÁLJUK, AZ ÖN ÁLTAL MEGTEKINTETT ÜZLET ÉPP MOST ZÁRT BE,<br/>KÉRJÜK, PRÓBÁLJA KÉSŐBB ÚJRA.",
+      "all_products": "Összes Termék",
+      "collections": "Gyűjtemények",
+      "home": "Címlap",
+      "loading": "Betöltés",
+      "username": "Név",
+      "email": "e-mail",
+      "tel_phone": "Telefonszám"
+    },
+    "breadcrumb": {
+      "label": "Morzsamenü"
+    },
+    "header": {
+      "cart": "Az Ön kosara",
+      "menu": {
+        "open": "Fő navigációs menü megnyitása"
+      },
+      "search": {
+        "open": "Keresés"
+      },
+      "login": "Bejelentkezés"
+    },
+    "quantity_selector": {
+      "decrease": "Mennyiség csökkentése",
+      "input": "Mennyiség",
+      "increase": "Mennyiség növelése"
+    },
+    "order_tracking": {
+      "other_phone": "Mobiltelefonszám",
+      "email": "Email",
+      "phone": "Mobiltelefon",
+      "other_email": "E-mail cím",
+      "orderId": "Rendelés azonosító"
+    },
+    "video": {
+      "play": "Videó lejátszása"
+    },
+    "share_button_text": "Megosztás",
+    "copy_success_text": "A hivatkozás a vágólapra lett másolva",
+    "share": {
+      "modal": {
+        "close": "Megosztási ablak bezárása"
+      },
+      "to_platform": "Megosztás itt: {{platform}}",
+      "more": "További megosztási lehetőségek"
+    },
+    "copy_button_text": "Másolás",
+    "announcement_bar": {
+      "carousel": {
+        "track_label": "Közleménykarusszel",
+        "previous": "Előző közlemény megtekintése",
+        "next": "Következő közlemény megtekintése"
+      }
+    },
+    "contact_us": {
+      "success_feedback": "Köszönjük, hogy felvette velünk a kapcsolatot. A lehető leghamarabb válaszolunk."
+    },
+    "image": {
+      "link": "Kép megtekintése"
+    },
+    "password": {
+      "you_are_admin": "Ön a tulajdonos?",
+      "log_in_here": "Itt jelentkezzen be",
+      "use_password_enter": "Használjon jelszót az üzletbe való belépéshez",
+      "modal": {
+        "close": "Jelszóablak bezárása"
+      },
+      "entry_store": "Írja be az üzletet"
+    },
+    "search": {
+      "search": "Írja ide és érintse meg a keresést",
+      "search_hint": "“{{key}}” keresése"
+    },
+    "before_after": {
+      "link": "Előtte-utána összehasonlítás megtekintése",
+      "slider": "Húzza az előtte-utána összehasonlításhoz"
+    },
+    "countdown": {
+      "days": "Nap",
+      "hours": "Óra",
+      "minutes": "Perc",
+      "seconds": "Másodperc"
+    },
+    "address": {
+      "address": "Cím"
+    },
+    "handle_success": "Sikeres működés",
+    "localization": {
+      "current_language": "Nyelv kiválasztása, jelenleg: {{language}}",
+      "current_country": "Ország/régió kiválasztása, jelenleg: {{country}}",
+      "select_language": "Nyelv kiválasztása: {{language}}",
+      "select_country": "Ország/régió kiválasztása: {{country}}"
+    },
+    "map": {
+      "label": "Helyszíntérkép",
+      "open_google": "Megnyitás a Google Térképen"
+    },
+    "select": {
+      "placeholder": "Kiválaszt..."
+    },
+    "text_columns_with_image": {
+      "card_group": "Kép és szöveg kártyák"
+    }
+  },
+  "products": {
+    "product_list": {
+      "card": {
+        "product_detail_link": "A(z) {{product}} részleteinek megtekintése"
+      },
+      "price_break_tag": "Tömeges árazás elérhető",
+      "sale": "Eladás",
+      "save_byjs": "Kedvezmény {{priceDom}}",
+      "save_ratio": "{{price}}% kedvezmény",
+      "quick_add": {
+        "add_to_cart": "{{product}} kosárba helyezése",
+        "select_variant": "A(z) {{product}} opcióinak kiválasztása"
+      },
+      "carousel": {
+        "previous_group": "Előző termékek",
+        "next_group": "Következő termékek",
+        "track_label": "Terméklista"
+      },
+      "filters_selected": "{{count}} lett kiválasztva",
+      "quick_shop": "Gyorsvásárlás",
+      "add_to_cart": "KOSÁRBA",
+      "select_product_all_options": "A kiválasztott termékvariáns hiányos vagy nem elérhető. Kérjük, válasszon újra",
+      "no_product": "Ebben a gyüjteményben nincsnek termékek",
+      "products": "termék"
+    },
+    "product_details": {
+      "inventory_low_stock_show_count": "Alacsony készlet: Fennmaradó {{ quantity }}",
+      "inventory_low_stock": "Alacsony készlet",
+      "inventory_in_stock_show_count": "Készlet: Fennmaradó {{ quantity }}",
+      "inventory_in_stock": "Készleten lévő áruk",
+      "inventory_out_of_stock_continue_selling": "Készleten lévő áruk",
+      "inventory_out_of_stock": "Nincs készleten",
+      "taxes_included": "Tartalmazza az adót",
+      "shipping_policy": "A szállítási költség a pénztárnál kerül kiszámításra <a href=\"{{ link }}\">itt</a>",
+      "amount": "Mennyiség",
+      "each_price": "{{price}}/darab",
+      "moq_increment": "{{num}} többszörösei",
+      "moq_minimum": "Minimális vásárlás {{num}}",
+      "moq_maximum": "Maximális vásárlás {{num}}",
+      "price_break_title": "Tömeges árképzés",
+      "price_breaks_view_more": "Többet mutasson",
+      "price_breaks_view_less": "Elrejtése",
+      "default_placeholder": "Kérjük, válassza ki a {{attrName}}",
+      "expander_view_more": "Többet mutasson",
+      "expander_view_less": "Elrejtése",
+      "media": {
+        "item": "{{index}}. médiaelem megtekintése",
+        "preview": {
+          "track_label": "Termékmédia-előnézetek listája",
+          "close": "Médiagaléria bezárása"
+        },
+        "previous": "Előző médiaelem megtekintése",
+        "next": "Következő médiaelem megtekintése"
+      },
+      "message": "Az Ön üzenete",
+      "view_details": "Részletek megtekintése",
+      "enter_email_address": "Kérjük, adja meg e-mail címét"
+    },
+    "general": {
+      "variant_property_color": "Szín",
+      "suffix": {
+        "unavailable": "Nem lehet megvásárolni"
+      },
+      "sold_out": "Elfogyott",
+      "unavailable": "A javak nem léteznek",
+      "from_price_html": "{{price}} ártól",
+      "no_product_data_found": "Nem található termékadat. Kérjük, később próbálja újra"
+    },
+    "giftcard": {
+      "seoTitle": "Az Ön {{ shop }} ajándékkártya egyenlege {{ value }}!",
+      "title": "Az Ön ajándékkártyája",
+      "invalid_tip": "Ajándékkártyája érvénytelen, kérjük, vegyen másikat",
+      "receive_tip": "Kérjük, vegye át ajándékkártyáját",
+      "balance": "Egyenleg",
+      "expired_date": "Lejárat dátuma",
+      "receive_at": "Lejárt",
+      "permanent": "Állandó",
+      "buy_giftcard": "Vásároljon ajándékkártyát",
+      "use_giftcard": "Használja fel az ajándékkártyát",
+      "use_giftcard_tip": "Levonáshoz fizetéskor adja meg az ajándékkártya számát"
+    },
+    "filters": {
+      "price": {
+        "label": "Ár"
+      },
+      "more_than": "több mint",
+      "less_than": "kevesebb, mint",
+      "filter_button": "Képernyő",
+      "clear": "Világos",
+      "confirm": "Megerősít",
+      "sort_button": "Változat"
+    },
+    "product_search": {
+      "search": "Keresés",
+      "search_no_results": "A „{{keyword}}\" keresés nem hozott eredményt",
+      "ount_results": "{{count}} találat"
+    }
+  },
+  "onboarding": {
+    "product_title": "Példa a termék címére"
+  },
+  "footer": {
+    "social_media": {
+      "link": "A(z) {{shop}} megtekintése a(z) {{platform}} oldalán"
+    }
+  },
+  "blog": {
+    "blog_list": {
+      "readmore": "Olvass tovább"
+    },
+    "general": {
+      "back": "Vissza a blogra"
+    },
+    "comment": {
+      "single_count": "{{count}} megjegyzés",
+      "title": "{{comment_length}} megjegyzés",
+      "comment_audit_tip": "Megjegyzését elküldtük, és azt felül kell vizsgálni.",
+      "success": "Sikeresen elküldve",
+      "post_comment": "Üzenet közzététele",
+      "moderated_tip": "Felhívjuk figyelmét, hogy közzététel előtt a megjegyzéseket jóvá kell hagyni"
+    }
+  },
+  "cart": {
+    "cart_bubble": {
+      "view_cart_with_count": "Kosár, {{count}} termék",
+      "view_cart": "Kosár megtekintése"
+    },
+    "cart_drawer": {
+      "close": "Kosár bezárása"
+    },
+    "cart_notification": {
+      "close": "Kosárértesítés bezárása"
+    },
+    "cart": {
+      "added_to_cart": "Hozzáadva a kosárához",
+      "cart_subtotal": "Kosár részösszeg",
+      "cart_view": "Kosár megtekintése"
+    },
+    "cart_quantity_error": "{{quantity}} tételt adhat hozzá a kosarához.",
+    "item": {
+      "click_to_view": "Kattintson a megtekintéséhez",
+      "empty_cart": "Az Ön kosara most üres.",
+      "selling_plan": {
+        "name": "Előfizetési információk",
+        "discount": "Előfizetési kedvezmény"
+      },
+      "remove": "Termék eltávolítása a kosárból"
+    },
+    "payment": {
+      "subtotal_price": "Részösszeg",
+      "total_sum": "Összesen"
+    },
+    "checkout_proceeding": {
+      "subtotal": "Részösszeg",
+      "checkout": "PÉNZTÁR",
+      "continue_shopping": "VÁSÁRLÁS FOLYTATÁSA"
+    },
+    "error": {
+      "coupon_code_expired": "A kedvezmény kód lejárt"
+    },
+    "next_step": {
+      "taxes_included_and_shipping_policy": "Az adót tartalmazza. A <a href=\"{{link}}\">szállítás </a> fizetésnél kerül kiszámításra.",
+      "taxes_included_and_shipping_at_checkout": "Az adó és a számított szállítási költség a pénztárnál kerülnek hozzáadásra",
+      "taxes_not_included_and_shipping_policy_at_checkout": "Az adók és a <a href=\"{{ link }}\">szállítási költség</a> a pénztárnál kerülnek kiszámításra",
+      "calculated_taxes_fees": "A következő lépésben kiszámítjuk az adót és a szállítási költséget"
+    }
+  },
+  "filters": {
+    "max_price": "A legmagasabb ár {{ price }}",
+    "reset": "Visszaállítás",
+    "clear_all_filter": "Mindent töröl",
+    "product_count": "{{product_count}} Termék része",
+    "price": {
+      "label": "Ár"
+    }
+  },
+  "pagination": {
+    "page": {
+      "label": "Oldalszámozás",
+      "previous": "Előző oldal",
+      "next": "Következő oldal"
+    },
+    "offset_info": "{{total}} tételből {{current_offset}} ~ {{last_current_offset}}"
+  },
+  "unvisiable": {
+    "customer": {
+      "error_message_1": "Iratkozzon fel e-mailekre, hogy értesítéseket kaphassak, exkluzív ajánlatokhoz férhessenek hozzá és még sok minden mást kaphassak.",
+      "error_message_1001": "Jelszó hiba",
+      "error_message_1002": "A felhasználó nem létezik",
+      "error_message_1003": "Rendellenesség miatt fiókja le lett tiltva; kérjük, lépjen kapcsolatba a kereskedővel a tilalom feloldása érdekében",
+      "error_message_1004": "Gyakori műveletek. Kérjük, később próbálja meg újra",
+      "error_message_1005": "Kód lejárt",
+      "error_message_1006": "Kód hiba",
+      "error_message_1007": "Gyakran használja az ellenőrző kódot. Kérjük, kérjen újra ellenőrző kódot",
+      "error_message_1008": "Bejelentkezés harmadik fél csatornáinak konfigurálása nélkül",
+      "error_message_1009": "Nem sikerült felhívni harmadik fél interfészét",
+      "error_message_1010": "Nem sikerült elküldeni",
+      "error_message_1011": "A fiók nincs aktiválva, regisztráljon a jelszó és egyéb adatok megadásához.",
+      "error_message_1012": "Szolgáltatás kivételek",
+      "error_message_1013": "Szolgáltatás kivételek",
+      "error_message_1014": "Nem sikerült ellenőrizni az ellenőrző kódot",
+      "error_message_1015": "Kérjük, ellenőrizze a dinamikus ellenőrző kódot",
+      "error_message_1016": "Szolgáltatás kivételek",
+      "error_message_1017": "A fiókszám veszélyben van",
+      "error_message_1018": "A postafiók csatlakoztatva van",
+      "error_message_1020": "Bejelentkezés időtúllépés",
+      "error_message_1021": "Bejelentkezés időtúllépés",
+      "error_message_1022": "A fiókszám csatlakoztatva van",
+      "error_message_1023": "Szolgáltatás kivételek",
+      "error_message_1024": "Szolgáltatás kivételek",
+      "error_message_1035": "Kérjük, küldje el az ellenőrző kódot",
+      "error_message_2": "Szolgáltatás kivételek",
+      "error_message_2001": "A mobil regisztrálva van",
+      "error_message_2002": "Az email regisztrálva lett",
+      "error_message_2003": "Ne próbálkozzon ilyan gyakran",
+      "error_message_2004": "Kód lejárt",
+      "error_message_2005": "Kód hiba",
+      "error_message_2006": "Túl gyakori ellenőrzés, kérjük, kérjen másik kódot",
+      "error_message_2007": "Szolgáltatás kimaradás. Kérjük, később próbálja újra.",
+      "error_message_2014": "A fiók veszélyben van",
+      "error_message_2016": "A fiók veszélyben van",
+      "error_message_2020": "A rendszer foglalt, kérjük, próbálja meg később újra",
+      "error_message_3": "A tartózkodás túl hosszú, frissítse az oldalt.",
+      "error_message_3001": "Szolgáltatás kimaradás. Kérjük, később próbálja újra.",
+      "error_message_3002": "Mobiltelefonhoz/postafiókhoz nem kötött felhasználók próbálják meg megváltoztatni a jelszavaikat",
+      "error_message_3003": "Ne próbálkozzon ilyan gyakran",
+      "error_message_3004": "Kód lejárt",
+      "error_message_3005": "Kód hiba",
+      "error_message_3006": "Túl gyakori ellenőrzés, kérjük, kérjen másik kódot",
+      "error_message_3007": "A mobil nem létezik",
+      "error_message_3008": "Az e-mail nem létezik",
+      "error_message_3009": "A mobil más fiókokhoz lett csatolva",
+      "error_message_3010": "Az e-mail más fiókokhoz lett csatolva",
+      "error_message_3014": "Szöveges üzenet/levél sablon megjelenítés nem sikerült",
+      "error_message_3015": "A fiók aktiválva lett",
+      "error_message_3021": "A rendszer foglalt, kérjük, próbálja meg később újra",
+      "error_message_3022": "A hivatkozás lejárt",
+      "error_message_3023": "A hivatkozás hibás",
+      "error_message_3024": "Hivatkozásparaméter-hiba",
+      "error_message_3026": "Fiók formátum hiba",
+      "error_message_3027": "A jelszó nem lehet ugyanaz, mint az előző。",
+      "error_message_3029": "Egyelőre nem támogatjuk a mobiltelefonszám aktiválását",
+      "error_message_4": "Szolgáltatás kivételek",
+      "error_message_5": "Szolgáltatás kivételek",
+      "error_message_6": "Szolgáltatás kivételek",
+      "error_message_7": "A jelszónak 5-40 karakterből kell állnia, amely számokból, nagy- és kisbetűkből áll"
+    }
+  },
+  "order": {
+    "order_status": {
+      "sequence": "Sz.{{id}}",
+      "canceled": "Törölve",
+      "contact_us": "Lépjen velünk kapcsolatba",
+      "help_tips": "Segítségre van szüksége? Kérjük, lépjen velünk kapcsolatba: {{email}}"
+    },
+    "order_details": {
+      "time": "Megrendelve:",
+      "products": {
+        "quantity": "Mennyiség"
+      },
+      "adjust": "Kerekítés",
+      "remark": "Megjegyzés a rendeléshez"
+    },
+    "shipping": {
+      "information": "Információ"
+    },
+    "order_list": {
+      "item_amount": "termék ({{item}})",
+      "total_amount": "Összesen {{transPackages}} tétel",
+      "no_record": "Jelenleg nincs rendelés, vásároljon"
+    },
+    "fulfillment": {
+      "createTime": "Szállítási idő:{{time}}"
+    },
+    "payment": {
+      "payment": "Fizetés",
+      "payment_status": "A fizetés állapota",
+      "billing_address": "Számlázási cím"
+    }
+  },
+  "transaction": {
+    "general": {
+      "shipping_fee": "Szállítás",
+      "free_charge": "Ingyenes szállítás",
+      "order_tip": "Borravaló",
+      "order_tax": "Adó",
+      "trade_coupon_discount": "Kedvezmény"
+    },
+    "payment": {
+      "total": "Összesen",
+      "continue_shopping": "Folytasd a vásárlást",
+      "saved": "Takarított meg"
+    },
+    "order": {
+      "rebuy": "Vegye meg újra"
+    },
+    "discount": {
+      "coupon_code": "Kuponkód"
+    }
+  },
+  "trade": {
+    "reduction_code": {
+      "giftcard": "Ajándékkártyák"
+    }
+  },
+  "infinite_scroll": {
+    "button_desc": "{{total}} tételből {{last_current_offset}}",
+    "load_more": "Töltsön többet",
+    "load_more_items": "{{total}} tételből {{current_offset}} ~ {{last_current_offset}} betöltése"
+  },
+  "search": {
+    "count_results": "{{count}} találat",
+    "product_list": {
+      "title": "termék"
+    }
+  },
+  "sales": {
+    "general": {
+      "apply_common": "Alkalmaz"
+    }
+  }
+}

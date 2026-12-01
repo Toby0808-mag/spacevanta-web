@@ -1,0 +1,676 @@
+{
+  "customer": {
+    "general": {
+      "email_empty_hint": "Vnesite elektronski naslov",
+      "enter_verification_code": "Vnesite kodo za preverjanje",
+      "phone_empty_message": "Vnesite številko mobilnega telefona",
+      "repeat_passport_error": "Vneseni gesli se ne ujemata",
+      "send_error": "Najprej pošljite kodo za preverjanje",
+      "username_empty_hint": "Vnesite elektronski naslov ali številko mobilnega telefona",
+      "sign_out": "Odjava",
+      "orders": "Naročila",
+      "and_button": "in",
+      "password": "Geslo",
+      "verification_code": "Koda za preverjanje",
+      "send": "Pošlji",
+      "resend": "Ponovno pošljite",
+      "title": "Naslov strani",
+      "cancel": "PREKLIČI",
+      "save": "SHRANI",
+      "email_tip": "Poslali vam bomo sporočilo Elektronski za ponastavitev gesla",
+      "phone_tip": "Poslali vam bomo sporočilo SMS za ponastavitev gesla",
+      "email": "Elektronski naslov",
+      "phone": "Številka mobilnega telefona",
+      "password_empty_hint": "Prosim vnesite geslo",
+      "repeat_password": "Ponovno vnesite geslo",
+      "sign_in": "PRIJAVA",
+      "register": "Prijavite se",
+      "login_method": "Ali pa se prijavite na naslednje načine",
+      "sign_in_activate": "Koda za preverjanje je bila poslana na vaš račun {{account}}. Po preverjanju lahko aktivirate svoj račun",
+      "sign_in_activate_title": "Aktiviranje računa",
+      "sign_up": "PRIJAVITE SE",
+      "bind_email": "Povežite e-pošto",
+      "cancel_common": "Prekliči",
+      "new_email": "Nov poštni predal",
+      "bind_phone": "Povežite mobilni telefon",
+      "subscription_desc": "Pridobite najnovejše novice o trgovini",
+      "verification_code_success": "Na vašo prijavo {{type}} <em>{{value}}</em> je bila poslana potrditvena koda, prosimo, vpišite jo spodaj."
+    },
+    "account": {
+      "unregister": "Odjava iz računa",
+      "revoke_message": "Ta račun je v postopku zapiranja, podatki o računu bodo izbrisani na dan {{time}}, postopek lahko prekličete pred tem datumom",
+      "revoke_btn": "Prekliči odjavo",
+      "personal_information": "Osebni podatki",
+      "phone": "Mobilni telefon",
+      "email": "Elektronski",
+      "first_name": "Ime",
+      "last_name": "Priimek",
+      "birthday": "Datum rojstva",
+      "gender": "Spol",
+      "gender_secret": "Ne želim razkriti",
+      "gender_male": "Moški",
+      "gender_female": "Ženski",
+      "delete_deadline_tip": "Uporabniški podatki bodo izbrisani pri {{time}}",
+      "delete_account": "Zapri račun",
+      "verify_email_message": "Pred zaprtjem računa moramo preveriti vašo identiteto\nNa vaš elektronski naslov {{email}} boste prejeli e-poštno sporočilo za preverjanje",
+      "verify_phone_message": "Pred zaprtjem računa moramo preveriti vašo identiteto\nNa vaš mobilni telefon {{phone}} boste prejeli sporočilo za preverjanje",
+      "delete_account_notify": "Lahko vložite zahtevo za zaprtje tega računa. Po zaprtju bodo izbrisani vsi podatki za identifikacijo tega računa, vključno z:",
+      "name": "Ime",
+      "delete_account_email": "E-pošta",
+      "ip_address": "IP naslov",
+      "credit_card_number": "Kreditna kartica št.",
+      "deadline": "Za namene poslovnega poročila bo vaše naročilo še vedno vidno. Podatki o vašem računu bodo izbrisani na dan po 9 dneh, postopek lahko prekličete pred tem datumom",
+      "modify_email": "Sprememba elektronski",
+      "next": "Naslednji",
+      "confirm_btn": "Potrdite",
+      "modify_phone": "Sprememba telefona",
+      "account_binding": "Povezava z računom",
+      "username": "Ime",
+      "not_set": "Ni nastavljeno",
+      "account_information": "Račun",
+      "select_date": "Izberite datum",
+      "entry": {
+        "center": "Pojdi na vaš račun",
+        "login": "Prijava v vaš račun"
+      }
+    },
+    "register": {
+      "tips_agree_with_the_shop": "Strinjam se z",
+      "privacy_policy": "Pravilnikom o zasebnosti",
+      "terms_of_service": "Pogoji uporabe spletne strani",
+      "go_to_login": "Pojdite na prijavo"
+    },
+    "subscription": {
+      "subscribe_button": "NAROČITE SE",
+      "email": "Elektronski",
+      "subscription_hint": "Naročen",
+      "unsubscribe_confirm_text": "Odjava od naročnine",
+      "unsubscribe_title": "Odjava od naročnine",
+      "unsubscribe_subtitle": "Žal nam je, da odhajate! Prosimo, da nam sporočite, zakaj ste se odjavili:",
+      "reason_other_placeholder": "Vnesite",
+      "email_subscribe_error_tip": "Ta e-poštni naslov je bil povezan z drugim računom",
+      "email_subscription_text": "Prejemanje informacij o promociji naročnine po e-pošti",
+      "save_button": "SHRANI",
+      "phone": "Mobilni telefon",
+      "unsubscribe_tip": "Ko se odjavite, ne boste več prejemali najnovejših promocijskih ponudb.",
+      "phone_subscribe_error_tip": "Ta mobilni telefon je bil povezan z drugim računom",
+      "phone_subscription_text": "Naročite se na telefonsko promocijo",
+      "subscription_title": "Naročnina",
+      "unsubscribe_reason1": "Ne želim več prejemati teh e-poštnih sporočil",
+      "unsubscribe_reason2": "Prejemam preveč sporočil",
+      "unsubscribe_reason3": "Na seznam se nisem prijavil/a",
+      "unsubscribe_reason4": "E-poštna sporočila zame niso ustrezna",
+      "unsubscribe_reason5": "Vsebina e-pošte je predolga",
+      "unsubscribe_reason6": "Drugo"
+    },
+    "email": {
+      "mail_common": "Pošta"
+    },
+    "activate": {
+      "normal_title_with_discount_code": "Aktivirajte račun in prejmite kodo za popust",
+      "normal_title": "Aktivirajte račun",
+      "button": "Aktivirati"
+    },
+    "address": {
+      "edit_shipping_address": "UREJANJE NASLOVA ZA POŠILJANJE",
+      "first_name": "Ime",
+      "last_name": "Priimek",
+      "company": "Podjetje",
+      "address1": "Podroben naslov ",
+      "address2": "Podroben naslov 2",
+      "country": "Država / Regija",
+      "province": "Provinca",
+      "city": "Mesto",
+      "district": "Okrožje",
+      "zip_code": "Poštna številka",
+      "phone": "Telefonska številka",
+      "set_default_address": "Nastavljen kot privzeti naslov",
+      "no_address_data": "Trenutno ni naslova za dostavo",
+      "add_address": "Dodajanje novega naslova",
+      "address_full_tip": "Shranjenih je bilo 50 naslovov, ki jih trenutno ni mogoče dodati",
+      "default": "Privzeto",
+      "delete_address": "Brisanje naslova"
+    },
+    "company": {
+      "register": {
+        "success": {
+          "title": "Hvala, ker ste ga izpolnili!",
+          "description": "Obrazec je bil uspešno poslan."
+        },
+        "title": "Vloga za račun podjetja",
+        "button": "Pošljite"
+      },
+      "email": {
+        "placeholder": "Poštni nabiralnik"
+      },
+      "first_name": {
+        "placeholder": "Priimki"
+      },
+      "last_name": {
+        "placeholder": "Imena"
+      },
+      "company_name": {
+        "placeholder": "Ime podjetja"
+      },
+      "account": {
+        "shipping": "Naslov za pošiljanje podjetja",
+        "billTitle": "Naslov za obračun podjetja",
+        "link": "Vloga za odprtje podjetniškega računa"
+      },
+      "phone": {
+        "placeholder": "Številka mobilnega telefona"
+      },
+      "country": {
+        "placeholder": "Država/Regija"
+      },
+      "province": {
+        "placeholder": "Pokrajina"
+      },
+      "city": {
+        "placeholder": "Mesto"
+      },
+      "district": {
+        "placeholder": "Okrožje"
+      },
+      "zip": {
+        "placeholder": "Poštna številka"
+      },
+      "address": {
+        "placeholder": "Podroben naslov"
+      },
+      "address2": {
+        "placeholder": "Podroben naslov 2"
+      },
+      "billingSameAsShipping": {
+        "placeholder": "Računovodski naslov podjetja je enak naslovu za pošiljanje"
+      },
+      "billing": {
+        "phone": {
+          "placeholder": "Številka mobilnega telefona"
+        },
+        "country": {
+          "placeholder": "Država/Regija"
+        },
+        "province": {
+          "placeholder": "Pokrajina"
+        },
+        "city": {
+          "placeholder": "Mesto"
+        },
+        "district": {
+          "placeholder": "Okrožje"
+        },
+        "zip": {
+          "placeholder": "Poštna številka"
+        },
+        "address": {
+          "placeholder": "Podroben naslov"
+        },
+        "address2": {
+          "placeholder": "Podroben naslov 2"
+        }
+      }
+    },
+    "forget_password": {
+      "forget_password_tips": "Pozabljeno geslo",
+      "reset_password": "PONASTAVITEV GESLA"
+    },
+    "login": {
+      "member_login_common": "Prijava članov"
+    },
+    "phone": {
+      "mobile_common": "Telefonska številka"
+    }
+  },
+  "general": {
+    "404": {
+      "title": "404 Stran ni bila najdena",
+      "subtext": "Stran, ki ste jo iskali, ne obstaja."
+    },
+    "footer": {
+      "subscribe_success": "Uspešna naročnina"
+    },
+    "modal": {
+      "close": "Zapri pogovorno okno"
+    },
+    "slideshow": {
+      "pagination": {
+        "previous": "Ogled prejšnjega diapozitiva",
+        "next": "Ogled naslednjega diapozitiva",
+        "item": "Ogled diapozitiva {{index}}"
+      },
+      "autoplay": {
+        "pause": "Začasno ustavi diaprojekcijo",
+        "play": "Predvajaj diaprojekcijo"
+      },
+      "carousel": {
+        "track_label": "Diaprojekcija"
+      }
+    },
+    "general": {
+      "proofing_tip": "OPROSTITE, TRGOVINA, KI JO IŠČETE JE TRENUTNO ZAPRTA, <br/> PROSIMO, POSKUSITE ZNOVA POZNEJE.",
+      "all_products": "Vsiti Izdelki",
+      "collections": "Zbirke",
+      "home": "Domača stran",
+      "loading": "Nalaganje",
+      "username": "Ime",
+      "email": "e-pošta",
+      "tel_phone": "Telefonska številka"
+    },
+    "breadcrumb": {
+      "label": "Drobtinična navigacija"
+    },
+    "header": {
+      "cart": "Vaša košarica",
+      "menu": {
+        "open": "Odpri glavni navigacijski meni"
+      },
+      "search": {
+        "open": "Išči"
+      },
+      "login": "Prijava"
+    },
+    "quantity_selector": {
+      "decrease": "Zmanjšaj količino",
+      "input": "Količina",
+      "increase": "Povečaj količino"
+    },
+    "order_tracking": {
+      "other_phone": "Številka mobilnega telefona",
+      "email": "E-naslov",
+      "phone": "Mobilni telefon",
+      "other_email": "Elektronski naslov",
+      "orderId": "Številka naročila"
+    },
+    "video": {
+      "play": "Predvajaj videoposnetek"
+    },
+    "share_button_text": "Delite",
+    "copy_success_text": "Povezava je bila kopirana v odložišče",
+    "share": {
+      "modal": {
+        "close": "Zapri okno za deljenje"
+      },
+      "to_platform": "Deli na {{platform}}",
+      "more": "Več možnosti deljenja"
+    },
+    "copy_button_text": "Kopiraj",
+    "announcement_bar": {
+      "carousel": {
+        "track_label": "Vrtiljak obvestil",
+        "previous": "Ogled prejšnjega obvestila",
+        "next": "Ogled naslednjega obvestila"
+      }
+    },
+    "contact_us": {
+      "success_feedback": "Hvala, da ste nas kontaktirali. Odzvali se bomo čim prej."
+    },
+    "image": {
+      "link": "Prikaži sliko"
+    },
+    "password": {
+      "you_are_admin": "Ste lastnik trgovine?",
+      "log_in_here": "Prijavite se tukaj",
+      "use_password_enter": "Za vstop v trgovino uporabite geslo",
+      "modal": {
+        "close": "Zapri okno za geslo"
+      },
+      "entry_store": "Vstopite v trgovino"
+    },
+    "search": {
+      "search": "Vnesite tukaj in tapnite iskanje",
+      "search_hint": "Poišči “{{key}}”"
+    },
+    "before_after": {
+      "link": "Prikaži primerjavo pred in po",
+      "slider": "Povlecite za primerjavo pred in po"
+    },
+    "countdown": {
+      "days": "Dan",
+      "hours": "Ura",
+      "minutes": "Minuta",
+      "seconds": "Sekunda"
+    },
+    "address": {
+      "address": "Naslov"
+    },
+    "handle_success": "Postopek je bil uspešen",
+    "localization": {
+      "current_language": "Izberi jezik, trenutno {{language}}",
+      "current_country": "Izberi državo/regijo, trenutno {{country}}",
+      "select_language": "Izberi jezik: {{language}}",
+      "select_country": "Izberi državo/regijo: {{country}}"
+    },
+    "map": {
+      "label": "Zemljevid lokacije",
+      "open_google": "Odpri v Google Zemljevidih"
+    },
+    "select": {
+      "placeholder": "Izbrati..."
+    },
+    "text_columns_with_image": {
+      "card_group": "Kartice s sliko in besedilom"
+    }
+  },
+  "products": {
+    "product_list": {
+      "card": {
+        "product_detail_link": "Ogled podrobnosti za {{product}}"
+      },
+      "price_break_tag": "Biti sposoben izvesti količinsko oblikovanje cen",
+      "sale": "prodajati kot vroče pogače",
+      "save_byjs": "Ponudba {{priceDom}}",
+      "save_ratio": "{{price}}% popusta",
+      "quick_add": {
+        "add_to_cart": "Dodaj {{product}} v košarico",
+        "select_variant": "Izberi možnosti za {{product}}"
+      },
+      "carousel": {
+        "previous_group": "Prejšnji izdelki",
+        "next_group": "Naslednji izdelki",
+        "track_label": "Seznam izdelkov"
+      },
+      "filters_selected": "{{count}} je bilo izbranih",
+      "quick_shop": "Hitra trgovina",
+      "add_to_cart": "DODAJ V KOŠARICO",
+      "select_product_all_options": "Izbrana različica izdelka je nepopolna ali ni na voljo. Prosimo, izberite znova",
+      "no_product": "V kategoriji ni izdelkov",
+      "products": "izdelki"
+    },
+    "product_details": {
+      "inventory_low_stock_show_count": "Nizko stanje zalog: preostalo {{ quantity }}",
+      "inventory_low_stock": "Nizko stanje zalog",
+      "inventory_in_stock_show_count": "Zaloga: preostalo {{ quantity }}",
+      "inventory_in_stock": "Točkovno blago",
+      "inventory_out_of_stock_continue_selling": "Točkovno blago",
+      "inventory_out_of_stock": "Ni na zalogi",
+      "taxes_included": "Davki in dajatve so vključeni",
+      "shipping_policy": "Izračun <a href=\"{{ link }}\"> stroškov prevoza </a> na blagajni",
+      "amount": "Količina",
+      "each_price": "{{price}}/kos",
+      "moq_increment": "Večkratnik {{num}}",
+      "moq_minimum": "Najmanjši nakup {{num}}",
+      "moq_maximum": "Največji nakup {{num}}",
+      "price_break_title": "Določanje cen po količini",
+      "price_breaks_view_more": "Pokaži več",
+      "price_breaks_view_less": "Skrij",
+      "default_placeholder": "Prosim izberite {{attrName}}",
+      "expander_view_more": "Pokaži več",
+      "expander_view_less": "Skrij",
+      "media": {
+        "item": "Ogled medija {{index}}",
+        "preview": {
+          "track_label": "Seznam predogledov medijev izdelka",
+          "close": "Zapri galerijo medijev"
+        },
+        "previous": "Ogled prejšnjega medija",
+        "next": "Ogled naslednjega medija"
+      },
+      "message": "Vaše sporočilo",
+      "view_details": "Ogled podrobnosti",
+      "enter_email_address": "Vnesite vaš elektronski naslov"
+    },
+    "general": {
+      "variant_property_color": "Barva",
+      "suffix": {
+        "unavailable": "Nakup ni mogoč"
+      },
+      "sold_out": "Razprodano",
+      "unavailable": "Blago ne obstaja",
+      "from_price_html": "Od {{price}}",
+      "no_product_data_found": "Ni najdenih podatkov o izdelku. Poskusite znova pozneje"
+    },
+    "giftcard": {
+      "seoTitle": "Vaše stanje darilne kartice {{ shop }} je {{ value }}!",
+      "title": "Vaša darilna kartica",
+      "invalid_tip": "Vaša darilna kartica je neveljavna, prosimo, kupite drugo",
+      "receive_tip": "Prosimo, prejmite vašo darilno kartico",
+      "balance": "Stanje",
+      "expired_date": "Datum poteka veljavnosti",
+      "receive_at": "Prenehanje veljavnosti",
+      "permanent": "Trajno",
+      "buy_giftcard": "Kupite darilno kartico",
+      "use_giftcard": "Uporabite darilno kartico",
+      "use_giftcard_tip": "Na blagajni lahko vnesete številko darilne kartice za odbitek"
+    },
+    "filters": {
+      "price": {
+        "label": "Cena"
+      },
+      "more_than": "več kot",
+      "less_than": "manj kot",
+      "filter_button": "Zaslon",
+      "clear": "Jasen",
+      "confirm": "potrditi",
+      "sort_button": "Razvrščanje"
+    },
+    "product_search": {
+      "search": "Iskanje",
+      "search_no_results": "Vaše iskanje po\"{{keyword}}\" ni prineslo rezultatov",
+      "ount_results": "{{count}} Rezultatov"
+    }
+  },
+  "onboarding": {
+    "product_title": "Primer naslova izdelka"
+  },
+  "footer": {
+    "social_media": {
+      "link": "Obiščite {{shop}} na {{platform}}"
+    }
+  },
+  "blog": {
+    "blog_list": {
+      "readmore": "Preberi več"
+    },
+    "general": {
+      "back": "Nazaj na blog"
+    },
+    "comment": {
+      "single_count": "{{count}}komentar",
+      "title": "{{comment_length}} komentarjev",
+      "comment_audit_tip": "Vaš komentar je bil poslan in ga je treba pregledati.",
+      "success": "Uspešno poslano",
+      "post_comment": "Pošlji komentar",
+      "moderated_tip": "Prosimo, upoštevajte, da morajo biti komentarji odobreni, preden so objavljeni"
+    }
+  },
+  "cart": {
+    "cart_bubble": {
+      "view_cart_with_count": "Košarica, število izdelkov: {{count}}",
+      "view_cart": "Ogled košarice"
+    },
+    "cart_drawer": {
+      "close": "Zapri košarico"
+    },
+    "cart_notification": {
+      "close": "Zapri obvestilo košarice"
+    },
+    "cart": {
+      "added_to_cart": "Dodano v košarico",
+      "cart_subtotal": "Vmesni seštevek košarice",
+      "cart_view": "Oglejte si košarico"
+    },
+    "cart_quantity_error": "V nakupovalno košarico lahko dodate samo {{quantity}} blago.",
+    "item": {
+      "click_to_view": "Kliknite za ogled",
+      "empty_cart": "Vaša košarica je trenutno prazna.",
+      "selling_plan": {
+        "name": "Informacije o naročnini",
+        "discount": "Popust na naročnino"
+      },
+      "remove": "Odstrani ta izdelek iz košarice"
+    },
+    "payment": {
+      "subtotal_price": "Vmesni seštevek",
+      "total_sum": "Skupaj"
+    },
+    "checkout_proceeding": {
+      "subtotal": "Vmesni seštevek",
+      "checkout": "NA BLAGAJNO",
+      "continue_shopping": "NADALJUJTE Z NAKUPOVANJEM"
+    },
+    "error": {
+      "coupon_code_expired": "Koda za popust je potekla"
+    },
+    "next_step": {
+      "taxes_included_and_shipping_policy": "Davek je vključen. <a href=\"{{link}}\">Poštnina</a> se izračuna na blagajni",
+      "taxes_included_and_shipping_at_checkout": "Davki in dajatve so vključeni, strošek prevoza se izračuna na blagajni",
+      "taxes_not_included_and_shipping_policy_at_checkout": "Davki in <a href=\"{{ link }}\">stroški dostave</a> bodo izračunani ob zaključku nakupa",
+      "calculated_taxes_fees": "Davki in dostava se izračunajo ob nakupu"
+    }
+  },
+  "filters": {
+    "max_price": "Najvišja cena je {{ price }}",
+    "reset": "Ponastavi",
+    "clear_all_filter": "Izbriši vse",
+    "product_count": "{{product_count}} del izdelkov",
+    "price": {
+      "label": "Cena"
+    }
+  },
+  "pagination": {
+    "page": {
+      "label": "Oštevilčevanje strani",
+      "previous": "Prejšnja stran",
+      "next": "Naslednja stran"
+    },
+    "offset_info": "{{current_offset}} ~ {{last_current_offset}} od {{total}} predmetov"
+  },
+  "unvisiable": {
+    "customer": {
+      "error_message_1": "Prijavite se na e-pošto za prejemanje posodobitev, dostop do ekskluzivnih ponudb in še več.",
+      "error_message_1001": "Napaka v geslu",
+      "error_message_1002": "Uporabnik ne obstaja",
+      "error_message_1003": "Vaš račun je onemogočen zaradi nepravilnosti; za preklic prepovedi se obrnite na trgovca",
+      "error_message_1004": "Pogosta uporaba. Prosimo, poskusite znova pozneje",
+      "error_message_1005": "Koda je potekla",
+      "error_message_1006": "Napaka v kodi",
+      "error_message_1007": "Pogosta uporaba potrditvene kode. Prosimo, ponovno pridobite potrditveno kodo",
+      "error_message_1008": "Prijava brez nastavitve kanalov tretjih oseb",
+      "error_message_1009": "Neuspešen klic vmesnika tretje osebe",
+      "error_message_1010": "Neuspešno pošiljanje",
+      "error_message_1011": "Račun ni aktiviran, da izpolnite geslo in druge podatke.",
+      "error_message_1012": "Izjeme pri storitvah",
+      "error_message_1013": "Izjeme pri storitvah",
+      "error_message_1014": "Neuspešno preverjanje potrditvene kode",
+      "error_message_1015": "Prosimo, potrdite dinamično potrditveno kodo",
+      "error_message_1016": "Izjeme pri storitvah",
+      "error_message_1017": "Obstaja tveganje za številko računa",
+      "error_message_1018": "Poštni predal je bil povezan",
+      "error_message_1020": "Časovna omejitev prijave",
+      "error_message_1021": "Časovna omejitev prijave",
+      "error_message_1022": "Številka računa je bila povezana",
+      "error_message_1023": "Izjeme pri storitvah",
+      "error_message_1024": "Izjeme pri storitvah",
+      "error_message_1035": "Pošljite potrditveno kodo",
+      "error_message_2": "Izjeme pri storitvah",
+      "error_message_2001": "Mobilni telefon je registriran",
+      "error_message_2002": "Elektronski naslov je registriran",
+      "error_message_2003": "Ne poskušajte tako pogosto",
+      "error_message_2004": "Koda je potekla",
+      "error_message_2005": "Napaka v kodi",
+      "error_message_2006": "Število poskusov preverjanja preseženo, pridobite drugo kodo",
+      "error_message_2007": "Izjema storitve, poskusite znova pozneje",
+      "error_message_2014": "Račun v nevarnosti",
+      "error_message_2016": "Račun v nevarnosti",
+      "error_message_2020": "Sistem je zaseden, poskusite znova pozneje",
+      "error_message_3": "Bivanje je predolgo, prosimo, osvežite stran.",
+      "error_message_3001": "Izjema storitve, poskusite znova pozneje",
+      "error_message_3002": "Uporabniki, ki niso vezani na mobilne telefone/poštne predale, poskušajo spremeniti svoja gesla",
+      "error_message_3003": "Ne poskušajte tako pogosto",
+      "error_message_3004": "Koda je potekla",
+      "error_message_3005": "Napaka v kodi",
+      "error_message_3006": "Število poskusov preverjanja preseženo, pridobite drugo kodo",
+      "error_message_3007": "Mobilni telefon ne obstaja",
+      "error_message_3008": "Elektronski naslov ne obstaja",
+      "error_message_3009": "Mobilni telefon je vezan na druge račune",
+      "error_message_3010": "Elektronski nalsov je vezan na druge račune",
+      "error_message_3014": "Upodabljanje predloge za besedilna sporočila/šablone za e-pošto ni uspelo",
+      "error_message_3015": "Račun je aktiviran",
+      "error_message_3021": "Sistem je zaseden, poskusite znova pozneje",
+      "error_message_3022": "Povezava je potekla",
+      "error_message_3023": "Povezava ima napačno obliko",
+      "error_message_3024": "Povezava je napačna",
+      "error_message_3026": "Napaka v formatu računa",
+      "error_message_3027": "Geslo ne sme biti enako kot prej。",
+      "error_message_3029": "Zaenkrat ne podpiramo aktivacije številke mobilnega telefona",
+      "error_message_4": "Izjeme pri storitvah",
+      "error_message_5": "Izjeme pri storitvah",
+      "error_message_6": "Izjeme pri storitvah",
+      "error_message_7": "Geslo mora vsebovati 5-40 znakov, sestavljenih iz številk, velikih in malih črk"
+    }
+  },
+  "order": {
+    "order_status": {
+      "sequence": "Št.{{id}}",
+      "canceled": "Odpovedano",
+      "contact_us": "Pišite nam",
+      "help_tips": "Potrebujete pomoč? Obrnite se na nas: {{email}}"
+    },
+    "order_details": {
+      "time": "Naročeno pri:",
+      "products": {
+        "quantity": "Količina"
+      },
+      "adjust": "Zaokroževanje",
+      "remark": "Opomba o naročilu"
+    },
+    "shipping": {
+      "information": "Informacije"
+    },
+    "order_list": {
+      "item_amount": "izdelki ({{item}})",
+      "total_amount": "{{transPackages}} artiklov skupajl",
+      "no_record": "Trenutno ni zapisa o naročilu, pojdite po nakupih"
+    },
+    "fulfillment": {
+      "createTime": "Čas dostave:{{time}}"
+    },
+    "payment": {
+      "payment": "Plačilo",
+      "payment_status": "Status plačila",
+      "billing_address": "Naslov za izdajo računa"
+    }
+  },
+  "transaction": {
+    "general": {
+      "shipping_fee": "Dostava",
+      "free_charge": "Brezplačna dostava",
+      "order_tip": "Napitnina",
+      "order_tax": "davek",
+      "trade_coupon_discount": "Popust"
+    },
+    "payment": {
+      "total": "Skupaj",
+      "continue_shopping": "Nadaljuj z nakupovanjem",
+      "saved": "shranjeno"
+    },
+    "order": {
+      "rebuy": "Ponovno ga kupite"
+    },
+    "discount": {
+      "coupon_code": "Koda kupona"
+    }
+  },
+  "trade": {
+    "reduction_code": {
+      "giftcard": "Darilne kartice"
+    }
+  },
+  "infinite_scroll": {
+    "button_desc": "{{last_current_offset}} od {{total}} predmetov",
+    "load_more": "Naloži več",
+    "load_more_items": "Nalaganje {{current_offset}} ~ {{last_current_offset}} iz {{total}} predmetov"
+  },
+  "search": {
+    "count_results": "{{count}} Rezultatov",
+    "product_list": {
+      "title": "izdelki"
+    }
+  },
+  "sales": {
+    "general": {
+      "apply_common": "Uporabi"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "sv-collections-redirect": {
+      "type": "sv-collections-redirect",
+      "settings": {
+        "redirect_url": "/collections/all"
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    }
+  },
+  "order": [
+    "sv-collections-redirect"
+  ]
+}

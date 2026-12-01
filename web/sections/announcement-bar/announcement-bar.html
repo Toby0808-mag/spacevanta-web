@@ -1,0 +1,291 @@
+{{#component "stylesheet" src="./announcement-bar.css" | asset_url() /}}
+
+{{#if section.settings.sticky_mode != "none"}}
+  {{#component "script" src="./announcement-bar-sticky.js" | asset_url() /}}
+{{/if}}
+
+{{#if section.settings.display_mode != "tiled"}}
+  {{#component "stylesheet" src="components/carousel/index.css" | asset_url() /}}
+  {{#component "script" src="components/carousel/index.js" | asset_url() /}}
+  {{#component "script" src="./announcement-bar-carousel.js" | asset_url() /}}
+{{/if}}
+
+
+{{#if section.settings.sticky_mode != "none"}}
+  <theme-announcement-bar-sticky data-sticky-mode="{{section.settings.sticky_mode}}">
+{{/if}}
+
+{{#if section.settings.display_mode == "tiled"}}
+  
+  <div
+    class="announcement-bar__group announcement-bar__group-{{section.settings.display_mode}}"
+    role="complementary"
+    aria-label="{{ `general.announcement_bar.carousel.track_label` | t() }}"
+  >
+    {{#blocks}}
+      {{#block section_settings=section.settings /}}
+    {{/blocks}}
+  </div>
+{{#else/}}
+  <theme-announcement-bar-carousel
+    class="{{#if section.settings.display_mode == "vertical"}}announcement-bar__carousel-vertical{{/if}}"
+    role="complementary"
+    aria-label="{{ `general.announcement_bar.carousel.track_label` | t() }}"
+  >
+    
+    {{#if section.settings.display_mode == "vertical"}}
+      <div class="announcement-bar__carousel-wrapper announcement-bar__carousel-vertical-fake" aria-hidden="true" inert>
+        <div class="carousel__track announcement-bar__group announcement-bar__group-horizontal">
+          {{#blocks}}
+            {{#block section_settings=section.settings /}}
+          {{/blocks}}
+        </div>
+      </div>
+    {{/if}}
+
+    {{#var is_autoplay = true /}}
+
+    {{#if section.settings.display_mode == "manual"}}
+      {{#set is_autoplay = false /}}
+    {{/if}}
+
+    {{#var direction = "horizontal" /}}
+
+    {{#if section.settings.display_mode == "vertical"}}
+      {{#set direction = "vertical" /}}
+    {{/if}}
+
+    <theme-carousel
+      data-direction="{{direction}}"
+      data-loop="true"
+      data-autoplay="{{is_autoplay}}"
+      data-autoplay-speed="{{section.settings.interval}}"
+      role="group"
+      aria-roledescription="carousel"
+      aria-label="{{ `general.announcement_bar.carousel.track_label` | t() }}"
+    >
+      <div class="announcement-bar__carousel-wrapper">
+
+        <div
+          class="carousel__track announcement-bar__group announcement-bar__group-{{section.settings.display_mode}}"
+          aria-live="{{#if is_autoplay }}off{{#else/}}polite{{/if}}"
+          {{#if section.settings.display_mode == "manual" && section.blocks_size > 1}}tabindex="0"{{/if}}
+        >
+          {{#blocks}}
+            {{#block section_settings=section.settings /}}
+          {{/blocks}}
+        </div>
+
+        {{#if section.settings.display_mode == "manual" && section.blocks_size > 1}}
+        <div class="page-width announcement-bar__button-wrapper">
+          <button class="announcement-bar__button" name="previous" type="button" aria-label="{{ `general.announcement_bar.carousel.previous` | t() }}">
+            {{#component "icons/arrow-thin" /}}
+          </button>
+          <button class="announcement-bar__button" name="next" type="button" aria-label="{{ `general.announcement_bar.carousel.next` | t() }}">
+            {{#component "icons/arrow-thin" /}}
+          </button>
+        </div>
+        {{/if}}
+
+        {{#if section.settings.show_pause_button && (section.settings.display_mode == "horizontal" || section.settings.display_mode == "vertical") && section.blocks_size > 1 }}
+          <button
+            class="announcement-bar__autoplay"
+            name="autoplay"
+            type="button"
+            aria-label="{{ `general.slideshow.autoplay.pause` | t() }}"
+            data-play-label="{{ `general.slideshow.autoplay.play` | t() }}"
+            data-pause-label="{{ `general.slideshow.autoplay.pause` | t() }}"
+            data-state="playing"
+          >
+            <span class="announcement-bar__autoplay-icon" aria-hidden="true">
+              {{#component "carousel-autoplay/glyph" /}}
+            </span>
+          </button>
+        {{/if}}
+
+      </div>
+    </theme-carousel>
+  </theme-announcement-bar-carousel>
+
+{{/if}}
+
+{{#if section.settings.sticky_mode != "none"}}
+  </theme-announcement-bar-sticky>
+{{/if}}
+
+
+{{#schema}}
+{
+  "name": "t:sections.announcement_bar.name",
+  "icon": "announcementBar",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "id": "sticky_mode",
+      "type": "select",
+      "label": "t:sections.announcement_bar.settings.sticky_mode.label",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.announcement_bar.settings.sticky_mode.options_0.label"
+        },
+        {
+          "value": "always",
+          "label": "t:sections.announcement_bar.settings.sticky_mode.options_1.label"
+        },
+        {
+          "value": "desktop",
+          "label": "t:sections.announcement_bar.settings.sticky_mode.options_2.label"
+        },
+        {
+          "value": "mobile",
+          "label": "t:sections.announcement_bar.settings.sticky_mode.options_3.label"
+        }
+      ]
+    },
+    {
+      "id": "display_mode",
+      "type": "select",
+      "label": "t:sections.announcement_bar.settings.display_mode.label",
+      "default": "manual",
+      "options": [
+        {
+          "value": "tiled",
+          "label": "t:sections.announcement_bar.settings.display_mode.options_0.label"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.announcement_bar.settings.display_mode.options_1.label"
+        },
+        {
+          "value": "horizontal",
+          "label": "t:sections.announcement_bar.settings.display_mode.options_2.label"
+        },
+        {
+          "value": "vertical",
+          "label": "t:sections.announcement_bar.settings.display_mode.options_3.label"
+        },
+        {
+          "value": "manual",
+          "label": "t:sections.announcement_bar.settings.display_mode.options_4.label"
+        }
+      ]
+    },
+    {
+      "id": "show_pause_button",
+      "type": "switch",
+      "label": "t:sections.announcement_bar.settings.show_pause_button.label",
+      "default": false,
+      "info": "t:sections.announcement_bar.settings.show_pause_button.info"
+    },
+    {
+      "id": "announcement_text_typography",
+      "type": "select",
+      "label": "t:sections.announcement_bar.settings.announcement_text_typography.label",
+      "default": "body4",
+      "options": [
+        {
+          "value": "typography-default",
+          "label": "t:sections.announcement_bar.settings.announcement_text_typography.options_0.label"
+        },
+        {
+          "value": "title0",
+          "label": "t:sections.announcement_bar.settings.announcement_text_typography.options_1.label"
+        },
+        {
+          "value": "title1",
+          "label": "t:sections.announcement_bar.settings.announcement_text_typography.options_2.label"
+        },
+        {
+          "value": "title2",
+          "label": "t:sections.announcement_bar.settings.announcement_text_typography.options_3.label"
+        },
+        {
+          "value": "title3",
+          "label": "t:sections.announcement_bar.settings.announcement_text_typography.options_4.label"
+        },
+        {
+          "value": "title4",
+          "label": "t:sections.announcement_bar.settings.announcement_text_typography.options_5.label"
+        },
+        {
+          "value": "title5",
+          "label": "t:sections.announcement_bar.settings.announcement_text_typography.options_6.label"
+        },
+        {
+          "value": "title6",
+          "label": "t:sections.announcement_bar.settings.announcement_text_typography.options_7.label"
+        },
+        {
+          "value": "body0",
+          "label": "t:sections.announcement_bar.settings.announcement_text_typography.options_8.label"
+        },
+        {
+          "value": "body1",
+          "label": "t:sections.announcement_bar.settings.announcement_text_typography.options_9.label"
+        },
+        {
+          "value": "body2",
+          "label": "t:sections.announcement_bar.settings.announcement_text_typography.options_10.label"
+        },
+        {
+          "value": "body3",
+          "label": "t:sections.announcement_bar.settings.announcement_text_typography.options_11.label"
+        },
+        {
+          "value": "body4",
+          "label": "t:sections.announcement_bar.settings.announcement_text_typography.options_12.label"
+        },
+        {
+          "value": "body5",
+          "label": "t:sections.announcement_bar.settings.announcement_text_typography.options_13.label"
+        },
+        {
+          "value": "body6",
+          "label": "t:sections.announcement_bar.settings.announcement_text_typography.options_14.label"
+        }
+      ]
+    },
+    {
+      "id": "interval",
+      "type": "range",
+      "max": 10,
+      "min": 3,
+      "step": 1,
+      "label": "t:sections.announcement_bar.settings.interval.label",
+      "unit": "s",
+      "default": 5
+    },
+    {
+      "type": "group_header",
+      "label": "t:sections.announcement_bar.settings.group_header_0.label",
+      "info": "t:sections.announcement_bar.settings.group_header_0.info"
+    },
+    {
+      "type": "switch",
+      "id": "show_social_media",
+      "label": "t:sections.announcement_bar.settings.show_social_media.label",
+      "default": true
+    },
+    {
+      "type": "style.spacing",
+      "id": "spacing",
+      "label": "t:sections.announcement_bar.settings.spacing.label",
+      "default": {
+        "padding-top": "10px",
+        "padding-bottom": "10px",
+        "@media (--mobile)": {
+          "padding-top": "6px",
+          "padding-bottom": "6px"
+        }
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "type": "$item"
+    }
+  ]
+}
+{{/schema}}

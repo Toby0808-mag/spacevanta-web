@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "sv-global-cart": {
+      "type": "sv-global-cart",
+      "settings": {
+        "show_companion_row": true
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    }
+  },
+  "order": [
+    "sv-global-cart"
+  ]
+}
