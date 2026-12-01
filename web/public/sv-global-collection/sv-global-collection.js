@@ -32,7 +32,9 @@
           if (kv.length < 2) continue;
           var key = decodeURIComponent(kv[0].trim());
           var val = decodeURIComponent(kv.slice(1).join('=').trim()).toLowerCase();
-          if ((key === 'sv_season' || key === 'sv_motion' || key === 'sv_agent' || key === 'sv_3d' || key === 'sv_kv' || key === 'sv_debug') && (val === 'on' || val === 'off')) {
+          if (key === 'sv_mock' && (val === '1' || val === 'on' || val === 'off')) {
+            out[key] = val;
+          } else if ((key === 'sv_season' || key === 'sv_motion' || key === 'sv_agent' || key === 'sv_3d' || key === 'sv_kv' || key === 'sv_debug') && (val === 'on' || val === 'off')) {
             out[key] = val;
           }
         }
@@ -50,7 +52,8 @@
       sv_agent: 'data-sv-agent',
       sv_3d: 'data-sv-3d',
       sv_kv: 'data-sv-kv',
-      sv_debug: 'data-sv-debug'
+      sv_debug: 'data-sv-debug',
+      sv_mock: 'data-sv-mock'
     };
     for (var k in map) {
       if (gates[k]) {
@@ -340,6 +343,7 @@
       setState('col_card_add_inflight');
       try { global.dispatchEvent(new CustomEvent('sv.col.add_intent', { detail: { blocked: false, skuId: skuId } })); } catch (_e2) {}
 
+      var hasUnifiedCartToast = Boolean(global.SVCart && typeof global.SVCart.setShippingProgress === 'function');
       if (global.SVCart && typeof global.SVCart.add === 'function') {
         global.SVCart.add({
           skuId: skuId,
@@ -349,7 +353,9 @@
           qty: 1
         });
       }
-      toastMsg('Added 1 to Bag.');
+      if (!hasUnifiedCartToast) {
+        toastMsg('Added 1 to Bag.');
+      }
       setState('col_idle');
     });
 

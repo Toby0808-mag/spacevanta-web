@@ -216,9 +216,9 @@ html:not([data-sv-season="off"]) .sv-col-card[data-sv-season-card="pc2"] {
   position: absolute;
   top: 10px;
   left: 10px;
-  padding: 2px 8px;
+  padding: 2px 10px;
   border: 1px solid var(--sv-accent, var(--sv-seam, var(--svd-seam)));
-  border-radius: var(--sv-col-radius);
+  border-radius: 999px;
   background-color: var(--sv-paper, var(--svd-paper));
   color: var(--sv-ink, var(--svd-ink));
   font-size: 0.6875rem;

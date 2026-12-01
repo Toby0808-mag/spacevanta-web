@@ -1,12 +1,13 @@
 {{#var sv_col_css = "sv-global-collection/sv-global-collection.css" | asset_url() /}}
 {{#stylesheet sv_col_css unique_key=sv_col_css preload=true rel="stylesheet" /}}
+{{#var paginate = collection | get_product_pagination(16) /}}
 
 <section
   id="sv-global-collection"
   class="sv-col-page"
   data-sv-module="global-collection"
   data-sv-l5="L5@v01"
-  data-sv-state="col_idle"
+  data-sv-state="{{#if paginate.list}}col_idle{{#else /}}col_empty_filtered{{/if}}"
   data-sv-v-grid="{{ section.settings.desktop_columns | default("4") }}"
   data-sv-col-handle="{{#if collection.handle}}{{collection.handle}}{{#else /}}{{ section.settings.default_handle | default("all") }}{{/if}}"
   data-sv-col-food="{{#if collection.handle == "breakfast-drinks" || collection.handle == "snacks-treats"}}true{{#else /}}false{{/if}}"
@@ -22,7 +23,7 @@
       </nav>
       <h1 class="sv-col-title">{{#if collection.title}}{{collection.title}}{{#else /}}{{ section.settings.fallback_title | default("All Products") }}{{/if}}</h1>
       <p class="sv-col-intro">
-        {{#if collection.description}}{{collection.description}}{{#else /}}{{ section.settings.fallback_intro | default("Calibrated pantry and home objects selected by Space Vanta for daily precision.") }}{{/if}}
+        {{#if collection.description}}{{collection.description}}{{#else /}}Calibrated pantry and home objects selected by <span translate="no" class="notranslate">Space Vanta</span> for daily precision.{{/if}}
       </p>
     </header>
 
@@ -55,7 +56,7 @@
       </nav>
 
       <div class="sv-col-controls">
-        <span class="sv-col-count" data-sv-col-count>{{#if collection.products_count}}{{collection.products_count}}{{#else /}}4{{/if}} items</span>
+        <span class="sv-col-count" data-sv-col-count>{{#if collection.products_count}}{{collection.products_count}}{{#else /}}0{{/if}} items</span>
         <label class="sv-col-toggle">
           <input type="checkbox" data-sv-col-instock>
           <span>In Stock Only</span>
@@ -70,9 +71,9 @@
     </div>
 
     <div class="sv-col-grid-wrap" id="sv-col-grid">
-      <div class="sv-col-grid" data-sv-col-grid>
-        {{#if collection.products}}
-          {{#for product in collection.products}}
+      <div class="sv-col-grid" data-sv-col-grid {{#if paginate.list}}{{#else /}}hidden{{/if}}>
+        {{#if paginate.list}}
+          {{#for product in paginate.list}}
             <article
               class="sv-col-card"
               data-sv-col-card
@@ -81,22 +82,26 @@
               data-sv-title="{{product.title}}"
               data-sv-vendor="{{product.vendor}}"
               data-sv-url="{{product.url}}"
-              data-sv-price-label="{{product.price}}"
+              data-sv-price-label="{{ product.price | money() }}"
               data-sv-price-num="{{product.price}}"
               data-sv-in-stock="{{#if product.available}}true{{#else /}}false{{/if}}"
               data-sv-multi="{{#if product.variants.size > 1}}true{{#else /}}false{{/if}}"
               data-sv-is-food="{{#if collection.handle == "breakfast-drinks" || collection.handle == "snacks-treats"}}true{{#else /}}false{{/if}}"
               data-sv-season-eligible="{{#if collection.handle == "home-essentials"}}true{{#else /}}false{{/if}}"
+              data-sv-order-feat="{{forloop.index}}"
+              data-sv-order-new="{{forloop.index}}"
             >
               <a class="sv-col-card__media" href="{{product.url}}">
                 <span>4:5</span>
-                <span class="sv-col-card__season-tag" data-sv-col-season-tag hidden>{{ section.settings.season_tag | default("Seasonal") }}</span>
+                {{#if collection.handle == "home-essentials"}}
+                  <span class="sv-col-card__season-tag" data-sv-col-season-tag hidden>{{ section.settings.season_tag | default("Seasonal") }}</span>
+                {{/if}}
               </a>
               <div class="sv-col-card__body">
                 <h2 class="sv-col-card__title"><a href="{{product.url}}">{{product.title}}</a></h2>
                 <p class="sv-col-card__maker">Maker: {{product.vendor}}</p>
                 <div class="sv-col-card__foot">
-                  <span class="sv-col-card__price" data-sv-col-price-row>{{product.price}}</span>
+                  <span class="sv-col-card__price" data-sv-col-price-row>{{ product.price | money() }}</span>
                   <button
                     type="button"
                     class="sv-act sv-col-card__add"
@@ -108,62 +113,20 @@
               </div>
             </article>
           {{/for}}
-        {{#else /}}
-          <article class="sv-col-card" data-sv-col-card data-sv-sku="col-01" data-sv-variant-id="1001" data-sv-title="Calibrated Pour-Over Kettle" data-sv-vendor="Kuroda Precision Works" data-sv-url="#tbd" data-sv-price-label="HK$880.00" data-sv-price-num="880" data-sv-in-stock="true" data-sv-multi="false" data-sv-is-food="false" data-sv-season-eligible="true" data-sv-order-feat="1" data-sv-order-new="4">
-            <a class="sv-col-card__media" href="#tbd"><span>4:5</span><span class="sv-col-card__season-tag" data-sv-col-season-tag hidden>Seasonal</span></a>
-            <div class="sv-col-card__body">
-              <h2 class="sv-col-card__title"><a href="#tbd">Calibrated Pour-Over Kettle</a></h2>
-              <p class="sv-col-card__maker">Maker: Kuroda Precision Works</p>
-              <div class="sv-col-card__foot">
-                <span class="sv-col-card__price" data-sv-col-price-row>HK$880.00</span>
-                <button type="button" class="sv-act sv-col-card__add" data-sv-col-add aria-label="Add Calibrated Pour-Over Kettle to bag">+</button>
-              </div>
-            </div>
-          </article>
-          <article class="sv-col-card" data-sv-col-card data-sv-sku="col-02" data-sv-variant-id="1002" data-sv-title="Single-Origin Matcha Tin" data-sv-vendor="Uji Roasting House" data-sv-url="#tbd" data-sv-price-label="HK$240.00" data-sv-price-num="240" data-sv-in-stock="true" data-sv-multi="true" data-sv-variants='[{"id":"1002a","title":"30g Tin"},{"id":"1002b","title":"60g Tin"}]' data-sv-is-food="true" data-sv-season-eligible="true" data-sv-order-feat="2" data-sv-order-new="3">
-            <a class="sv-col-card__media" href="#tbd"><span>4:5</span><span class="sv-col-card__season-tag" data-sv-col-season-tag hidden>Seasonal</span></a>
-            <div class="sv-col-card__body">
-              <h2 class="sv-col-card__title"><a href="#tbd">Single-Origin Matcha Tin</a></h2>
-              <p class="sv-col-card__maker">Maker: Uji Roasting House</p>
-              <div class="sv-col-card__foot">
-                <span class="sv-col-card__price" data-sv-col-price-row>HK$240.00</span>
-                <button type="button" class="sv-act sv-col-card__add" data-sv-col-add aria-label="Select option for Single-Origin Matcha Tin">+</button>
-              </div>
-            </div>
-          </article>
-          <article class="sv-col-card" data-sv-col-card data-sv-sku="col-03" data-sv-variant-id="1003" data-sv-title="Anodized Desk Tray" data-sv-vendor="Hasegawa Studio" data-sv-url="#tbd" data-sv-price-label="HK$620.00" data-sv-price-num="620" data-sv-in-stock="true" data-sv-multi="false" data-sv-is-food="false" data-sv-season-eligible="true" data-sv-order-feat="3" data-sv-order-new="2">
-            <a class="sv-col-card__media" href="#tbd"><span>4:5</span><span class="sv-col-card__season-tag" data-sv-col-season-tag hidden>Seasonal</span></a>
-            <div class="sv-col-card__body">
-              <h2 class="sv-col-card__title"><a href="#tbd">Anodized Desk Tray</a></h2>
-              <p class="sv-col-card__maker">Maker: Hasegawa Studio</p>
-              <div class="sv-col-card__foot">
-                <span class="sv-col-card__price" data-sv-col-price-row>HK$620.00</span>
-                <button type="button" class="sv-act sv-col-card__add" data-sv-col-add aria-label="Add Anodized Desk Tray to bag">+</button>
-              </div>
-            </div>
-          </article>
-          <article class="sv-col-card" data-sv-col-card data-sv-sku="col-04" data-sv-variant-id="1004" data-sv-title="Roasted Sesame Crisps" data-sv-vendor="Kyoto Confectionery" data-sv-url="#tbd" data-sv-price-label="HK$160.00" data-sv-price-num="160" data-sv-in-stock="false" data-sv-multi="false" data-sv-is-food="true" data-sv-season-eligible="false" data-sv-order-feat="4" data-sv-order-new="1">
-            <a class="sv-col-card__media" href="#tbd"><span>4:5</span></a>
-            <div class="sv-col-card__body">
-              <h2 class="sv-col-card__title"><a href="#tbd">Roasted Sesame Crisps</a></h2>
-              <p class="sv-col-card__maker">Maker: Kyoto Confectionery</p>
-              <div class="sv-col-card__foot">
-                <span class="sv-col-card__price" data-sv-col-price-row>HK$160.00</span>
-                <button type="button" class="sv-act sv-col-card__add" data-sv-col-add aria-disabled="true" aria-label="Roasted Sesame Crisps unavailable">+</button>
-              </div>
-            </div>
-          </article>
         {{/if}}
       </div>
 
-      <div class="sv-col-empty" data-sv-col-empty hidden>
+      <div class="sv-col-empty" data-sv-col-empty {{#if paginate.list}}hidden{{/if}}>
         <p class="sv-col-title" style="font-size:1.125rem;">No matching objects in this view.</p>
+        <p class="sv-col-intro" style="text-align:center;">
+          Try clearing filters or switch to another top-level shelf.
+        </p>
         <button type="button" class="sv-act sv-act--a2 sv-col-a2-btn" data-sv-col-reset>Reset Filters</button>
       </div>
     </div>
 
-    <nav class="sv-col-pagination" id="sv-col-pagination" data-sv-col-pagination aria-label="Pagination">
-      {{#if paginate.parts}}
+    {{#if paginate.parts}}
+      <nav class="sv-col-pagination" id="sv-col-pagination" data-sv-col-pagination aria-label="Pagination">
         {{#for part in paginate.parts}}
           {{#if part.is_link}}
             <a class="sv-col-page-link" href="{{part.url}}">{{part.title}}</a>
@@ -171,11 +134,8 @@
             <a class="sv-col-page-link" href="?page={{part.title}}" aria-current="page">{{part.title}}</a>
           {{/if}}
         {{/for}}
-      {{#else /}}
-        <a class="sv-col-page-link" href="?page=1" aria-current="page">1</a>
-        <a class="sv-col-page-link" href="?page=2">2</a>
-      {{/if}}
-    </nav>
+      </nav>
+    {{/if}}
 
     {{#if section.settings.show_biz_strip}}
       <aside class="sv-col-biz-strip" id="sv-col-biz-strip" aria-label="Modular programs">
