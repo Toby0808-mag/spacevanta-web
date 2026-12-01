@@ -21,7 +21,8 @@ var SKU_PRESETS = {
     enableGrazing: true,
     desktopCam: { pos: [0.105, 0.122, 0.405], target: [0.004, 0.088, 0.0], fov: 32 },
     mobileCam: { pos: [0.118, 0.138, 0.465], target: [0.004, 0.088, 0.0], fov: 36 },
-    posterAlt: 'SpaceVanta Oil Paintings Coffee Tumbler 3D product preview'
+    capacitySpec: '450ml · SUS316 Vacuum Insulated · 6h Hot / 12h Cold',
+    posterAlt: 'MISSWISS SpaceVanta Oil Paintings Coffee Tumbler 3D product preview'
   },
   sku_handmade_filled_choco: {
     isFoodSku: true,
@@ -30,12 +31,15 @@ var SKU_PRESETS = {
     mobileCam: { pos: [0.115, 0.345, 0.395], target: [-0.024, 0.014, 0.005], fov: 38 },
     posterAlt: 'SpaceVanta Handmade Filled Chocolate 16-piece gift box preview'
   },
+  // DEPRECATED_PENDING_SKU_SWAP (NF-SP-03): preserved only as stub until replacement SKU is approved
   sku_matcha_nut_crisps: {
+    deprecated: true,
+    status: 'DEPRECATED_PENDING_SKU_SWAP',
     isFoodSku: true,
     enableGrazing: false,
     desktopCam: { pos: [0.115, 0.175, 0.445], target: [0.012, 0.106, 0.018], fov: 32 },
     mobileCam: { pos: [0.135, 0.195, 0.515], target: [0.012, 0.106, 0.018], fov: 36 },
-    posterAlt: 'Space Vanta Matcha Nut Crisps stand-up pouch and stone-ground matcha crisp preview'
+    posterAlt: 'SpaceVanta Cold 2D snack card placeholder'
   }
 };
 
@@ -46,7 +50,107 @@ var MATCHA_HOTSPOT_CAMS = {
   HS_MATC_04: { pos: [0.078, 0.048, 0.152], target: [0.056, 0.016, 0.070], fov: 26 }
 };
 
-var PROTECTED_BRAND_TERMS_RE = /\b(Space Vanta|SpaceVanta|Bundle|MTO|Scene)\b/g;
+var PROTECTED_BRAND_TERMS_RE = /\b(Space Vanta|SpaceVanta|Bundle|MTO|Scene|MISSWISS)\b/g;
+
+var TUMBLER_RAYCAST_BINDINGS = [
+  {
+    matchNames: ['lid', 'cap', 'spout', 'flip_latch', 'tumbler_lid', 'HS_TUMB_04', 'HS_TUMB_05', 'HS_TUMB_06'],
+    clip: 'clip_tumbler_lid_open',
+    eventName: 'sv:scene:tumbler_lid_toggle',
+    interruptibleByDrag: false
+  },
+  {
+    matchNames: ['oil_sleeve', 'impasto', 'tumbler_body', 'body', 'nameplate', 'misswiss'],
+    clip: 'clip_tumbler_relief_pan',
+    eventName: 'sv:scene:tumbler_relief_inspect',
+    interruptibleByDrag: true
+  },
+  {
+    matchNames: ['lanyard', 'strap', 'cord', 'ring', 'buckle'],
+    clip: 'clip_tumbler_lanyard_sway',
+    eventName: 'sv:scene:tumbler_lanyard_sway',
+    interruptibleByDrag: false
+  }
+];
+
+function attachTumblerRaycast(inst) {
+  if (!inst || !inst.dom || !inst.dom.canvas || !inst.THREE || !inst.modelRoot) return;
+  if (inst.raycastDispose) {
+    try { inst.raycastDispose(); } catch (_e) {}
+    inst.raycastDispose = null;
+  }
+  var canvasEl = inst.dom.canvas;
+  var raycaster = new inst.THREE.Raycaster();
+  var pointer = new inst.THREE.Vector2();
+  var downPos = null;
+  var dragging = false;
+
+  function resolveBinding(obj) {
+    var cur = obj;
+    while (cur && cur !== inst.scene) {
+      var nm = (cur.name || '').toLowerCase();
+      for (var i = 0; i < TUMBLER_RAYCAST_BINDINGS.length; i++) {
+        var b = TUMBLER_RAYCAST_BINDINGS[i];
+        for (var j = 0; j < b.matchNames.length; j++) {
+          if (nm.indexOf(b.matchNames[j].toLowerCase()) !== -1) return b;
+        }
+      }
+      cur = cur.parent;
+    }
+    return null;
+  }
+
+  function interruptPan() {
+    if (inst.activeClip === 'clip_tumbler_relief_pan' && inst.mixer && inst.clips && inst.clips.clip_tumbler_relief_pan) {
+      try {
+        inst.mixer.clipAction(inst.clips.clip_tumbler_relief_pan).stop();
+        inst.activeClip = null;
+      } catch (_e) {}
+    }
+  }
+
+  function onDown(e) {
+    downPos = { x: e.clientX, y: e.clientY };
+    dragging = false;
+  }
+  function onMove(e) {
+    if (!downPos) return;
+    var dx = e.clientX - downPos.x;
+    var dy = e.clientY - downPos.y;
+    if (dx * dx + dy * dy > 36) {
+      dragging = true;
+      interruptPan();
+    }
+  }
+  function onUp(e) {
+    if (!downPos) return;
+    var wasDrag = dragging;
+    downPos = null;
+    dragging = false;
+    if (wasDrag || !inst.camera || !inst.modelRoot) return;
+    var rect = canvasEl.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(pointer, inst.camera);
+    var hits = raycaster.intersectObject(inst.modelRoot, true);
+    if (hits && hits.length > 0) {
+      var binding = resolveBinding(hits[0].object);
+      if (binding) {
+        SVDriver.dispatchEvent(inst.id, binding.eventName);
+      }
+    }
+  }
+
+  canvasEl.addEventListener('pointerdown', onDown);
+  canvasEl.addEventListener('pointermove', onMove);
+  canvasEl.addEventListener('pointerup', onUp);
+  inst.raycastDispose = function () {
+    canvasEl.removeEventListener('pointerdown', onDown);
+    canvasEl.removeEventListener('pointermove', onMove);
+    canvasEl.removeEventListener('pointerup', onUp);
+  };
+}
 
 var CHOCO_STORY_ACTS = {
   1: {
@@ -596,6 +700,7 @@ async function swapModelInPersistentContext(inst, targetTier) {
           id: n.name,
           group: grp,
           title: (n.userData && n.userData.title) || n.name,
+          spec: (n.userData && n.userData.spec) || '',
           clip: (n.userData && n.userData.clip) || ''
         });
       }
@@ -617,6 +722,9 @@ async function swapModelInPersistentContext(inst, targetTier) {
     inst.degradedReason = null;
     applyTierVisuals(inst, inst.activeTier);
     renderHotspotA11yList(inst);
+    if (inst.sku === 'sku_oil_coffee_tumbler') {
+      attachTumblerRaycast(inst);
+    }
 
     inst.dom.posterWrap.hidden = true;
     inst.dom.canvas.hidden = false;
@@ -791,7 +899,7 @@ export var SVDriver = {
         return { ok: true, eventName: ev, detail: emitReadOnlyEvent(inst, ev, detail) };
       }
 
-      // 3. Tumbler relief inspect & lid toggle
+      // 3. Tumbler relief inspect, lid toggle & lanyard sway
       if (ev === 'sv:scene:tumbler_relief_inspect') {
         playClip(inst, 'clip_tumbler_relief_pan', false);
         detail.activeClip = 'clip_tumbler_relief_pan';
@@ -804,19 +912,16 @@ export var SVDriver = {
         detail.activeClip = 'clip_tumbler_lid_open';
         return { ok: true, eventName: ev, detail: emitReadOnlyEvent(inst, ev, detail) };
       }
-
-      // 4. Matcha snap trigger & promote (L5@v03 §4)
-      if (ev === 'sv:scene:matcha_snap_trigger') {
-        playClip(inst, 'clip_crisp_snap', false);
-        setCameraPose(inst, MATCHA_HOTSPOT_CAMS.HS_MATC_04);
-        detail.clip = 'clip_crisp_snap';
-        detail.activeClip = 'clip_crisp_snap';
-        detail.snapped = true;
+      if (ev === 'sv:scene:tumbler_lanyard_sway') {
+        playClip(inst, 'clip_tumbler_lanyard_sway', false);
+        detail.activeClip = 'clip_tumbler_lanyard_sway';
         return { ok: true, eventName: ev, detail: emitReadOnlyEvent(inst, ev, detail) };
       }
-      if (ev === 'sv:scene:matcha_promote') {
-        detail.promoted = true;
-        detail.rTier = inst.activeTier || 'r2';
+
+      // 4. Matcha events (DEPRECATED_PENDING_SKU_SWAP per NF-SP-03)
+      if (ev === 'sv:scene:matcha_snap_trigger' || ev === 'sv:scene:matcha_promote') {
+        detail.deprecated = true;
+        detail.status = 'DEPRECATED_PENDING_SKU_SWAP';
         return { ok: true, eventName: ev, detail: emitReadOnlyEvent(inst, ev, detail) };
       }
 
@@ -1018,6 +1123,10 @@ export var SVDriver = {
       if (inst.rafId) {
         cancelAnimationFrame(inst.rafId);
         inst.rafId = null;
+      }
+      if (inst.raycastDispose) {
+        try { inst.raycastDispose(); } catch (_e) {}
+        inst.raycastDispose = null;
       }
       if (inst.idleTimer) {
         clearTimeout(inst.idleTimer);

@@ -1,0 +1,123 @@
+{{#var class = props.class /}}
+
+<ul class="{{ class }}">
+  {{~#if settings.social_media_facebook_link }}
+    <li>
+      <a href="{{ settings.social_media_facebook_link }}" target="_blank" rel="noopener" aria-label="{{ `footer.social_media.link` | t(shop=shop.name, platform=`Facebook`) }}">
+        {{#component "social-media-icon/social-media-icon" name="facebook" scene=props.scene /}}
+      </a>
+    </li>
+  {{/if~}}
+  {{~#if settings.social_media_twitter_link }}
+    <li>
+      <a href="{{ settings.social_media_twitter_link }}" target="_blank" rel="noopener" aria-label="{{ `footer.social_media.link` | t(shop=shop.name, platform=`Twitter`) }}">
+        {{#component "social-media-icon/social-media-icon" name="twitter" scene=props.scene /}}
+      </a>
+    </li>
+  {{/if~}}
+  {{~#if settings.social_media_pinterest_link }}
+    <li>
+      <a href="{{ settings.social_media_pinterest_link }}" target="_blank" rel="noopener" aria-label="{{ `footer.social_media.link` | t(shop=shop.name, platform=`Pinterest`) }}">
+        {{#component "social-media-icon/social-media-icon" name="pinterest" scene=props.scene /}}
+      </a>
+    </li>
+  {{/if~}}
+  {{~#if settings.social_media_instagram_link }}
+    <li>
+      <a href="{{ settings.social_media_instagram_link }}" target="_blank" rel="noopener" aria-label="{{ `footer.social_media.link` | t(shop=shop.name, platform=`Instagram`) }}">
+        {{#component "social-media-icon/social-media-icon" name="instagram" scene=props.scene /}}
+      </a>
+    </li>
+  {{/if~}}
+  {{~#if settings.social_media_snapchat_link }}
+    <li>
+      <a href="{{ settings.social_media_snapchat_link }}" target="_blank" rel="noopener" aria-label="{{ `footer.social_media.link` | t(shop=shop.name, platform=`Snapchat`) }}">
+        {{#component "social-media-icon/social-media-icon" name="snapchat" scene=props.scene /}}
+      </a>
+    </li>
+  {{/if~}}
+  {{~#if settings.social_media_tiktok_link }}
+    <li>
+      <a href="{{ settings.social_media_tiktok_link }}" target="_blank" rel="noopener" aria-label="{{ `footer.social_media.link` | t(shop=shop.name, platform=`TikTok`) }}">
+        {{#component "social-media-icon/social-media-icon" name="tiktok" scene=props.scene /}}
+      </a>
+    </li>
+  {{/if~}}
+  {{~#if settings.social_media_youtube_link }}
+    <li>
+      <a href="{{ settings.social_media_youtube_link }}" target="_blank" rel="noopener" aria-label="{{ `footer.social_media.link` | t(shop=shop.name, platform=`YouTube`) }}">
+        {{#component "social-media-icon/social-media-icon" name="youtube" scene=props.scene /}}
+      </a>
+    </li>
+  {{/if~}}
+  {{~#if settings.social_media_vimeo_link }}
+    <li>
+      <a href="{{ settings.social_media_vimeo_link }}" target="_blank" rel="noopener" aria-label="{{ `footer.social_media.link` | t(shop=shop.name, platform=`Vimeo`) }}">
+        {{#component "social-media-icon/social-media-icon" name="vimeo" scene=props.scene /}}
+      </a>
+    </li>
+  {{/if~}}
+  {{~#if settings.social_whatsapp_link }}
+    <li>
+      <a href="{{ settings.social_whatsapp_link }}" target="_blank" rel="noopener" aria-label="{{ `footer.social_media.link` | t(shop=shop.name, platform=`WhatsApp`) }}">
+        {{#component "social-media-icon/social-media-icon" name="whatsapp" scene=props.scene /}}
+      </a>
+    </li>
+  {{/if~}}
+  {{~#if settings.social_media_tumblr_link }}
+    <li>
+      <a href="{{ settings.social_media_tumblr_link }}" target="_blank" rel="noopener" aria-label="{{ `footer.social_media.link` | t(shop=shop.name, platform=`Tumblr`) }}">
+        {{#component "social-media-icon/social-media-icon" name="tumblr" scene=props.scene /}}
+      </a>
+    </li>
+  {{/if~}}
+  {{~#if settings.social_media_line_link }}
+    <li>
+      <a href="{{ settings.social_media_line_link }}" target="_blank" rel="noopener" aria-label="{{ `footer.social_media.link` | t(shop=shop.name, platform=`LINE`) }}">
+        {{#component "social-media-icon/social-media-icon" name="line" scene=props.scene /}}
+      </a>
+    </li>
+  {{/if~}}
+  {{~#if settings.social_media_linkedin_link }}
+    <li>
+      <a href="{{ settings.social_media_linkedin_link }}" target="_blank" rel="noopener" aria-label="{{ `footer.social_media.link` | t(shop=shop.name, platform=`LinkedIn`) }}">
+        {{#component "social-media-icon/social-media-icon" name="linkedin" scene=props.scene /}}
+      </a>
+    </li>
+  {{/if~}}
+  {{~#if settings.social_media_custom1_link && settings.social_media_custom1_image }}
+    <li>
+      <a href="{{ settings.social_media_custom1_link }}" target="_blank" rel="noopener" aria-label="{{ `footer.social_media.link` | t(shop=shop.name, platform=`Custom 1`) }}">
+        {{#component "image" data=settings.social_media_custom1_image desktop_size="28px" mobile_size="24px" alt="" /}}
+      </a>
+    </li>
+  {{/if~}}
+  {{~#if settings.social_media_custom2_link && settings.social_media_custom2_image }}
+    <li>
+      <a href="{{ settings.social_media_custom2_link }}" target="_blank" rel="noopener" aria-label="{{ `footer.social_media.link` | t(shop=shop.name, platform=`Custom 2`) }}">
+        {{#component "image" data=settings.social_media_custom2_image desktop_size="28px" mobile_size="24px" alt="" /}}
+      </a>
+    </li>
+  {{/if~}}
+  {{~#if settings.social_media_custom3_link && settings.social_media_custom3_image }}
+    <li>
+      <a href="{{ settings.social_media_custom3_link }}" target="_blank" rel="noopener" aria-label="{{ `footer.social_media.link` | t(shop=shop.name, platform=`Custom 3`) }}">
+        {{#component "image" data=settings.social_media_custom3_image desktop_size="28px" mobile_size="24px" alt="" /}}
+      </a>
+    </li>
+  {{/if~}}
+  {{~#if settings.social_media_custom4_link && settings.social_media_custom4_image }}
+    <li>
+      <a href="{{ settings.social_media_custom4_link }}" target="_blank" rel="noopener" aria-label="{{ `footer.social_media.link` | t(shop=shop.name, platform=`Custom 4`) }}">
+        {{#component "image" data=settings.social_media_custom4_image desktop_size="28px" mobile_size="24px" alt="" /}}
+      </a>
+    </li>
+  {{/if~}}
+  {{~#if settings.social_media_custom5_link && settings.social_media_custom5_image }}
+    <li>
+      <a href="{{ settings.social_media_custom5_link }}" target="_blank" rel="noopener" aria-label="{{ `footer.social_media.link` | t(shop=shop.name, platform=`Custom 5`) }}">
+        {{#component "image" data=settings.social_media_custom5_image desktop_size="28px" mobile_size="24px" alt="" /}}
+      </a>
+    </li>
+  {{/if~}}
+</ul>

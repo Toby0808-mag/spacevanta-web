@@ -526,7 +526,7 @@
             mtoSlots[j] = mtoPoolCandidates[j] || null;
           }
         }
-        return models.mto.mountHot(hostEl, "block", {
+        return models.mto.mountHot(hostEl, "v1c", {
           lod: "lod0",
           slotItems: mtoSlots,
           onMtoSlotSelect: function (sIdx) {
@@ -940,11 +940,10 @@
     root.querySelectorAll("[data-sv-slot]").forEach(function (el) { el.hidden = true; });
   }
 
-  // Real R2 Scene Multi-Product 3D Switcher (Tumbler / Choco / Matcha)
+  // Real R2 Scene Multi-Product 3D Switcher (Tumbler / Choco — Matcha cancelled)
   var SCENE_PRODUCTS = [
     { sku: "sku_oil_coffee_tumbler", label: "01 · Tumbler" },
-    { sku: "sku_handmade_filled_choco", label: "02 · Choco" },
-    { sku: "sku_matcha_nut_crisps", label: "03 · Matcha" }
+    { sku: "sku_handmade_filled_choco", label: "02 · Choco" }
   ];
   var activeSceneIdx = 0;
 
@@ -1020,7 +1019,20 @@
       coldImg.decoding = "async";
       peekSvg.parentNode.replaceChild(coldImg, peekSvg);
     }
-    // 2. Mount real Scene Multi-Product 3D Showcase
+    // 2. Replace MTO dormant SVG placeholder with real 4100K Cold V1-C image (0 WebGL)
+    var mtoSvg = root.querySelector(".sv-hcs-mto-01map__svg");
+    var dnaDs = (document.querySelector("[data-sv-dna]") || {}).dataset || {};
+    if (mtoSvg && dnaDs.mtoColdPoster) {
+      var mtoImg = document.createElement("img");
+      mtoImg.className = "sv-hcs-mto-01map__svg";
+      mtoImg.src = dnaDs.mtoColdPoster;
+      mtoImg.alt = "SpaceVanta Made to Order V1-C Cold Preview";
+      mtoImg.loading = "lazy";
+      mtoImg.decoding = "async";
+      mtoImg.style.objectFit = "contain";
+      mtoSvg.parentNode.replaceChild(mtoImg, mtoSvg);
+    }
+    // 3. Mount real Scene Multi-Product 3D Showcase (Tumbler / Choco)
     mountSceneBatchModel(1);
   }
 

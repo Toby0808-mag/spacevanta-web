@@ -1,4 +1,678 @@
 {
+  "customer": {
+    "general": {
+      "email_empty_hint": "Please enter email address",
+      "enter_verification_code": "Please enter the verification code",
+      "phone_empty_message": "Please enter mobile phone number",
+      "repeat_passport_error": "The passwords you entered do not match",
+      "send_error": "Please send verification code first",
+      "username_empty_hint": "Please enter email address or mobile phone number",
+      "sign_out": "Log out",
+      "orders": "Orders",
+      "and_button": "and",
+      "password": "Password",
+      "verification_code": "Verification code",
+      "send": "Send",
+      "resend": "Re-send",
+      "title": "Page title",
+      "cancel": "CANCEL",
+      "save": "SAVE",
+      "email_tip": "Verify your email to reset your password.",
+      "phone_tip": "Please verify your login phone to reset your password",
+      "email": "Email address",
+      "phone": "Phone",
+      "password_empty_hint": "Please enter password",
+      "repeat_password": "Re-enter password",
+      "sign_in": "Log in",
+      "register": "Sign up",
+      "login_method": "Or sign in with the following methods",
+      "sign_in_activate": "Verification code has been sent to your account {{account}}. You can get your account activated after verification",
+      "sign_in_activate_title": "account activation",
+      "sign_up": "Sign up",
+      "bind_email": "Bind email address",
+      "cancel_common": "Cancel",
+      "new_email": "New email address",
+      "bind_phone": "Bind account",
+      "subscription_desc": "Get the latest updates from our store",
+      "verification_code_success": "Verification code has been sent to your login {{type}} <em>{{value}}</em>, please enter the code below"
+    },
+    "account": {
+      "unregister": "Delete your account",
+      "revoke_message": "This account is under process for closing, account data will be deleted at {{time}}, you can cancel the process before that date.",
+      "revoke_btn": "Revoke account",
+      "personal_information": "Personal information",
+      "phone": "Phone number",
+      "email": "Email",
+      "first_name": "First Name",
+      "last_name": "Last Name",
+      "birthday": "Birthday",
+      "gender": "Gender",
+      "gender_secret": "Prefer not to say",
+      "gender_male": "Male",
+      "gender_female": "Female",
+      "delete_deadline_tip": "User data will be deleted at {{time}}",
+      "delete_account": "Delete account",
+      "verify_email_message": "Before closing account, we need to verify your identity\nYour email {{email}} will receive a verification email",
+      "verify_phone_message": "Before closing account, we need to verify your identity\nYour mobile phone {{phone}} will receive a verification message",
+      "delete_account_notify": "You can apply for closing this account. Once closed, any information for identifying this account will be deleted, including:",
+      "name": "Name",
+      "delete_account_email": "Email",
+      "ip_address": "IP address",
+      "credit_card_number": "Credit card number",
+      "deadline": "For the purpose of business report, your order will still be visible. Your account data will be deleted after 9 days, you can cancel the process before that date.",
+      "modify_email": "Modify Email",
+      "next": "Next",
+      "confirm_btn": "Confirm",
+      "modify_phone": "Modify Phone",
+      "account_binding": "Account Binding",
+      "username": "Name",
+      "not_set": "Not set",
+      "account_information": "Account",
+      "select_date": "Select Date",
+      "entry": {
+        "center": "Go to your account",
+        "login": "Log in to your account"
+      }
+    },
+    "register": {
+      "tips_agree_with_the_shop": "I agree to the",
+      "privacy_policy": "Privacy Policy",
+      "terms_of_service": "Terms of Service",
+      "go_to_login": "Go to Sign In"
+    },
+    "subscription": {
+      "subscribe_button": "Subscribe",
+      "email": "Email",
+      "subscription_hint": "Subscribed",
+      "unsubscribe_confirm_text": "Unsubscribe",
+      "unsubscribe_title": "Unsubscribe",
+      "unsubscribe_subtitle": "We are sorry to see you go! Please let us know why you unsubscribed：",
+      "reason_other_placeholder": "Enter content",
+      "email_subscribe_error_tip": "This email address is already linked to another acount",
+      "email_subscription_text": "Subscribe E-mail promotion",
+      "save_button": "SAVE",
+      "phone": "Phone number",
+      "unsubscribe_tip": "Once unsubscribed, you would not recieve latest promotion any longer.",
+      "phone_subscribe_error_tip": "This phone number is already linked to another account",
+      "phone_subscription_text": "Optin to get SMS alerts",
+      "subscription_title": "Subscriptions",
+      "unsubscribe_reason1": "I no longer want to receive these emails",
+      "unsubscribe_reason2": "I receive too many emails",
+      "unsubscribe_reason3": "I did not subscribe to this list",
+      "unsubscribe_reason4": "Emails are not relevant to me",
+      "unsubscribe_reason5": "Email content is too long",
+      "unsubscribe_reason6": "Other"
+    },
+    "email": {
+      "mail_common": "Email"
+    },
+    "activate": {
+      "normal_title_with_discount_code": "Activate account and get discount code",
+      "normal_title": "Activate account",
+      "button": "Activate"
+    },
+    "address": {
+      "edit_shipping_address": "EDIT SHIPPING ADDRESS",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "company": "Company",
+      "address1": "Address ",
+      "address2": "Address 2",
+      "country": "Country/region",
+      "province": "Province",
+      "city": "City",
+      "district": "District",
+      "zip_code": "Postal code",
+      "phone": "Mobile number",
+      "set_default_address": "Set as the default address",
+      "no_address_data": "Currently, there is no delivery address",
+      "add_address": "Add address",
+      "address_full_tip": "50 addresses have been saved and cannot be added at the moment",
+      "default": "Default",
+      "delete_address": "Delete Address"
+    },
+    "company": {
+      "register": {
+        "success": {
+          "title": "Thank you!",
+          "description": "Form submitted successfully"
+        },
+        "title": "Company account application",
+        "button": "Submit"
+      },
+      "email": {
+        "placeholder": "Email"
+      },
+      "first_name": {
+        "placeholder": "FIrst name"
+      },
+      "last_name": {
+        "placeholder": "Last name"
+      },
+      "company_name": {
+        "placeholder": "Company name"
+      },
+      "account": {
+        "shipping": "Company shipping address",
+        "billTitle": "Company billing address",
+        "link": "Company account application"
+      },
+      "phone": {
+        "placeholder": "Phone number"
+      },
+      "country": {
+        "placeholder": "Country/Region"
+      },
+      "province": {
+        "placeholder": "Province"
+      },
+      "city": {
+        "placeholder": "City"
+      },
+      "district": {
+        "placeholder": "District"
+      },
+      "zip": {
+        "placeholder": "Postal code"
+      },
+      "address": {
+        "placeholder": "Street address"
+      },
+      "address2": {
+        "placeholder": "Apartment/Unit/Building"
+      },
+      "billingSameAsShipping": {
+        "placeholder": "Billing address is the same as the shipping address"
+      },
+      "billing": {
+        "phone": {
+          "placeholder": "Phone number"
+        },
+        "country": {
+          "placeholder": "Country/Region"
+        },
+        "province": {
+          "placeholder": "Province"
+        },
+        "city": {
+          "placeholder": "City"
+        },
+        "district": {
+          "placeholder": "District"
+        },
+        "zip": {
+          "placeholder": "Postal code"
+        },
+        "address": {
+          "placeholder": "Street address"
+        },
+        "address2": {
+          "placeholder": "Apartment/Unit/Building"
+        }
+      }
+    },
+    "forget_password": {
+      "forget_password_tips": "Forgot password",
+      "reset_password": "RESET PASSWORD"
+    },
+    "login": {
+      "member_login_common": "Member login"
+    },
+    "phone": {
+      "mobile_common": "Phone"
+    }
+  },
+  "general": {
+    "404": {
+      "title": "404 page not found",
+      "subtext": "The page you were looking for does not exist."
+    },
+    "footer": {
+      "subscribe_success": "Subscribed successfully"
+    },
+    "modal": {
+      "close": "Close dialog"
+    },
+    "slideshow": {
+      "pagination": {
+        "previous": "View previous slide",
+        "next": "View next slide",
+        "item": "View slide {{index}}"
+      },
+      "autoplay": {
+        "pause": "Pause slideshow",
+        "play": "Play slideshow"
+      },
+      "carousel": {
+        "track_label": "Slideshow"
+      }
+    },
+    "general": {
+      "proofing_tip": "SORRY,THE SHOP YOU ARE LOOKING IS CLOSED RIGHT NOW,<br/>PLEASE TRY AGAIN LATER.",
+      "all_products": "All Products",
+      "collections": "Collections",
+      "home": "Home",
+      "loading": "loading",
+      "username": "Name",
+      "email": "email",
+      "tel_phone": "Phone"
+    },
+    "breadcrumb": {
+      "label": "Breadcrumb"
+    },
+    "header": {
+      "cart": "Cart",
+      "menu": {
+        "open": "Open main navigation menu"
+      },
+      "search": {
+        "open": "Search"
+      },
+      "login": "Log in"
+    },
+    "quantity_selector": {
+      "decrease": "Decrease quantity",
+      "input": "Quantity",
+      "increase": "Increase quantity"
+    },
+    "order_tracking": {
+      "other_phone": "Phone",
+      "email": "Email",
+      "phone": "SMS",
+      "other_email": "Email address",
+      "orderId": "Order ID"
+    },
+    "video": {
+      "play": "Play video"
+    },
+    "share_button_text": "Share",
+    "copy_success_text": "Link has been copied to clipboard",
+    "share": {
+      "modal": {
+        "close": "Close share dialog"
+      },
+      "to_platform": "Share on {{platform}}",
+      "more": "More sharing options"
+    },
+    "copy_button_text": "copy",
+    "announcement_bar": {
+      "carousel": {
+        "track_label": "Announcement carousel",
+        "previous": "View previous announcement",
+        "next": "View next announcement"
+      }
+    },
+    "contact_us": {
+      "success_feedback": "Thanks for contacting us, we will reply you ASAP."
+    },
+    "image": {
+      "link": "View image"
+    },
+    "password": {
+      "you_are_admin": "Are you the store owner?",
+      "log_in_here": "Login here",
+      "use_password_enter": "Login with password",
+      "modal": {
+        "close": "Close password dialog"
+      },
+      "entry_store": "Enter the store"
+    },
+    "search": {
+      "search": "Enter here and click search",
+      "search_hint": "Search for “{{key}}”"
+    },
+    "before_after": {
+      "link": "View before and after comparison",
+      "slider": "Drag to compare before and after"
+    },
+    "countdown": {
+      "days": "Day",
+      "hours": "Hour",
+      "minutes": "Minute",
+      "seconds": "Second"
+    },
+    "address": {
+      "address": "Address"
+    },
+    "handle_success": "Operation successful",
+    "localization": {
+      "current_language": "Select language, currently {{language}}",
+      "current_country": "Select country/region, currently {{country}}",
+      "select_language": "Select language: {{language}}",
+      "select_country": "Select country/region: {{country}}"
+    },
+    "map": {
+      "label": "Location map",
+      "open_google": "Open in Google Maps"
+    },
+    "select": {
+      "placeholder": "Select..."
+    },
+    "text_columns_with_image": {
+      "card_group": "Image with text cards"
+    }
+  },
+  "products": {
+    "product_list": {
+      "card": {
+        "product_detail_link": "View details for {{product}}"
+      },
+      "price_break_tag": "Volume pricing available",
+      "sale": "Sale",
+      "save_byjs": "Save {{priceDom}}",
+      "save_ratio": "{{price}}% OFF",
+      "quick_add": {
+        "add_to_cart": "Add {{product}} to cart",
+        "select_variant": "Select options for {{product}}"
+      },
+      "carousel": {
+        "previous_group": "Previous products",
+        "next_group": "Next products",
+        "track_label": "Product list"
+      },
+      "filters_selected": "{{count}} selected",
+      "quick_shop": "Quick view",
+      "add_to_cart": "Add to cart",
+      "select_product_all_options": "The selected product variant is incomplete or unavailable. Please choose again.",
+      "no_product": "Sorry, there are no products in this category",
+      "products": "All Products"
+    },
+    "product_details": {
+      "inventory_low_stock_show_count": "Low inventory: {{ quantity }} remaining available",
+      "inventory_low_stock": "Low inventory",
+      "inventory_in_stock_show_count": "Inventory: {{ quantity }} remaining available",
+      "inventory_in_stock": "In stock",
+      "inventory_out_of_stock_continue_selling": "In stock",
+      "inventory_out_of_stock": "Out of stock",
+      "taxes_included": "Tax included.",
+      "shipping_policy": "<a href=\"{{ link }}\">Shipping fees</a> will be calculated at checkout.",
+      "amount": "Quantity",
+      "each_price": "{{price}}/each",
+      "moq_increment": "Increments of {{num}}",
+      "moq_minimum": "Minimum of {{num}}",
+      "moq_maximum": "Maximum of {{num}}",
+      "price_break_title": "Volume Pricing",
+      "price_breaks_view_more": "View more",
+      "price_breaks_view_less": "View less",
+      "default_placeholder": "Please select {{attrName}}",
+      "expander_view_more": "View more",
+      "expander_view_less": "View less",
+      "media": {
+        "item": "View media {{index}}",
+        "preview": {
+          "track_label": "Product media preview list",
+          "close": "Close media gallery"
+        },
+        "previous": "View previous media",
+        "next": "View next media"
+      },
+      "message": "Your message",
+      "view_details": "View details",
+      "enter_email_address": "Please enter your email address"
+    },
+    "general": {
+      "variant_property_color": "color",
+      "suffix": {
+        "unavailable": "- Unavailable"
+      },
+      "sold_out": "Sold Out",
+      "unavailable": "Variant doesn't exist",
+      "from_price_html": "From {{price}}",
+      "no_product_data_found": "No product data found. Please try again later"
+    },
+    "giftcard": {
+      "seoTitle": "Your {{ value }} gift card balance for {{ shop }}",
+      "title": "Your gift card",
+      "invalid_tip": "Your giftcard is invalid, please buy another one",
+      "receive_tip": "Please receive your giftcard",
+      "balance": "Balance",
+      "expired_date": "Expiry date",
+      "receive_at": "Expired at",
+      "permanent": "Permanent",
+      "buy_giftcard": "Buy a giftcard",
+      "use_giftcard": "Use the giftcard",
+      "use_giftcard_tip": "You can enter the giftcard number at checkout for deduction"
+    },
+    "filters": {
+      "price": {
+        "label": "Price"
+      },
+      "more_than": "more than",
+      "less_than": "less than",
+      "filter_button": "Filter",
+      "clear": "Clear",
+      "confirm": "Confirm",
+      "sort_button": "Sort"
+    },
+    "product_search": {
+      "search": "Search",
+      "search_no_results": "Your search for \"{{keyword}}\" did not yield any results",
+      "ount_results": "{{count}} Results"
+    }
+  },
+  "onboarding": {
+    "product_title": "Example Product Title"
+  },
+  "footer": {
+    "social_media": {
+      "link": "Visit {{shop}} on {{platform}}"
+    }
+  },
+  "blog": {
+    "blog_list": {
+      "readmore": "View More"
+    },
+    "general": {
+      "back": "Back to the blog title"
+    },
+    "comment": {
+      "single_count": "{{count}} comments",
+      "title": "{{comment_length}} comments",
+      "comment_audit_tip": "Your comment is submitted but needs to be moderated.",
+      "success": "Comment posted sucessfully",
+      "post_comment": "Post comment",
+      "moderated_tip": "Note: comments needs to be approved before publication"
+    }
+  },
+  "cart": {
+    "cart_bubble": {
+      "view_cart_with_count": "Cart, {{count}} items",
+      "view_cart": "View cart"
+    },
+    "cart_drawer": {
+      "close": "Close cart"
+    },
+    "cart_notification": {
+      "close": "Close cart notification"
+    },
+    "cart": {
+      "added_to_cart": "Added to your cart",
+      "cart_subtotal": "Cart subtotal",
+      "cart_view": "View cart"
+    },
+    "cart_quantity_error": "You can only add {{quantity}} units of this product into shopping cart",
+    "item": {
+      "click_to_view": "Click to view",
+      "empty_cart": "Your cart is currently empty.",
+      "selling_plan": {
+        "name": "Subscription",
+        "discount": "Subscription discount"
+      },
+      "remove": "Remove this item from cart"
+    },
+    "payment": {
+      "subtotal_price": "Subtotal",
+      "total_sum": "Total"
+    },
+    "checkout_proceeding": {
+      "subtotal": "Subtotal",
+      "checkout": "Checkout",
+      "continue_shopping": "Continue shopping"
+    },
+    "error": {
+      "coupon_code_expired": "Discount code has expired"
+    },
+    "next_step": {
+      "taxes_included_and_shipping_policy": "Tax included. <a href=\"{{link}}\">Shipping</a> calculated at checkout.",
+      "taxes_included_and_shipping_at_checkout": "Tax and shipping will be added at checkout.",
+      "taxes_not_included_and_shipping_policy_at_checkout": "Taxes and <a href=\"{{ link }}\">shipping</a> will be added at checkout.",
+      "calculated_taxes_fees": "Taxes and shipping fee will be calculated at checkout"
+    }
+  },
+  "filters": {
+    "max_price": "Maximum price is {{ price }}",
+    "reset": "Reset",
+    "clear_all_filter": "Clear all",
+    "product_count": "{{product_count}} items",
+    "price": {
+      "label": "Price"
+    }
+  },
+  "pagination": {
+    "page": {
+      "label": "Pagination",
+      "previous": "Previous page",
+      "next": "Next page"
+    },
+    "offset_info": "{{current_offset}} ~ {{last_current_offset}} of {{total}} items"
+  },
+  "unvisiable": {
+    "customer": {
+      "error_message_1": "Sign me up for emails to receive updates, exclusive deals, and more.",
+      "error_message_1001": "Password error",
+      "error_message_1002": "User not exist",
+      "error_message_1003": "Account was temporarily locked",
+      "error_message_1004": "Don't try so frequently",
+      "error_message_1005": "Code expired",
+      "error_message_1006": "Code error",
+      "error_message_1007": "Too many times of verification, please get another code",
+      "error_message_1008": "The thirdId or channel has not been configured",
+      "error_message_1009": "Third party validation failed",
+      "error_message_1010": "Send code failed",
+      "error_message_1011": "Account not activated. Please register to complete password and other information",
+      "error_message_1012": "The system is busy, please try again later",
+      "error_message_1013": "The system is busy, please try again later",
+      "error_message_1014": "Verification code check failed",
+      "error_message_1015": "Please check dynamic verification code",
+      "error_message_1016": "The system is busy, please try again later",
+      "error_message_1017": "We are unable to complete your login request. Please check your account status.",
+      "error_message_1018": "Email bound successfully",
+      "error_message_1020": "Login failed",
+      "error_message_1021": "Login failed",
+      "error_message_1022": "Account bound successfully",
+      "error_message_1023": "The system is busy, please try again later",
+      "error_message_1024": "The system is busy, please try again later",
+      "error_message_1035": "Please send verification code",
+      "error_message_2": "The system is busy, please try again later",
+      "error_message_2001": "The mobile has been registered",
+      "error_message_2002": "The email has been registered",
+      "error_message_2003": "Don't try so frequently",
+      "error_message_2004": "Code expired",
+      "error_message_2005": "Code error",
+      "error_message_2006": "Too many times of verification, please get another code",
+      "error_message_2007": "Server error, please try again",
+      "error_message_2014": "Your account is at risk",
+      "error_message_2016": "Your account is at risk",
+      "error_message_2020": "The system is busy, please try again later",
+      "error_message_3": "The stay is too long, please refresh the page.",
+      "error_message_3001": "Server error, please try again",
+      "error_message_3002": "Illegal operation",
+      "error_message_3003": "Don't try so frequently",
+      "error_message_3004": "Code expired",
+      "error_message_3005": "Code error",
+      "error_message_3006": "Too many times of verification, please get another code",
+      "error_message_3007": "The mobile doesn't exist",
+      "error_message_3008": "The email doesn't exist",
+      "error_message_3009": "The mobile has been bound by other accounts",
+      "error_message_3010": "The email has been bound by other accounts",
+      "error_message_3014": "Send code failed",
+      "error_message_3015": "The account has been activated",
+      "error_message_3021": "The system is busy, please try again later",
+      "error_message_3022": "The link has expired",
+      "error_message_3023": "The link has a wrong format",
+      "error_message_3024": "The link is wrong",
+      "error_message_3026": "Invalid account",
+      "error_message_3027": "The password cannot be the same as the last time.",
+      "error_message_3029": "Verification with phone number is not supported yet",
+      "error_message_4": "The system is busy, please try again later",
+      "error_message_5": "The system is busy, please try again later",
+      "error_message_6": "The system is busy, please try again later",
+      "error_message_7": "Password must be 5-40 characters consisting of numbers, uppercase and lowercase letters"
+    }
+  },
+  "order": {
+    "order_status": {
+      "sequence": "No. {{id}}",
+      "canceled": "Canceled",
+      "contact_us": "Contact us",
+      "help_tips": "Need help? Please contact us:{{email}}"
+    },
+    "order_details": {
+      "time": "Ordered at:",
+      "products": {
+        "quantity": "Quantity"
+      },
+      "adjust": "Rounding",
+      "remark": "Order remark"
+    },
+    "shipping": {
+      "information": "Information"
+    },
+    "order_list": {
+      "item_amount": "Item ({{item}})",
+      "total_amount": "{{transPackages}} items in total",
+      "no_record": "No orders record, go shopping"
+    },
+    "fulfillment": {
+      "createTime": "Fulfilled at:{{time}} "
+    },
+    "payment": {
+      "payment": "Payment",
+      "payment_status": "Payment status",
+      "billing_address": "Billing address"
+    }
+  },
+  "transaction": {
+    "general": {
+      "shipping_fee": "Shipping fee",
+      "free_charge": "Free shipping",
+      "order_tip": "Tip",
+      "order_tax": "Tax",
+      "trade_coupon_discount": "Discount"
+    },
+    "payment": {
+      "total": "Total",
+      "continue_shopping": "Continue shopping",
+      "saved": "You saved"
+    },
+    "order": {
+      "rebuy": "Buy again"
+    },
+    "discount": {
+      "coupon_code": "Coupon code"
+    }
+  },
+  "trade": {
+    "reduction_code": {
+      "giftcard": "Gift Cards"
+    }
+  },
+  "infinite_scroll": {
+    "button_desc": "{{last_current_offset}} of {{total}} items",
+    "load_more": "Load more",
+    "load_more_items": "Loading {{current_offset}} ~ {{last_current_offset}} of {{total}} items"
+  },
+  "search": {
+    "count_results": "{{count}} Results",
+    "product_list": {
+      "title": "Products"
+    }
+  },
+  "sales": {
+    "general": {
+      "apply_common": "Apply"
+    }
+  },
   "header": {
     "a11y": {
       "skip_to_main": "Skip to main content",
@@ -132,5 +806,72 @@
     "agent": {
       "g0_caption": "AGENT SLOT · G-0 · NOT IMPLEMENTED · ?sv_agent=off"
     }
+  },
+  "theme": {
+    "sv_dna_kit": {
+      "action_in_progress": "Request already in progress. Please wait a moment.",
+      "added_to_bag": "Added to bag.",
+      "add_failed": "Unable to add right now. Please try again.",
+      "select_options": "Select options",
+      "add_to_bag": "Add to Bag",
+      "close": "Close",
+      "payment_hkd": "Pay in HKD via Stripe",
+      "payment_local_stripe": "Pay in {{ currency }} via Stripe (HKD settlement)",
+      "fb1_title": "Live service unavailable",
+      "fb1_desc": "Showing standard storefront information.",
+      "fb2_title": "Partial data omitted",
+      "fb2_desc": "Unconfirmed commercial details are hidden.",
+      "fb3_title": "Preview unavailable",
+      "fb3_desc": "Static product reference remains active.",
+      "fb4_title": "Standard view active",
+      "fb4_desc": "Interactive media has stepped down cleanly.",
+      "fb5_title": "Market defaults active",
+      "fb5_desc": "Using default storefront market settings.",
+      "fb6_title": "Offline mode",
+      "fb6_desc": "Reconnect to refresh live shipping and availability."
+    },
+    "footer": {
+      "col_1_title": "Shop & Ways",
+      "col_2_title": "Order & Delivery",
+      "col_3_title": "Mechanism & Guides",
+      "col_4_title": "Company & Legal",
+      "tagline": "Curated everyday goods shipped with transparent duties and direct human support.",
+      "email_support": "Email Support",
+      "whatsapp_support": "WhatsApp",
+      "settlement_note": "Local market currency checkout via Stripe with automatic HKD settlement."
+    },
+    "shelf": {
+      "eyebrow": "PANTRY & HOME ESSENTIALS",
+      "headline": "Curated Daily Catalog",
+      "view_all": "Shop All →",
+      "cat_01": "Breakfast & Drinks",
+      "cat_02": "Snacks & Treats",
+      "cat_03": "Home Essentials",
+      "quick_select": "Quick Select",
+      "add_to_bag": "Add to Bag",
+      "added_notice": "Added to bag",
+      "view_full_details": "View Full Product Details →",
+      "empty_title": "Restocking This Category",
+      "empty_copy": "Fresh batches are being prepared. Explore our full catalog in the meantime."
+    },
+    "seasonal_capsule": {
+      "eyebrow": "SEASONAL EDIT · NON-FOOD OBJECTS",
+      "headline": "Seasonal Tabletop & Desk Objects",
+      "view_all": "Explore Seasonal Edit →",
+      "order_by_prefix": "Order by"
+    },
+    "privilege_faq": {
+      "faq_eyebrow": "CROSS-BORDER CLARITY",
+      "faq_heading": "Frequently Asked Questions",
+      "priv_eyebrow": "FOUNDING PRIVILEGE",
+      "priv_heading": "Quiet Access to New Releases",
+      "priv_cta": "Join Founding Privilege",
+      "ecosystem_label": "The Space Ecosystem"
+    }
+  },
+  "mto": {
+    "brand_lock_note": "SpaceVanta, Space Vanta, Bundle, MTO, Scene must keep translate='no' class='notranslate'",
+    "default_market": "hk",
+    "settlement_currency": "HKD"
   }
 }

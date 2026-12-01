@@ -1,3 +1,5 @@
+{{#var sv_bundle_child_cold_css = "sv-bundle-pages/bundle-child-cold.css" | asset_url() /}}
+{{#stylesheet sv_bundle_child_cold_css unique_key=sv_bundle_child_cold_css rel="stylesheet" /}}
 {{!-- SpaceVanta Bundle Child Indirect Cold P2 Planar Grid (L5@v02 · sv_flow_child_promote_v01)
      Authorized for Indirect / Discovery templates (PDP Related / Hero Bridge / Collection Grid).
      Strictly S0_COLD_IDLE: 0 WebGL, 0 GLB requests, 0 shadows, 0 rotation on initial load (V-06 / V-P4).
@@ -20,7 +22,7 @@
   <header class="sv-bcc-head">
     <p class="sv-bcc-eyebrow" data-i18n="bundle.child_cold.eyebrow">Curated 6-Bay Set · 2D Planar View</p>
     <h2 id="sv-bcc-heading" class="sv-bcc-title">
-      {{#if section.settings.heading}}{{ section.settings.heading }}{{else}}Related 6-Bay Curated Sets{{/if}}
+      {{#if section.settings.heading}}{{ section.settings.heading }}{{#else/}}Related 6-Bay Curated Sets{{/if}}
     </h2>
   </header>
 
@@ -196,6 +198,8 @@
     </article>
   </div>
 </section>
+
+<script src="{{ "sv-bundle-pages/bundle-child-cold.js" | asset_url() }}" defer></script>
 
 {{#schema}}
 {

@@ -97,11 +97,12 @@
 
   var SCENE_FILE_PREFIX = {
     sku_oil_coffee_tumbler: 'prod_scene_tumbler_v01',
-    sku_handmade_filled_choco: 'prod_scene_choco_v01',
-    sku_matcha_nut_crisps: 'prod_scene_matcha_v01'
+    sku_handmade_filled_choco: 'prod_scene_choco_v01'
   };
 
   var MTO_MODE_FILE = {
+    v1c: 'SV_MP_MTO_STAGE_V1C_v01',
+    stage: 'SV_MP_MTO_STAGE_V1C_v01',
     block: 'SV_MP_MTO_BLOCK_v01',
     folio: 'SV_MP_MTO_FOLIO_v01',
     prism: 'SV_MP_MTO_PRISM_v01'
@@ -137,14 +138,14 @@
   }
 
   var registry = Object.freeze({
-    /* ---- 1. MTO (Mother + Hot Child BLOCK/FOLIO/PRISM + Cold 0-WebGL + Worker) ---- */
+    /* ---- 1. MTO (Mother + Hot Child V1-C/BLOCK/PRISM + Cold 0-WebGL + Worker) ---- */
     mto: Object.freeze({
       r2AssetsBase: function () { return resolveR2('assets/mto'); },
       r2ProductBase: function (sku) { return resolveR2('product/' + toKebabSku(sku)); },
       manifestUrl: function () { return resolveR2('assets/mto/MODEL_MANIFEST.json'); },
       motherUrl: function () { return resolveR2('assets/mto/SV_MOTHER_MTO_v01.glb'); },
       hotUrl: function (mode, lod) {
-        var base = MTO_MODE_FILE[String(mode || 'block').toLowerCase()] || MTO_MODE_FILE.block;
+        var base = MTO_MODE_FILE[String(mode || 'v1c').toLowerCase()] || MTO_MODE_FILE.v1c;
         return resolveR2('assets/mto/' + base + lodSuffix(lod) + '.glb');
       },
       coldUrl: function () {
@@ -159,13 +160,23 @@
       },
       mountHot: function (container, mode, options) {
         if (getFlags().no3d) return Promise.resolve(registry.mto.mountCold(container));
-        var glbUrl = registry.mto.hotUrl(mode, options && options.lod);
+        var glbUrl = registry.mto.hotUrl(mode || 'v1c', options && options.lod);
+        var fallbackUrl = registry.mto.hotUrl('block', options && options.lod);
         return loadGlbStage().then(function (mod) {
           return mod.mountGlbStage(container, Object.assign({
             kind: 'mto',
             glbUrl: glbUrl,
-            ariaLabel: 'SpaceVanta Made to Order 3D model (' + (mode || 'block') + ')'
-          }, options || {}));
+            ariaLabel: 'SpaceVanta Made to Order 3D model (' + (mode || 'v1c') + ')'
+          }, options || {})).catch(function () {
+            if (glbUrl !== fallbackUrl) {
+              return mod.mountGlbStage(container, Object.assign({
+                kind: 'mto',
+                glbUrl: fallbackUrl,
+                ariaLabel: 'SpaceVanta Made to Order 3D model (block)'
+              }, options || {}));
+            }
+            throw new Error('MTO_GLB_FAILED');
+          });
         }).catch(function () {
           return registry.mto.mountCold(container);
         });

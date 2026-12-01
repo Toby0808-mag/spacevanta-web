@@ -1,0 +1,676 @@
+{
+  "customer": {
+    "general": {
+      "email_empty_hint": "メールアドレスを入力してください",
+      "enter_verification_code": "認証コードを入力してください",
+      "phone_empty_message": "携帯電話番号を入力してください",
+      "repeat_passport_error": "入力されたパスワードが一致しません",
+      "send_error": "認証コードを送信してください",
+      "username_empty_hint": "メールアドレスまたは携帯番号を入力してください",
+      "sign_out": "ログアウト",
+      "orders": "ご注文",
+      "and_button": "および",
+      "password": "パスワード",
+      "verification_code": "認証コード",
+      "send": "送信",
+      "resend": "再送信",
+      "title": "ページタイトル",
+      "cancel": "キャンセル",
+      "save": "保存",
+      "email_tip": "パスワード再設定メールが送信されます",
+      "phone_tip": "パスワードリセット用のメールが発送いたします",
+      "email": "メールアドレス",
+      "phone": "携帯電話番号",
+      "password_empty_hint": "パスワードを入力してください",
+      "repeat_password": "パスワード再入力",
+      "sign_in": "ログイン",
+      "register": "登録",
+      "login_method": "または、次の方法でサインインします",
+      "sign_in_activate": "認証コードはアカウント {{account}} に送信されました。認証手続き完了させるとアカウントが有効化されます。",
+      "sign_in_activate_title": "アカウント有効化",
+      "sign_up": "登録",
+      "bind_email": "電子メールアドレスをバインドする",
+      "cancel_common": "キャンセル",
+      "new_email": "新しいメールアドレス",
+      "bind_phone": "携帯電話番号をバインドする",
+      "subscription_desc": "ストアの最新情報を入手できます",
+      "verification_code_success": "確認コードがログイン {{type}} <em>{{value}}</em> に送信されました。下に確認コードを入力してください。"
+    },
+    "account": {
+      "unregister": "アカウント削除",
+      "revoke_message": "本アカウントは削除処理中です。関連情報は{{time}}に削除されます。アカンウトの削除をやめる場合、予定日時までにキャンセルすることはできます。",
+      "revoke_btn": "アカウント削除を取り下げる",
+      "personal_information": "個人情報",
+      "phone": "携帯番号",
+      "email": "メールアドレス",
+      "first_name": "名",
+      "last_name": "姓",
+      "birthday": "お誕生日",
+      "gender": "性別",
+      "gender_secret": "回答しない",
+      "gender_male": "男性",
+      "gender_female": "女性",
+      "delete_deadline_tip": "ユーザー データは {{time}} に削除されます",
+      "delete_account": "アカウントを削除",
+      "verify_email_message": "アカウントをキャンセルする前に、本人確認を行う必要があります。ご登録のメールアドレス {{email}} に確認コードを送信しました。",
+      "verify_phone_message": "アカウントをキャンセルする前に、本人確認を行う必要があります。ご登録の携帯電話番号{{phone}}に確認用SMSを送信しました。",
+      "delete_account_notify": "アカウントを削除できます。アカウントを削除されると、アカウント識別用の次のような情報もすべて削除されます：",
+      "name": "氏名",
+      "delete_account_email": "メールアドレス",
+      "ip_address": "IPアドレス",
+      "credit_card_number": "クレジットカード番号",
+      "deadline": "ビジネスレポートの目的でアカウント内のご注文は引き続き表示されています。 アカウントデータは九日後に削除されます。このキャンセルプロセスは、この日付より前にキャンセルできます。",
+      "modify_email": "メールアドレスを変更",
+      "next": "次へ",
+      "confirm_btn": "確認する",
+      "modify_phone": "電話番号を変更",
+      "account_binding": "アカウントに関連付け",
+      "username": "氏名",
+      "not_set": "まだ設定されていません",
+      "account_information": "アカウント",
+      "select_date": "日付を選択してください",
+      "entry": {
+        "center": "アカウントページへ移動",
+        "login": "アカウントにログイン"
+      }
+    },
+    "register": {
+      "tips_agree_with_the_shop": "次に同意します：",
+      "privacy_policy": "プライバシーポリシー",
+      "terms_of_service": "利用規約",
+      "go_to_login": "サインインに進む"
+    },
+    "subscription": {
+      "subscribe_button": "購読",
+      "email": "メールアドレス",
+      "subscription_hint": "購読済み",
+      "unsubscribe_confirm_text": "購読を解除",
+      "unsubscribe_title": "購読解除",
+      "unsubscribe_subtitle": "メルマガ購読解除する理由を教えてください。",
+      "reason_other_placeholder": "コンテンツを入力してください",
+      "email_subscribe_error_tip": "このメールアドレスは別のアカウントに連携されています。",
+      "email_subscription_text": "メールアドレス登録でキャンペーン情報をゲット！",
+      "save_button": "保存",
+      "phone": "携帯電話番号",
+      "unsubscribe_tip": "購読を解除すると、最新情報、キャンペーン情報などの受信ができなくなります。",
+      "phone_subscribe_error_tip": "この電話番号は別のアカウントに連携されています。",
+      "phone_subscription_text": "携帯電話番号登録でキャンペーン情報を入手",
+      "subscription_title": "購読",
+      "unsubscribe_reason1": "このようなメールを受け取りたくない",
+      "unsubscribe_reason2": "配信頻度が多すぎる",
+      "unsubscribe_reason3": "このようなメールを購読した記憶がない",
+      "unsubscribe_reason4": "メールの内容は自分との関係性が低い",
+      "unsubscribe_reason5": "メールの文章が長すぎる",
+      "unsubscribe_reason6": "その他"
+    },
+    "email": {
+      "mail_common": "メールアドレス"
+    },
+    "activate": {
+      "normal_title_with_discount_code": "アカウントを有効にしてクーポンコードを取得する",
+      "normal_title": "アカウントを有効にする",
+      "button": "有効化"
+    },
+    "address": {
+      "edit_shipping_address": "お届け先住所の編集",
+      "first_name": "名",
+      "last_name": "姓",
+      "company": "会社",
+      "address1": "詳細住所 ",
+      "address2": "詳細住所 2",
+      "country": "国・地域",
+      "province": "都道府県",
+      "city": "市区",
+      "district": "町村",
+      "zip_code": "郵便番号",
+      "phone": "電話番号",
+      "set_default_address": "デフォルト住所に設定",
+      "no_address_data": "現在、配送先住所はありません",
+      "add_address": "新しい住所を追加",
+      "address_full_tip": "50 つの住所が保存されているため、追加はできません",
+      "default": "デフォルト",
+      "delete_address": "住所を削除"
+    },
+    "company": {
+      "register": {
+        "success": {
+          "title": "ご記入いただきありがとうございました。",
+          "description": "フォームを送信しました。"
+        },
+        "title": "会社アカウント登録",
+        "button": "送信"
+      },
+      "email": {
+        "placeholder": "メールアドレス"
+      },
+      "first_name": {
+        "placeholder": "名"
+      },
+      "last_name": {
+        "placeholder": "姓"
+      },
+      "company_name": {
+        "placeholder": "会社名"
+      },
+      "account": {
+        "shipping": "会社の配送先住所",
+        "billTitle": "会社の請求先住所",
+        "link": "企業アカウントの申請"
+      },
+      "phone": {
+        "placeholder": "電話番号"
+      },
+      "country": {
+        "placeholder": "国・地域"
+      },
+      "province": {
+        "placeholder": "都道府県"
+      },
+      "city": {
+        "placeholder": "市区町村"
+      },
+      "district": {
+        "placeholder": "町名番地"
+      },
+      "zip": {
+        "placeholder": "郵便番号"
+      },
+      "address": {
+        "placeholder": "住所"
+      },
+      "address2": {
+        "placeholder": "建物名、部屋番号など"
+      },
+      "billingSameAsShipping": {
+        "placeholder": "会社の請求先住所と配送先住所が同じ"
+      },
+      "billing": {
+        "phone": {
+          "placeholder": "電話番号"
+        },
+        "country": {
+          "placeholder": "国・地域"
+        },
+        "province": {
+          "placeholder": "都道府県"
+        },
+        "city": {
+          "placeholder": "市区町村"
+        },
+        "district": {
+          "placeholder": "町名番地"
+        },
+        "zip": {
+          "placeholder": "郵便番号"
+        },
+        "address": {
+          "placeholder": "住所"
+        },
+        "address2": {
+          "placeholder": "建物名、部屋番号など"
+        }
+      }
+    },
+    "forget_password": {
+      "forget_password_tips": "パスワードを忘れた場合",
+      "reset_password": "パスワードを再設定する"
+    },
+    "login": {
+      "member_login_common": "会員ログイン"
+    },
+    "phone": {
+      "mobile_common": "携帯電話番号"
+    }
+  },
+  "general": {
+    "404": {
+      "title": "404（ページが見つかりません）",
+      "subtext": "お探しのページは存在しません"
+    },
+    "footer": {
+      "subscribe_success": "購読しました"
+    },
+    "modal": {
+      "close": "ポップアップを閉じる"
+    },
+    "slideshow": {
+      "pagination": {
+        "previous": "前のスライド",
+        "next": "次のスライド",
+        "item": "{{index}}番目のスライドを表示"
+      },
+      "autoplay": {
+        "pause": "カルーセルを一時停止",
+        "play": "カルーセルを再生"
+      },
+      "carousel": {
+        "track_label": "カルーセル"
+      }
+    },
+    "general": {
+      "proofing_tip": "申し訳ございませんが、ご訪問した店がすでに閉店いたしました。<br/>後でもう一度お試しください",
+      "all_products": "全商品",
+      "collections": "コレクション",
+      "home": "ホームページ",
+      "loading": "ローディング",
+      "username": "氏名",
+      "email": "メール",
+      "tel_phone": "電話番号"
+    },
+    "breadcrumb": {
+      "label": "パンくずリスト"
+    },
+    "header": {
+      "cart": "カート",
+      "menu": {
+        "open": "メインナビゲーションメニューを開く"
+      },
+      "search": {
+        "open": "検索"
+      },
+      "login": "ログイン"
+    },
+    "quantity_selector": {
+      "decrease": "数量を減らす",
+      "input": "数量",
+      "increase": "数量を増やす"
+    },
+    "order_tracking": {
+      "other_phone": "携帯電話番号",
+      "email": "メールアドレス",
+      "phone": "携帯番号",
+      "other_email": "メールアドレス",
+      "orderId": "注文番号"
+    },
+    "video": {
+      "play": "動画再生"
+    },
+    "share_button_text": "シェア",
+    "copy_success_text": "リンクがすでにクリップボードにコピーされました。",
+    "share": {
+      "modal": {
+        "close": "共有ポップアップを閉じる"
+      },
+      "to_platform": "{{platform}}に共有",
+      "more": "その他の共有方法"
+    },
+    "copy_button_text": "コピー",
+    "announcement_bar": {
+      "carousel": {
+        "track_label": "お知らせカルーセル",
+        "previous": "前のお知らせ",
+        "next": "次のお知らせ"
+      }
+    },
+    "contact_us": {
+      "success_feedback": "お問い合わせいただき誠にありがとうございます。できるだけ迅速に対応いたします"
+    },
+    "image": {
+      "link": "画像リンクを表示"
+    },
+    "password": {
+      "you_are_admin": "お店主さんでしょうか？",
+      "log_in_here": "ここでログイン",
+      "use_password_enter": "パスワードで入店する",
+      "modal": {
+        "close": "パスワードポップアップを閉じる"
+      },
+      "entry_store": "ストアに入る"
+    },
+    "search": {
+      "search": "ここに入力して［検索］をタップします",
+      "search_hint": "“{{key}}” を検索"
+    },
+    "before_after": {
+      "link": "前後比較内容を確認",
+      "slider": "前後比較スライダー"
+    },
+    "countdown": {
+      "days": "日",
+      "hours": "時間",
+      "minutes": "分",
+      "seconds": "秒"
+    },
+    "address": {
+      "address": "住所"
+    },
+    "handle_success": "操作成功",
+    "localization": {
+      "current_language": "言語を選択（現在：{{language}}）",
+      "current_country": "国・地域を選択（現在：{{country}}）",
+      "select_language": "言語を選択：{{language}}",
+      "select_country": "国・地域を選択：{{country}}"
+    },
+    "map": {
+      "label": "ストアマップ",
+      "open_google": "Googleマップで開く"
+    },
+    "select": {
+      "placeholder": "選択..."
+    },
+    "text_columns_with_image": {
+      "card_group": "画像付きカード一覧"
+    }
+  },
+  "products": {
+    "product_list": {
+      "card": {
+        "product_detail_link": "{{product}} の商品詳細を見る"
+      },
+      "price_break_tag": "一括価格設定可能",
+      "sale": "セール",
+      "save_byjs": "{{priceDom}}引き",
+      "save_ratio": "{{price}}％OFF",
+      "quick_add": {
+        "add_to_cart": "{{product}} をカートに追加",
+        "select_variant": "{{product}} のバリエーションを選択"
+      },
+      "carousel": {
+        "previous_group": "前の商品グループ",
+        "next_group": "次の商品グループ",
+        "track_label": "商品一覧"
+      },
+      "filters_selected": "{{count}}点を選択済み",
+      "quick_shop": "クイック購入",
+      "add_to_cart": "カートに追加",
+      "select_product_all_options": "選択された商品は利用できません。もう一度選んでください",
+      "no_product": "該当する商品がありません",
+      "products": "商品"
+    },
+    "product_details": {
+      "inventory_low_stock_show_count": "在庫残り{{ quantity }}点",
+      "inventory_low_stock": "残りわずか",
+      "inventory_in_stock_show_count": "在庫残り{{ quantity }}点",
+      "inventory_in_stock": "在庫あり",
+      "inventory_out_of_stock_continue_selling": "在庫あり",
+      "inventory_out_of_stock": "在庫切れ",
+      "taxes_included": "税込み",
+      "shipping_policy": "決済する時に<a href=\"{{ link }}\">送料</a>が計算します",
+      "amount": "数量",
+      "each_price": "{{price}}/個",
+      "moq_increment": "{{num}}の倍数",
+      "moq_minimum": "最低購入：{{num}}",
+      "moq_maximum": "最大購入：{{num}}",
+      "price_break_title": "一括価格設定",
+      "price_breaks_view_more": "さらに表示",
+      "price_breaks_view_less": "折りたたむ",
+      "default_placeholder": "{{attrName}}を選択してください",
+      "expander_view_more": "さらに表示",
+      "expander_view_less": "折りたたむ",
+      "media": {
+        "item": "{{index}}番目の商品メディアを表示",
+        "preview": {
+          "track_label": "商品メディアのプレビュー一覧",
+          "close": "商品メディアのプレビューを閉じる"
+        },
+        "previous": "前の商品メディア",
+        "next": "次の商品メディア"
+      },
+      "message": "コメント",
+      "view_details": "詳細を見る",
+      "enter_email_address": "メールアドレスを入力してください"
+    },
+    "general": {
+      "variant_property_color": "色",
+      "suffix": {
+        "unavailable": "購入できません"
+      },
+      "sold_out": "売り切れ",
+      "unavailable": "この商品は存在しません",
+      "from_price_html": "{{price}}より",
+      "no_product_data_found": "商品データが見つかりません。しばらくしてからもう一度お試しください"
+    },
+    "giftcard": {
+      "seoTitle": "あなたの {{ shop }} ギフトカードの残高は {{ value }} です。",
+      "title": "ギフトカード",
+      "invalid_tip": "無効なギフトカードです。別のギフトカードを購入してください",
+      "receive_tip": "ギフトカードを受け取ってください",
+      "balance": "バランス",
+      "expired_date": "有効期限",
+      "receive_at": "に期限切れ",
+      "permanent": "永続",
+      "buy_giftcard": "ギフトカードを購入する",
+      "use_giftcard": "ギフトカードを使う",
+      "use_giftcard_tip": "決済ページでギフトカード番号を入力して使用することができます"
+    },
+    "filters": {
+      "price": {
+        "label": "価格"
+      },
+      "more_than": "より多い",
+      "less_than": "未満",
+      "filter_button": "フィルター",
+      "clear": "クリア",
+      "confirm": "確認",
+      "sort_button": "分類する"
+    },
+    "product_search": {
+      "search": "検索",
+      "search_no_results": "\"{{keyword}}\"に一致する商品はありませんでした",
+      "ount_results": "{{count}}件の検索結果"
+    }
+  },
+  "onboarding": {
+    "product_title": "商品名の例"
+  },
+  "footer": {
+    "social_media": {
+      "link": "{{shop}} の{{platform}}を開く"
+    }
+  },
+  "blog": {
+    "blog_list": {
+      "readmore": "もっと見る"
+    },
+    "general": {
+      "back": "ブログタイトルに戻る"
+    },
+    "comment": {
+      "single_count": "{{count}} コメント",
+      "title": "{{comment_length}}コメント",
+      "comment_audit_tip": "このコメントは承認待ちです。",
+      "success": "送信されました",
+      "post_comment": "コメントを投稿する",
+      "moderated_tip": "コメントは、掲載する前に審査する必要があることに注意してください。"
+    }
+  },
+  "cart": {
+    "cart_bubble": {
+      "view_cart_with_count": "カート{{count}}点",
+      "view_cart": "カートを見る"
+    },
+    "cart_drawer": {
+      "close": "カートを閉じる"
+    },
+    "cart_notification": {
+      "close": "カート追加通知を閉じる"
+    },
+    "cart": {
+      "added_to_cart": "すでにカートに入れます",
+      "cart_subtotal": "カートの総金額",
+      "cart_view": "カートを見る"
+    },
+    "cart_quantity_error": "このアイテムをカートに最大{{quantity}} 点が追加できます。",
+    "item": {
+      "click_to_view": "こちらよりチェック",
+      "empty_cart": "ショッピングカートに商品は入っていません",
+      "selling_plan": {
+        "name": "サブスクリプション情報",
+        "discount": "定期購入割引"
+      },
+      "remove": "この商品をカートから削除"
+    },
+    "payment": {
+      "subtotal_price": "小計",
+      "total_sum": "合計金額"
+    },
+    "checkout_proceeding": {
+      "subtotal": "小計",
+      "checkout": "購入手続きへ進む",
+      "continue_shopping": "お買い物へ進む"
+    },
+    "error": {
+      "coupon_code_expired": "クーポンコードは有効期限が過ぎています"
+    },
+    "next_step": {
+      "taxes_included_and_shipping_policy": "税込み。 <a href=\"{{link}}\">送料</a>は決済する時に計算されます。",
+      "taxes_included_and_shipping_at_checkout": "決済する時に含まれる税金と計算された配送料",
+      "taxes_not_included_and_shipping_policy_at_checkout": "決済する時に計算される税金と<a href=\"{{ link }}\">送料</a>",
+      "calculated_taxes_fees": "税金や送料は次のステップで計算されます"
+    }
+  },
+  "filters": {
+    "max_price": "最大価格は {{ price }}です",
+    "reset": "リセット",
+    "clear_all_filter": "すべて削除",
+    "product_count": "{{product_count}} 点の商品",
+    "price": {
+      "label": "価格"
+    }
+  },
+  "pagination": {
+    "page": {
+      "label": "ページネーション",
+      "previous": "前のページ",
+      "next": "次のページ"
+    },
+    "offset_info": "{{current_offset}} 〜 {{last_current_offset}} / {{total}} 件"
+  },
+  "unvisiable": {
+    "customer": {
+      "error_message_1": "メールアドレスを登録して、最新情報やキャンペーン情報などを入手しましょう",
+      "error_message_1001": "パスワードが間違っています",
+      "error_message_1002": "このユーザーが存在しません",
+      "error_message_1003": "アカウントが一時的にロックされてしまいました。詳しくはお問い合わせください。",
+      "error_message_1004": "操作が頻繁すぎます。後でもう一度やり直してください。",
+      "error_message_1005": "認証コードの有効期限が過ぎています",
+      "error_message_1006": "認証エラー",
+      "error_message_1007": "操作が頻繁すぎます。認証コードの再送信をお願いします。",
+      "error_message_1008": "第三者ログインは設定されていません",
+      "error_message_1009": "第三者ログインへの連携に失敗しました",
+      "error_message_1010": "送信失敗",
+      "error_message_1011": "アカウントが有効になっていません。パスワードやその他の情報を入力して登録してください。",
+      "error_message_1012": "異常が発生しています",
+      "error_message_1013": "異常が発生しています",
+      "error_message_1014": "コードの認証に失敗しました",
+      "error_message_1015": "ダイナミック認証に失敗しました",
+      "error_message_1016": "異常が発生しています",
+      "error_message_1017": "このアカウントがリスクにさらされています",
+      "error_message_1018": "メールアドレスを連携しました",
+      "error_message_1020": "ログインタイムアウト",
+      "error_message_1021": "ログインタイムアウト",
+      "error_message_1022": "アカウントが連携されました",
+      "error_message_1023": "異常が発生しています",
+      "error_message_1024": "異常が発生しています",
+      "error_message_1035": "認証コードを送信する",
+      "error_message_2": "異常が発生しています",
+      "error_message_2001": "ご入力いただいた携帯電話番号は既に登録されています",
+      "error_message_2002": "ご入力いただいたメールアドレスは既に登録されています",
+      "error_message_2003": "認証コードの送信が頻繁すぎます",
+      "error_message_2004": "認証コードの有効期限が過ぎています",
+      "error_message_2005": "認証コードが間違っています",
+      "error_message_2006": "操作が頻繁すぎます。認証コードの再取得を行なってください。",
+      "error_message_2007": "異常が発生しています。後でもう一度試してください。",
+      "error_message_2014": "このアカウントがリスクにさらされています",
+      "error_message_2016": "このアカウントがリスクにさらされています",
+      "error_message_2020": "システムがビジー状態です。後でもう一度お試しください。",
+      "error_message_3": "滞在時間が長すぎますので、ページを更新してください。",
+      "error_message_3001": "異常が発生しています。後でもう一度お試しください。",
+      "error_message_3002": "不正な操作です",
+      "error_message_3003": "認証コードの送信が頻繁すぎます",
+      "error_message_3004": "認証コードの有効期限が過ぎています",
+      "error_message_3005": "認証コードが間違っています",
+      "error_message_3006": "操作が頻繁すぎます。認証コードの再取得を行なってください。",
+      "error_message_3007": "この携帯番号が登録されていません",
+      "error_message_3008": "このメールアドレスが登録されていません",
+      "error_message_3009": "この携帯番号は他のアカウントに連携されています",
+      "error_message_3010": "このメールアドレスは他のアカウントに連携されています",
+      "error_message_3014": "コード送信エラー",
+      "error_message_3015": "このアカウントが有効化されました",
+      "error_message_3021": "システムがビジー状態です。後でもう一度お試しください。",
+      "error_message_3022": "このリンクは無効です",
+      "error_message_3023": "リンクのフォーマットが正しくありません 。",
+      "error_message_3024": "リンクパラメータエラー",
+      "error_message_3026": "アカウントフォーマットエラー",
+      "error_message_3027": "前回のパスワードと同じにはできません。",
+      "error_message_3029": "携帯電話番号での認証が対応されていません",
+      "error_message_4": "異常が発生しています",
+      "error_message_5": "異常が発生しています",
+      "error_message_6": "異常が発生しています",
+      "error_message_7": "パスワードは、英大文字、英小文字、数字を含んだ5〜40文字にしてください。"
+    }
+  },
+  "order": {
+    "order_status": {
+      "sequence": "No. {{id}}",
+      "canceled": "キャンセル済み",
+      "contact_us": "お問い合わせ",
+      "help_tips": "ご不明な点がございましたら、お問い合わせください：{{email}}"
+    },
+    "order_details": {
+      "time": "注文時間",
+      "products": {
+        "quantity": "数量"
+      },
+      "adjust": "丸め",
+      "remark": "備考欄"
+    },
+    "shipping": {
+      "information": "情報"
+    },
+    "order_list": {
+      "item_amount": "商品 ({{item}})",
+      "total_amount": "合計{{transPackages}}点のアイテム",
+      "no_record": "お客様のご購入履歴はありません。"
+    },
+    "fulfillment": {
+      "createTime": "配達時間:{{time}}"
+    },
+    "payment": {
+      "payment": "支払い",
+      "payment_status": "支払いステータス",
+      "billing_address": "請求先住所"
+    }
+  },
+  "transaction": {
+    "general": {
+      "shipping_fee": "送料",
+      "free_charge": "送料無料",
+      "order_tip": "チップ",
+      "order_tax": "消費税",
+      "trade_coupon_discount": "割引"
+    },
+    "payment": {
+      "total": "合計",
+      "continue_shopping": "お買い物を続ける",
+      "saved": "節約した金額"
+    },
+    "order": {
+      "rebuy": "再購入"
+    },
+    "discount": {
+      "coupon_code": "クーポンコード"
+    }
+  },
+  "trade": {
+    "reduction_code": {
+      "giftcard": "ギフトカード"
+    }
+  },
+  "infinite_scroll": {
+    "button_desc": "{{last_current_offset}} / {{total}} 件",
+    "load_more": "もっと見る",
+    "load_more_items": "{{current_offset}} ~ {{last_current_offset}} / {{total}} 点のアイテムを読み込み中"
+  },
+  "search": {
+    "count_results": "{{count}}件の検索結果",
+    "product_list": {
+      "title": "商品"
+    }
+  },
+  "sales": {
+    "general": {
+      "apply_common": "適用"
+    }
+  }
+}

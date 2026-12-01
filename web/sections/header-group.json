@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "global-header": {
+      "type": "global-header",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "allow_season_override": true
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    }
+  },
+  "order": [
+    "global-header"
+  ]
+}

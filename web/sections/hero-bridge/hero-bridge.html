@@ -1,4 +1,4 @@
-{{#var hb_css_src = "./hero-bridge.css" | asset_url() /}}
+{{#var hb_css_src = "sv-hero-bridge/sv-hero-bridge.css" | asset_url() /}}
 {{#stylesheet hb_css_src unique_key=hb_css_src preload=true rel="stylesheet" /}}
 
 {{#var pin_1_prod = section.settings.pin_1_product /}}
@@ -370,7 +370,7 @@
   <div class="svd-visually-hidden" role="status" aria-live="polite" data-sv-sr-live></div>
 </section>
 
-<script src="{{ "./hero-bridge.js" | asset_url() }}" defer></script>
+<script src="{{ "sv-hero-bridge/sv-hero-bridge.js" | asset_url() }}" defer></script>
 
 {{#schema}}
 {

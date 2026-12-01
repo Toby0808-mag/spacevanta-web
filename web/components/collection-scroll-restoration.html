@@ -1,0 +1,27 @@
+{{#if request.page_type == "collection" }}
+  <style>
+    html[data-collection-restore-pending] theme-infinite-scroll {
+      visibility: hidden;
+    }
+  </style>
+  <script>
+    (() => {
+      if (window.history.state?.slCollection?.version !== 4) return;
+      const root = document.documentElement;
+      const previousScrollRestoration = window.history.scrollRestoration;
+      root.dataset.collectionScrollRestoration = previousScrollRestoration;
+      root.dataset.collectionRestorePending = '';
+      window.history.scrollRestoration = 'manual';
+      const resetScroll = () => window.scrollTo({ top: 0, behavior: 'auto' });
+      resetScroll();
+      window.requestAnimationFrame(resetScroll);
+
+      window.setTimeout(() => {
+        if (!('collectionRestorePending' in root.dataset)) return;
+        delete root.dataset.collectionRestorePending;
+        delete root.dataset.collectionScrollRestoration;
+        window.history.scrollRestoration = previousScrollRestoration;
+      }, 15000);
+    })();
+  </script>
+{{/if}}

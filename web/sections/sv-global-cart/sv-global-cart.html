@@ -1,0 +1,209 @@
+{{#var sv_motion_css = "sv-driver/sv-motion.css" | asset_url() /}}
+{{#stylesheet sv_motion_css unique_key=sv_motion_css preload=true rel="stylesheet" /}}
+{{#var sv_cart_base_css = "sv-cart/sv-cart.css" | asset_url() /}}
+{{#stylesheet sv_cart_base_css unique_key=sv_cart_base_css preload=true rel="stylesheet" /}}
+{{#var sv_cart_css = "sv-global-cart/sv-global-cart.css" | asset_url() /}}
+{{#stylesheet sv_cart_css unique_key=sv_cart_css preload=true rel="stylesheet" /}}
+
+<section
+  id="sv-global-cart"
+  class="sv-cart-page"
+  data-sv-module="global-cart"
+  data-sv-l5="L5@v01"
+  data-sv-delta="0"
+  data-sv-state="cart_empty_guided"
+>
+  <div class="sv-cart-page__inner">
+    <header class="sv-cart-head">
+      <div class="sv-cart-head__left">
+        <a class="sv-cart-a3-link" href="#tbd" data-sv-route-key="route.collection_all" data-sv-deferred="true">← Continue Shopping</a>
+        <h1 class="sv-cart-title">Your Bag (<span data-sv-cart-count>{{#if cart.item_count}}{{cart.item_count}}{{#else /}}0{{/if}}</span>)</h1>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="sv-cart-c3-chip">Mixed Cart Supported · Zero Blocking</span>
+        <button type="button" class="sv-cart-a3-link" data-sv-open-cart-drawer>Preview Drawer</button>
+      </div>
+    </header>
+
+    <div class="sv-cart-main" data-sv-cart-main {{#if cart.item_count}}{{#else /}}hidden{{/if}}>
+      <div>
+        <div class="sv-cart-progress" data-sv-progress-wrap="page" hidden>
+          <p class="sv-cart-progress__copy" data-sv-progress-copy="page"></p>
+          <div class="sv-m02-track" aria-hidden="true">
+            <span class="sv-m02-fill" data-sv-progress-fill="page"></span>
+          </div>
+        </div>
+
+        <div class="sv-cart-items" data-sv-cart-items></div>
+
+        <details class="sv-cart-note">
+          <summary class="sv-cart-note__sum">Order Note (Optional)</summary>
+          <textarea
+            class="sv-cart-note__field"
+            data-sv-cart-note-input
+            placeholder="Add delivery instructions or workshop reference..."
+          >{{#if cart.note}}{{cart.note}}{{/if}}</textarea>
+        </details>
+      </div>
+
+      <aside class="sv-cart-summary" aria-label="Order Summary">
+        <div class="sv-cart-ts3" data-sv-ts3>
+          <div class="sv-cart-ts3__line1" data-sv-ts3-line1 hidden>
+            <span class="sv-cart-ts3__seg" data-sv-slot="duty" hidden></span>
+            <span class="sv-cart-ts3__seg" data-sv-slot="leadtime" hidden></span>
+            <span class="sv-cart-ts3__seg" data-sv-slot="threshold" hidden></span>
+          </div>
+          <p class="sv-cart-ts3__line2" data-sv-slot="currency_settle">
+            {{ section.settings.currency_settle_note | default("Displayed in local currency · Single Stripe gateway settles automatically in HKD") }}
+          </p>
+        </div>
+
+        <div class="sv-cart-summary__row">
+          <span>Subtotal</span>
+          <strong data-sv-cart-subtotal>{{#if cart.total_price}}{{cart.total_price}}{{#else /}}HK$0.00{{/if}}</strong>
+        </div>
+
+        <form action="/cart" method="post" novalidate>
+          <button
+            type="submit"
+            name="checkout"
+            class="sv-act sv-act--a1 sv-m04-checkout sv-cart-checkout-btn"
+            data-sv-checkout-trigger="page"
+          >Proceed to Checkout →</button>
+        </form>
+        <p class="sv-cart-degraded-note">Taxes and final shipping are confirmed at native checkout.</p>
+      </aside>
+    </div>
+
+    <div class="sv-cart-empty" data-sv-cart-empty>
+      <p class="sv-cart-title" style="font-size:1.125rem;">Your bag is currently empty.</p>
+      <p class="sv-cart-degraded-note">
+        Explore calibrated objects, modular <span translate="no" class="notranslate">Bundle</span> kits, or <span translate="no" class="notranslate">MTO</span> pieces.
+      </p>
+      <a class="sv-act sv-act--a2 sv-cart-a2-btn" href="#tbd" data-sv-route-key="route.collection_all" data-sv-deferred="true">Explore Core Shelf →</a>
+    </div>
+
+    {{#if section.settings.show_companion_row}}
+      <section class="sv-cart-companion" aria-labelledby="sv-cart-comp-heading">
+        <h2 id="sv-cart-comp-heading" class="sv-cart-companion__h2">
+          {{ section.settings.companion_heading | default("Companion Small Objects") }}
+        </h2>
+        <div class="sv-cart-companion__grid">
+          {{#if section.settings.companion_collection.products}}
+            {{#for item in section.settings.companion_collection.products limit:4}}
+              <article class="sv-cart-pcard" data-sv-role="COLD">
+                <div class="sv-cart-pcard__media">{{item.title}}</div>
+                <div class="sv-cart-pcard__foot">
+                  <span>{{item.title}}</span>
+                  <button
+                    type="button"
+                    class="sv-act sv-cart-pcard__plus"
+                    data-sv-companion-plus
+                    data-sv-sku="{{item.id}}"
+                    data-sv-variant-id="{{item.selected_or_first_available_variant.id}}"
+                    data-sv-title="{{item.title}}"
+                    aria-label="Add {{item.title}}"
+                  >+</button>
+                </div>
+              </article>
+            {{/for}}
+          {{#else /}}
+            <article class="sv-cart-pcard" data-sv-role="COLD">
+              <div class="sv-cart-pcard__media">Cable Alignment Pin</div>
+              <div class="sv-cart-pcard__foot">
+                <span>Cable Alignment Pin</span>
+                <button type="button" class="sv-act sv-cart-pcard__plus" data-sv-companion-plus data-sv-sku="comp-01" data-sv-variant-id="comp-var-01" data-sv-title="Cable Alignment Pin" aria-label="Add Cable Alignment Pin">+</button>
+              </div>
+            </article>
+            <article class="sv-cart-pcard" data-sv-role="COLD">
+              <div class="sv-cart-pcard__media">Felt Base Pad</div>
+              <div class="sv-cart-pcard__foot">
+                <span>Felt Base Pad</span>
+                <button type="button" class="sv-act sv-cart-pcard__plus" data-sv-companion-plus data-sv-sku="comp-02" data-sv-variant-id="comp-var-02" data-sv-title="Felt Base Pad" aria-label="Add Felt Base Pad">+</button>
+              </div>
+            </article>
+            <article class="sv-cart-pcard" data-sv-role="COLD">
+              <div class="sv-cart-pcard__media">Micro-Hex Key</div>
+              <div class="sv-cart-pcard__foot">
+                <span>Micro-Hex Key</span>
+                <button type="button" class="sv-act sv-cart-pcard__plus" data-sv-companion-plus data-sv-sku="comp-03" data-sv-variant-id="comp-var-03" data-sv-title="Micro-Hex Key" aria-label="Add Micro-Hex Key">+</button>
+              </div>
+            </article>
+            <article class="sv-cart-pcard" data-sv-role="COLD">
+              <div class="sv-cart-pcard__media">Calibration Card</div>
+              <div class="sv-cart-pcard__foot">
+                <span>Calibration Card</span>
+                <button type="button" class="sv-act sv-cart-pcard__plus" data-sv-companion-plus data-sv-sku="comp-04" data-sv-variant-id="comp-var-04" data-sv-title="Calibration Card" aria-label="Add Calibration Card">+</button>
+              </div>
+            </article>
+          {{/if}}
+        </div>
+      </section>
+    {{/if}}
+  </div>
+
+  <div class="sv-cart-mobile-bar" data-sv-mobile-bar {{#if cart.item_count}}{{#else /}}hidden{{/if}}>
+    <div>
+      <span style="font-size:0.75rem;display:block;">Subtotal</span>
+      <strong data-sv-cart-subtotal>{{#if cart.total_price}}{{cart.total_price}}{{#else /}}HK$0.00{{/if}}</strong>
+    </div>
+    <form action="/cart" method="post" novalidate>
+      <button
+        type="submit"
+        name="checkout"
+        class="sv-act sv-act--a1 sv-m04-checkout sv-cart-mobile-bar__btn"
+        data-sv-checkout-trigger="mobile"
+      >Proceed to Checkout →</button>
+    </form>
+  </div>
+</section>
+
+{{#component "sv-cart/sv-cart-drawer" /}}
+
+{{#var sv_cart_js = "sv-cart/sv-cart.js" | asset_url() /}}
+{{#script sv_cart_js /}}
+{{#var sv_global_cart_js = "sv-global-cart/sv-global-cart.js" | asset_url() /}}
+{{#script sv_global_cart_js /}}
+
+{{#schema}}
+{
+  "name": "SpaceVanta Global Cart",
+  "icon": "shoppingCart",
+  "tag": "div",
+  "class": "sv-global-cart-section",
+  "settings": [
+    {
+      "type": "switch",
+      "id": "show_companion_row",
+      "label": "Show Companion Small Objects Row (1A)",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "companion_heading",
+      "label": "Companion Row Heading",
+      "default": "Companion Small Objects"
+    },
+    {
+      "type": "collection",
+      "id": "companion_collection",
+      "label": "Companion Collection (PC-1)"
+    },
+    {
+      "type": "text",
+      "id": "currency_settle_note",
+      "label": "Settlement Note",
+      "default": "Displayed in local currency · Single Stripe gateway settles automatically in HKD"
+    }
+  ],
+  "presets": [
+    {
+      "name": "SpaceVanta Global Cart",
+      "category": "Cart",
+      "settings": {
+        "show_companion_row": true
+      }
+    }
+  ]
+}
+{{/schema}}

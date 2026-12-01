@@ -1,0 +1,676 @@
+{
+  "customer": {
+    "general": {
+      "email_empty_hint": "이메일을 입력하세요",
+      "enter_verification_code": "검증암호를 입력하세요",
+      "phone_empty_message": "핸드폰 번호를 입력하세요",
+      "repeat_passport_error": "두번 입력한 비밀번호가 일치하지 않습니다",
+      "send_error": "우선 검증번호를 발송하세요",
+      "username_empty_hint": "이메일 혹은 핸드폰 번호를 입력하세요",
+      "sign_out": "로그아웃",
+      "orders": "주문",
+      "and_button": "와",
+      "password": "비밀번호",
+      "verification_code": "검증번호",
+      "send": "발송",
+      "resend": "다시 발송",
+      "title": "페이지 제목",
+      "cancel": "취소",
+      "save": "저장",
+      "email_tip": "비밀번호 재설정 이메일이 발송됩니다",
+      "phone_tip": "비밀번호 재설정을 위한 문자메시지",
+      "email": "이메일",
+      "phone": "핸드폰 번호",
+      "password_empty_hint": "비밀번호를 입력하세요",
+      "repeat_password": "비밀번호 중복",
+      "sign_in": "로그인",
+      "register": "등록",
+      "login_method": "혹은 다음 방식으로 로그인",
+      "sign_in_activate": "고객님의 계정 {{account}}에 인증번호가 전송되어 인증 후 계정을 활성화할 수 있습니다.",
+      "sign_in_activate_title": "계정 활성화",
+      "sign_up": "등록",
+      "bind_email": "이메일 바인딩",
+      "cancel_common": "취소",
+      "new_email": "새 이메일",
+      "bind_phone": "핸드폰 연동",
+      "subscription_desc": "가게의 최신 행사 소식을 얻을 수 있습니다.",
+      "verification_code_success": "로그인 {{type}} <em>{{value}}</em>에 인증번호가 전송되었습니다, 아래에 인증번호를 입력해주세요."
+    },
+    "account": {
+      "unregister": "계정 탈퇴",
+      "revoke_message": "계정이 로그아웃 중이고, 계정 데이터는 {{time}} 삭제되며, 해당 날짜까지 로그아웃을 취소할 수 있습니다.",
+      "revoke_btn": "탈퇴 취소",
+      "personal_information": "개인정보",
+      "phone": "핸드폰",
+      "email": "이메일",
+      "first_name": "이름",
+      "last_name": "성씨",
+      "birthday": "생일",
+      "gender": "성별",
+      "gender_secret": "비밀",
+      "gender_male": "남",
+      "gender_female": "여",
+      "delete_deadline_tip": "사용자 데이터가 {{time}}에서 삭제됩니다",
+      "delete_account": "계좌를 해지합니다",
+      "verify_email_message": "로그아웃 작업을 진행하기 전에, 우리는 당신의 신원을 확인해야 합니다.메일박스 {{email}} 에서 인증번호 메일을 받을 것입니다",
+      "verify_phone_message": "로그아웃 작업을 진행하기 전에, 우리는 당신의 신원을 확인해야 합니다.고객님의 핸드폰{{phone}} 에 인증 문자가 올 것입니다",
+      "delete_account_notify": "이 계정 해지를 신청하실 수 있습니다.계정이 로그아웃되면 이 계정을 식별하기 위한 모든 정보가 삭제됩니다.아래포함:",
+      "name": "이름입니다",
+      "delete_account_email": "이메일",
+      "ip_address": "IP 주소입니다",
+      "credit_card_number": "신용카드 번호입니다",
+      "deadline": "업무보고의 목적으로 당신의 주문서를 볼 수 있을 것입니다.계정 데이터는 9일 후 삭제됩니다.이 날짜 이전에 이 과정을 취소할 수 있습니다.",
+      "modify_email": "이메일 수정",
+      "next": "다음",
+      "confirm_btn": "확인",
+      "modify_phone": "핸드폰 수정",
+      "account_binding": "아이디 귀속",
+      "username": "이름",
+      "not_set": "설정되지 않았습니다",
+      "account_information": "계정입니다",
+      "select_date": "날짜 선택",
+      "entry": {
+        "center": "계정 센터로 이동",
+        "login": "계정 로그인"
+      }
+    },
+    "register": {
+      "tips_agree_with_the_shop": "가게를 동의합니다",
+      "privacy_policy": "개인정보 정책",
+      "terms_of_service": "서비스 조항",
+      "go_to_login": "로그인하기"
+    },
+    "subscription": {
+      "subscribe_button": "구독",
+      "email": "이메일",
+      "subscription_hint": "구독 성공",
+      "unsubscribe_confirm_text": "구독 취소",
+      "unsubscribe_title": "구독 취소",
+      "unsubscribe_subtitle": "우리는 당신이 떠난 것에 대해 유감스럽게 생각합니다!가입 취소 이유를 알려 주십시오:",
+      "reason_other_placeholder": "내용을 입력하세요",
+      "email_subscribe_error_tip": "이 이메일은 이미 다른 계정으로 연동되었습니다",
+      "email_subscription_text": "이메일을 통해 구독한 판촉 정보를 받을수 있습니다",
+      "save_button": "저장",
+      "phone": "핸드폰",
+      "unsubscribe_tip": "구독 취소후 당신은 새로운 판촉 정보를 받을 수 없습니다",
+      "phone_subscribe_error_tip": "이 휴대폰은 이미 다른 계정으로 연동되었습니다",
+      "phone_subscription_text": "핸드폰을 통해 구독한 판촉 정보를 접수합니다",
+      "subscription_title": "구독",
+      "unsubscribe_reason1": "나는 이런 우편물을 받고 싶지 않습니다.",
+      "unsubscribe_reason2": "내가 받은 우편물의 양이 너무 많습니다.",
+      "unsubscribe_reason3": "나는 이런 메일을 구독한 적이 없습니다.",
+      "unsubscribe_reason4": "메일 내용은 나와 무관합니다.",
+      "unsubscribe_reason5": "메일 내용이 너무 길어요",
+      "unsubscribe_reason6": "기타"
+    },
+    "email": {
+      "mail_common": "이메일"
+    },
+    "activate": {
+      "normal_title_with_discount_code": "계정을 활성화하고 할인 코드를 받으십시오.",
+      "normal_title": "계정을 활성화시킵니다",
+      "button": "활성화"
+    },
+    "address": {
+      "edit_shipping_address": "배송 주소 편집",
+      "first_name": "이름",
+      "last_name": "성",
+      "company": "회사",
+      "address1": "상세 주소 ",
+      "address2": "상세 주소 2",
+      "country": "국가/지역",
+      "province": "성",
+      "city": "도시",
+      "district": "구",
+      "zip_code": "우편번호",
+      "phone": "휴대폰 번호",
+      "set_default_address": "묵인 주소로 설정",
+      "no_address_data": "현재 발송 주소가 없습니다",
+      "add_address": "새로운 주소 추가하기",
+      "address_full_tip": "50개 주소를 저장했고 추가할수 없습니다",
+      "default": "묵인",
+      "delete_address": "주소 삭제"
+    },
+    "company": {
+      "register": {
+        "success": {
+          "title": "작성해 주셔서 감사합니다!",
+          "description": "양식이 성공적으로 제출되었습니다."
+        },
+        "title": "회사 계정 신청",
+        "button": "제출"
+      },
+      "email": {
+        "placeholder": "이메일"
+      },
+      "first_name": {
+        "placeholder": "이름"
+      },
+      "last_name": {
+        "placeholder": "성씨"
+      },
+      "company_name": {
+        "placeholder": "회사명"
+      },
+      "account": {
+        "shipping": "회사 배송 주소",
+        "billTitle": "회사 청구서 수신 주소",
+        "link": "법인계좌 신청"
+      },
+      "phone": {
+        "placeholder": "휴대폰 번호"
+      },
+      "country": {
+        "placeholder": "국가/지역"
+      },
+      "province": {
+        "placeholder": "성"
+      },
+      "city": {
+        "placeholder": "도시"
+      },
+      "district": {
+        "placeholder": "구역"
+      },
+      "zip": {
+        "placeholder": "우편번호"
+      },
+      "address": {
+        "placeholder": "상세 주소"
+      },
+      "address2": {
+        "placeholder": "상세 주소2"
+      },
+      "billingSameAsShipping": {
+        "placeholder": "회사 계산서 주소와 수령 주소가 동일합니다"
+      },
+      "billing": {
+        "phone": {
+          "placeholder": "휴대폰 번호"
+        },
+        "country": {
+          "placeholder": "국가/지역"
+        },
+        "province": {
+          "placeholder": "성"
+        },
+        "city": {
+          "placeholder": "도시"
+        },
+        "district": {
+          "placeholder": "구역"
+        },
+        "zip": {
+          "placeholder": "우편번호"
+        },
+        "address": {
+          "placeholder": "상세 주소"
+        },
+        "address2": {
+          "placeholder": "상세 주소2"
+        }
+      }
+    },
+    "forget_password": {
+      "forget_password_tips": "비밀번호 잊어버렸습니다",
+      "reset_password": "비밀번호 재설정"
+    },
+    "login": {
+      "member_login_common": "회원 등록"
+    },
+    "phone": {
+      "mobile_common": "핸드폰"
+    }
+  },
+  "general": {
+    "404": {
+      "title": "404 페이지가 존재하지 않습니다",
+      "subtext": "찾을 페이지가 없습니다있다"
+    },
+    "footer": {
+      "subscribe_success": "구독 성공"
+    },
+    "modal": {
+      "close": "현재 모달 닫기"
+    },
+    "slideshow": {
+      "pagination": {
+        "previous": "이전 캐러셀 이미지 보기",
+        "next": "다음 캐러셀 이미지 보기",
+        "item": "캐러셀 이미지 {{index}} 보기"
+      },
+      "autoplay": {
+        "pause": "캐러셀 일시정지",
+        "play": "캐러셀 재생"
+      },
+      "carousel": {
+        "track_label": "캐러셀"
+      }
+    },
+    "general": {
+      "proofing_tip": "죄송합니다, 방문하신 가게는 이미 문을 닫았습니다. <br/> 잠시 후에 다시 시도해 주십시오. (이 줄의 번역은 모두 대문자로 해야 합니다)",
+      "all_products": "모든 제품",
+      "collections": "컬렉션",
+      "home": "초기 화면",
+      "loading": "로딩",
+      "username": "성명",
+      "email": "이메일",
+      "tel_phone": "전화번호"
+    },
+    "breadcrumb": {
+      "label": "브레드크럼 탐색"
+    },
+    "header": {
+      "cart": "바구니",
+      "menu": {
+        "open": "메인 탐색 메뉴 열기"
+      },
+      "search": {
+        "open": "검색"
+      },
+      "login": "로그인"
+    },
+    "quantity_selector": {
+      "decrease": "수량 줄이기",
+      "input": "수량",
+      "increase": "수량 늘리기"
+    },
+    "order_tracking": {
+      "other_phone": "핸드폰 번호",
+      "email": "이메일",
+      "phone": "핸드폰",
+      "other_email": "이메일",
+      "orderId": "주문 아이디"
+    },
+    "video": {
+      "play": "동영상 재생"
+    },
+    "share_button_text": "나누다",
+    "copy_success_text": "붙여넣기 보드에 링크 복사됨",
+    "share": {
+      "modal": {
+        "close": "공유 모달 닫기"
+      },
+      "to_platform": "{{platform}}에 공유",
+      "more": "더 많은 공유 옵션"
+    },
+    "copy_button_text": "복사",
+    "announcement_bar": {
+      "carousel": {
+        "track_label": "공지사항 캐러셀",
+        "previous": "이전 공지 보기",
+        "next": "다음 공지 보기"
+      }
+    },
+    "contact_us": {
+      "success_feedback": "연락 주셔서 감사합니다, 빠른 시일 내에 회신 드리겠습니다."
+    },
+    "image": {
+      "link": "이미지 보기"
+    },
+    "password": {
+      "you_are_admin": "당신은 가게 주인입니까?",
+      "log_in_here": "여기에 로그인합니다.",
+      "use_password_enter": "암호를 사용하여 스토어에 액세스하기",
+      "modal": {
+        "close": "비밀번호 모달 닫기"
+      },
+      "entry_store": "상접 진입"
+    },
+    "search": {
+      "search": "여기에 입력하고 검색하세요\"가 됩니다",
+      "search_hint": "“{{key}}” 검색"
+    },
+    "before_after": {
+      "link": "전후 비교 보기",
+      "slider": "스와이프하여 전후 비교하기"
+    },
+    "countdown": {
+      "days": "일",
+      "hours": "시간",
+      "minutes": "분",
+      "seconds": "초"
+    },
+    "address": {
+      "address": "주소"
+    },
+    "handle_success": "작업 성공",
+    "localization": {
+      "current_language": "언어 선택, 현재 {{language}}",
+      "current_country": "국가/지역 선택, 현재 {{country}}",
+      "select_language": "언어 선택: {{language}}",
+      "select_country": "국가/지역 선택: {{country}}"
+    },
+    "map": {
+      "label": "스토어 지도",
+      "open_google": "Google 지도에서 열기"
+    },
+    "select": {
+      "placeholder": "선택..."
+    },
+    "text_columns_with_image": {
+      "card_group": "이미지 및 텍스트 카드 그룹"
+    }
+  },
+  "products": {
+    "product_list": {
+      "card": {
+        "product_detail_link": "{{product}} 상품 상세 보기"
+      },
+      "price_break_tag": "대량정가 가능",
+      "sale": "판매",
+      "save_byjs": "{{priceDom}} 혜택",
+      "save_ratio": "{{price}}% OFF",
+      "quick_add": {
+        "add_to_cart": "{{product}} 장바구니에 추가",
+        "select_variant": "{{product}} 옵션 선택"
+      },
+      "carousel": {
+        "previous_group": "이전 상품 그룹",
+        "next_group": "다음 상품 그룹",
+        "track_label": "상품 목록"
+      },
+      "filters_selected": "{{count}}개 선택됩니다",
+      "quick_shop": "빠른 쇼핑",
+      "add_to_cart": "바구니에 담기",
+      "select_product_all_options": "선택한 제품 변형은 불완전하거나 사용할 수 없습니다. 다시 선택해주세요",
+      "no_product": "분류 아래 상품이 없습니다.",
+      "products": "상품"
+    },
+    "product_details": {
+      "inventory_low_stock_show_count": "저재고: 잔여 {{ quantity }}",
+      "inventory_low_stock": "저재고",
+      "inventory_in_stock_show_count": "재고: 잔여 {{ quantity }}",
+      "inventory_in_stock": "현물",
+      "inventory_out_of_stock_continue_selling": "현물",
+      "inventory_out_of_stock": "품절",
+      "taxes_included": "세금포함료",
+      "shipping_policy": "결제 시 <a href=\"{{ link }}\"> 배송비 </a>를 계산",
+      "amount": "수량",
+      "each_price": "{{price}}/개당",
+      "moq_increment": "{{num}}배수",
+      "moq_minimum": "최소구매{{num}}",
+      "moq_maximum": "최대 {{num}}개 구매 가능",
+      "price_break_title": "대량정가",
+      "price_breaks_view_more": "더 보기",
+      "price_breaks_view_less": "접기",
+      "default_placeholder": "{{attrName}}을 선택하세요",
+      "expander_view_more": "더 보기",
+      "expander_view_less": "접기",
+      "media": {
+        "item": "상품 미디어 {{index}} 보기",
+        "preview": {
+          "track_label": "상품 미디어 미리보기 목록",
+          "close": "상품 미디어 미리보기 닫기"
+        },
+        "previous": "이전 상품 미디어 보기",
+        "next": "다음 상품 미디어 보기"
+      },
+      "message": "댓글",
+      "view_details": "세부 정보 보기",
+      "enter_email_address": "이메일을 입력하세요"
+    },
+    "general": {
+      "variant_property_color": "색깔",
+      "suffix": {
+        "unavailable": "구매할 수 없음"
+      },
+      "sold_out": "판매됨",
+      "unavailable": "해당 상품이 존재하지 않습니다",
+      "from_price_html": "{{price}}에서",
+      "no_product_data_found": "현재 상품 데이터가 없습니다. 잠시후 다시 시도하세요"
+    },
+    "giftcard": {
+      "seoTitle": "고객님 {{ shop }} 의 기프트 카드 잔액이 {{ value }}입니다!",
+      "title": "당신의 기프트 카드",
+      "invalid_tip": "기프트 카드가 잘못되었습니다. 다른 기프트 카드를 구입하십시오",
+      "receive_tip": "기프트 카드를 받으시기 바랍니다",
+      "balance": "균형",
+      "expired_date": "만료일",
+      "receive_at": "만료 날짜",
+      "permanent": "영구적인",
+      "buy_giftcard": "기프트 카드 구입",
+      "use_giftcard": "기프트 카드 사용",
+      "use_giftcard_tip": "체크아웃 시 공제를 위해 기프트 카드 번호를 입력할 수 있습니다"
+    },
+    "filters": {
+      "price": {
+        "label": "가격"
+      },
+      "more_than": "이상",
+      "less_than": "미만",
+      "filter_button": "선별",
+      "clear": "지우다",
+      "confirm": "확인",
+      "sort_button": "정렬"
+    },
+    "product_search": {
+      "search": "검색.",
+      "search_no_results": "당신이 검색한 \"{{keyword}}\" 는 아무런 기록이 없습니다",
+      "ount_results": "{{count}} 개 기록"
+    }
+  },
+  "onboarding": {
+    "product_title": "제품 제목 예"
+  },
+  "footer": {
+    "social_media": {
+      "link": "{{platform}}에서 {{shop}} 방문"
+    }
+  },
+  "blog": {
+    "blog_list": {
+      "readmore": "더 보기"
+    },
+    "general": {
+      "back": "블로그로 돌아가기"
+    },
+    "comment": {
+      "single_count": "{{count}}댓글",
+      "title": "{{comment_length}}개의 댓글",
+      "comment_audit_tip": "귀하의 의견이 제출되었으며 검토가 필요합니다.",
+      "success": "성공적으로 제출됨",
+      "post_comment": "코멘트를 제출합니다",
+      "moderated_tip": "리뷰는 심사를 거쳐 통과된 후에만 게시할 수 있으니 주의하시기 바랍니다."
+    }
+  },
+  "cart": {
+    "cart_bubble": {
+      "view_cart_with_count": "장바구니, {{count}}개 상품",
+      "view_cart": "장바구니 보기"
+    },
+    "cart_drawer": {
+      "close": "장바구니 닫기"
+    },
+    "cart_notification": {
+      "close": "장바구니 추가 알림 닫기"
+    },
+    "cart": {
+      "added_to_cart": "바구니에 추가했습니다",
+      "cart_subtotal": "바구니 총 금액",
+      "cart_view": "바구니 보기"
+    },
+    "cart_quantity_error": "이 상품은 장바구니에 {{quantity}}개만 추가할 수 있습니다.",
+    "item": {
+      "click_to_view": "보려면 클릭",
+      "empty_cart": "당신의 바구니가 비었습니다",
+      "selling_plan": {
+        "name": "구독 정보",
+        "discount": "구독 할인"
+      },
+      "remove": "이 상품을 장바구니에서 제거"
+    },
+    "payment": {
+      "subtotal_price": "상품 총가격",
+      "total_sum": "합계"
+    },
+    "checkout_proceeding": {
+      "subtotal": "소계",
+      "checkout": "결산",
+      "continue_shopping": "쇼핑하러 가기"
+    },
+    "error": {
+      "coupon_code_expired": "할인 코드가 만료되었습니다"
+    },
+    "next_step": {
+      "taxes_included_and_shipping_policy": "세금 포함. <a href=\"{{link}}\">배송비</a>는 결제 시 계산됩니다.",
+      "taxes_included_and_shipping_at_checkout": "계산시 포함된 세금과 계산운임",
+      "taxes_not_included_and_shipping_policy_at_checkout": "세금 및 <a href=\"{{ link }}\">배송비</a>는 결제 시 계산됩니다.",
+      "calculated_taxes_fees": "다음으로 세금과 운비를 계산합니다"
+    }
+  },
+  "filters": {
+    "max_price": "최대 가격 {{ price }}",
+    "reset": "리셋",
+    "clear_all_filter": "모두 삭제",
+    "product_count": "{{product_count}}개 제품",
+    "price": {
+      "label": "가격"
+    }
+  },
+  "pagination": {
+    "page": {
+      "label": "페이지네이션 탐색",
+      "previous": "이전 페이지",
+      "next": "다음 페이지"
+    },
+    "offset_info": "{{current_offset}} ~ {{last_current_offset}} / {{total}} 항목"
+  },
+  "unvisiable": {
+    "customer": {
+      "error_message_1": "이메일을 등록하여 업데이트, 독점 혜택 등의 정보를 얻습니다",
+      "error_message_1001": "비밀번호 오류",
+      "error_message_1002": "사용자가 존재하지 않습니다",
+      "error_message_1003": "당신의 아이디 이상으로 사용 금지되었습니다. 상가와 연락하여 해제하세요",
+      "error_message_1004": "조작이 빈번하니, 잠시 후에 다시 시도해 주십시오.",
+      "error_message_1005": "검증번호 시간 초과",
+      "error_message_1006": "검증번호 오류",
+      "error_message_1007": "인증번호 조작이 잦습니다. 인증번호를 다시 받으십시오",
+      "error_message_1008": "제3자 채널 로그인 설정이 되어 있지 않습니다.",
+      "error_message_1009": "서드파티 인터페이스를 호출하는 데 실패했습니다",
+      "error_message_1010": "보내는 데 실패했습니다",
+      "error_message_1011": "계정이 활성화되지 않았습니다. 비밀번호 및 기타 정보를 입력하려면 등록하세요.",
+      "error_message_1012": "서비스가 이상합니다",
+      "error_message_1013": "서비스가 이상합니다",
+      "error_message_1014": "인증 번호를 확인할 수 없습니다.",
+      "error_message_1015": "동적 인증 번호를 확인하십시오.",
+      "error_message_1016": "서비스가 이상합니다",
+      "error_message_1017": "이 계정은 위험이 있습니다.",
+      "error_message_1018": "이메일이 바인딩되었습니다.",
+      "error_message_1020": "로그인 시간이 초과되었습니다.",
+      "error_message_1021": "로그인 시간이 초과되었습니다.",
+      "error_message_1022": "계정이 연동되었습니다.",
+      "error_message_1023": "서비스가 이상합니다",
+      "error_message_1024": "서비스가 이상합니다",
+      "error_message_1035": "인증 코드를 보내주세요",
+      "error_message_2": "서비스가 이상합니다",
+      "error_message_2001": "핸드폰 번호 이미 등록됨",
+      "error_message_2002": "이메일 이미 등록됨",
+      "error_message_2003": "여러번 검증번호 발송",
+      "error_message_2004": "검증번호 시간 초과",
+      "error_message_2005": "검증번호 오류",
+      "error_message_2006": "검증번호를 이미 여러번 사용하여 다른 검증번호를 사용하세요",
+      "error_message_2007": "서비스가 이상합니다. 나중에 다시 시도합니다.",
+      "error_message_2014": "계좌번호는 위험이 존재합니다",
+      "error_message_2016": "계좌번호는 위험이 존재합니다",
+      "error_message_2020": "시스템이 바쁩니다. 잠시 후에 다시 시도하십시오.",
+      "error_message_3": "체류 시간이 너무 길어서 페이지를 새로 고칩니다.",
+      "error_message_3001": "서비스가 이상합니다. 나중에 다시 시도합니다.",
+      "error_message_3002": "핸드폰/이메일을 귀속하지 않은 사용자가 비밀번호 수정을 시도합니다",
+      "error_message_3003": "여러번 검증번호 발송",
+      "error_message_3004": "검증번호 시간초과",
+      "error_message_3005": "검증번호 오류",
+      "error_message_3006": "검증번호를 이미 여러번 사용하여 다른 검증번호를 사용하세요",
+      "error_message_3007": "핸드폰 번호 등록되지 않음",
+      "error_message_3008": "이메일 등록되지 않음",
+      "error_message_3009": "핸드폰 번호 이미 귀속됨",
+      "error_message_3010": "이메일 이미 귀속됨",
+      "error_message_3014": "메시지/이메일 템플릿 렌더링 실패",
+      "error_message_3015": "계정이 활성화되었습니다",
+      "error_message_3021": "시스템이 바쁩니다. 잠시 후에 다시 시도하십시오.",
+      "error_message_3022": "링크가 비활성화됨",
+      "error_message_3023": "잘못된 링크 형식",
+      "error_message_3024": "링크 인자 오류",
+      "error_message_3026": "계정 형식 오류",
+      "error_message_3027": "비밀번호는 이전과 동일할 수 없습니다。",
+      "error_message_3029": "휴대폰 번호 활성화는 일시적으로 지원되지 않습니다",
+      "error_message_4": "서비스가 이상합니다",
+      "error_message_5": "서비스가 이상합니다",
+      "error_message_6": "서비스가 이상합니다",
+      "error_message_7": "비밀번호는 숫자, 대문자, 소문자로 구성된 5~40자여야 합니다."
+    }
+  },
+  "order": {
+    "order_status": {
+      "sequence": "번호 {{id}}",
+      "canceled": "취소됨",
+      "contact_us": "우리에게 연락하기",
+      "help_tips": "도움이 필요한가요? 우리에게 연락하세요: {{email}}"
+    },
+    "order_details": {
+      "time": "구매 시간:",
+      "products": {
+        "quantity": "수량"
+      },
+      "adjust": "반올림",
+      "remark": "주문 비주"
+    },
+    "shipping": {
+      "information": "정보"
+    },
+    "order_list": {
+      "item_amount": "상품 ({{item}})",
+      "total_amount": "총 {{transPackages}} 개 상춤",
+      "no_record": "현재 주문 기록이 없고 쇼핑하러 가세요"
+    },
+    "fulfillment": {
+      "createTime": "배송기간:{{time}}"
+    },
+    "payment": {
+      "payment": "지불",
+      "payment_status": "지불 상태",
+      "billing_address": "주문 주소"
+    }
+  },
+  "transaction": {
+    "general": {
+      "shipping_fee": "배송비",
+      "free_charge": "무료배송",
+      "order_tip": "팁",
+      "order_tax": "세",
+      "trade_coupon_discount": "혜택"
+    },
+    "payment": {
+      "total": "총",
+      "continue_shopping": "쇼핑을 계속할 거예요",
+      "saved": "저장됨"
+    },
+    "order": {
+      "rebuy": "재구매"
+    },
+    "discount": {
+      "coupon_code": "혜택코드"
+    }
+  },
+  "trade": {
+    "reduction_code": {
+      "giftcard": "기프트 카드"
+    }
+  },
+  "infinite_scroll": {
+    "button_desc": "{{last_current_offset}} / {{total}} 항목",
+    "load_more": "더 많이 불러오기",
+    "load_more_items": "{{current_offset}} ~ {{last_current_offset}} / {{total}} 항목 불러오기"
+  },
+  "search": {
+    "count_results": "{{count}} 개 기록",
+    "product_list": {
+      "title": "상품"
+    }
+  },
+  "sales": {
+    "general": {
+      "apply_common": "애플리케이션"
+    }
+  }
+}

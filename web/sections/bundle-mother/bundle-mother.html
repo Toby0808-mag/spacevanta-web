@@ -1,3 +1,5 @@
+{{#var sv_bundle_mother_css = "sv-bundle-pages/bundle-mother.css" | asset_url() /}}
+{{#stylesheet sv_bundle_mother_css unique_key=sv_bundle_mother_css rel="stylesheet" /}}
 {{!-- SpaceVanta Bundle Mother Section (L5@v02 · sv_flow_bundle_v01 · r2)
      Strict D-09 Narrative Order: Trust -> Motivate -> Remember
      Pure Shopline OS 3.0 Sline double-quote syntax · Zero Liquid default filters · Zero bare hex · Zero hardcoded prices
@@ -20,9 +22,9 @@
   data-sv-state="master_ready"
   data-sv-driver-url="{{ sv_driver_url }}"
   data-sv-poster-url="{{ sv_poster_url }}"
-  data-sv-cross-pool-enabled="{{#if section.settings.enable_cross_pool}}true{{else}}false{{/if}}"
-  data-sv-f2-enabled="{{#if section.settings.enable_f2_mto_hint}}true{{else}}false{{/if}}"
-  data-sv-season-allow="{{#if section.settings.allow_seasonal_accent}}true{{else}}false{{/if}}"
+  data-sv-cross-pool-enabled="{{#if section.settings.enable_cross_pool}}true{{#else/}}false{{/if}}"
+  data-sv-f2-enabled="{{#if section.settings.enable_f2_mto_hint}}true{{#else/}}false{{/if}}"
+  data-sv-season-allow="{{#if section.settings.allow_seasonal_accent}}true{{#else/}}false{{/if}}"
 >
   {{!-- =====================================================================
        1. D-09 TRUST FIRST: BundleHeroTrust (Single-line Trust 50; hidden if any field missing -> 0 "· ·")
@@ -57,7 +59,7 @@
   <header class="sv-bm-header">
     <p class="sv-bm-eyebrow" data-i18n="bundle.mother.eyebrow"><span translate="no" class="notranslate">SpaceVanta</span> Modular Bundle</p>
     <h1 class="sv-bm-title" data-sv-pool-heading data-i18n="bundle.mother.title">
-      {{#if section.settings.heading_override}}{{ section.settings.heading_override }}{{else}}Precision 6-Bay Curated Tray{{/if}}
+      {{#if section.settings.heading_override}}{{ section.settings.heading_override }}{{#else/}}Precision 6-Bay Curated Tray{{/if}}
     </h1>
     <p class="sv-bm-subtitle" data-i18n="bundle.mother.subtitle">
       Brushed slate-and-gunmetal tray with warm paper inner cavity and direct 6-bay slot arrangement.
@@ -521,6 +523,8 @@
   ]
 }
 </script>
+
+<script src="{{ "sv-bundle-pages/bundle-mother.js" | asset_url() }}" defer></script>
 
 {{#schema}}
 {

@@ -756,7 +756,7 @@
 .sv-hb-plinth {
   position: relative;
   display: grid;
-  grid-template-columns: 0.92fr 1.16fr 0.92fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: end;
   gap: var(--svd-s2);
   padding: var(--svd-s5) var(--svd-s4) var(--svd-s4);

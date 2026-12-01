@@ -1,0 +1,676 @@
+{
+  "customer": {
+    "general": {
+      "email_empty_hint": "Моля, въведете имейл адрес",
+      "enter_verification_code": "Моля, въведете кода за потвърждение",
+      "phone_empty_message": "Моля, въведете своя номер на мобилен телефон",
+      "repeat_passport_error": "Въведените от вас пароли не съвпадат",
+      "send_error": "Моля, изпратете първо кода за потвърждение",
+      "username_empty_hint": "Моля, въведете имейл адрес или мобилен телефон",
+      "sign_out": "Излизане",
+      "orders": "Поръчки",
+      "and_button": "и",
+      "password": "Парола",
+      "verification_code": "Код за потвърждение",
+      "send": "Изпрати",
+      "resend": "Повторно изпращане",
+      "title": "Заглавие на страницата",
+      "cancel": "ОТКАЗ",
+      "save": "ЗАПАЗВАНЕ",
+      "email_tip": "Новата парола ще може да бъде сменена, след като получите мейл от нас",
+      "phone_tip": "Ще ви изпратим SMS, за да възстановите паролата си",
+      "email": "Имейл адрес",
+      "phone": "Номер за мобилен телефон",
+      "password_empty_hint": "Моля, въведете парола",
+      "repeat_password": "Въведете паролата отново",
+      "sign_in": "ВПИСВАНЕ",
+      "register": "Регистриране",
+      "login_method": "или вписване по следните начини",
+      "sign_in_activate": "Кодът за потвърждение е изпратен до вашия акаунт {{account}}. Можете да активирате акаунта си след верификация",
+      "sign_in_activate_title": "Активиране на акаунт",
+      "sign_up": "Регистриране",
+      "bind_email": "Обвързване на имейл",
+      "cancel_common": "Отказ",
+      "new_email": "Нов имейл",
+      "bind_phone": "Свързване на мобилен телефон",
+      "subscription_desc": "Получавайте последните новини за дейността на магазина",
+      "verification_code_success": "Изпратен е код за потвърждение до начина ви за влизане {{type}} <em>{{value}}</em>, моля, въведете го по-долу."
+    },
+    "account": {
+      "unregister": "Излизане от акаунт",
+      "revoke_message": "Този акаунт е в процес на затваряне, данните на акаунта ще бъдат изтрити на {{time}}, можете да анулирате този процес преди тази дата",
+      "revoke_btn": "Отказ от излизане",
+      "personal_information": "Лична информация",
+      "phone": "Мобилен телефон",
+      "email": "Имейл",
+      "first_name": "Име",
+      "last_name": "Фамилия",
+      "birthday": "Дата на раждане",
+      "gender": "Пол",
+      "gender_secret": "Да остане тайна",
+      "gender_male": "Мъж",
+      "gender_female": "Жена",
+      "delete_deadline_tip": "Данните на потребителя ще бъдат изтрити в {{time}}",
+      "delete_account": "Затваряне на акаунт",
+      "verify_email_message": "Преди затварянето на акаунта, трябва да потвърдим вашата идентичност\nНа вашия имейл {{email}} ще получите имейл за потвърждение",
+      "verify_phone_message": "Преди затварянето на акаунта, трябва да потвърдим вашата идентичност\nНа вашия мобилен телефон {{phone}} ще получите съобщение за потвърждение",
+      "delete_account_notify": "Можете да заявите затварянето на този акаунт След затварянето, всякаква информация за идентифицирането на този акаунт ще бъде изтрита, включително:",
+      "name": "Име",
+      "delete_account_email": "Имейл",
+      "ip_address": "IP адрес",
+      "credit_card_number": "№ на кредитна сметка",
+      "deadline": "За целта на бизнес отчета, вашата поръчка ще продължи да бъде видима. Данните на акаунта ви ще бъдат изтрити 9 дни по-късно, можете да анулирате този процес преди тази дата.",
+      "modify_email": "Промяна на имейл",
+      "next": "Напред",
+      "confirm_btn": "Потвърди",
+      "modify_phone": "Промяна на телефон",
+      "account_binding": "Свързване на акаунт",
+      "username": "Име",
+      "not_set": "Не е зададено",
+      "account_information": "Сметка",
+      "select_date": "Изберете дата",
+      "entry": {
+        "center": "Към акаунта ви",
+        "login": "Вход в акаунта ви"
+      }
+    },
+    "register": {
+      "tips_agree_with_the_shop": "Съгласен съм с",
+      "privacy_policy": "Декларацията за поверителност на уебсайта",
+      "terms_of_service": "Условията за ползване",
+      "go_to_login": "Впишете се"
+    },
+    "subscription": {
+      "subscribe_button": "АБОНИРАНЕ",
+      "email": "Имейл",
+      "subscription_hint": "Абониран",
+      "unsubscribe_confirm_text": "Отписване",
+      "unsubscribe_title": "Отписване",
+      "unsubscribe_subtitle": "Съжаляваме, че си тръгвате! Моля, кажете ни защо се отписахте:",
+      "reason_other_placeholder": "Въвеждане на съдържание",
+      "email_subscribe_error_tip": "Тази пощенска кутия е свързана с друг акаунт",
+      "email_subscription_text": "Получавайте промоционална информация за абонамента по имейл",
+      "save_button": "ЗАПАЗВАНЕ",
+      "phone": "Мобилен телефон",
+      "unsubscribe_tip": "След отписването няма повече да получавате най-новите промоции-",
+      "phone_subscribe_error_tip": "Този мобилен телефон е свързан с друг акаунт",
+      "phone_subscription_text": "Абониране за телефонна промоция",
+      "subscription_title": "Абонамент",
+      "unsubscribe_reason1": "Не желая да получавам имейли като този",
+      "unsubscribe_reason2": "Получих твърде много имейли",
+      "unsubscribe_reason3": "Нямам абонамент за тези имейли",
+      "unsubscribe_reason4": "Имейлите не са от значение за мен",
+      "unsubscribe_reason5": "Съдържанието на имейлите е твърде дълго",
+      "unsubscribe_reason6": "Друго"
+    },
+    "email": {
+      "mail_common": "Поща"
+    },
+    "activate": {
+      "normal_title_with_discount_code": "Активирайте акаунт и получете код за отстъпка",
+      "normal_title": "Активирайте акаунт",
+      "button": "Активирате"
+    },
+    "address": {
+      "edit_shipping_address": "ПРОМЯНА НА АДРЕСА ЗА ДОСТАВКА",
+      "first_name": "Име",
+      "last_name": "Фамилия",
+      "company": "Компания ",
+      "address1": "Подробен адрес ",
+      "address2": "Подробен адрес 2",
+      "country": "Държава/Регион",
+      "province": "Провинция",
+      "city": "Град",
+      "district": "Област",
+      "zip_code": "Пощенски код",
+      "phone": "Телефонен номер",
+      "set_default_address": "Задайте като адрес по подразбиране",
+      "no_address_data": "В момента няма адрес за доставка",
+      "add_address": "Добавяне на нов адрес",
+      "address_full_tip": "50 адреса за запазени и не може да се добави в момента",
+      "default": "По подразбиране",
+      "delete_address": "Изтриване на адрес"
+    },
+    "company": {
+      "register": {
+        "success": {
+          "title": "Благодаря за попълването!",
+          "description": "Формулярът е изпратен успешно."
+        },
+        "title": "Заявление за фирмена сметка",
+        "button": "Подаване на информация"
+      },
+      "email": {
+        "placeholder": "Пощенска кутия"
+      },
+      "first_name": {
+        "placeholder": "Имена"
+      },
+      "last_name": {
+        "placeholder": "Фамилия"
+      },
+      "company_name": {
+        "placeholder": "Име на компанията"
+      },
+      "account": {
+        "shipping": "Адрес за доставка на компанията",
+        "billTitle": "Адрес за плащане на компанията",
+        "link": "Кандидатстване за акаунт на компанията"
+      },
+      "phone": {
+        "placeholder": "Номер на мобилен телефон"
+      },
+      "country": {
+        "placeholder": "Държава/регион"
+      },
+      "province": {
+        "placeholder": "Провинция"
+      },
+      "city": {
+        "placeholder": "Град"
+      },
+      "district": {
+        "placeholder": "Област"
+      },
+      "zip": {
+        "placeholder": "Пощенски код"
+      },
+      "address": {
+        "placeholder": "Подробен адрес"
+      },
+      "address2": {
+        "placeholder": "Подробен адрес 2"
+      },
+      "billingSameAsShipping": {
+        "placeholder": "Адресът за фактуриране на дружеството е същият като адреса за получаване"
+      },
+      "billing": {
+        "phone": {
+          "placeholder": "Номер на мобилен телефон"
+        },
+        "country": {
+          "placeholder": "Държава/регион"
+        },
+        "province": {
+          "placeholder": "Провинция"
+        },
+        "city": {
+          "placeholder": "Град"
+        },
+        "district": {
+          "placeholder": "Област"
+        },
+        "zip": {
+          "placeholder": "Пощенски код"
+        },
+        "address": {
+          "placeholder": "Подробен адрес"
+        },
+        "address2": {
+          "placeholder": "Подробен адрес 2"
+        }
+      }
+    },
+    "forget_password": {
+      "forget_password_tips": "Забравена парола",
+      "reset_password": "ВЪЗСТАНОВЯВАНЕ НА ПАРОЛА"
+    },
+    "login": {
+      "member_login_common": "Вписване на член"
+    },
+    "phone": {
+      "mobile_common": "Телефонен номер"
+    }
+  },
+  "general": {
+    "404": {
+      "title": "404 страници не са намерени",
+      "subtext": "Страницата, която търсите, не съществува."
+    },
+    "footer": {
+      "subscribe_success": "Успешно абониране"
+    },
+    "modal": {
+      "close": "Затваряне на диалоговия прозорец"
+    },
+    "slideshow": {
+      "pagination": {
+        "previous": "Преглед на предишния слайд",
+        "next": "Преглед на следващия слайд",
+        "item": "Преглед на слайд {{index}}"
+      },
+      "autoplay": {
+        "pause": "Пауза на слайдшоуто",
+        "play": "Пускане на слайдшоуто"
+      },
+      "carousel": {
+        "track_label": "Слайдшоу"
+      }
+    },
+    "general": {
+      "proofing_tip": "СЪЖАЛЯВАМЕ, НО МАГАЗИНЪТ, КОЙТО ТЪРСИТЕ, Е ЗАТВОРЕН СЕГА, <br/>МОЛЯ, ОПИТАЙТЕ ПО-КЪСНО.",
+      "all_products": "Всички Продукти",
+      "collections": "Колекции",
+      "home": "първа страница",
+      "loading": "Načítání",
+      "username": "Име",
+      "email": "имейл",
+      "tel_phone": "Телефонен номер"
+    },
+    "breadcrumb": {
+      "label": "Навигационна пътека"
+    },
+    "header": {
+      "cart": "Вашата количка",
+      "menu": {
+        "open": "Отваряне на главното навигационно меню"
+      },
+      "search": {
+        "open": "Търсене"
+      },
+      "login": "Влизане"
+    },
+    "quantity_selector": {
+      "decrease": "Намаляване на количеството",
+      "input": "Количество",
+      "increase": "Увеличаване на количеството"
+    },
+    "order_tracking": {
+      "other_phone": "Номер за мобилен телефон",
+      "email": "електронна поща",
+      "phone": "Мобилен телефон",
+      "other_email": "Имейл адрес",
+      "orderId": "ID на поръчката"
+    },
+    "video": {
+      "play": "Пускане на видеото"
+    },
+    "share_button_text": "Споделяне",
+    "copy_success_text": "Линка е копиран",
+    "share": {
+      "modal": {
+        "close": "Затваряне на прозореца за споделяне"
+      },
+      "to_platform": "Споделяне в {{platform}}",
+      "more": "Още опции за споделяне"
+    },
+    "copy_button_text": "Копиране",
+    "announcement_bar": {
+      "carousel": {
+        "track_label": "Въртележка със съобщения",
+        "previous": "Преглед на предишното съобщение",
+        "next": "Преглед на следващото съобщение"
+      }
+    },
+    "contact_us": {
+      "success_feedback": "Благодарим, за контакта с наш колега. Ще получите отговор по вашия казус съвсем скоро."
+    },
+    "image": {
+      "link": "Вижте изображението"
+    },
+    "password": {
+      "you_are_admin": "Вие ли сте собственикът?",
+      "log_in_here": "Влезте оттук",
+      "use_password_enter": "Използвайте парола за влизане в магазина",
+      "modal": {
+        "close": "Затваряне на прозореца за парола"
+      },
+      "entry_store": "Влезте в магазина"
+    },
+    "search": {
+      "search": "Пишете тук и чукнете за търсене",
+      "search_hint": "Търсене на “{{key}}”"
+    },
+    "before_after": {
+      "link": "Вижте сравнението преди и след",
+      "slider": "Плъзнете, за да сравните преди и след"
+    },
+    "countdown": {
+      "days": "Ден",
+      "hours": "Час",
+      "minutes": "Минута",
+      "seconds": "Секунда"
+    },
+    "address": {
+      "address": "Адрес"
+    },
+    "handle_success": "Успешна операция",
+    "localization": {
+      "current_language": "Избор на език, текущо {{language}}",
+      "current_country": "Избор на държава/регион, текущо {{country}}",
+      "select_language": "Избор на език: {{language}}",
+      "select_country": "Избор на държава/регион: {{country}}"
+    },
+    "map": {
+      "label": "Карта на местоположението",
+      "open_google": "Отваряне в Google Карти"
+    },
+    "select": {
+      "placeholder": "Отбран..."
+    },
+    "text_columns_with_image": {
+      "card_group": "Карти с изображение и текст"
+    }
+  },
+  "products": {
+    "product_list": {
+      "card": {
+        "product_detail_link": "Преглед на детайли за {{product}}"
+      },
+      "price_break_tag": "Предлага се групово ценообразуване",
+      "sale": "Продажба",
+      "save_byjs": "Отстъпка {{priceDom}}",
+      "save_ratio": "{{price}}% намаление",
+      "quick_add": {
+        "add_to_cart": "Добавяне на {{product}} в количката",
+        "select_variant": "Избор на опции за {{product}}"
+      },
+      "carousel": {
+        "previous_group": "Предишни продукти",
+        "next_group": "Следващи продукти",
+        "track_label": "Списък с продукти"
+      },
+      "filters_selected": "Избрани са {{count}}",
+      "quick_shop": "Бързо пазаруване",
+      "add_to_cart": "ДОБАВИ В КОЛИЧКАТА",
+      "select_product_all_options": "Избраната варианта на продукта е непълен или недостъпен. Моля, изберете отново",
+      "no_product": "Няма продукти в тази серия",
+      "products": "продукта"
+    },
+    "product_details": {
+      "inventory_low_stock_show_count": "Ниска наличност: Оставащи {{ quantity }}",
+      "inventory_low_stock": "Ниска наличност",
+      "inventory_in_stock_show_count": "Наличност: Оставащи {{ quantity }}",
+      "inventory_in_stock": "Стоки в наличност",
+      "inventory_out_of_stock_continue_selling": "Стоки в наличност",
+      "inventory_out_of_stock": "Изчерпано",
+      "taxes_included": "Налогът е включен",
+      "shipping_policy": "Изчисляване на <a href=\"{{ link }}\">таксата за доставка </a> при плащането",
+      "amount": "Количество",
+      "each_price": "{{price}}/всеки",
+      "moq_increment": "Кратни на {{num}}",
+      "moq_minimum": "Минимална покупка{{num}}",
+      "moq_maximum": "Максимални покупки {{num}}",
+      "price_break_title": "Масово ценообразуване",
+      "price_breaks_view_more": "Покажи повече",
+      "price_breaks_view_less": "Скрий",
+      "default_placeholder": "Моля, изберете {{attrName}}",
+      "expander_view_more": "Покажи повече",
+      "expander_view_less": "Скрий",
+      "media": {
+        "item": "Преглед на медия {{index}}",
+        "preview": {
+          "track_label": "Списък за преглед на медиите на продукта",
+          "close": "Затваряне на медийната галерия"
+        },
+        "previous": "Преглед на предишната медия",
+        "next": "Преглед на следващата медия"
+      },
+      "message": "Вашето съобщение",
+      "view_details": "Виж детайли",
+      "enter_email_address": "Моля, въведете своя имейл адрес"
+    },
+    "general": {
+      "variant_property_color": "Цвят",
+      "suffix": {
+        "unavailable": "Невъзможност за покупка"
+      },
+      "sold_out": "Продадено",
+      "unavailable": "Стоката не съществува",
+      "from_price_html": "От {{price}}",
+      "no_product_data_found": "Не е намерена информация за продукта. Моля, опитайте по-късно"
+    },
+    "giftcard": {
+      "seoTitle": "Балансът на вашата карта за подаръци {{ shop }} е {{ value }}!",
+      "title": "Вашата карта за подарък",
+      "invalid_tip": "Карта за подарък не е валидна, моля, купете друга",
+      "receive_tip": "Моля, приемете вашата карта за подарък",
+      "balance": "Баланс",
+      "expired_date": "Дата на изтичане",
+      "receive_at": "Изтекла на",
+      "permanent": "Постоянна",
+      "buy_giftcard": "Купете карта за подарък",
+      "use_giftcard": "Използвайте карта за подарък",
+      "use_giftcard_tip": "Можете да въведете номера на картата за подарък при плащане, за да се направи приспадане"
+    },
+    "filters": {
+      "price": {
+        "label": "Цена"
+      },
+      "more_than": "повече от",
+      "less_than": "по-малко от",
+      "filter_button": "Екран",
+      "clear": "Ясен",
+      "confirm": "потвърждавам",
+      "sort_button": "сортиране"
+    },
+    "product_search": {
+      "search": "Търсене",
+      "search_no_results": "Вашето търсене за \"{{keyword}}\" не даде никакви резултати",
+      "ount_results": "{{count}} резултата"
+    }
+  },
+  "onboarding": {
+    "product_title": "Примерно заглавие на продукта"
+  },
+  "footer": {
+    "social_media": {
+      "link": "Посетете {{shop}} в {{platform}}"
+    }
+  },
+  "blog": {
+    "blog_list": {
+      "readmore": "Прочетете още"
+    },
+    "general": {
+      "back": "Обратно към блога"
+    },
+    "comment": {
+      "single_count": "{{count}}коментар",
+      "title": "{{comment_length}} коментара",
+      "comment_audit_tip": "Вашият коментар е изпратен и трябва да бъде прегледан.",
+      "success": "Изпратено успешно",
+      "post_comment": "Публикуване на коментар",
+      "moderated_tip": "Моля, обърнете внимание, че коментарите трябва да са одобрени, още преди да се публикуват"
+    }
+  },
+  "cart": {
+    "cart_bubble": {
+      "view_cart_with_count": "Количка, брой артикули: {{count}}",
+      "view_cart": "Преглед на количката"
+    },
+    "cart_drawer": {
+      "close": "Затваряне на количката"
+    },
+    "cart_notification": {
+      "close": "Затваряне на известието за количката"
+    },
+    "cart": {
+      "added_to_cart": "Добавено в количката ви",
+      "cart_subtotal": "Междинна сума за количката",
+      "cart_view": "Вижте количката"
+    },
+    "cart_quantity_error": "Можете да добавите само {{quantity}} артикула в количката си.",
+    "item": {
+      "click_to_view": "Кликнете, за да видите",
+      "empty_cart": "Количката ви в момента е празна.",
+      "selling_plan": {
+        "name": "Информация за абонамента",
+        "discount": "Абонаментна отстъпка"
+      },
+      "remove": "Премахване на този артикул от количката"
+    },
+    "payment": {
+      "subtotal_price": "Междинна сума",
+      "total_sum": "Общо"
+    },
+    "checkout_proceeding": {
+      "subtotal": "Междинна сума",
+      "checkout": "ПЛАЩАНЕ",
+      "continue_shopping": "ПРОДЪЛЖЕТЕ ПАЗАРУВАНЕТО"
+    },
+    "error": {
+      "coupon_code_expired": "Кодът за отстъпка е изтекъл"
+    },
+    "next_step": {
+      "taxes_included_and_shipping_policy": "Данък включен. <a href=\"{{link}}\">Доставката</a> се изчислява при плащане.",
+      "taxes_included_and_shipping_at_checkout": "Налозите са включени при плащането и е калкулирана таксата за доставка",
+      "taxes_not_included_and_shipping_policy_at_checkout": "По време на плащане, изчислените такси и <a href=\"{{ link }}\">стойността на доставката</a>",
+      "calculated_taxes_fees": "Таксите и доставката се калкулират при плащането"
+    }
+  },
+  "filters": {
+    "max_price": "Върховата стойност е {{ price }}",
+    "reset": "Нулиране",
+    "clear_all_filter": "Изтрийте всичко",
+    "product_count": "{{product_count}} част от продукти",
+    "price": {
+      "label": "Цена"
+    }
+  },
+  "pagination": {
+    "page": {
+      "label": "Странициране",
+      "previous": "Предишна страница",
+      "next": "Следваща страница"
+    },
+    "offset_info": "{{current_offset}} ~ {{last_current_offset}} от {{total}} артикула"
+  },
+  "unvisiable": {
+    "customer": {
+      "error_message_1": "Регистрирайте ме за имейли, за да получавам актуализации, достъп до ексклузивни сделки и други.",
+      "error_message_1001": "Грешка в паролата",
+      "error_message_1002": "Потребителят не съществува",
+      "error_message_1003": "Акаунтът ви е деактивиран поради аномалия; моля, свържете се с търговеца за освобождаване на забраната",
+      "error_message_1004": "Честа работа, моля, опитайте отново по-късно",
+      "error_message_1005": "Кодът е изтекъл",
+      "error_message_1006": "Грешка в кода",
+      "error_message_1007": "Използвате кода за проверка често. Моля, въведете отново кода за проверка",
+      "error_message_1008": "Влезте в системата, без да конфигурирате каналите на трети страни",
+      "error_message_1009": "Неуспешно извикване на интерфейс на трета страна",
+      "error_message_1010": "Неуспешно изпращане",
+      "error_message_1011": "Акаунтът не е активиран, за да попълните паролата и другата информация.",
+      "error_message_1012": "Изключения при обслужване",
+      "error_message_1013": "Изключения при обслужване",
+      "error_message_1014": "Неуспешно потвърждаване на кода за проверка",
+      "error_message_1015": "Моля, проверете динамичния код за проверка",
+      "error_message_1016": "Изключения при обслужване",
+      "error_message_1017": "Съществува риск за номера на сметката",
+      "error_message_1018": "Пощенската кутия е обвързана",
+      "error_message_1020": "Време за влизане",
+      "error_message_1021": "Време за влизане",
+      "error_message_1022": "Номерът на сметката е обвързан",
+      "error_message_1023": "Изключения при обслужване",
+      "error_message_1024": "Изключения при обслужване",
+      "error_message_1035": "Моля, изпратете код за потвърждение",
+      "error_message_2": "Изключения при обслужване",
+      "error_message_2001": "Мобилният номер е регистриран",
+      "error_message_2002": "Имейлът е регистриран",
+      "error_message_2003": "Не правете толкова чести опити",
+      "error_message_2004": "Кодът е изтекъл",
+      "error_message_2005": "Грешка в кода",
+      "error_message_2006": "Твърде много опити за потвърждение, моля, използвайте друг код",
+      "error_message_2007": "Изключете услугата, опитайте отново по-късно",
+      "error_message_2014": "Сметката е застрашена",
+      "error_message_2016": "Сметката е застрашена",
+      "error_message_2020": "Системата е заета, моля, опитайте отново по-късно",
+      "error_message_3": "Прекалено дълго престоя, моля, опреснете страницата.",
+      "error_message_3001": "Изключете услугата, опитайте отново по-късно",
+      "error_message_3002": "Потребители, които не са обвързани с мобилни телефони/пощенски кутии, се опитват да променят своите пароли",
+      "error_message_3003": "Не правете толкова чести опити",
+      "error_message_3004": "Кодът е изтекъл",
+      "error_message_3005": "Грешка в кода",
+      "error_message_3006": "Твърде много опити за потвърждение, моля, използвайте друг код",
+      "error_message_3007": "Мобилният номер не съществува",
+      "error_message_3008": "Имейлът не съществува",
+      "error_message_3009": "Мобилният номер е обвързан с други акаунти",
+      "error_message_3010": "Имейлът е обвързан с други акаунти",
+      "error_message_3014": "Неуспешно предаване на шаблона на текстовото съобщение/имейла",
+      "error_message_3015": "Акаунтът е активиран",
+      "error_message_3021": "Системата е заета, моля, опитайте отново по-късно",
+      "error_message_3022": "Линкът е изтекъл",
+      "error_message_3023": "Линкът е неправилен.",
+      "error_message_3024": "Грешка в параметъра на линка",
+      "error_message_3026": "Грешка във формата на профила",
+      "error_message_3027": "Паролата не може да бъде същата като предходната。",
+      "error_message_3029": "За момента не поддържаме активиране на мобилен телефонен номер",
+      "error_message_4": "Изключения при обслужване",
+      "error_message_5": "Изключения при обслужване",
+      "error_message_6": "Изключения при обслужване",
+      "error_message_7": "Паролата трябва да е от 5-40 знака, състоящи се от цифри, главни и малки букви"
+    }
+  },
+  "order": {
+    "order_status": {
+      "sequence": "№ {{id}}",
+      "canceled": "Анулирано",
+      "contact_us": "Свържете се с нас",
+      "help_tips": "Нужда от помощ? Моля, свържете се с нас: {{email}}"
+    },
+    "order_details": {
+      "time": "Поръчано в",
+      "products": {
+        "quantity": "Количество"
+      },
+      "adjust": "Закръгляне",
+      "remark": "Забележка за поръчката"
+    },
+    "shipping": {
+      "information": "Информация"
+    },
+    "order_list": {
+      "item_amount": "продукта ({{item}})",
+      "total_amount": "{{transPackages}} артикула общо",
+      "no_record": "В момента няма записани поръчки, отидете да пазарувате"
+    },
+    "fulfillment": {
+      "createTime": "Време за доставка:{{time}}"
+    },
+    "payment": {
+      "payment": "Плащане",
+      "payment_status": "Статус на плащането",
+      "billing_address": "Адрес за плащане"
+    }
+  },
+  "transaction": {
+    "general": {
+      "shipping_fee": "Доставка",
+      "free_charge": "Безплатна доставка",
+      "order_tip": "Бакшиш",
+      "order_tax": "данък",
+      "trade_coupon_discount": "Отстъпка"
+    },
+    "payment": {
+      "total": "Общо",
+      "continue_shopping": "Продължавай да пазаруваш",
+      "saved": "запазени"
+    },
+    "order": {
+      "rebuy": "Купете го отново"
+    },
+    "discount": {
+      "coupon_code": "Код на купона"
+    }
+  },
+  "trade": {
+    "reduction_code": {
+      "giftcard": "Подаръчни карти"
+    }
+  },
+  "infinite_scroll": {
+    "button_desc": "{{last_current_offset}} от {{total}} артикула",
+    "load_more": "Заредете повече",
+    "load_more_items": "Зареждат се {{current_offset}} ~ {{last_current_offset}} от {{total}} артикула"
+  },
+  "search": {
+    "count_results": "{{count}} резултата",
+    "product_list": {
+      "title": "продукта"
+    }
+  },
+  "sales": {
+    "general": {
+      "apply_common": "Прилагане"
+    }
+  }
+}

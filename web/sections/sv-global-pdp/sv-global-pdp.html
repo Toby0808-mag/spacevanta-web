@@ -1,0 +1,464 @@
+{{#var sv_pdp_css = "sv-global-pdp/sv-global-pdp.css" | asset_url() /}}
+{{#stylesheet sv_pdp_css unique_key=sv_pdp_css preload=true rel="stylesheet" /}}
+
+<section
+  id="sv-global-pdp"
+  class="sv-pdp"
+  data-sv-module="global-pdp"
+  data-sv-l5="L5@v01"
+  data-sv-state="pdp_idle"
+  data-sv-product-id="{{#if product.id}}{{product.id}}{{#else /}}sv-pdp-sku{{/if}}"
+  data-sv-default-variant="{{#if product.selected_or_first_available_variant.id}}{{product.selected_or_first_available_variant.id}}{{#else /}}sv-var-01{{/if}}"
+  data-sv-default-market="{{ section.settings.default_market | default("hk") }}"
+  data-sv-season-allow="{{ section.settings.allow_season_override }}"
+>
+  <div class="sv-pdp__inner">
+    <nav class="sv-pdp-bc" aria-label="Breadcrumb">
+      <ol class="sv-pdp-bc__list">
+        <li>
+          <a class="sv-pdp-bc__link" href="#tbd" data-sv-route-key="route.home" data-sv-deferred="true">Home</a>
+        </li>
+        <li class="sv-pdp-bc__sep" aria-hidden="true">/</li>
+        <li>
+          <a class="sv-pdp-bc__link" href="#tbd" data-sv-route-key="route.collection_all" data-sv-deferred="true">
+            {{#if collection.title}}{{collection.title}}{{#else /}}{{ section.settings.fallback_collection_title | default("Core Objects") }}{{/if}}
+          </a>
+        </li>
+        <li class="sv-pdp-bc__sep" aria-hidden="true">/</li>
+        <li aria-current="page">
+          {{#if product.title}}{{product.title}}{{#else /}}{{ section.settings.fallback_product_title | default("Modular Desk Architecture Tray") }}{{/if}}
+        </li>
+      </ol>
+    </nav>
+
+    <div class="sv-pdp-hero">
+      <div class="sv-pdp-gallery" data-sv-gallery>
+        <div class="sv-pdp-stage">
+          {{#if product.featured_image}}
+            <img
+              class="sv-pdp-stage__img"
+              src="{{product.featured_image}}"
+              width="800"
+              height="1000"
+              alt="{{#if product.title}}{{product.title}}{{#else /}}Modular Desk Architecture Tray{{/if}}"
+              decoding="async"
+            >
+          {{#else /}}
+            <div class="sv-pdp-stage__placeholder" data-sv-role="COLD">
+              <svg class="sv-pdp-stage__svg" viewBox="0 0 320 260" fill="none" role="img" aria-label="Architectural still-life placeholder">
+                <rect x="24" y="24" width="272" height="212" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="52" y="64" width="216" height="132" stroke="currentColor" stroke-width="1.5"/>
+                <line x1="160" y1="52" x2="160" y2="208" stroke="var(--sv-seam, var(--svd-seam))" stroke-width="2"/>
+                <rect x="72" y="84" width="68" height="92" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3"/>
+                <rect x="180" y="84" width="68" height="42" stroke="currentColor" stroke-width="1"/>
+                <rect x="180" y="134" width="68" height="42" stroke="currentColor" stroke-width="1"/>
+              </svg>
+              <span class="sv-pdp-stage__caption" data-sv-stage-caption>ARCHITECTURAL STILL · PLACEHOLDER</span>
+            </div>
+          {{/if}}
+          <button
+            type="button"
+            class="sv-act sv-act--a2 sv-pdp-stage__inspect"
+            data-sv-open-modal="ov-2c"
+          >Inspect Poster</button>
+        </div>
+
+        <div class="sv-pdp-thumbs" role="group" aria-label="Product views">
+          <button type="button" class="sv-pdp-thumb" data-sv-thumb data-sv-thumb-label="FRONT ELEVATION · 4:5" aria-pressed="true">01</button>
+          <button type="button" class="sv-pdp-thumb" data-sv-thumb data-sv-thumb-label="PROFILE DETAIL · 4:5" aria-pressed="false">02</button>
+          <button type="button" class="sv-pdp-thumb" data-sv-thumb data-sv-thumb-label="JOINERY SCALE · 4:5" aria-pressed="false">03</button>
+          <button type="button" class="sv-pdp-thumb" data-sv-thumb data-sv-thumb-label="DESK PLACEMENT · 4:5" aria-pressed="false">04</button>
+        </div>
+      </div>
+
+      <div class="sv-pdp-buybox">
+        <div class="sv-pdp-eyebrow-row">
+          <p class="sv-pdp-maker" data-sv-slot="product_vendor">
+            Maker: {{#if product.vendor}}{{product.vendor}}{{#else /}}{{ section.settings.fallback_vendor | default("Kuroda Precision Works") }}{{/if}}
+          </p>
+          <span class="sv-pdp-c3-chip">
+            Selected by&nbsp;<span translate="no" class="notranslate">Space Vanta</span>&nbsp;· Ready to Ship
+          </span>
+        </div>
+
+        <h1 class="sv-pdp-title" data-sv-slot="product_title">
+          {{#if product.title}}{{product.title}}{{#else /}}{{ section.settings.fallback_product_title | default("Modular Desk Architecture Tray") }}{{/if}}
+        </h1>
+
+        <p class="sv-pdp-subtitle">
+          {{ section.settings.subtitle | default("Anodized aluminum base with calibrated bay tolerances for daily workspace alignment.") }}
+        </p>
+
+        <p class="sv-pdp-price" data-sv-pdp-price {{#if product.price}}{{#else /}}hidden{{/if}}>
+          {{#if product.price}}{{ product.price | money() }}{{/if}}
+        </p>
+
+        <div class="sv-pdp-ts3" data-sv-ts3>
+          <div class="sv-pdp-ts3__line1" data-sv-ts3-line1 hidden>
+            <span class="sv-pdp-ts3__seg" data-sv-slot="duty" hidden></span>
+            <span class="sv-pdp-ts3__seg" data-sv-slot="leadtime" hidden></span>
+            <span class="sv-pdp-ts3__seg" data-sv-slot="threshold" hidden></span>
+          </div>
+          <div class="sv-pdp-ts3__line2">
+            <span data-sv-slot="currency_settle">
+              {{ section.settings.currency_settle_note | default("Displayed in local currency · Single Stripe gateway settles automatically in HKD") }}
+            </span>
+            <a class="sv-pdp-a3-link" href="#tbd" data-sv-route-key="route.shipping_policy" data-sv-deferred="true">Market details ↗</a>
+          </div>
+        </div>
+
+        <div class="sv-pdp-variants">
+          <div class="sv-pdp-variants__head">
+            <p class="sv-pdp-label">Finish &amp; Spec</p>
+            <button type="button" class="sv-act sv-act--a3 sv-pdp-a3-link" data-sv-open-modal="ov-2a">Material Evidence</button>
+          </div>
+          <div class="sv-pdp-pills" role="radiogroup" aria-label="Select finish">
+            {{#if product.variants}}
+              {{#for variant in product.variants}}
+                <button
+                  type="button"
+                  class="sv-pdp-pill"
+                  role="radio"
+                  data-sv-variant-pill
+                  data-sv-variant-id="{{variant.id}}"
+                  data-sv-variant-price="{{variant.price}}"
+                  aria-checked="{{#if forloop.first}}true{{#else /}}false{{/if}}"
+                  aria-disabled="{{#if variant.available}}false{{#else /}}true{{/if}}"
+                >{{variant.title}}</button>
+              {{/for}}
+            {{#else /}}
+              <button type="button" class="sv-pdp-pill" role="radio" data-sv-variant-pill data-sv-variant-id="sv-var-01" aria-checked="true" aria-disabled="false">Matte Gunmetal</button>
+              <button type="button" class="sv-pdp-pill" role="radio" data-sv-variant-pill data-sv-variant-id="sv-var-02" aria-checked="false" aria-disabled="false">Brushed Silver</button>
+              <button type="button" class="sv-pdp-pill" role="radio" data-sv-variant-pill data-sv-variant-id="sv-var-03" aria-checked="false" aria-disabled="true">Raw Brass (Out of Stock)</button>
+            {{/if}}
+          </div>
+          <p class="sv-pdp-unavail-note" data-sv-unavail-note hidden>
+            Out of stock for this configuration. Choose an available finish above or request custom fabrication via <span translate="no" class="notranslate">MTO</span> below.
+          </p>
+        </div>
+
+        <div class="sv-pdp-actions">
+          <div class="sv-stepper sv-pdp-stepper" role="group" aria-label="Quantity">
+            <button type="button" class="sv-act sv-act--a4 sv-pdp-stepper__btn" data-sv-qty-dec aria-label="Decrease quantity">−</button>
+            <span class="sv-pdp-stepper__val" data-sv-qty-val aria-live="polite">1</span>
+            <button type="button" class="sv-act sv-act--a4 sv-pdp-stepper__btn" data-sv-qty-inc aria-label="Increase quantity">+</button>
+          </div>
+          <button
+            type="button"
+            class="sv-act sv-act--a1 sv-pdp-add-btn"
+            data-sv-pdp-add
+          >Add to Bag</button>
+        </div>
+
+        <div>
+          <a class="sv-pdp-a3-link" href="#sv-pdp-details">View Specifications ↓</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="sv-pdp-details" class="sv-pdp-details" aria-labelledby="sv-pdp-details-heading">
+      <div class="sv-pdp-details__desktop">
+        <div>
+          <h2 id="sv-pdp-details-heading" class="sv-pdp-section-h2">Materials, Craft &amp; Provenance</h2>
+          <p class="sv-pdp-prose">
+            {{ section.settings.detail_materials | default("CNC-machined from solid 6061-T6 aluminum stock with bead-blasted surface preparation and low-glare anodization.") }}
+          </p>
+          <p class="sv-pdp-prose">
+            {{ section.settings.detail_fulfillment | default("Every piece is inspected prior to dispatch and paired with documented provenance from its original workshop.") }}
+          </p>
+        </div>
+        <div>
+          <h3 class="sv-pdp-section-h2">Technical Specifications</h3>
+          <table class="sv-pdp-spec-table">
+            <tbody>
+              <tr>
+                <th scope="row">SKU</th>
+                <td>{{#if product.selected_or_first_available_variant.sku}}{{product.selected_or_first_available_variant.sku}}{{#else /}}SV-OBJ-01{{/if}}</td>
+              </tr>
+              <tr>
+                <th scope="row">Selected Option</th>
+                <td data-sv-spec-variant>Matte Gunmetal</td>
+              </tr>
+              <tr>
+                <th scope="row">Dimensions</th>
+                <td>{{ section.settings.spec_dimensions | default("240 × 120 × 18 mm") }}</td>
+              </tr>
+              <tr>
+                <th scope="row">Net Weight</th>
+                <td>{{ section.settings.spec_weight | default("480 g") }}</td>
+              </tr>
+              <tr>
+                <th scope="row">Surface Finish</th>
+                <td>{{ section.settings.spec_finish | default("Bead-blasted matte anodize") }}</td>
+              </tr>
+              <tr>
+                <th scope="row">Settlement</th>
+                <td>HKD (Stripe Gateway)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="sv-pdp-details__mobile">
+        <details class="sv-pdp-acc" open>
+          <summary class="sv-pdp-acc__sum">Materials &amp; Provenance</summary>
+          <div class="sv-pdp-acc__body">
+            <p class="sv-pdp-prose">
+              {{ section.settings.detail_materials | default("CNC-machined from solid 6061-T6 aluminum stock with bead-blasted surface preparation and low-glare anodization.") }}
+            </p>
+          </div>
+        </details>
+        <details class="sv-pdp-acc">
+          <summary class="sv-pdp-acc__sum">Technical Specifications</summary>
+          <div class="sv-pdp-acc__body">
+            <p class="sv-pdp-prose">Dimensions: {{ section.settings.spec_dimensions | default("240 × 120 × 18 mm") }} · Net Weight: {{ section.settings.spec_weight | default("480 g") }} · Settlement: HKD</p>
+          </div>
+        </details>
+        <details class="sv-pdp-acc">
+          <summary class="sv-pdp-acc__sum">Fulfillment &amp; Inspection</summary>
+          <div class="sv-pdp-acc__body">
+            <p class="sv-pdp-prose">
+              {{ section.settings.detail_fulfillment | default("Every piece is inspected prior to dispatch and paired with documented provenance from its original workshop.") }}
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="sv-pdp-biz" aria-labelledby="sv-pdp-biz-heading">
+      <h2 id="sv-pdp-biz-heading" class="sv-pdp-section-h2">Extend This Piece</h2>
+      <div class="sv-pdp-biz__grid">
+        <article class="sv-pdp-biz-card" data-sv-biz-card>
+          <div class="sv-pdp-submodel-slot" data-sv-role="COLD">
+            <svg viewBox="0 0 160 90" fill="none" aria-hidden="true">
+              <rect x="16" y="18" width="128" height="54" stroke="currentColor" stroke-width="1.25"/>
+              <rect x="28" y="28" width="44" height="34" stroke="currentColor" stroke-width="1"/>
+              <rect x="82" y="28" width="50" height="34" stroke="currentColor" stroke-width="1" stroke-dasharray="3 2"/>
+            </svg>
+          </div>
+          <div class="sv-pdp-biz-card__body">
+            <span class="sv-pdp-c3-chip" translate="no" class="notranslate">Bundle</span>
+            <h3 class="sv-pdp-biz-card__title">Build a Modular <span translate="no" class="notranslate">Bundle</span></h3>
+            <p class="sv-pdp-biz-card__desc">Pair compatible desk trays and precision tools into one coordinated kit.</p>
+            <a class="sv-pdp-a3-link" href="#tbd" data-sv-route-key="route.bundle" data-sv-wake-submodel="bundle_tray_cold" data-sv-deferred="true">Explore <span translate="no" class="notranslate">Bundle</span> →</a>
+          </div>
+        </article>
+
+        <article class="sv-pdp-biz-card" data-sv-biz-card>
+          <div class="sv-pdp-submodel-slot" data-sv-role="COLD">
+            <svg viewBox="0 0 160 90" fill="none" aria-hidden="true">
+              <rect x="20" y="16" width="120" height="58" stroke="currentColor" stroke-width="1.25"/>
+              <line x1="80" y1="16" x2="80" y2="74" stroke="var(--sv-seam, var(--svd-seam))" stroke-width="1.5"/>
+              <circle cx="50" cy="45" r="14" stroke="currentColor" stroke-width="1"/>
+              <rect x="94" y="31" width="32" height="28" stroke="currentColor" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="sv-pdp-biz-card__body">
+            <span class="sv-pdp-c3-chip" translate="no" class="notranslate">Scene</span>
+            <h3 class="sv-pdp-biz-card__title">View in Desk <span translate="no" class="notranslate">Scene</span></h3>
+            <p class="sv-pdp-biz-card__desc">Inspect real-world scale and companion objects on warm paper surfaces.</p>
+            <a class="sv-pdp-a3-link" href="#tbd" data-sv-route-key="route.scene" data-sv-wake-submodel="scene_desk_cold" data-sv-deferred="true">Open <span translate="no" class="notranslate">Scene</span> →</a>
+          </div>
+        </article>
+
+        <article class="sv-pdp-biz-card" data-sv-biz-card>
+          <div class="sv-pdp-submodel-slot" data-sv-role="COLD">
+            <svg viewBox="0 0 160 90" fill="none" aria-hidden="true">
+              <polygon points="80,14 132,45 80,76 28,45" stroke="currentColor" stroke-width="1.25"/>
+              <line x1="80" y1="14" x2="80" y2="76" stroke="currentColor" stroke-width="1" stroke-dasharray="3 2"/>
+            </svg>
+          </div>
+          <div class="sv-pdp-biz-card__body">
+            <span class="sv-pdp-c3-chip" translate="no" class="notranslate">MTO</span>
+            <h3 class="sv-pdp-biz-card__title">Request <span translate="no" class="notranslate">MTO</span> Custom Spec</h3>
+            <p class="sv-pdp-biz-card__desc">Submit custom dimension or finish tolerances before quote approval.</p>
+            <a class="sv-pdp-a3-link" href="#tbd" data-sv-route-key="route.mto" data-sv-wake-submodel="mto_prism_cold" data-sv-deferred="true">Start <span translate="no" class="notranslate">MTO</span> →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="sv-pdp-related" aria-labelledby="sv-pdp-related-heading">
+      <h2 id="sv-pdp-related-heading" class="sv-pdp-section-h2">Companion Pieces</h2>
+      {{#if section.settings.related_collection.products}}
+        <div class="sv-pdp-related__grid">
+          {{#for rel in section.settings.related_collection.products}}
+            {{#if forloop.index > 4}}{{#break /}}{{/if}}
+            <article class="sv-pcard sv-pdp-pcard" data-sv-role="COLD">
+              <div class="sv-pdp-pcard__media">
+                <span>{{rel.title}}</span>
+              </div>
+              <div class="sv-pdp-pcard__foot">
+                <a class="sv-pdp-pcard__title" href="#tbd" data-sv-route-key="route.product_detail" data-sv-deferred="true">{{rel.title}}</a>
+                <button
+                  type="button"
+                  class="sv-act sv-pdp-pcard__plus"
+                  data-sv-card-plus
+                  data-sv-sku="{{rel.id}}"
+                  data-sv-variant-id="{{rel.selected_or_first_available_variant.id}}"
+                  data-sv-multi-variant="{{#if rel.has_only_default_variant}}false{{#else /}}true{{/if}}"
+                  aria-label="Add {{rel.title}}"
+                >+</button>
+              </div>
+            </article>
+          {{/for}}
+        </div>
+      {{#else /}}
+        <div class="sv-pdp-empty-guided" data-sv-empty-guided>
+          <div>
+            <p class="sv-pdp-label">No companion items assigned to this shelf yet.</p>
+            <p class="sv-pdp-maker">Browse the curated core catalog to pair compatible modular pieces.</p>
+          </div>
+          <a class="sv-act sv-act--a2 sv-pdp-a2-btn" href="#tbd" data-sv-route-key="route.collection_all" data-sv-deferred="true">Explore Core Shelf →</a>
+        </div>
+      {{/if}}
+    </section>
+  </div>
+
+  <div id="sv-pdp-ov-2a" class="sv-pdp-modal" data-sv-pdp-modal="ov-2a" role="dialog" aria-modal="true" aria-labelledby="sv-pdp-ov2a-title" hidden>
+    <div class="sv-pdp-modal__head">
+      <h2 id="sv-pdp-ov2a-title" class="sv-pdp-section-h2" style="margin:0;">Material Evidence</h2>
+      <button type="button" class="sv-pdp-modal__close" data-portal-close aria-label="Close">×</button>
+    </div>
+    <div>
+      {{#if section.settings.evidence_image}}
+        <img data-sv-evidence-img src="{{section.settings.evidence_image}}" alt="Material inspection report" style="width:100%;height:auto;display:block;">
+      {{/if}}
+      <div data-sv-evidence-fallback {{#if section.settings.evidence_image}}hidden{{/if}}>
+        <p class="sv-pdp-prose">6061-T6 aluminum alloy composition &amp; surface anodization thickness verified at source workshop.</p>
+        <a class="sv-pdp-a3-link" href="#tbd" data-sv-route-key="route.shipping_policy" data-sv-deferred="true">Request original Chinese inspection sheet →</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="sv-pdp-ov-2c" class="sv-pdp-modal" data-sv-pdp-modal="ov-2c" role="dialog" aria-modal="true" aria-labelledby="sv-pdp-ov2c-title" hidden>
+    <div class="sv-pdp-modal__head">
+      <h2 id="sv-pdp-ov2c-title" class="sv-pdp-section-h2" style="margin:0;">High-Resolution Architectural Poster</h2>
+      <button type="button" class="sv-pdp-modal__close" data-portal-close aria-label="Close">×</button>
+    </div>
+    <p class="sv-pdp-prose">Static 1600px architectural reference frame. Your selected option and quantity remain preserved.</p>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "{{#if product.title}}{{product.title}}{{#else /}}Modular Desk Architecture Tray{{/if}}",
+  "brand": {
+    "@type": "Brand",
+    "name": "{{#if product.vendor}}{{product.vendor}}{{#else /}}Kuroda Precision Works{{/if}}"
+  },
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "HKD",
+    "seller": {
+      "@type": "Organization",
+      "name": "Space Vanta"
+    }
+  }
+}
+</script>
+
+{{#var sv_pdp_js = "sv-global-pdp/sv-global-pdp.js" | asset_url() /}}
+{{#script sv_pdp_js /}}
+
+{{#schema}}
+{
+  "name": "SpaceVanta Global PDP",
+  "icon": "productHighlightWithCover",
+  "tag": "div",
+  "class": "sv-global-pdp-section",
+  "settings": [
+    {
+      "type": "switch",
+      "id": "allow_season_override",
+      "label": "Allow Seasonal Seam Override",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "default_market",
+      "label": "Default Market Code",
+      "default": "hk"
+    },
+    {
+      "type": "text",
+      "id": "fallback_vendor",
+      "label": "Fallback Maker / Vendor",
+      "default": "Kuroda Precision Works"
+    },
+    {
+      "type": "text",
+      "id": "fallback_product_title",
+      "label": "Fallback Product Title",
+      "default": "Modular Desk Architecture Tray"
+    },
+    {
+      "type": "text",
+      "id": "fallback_collection_title",
+      "label": "Fallback Collection Title",
+      "default": "Core Objects"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Product Subtitle",
+      "default": "Anodized aluminum base with calibrated bay tolerances for daily workspace alignment."
+    },
+    {
+      "type": "text",
+      "id": "currency_settle_note",
+      "label": "Settlement Note",
+      "default": "Displayed in local currency · Single Stripe gateway settles automatically in HKD"
+    },
+    {
+      "type": "text",
+      "id": "detail_materials",
+      "label": "Materials & Craft Copy",
+      "default": "CNC-machined from solid 6061-T6 aluminum stock with bead-blasted surface preparation and low-glare anodization."
+    },
+    {
+      "type": "text",
+      "id": "detail_fulfillment",
+      "label": "Fulfillment & Inspection Copy",
+      "default": "Every piece is inspected prior to dispatch and paired with documented provenance from its original workshop."
+    },
+    {
+      "type": "text",
+      "id": "spec_dimensions",
+      "label": "Spec: Dimensions",
+      "default": "240 × 120 × 18 mm"
+    },
+    {
+      "type": "text",
+      "id": "spec_weight",
+      "label": "Spec: Net Weight",
+      "default": "480 g"
+    },
+    {
+      "type": "text",
+      "id": "spec_finish",
+      "label": "Spec: Surface Finish",
+      "default": "Bead-blasted matte anodize"
+    },
+    {
+      "type": "image_picker",
+      "id": "evidence_image",
+      "label": "Material Evidence Image (OV-2A)"
+    },
+    {
+      "type": "collection",
+      "id": "related_collection",
+      "label": "Companion Pieces Collection (PC-1)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "SpaceVanta Global PDP",
+      "category": "Product"
+    }
+  ]
+}
+{{/schema}}

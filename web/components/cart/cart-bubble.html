@@ -1,0 +1,43 @@
+
+
+{{#component "script" src="./cart-bubble.js" | asset_url() /}}
+
+{{#var is_cart_page = false /}}
+{{#if request.page_type == "cart" }}
+  {{#set is_cart_page = true /}}
+{{/if}}
+
+{{#var is_link = settings.cart_add_type != "drawer" || is_cart_page /}}
+
+{{~#capture aria_label ~}}
+  {{~#if cart && cart.item_count > 0 ~}}
+    {{~ `cart.cart_bubble.view_cart_with_count` | t(count=cart.item_count) ~}}
+  {{~#else/~}}
+    {{~ `cart.cart_bubble.view_cart` | t() ~}}
+  {{~/if~}}
+{{~/capture~}}
+
+<theme-cart-bubble class="cart-bubble">
+  {{#if is_link }}
+    <a href="{{ routes.cart_url }}" aria-label="{{ aria_label }}">
+  {{#else/}}
+    <button type="button" aria-label="{{ aria_label }}">
+  {{/if}}
+
+  {{#component "icons/bag" /}}
+
+  <span class="cart-bubble__count body6">
+    {{#if cart && cart.item_count > 0 }}
+      {{#capture total_number }}
+        {{#if cart.item_count > 99 }}99+{{#else/}}{{ cart.item_count }}{{/if}}
+      {{/capture}}
+      {{ total_number }}
+    {{/if}}
+  </span>
+
+  {{#if is_link }}
+    </a>
+  {{#else/}}
+    </button>
+  {{/if}}
+</theme-cart-bubble>

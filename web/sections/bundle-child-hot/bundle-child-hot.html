@@ -1,3 +1,5 @@
+{{#var sv_bundle_child_hot_css = "sv-bundle-pages/bundle-child-hot.css" | asset_url() /}}
+{{#stylesheet sv_bundle_child_hot_css unique_key=sv_bundle_child_hot_css rel="stylesheet" /}}
 {{!-- SpaceVanta Bundle Child Direct-Related Hot Section (L5@v02 · sv_flow_child_promote_v01 · r2)
      Authorized ONLY for Direct-Related templates (Home Bundle & Scene / Scene Page).
      Strict ACL: single-pool (Worker-assigned pool only; zero cross-pool tabs; cross-pool hands off to Mother with Zero Reset).
@@ -59,7 +61,7 @@
     <div class="sv-bch-panel" data-sv-slot="child-hot-singlepool-panel">
       <p class="sv-bch-eyebrow" data-i18n="bundle.child_hot.eyebrow">Direct Scene Curation</p>
       <h2 class="sv-bch-title" data-sv-assigned-title>
-        {{#if section.settings.heading}}{{ section.settings.heading }}{{else}}Scene Curated 6-Bay Tray{{/if}}
+        {{#if section.settings.heading}}{{ section.settings.heading }}{{#else/}}Scene Curated 6-Bay Tray{{/if}}
       </h2>
       <p class="sv-bch-note" data-i18n="bundle.child_hot.single_pool_note">
         Direct inline swaps within this assigned pool. Cross-pool combinations continue on the Bundle page.
@@ -119,6 +121,8 @@
     </div>
   </div>
 </section>
+
+<script src="{{ "sv-bundle-pages/bundle-child-hot.js" | asset_url() }}" defer></script>
 
 {{#schema}}
 {

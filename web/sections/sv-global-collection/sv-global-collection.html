@@ -1,0 +1,261 @@
+{{#var sv_col_css = "sv-global-collection/sv-global-collection.css" | asset_url() /}}
+{{#stylesheet sv_col_css unique_key=sv_col_css preload=true rel="stylesheet" /}}
+{{#var paginate = collection | get_product_pagination(16) /}}
+
+<section
+  id="sv-global-collection"
+  class="sv-col-page"
+  data-sv-module="global-collection"
+  data-sv-l5="L5@v01"
+  data-sv-state="{{#if paginate.list}}col_idle{{#else /}}col_empty_filtered{{/if}}"
+  data-sv-v-grid="{{ section.settings.desktop_columns | default("4") }}"
+  data-sv-col-handle="{{#if collection.handle}}{{collection.handle}}{{#else /}}{{ section.settings.default_handle | default("all") }}{{/if}}"
+  data-sv-col-food="{{#if collection.handle == "breakfast-drinks" || collection.handle == "snacks-treats"}}true{{#else /}}false{{/if}}"
+  data-sv-season-enabled="{{ section.settings.season_enabled | default("false") }}"
+  data-sv-season-reviewed="{{ section.settings.season_reviewed | default("false") }}"
+>
+  <div class="sv-col-page__inner">
+    <header class="sv-col-header" id="sv-col-header">
+      <nav class="sv-col-crumb" aria-label="Breadcrumb">
+        <a class="sv-col-crumb__link" href="/" data-sv-route-key="route.home">Home</a>
+        <span aria-hidden="true">/</span>
+        <span data-sv-col-crumb>{{#if collection.title}}{{collection.title}}{{#else /}}{{ section.settings.fallback_title | default("All Products") }}{{/if}}</span>
+      </nav>
+      <h1 class="sv-col-title">{{#if collection.title}}{{collection.title}}{{#else /}}{{ section.settings.fallback_title | default("All Products") }}{{/if}}</h1>
+      <p class="sv-col-intro">
+        {{#if collection.description}}{{collection.description}}{{#else /}}Calibrated pantry and home objects selected by <span translate="no" class="notranslate">Space Vanta</span> for daily precision.{{/if}}
+      </p>
+    </header>
+
+    <div class="sv-col-bar" id="sv-col-bar">
+      <nav class="sv-col-a5-rail" aria-label="Top collections">
+        <a
+          class="sv-col-a5-tab"
+          href="{{ section.settings.tab_01_url | default("/collections/all") }}"
+          data-sv-col-tab="all"
+          {{#if collection.handle == "all" || !collection.handle}}aria-current="page"{{/if}}
+        >{{ section.settings.tab_01_label | default("All Products") }}</a>
+        <a
+          class="sv-col-a5-tab"
+          href="{{ section.settings.tab_02_url | default("/collections/breakfast-drinks") }}"
+          data-sv-col-tab="breakfast-drinks"
+          {{#if collection.handle == "breakfast-drinks"}}aria-current="page"{{/if}}
+        >{{ section.settings.tab_02_label | default("Breakfast & Drinks") }}</a>
+        <a
+          class="sv-col-a5-tab"
+          href="{{ section.settings.tab_03_url | default("/collections/snacks-treats") }}"
+          data-sv-col-tab="snacks-treats"
+          {{#if collection.handle == "snacks-treats"}}aria-current="page"{{/if}}
+        >{{ section.settings.tab_03_label | default("Snacks & Treats") }}</a>
+        <a
+          class="sv-col-a5-tab"
+          href="{{ section.settings.tab_04_url | default("/collections/home-essentials") }}"
+          data-sv-col-tab="home-essentials"
+          {{#if collection.handle == "home-essentials"}}aria-current="page"{{/if}}
+        >{{ section.settings.tab_04_label | default("Home Essentials") }}</a>
+      </nav>
+
+      <div class="sv-col-controls">
+        <span class="sv-col-count" data-sv-col-count>{{#if collection.products_count}}{{collection.products_count}}{{#else /}}0{{/if}} items</span>
+        <label class="sv-col-toggle">
+          <input type="checkbox" data-sv-col-instock>
+          <span>In Stock Only</span>
+        </label>
+        <select class="sv-col-select" data-sv-col-sort aria-label="Sort products">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="newest">Newest</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="sv-col-grid-wrap" id="sv-col-grid">
+      <div class="sv-col-grid" data-sv-col-grid {{#if paginate.list}}{{#else /}}hidden{{/if}}>
+        {{#if paginate.list}}
+          {{#for product in paginate.list}}
+            <article
+              class="sv-col-card"
+              data-sv-col-card
+              data-sv-sku="{{product.id}}"
+              data-sv-variant-id="{{product.selected_or_first_available_variant.id}}"
+              data-sv-title="{{product.title}}"
+              data-sv-vendor="{{product.vendor}}"
+              data-sv-url="{{product.url}}"
+              data-sv-price-label="{{ product.price | money() }}"
+              data-sv-price-num="{{product.price}}"
+              data-sv-in-stock="{{#if product.available}}true{{#else /}}false{{/if}}"
+              data-sv-multi="{{#if product.variants.size > 1}}true{{#else /}}false{{/if}}"
+              data-sv-is-food="{{#if collection.handle == "breakfast-drinks" || collection.handle == "snacks-treats"}}true{{#else /}}false{{/if}}"
+              data-sv-season-eligible="{{#if collection.handle == "home-essentials"}}true{{#else /}}false{{/if}}"
+              data-sv-order-feat="{{forloop.index}}"
+              data-sv-order-new="{{forloop.index}}"
+            >
+              <a class="sv-col-card__media" href="{{product.url}}">
+                <span>4:5</span>
+                {{#if collection.handle == "home-essentials"}}
+                  <span class="sv-col-card__season-tag" data-sv-col-season-tag hidden>{{ section.settings.season_tag | default("Seasonal") }}</span>
+                {{/if}}
+              </a>
+              <div class="sv-col-card__body">
+                <h2 class="sv-col-card__title"><a href="{{product.url}}">{{product.title}}</a></h2>
+                <p class="sv-col-card__maker">Maker: {{product.vendor}}</p>
+                <div class="sv-col-card__foot">
+                  <span class="sv-col-card__price" data-sv-col-price-row>{{ product.price | money() }}</span>
+                  <button
+                    type="button"
+                    class="sv-act sv-col-card__add"
+                    data-sv-col-add
+                    {{#if product.available}}{{#else /}}aria-disabled="true"{{/if}}
+                    aria-label="Add {{product.title}} to bag"
+                  >+</button>
+                </div>
+              </div>
+            </article>
+          {{/for}}
+        {{/if}}
+      </div>
+
+      <div class="sv-col-empty" data-sv-col-empty {{#if paginate.list}}hidden{{/if}}>
+        <p class="sv-col-title" style="font-size:1.125rem;">No matching objects in this view.</p>
+        <p class="sv-col-intro" style="text-align:center;">
+          Try clearing filters or switch to another top-level shelf.
+        </p>
+        <button type="button" class="sv-act sv-act--a2 sv-col-a2-btn" data-sv-col-reset>Reset Filters</button>
+      </div>
+    </div>
+
+    {{#if paginate.parts}}
+      <nav class="sv-col-pagination" id="sv-col-pagination" data-sv-col-pagination aria-label="Pagination">
+        {{#for part in paginate.parts}}
+          {{#if part.is_link}}
+            <a class="sv-col-page-link" href="{{part.url}}">{{part.title}}</a>
+          {{#else /}}
+            <a class="sv-col-page-link" href="?page={{part.title}}" aria-current="page">{{part.title}}</a>
+          {{/if}}
+        {{/for}}
+      </nav>
+    {{/if}}
+
+    {{#if section.settings.show_biz_strip}}
+      <aside class="sv-col-biz-strip" id="sv-col-biz-strip" aria-label="Modular programs">
+        <p class="sv-col-biz-strip__label">Looking for modular kits or custom-calibrated pieces?</p>
+        <div class="sv-col-biz-strip__links">
+          <a class="sv-col-a3-link" href="#tbd" data-sv-route-key="route.bundle" data-sv-deferred="true"><span translate="no" class="notranslate">Bundle</span> Kits →</a>
+          <a class="sv-col-a3-link" href="#tbd" data-sv-route-key="route.scene" data-sv-deferred="true"><span translate="no" class="notranslate">Scene</span> Systems →</a>
+          <a class="sv-col-a3-link" href="#tbd" data-sv-route-key="route.mto" data-sv-deferred="true"><span translate="no" class="notranslate">MTO</span> Studio →</a>
+        </div>
+      </aside>
+    {{/if}}
+  </div>
+</section>
+
+{{#component "sv-cart/sv-cart-quick-select" /}}
+
+{{#var sv_cart_js = "sv-cart/sv-cart.js" | asset_url() /}}
+{{#script sv_cart_js /}}
+{{#var sv_col_js = "sv-global-collection/sv-global-collection.js" | asset_url() /}}
+{{#script sv_col_js /}}
+
+{{#schema}}
+{
+  "name": "SpaceVanta Global Collection",
+  "icon": "grid",
+  "tag": "div",
+  "class": "sv-global-collection-section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "desktop_columns",
+      "label": "Desktop Columns (V-COL-GRID)",
+      "options": [
+        { "value": "4", "label": "4 Columns (Default)" },
+        { "value": "3", "label": "3 Columns (V1 Contrast)" }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "switch",
+      "id": "show_biz_strip",
+      "label": "Show Secondary Business Strip (V-COL-BIZ)",
+      "default": true
+    },
+    {
+      "type": "switch",
+      "id": "season_enabled",
+      "label": "Season E2 Enabled (Non-food only)",
+      "default": false
+    },
+    {
+      "type": "switch",
+      "id": "season_reviewed",
+      "label": "Season E2 Reviewed",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "season_tag",
+      "label": "Season Tag Label",
+      "default": "Seasonal"
+    },
+    {
+      "type": "text",
+      "id": "tab_01_label",
+      "label": "Whitelist Tab 1 Label",
+      "default": "All Products"
+    },
+    {
+      "type": "text",
+      "id": "tab_01_url",
+      "label": "Whitelist Tab 1 URL",
+      "default": "/collections/all"
+    },
+    {
+      "type": "text",
+      "id": "tab_02_label",
+      "label": "Whitelist Tab 2 Label",
+      "default": "Breakfast & Drinks"
+    },
+    {
+      "type": "text",
+      "id": "tab_02_url",
+      "label": "Whitelist Tab 2 URL",
+      "default": "/collections/breakfast-drinks"
+    },
+    {
+      "type": "text",
+      "id": "tab_03_label",
+      "label": "Whitelist Tab 3 Label",
+      "default": "Snacks & Treats"
+    },
+    {
+      "type": "text",
+      "id": "tab_03_url",
+      "label": "Whitelist Tab 3 URL",
+      "default": "/collections/snacks-treats"
+    },
+    {
+      "type": "text",
+      "id": "tab_04_label",
+      "label": "Whitelist Tab 4 Label",
+      "default": "Home Essentials"
+    },
+    {
+      "type": "text",
+      "id": "tab_04_url",
+      "label": "Whitelist Tab 4 URL",
+      "default": "/collections/home-essentials"
+    }
+  ],
+  "presets": [
+    {
+      "name": "SpaceVanta Global Collection",
+      "category": "Collection",
+      "settings": {
+        "desktop_columns": "4",
+        "show_biz_strip": true
+      }
+    }
+  ]
+}
+{{/schema}}

@@ -1,0 +1,676 @@
+{
+  "customer": {
+    "general": {
+      "email_empty_hint": "Angiv mailadresse",
+      "enter_verification_code": "Angiv bekræftelses koden",
+      "phone_empty_message": "Indtast mobiltelefonnummer",
+      "repeat_passport_error": "De indtastede adgangskoder stemmer ikke overens",
+      "send_error": "Send først bekræftelses koden",
+      "username_empty_hint": "Angiv mailadresse eller mobiltelefonnummer",
+      "sign_out": "Log af",
+      "orders": "Ordrer",
+      "and_button": "og",
+      "password": "Adgangskode",
+      "verification_code": "Verifikationskode",
+      "send": "Send",
+      "resend": "Send igen",
+      "title": "Sidens titel",
+      "cancel": "ANNULLER",
+      "save": "GEM",
+      "email_tip": "Vi sender dig en E-mail for at nulstille din adgangskode",
+      "phone_tip": "Vi sender dig en SMS for at nulstille din adgangskode",
+      "email": "Mailadresse",
+      "phone": "Mobiltelefonnummer",
+      "password_empty_hint": "Indtast adgangskode",
+      "repeat_password": "Indtast adgangskoden igen",
+      "sign_in": "LOGGER PÅ",
+      "register": "Tilmeld dig",
+      "login_method": "Eller log på med følgende metoder",
+      "sign_in_activate": "Bekræftelseskoden er sendt til din konto {{account}}. Du kan få din konto aktiveret efter bekræftelse",
+      "sign_in_activate_title": "Aktivering af konto",
+      "sign_up": "TILMELD DIG",
+      "bind_email": "Tilslut e-mail",
+      "cancel_common": "Annuller",
+      "new_email": "Ny postkasse",
+      "bind_phone": "Tilslut mobiltelefon",
+      "subscription_desc": "Få de seneste nyheder om butikken",
+      "verification_code_success": "Bekræftelseskode er sendt til at logge ind {{type}} <em>{{value}}</em>, indtast koden nedenfor."
+    },
+    "account": {
+      "unregister": "Annullering af konto",
+      "revoke_message": "Denne konto er under behandling til lukning. Kontodata slettes kl. {{time}}. Du kan annullere processen før denne dato",
+      "revoke_btn": "Annuller logout",
+      "personal_information": "Personlige oplysninger",
+      "phone": "Mobiltelefon",
+      "email": "E-mail",
+      "first_name": "Navn",
+      "last_name": "Efternavn",
+      "birthday": "Fødselsdag",
+      "gender": "Køn",
+      "gender_secret": "Hold hemmeligt",
+      "gender_male": "Mand",
+      "gender_female": "Kvinde",
+      "delete_deadline_tip": "Brugerdata slettes ved {{time}}",
+      "delete_account": "Luk konto",
+      "verify_email_message": "Hvis du lukker kontoen før, skal vi bekræfte din identitet\nDin e-mail {{email}} modtager en bekræftelsesmail",
+      "verify_phone_message": "Hvis du lukker kontoen før, skal vi bekræfte din identitet\nDin mobiltelefon {{phone}} modtager en bekræftelsesmeddelelse",
+      "delete_account_notify": "Hvis du lukker denne konto, kan du ansøge. Når kontoen er lukket, slettes alle oplysninger til identifikation af kontoen, herunder:",
+      "name": "Navn",
+      "delete_account_email": "mail",
+      "ip_address": "IP-adresse",
+      "credit_card_number": "Kreditkortnr.",
+      "deadline": "For kommerciel rapportering er ordren altid synlig. Dine kontooplysninger slettes efter 9 dage, du kan annullere inden denne dato",
+      "modify_email": "Rediger mail",
+      "next": "Næste",
+      "confirm_btn": "Bekræfte",
+      "modify_phone": "Rediger telefon",
+      "account_binding": "Kontobinding",
+      "username": "Navn",
+      "not_set": "Ikke indstillet",
+      "account_information": "Konto",
+      "select_date": "Vælg dato",
+      "entry": {
+        "center": "Gå til din konto",
+        "login": "Log ind på din konto"
+      }
+    },
+    "register": {
+      "tips_agree_with_the_shop": "Jeg accepterer",
+      "privacy_policy": "Privatliv Politik",
+      "terms_of_service": "Servicebetingelser",
+      "go_to_login": "Gå til logon"
+    },
+    "subscription": {
+      "subscribe_button": "ABONNER",
+      "email": "E-mail",
+      "subscription_hint": "Abonneret",
+      "unsubscribe_confirm_text": "Ophæv abonnementet",
+      "unsubscribe_title": "Ophæv abonnementet",
+      "unsubscribe_subtitle": "Vi er kede af, at du går! Fortæl os, hvorfor du afmeldte dig:",
+      "reason_other_placeholder": "Indgående indhold",
+      "email_subscribe_error_tip": "Denne postkasse er bundet til en anden konto",
+      "email_subscription_text": "Modtag forfremmelse oplysningerne for abonnementet pr. e-mail",
+      "save_button": "GEM",
+      "phone": "Mobiltelefon",
+      "unsubscribe_tip": "Når du har opsagt abonnementet, vil du ikke længere modtage den seneste kampagne.",
+      "phone_subscribe_error_tip": "Denne mobiltelefon er bundet til en anden konto",
+      "phone_subscription_text": "Abonner telefonkampagne",
+      "subscription_title": "Abonnement",
+      "unsubscribe_reason1": "Jeg vil ikke længere modtage disse e-mails",
+      "unsubscribe_reason2": "Jeg får mange e-mails",
+      "unsubscribe_reason3": "Jeg abonnerede ikke på denne liste",
+      "unsubscribe_reason4": "E-mails er ikke relevante for mig",
+      "unsubscribe_reason5": "Indholdet af e-mail er meget omfattende",
+      "unsubscribe_reason6": "Anden"
+    },
+    "email": {
+      "mail_common": "Mail"
+    },
+    "activate": {
+      "normal_title_with_discount_code": "Aktivér konto og få rabatkoden",
+      "normal_title": "Aktivér konto",
+      "button": "Aktiver"
+    },
+    "address": {
+      "edit_shipping_address": "REDIGER LEVERINGSADRESSE",
+      "first_name": "Navn",
+      "last_name": "Efternavn",
+      "company": "Selskab",
+      "address1": "Detaljeret adresse ",
+      "address2": "Detaljeret adresse 2",
+      "country": "Land / Region",
+      "province": "Province",
+      "city": "By",
+      "district": "District",
+      "zip_code": "Postnummer",
+      "phone": "Telefonnummer",
+      "set_default_address": "Angiv som standardadresse",
+      "no_address_data": "Der er i øjeblikket ingen leveringsadresse",
+      "add_address": "Tilføj ny adresse",
+      "address_full_tip": "50 adresser er blevet gemt og kan ikke tilføjes i øjeblikket",
+      "default": "Standard",
+      "delete_address": "Slet adresse"
+    },
+    "company": {
+      "register": {
+        "success": {
+          "title": "Tak fordi du udfyldte den!",
+          "description": "Formularen er blevet indsendt med succes."
+        },
+        "title": "Ansøgning om virksomhedskonto",
+        "button": "Indsendelse"
+      },
+      "email": {
+        "placeholder": "Postkasse"
+      },
+      "first_name": {
+        "placeholder": "Navn"
+      },
+      "last_name": {
+        "placeholder": "Efternavn"
+      },
+      "company_name": {
+        "placeholder": "Virksomhedens navn"
+      },
+      "account": {
+        "shipping": "Virksomhedens leveringsadresse",
+        "billTitle": "Virksomhedens faktureringsadresse",
+        "link": "Virksomhedens kontos ansøgning"
+      },
+      "phone": {
+        "placeholder": "Mobiltelefonnummer"
+      },
+      "country": {
+        "placeholder": "Land/Region"
+      },
+      "province": {
+        "placeholder": "Provins"
+      },
+      "city": {
+        "placeholder": "By"
+      },
+      "district": {
+        "placeholder": "Distrikt"
+      },
+      "zip": {
+        "placeholder": "Postnummer"
+      },
+      "address": {
+        "placeholder": "Detaljeret adresse"
+      },
+      "address2": {
+        "placeholder": "Detaljeret adresse 2"
+      },
+      "billingSameAsShipping": {
+        "placeholder": "Virksomhedens faktureringsadresse er den samme som modtagelsesadressen"
+      },
+      "billing": {
+        "phone": {
+          "placeholder": "Mobiltelefonnummer"
+        },
+        "country": {
+          "placeholder": "Land/Region"
+        },
+        "province": {
+          "placeholder": "Provins"
+        },
+        "city": {
+          "placeholder": "By"
+        },
+        "district": {
+          "placeholder": "Distrikt"
+        },
+        "zip": {
+          "placeholder": "Postnummer"
+        },
+        "address": {
+          "placeholder": "Detaljeret adresse"
+        },
+        "address2": {
+          "placeholder": "Detaljeret adresse 2"
+        }
+      }
+    },
+    "forget_password": {
+      "forget_password_tips": "Glemt adgangskode",
+      "reset_password": "NULSTIL DIN ADGANGSKODE"
+    },
+    "login": {
+      "member_login_common": "Medlem login"
+    },
+    "phone": {
+      "mobile_common": "Telefonnummer"
+    }
+  },
+  "general": {
+    "404": {
+      "title": "404 sider blev ikke fundet",
+      "subtext": "Den side, du ledte efter, findes ikke."
+    },
+    "footer": {
+      "subscribe_success": "Abonner på succes"
+    },
+    "modal": {
+      "close": "Luk dialogboks"
+    },
+    "slideshow": {
+      "pagination": {
+        "previous": "Vis forrige slide",
+        "next": "Vis næste slide",
+        "item": "Vis slide {{index}}"
+      },
+      "autoplay": {
+        "pause": "Sæt diasshow på pause",
+        "play": "Afspil diasshow"
+      },
+      "carousel": {
+        "track_label": "Diasshow"
+      }
+    },
+    "general": {
+      "proofing_tip": "BEKLAGER, BUTIKKEN DU SØGER ER LUKKET LIGE NU,<br/>VIS VENLIGST AT PRØVE IGEN SENERE.",
+      "all_products": "Alle Produkter",
+      "collections": "Kollektioner",
+      "home": "Hjemmeside",
+      "loading": "",
+      "username": "Navn",
+      "email": "e-mail",
+      "tel_phone": "Telefonnummer"
+    },
+    "breadcrumb": {
+      "label": "Brødkrummesti"
+    },
+    "header": {
+      "cart": "Din indkøbsvogn",
+      "menu": {
+        "open": "Åbn hovednavigationsmenuen"
+      },
+      "search": {
+        "open": "Søg"
+      },
+      "login": "Login"
+    },
+    "quantity_selector": {
+      "decrease": "Reducer antal",
+      "input": "Antal",
+      "increase": "Øg antal"
+    },
+    "order_tracking": {
+      "other_phone": "Mobiltelefonnummer",
+      "email": "E-mail",
+      "phone": "Mobiltelefon",
+      "other_email": "Mailadresse",
+      "orderId": "Ordre ID"
+    },
+    "video": {
+      "play": "Afspil video"
+    },
+    "share_button_text": "At dele",
+    "copy_success_text": "Linket er kopieret til Udklipsholder",
+    "share": {
+      "modal": {
+        "close": "Luk delingsdialog"
+      },
+      "to_platform": "Del på {{platform}}",
+      "more": "Flere delingsmuligheder"
+    },
+    "copy_button_text": "Kopie",
+    "announcement_bar": {
+      "carousel": {
+        "track_label": "Meddelelseskarrusel",
+        "previous": "Vis forrige meddelelse",
+        "next": "Vis næste meddelelse"
+      }
+    },
+    "contact_us": {
+      "success_feedback": "Tak fordi du kontaktede os. Vi vil svare så hurtigt som muligt."
+    },
+    "image": {
+      "link": "Se billede"
+    },
+    "password": {
+      "you_are_admin": "Er du købmand?",
+      "log_in_here": "Registrer dig her",
+      "use_password_enter": "Brug adgangskoden til at få adgang til butikken",
+      "modal": {
+        "close": "Luk adgangskodedialog"
+      },
+      "entry_store": "Angiv butikken"
+    },
+    "search": {
+      "search": "Skriv her, og tryk på søgning",
+      "search_hint": "Søg “{{key}}”"
+    },
+    "before_after": {
+      "link": "Se sammenligning før og efter",
+      "slider": "Træk for at sammenligne før og efter"
+    },
+    "countdown": {
+      "days": "Dag",
+      "hours": "Time",
+      "minutes": "Minut",
+      "seconds": "Sekund"
+    },
+    "address": {
+      "address": "Adresse"
+    },
+    "handle_success": "Handlingen blev gennemført",
+    "localization": {
+      "current_language": "Vælg sprog, aktuelt {{language}}",
+      "current_country": "Vælg land/område, aktuelt {{country}}",
+      "select_language": "Vælg sprog: {{language}}",
+      "select_country": "Vælg land/område: {{country}}"
+    },
+    "map": {
+      "label": "Placeringskort",
+      "open_google": "Åbn i Google Maps"
+    },
+    "select": {
+      "placeholder": "vælge..."
+    },
+    "text_columns_with_image": {
+      "card_group": "Kort med billede og tekst"
+    }
+  },
+  "products": {
+    "product_list": {
+      "card": {
+        "product_detail_link": "Se detaljer for {{product}}"
+      },
+      "price_break_tag": "Bulkpriser tilgængelig",
+      "sale": "Salg",
+      "save_byjs": "Rabat {{priceDom}}",
+      "save_ratio": "{{price}}% rabat",
+      "quick_add": {
+        "add_to_cart": "Læg {{product}} i indkøbskurven",
+        "select_variant": "Vælg muligheder for {{product}}"
+      },
+      "carousel": {
+        "previous_group": "Forrige produkter",
+        "next_group": "Næste produkter",
+        "track_label": "Produktliste"
+      },
+      "filters_selected": "{{count}} er blevet valgt",
+      "quick_shop": "Ekspresbutik",
+      "add_to_cart": "FØJ TIL KORT",
+      "select_product_all_options": "Den valgte produktvariant er ufuldstændig eller utilgængelig. Vælg venligst igen",
+      "no_product": "Beklager, der er ingen produkter i denne samling",
+      "products": "produkter"
+    },
+    "product_details": {
+      "inventory_low_stock_show_count": "Lavt lager: {{ quantity }} tilbage",
+      "inventory_low_stock": "Lavt lager:",
+      "inventory_in_stock_show_count": "Lager: {{ quantity }} tilbage",
+      "inventory_in_stock": "På lager",
+      "inventory_out_of_stock_continue_selling": "På lager",
+      "inventory_out_of_stock": "Ikke på lager",
+      "taxes_included": "Skat inkluderede",
+      "shipping_policy": "<a href=\"{{ link }}\"> Levering </a> beregnes ved kassen.",
+      "amount": "Antal",
+      "each_price": "{{price}}/stk",
+      "moq_increment": "Multipler af {{num}}",
+      "moq_minimum": "Minimumskøb {{num}}",
+      "moq_maximum": "Maksimalt køb {{num}}",
+      "price_break_title": "Bulkpriser",
+      "price_breaks_view_more": "Vis mere",
+      "price_breaks_view_less": "Skjul",
+      "default_placeholder": "Vælg {{attrName}}",
+      "expander_view_more": "Vis mere",
+      "expander_view_less": "Skjul",
+      "media": {
+        "item": "Vis medie {{index}}",
+        "preview": {
+          "track_label": "Forhåndsvisningsliste for produktmedier",
+          "close": "Luk mediegalleri"
+        },
+        "previous": "Vis forrige medie",
+        "next": "Vis næste medie"
+      },
+      "message": "Din besked",
+      "view_details": "Se detaljer",
+      "enter_email_address": "Angiv din mailadresse"
+    },
+    "general": {
+      "variant_property_color": "Farve",
+      "suffix": {
+        "unavailable": "Kan ikke købes"
+      },
+      "sold_out": "Solgt Ud",
+      "unavailable": "Varen eksisterer ikke",
+      "from_price_html": "Fra {{price}}",
+      "no_product_data_found": "Ingen produktdata fundet. Prøv igen senere"
+    },
+    "giftcard": {
+      "seoTitle": "Saldoen på dit {{ shop }} -gavekort er {{ value }}!",
+      "title": "Dit gavekort",
+      "invalid_tip": "Dit gavekort er ikke gyldigt, køb et nyt",
+      "receive_tip": "Få et gavekort",
+      "balance": "Saldo",
+      "expired_date": "Udløbsdato",
+      "receive_at": "Udløbet kl",
+      "permanent": "Permanente",
+      "buy_giftcard": "Køb et gavekort",
+      "use_giftcard": "Brug et gavekort",
+      "use_giftcard_tip": "For at trække fra kan du indtaste et gavekortnummer i feltet"
+    },
+    "filters": {
+      "price": {
+        "label": "Pris"
+      },
+      "more_than": "mere end",
+      "less_than": "Mindre end",
+      "filter_button": "Skærm",
+      "clear": "Tydelig",
+      "confirm": "Bekræfte",
+      "sort_button": "Sorter"
+    },
+    "product_search": {
+      "search": "Søg",
+      "search_no_results": "Din søgning efter \"{{keyword}}\" gav ikke nogen resultater",
+      "ount_results": "{{count}} resultater"
+    }
+  },
+  "onboarding": {
+    "product_title": "Eksempel på produkttitel"
+  },
+  "footer": {
+    "social_media": {
+      "link": "Besøg {{shop}} på {{platform}}"
+    }
+  },
+  "blog": {
+    "blog_list": {
+      "readmore": "Læs mere"
+    },
+    "general": {
+      "back": "Tilbage til blog"
+    },
+    "comment": {
+      "single_count": "{{count}} kommentar ",
+      "title": "{{comment_length}} kommentarer",
+      "comment_audit_tip": "Din kommentar er sendt og skal gennemgås.",
+      "success": "Indsendt med succes",
+      "post_comment": "skriv en komment",
+      "moderated_tip": "Vær opmærksom på, at kommentarer skal godkendes, før de bliver offentliggjort"
+    }
+  },
+  "cart": {
+    "cart_bubble": {
+      "view_cart_with_count": "Indkøbskurv, {{count}} varer",
+      "view_cart": "Se indkøbskurv"
+    },
+    "cart_drawer": {
+      "close": "Luk indkøbskurv"
+    },
+    "cart_notification": {
+      "close": "Luk kurvnotifikation"
+    },
+    "cart": {
+      "added_to_cart": "Føjet til din indkøbsvogn",
+      "cart_subtotal": "Del af indkøbsvogn",
+      "cart_view": "Vis indkøbsvogn"
+    },
+    "cart_quantity_error": "Du kan kun tilføje {{quantity}} produkter til din indkøbskurv.",
+    "item": {
+      "click_to_view": "Klik for at få vist",
+      "empty_cart": "Din indkøbsvogn er tom i øjeblikket.",
+      "selling_plan": {
+        "name": "Abonnementsinformation",
+        "discount": "Abonnementsrabat"
+      },
+      "remove": "Fjern denne vare fra indkøbskurven"
+    },
+    "payment": {
+      "subtotal_price": "Subtotal",
+      "total_sum": "I alt"
+    },
+    "checkout_proceeding": {
+      "subtotal": "Subtotal",
+      "checkout": "CHECK UD",
+      "continue_shopping": "FORTSÆT MED AT KØBE"
+    },
+    "error": {
+      "coupon_code_expired": "Rabatkoden er udløbet"
+    },
+    "next_step": {
+      "taxes_included_and_shipping_policy": "Skatter inkluderet. <a href=\"{{link}}\"> Skibsfart </a> beregnet ved købets afslutning",
+      "taxes_included_and_shipping_at_checkout": "Skat inkluderede. og levering beregnes ved kassen",
+      "taxes_not_included_and_shipping_policy_at_checkout": "Skatter og <a href=\"{{ link }}\"> Skibsfart </a> beregnet ved købets afslutning",
+      "calculated_taxes_fees": "Skatter og forsendelse beregnet ved udlevering"
+    }
+  },
+  "filters": {
+    "max_price": "Den højeste pris er {{ price }}",
+    "reset": "Nulstille",
+    "clear_all_filter": "Slet alt",
+    "product_count": "{{product_count}} stykke af produkt",
+    "price": {
+      "label": "Pris"
+    }
+  },
+  "pagination": {
+    "page": {
+      "label": "Sidenavigation",
+      "previous": "Forrige side",
+      "next": "Næste side"
+    },
+    "offset_info": "{{current_offset}} ~ {{last_current_offset}} af {{total}} elementer"
+  },
+  "unvisiable": {
+    "customer": {
+      "error_message_1": "Tilmeld mig e-mails for at modtage opdateringer, adgang til eksklusive tilbud og meget mere.",
+      "error_message_1001": "Adgangskodefejl",
+      "error_message_1002": "Brugeren findes ikke",
+      "error_message_1003": "Kontoen blev midlertidigt låst",
+      "error_message_1004": "Få det til at fungere ofte. Prøv igen senere",
+      "error_message_1005": "Koden er udløbet",
+      "error_message_1006": "Kodefejl",
+      "error_message_1007": "Brug ofte verifikationskoden. Hent bekræftelseskoden",
+      "error_message_1008": "Opret forbindelse uden at konfigurere tredjepartskanaler",
+      "error_message_1009": "Kan ikke ringe til tredjepartsgrænseflade",
+      "error_message_1010": "Send ikke",
+      "error_message_1011": "Kontoen er ikke aktiveret. Registrer venligst for at udfylde adgangskoden og andre oplysninger.",
+      "error_message_1012": "Service undtagelser",
+      "error_message_1013": "Service undtagelser",
+      "error_message_1014": "Kontroller ikke verifikationskoden",
+      "error_message_1015": "Kontroller den dynamiske verifikationskode",
+      "error_message_1016": "Service undtagelser",
+      "error_message_1017": "Kontonummer udgør en risiko",
+      "error_message_1018": "Postkassen var vedhæftet",
+      "error_message_1020": "Login timeout",
+      "error_message_1021": "Login timeout",
+      "error_message_1022": "Kontonummeret er tilknyttet",
+      "error_message_1023": "Service undtagelser",
+      "error_message_1024": "Service undtagelser",
+      "error_message_1035": "Send venligst bekræftelseskode",
+      "error_message_2": "Service undtagelser",
+      "error_message_2001": "Mobilen er blevet registreret",
+      "error_message_2002": "E-mailen er registreret",
+      "error_message_2003": "Forsøg ikke så ofte",
+      "error_message_2004": "Koden er udløbet",
+      "error_message_2005": "Kodefejl",
+      "error_message_2006": "For mange gange bekræftelse skal du hente en anden kode",
+      "error_message_2007": "Serviceundtagelse, prøv igen senere",
+      "error_message_2014": "Kontoen er i fare",
+      "error_message_2016": "Kontoen er i fare",
+      "error_message_2020": "Systemet er optaget. Prøv igen senere",
+      "error_message_3": "Opholdet er for langt, opdater venligst siden.",
+      "error_message_3001": "Serviceundtagelse, prøv igen senere",
+      "error_message_3002": "Brugere, der ikke er bundet til mobiltelefoner/postkasser, forsøger at ændre deres adgangskoder",
+      "error_message_3003": "Forsøg ikke så ofte",
+      "error_message_3004": "Koden er udløbet",
+      "error_message_3005": "Kodefejl",
+      "error_message_3006": "For mange gange bekræftelse skal du hente en anden kode",
+      "error_message_3007": "Motoren findes ikke",
+      "error_message_3008": "Mailen findes ikke",
+      "error_message_3009": "Motoren er blevet bundet af andre konti",
+      "error_message_3010": "E-mailen er bundet af andre konti",
+      "error_message_3014": "Koden kunne ikke sendes",
+      "error_message_3015": "Kontoen er aktiveret",
+      "error_message_3021": "Systemet er optaget. Prøv igen senere",
+      "error_message_3022": "Linket er udløbet",
+      "error_message_3023": "Linket er i det forkerte format",
+      "error_message_3024": "Linket er ikke god.",
+      "error_message_3026": "Fejl i kontoformat",
+      "error_message_3027": "Adgangskoden må ikke være den samme som sidste gang。",
+      "error_message_3029": "Understøtter ikke aktivering af mobiltelefonnummer indtil videre",
+      "error_message_4": "Service undtagelser",
+      "error_message_5": "Service undtagelser",
+      "error_message_6": "Service undtagelser",
+      "error_message_7": "Adgangskoden skal bestå af 5-40 tegn bestående af tal, store og små bogstaver"
+    }
+  },
+  "order": {
+    "order_status": {
+      "sequence": "Nej{{id}}",
+      "canceled": "Annulleret",
+      "contact_us": "Kontakt os",
+      "help_tips": "Har du brug for hjælp? Kontakt os:{{email}}"
+    },
+    "order_details": {
+      "time": "Bestilt den:",
+      "products": {
+        "quantity": "Antal"
+      },
+      "adjust": "Afrunding",
+      "remark": "Ordrebemærkning"
+    },
+    "shipping": {
+      "information": "Oplysninger"
+    },
+    "order_list": {
+      "item_amount": "produkter ({{item}})",
+      "total_amount": "{{transPackages}} elementer i alt",
+      "no_record": "Der er i øjeblikket ingen ordrepost, gå på indkøb"
+    },
+    "fulfillment": {
+      "createTime": "Leveringstid:{{time}}"
+    },
+    "payment": {
+      "payment": "Betaling",
+      "payment_status": "Betalingsstatus",
+      "billing_address": "Fakturerings adresse"
+    }
+  },
+  "transaction": {
+    "general": {
+      "shipping_fee": "Forsendelse",
+      "free_charge": "Fri fragt",
+      "order_tip": "Tip",
+      "order_tax": "Skat",
+      "trade_coupon_discount": "Rabat"
+    },
+    "payment": {
+      "total": "I alt",
+      "continue_shopping": "Fortsæt med at shoppe",
+      "saved": "gemt"
+    },
+    "order": {
+      "rebuy": "Køb den igen"
+    },
+    "discount": {
+      "coupon_code": "Kuponkode"
+    }
+  },
+  "trade": {
+    "reduction_code": {
+      "giftcard": "Gavekort"
+    }
+  },
+  "infinite_scroll": {
+    "button_desc": "{{last_current_offset}} af {{total}} elementer",
+    "load_more": "Indlæs mere",
+    "load_more_items": "Indlæser {{current_offset}} ~ {{last_current_offset}} af {{total}} elementer"
+  },
+  "search": {
+    "count_results": "{{count}} resultater",
+    "product_list": {
+      "title": "produkter"
+    }
+  },
+  "sales": {
+    "general": {
+      "apply_common": "Anvend"
+    }
+  }
+}

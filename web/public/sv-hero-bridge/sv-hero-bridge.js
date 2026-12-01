@@ -457,8 +457,7 @@
   // Hero Bridge Right Canvas: 0-WebGL 2D-Mapped 3D Product Showcase -> Click to Promote to Real 3D Stage (with Multi-Product Switcher)
   var HB_3D_SKUS = [
     { sku: "sku_oil_coffee_tumbler", label: "Oil Coffee Tumbler", posterKey: "posterTumbler" },
-    { sku: "sku_handmade_filled_choco", label: "Handmade Filled Choco", posterKey: "posterChoco" },
-    { sku: "sku_matcha_nut_crisps", label: "Matcha Nut Crisps", posterKey: "posterMatcha" }
+    { sku: "sku_handmade_filled_choco", label: "Handmade Filled Choco", posterKey: "posterChoco" }
   ];
 
   function openHeroPromoteModal(initialIdx, triggerEl) {

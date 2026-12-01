@@ -1,0 +1,68 @@
+{{#layout "gift_card" /}}
+
+{{#component "stylesheet" src="gift-card/index.css" | asset_url() /}}
+
+{{#var invalid = false /}}
+{{#if !gift_card.enabled || gift_card.expired }}
+  {{#set invalid = true /}}
+{{/if}}
+
+{{#if gift_card.code }}
+  <div id="gift-card-page">
+    <h1 class="store-name">{{ shop.name }}</h1>
+    {{#if invalid }}
+      <div class="gift-card-status">{{ "products.giftcard.invalid_tip" | t() }}</div>
+    {{#else/}}
+      <div class="gift-card-status">{{ "products.giftcard.receive_tip" | t() }}</div>
+    {{/if}}
+    <div class="gift-card-wrapper {{#if invalid }}disabled{{/if}}">
+      <div class="gift-card-box">
+        <div class="gift-card-bg">
+          <div class="gift-card-code notranslate">{{ gift_card.code }}</div>
+        </div>
+      </div>
+      <dl class="gift-card-info">
+        <div class="balance item">
+          <dt class="name">{{ "products.giftcard.balance" | t() }}</dt>
+          <dd class="content notranslate">
+            {{{ gift_card.balance | money_with_currency(code = gift_card.currency) }}}
+          </dd>
+        </div>
+        <div class="expiration-time item">
+          <dt class="name">{{ "products.giftcard.expired_date" | t() }}</dt>
+          {{#if gift_card.expires_on }}
+            <dd class="content">
+              <div class="date-ymd">
+                {{#if gift_card.expired }}
+                  <em>{{ "products.giftcard.receive_at" | t() }}</em>
+                {{/if}}
+                <span>
+                  {{ gift_card.expires_on | date(format = "%Y-%m-%d") }}
+                </span>
+              </div>
+              <div class="date-hms">
+                {{ gift_card.expires_on | date(format = "%H:%M") }}
+              </div>
+            </dd>
+          {{#else/}}
+            <dd class="content">{{ "products.giftcard.permanent" | t() }}</dd>
+          {{/if}}
+        </div>
+      </dl>
+    </div>
+    <div class="gift-card-use-box">
+      <a href="{{ routes.root_url }}" target="_blank" rel="noopener" class="btn-use">
+        {{#if invalid }}
+          {{ "products.giftcard.buy_giftcard" | t() }}
+        {{#else/}}
+          {{ "products.giftcard.use_giftcard" | t() }}
+        {{/if}}
+      </a>
+      {{#if !invalid }}
+        <div class="use-explain">{{ "products.giftcard.use_giftcard_tip" | t() }}</div>
+      {{/if}}
+    </div>
+  </div>
+{{#else/}}
+  <div class="noGiftCardData"></div>
+{{/if}}

@@ -1,0 +1,676 @@
+{
+  "customer": {
+    "general": {
+      "email_empty_hint": "Por favor, introduza o seu endereço de correio electrónico",
+      "enter_verification_code": "Por favor, introduza o código de verificação",
+      "phone_empty_message": "Por favor, introduza o seu número de telemóvel",
+      "repeat_passport_error": "As duas palavras-passe não correspondem",
+      "send_error": "Por favor envie primeiro o código de verificação",
+      "username_empty_hint": "Por favor, introduza o seu correio electrónico ou número de telemóvel",
+      "sign_out": "Terminar sessão",
+      "orders": "Pedidos",
+      "and_button": "e",
+      "password": "Palavra-passe",
+      "verification_code": "Código de verificação",
+      "send": "Enviar",
+      "resend": "Reenviar",
+      "title": "Título de página",
+      "cancel": "Cancelar",
+      "save": "Guardar",
+      "email_tip": "Enviaremos um Correio electrónico para redefinir a sua palavra- senha",
+      "phone_tip": "Enviaremos um SMS para redefinir a sua palavra- senha",
+      "email": "Caixa de correio",
+      "phone": "Número de telemóvel",
+      "password_empty_hint": "Por favor, introduza uma palavra-passe",
+      "repeat_password": "Repetir palavra-passe",
+      "sign_in": "Login",
+      "register": "Registar",
+      "login_method": "Ou inicie sessão com a utilização do seguinte método",
+      "sign_in_activate": "O código de verificação foi enviado para a sua conta {{account}}. Pode ativar a sua conta após a verificação",
+      "sign_in_activate_title": "Ativação da conta",
+      "sign_up": "Registar",
+      "bind_email": "Vincular o e-mail",
+      "cancel_common": "Cancelar",
+      "new_email": "Nova caixa de correio",
+      "bind_phone": "Vincular o telemóvel",
+      "subscription_desc": "Pode receber as últimas notícias sobre as actividades da loja",
+      "verification_code_success": "Foi enviado um código de verificação para o seu login {{type}} <em>{{value}}</em>, introduza-o abaixo."
+    },
+    "account": {
+      "unregister": "Cancelar sua conta",
+      "revoke_message": "A conta está em processo de cancelamento, os dados da conta serão apagados em {{time}} e poderá cancelar este processo de cancelamento antes dessa data",
+      "revoke_btn": "Cancelar o logout",
+      "personal_information": "Informações pessoais",
+      "phone": "Telemóvel",
+      "email": "Correio electrónico",
+      "first_name": "Nome",
+      "last_name": "Apelido",
+      "birthday": "Data de nascimento",
+      "gender": "Género",
+      "gender_secret": "Confidencial",
+      "gender_male": "Masculino",
+      "gender_female": "Feminino",
+      "delete_deadline_tip": "Os dados dos utilizadores serão apagados em {{time}}.",
+      "delete_account": "Cancelar conta",
+      "verify_email_message": "Antes de podermos prosseguir com o processo de cancelamento, precisamos de verificar a sua identidade \nO seu endereço de correio electrónico {{{email}}} receberá um código de verificação",
+      "verify_phone_message": "Antes de podermos prosseguir com o processo de cancelamento, precisamos de verificar a sua identidade \nO seu telemóvel {{phone}} receberá uma mensagem de texto de verificação",
+      "delete_account_notify": "Pode pedir para cancelar esta conta. Quando a conta é cancelada, qualquer informação utilizada para identificar esta conta será apagada, incluindo:",
+      "name": "Nome",
+      "delete_account_email": "Correio electrónico",
+      "ip_address": "Endereço de IP",
+      "credit_card_number": "Número do cartão de crédito",
+      "deadline": "Para efeitos de relatórios comerciais, o seu pedido permanecerá visível. Os dados da sua conta serão apagados em após 9 dias e poderá cancelar este processo antes dessa data",
+      "modify_email": "Modificar o correio electrónico",
+      "next": "Próximo passo",
+      "confirm_btn": "Confirmar",
+      "modify_phone": "Telemóvel",
+      "account_binding": "Vinculação de contas",
+      "username": "Nome",
+      "not_set": "Não definido",
+      "account_information": "Conta",
+      "select_date": "Por favor, seleccione uma data",
+      "entry": {
+        "center": "Ir para o centro da conta",
+        "login": "Iniciar sessão na conta"
+      }
+    },
+    "register": {
+      "tips_agree_with_the_shop": "Concordo com",
+      "privacy_policy": "Política de Privacidade",
+      "terms_of_service": "Termos de serviço",
+      "go_to_login": "Ir para login"
+    },
+    "subscription": {
+      "subscribe_button": "Subscrever",
+      "email": "Correio electrónico",
+      "subscription_hint": "Subscrição realizada",
+      "unsubscribe_confirm_text": "Anular a subscrição",
+      "unsubscribe_title": "Anular a subscrição",
+      "unsubscribe_subtitle": "Lamentamos vê-lo partir! Por favor, diga-nos a razão da sua anulação de subscrição.",
+      "reason_other_placeholder": "Introduzir conteúdo",
+      "email_subscribe_error_tip": "Este e-mail foi vinculado a outra conta",
+      "email_subscription_text": "Receber as promoções subscritas por correio electrónico",
+      "save_button": "Guardar",
+      "phone": "Telemóvel",
+      "unsubscribe_tip": "Ao cancelar a sua subscrição, deixará de receber as últimas promoções.",
+      "phone_subscribe_error_tip": "Este telemóvel foi vinculado a outra conta",
+      "phone_subscription_text": "Receber as promoções subscritas por telemóvel",
+      "subscription_title": "Subscrever",
+      "unsubscribe_reason1": "Não quero receber este tipo de correio",
+      "unsubscribe_reason2": "Estou a receber demasiados correio electrónicos",
+      "unsubscribe_reason3": "Não subscrevi este tipo de correio electrónico",
+      "unsubscribe_reason4": "O conteúdo do correio electrónico não é relevante para mim",
+      "unsubscribe_reason5": "A mensagem é demasiado longa",
+      "unsubscribe_reason6": "Outros"
+    },
+    "email": {
+      "mail_common": "Caixa de correio"
+    },
+    "activate": {
+      "normal_title_with_discount_code": "Activar a conta e obter o código de desconto",
+      "normal_title": "Activar a conta",
+      "button": "Activado"
+    },
+    "address": {
+      "edit_shipping_address": "Editar endereço de entrega",
+      "first_name": "Nome",
+      "last_name": "Sobrenome",
+      "company": "Empresa",
+      "address1": "Endereço detalhado ",
+      "address2": "Endereço detalhado 1",
+      "country": "País / Região",
+      "province": "Província",
+      "city": "Cidade",
+      "district": "Distrito",
+      "zip_code": "Postal Código",
+      "phone": "Número de telefone",
+      "set_default_address": "Definir como endereço padrão",
+      "no_address_data": "Não existem actualmente endereços de envio disponíveis",
+      "add_address": "Acrescentar novo endereço",
+      "address_full_tip": "50 endereços foram guardados e não podem ser adicionados neste momento",
+      "default": "Predefinição",
+      "delete_address": "Apagar endereço"
+    },
+    "company": {
+      "register": {
+        "success": {
+          "title": "Obrigado por preencher!",
+          "description": "O formulário foi enviado com sucesso."
+        },
+        "title": "Pedir uma conta da empresa",
+        "button": "Enviar"
+      },
+      "email": {
+        "placeholder": "E-mail"
+      },
+      "first_name": {
+        "placeholder": "Nome"
+      },
+      "last_name": {
+        "placeholder": "Apelido"
+      },
+      "company_name": {
+        "placeholder": "Nome da empresa"
+      },
+      "account": {
+        "shipping": "Endereço de envio da empresa",
+        "billTitle": "Endereço de cobrança da empresa",
+        "link": "Aplicação de conta da empresa"
+      },
+      "phone": {
+        "placeholder": "Número de telemóvel"
+      },
+      "country": {
+        "placeholder": "País/Região"
+      },
+      "province": {
+        "placeholder": "Província"
+      },
+      "city": {
+        "placeholder": "Cidade"
+      },
+      "district": {
+        "placeholder": "Distrito"
+      },
+      "zip": {
+        "placeholder": "Código postal"
+      },
+      "address": {
+        "placeholder": "Endereço pormenorizado"
+      },
+      "address2": {
+        "placeholder": "Endereço pormenorizado 2"
+      },
+      "billingSameAsShipping": {
+        "placeholder": "O endereço na conta da empresa é o mesmo para receber mercadorias"
+      },
+      "billing": {
+        "phone": {
+          "placeholder": "Número de telemóvel"
+        },
+        "country": {
+          "placeholder": "País/Região"
+        },
+        "province": {
+          "placeholder": "Província"
+        },
+        "city": {
+          "placeholder": "Cidade"
+        },
+        "district": {
+          "placeholder": "Distrito"
+        },
+        "zip": {
+          "placeholder": "Código postal"
+        },
+        "address": {
+          "placeholder": "Endereço pormenorizado"
+        },
+        "address2": {
+          "placeholder": "Endereço pormenorizado 2"
+        }
+      }
+    },
+    "forget_password": {
+      "forget_password_tips": "Esqueci uma palavra-passe",
+      "reset_password": "REPÔS A SUA PALAVRA-PASSE"
+    },
+    "login": {
+      "member_login_common": "Login de membro"
+    },
+    "phone": {
+      "mobile_common": "Telemóvel"
+    }
+  },
+  "general": {
+    "404": {
+      "title": "404 página não existe",
+      "subtext": "A página que procura não existe."
+    },
+    "footer": {
+      "subscribe_success": "Subscrição realizada"
+    },
+    "modal": {
+      "close": "Fechar modal atual"
+    },
+    "slideshow": {
+      "pagination": {
+        "previous": "Ver imagem anterior do carrossel",
+        "next": "Ver próxima imagem do carrossel",
+        "item": "Ver imagem do carrossel {{index}}"
+      },
+      "autoplay": {
+        "pause": "Pausar carrossel",
+        "play": "Reproduzir carrossel"
+      },
+      "carousel": {
+        "track_label": "Carrossel"
+      }
+    },
+    "general": {
+      "proofing_tip": "SORRY,THE SHOP YOU A LOOKING YOU A LOOKING ISENTE FECHADO AGORA,<br/>PLEASE TRY AGAIN LIGHT LATER LATER.",
+      "all_products": "Todos os Produtos",
+      "collections": "Coleções",
+      "home": "Página inicial",
+      "loading": "Carregando",
+      "username": "Nome",
+      "email": "email",
+      "tel_phone": "Número de telemóvel"
+    },
+    "breadcrumb": {
+      "label": "Navegação estrutural"
+    },
+    "header": {
+      "cart": "Carrinho de compras",
+      "menu": {
+        "open": "Abrir menu de navegação principal"
+      },
+      "search": {
+        "open": "Pesquisar"
+      },
+      "login": "Login"
+    },
+    "quantity_selector": {
+      "decrease": "Diminuir quantidade",
+      "input": "Quantidade",
+      "increase": "Aumentar quantidade"
+    },
+    "order_tracking": {
+      "other_phone": "Número de telemóvel",
+      "email": "E-mail",
+      "phone": "Telemóvel",
+      "other_email": "Caixa de correio",
+      "orderId": "Código do pedido"
+    },
+    "video": {
+      "play": "Reproduzir vídeo"
+    },
+    "share_button_text": "Partilhar",
+    "copy_success_text": "A ligação foi copiada para a Área de Transferência",
+    "share": {
+      "modal": {
+        "close": "Fechar modal de partilha"
+      },
+      "to_platform": "Partilhar no {{platform}}",
+      "more": "Mais opções de partilha"
+    },
+    "copy_button_text": "Copiar",
+    "announcement_bar": {
+      "carousel": {
+        "track_label": "Carrossel de anúncios",
+        "previous": "Ver anúncio anterior",
+        "next": "Ver próximo anúncio"
+      }
+    },
+    "contact_us": {
+      "success_feedback": "Obrigado por nos contactar. Responderemos o mais rápido possível."
+    },
+    "image": {
+      "link": "Ver imagem"
+    },
+    "password": {
+      "you_are_admin": "É você o lojista?",
+      "log_in_here": "Entrar aqui",
+      "use_password_enter": "Usar password para entrar na loja",
+      "modal": {
+        "close": "Fechar modal de palavra-passe"
+      },
+      "entry_store": "Entrar na loja"
+    },
+    "search": {
+      "search": "Introduza aqui e prima em pesquisar",
+      "search_hint": "Buscar por “{{key}}”"
+    },
+    "before_after": {
+      "link": "Ver comparação antes e depois",
+      "slider": "Deslize para comparar antes e depois"
+    },
+    "countdown": {
+      "days": "Dia",
+      "hours": "Hora",
+      "minutes": "Minuto",
+      "seconds": "Segundo"
+    },
+    "address": {
+      "address": "Endereço"
+    },
+    "handle_success": "Operação bem-sucedida",
+    "localization": {
+      "current_language": "Selecionar idioma, atual {{language}}",
+      "current_country": "Selecionar país/região, atual {{country}}",
+      "select_language": "Selecionar idioma: {{language}}",
+      "select_country": "Selecionar país/região: {{country}}"
+    },
+    "map": {
+      "label": "Mapa da loja",
+      "open_google": "Abrir no Google Maps"
+    },
+    "select": {
+      "placeholder": "Selecionar..."
+    },
+    "text_columns_with_image": {
+      "card_group": "Grupo de cartões de imagem e texto"
+    }
+  },
+  "products": {
+    "product_list": {
+      "card": {
+        "product_detail_link": "Ver detalhes do produto {{product}}"
+      },
+      "price_break_tag": "Ser capaz de efetuar o cálculo do preço por volume",
+      "sale": "Populares",
+      "save_byjs": "Oferta {{priceDom}}",
+      "save_ratio": "Oferta {{price}}% ",
+      "quick_add": {
+        "add_to_cart": "Adicionar {{product}} ao carrinho",
+        "select_variant": "Selecionar opções para {{product}}"
+      },
+      "carousel": {
+        "previous_group": "Grupo de produtos anterior",
+        "next_group": "Próximo grupo de produtos",
+        "track_label": "Lista de produtos"
+      },
+      "filters_selected": "{{count}} foram selecionados",
+      "quick_shop": "Compra rápida",
+      "add_to_cart": "Adicionar ao carrinho",
+      "select_product_all_options": "A variante do produto selecionada está incompleta ou indisponível. Por favor, escolha novamente",
+      "no_product": "Nenhum item na categoria",
+      "products": "Item"
+    },
+    "product_details": {
+      "inventory_low_stock_show_count": "Stock reduzido: {{ quantity }} restante",
+      "inventory_low_stock": "Stock reduzido",
+      "inventory_in_stock_show_count": "Stock: {{ quantity }} restante",
+      "inventory_in_stock": "Localizar bens",
+      "inventory_out_of_stock_continue_selling": "Localizar bens",
+      "inventory_out_of_stock": "Esgotado",
+      "taxes_included": "Impostos e taxas incluídos",
+      "shipping_policy": "Calcular a taxa de <a href=\"{{ link }}\"> frete </a> na finalização da compra",
+      "amount": "Quantidade",
+      "each_price": "{{price}}/ cada",
+      "moq_increment": "Múltiplo de {{num}}",
+      "moq_minimum": "Compra mínima {{num}}",
+      "moq_maximum": "Compra máxima {{num}}",
+      "price_break_title": "Cálculo do preço por volume",
+      "price_breaks_view_more": "Mostrar mais",
+      "price_breaks_view_less": "Esconder",
+      "default_placeholder": "Por favor seleccione {{attrName}}",
+      "expander_view_more": "Mostrar mais",
+      "expander_view_less": "Esconder",
+      "media": {
+        "item": "Ver multimédia do produto {{index}}",
+        "preview": {
+          "track_label": "Lista de pré-visualização de multimédia de produtos",
+          "close": "Fechar pré-visualização multimédia do produto"
+        },
+        "previous": "Ver multimédia anterior do produto",
+        "next": "Ver próxima multimédia do produto"
+      },
+      "message": "Deixar mensagem",
+      "view_details": "Ver detalhes",
+      "enter_email_address": "Por favor preencha o seu endereço de correio electrónico"
+    },
+    "general": {
+      "variant_property_color": "Cor",
+      "suffix": {
+        "unavailable": "Compra indisponível"
+      },
+      "sold_out": "Vendido",
+      "unavailable": "Os produtos não existem",
+      "from_price_html": "A partir de {{price}}",
+      "no_product_data_found": "Sem dados actuais do item, por favor tente novamente mais tarde"
+    },
+    "giftcard": {
+      "seoTitle": "O saldo do seu cartão de oferta {{ shop }} é {{ value }}!",
+      "title": "Seu cartão presente",
+      "invalid_tip": "Seu cartão presente é inválido, por favor, adquira outro",
+      "receive_tip": "Por favor, colete seu cartão presente",
+      "balance": "Saldo",
+      "expired_date": "Data de validade",
+      "receive_at": "Expira em",
+      "permanent": "Permanente",
+      "buy_giftcard": "Adquirir um cartão presente",
+      "use_giftcard": "Utilizar o cartão presente",
+      "use_giftcard_tip": "Pode inserir o número do cartão presente na finalização para dedução"
+    },
+    "filters": {
+      "price": {
+        "label": "Preço"
+      },
+      "more_than": "mais do que",
+      "less_than": "menor que",
+      "filter_button": "Tela",
+      "clear": "Claro",
+      "confirm": "confirmar",
+      "sort_button": "Classificá"
+    },
+    "product_search": {
+      "search": "Pesquisar",
+      "search_no_results": "A sua pesquisa por \"{{keyword}}\" não possui registos",
+      "ount_results": "{{count}} registos"
+    }
+  },
+  "onboarding": {
+    "product_title": "Título do produto de exemplo"
+  },
+  "footer": {
+    "social_media": {
+      "link": "Visitar {{shop}} em {{platform}}"
+    }
+  },
+  "blog": {
+    "blog_list": {
+      "readmore": "Ver mais"
+    },
+    "general": {
+      "back": "De volta ao blog"
+    },
+    "comment": {
+      "single_count": "{{count}} comentário",
+      "title": "{{comment_length}} comentários",
+      "comment_audit_tip": "O seu comentário foi enviado, mas precisa de ser revisto.",
+      "success": "Envio realizado",
+      "post_comment": "Publique um comentário",
+      "moderated_tip": "Por favor, note que os comentários devem ser aprovados antes de serem publicados"
+    }
+  },
+  "cart": {
+    "cart_bubble": {
+      "view_cart_with_count": "Carrinho, {{count}} artigos",
+      "view_cart": "Ver carrinho"
+    },
+    "cart_drawer": {
+      "close": "Fechar carrinho"
+    },
+    "cart_notification": {
+      "close": "Fechar notificação de adição ao carrinho"
+    },
+    "cart": {
+      "added_to_cart": "Adicionado ao carrinho",
+      "cart_subtotal": "Total do carrinho de compras",
+      "cart_view": "Ver carrinho"
+    },
+    "cart_quantity_error": "Só é possível adicionar {{quantity}} mercadoria ao carrinho de compras.",
+    "item": {
+      "click_to_view": "Clique para ver",
+      "empty_cart": "O seu carrinho de compras está actualmente vazio.",
+      "selling_plan": {
+        "name": "Informação sobre a subscrição",
+        "discount": "Desconto da subscrição"
+      },
+      "remove": "Remover este produto do carrinho"
+    },
+    "payment": {
+      "subtotal_price": "Preço total do item",
+      "total_sum": "Total"
+    },
+    "checkout_proceeding": {
+      "subtotal": "Subtotal",
+      "checkout": "Liquidar",
+      "continue_shopping": "Ir às compras"
+    },
+    "error": {
+      "coupon_code_expired": "Código de desconto expirado"
+    },
+    "next_step": {
+      "taxes_included_and_shipping_policy": "Taxas incluídas. <a href=\"{{link}}\">Frete</a> calculado na finalização da compra",
+      "taxes_included_and_shipping_at_checkout": "Impostos, taxas incluídas e frete calculado na finalização da compra",
+      "taxes_not_included_and_shipping_policy_at_checkout": "Taxas e <a href=\"{{ link }}\">Frete</a> calculados na finalização da compra",
+      "calculated_taxes_fees": "Os encargos fiscais e de envio serão calculados na próxima etapa"
+    }
+  },
+  "filters": {
+    "max_price": "O preço máximo é {{ price }}",
+    "reset": "Reset",
+    "clear_all_filter": "Apagar tudo",
+    "product_count": "{{product_count}} parte de produtos",
+    "price": {
+      "label": "Preço"
+    }
+  },
+  "pagination": {
+    "page": {
+      "label": "Navegação de paginação",
+      "previous": "Página anterior",
+      "next": "Próxima página"
+    },
+    "offset_info": "{{current_offset}} ~ {{last_current_offset}} de {{total}} itens"
+  },
+  "unvisiable": {
+    "customer": {
+      "error_message_1": "Registe o correio electrónico para receber actualizações, ofertas exclusivas, etc.",
+      "error_message_1001": "Palavra-passe incorrecta",
+      "error_message_1002": "O utilizador não existe",
+      "error_message_1003": "A sua conta foi desactivada devido a um erro, por favor entre em contacto com o comerciante para a desbloquear",
+      "error_message_1004": "Por favor, tente novamente mais tarde.",
+      "error_message_1005": "O código de verificação expirou",
+      "error_message_1006": "O código de verificação está errado",
+      "error_message_1007": "O código de verificação foi operado com frequência, obtenha novamente o código de verificação",
+      "error_message_1008": "Login no canal de terceiros não configurado",
+      "error_message_1009": "Falha na chamada de interface com terceiros",
+      "error_message_1010": "Falha no envio",
+      "error_message_1011": "A conta não está ativada. Cadastre-se para completar a senha e outras informações.",
+      "error_message_1012": "Erro de serviço",
+      "error_message_1013": "Erro de serviço",
+      "error_message_1014": "Falha em verificar o código de verificação",
+      "error_message_1015": "Por favor, verifique o código de verificação dinâmica",
+      "error_message_1016": "Erro de serviço",
+      "error_message_1017": "Esta conta está em risco",
+      "error_message_1018": "A correio electrónico está vinculado",
+      "error_message_1020": "Tempo limite de login",
+      "error_message_1021": "Tempo limite de login",
+      "error_message_1022": "A conta está vinculada",
+      "error_message_1023": "Erro de serviço",
+      "error_message_1024": "Erro de serviço",
+      "error_message_1035": "Por favor, envie o código de verificação",
+      "error_message_2": "Erro de serviço",
+      "error_message_2001": "O número de telemóvel está registado",
+      "error_message_2002": "Correio electrónico já registado",
+      "error_message_2003": "Código de verificação enviado várias vezes",
+      "error_message_2004": "O código de verificação expirou",
+      "error_message_2005": "O código de verificação está errado",
+      "error_message_2006": "O código de verificação foi utilizado mais de uma vez, por favor utilize outro código de verificação",
+      "error_message_2007": "Erro de serviço, tente novamente mais tarde",
+      "error_message_2014": "A conta possui riscos",
+      "error_message_2016": "A conta possui riscos",
+      "error_message_2020": "O sistema está ocupado, por favor tente novamente mais tarde",
+      "error_message_3": "A estadia é demasiado longa, por favor, atualize a página.",
+      "error_message_3001": "Erro de serviço, tente novamente mais tarde",
+      "error_message_3002": "Utilizador com telemóvel/correio electrónico não vinculado tenta alterar a palavra-passe",
+      "error_message_3003": "Código de verificação enviado várias vezes",
+      "error_message_3004": "O código de verificação expirou",
+      "error_message_3005": "O código de verificação está errado",
+      "error_message_3006": "O código de verificação foi utilizado mais de uma vez, por favor utilize outro código de verificação",
+      "error_message_3007": "Número de telemóvel não registado",
+      "error_message_3008": "Correio electrónico não registado",
+      "error_message_3009": "O número de telemóvel já está vinculado",
+      "error_message_3010": "O correio electrónico já existe vinculado",
+      "error_message_3014": "A renderização de modelos de SMS/correio electrónico falhou",
+      "error_message_3015": "A conta foi activada",
+      "error_message_3021": "O sistema está ocupado, por favor tente novamente mais tarde",
+      "error_message_3022": "A ligação expirou",
+      "error_message_3023": "A ligação está no formato errado",
+      "error_message_3024": "A ligação não é boa",
+      "error_message_3026": "Erro de formato de conta",
+      "error_message_3027": "A senha não pode ser a mesma que a anterior。",
+      "error_message_3029": "De momento, não suportamos a ativação do número de telemóvel",
+      "error_message_4": "Erro de serviço",
+      "error_message_5": "Erro de serviço",
+      "error_message_6": "Erro de serviço",
+      "error_message_7": "A senha deve ter de 5 a 40 caracteres, consistindo de números, letras maiúsculas e minúsculas"
+    }
+  },
+  "order": {
+    "order_status": {
+      "sequence": "Nº {{id}}",
+      "canceled": "Cancelado",
+      "contact_us": "Entre em contacto conosco",
+      "help_tips": "Precisa de ajuda? Por favor entre em contacto conosco em {{email}}"
+    },
+    "order_details": {
+      "time": "Hora da compra:",
+      "products": {
+        "quantity": "Quantidade"
+      },
+      "adjust": "Arredondamento",
+      "remark": "Notas de pedido"
+    },
+    "shipping": {
+      "information": "Informação"
+    },
+    "order_list": {
+      "item_amount": "Item ({{item}})",
+      "total_amount": "Total {{transPackages}} itens",
+      "no_record": "Actualmente não há registo de pedidos, por favor retorne para as compras"
+    },
+    "fulfillment": {
+      "createTime": "Prazo de entrega:{{time}}"
+    },
+    "payment": {
+      "payment": "Pagar",
+      "payment_status": "Status de pagamento",
+      "billing_address": "Endereço para facturação"
+    }
+  },
+  "transaction": {
+    "general": {
+      "shipping_fee": "Custo de envio",
+      "free_charge": "Postagem grátis",
+      "order_tip": "Gorjeta",
+      "order_tax": "Impostos",
+      "trade_coupon_discount": "Oferta"
+    },
+    "payment": {
+      "total": "Total",
+      "continue_shopping": "Continuar as compras",
+      "saved": "salvou"
+    },
+    "order": {
+      "rebuy": "Comprar novamente"
+    },
+    "discount": {
+      "coupon_code": "Código de oferta"
+    }
+  },
+  "trade": {
+    "reduction_code": {
+      "giftcard": "Cartão presente"
+    }
+  },
+  "infinite_scroll": {
+    "button_desc": "{{last_current_offset}} de {{total}} itens",
+    "load_more": "carregar mais",
+    "load_more_items": "Carregando {{current_offset}} ~ {{last_current_offset}} de {{total}} itens"
+  },
+  "search": {
+    "count_results": "{{count}} registos",
+    "product_list": {
+      "title": "Item"
+    }
+  },
+  "sales": {
+    "general": {
+      "apply_common": "Aplicar"
+    }
+  }
+}

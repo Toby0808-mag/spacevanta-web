@@ -1,0 +1,17 @@
+{{#var social_media_name = props.name /}}
+{{#var icon_style = settings.social_media_icon_style | default("line") /}}
+{{#var icon_name = "icons/" | append(social_media_name) /}}
+
+{{#if props.scene == "header" }}
+  {{#set icon_name = icon_name | append("-header") /}}
+{{#else if props.scene == "pdp" && icon_style == "line" /}}
+  {{#set icon_name = icon_name | append("-pdp") /}}
+{{/if}}
+
+{{#if icon_style == "line" }}
+  {{#component icon_name | append("-line") class=props.class /}}
+{{#else if icon_style == "official" /}}
+  {{#component icon_name | append("-official") class=props.class /}}
+{{#else/}}
+  {{#component icon_name | append("-fill") class=props.class /}}
+{{/if}}

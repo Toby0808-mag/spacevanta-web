@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "sv-global-pdp": {
+      "type": "sv-global-pdp",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "allow_season_override": true
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    }
+  },
+  "order": [
+    "sv-global-pdp"
+  ]
+}
