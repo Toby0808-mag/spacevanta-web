@@ -1,0 +1,9 @@
+REQUEST_ID: bundle-B-L3r2-p1
+APPROVED_BY: user
+APPROVED_AT: 2026-12-01
+STATUS: APPROVED
+REQUEST_SHA256: 7de0deecc8fa918c34a44fbceb023813c198da1040a0f8ddda57de60057ad465
+CAP: 3360000
+BUDGET_SCOPE: INCLUDED_IN_bundle-B-L3r2-v01_MASTER_CAP (10080000)
+BASE_DEPENDENCY: B-gen single-layer clearance Child_Tray_B (supersedes L5@v02 ref)
+SANDBOX_SCOPE: u-runs/ag/VP/P1/bundle-B-L3r2-p1/_trial/
