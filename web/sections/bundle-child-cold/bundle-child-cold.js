@@ -10,10 +10,12 @@
 
   function getMarketSlug() {
     if (global.SpaceVanta && global.SpaceVanta.market && global.SpaceVanta.market.get) {
-      return global.SpaceVanta.market.get().slug;
+      var mk = global.SpaceVanta.market.get();
+      if (mk && mk.slug) return String(mk.slug).toLowerCase();
+      if (mk && mk.key) return 'en-' + String(mk.key).toLowerCase();
     }
     var m = (global.location && global.location.pathname || '').match(/^\/(en-(?:us|gb|au|ca|sg|hk))(?=\/|$)/i);
-    return m ? m[1].toLowerCase() : 'en-us';
+    return m ? m[1].toLowerCase() : 'en-hk';
   }
 
   function buildMotherPoolUrl(poolId) {

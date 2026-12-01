@@ -1,6 +1,7 @@
 /**
  * SpaceVanta Bundle Mother Rig, Frozen Dimensions, Hotspots, C1 Clips & Camera Presets
  * Authority: L5_bundle_v02_手册.md §6 / §6.1 / §6.2 / §6.3 (L5@v02 · L3 r2 aligned)
+ *            + L5@v03 (L5_bundle_v03_施工对齐手稿_OptionB定型版.md) P1 hotspot fineness
  * Zero bare hex values. Zero Rotor on anchor_B. Mother = 0 triangles / 0 materials / 0 shadows.
  */
 
@@ -62,7 +63,10 @@ var LID_SV_LOCK = {
   openDeg: 72
 };
 
-/* L5@v02 §6.2: 2 Core Hotspot Groups (ecosystem <=5 desktop / <=3 mobile) */
+/* L5@v02 §6.2: 2 Core Hotspot Groups (ecosystem <=5 desktop / <=3 mobile)
+ * L5@v03 P1 fineness (bundle-child-u1-rerun-v01 · VP01 adopted): tuning merged into the SAME two
+ * frozen groups (no new hotspot system). Runtime-only padded hit areas, press feedback and hints;
+ * focus ring colour resolves from the E0 locked token --sv-seam-aura (zero literal colours). */
 var HOTSPOT_GROUPS = [
   {
     id: "HS_BAY_GRID",
@@ -72,7 +76,19 @@ var HOTSPOT_GROUPS = [
     subTargets: ["bay_1", "bay_2", "bay_3", "bay_4", "bay_5", "bay_6"],
     requiredLidDeg: 72,
     labelKey: "bundle.hotspot.bay_grid_title",
-    descKey: "bundle.hotspot.bay_grid_desc"
+    descKey: "bundle.hotspot.bay_grid_desc",
+    p1: {
+      bayHalfExtentM: [0.040, 0.012, 0.044],
+      hitPadM: 0.004,
+      minTouchPx: 44,
+      pressLiftM: 0.0012,
+      pressMs: 120,
+      releaseMs: 160,
+      reducedMotionMs: 0,
+      focusRingToken: "--sv-seam-aura",
+      hintKey: "bundle.hotspot.bay_grid_hint",
+      hintEn: "Tap a bay to add, swap or remove \u00b7 Arrow keys to move, Enter to select"
+    }
   },
   {
     id: "HS_SV_CREST",
@@ -82,9 +98,57 @@ var HOTSPOT_GROUPS = [
     subTargets: [],
     requiredLidDeg: 0,
     labelKey: "bundle.hotspot.sv_crest_title",
-    descKey: "bundle.hotspot.sv_crest_desc"
+    descKey: "bundle.hotspot.sv_crest_desc",
+    p1: {
+      hitRadiusM: 0.034,
+      minTouchPx: 44,
+      pressMs: 120,
+      reducedMotionMs: 0,
+      closeUpDeg: 70,
+      focusRingToken: "--sv-seam-aura",
+      hintKey: "bundle.hotspot.sv_crest_hint",
+      hintEn: "Tap the SpaceVanta crest to view the origami seam"
+    }
   }
 ];
+
+/* L5@v03 P1: keyboard alternative for HS_BAY_GRID (3 x 2 grid, wraps in row/column, Home/End). */
+var BAY_ORDER = [["bay_1", "bay_2", "bay_3"], ["bay_4", "bay_5", "bay_6"]];
+
+function getHotspotP1(id) {
+  for (var i = 0; i < HOTSPOT_GROUPS.length; i++) {
+    if (HOTSPOT_GROUPS[i].id === id) return HOTSPOT_GROUPS[i].p1 || null;
+  }
+  return null;
+}
+
+function nextBay(current, key) {
+  var r = 0;
+  var c = 0;
+  BAY_ORDER.forEach(function (row, ri) {
+    row.forEach(function (b, ci) {
+      if (b === current) { r = ri; c = ci; }
+    });
+  });
+  if (key === "ArrowRight") c = (c + 1) % 3;
+  else if (key === "ArrowLeft") c = (c + 2) % 3;
+  else if (key === "ArrowDown" || key === "ArrowUp") r = 1 - r;
+  else if (key === "Home") { r = 0; c = 0; }
+  else if (key === "End") { r = 1; c = 2; }
+  return BAY_ORDER[r][c];
+}
+
+/* L5@v03 anti-clipping link: HS_BAY_GRID from closed (0) / peek (12) auto-opens to 72 first;
+ * HS_SV_CREST with an open lid auto-closes to 0 first, then eases to the ~70 deg close-up. */
+function lidForHotspot(id, lidDeg) {
+  if (id === "HS_BAY_GRID" && lidDeg < LID_SV_LOCK.openDeg - 1) {
+    return { targetDeg: LID_SV_LOCK.openDeg, autoOpen: true, autoClose: false };
+  }
+  if (id === "HS_SV_CREST" && lidDeg > LID_SV_LOCK.closedDeg + 0.5) {
+    return { targetDeg: LID_SV_LOCK.closedDeg, autoOpen: false, autoClose: true };
+  }
+  return { targetDeg: lidDeg, autoOpen: false, autoClose: false };
+}
 
 /* L5@v02 §6.2: 4 C1 Triggered Clips (non-looping, 0 particles, anti-interpenetration auto-open) */
 var C1_CLIPS = {
@@ -172,6 +236,7 @@ export {
   ALLOWED_SLOTS,
   ANCHOR_COORDS,
   ANCHOR_LABELS,
+  BAY_ORDER,
   BUNDLE_MOTHER_RIG,
   C1_CLIPS,
   CAMERA_PRESETS,
@@ -183,5 +248,8 @@ export {
   SEAM_RAIL,
   SNAP,
   getCameraPreset,
-  isSlotAllowed
+  getHotspotP1,
+  isSlotAllowed,
+  lidForHotspot,
+  nextBay
 };

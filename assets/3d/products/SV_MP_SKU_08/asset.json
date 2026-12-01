@@ -3,7 +3,7 @@
   "category": "M-Proto Product Model",
   "owner": "Antigravity",
   "evaluationStandard": "dimension",
-  "l5Version": "L5@v02",
+  "l5Version": "L5@v03",
   "r_target": "r2",
   "promoteStates": [
     "S0_COLD_IDLE",
@@ -23,20 +23,20 @@
     "lod0": {
       "file": "SV_MP_SKU_08_v01.glb",
       "triangles": 36,
-      "bytes": 4644,
-      "sha256": "c2577c5e57a6a789c9511afe45286ec5069f9871d513839b9ef77af293b60263"
+      "bytes": 4696,
+      "sha256": "b5d71012ee0bfbc974fb921c5dc24275e78e81ad782308a19785bc51cc9a317e"
     },
     "lod1": {
       "file": "SV_MP_SKU_08_v01_lod1.glb",
       "triangles": 36,
-      "bytes": 4644,
-      "sha256": "c2577c5e57a6a789c9511afe45286ec5069f9871d513839b9ef77af293b60263"
+      "bytes": 4696,
+      "sha256": "b5d71012ee0bfbc974fb921c5dc24275e78e81ad782308a19785bc51cc9a317e"
     },
     "lod2": {
       "file": "SV_MP_SKU_08_v01_lod2.glb",
       "triangles": 36,
-      "bytes": 4644,
-      "sha256": "c2577c5e57a6a789c9511afe45286ec5069f9871d513839b9ef77af293b60263"
+      "bytes": 4696,
+      "sha256": "b5d71012ee0bfbc974fb921c5dc24275e78e81ad782308a19785bc51cc9a317e"
     }
   },
   "poster": {

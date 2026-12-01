@@ -1,0 +1,85 @@
+{
+  "pass": true,
+  "res": [
+    {
+      "viewport": "375x812@3x",
+      "canvas": 0,
+      "getContextCalls": 0,
+      "imgs": [
+        {
+          "src": "/web/public/bundle-child-cold/cold-p2-01.webp",
+          "ok": true
+        },
+        {
+          "src": "/web/public/bundle-child-cold/cold-p2-02.webp",
+          "ok": true
+        },
+        {
+          "src": "/web/public/bundle-child-cold/cold-p2-03.webp",
+          "ok": true
+        },
+        {
+          "src": "/web/public/bundle-child-cold/cold-p2-04.webp",
+          "ok": true
+        },
+        {
+          "src": "/web/public/bundle-child-cold/cold-p2-05.webp",
+          "ok": true
+        },
+        {
+          "src": "/web/public/bundle-child-cold/cold-p2-06.webp",
+          "ok": true
+        }
+      ],
+      "scrollWidth": 375,
+      "text": "SpaceVanta Curated 6-Bay Bundle Sets\nInspect 3D\nInspect 3D\nInspect 3D\nInspect 3D\nInspect 3D\nInspect 3D",
+      "lang": "en",
+      "glbRequests": 0,
+      "noUndefined": true,
+      "zeroWebGL": true,
+      "noHScroll": true,
+      "allDecoded": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": "1440x900@2x",
+      "canvas": 0,
+      "getContextCalls": 0,
+      "imgs": [
+        {
+          "src": "/web/public/bundle-child-cold/cold-p2-01.webp",
+          "ok": true
+        },
+        {
+          "src": "/web/public/bundle-child-cold/cold-p2-02.webp",
+          "ok": true
+        },
+        {
+          "src": "/web/public/bundle-child-cold/cold-p2-03.webp",
+          "ok": true
+        },
+        {
+          "src": "/web/public/bundle-child-cold/cold-p2-04.webp",
+          "ok": true
+        },
+        {
+          "src": "/web/public/bundle-child-cold/cold-p2-05.webp",
+          "ok": true
+        },
+        {
+          "src": "/web/public/bundle-child-cold/cold-p2-06.webp",
+          "ok": true
+        }
+      ],
+      "scrollWidth": 1440,
+      "text": "SpaceVanta Curated 6-Bay Bundle Sets\nInspect 3D\nInspect 3D\nInspect 3D\nInspect 3D\nInspect 3D\nInspect 3D",
+      "lang": "en",
+      "glbRequests": 0,
+      "noUndefined": true,
+      "zeroWebGL": true,
+      "noHScroll": true,
+      "allDecoded": true,
+      "pageErrors": []
+    }
+  ]
+}

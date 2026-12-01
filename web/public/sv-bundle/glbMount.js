@@ -1,5 +1,5 @@
 /**
- * SpaceVanta Bounded GLB Loader (L5@v02 §6 · V-P5 <= 300MB guard)
+ * SpaceVanta Bounded GLB Loader (L5@v02 §6 · V-P5 <= 300MB guard · L5@v03 3000ms hard timeout)
  * Zero bare hex values. Enforces Content-Length & byteLength <= 300MB before GLTFLoader.parse.
  */
 import * as THREE from "three";
@@ -13,8 +13,26 @@ function parseLength(header) {
   return Number.isFinite(n) && n >= 0 ? n : null;
 }
 
-async function loadGlbBounded(url, signal) {
+var GLB_TIMEOUT_MS = 3000;
+
+async function loadGlbBounded(url, signal, timeoutMs) {
   if (!url) return { ok: false, reason: "no_url" };
+  // L5@v03 V-P5: hard 3000ms bound on fetch + parse; abort -> silent poster upstream.
+  var ctl = typeof AbortController === "function" ? new AbortController() : null;
+  var timedOut = false;
+  var timer = setTimeout(function () { timedOut = true; if (ctl) ctl.abort(); }, timeoutMs || GLB_TIMEOUT_MS);
+  if (signal) {
+    if (signal.aborted && ctl) ctl.abort();
+    else signal.addEventListener("abort", function () { if (ctl) ctl.abort(); }, { once: true });
+  }
+  try {
+    return await loadGlbInner(url, ctl ? ctl.signal : signal, function () { return timedOut; });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function loadGlbInner(url, signal, isTimedOut) {
   try {
     var res = await fetch(url, { signal: signal, credentials: "same-origin" });
     if (!res.ok) {
@@ -29,6 +47,7 @@ async function loadGlbBounded(url, signal) {
       return { ok: false, reason: "oversize_body", bytes: buf.byteLength };
     }
     var loader = new GLTFLoader();
+    if (isTimedOut()) return { ok: false, reason: "timeout_3000ms" };
     var gltf = await new Promise(function (resolve, reject) {
       loader.parse(
         buf,
@@ -51,6 +70,7 @@ async function loadGlbBounded(url, signal) {
     root.userData.svAnimations = Array.isArray(gltf.animations) ? gltf.animations.map(function (a) { return a.name; }) : [];
     return { ok: true, root: root, bytes: buf.byteLength, url: url, animations: root.userData.svAnimations };
   } catch (e) {
+    if (isTimedOut()) return { ok: false, reason: "timeout_3000ms" };
     if (signal && signal.aborted) return { ok: false, reason: "aborted" };
     return {
       ok: false,
@@ -85,6 +105,7 @@ function resolveGlbUrl(base, rel) {
 
 export {
   GLB_MAX_BYTES,
+  GLB_TIMEOUT_MS,
   loadGlbBounded,
   pickHotGlbUrl,
   resolveGlbUrl

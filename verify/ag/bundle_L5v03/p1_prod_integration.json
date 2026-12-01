@@ -1,0 +1,706 @@
+{
+  "p1": [
+    {
+      "mobile": false,
+      "version": "L5@v03",
+      "defaultMarket": "en-hk",
+      "groups": [
+        "HS_BAY_GRID",
+        "HS_SV_CREST"
+      ],
+      "mount": {
+        "ok": true,
+        "level": "L0",
+        "reason": null,
+        "geoSource": "pure_glb_thin_shell",
+        "glbStatus": "glb:126204",
+        "poster": null,
+        "ms": 4883,
+        "sv3d": "webgl"
+      },
+      "bayFromClosed": {
+        "lid": 72,
+        "preset": "bay_grid",
+        "bay": 1
+      },
+      "bayFromPeek": {
+        "lid": 72,
+        "preset": "bay_grid",
+        "bay": 4
+      },
+      "targets": [
+        {
+          "id": "bay_1",
+          "wPx": 273,
+          "hPx": 225,
+          "cx": 328,
+          "cy": 165,
+          "pass": true
+        },
+        {
+          "id": "bay_2",
+          "wPx": 290,
+          "hPx": 254,
+          "cx": 480,
+          "cy": 244,
+          "pass": true
+        },
+        {
+          "id": "bay_3",
+          "wPx": 314,
+          "hPx": 288,
+          "cx": 655,
+          "cy": 338,
+          "pass": true
+        },
+        {
+          "id": "bay_4",
+          "wPx": 313,
+          "hPx": 267,
+          "cx": 180,
+          "cy": 281,
+          "pass": true
+        },
+        {
+          "id": "bay_5",
+          "wPx": 331,
+          "hPx": 305,
+          "cx": 336,
+          "cy": 381,
+          "pass": true
+        },
+        {
+          "id": "bay_6",
+          "wPx": 357,
+          "hPx": 354,
+          "cx": 525,
+          "cy": 500,
+          "pass": true
+        }
+      ],
+      "tapSelected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "keyboardPath": [
+        "bay_2",
+        "bay_3",
+        "bay_1",
+        "bay_4",
+        "bay_6",
+        "bay_6",
+        "bay_1"
+      ],
+      "enterSelected": [
+        0
+      ],
+      "crestMid": {
+        "lid": 72,
+        "preset": "bay_grid"
+      },
+      "crest": {
+        "lid": 0,
+        "preset": "sv_crest",
+        "elevationDeg": 64.5
+      },
+      "hints": {
+        "bay": {
+          "key": "bundle.hotspot.bay_grid_hint",
+          "en": "Tap a bay to add, swap or remove · Arrow keys to move, Enter to select"
+        },
+        "crest": {
+          "key": "bundle.hotspot.sv_crest_hint",
+          "en": "Tap the SpaceVanta crest to view the origami seam"
+        }
+      },
+      "geoSource": "pure_glb_thin_shell",
+      "motherMeshes": 0,
+      "mother": {
+        "motherId": "Bundle_MOTHER",
+        "triangles": 0,
+        "materials": 0,
+        "shadows": 0,
+        "anchors": [
+          {
+            "name": "anchor_A",
+            "hasRotor": false
+          },
+          {
+            "name": "anchor_B",
+            "hasRotor": false
+          },
+          {
+            "name": "anchor_C",
+            "hasRotor": false
+          }
+        ]
+      },
+      "dispose": {
+        "geometriesAfter": 0,
+        "baselineDelta": 0
+      },
+      "pass": true
+    },
+    {
+      "mobile": true,
+      "version": "L5@v03",
+      "defaultMarket": "en-hk",
+      "groups": [
+        "HS_BAY_GRID",
+        "HS_SV_CREST"
+      ],
+      "mount": {
+        "ok": true,
+        "level": "L0",
+        "reason": null,
+        "geoSource": "pure_glb_thin_shell",
+        "glbStatus": "glb:126204",
+        "poster": null,
+        "ms": 212,
+        "sv3d": "webgl"
+      },
+      "bayFromClosed": {
+        "lid": 72,
+        "preset": "bay_grid",
+        "bay": 1
+      },
+      "bayFromPeek": {
+        "lid": 72,
+        "preset": "bay_grid",
+        "bay": 4
+      },
+      "targets": [
+        {
+          "id": "bay_1",
+          "wPx": 237,
+          "hPx": 195,
+          "cx": 125,
+          "cy": 143,
+          "pass": true
+        },
+        {
+          "id": "bay_2",
+          "wPx": 251,
+          "hPx": 220,
+          "cx": 257,
+          "cy": 212,
+          "pass": true
+        },
+        {
+          "id": "bay_3",
+          "wPx": 273,
+          "hPx": 250,
+          "cx": 409,
+          "cy": 293,
+          "pass": true
+        },
+        {
+          "id": "bay_4",
+          "wPx": 271,
+          "hPx": 231,
+          "cx": -3,
+          "cy": 243,
+          "pass": true
+        },
+        {
+          "id": "bay_5",
+          "wPx": 287,
+          "hPx": 265,
+          "cx": 132,
+          "cy": 330,
+          "pass": true
+        },
+        {
+          "id": "bay_6",
+          "wPx": 309,
+          "hPx": 307,
+          "cx": 296,
+          "cy": 433,
+          "pass": true
+        }
+      ],
+      "tapSelected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "keyboardPath": [
+        "bay_2",
+        "bay_3",
+        "bay_1",
+        "bay_4",
+        "bay_6",
+        "bay_6",
+        "bay_1"
+      ],
+      "enterSelected": [
+        0
+      ],
+      "crestMid": {
+        "lid": 72,
+        "preset": "bay_grid"
+      },
+      "crest": {
+        "lid": 0,
+        "preset": "sv_crest",
+        "elevationDeg": 64.5
+      },
+      "hints": {
+        "bay": {
+          "key": "bundle.hotspot.bay_grid_hint",
+          "en": "Tap a bay to add, swap or remove · Arrow keys to move, Enter to select"
+        },
+        "crest": {
+          "key": "bundle.hotspot.sv_crest_hint",
+          "en": "Tap the SpaceVanta crest to view the origami seam"
+        }
+      },
+      "geoSource": "pure_glb_thin_shell",
+      "motherMeshes": 0,
+      "mother": {
+        "motherId": "Bundle_MOTHER",
+        "triangles": 0,
+        "materials": 0,
+        "shadows": 0,
+        "anchors": [
+          {
+            "name": "anchor_A",
+            "hasRotor": false
+          },
+          {
+            "name": "anchor_B",
+            "hasRotor": false
+          },
+          {
+            "name": "anchor_C",
+            "hasRotor": false
+          }
+        ]
+      },
+      "dispose": {
+        "geometriesAfter": 0,
+        "baselineDelta": 0
+      },
+      "pass": true
+    }
+  ],
+  "press": {
+    "ok": true,
+    "samples": [
+      0,
+      0.0012,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "degrade": [
+    {
+      "case": "404",
+      "ok": false,
+      "level": "L1_VP5",
+      "reason": "http_404",
+      "geoSource": "vp5_poster",
+      "glbStatus": null,
+      "poster": "/web/public/bundle-child-cold/cold-p2-01.webp",
+      "ms": 15,
+      "sv3d": "disposed",
+      "silentPoster": true,
+      "within3s": true
+    },
+    {
+      "case": "corrupt",
+      "ok": false,
+      "level": "L1_VP5",
+      "reason": "parse_failed",
+      "geoSource": "vp5_poster",
+      "glbStatus": null,
+      "poster": "/web/public/bundle-child-cold/cold-p2-01.webp",
+      "ms": 9,
+      "sv3d": "disposed",
+      "silentPoster": true,
+      "within3s": true
+    },
+    {
+      "case": "503",
+      "ok": false,
+      "level": "L1_VP5",
+      "reason": "http_503",
+      "geoSource": "vp5_poster",
+      "glbStatus": null,
+      "poster": "/web/public/bundle-child-cold/cold-p2-01.webp",
+      "ms": 14,
+      "sv3d": "disposed",
+      "silentPoster": true,
+      "within3s": true
+    },
+    {
+      "case": "timeout_gt3s",
+      "ok": false,
+      "level": "L1_VP5",
+      "reason": "timeout_3000ms",
+      "geoSource": "vp5_poster",
+      "glbStatus": null,
+      "poster": "/web/public/bundle-child-cold/cold-p2-01.webp",
+      "ms": 3008,
+      "sv3d": "disposed",
+      "silentPoster": true,
+      "within3s": true
+    }
+  ],
+  "reducedMotion": {
+    "ok": true,
+    "lidImmediately": 72,
+    "presetImmediately": "bay_grid"
+  },
+  "u1": {
+    "pass": true,
+    "d1": {
+      "pass": true,
+      "bytes": 732,
+      "nodes": [
+        "sv_glb_hot_root",
+        "Bundle_MOTHER",
+        "Bundle_MOTHER_1",
+        "anchor_A",
+        "anchor_B",
+        "anchor_C"
+      ]
+    },
+    "d3": {
+      "pass": true,
+      "bayReports": [
+        {
+          "bay": "bay_1",
+          "skuId": "SV_MP_SKU_01_v01",
+          "source": "embedded_mproto",
+          "appliedScale": 1,
+          "finalMinYMm": 0,
+          "finalSizeMm": [
+            65.2,
+            19,
+            70
+          ],
+          "fitsEnvelope": true
+        },
+        {
+          "bay": "bay_2",
+          "skuId": "SV_MP_SKU_02_v01",
+          "source": "embedded_mproto",
+          "appliedScale": 1,
+          "finalMinYMm": 0,
+          "finalSizeMm": [
+            64,
+            16.35,
+            71
+          ],
+          "fitsEnvelope": true
+        },
+        {
+          "bay": "bay_3",
+          "skuId": "SV_MP_SKU_03_v01",
+          "source": "embedded_mproto",
+          "appliedScale": 1,
+          "finalMinYMm": 0,
+          "finalSizeMm": [
+            65.2,
+            21,
+            70
+          ],
+          "fitsEnvelope": true
+        },
+        {
+          "bay": "bay_4",
+          "skuId": "SV_MP_SKU_04_v01",
+          "source": "embedded_mproto",
+          "appliedScale": 1,
+          "finalMinYMm": 0,
+          "finalSizeMm": [
+            54,
+            22.5,
+            54
+          ],
+          "fitsEnvelope": true
+        },
+        {
+          "bay": "bay_5",
+          "skuId": "SV_MP_SKU_05_v01",
+          "source": "embedded_mproto",
+          "appliedScale": 1,
+          "finalMinYMm": 0,
+          "finalSizeMm": [
+            54,
+            22.1,
+            54
+          ],
+          "fitsEnvelope": true
+        },
+        {
+          "bay": "bay_6",
+          "skuId": "SV_MP_SKU_06_v01",
+          "source": "embedded_mproto",
+          "appliedScale": 1,
+          "finalMinYMm": 0,
+          "finalSizeMm": [
+            65.2,
+            19,
+            70
+          ],
+          "fitsEnvelope": true
+        }
+      ],
+      "oversizedTest": {
+        "appliedScale": 0.44167,
+        "finalSizeMm": [
+          70.67,
+          26.5,
+          70.67
+        ],
+        "finalMinYMm": 0,
+        "fitsEnvelope": true
+      }
+    },
+    "d5": {
+      "pass": true,
+      "snapshotsCount": 3,
+      "snapshots": [
+        {
+          "slotId": "AGENT_SLOT_BUNDLE_G0",
+          "sourceEvent": "sv:bundle:focus_bay",
+          "lidDeg": 72,
+          "activeHotspot": "HS_BAY_GRID",
+          "focusedBay": 3,
+          "motionOff": false,
+          "smartModelBound": true,
+          "llmCallsCount": 0
+        },
+        {
+          "slotId": "AGENT_SLOT_BUNDLE_G0",
+          "sourceEvent": "sv:bundle:focus_sv",
+          "lidDeg": 0,
+          "activeHotspot": "HS_SV_CREST",
+          "focusedBay": null,
+          "motionOff": false,
+          "smartModelBound": true,
+          "llmCallsCount": 0
+        },
+        {
+          "slotId": "AGENT_SLOT_BUNDLE_G0",
+          "sourceEvent": "sv:bundle:toggle_lid",
+          "lidDeg": 12,
+          "activeHotspot": "HS_SV_CREST",
+          "focusedBay": null,
+          "motionOff": false,
+          "smartModelBound": true,
+          "llmCallsCount": 0
+        }
+      ],
+      "g0HiddenWhenOff": true
+    },
+    "d9": {
+      "pass": true,
+      "liveState": "live_6_of_6",
+      "reason": null,
+      "mounted": 6,
+      "results": [
+        {
+          "bay": "bay_1",
+          "ok": true,
+          "url": "/assets/3d/products/SV_MP_SKU_01/SV_MP_SKU_01_v01.glb",
+          "mappedSkuId": "SV_MP_SKU_01_v01",
+          "productId": "p1",
+          "variantId": "v1",
+          "title": "Live Item 1",
+          "available": true,
+          "isMto": false,
+          "fit": {
+            "bay": "bay_1",
+            "skuId": "SV_MP_SKU_01_v01",
+            "source": "worker_feed_glb",
+            "appliedScale": 1,
+            "finalMinYMm": 0,
+            "finalSizeMm": [
+              65.2,
+              19,
+              70
+            ],
+            "fitsEnvelope": true
+          },
+          "glbSource": "manifest_fallback"
+        },
+        {
+          "bay": "bay_2",
+          "ok": true,
+          "url": "/assets/3d/products/SV_MP_SKU_02/SV_MP_SKU_02_v01.glb",
+          "mappedSkuId": "SV_MP_SKU_02_v01",
+          "productId": "p2",
+          "variantId": "v2",
+          "title": "Live Item 2",
+          "available": true,
+          "isMto": false,
+          "fit": {
+            "bay": "bay_2",
+            "skuId": "SV_MP_SKU_02_v01",
+            "source": "worker_feed_glb",
+            "appliedScale": 1,
+            "finalMinYMm": 0,
+            "finalSizeMm": [
+              64,
+              16.35,
+              71
+            ],
+            "fitsEnvelope": true
+          },
+          "glbSource": "manifest_fallback"
+        },
+        {
+          "bay": "bay_3",
+          "ok": true,
+          "url": "/assets/3d/products/SV_MP_SKU_03/SV_MP_SKU_03_v01.glb",
+          "mappedSkuId": "SV_MP_SKU_03_v01",
+          "productId": "p3",
+          "variantId": "v3",
+          "title": "Live Item 3",
+          "available": true,
+          "isMto": false,
+          "fit": {
+            "bay": "bay_3",
+            "skuId": "SV_MP_SKU_03_v01",
+            "source": "worker_feed_glb",
+            "appliedScale": 1,
+            "finalMinYMm": 0,
+            "finalSizeMm": [
+              65.2,
+              21,
+              70
+            ],
+            "fitsEnvelope": true
+          },
+          "glbSource": "manifest_fallback"
+        },
+        {
+          "bay": "bay_4",
+          "ok": true,
+          "url": "/assets/3d/products/SV_MP_SKU_04/SV_MP_SKU_04_v01.glb",
+          "mappedSkuId": "SV_MP_SKU_04_v01",
+          "productId": "p4",
+          "variantId": "v4",
+          "title": "Live Item 4",
+          "available": true,
+          "isMto": false,
+          "fit": {
+            "bay": "bay_4",
+            "skuId": "SV_MP_SKU_04_v01",
+            "source": "worker_feed_glb",
+            "appliedScale": 1,
+            "finalMinYMm": 0,
+            "finalSizeMm": [
+              54,
+              22.5,
+              54
+            ],
+            "fitsEnvelope": true
+          },
+          "glbSource": "manifest_fallback"
+        },
+        {
+          "bay": "bay_5",
+          "ok": true,
+          "url": "/assets/3d/products/SV_MP_SKU_05/SV_MP_SKU_05_v01.glb",
+          "mappedSkuId": "SV_MP_SKU_05_v01",
+          "productId": "p5",
+          "variantId": "v5",
+          "title": "Live Item 5",
+          "available": true,
+          "isMto": false,
+          "fit": {
+            "bay": "bay_5",
+            "skuId": "SV_MP_SKU_05_v01",
+            "source": "worker_feed_glb",
+            "appliedScale": 1,
+            "finalMinYMm": 0,
+            "finalSizeMm": [
+              54,
+              22.1,
+              54
+            ],
+            "fitsEnvelope": true
+          },
+          "glbSource": "manifest_fallback"
+        },
+        {
+          "bay": "bay_6",
+          "ok": true,
+          "url": "/assets/3d/products/SV_MP_SKU_06/SV_MP_SKU_06_v01.glb",
+          "mappedSkuId": "SV_MP_SKU_06_v01",
+          "productId": "p6",
+          "variantId": "v6",
+          "title": "Live Item 6",
+          "available": true,
+          "isMto": false,
+          "fit": {
+            "bay": "bay_6",
+            "skuId": "SV_MP_SKU_06_v01",
+            "source": "worker_feed_glb",
+            "appliedScale": 1,
+            "finalMinYMm": 0,
+            "finalSizeMm": [
+              65.2,
+              19,
+              70
+            ],
+            "fitsEnvelope": true
+          },
+          "glbSource": "manifest_fallback"
+        }
+      ],
+      "tiers": {
+        "summary": "6-Bay Set · Cycle 01 · Code SV-01-B1-6",
+        "saving": "7% Bundle Tier",
+        "code": "SV-01-B1-6",
+        "percent": 7
+      },
+      "slowFallback": {
+        "state": "degraded_vp5",
+        "reason": "timeout_3000ms",
+        "httpMs": 3001,
+        "mounted": 0
+      },
+      "err503Fallback": {
+        "state": "degraded_vp5",
+        "reason": "null_or_timeout",
+        "httpMs": 5,
+        "mounted": 0
+      }
+    }
+  },
+  "pageErrors": [],
+  "summary": {
+    "version": "L5@v03",
+    "defaultMarket": "en-hk",
+    "p1_pass": true,
+    "u1_d1_d3_d5_d9_pass": true,
+    "press_lift_peak_m": 0.0012,
+    "press_returns_to_0": true,
+    "degrade_pass": true,
+    "reduced_motion_0ms": true,
+    "pageErrors": 0,
+    "note": "Headless Chrome + SwiftShader (no physical GPU).",
+    "pass": true
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "cold_p2": {
+    "cards": [
+      {
+        "file": "SV_CHILD_COLD_P2_01.webp",
+        "bytes": 3542,
+        "sha256": "bb088ee41afdb8fff73107085853199f4217922f2fb4bab3880a41ea3c2a549d",
+        "borderAlphaMax": 0,
+        "edgeWhitePixelRatio": 0.0,
+        "opaqueCoverage": 0.787,
+        "webpEncodeDeltaE2000": 0.335
+      },
+      {
+        "file": "SV_CHILD_COLD_P2_02.webp",
+        "bytes": 3440,
+        "sha256": "497dc02f4b4a74bff9e7863e1f7753aadcf81ed9bfad9d7f39babbf0ca0359ec",
+        "borderAlphaMax": 0,
+        "edgeWhitePixelRatio": 0.0,
+        "opaqueCoverage": 0.787,
+        "webpEncodeDeltaE2000": 0.261
+      },
+      {
+        "file": "SV_CHILD_COLD_P2_03.webp",
+        "bytes": 3600,
+        "sha256": "55bdd986f81f187380fb110a7f744e4cc77d636f25650f2bfc69f087ff315886",
+        "borderAlphaMax": 0,
+        "edgeWhitePixelRatio": 0.0,
+        "opaqueCoverage": 0.787,
+        "webpEncodeDeltaE2000": 0.282
+      },
+      {
+        "file": "SV_CHILD_COLD_P2_04.webp",
+        "bytes": 4542,
+        "sha256": "9f4e9bfc4ef431546940a5330039b7f90932910c819e47cdba872d57018fe393",
+        "borderAlphaMax": 0,
+        "edgeWhitePixelRatio": 0.0,
+        "opaqueCoverage": 0.787,
+        "webpEncodeDeltaE2000": 0.307
+      },
+      {
+        "file": "SV_CHILD_COLD_P2_05.webp",
+        "bytes": 3422,
+        "sha256": "11dc58b0ba5f8996625bb536f48ec561f7bf46a8fe3e381e0e392c3ab45227e8",
+        "borderAlphaMax": 0,
+        "edgeWhitePixelRatio": 0.0,
+        "opaqueCoverage": 0.787,
+        "webpEncodeDeltaE2000": 0.329
+      },
+      {
+        "file": "SV_CHILD_COLD_P2_06.webp",
+        "bytes": 3602,
+        "sha256": "7e21f2837b9587f570ef5a96022230b6c3199409c3e8340233af296e8dab79c8",
+        "borderAlphaMax": 0,
+        "edgeWhitePixelRatio": 0.0,
+        "opaqueCoverage": 0.787,
+        "webpEncodeDeltaE2000": 0.279
+      }
+    ],
+    "deltaE2000_same_source": {
+      "paper_floor_bay2": 0.0,
+      "metal_rim_left": 0.0,
+      "tray_center": 0.0
+    },
+    "maxDeltaE": 0.0,
+    "note": "Rendered offline from Child_Tray_V03.glb (orthographic 90 deg, lid hidden, bay N populated); consumers stay 0 WebGL."
+  },
+  "palette": {
+    "params": {
+      "tier": "bundle_mto",
+      "alpha": 0.16,
+      "beta": 0.42,
+      "delta": 0.0
+    },
+    "ramp": [
+      {
+        "tier": "mat_metal_recess",
+        "srgb_before": [
+          31,
+          34,
+          42
+        ],
+        "srgb_after": [
+          24,
+          26,
+          33
+        ],
+        "L_before": 13.25,
+        "L_after": 9.34,
+        "rough_before": 0.44,
+        "rough_after": 0.54,
+        "deltaE2000": 2.55
+      },
+      {
+        "tier": "mat_metal_gunmetal",
+        "srgb_before": [
+          49,
+          53,
+          64
+        ],
+        "srgb_after": [
+          49,
+          53,
+          64
+        ],
+        "L_before": 22.19,
+        "L_after": 22.19,
+        "rough_before": 0.43,
+        "rough_after": 0.45,
+        "deltaE2000": 0.0
+      },
+      {
+        "tier": "mat_metal_slate",
+        "srgb_before": [
+          90,
+          96,
+          110
+        ],
+        "srgb_after": [
+          90,
+          97,
+          111
+        ],
+        "L_before": 40.68,
+        "L_after": 41.01,
+        "rough_before": 0.34,
+        "rough_after": 0.37,
+        "deltaE2000": 0.59
+      },
+      {
+        "tier": "mat_metal_steel",
+        "srgb_before": [
+          139,
+          146,
+          158
+        ],
+        "srgb_after": [
+          139,
+          146,
+          158
+        ],
+        "L_before": 60.35,
+        "L_after": 60.35,
+        "rough_before": 0.35,
+        "rough_after": 0.3,
+        "deltaE2000": 0.0
+      },
+      {
+        "tier": "mat_metal_pewter",
+        "srgb_before": [
+          183,
+          188,
+          196
+        ],
+        "srgb_after": [
+          184,
+          189,
+          197
+        ],
+        "L_before": 76.08,
+        "L_after": 76.45,
+        "rough_before": 0.34,
+        "rough_after": 0.25,
+        "deltaE2000": 0.26
+      }
+    ],
+    "L_steps_after": [
+      12.85,
+      18.82,
+      19.34,
+      16.1
+    ],
+    "L_steps_before": [
+      8.94,
+      18.49,
+      19.67,
+      15.73
+    ],
+    "monotonic_L": true,
+    "monotonic_rough": true,
+    "paper": {
+      "wall": {
+        "before": {
+          "rough": 0.88
+        },
+        "after": {
+          "rough": 0.76,
+          "rgb_locked": [
+            0.89627,
+            0.86316,
+            0.80695
+          ]
+        }
+      },
+      "floor": {
+        "before": {
+          "rough": 0.92
+        },
+        "after": {
+          "rough": 0.94,
+          "rgb_locked": [
+            0.96469,
+            0.93011,
+            0.87137
+          ]
+        }
+      },
+      "e0_locked_unchanged": true
+    },
+    "seam_beta": {
+      "before": {
+        "emissive": [
+          0.00676,
+          0.08086,
+          0.55
+        ]
+      },
+      "after": {
+        "emissive": [
+          0.00516,
+          0.06175,
+          0.42
+        ],
+        "beta": 0.42
+      }
+    },
+    "contrast_seam_aura_over_gunmetal": 11.72,
+    "contrast_aa_req": 11.72,
+    "contrast_seam_aura_over_recess": 16.61,
+    "pewter_vs_DBD9DA_deltaE": 8.3
+  },
+  "warm_cool": {
+    "method": "luminance-weighted warm(r>b) / cool(b>r) pixels",
+    "staged_frame_tray_view": {
+      "VP01": 5.2,
+      "V03": 5.2
+    },
+    "staged_frame_bay_grid": {
+      "VP01": 3.681,
+      "V03": 3.68
+    },
+    "req": ">=1.60",
+    "pass_staged": true,
+    "object_only_V03": 0.753,
+    "object_only_VP01": 0.753,
+    "cool_pixel_share_V03": 0.66,
+    "cool_pixel_share_VP01": 0.66
+  },
+  "metalRampGuard": {
+    "DBD9DA_pixels": 5672,
+    "E5FFFF_pixels": 0,
+    "adjacent_within_2px": 0,
+    "pass_": true,
+    "note": "No CSS gradient introduced by this VP; GLB pewter tier sits deltaE>8.3 away from #DBD9DA."
+  }
+}

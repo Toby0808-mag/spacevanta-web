@@ -1,5 +1,5 @@
 {
-  "_说明": "主干模型登记（D3 全量补齐；沙箱暂存版，L4 PASS 后由 ag/ 分支落盘到 assets/3d/ecosystem/ag/Bundle_MOTHER/）",
+  "_说明": "主干模型登记（L5@v03 转正：正式键 sv-model/assets/bundle/ 与 sv-model/product/<商品>/；legacy_key 保留旧 m/bundle/ 键至 CFOPS 缓存切换完成，不断链；仅走自定义域 assets.spacevanta.com）",
   "protocol": "docs/protocols/12_模型资产与全局驱动层协议_v1.0.md §1",
   "models_base": "https://assets.spacevanta.com/",
   "models": [
@@ -8,11 +8,13 @@
       "id": "Bundle_MOTHER",
       "r_tier": "r1",
       "store": "R2",
-      "key": "m/bundle/Bundle_MOTHER.glb",
-      "sha256": "e69ccea493b838dd5c5a1f607a706237606fe96f80c15c7f9a1f5dda8ea85cc7",
-      "bytes": 428,
+      "key": "sv-model/assets/bundle/Bundle_MOTHER.glb",
+      "sha256": "d891b578c0bb4dabc382aab979114416700fb8646ee41f245709e7cd7caf24c9",
+      "bytes": 732,
       "in_repo": true,
-      "status": "IN_MAIN_REGISTERED"
+      "status": "IN_MAIN_REGISTERED",
+      "legacy_key": "m/bundle/mother/Bundle_MOTHER.glb"
     }
-  ]
+  ],
+  "l5": "L5@v03"
 }

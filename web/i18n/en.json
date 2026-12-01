@@ -111,8 +111,10 @@
       "view_tray": "3/4 Tray View",
       "bay_grid_title": "6-Bay Slot Grid (HS_BAY_GRID)",
       "bay_grid_desc": "Opens hinged lid and inspects compartments Bay 1 through Bay 6.",
+      "bay_grid_hint": "Tap a bay to add, swap or remove · Arrow keys to move, Enter to select",
       "sv_crest_title": "SV Origami Crest (HS_SV_CREST)",
       "sv_crest_desc": "Closes lid for oblique close-up of brushed specular facets and fracture seam.",
+      "sv_crest_hint": "Tap the SpaceVanta crest to view the origami seam",
       "toggle_lid": "Open / Close Lid",
       "view_full_poster": "View Full Poster",
       "l4_static_note": "Static warm-paper planar tray active (3D stage disabled or unavailable)."

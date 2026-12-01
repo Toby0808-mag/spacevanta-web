@@ -1,5 +1,5 @@
 {
-  "_说明": "主干模型登记（D3 全量补齐；沙箱暂存版，L4 PASS 后由 ag/ 分支落盘到 assets/3d/ecosystem/ag/Child_Tray/lod0/）",
+  "_说明": "主干模型登记（L5@v03 转正：正式键 sv-model/assets/bundle/ 与 sv-model/product/<商品>/；legacy_key 保留旧 m/bundle/ 键至 CFOPS 缓存切换完成，不断链；仅走自定义域 assets.spacevanta.com）",
   "protocol": "docs/protocols/12_模型资产与全局驱动层协议_v1.0.md §1",
   "models_base": "https://assets.spacevanta.com/",
   "models": [
@@ -8,11 +8,13 @@
       "id": "Child_Tray",
       "r_tier": "r3",
       "store": "R2",
-      "key": "m/bundle/child/lod0/Child_Tray.glb",
-      "sha256": "b60c7ef8e5b82a24de9dc0cd3ef2fbe4f379b76387c546a564a67101146fccf2",
-      "bytes": 156468,
+      "key": "sv-model/assets/bundle/child/lod0/Child_Tray.glb",
+      "sha256": "45549b27840ba35e05fb6cb19ab4f208851a71739543971744b7da43c99dece3",
+      "bytes": 126204,
       "in_repo": true,
-      "status": "IN_MAIN_REGISTERED_BOUNDS_FIXED"
+      "status": "IN_MAIN_L5V03_OPTION_B_CLOSED",
+      "legacy_key": "m/bundle/child/lod0/Child_Tray.glb"
     }
-  ]
+  ],
+  "l5": "L5@v03"
 }

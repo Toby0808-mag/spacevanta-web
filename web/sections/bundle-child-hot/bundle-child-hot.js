@@ -51,6 +51,16 @@
     }
 
     var state = driver.createInitialState('hot_child');
+    var mkSlug = (function () {
+      if (global.SpaceVanta && global.SpaceVanta.market && global.SpaceVanta.market.get) {
+        var mk = global.SpaceVanta.market.get();
+        if (mk && mk.slug) return String(mk.slug).toLowerCase();
+        if (mk && mk.key) return 'en-' + String(mk.key).toLowerCase();
+      }
+      var m = (global.location && global.location.pathname || '').match(/^\/(en-(?:us|gb|au|ca|sg|hk))(?=\/|$)/i);
+      return m ? m[1].toLowerCase() : 'en-hk';
+    })();
+    state = driver.dispatch(state, { type: 'SET_MARKET', market: mkSlug }, 'ephemeral');
     state = driver.dispatch(state, {
       type: 'HYDRATE_POOL',
       poolId: 'scene_assigned_01',
@@ -108,6 +118,36 @@
       if (l4El) l4El.removeAttribute('hidden');
     }
     render();
+
+    if (driver.hasConfiguredBundleWorker && driver.hasConfiguredBundleWorker() && driver.fetchLiveBundleFeed) {
+      driver.fetchLiveBundleFeed({ canvas: canvasEl }).then(function (feedRes) {
+        if (!feedRes) return;
+        if (feedRes.state === 'degraded_vp5') {
+          driver.unmountStage(canvasEl, 'worker_feed_' + (feedRes.reason || 'degraded'));
+          if (canvasEl) canvasEl.hidden = true;
+          if (l4El) l4El.removeAttribute('hidden');
+          return;
+        }
+        if (feedRes.plan && Array.isArray(feedRes.plan.bays)) {
+          var liveSlots = feedRes.plan.bays.map(function (b, i) {
+            var sku = (b && b.mProtoId) || ('SV_MP_SKU_0' + ((i % 6) + 1) + '_v01');
+            return { slotId: 'bay_' + (i + 1), skuId: sku, variantId: (b && b.variantId) || '', title: (b && b.title) || sku, qty: 1, isMto: false, fromCrossPool: false };
+          });
+          if (feedRes.plan.poolName && assignedNameEl && assignedChip) {
+            assignedNameEl.textContent = String(feedRes.plan.poolName);
+            assignedChip.removeAttribute('hidden');
+          }
+          state = driver.dispatch(state, {
+            type: 'HYDRATE_POOL',
+            poolId: feedRes.plan.poolId || state.poolId,
+            poolName: feedRes.plan.poolName || state.poolName,
+            curated: liveSlots,
+            crossLimit: 0
+          }, 'ephemeral');
+          render();
+        }
+      }).catch(function () {});
+    }
 
     global.addEventListener('sv:data', function (e) {
       var d = e && e.detail ? (e.detail.data || e.detail) : null;

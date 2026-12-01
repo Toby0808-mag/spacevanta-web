@@ -90,7 +90,9 @@
     } catch (_e) {
       // Fallback
     }
-    return (defaultMarket || 'en-us').toLowerCase();
+    var def = String(defaultMarket || 'en-hk').trim().toLowerCase();
+    if (/^[a-z]{2}$/.test(def)) return 'en-' + def;
+    return def || 'en-hk';
   }
 
   function initGlobalHeader(headerEl) {
@@ -137,7 +139,7 @@
       var activeMarket = detectRouteMarket(headerEl.getAttribute('data-sv-market-default'));
       var activeLang = 'en';
       var activeCurrency = (MARKET_META[activeMarket] && MARKET_META[activeMarket].currencySymbol) ||
-        headerEl.getAttribute('data-sv-currency-default') || '$';
+        headerEl.getAttribute('data-sv-currency-default') || 'HK$';
       var currentState = seasonOff ? 'season_off' : 'header_idle_top';
       var fulfillmentReceived = false;
       var marketListAvailable = true;
@@ -504,7 +506,7 @@
           var nextMarket = mSel ? mSel.value : activeMarket;
           var nextLang = lSel ? lSel.value : activeLang;
           var fromMarket = activeMarket;
-          var meta = MARKET_META[nextMarket] || { code: nextMarket.toUpperCase(), currencySymbol: '$' };
+          var meta = MARKET_META[nextMarket] || { code: 'HK', currencySymbol: 'HK$' };
 
           setState('market_switching');
           renderMarket(nextMarket, meta.currencySymbol, nextLang);

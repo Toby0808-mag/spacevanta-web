@@ -1,5 +1,9 @@
 /**
- * SpaceVanta Bundle 3D Stage Engine (L5@v02 · L3 r2)
+ * SpaceVanta Bundle 3D Stage Engine (L5@v02 · L3 r2 → L5@v03 pure .glb thin shell)
+ * - L5@v03: procedural geometry module removed; geometry / material slots / empty-node anchors /
+ *   4 clip tracks live 100% inside Child_Tray.glb. No GLB -> mount throws -> driver V-P5 poster.
+ * - L5@v03 P1: padded bay hit boxes (>= 44px), press lift feedback, 3x2 arrow-key grid + Home/End,
+ *   English hints, crest auto-close to 0 deg then ~70 deg close-up.
  * - 4000-4200K 5-Face Softbox PMREMGenerator Studio IBL + 3-point warm lights (anti-black guarantee)
  * - Dual-layer CSS token resolution (--svd-* -> --sv-* -> PALETTE sRGB fallback, zero bare hex, never black)
  * - 2 Core Hotspots: HS_BAY_GRID (bay_1..bay_6) + HS_SV_CREST (78x72mm plinth-free SV)
@@ -9,17 +13,115 @@
  */
 import * as THREE from "three";
 import {
-  buildMProtoItem,
-  buildTrayAssembly,
-  resolvePaletteTokens
-} from "./bundle-geometry.js";
-import {
+  ANCHOR_COORDS,
+  BAY_ORDER,
   C1_CLIPS,
   CAMERA_PRESETS,
   HOTSPOT_GROUPS,
   LID_SV_LOCK,
-  getCameraPreset
+  MOTHER_ANCHORS,
+  MOTHER_ID,
+  getCameraPreset,
+  getHotspotP1,
+  lidForHotspot,
+  nextBay
 } from "./motherRig.js";
+import { BAY_ENVELOPE, autoFitExternalSkuToBay } from "./bayAutoMountAdapter.js";
+
+/* Stage-only E0 paper tokens (--svd-* -> --sv-* -> PALETTE v1.2.1 sRGB fallback, never black). */
+var STAGE_PALETTE_FALLBACK = {
+  paper: "rgb(251, 247, 240)",
+  paperSubtle: "rgb(243, 239, 232)"
+};
+
+function readCssToken(names, fallback) {
+  try {
+    if (typeof document !== "undefined" && typeof getComputedStyle === "function") {
+      var cs = getComputedStyle(document.documentElement);
+      for (var i = 0; i < names.length; i++) {
+        var v = cs.getPropertyValue(names[i]);
+        if (v && v.trim()) return v.trim();
+      }
+    }
+  } catch (_e) {}
+  return fallback;
+}
+
+function resolvePaletteTokens() {
+  return {
+    paper: readCssToken(["--svd-paper", "--sv-paper"], STAGE_PALETTE_FALLBACK.paper),
+    paperSubtle: readCssToken(["--svd-paper-2", "--sv-paper-subtle"], STAGE_PALETTE_FALLBACK.paperSubtle)
+  };
+}
+
+/* L5@v03 thin shell: invisible Bundle_MOTHER root (0 tris / 0 mats / 0 shadows) + anchor_A/B/C empties. */
+function buildThinShell() {
+  var root = new THREE.Group();
+  root.name = "sv_bundle_stage_root";
+  var motherRoot = new THREE.Group();
+  motherRoot.name = MOTHER_ID;
+  MOTHER_ANCHORS.forEach(function (id) {
+    var a = new THREE.Object3D();
+    a.name = id;
+    var c = ANCHOR_COORDS[id];
+    a.position.set(c[0], c[1], c[2]);
+    motherRoot.add(a);
+  });
+  var rigOverlay = new THREE.Group();
+  rigOverlay.name = "mother_rig_overlay";
+  rigOverlay.visible = false;
+  motherRoot.add(rigOverlay);
+  root.add(motherRoot);
+  return { root: root, motherRoot: motherRoot, rigOverlay: rigOverlay, motherMeshCount: 0 };
+}
+
+/* L5@v03 P1: padded world-space bay hit boxes (runtime only, nothing added to the GLB). */
+function bayHitBoxes(root) {
+  var t = getHotspotP1("HS_BAY_GRID");
+  var out = [];
+  if (!root || !t) return out;
+  root.updateWorldMatrix(true, true);
+  BAY_ORDER[0].concat(BAY_ORDER[1]).forEach(function (id, idx) {
+    var n = root.getObjectByName(id);
+    if (!n) return;
+    var c = new THREE.Vector3();
+    n.getWorldPosition(c);
+    var h = new THREE.Vector3(t.bayHalfExtentM[0], t.bayHalfExtentM[1], t.bayHalfExtentM[2]).addScalar(t.hitPadM);
+    out.push({ id: id, bayIndex: idx, box: new THREE.Box3(c.clone().sub(h), c.clone().add(h)) });
+  });
+  return out;
+}
+
+function pickBay(boxes, ray) {
+  var best = null;
+  var bd = Infinity;
+  var p = new THREE.Vector3();
+  boxes.forEach(function (b) {
+    if (ray.intersectBox(b.box, p)) {
+      var d = p.distanceTo(ray.origin);
+      if (d < bd) { bd = d; best = b; }
+    }
+  });
+  return best;
+}
+
+/* Screen footprint (CSS px) of a world box; used to assert >= 44px touch targets. */
+function screenSizePx(box, camera, w, h) {
+  var xs = [];
+  var ys = [];
+  [box.min.x, box.max.x].forEach(function (x) {
+    [box.min.y, box.max.y].forEach(function (y) {
+      [box.min.z, box.max.z].forEach(function (z) {
+        var v = new THREE.Vector3(x, y, z).project(camera);
+        xs.push((v.x + 1) / 2 * w);
+        ys.push((1 - v.y) / 2 * h);
+      });
+    });
+  });
+  var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
+  var y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+  return { w: x1 - x0, h: y1 - y0, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
+}
 
 function isReducedMotion() {
   if (typeof document !== "undefined" && document.documentElement) {
@@ -186,16 +288,19 @@ function createBundleScene(canvas, config, initialPresetName, extras) {
   rimLight.position.set(-0.12, 0.48, -0.44);
   scene.add(rimLight);
 
-  // Build homologous Mother (0 tris) + Child_Tray assembly
-  var built = buildTrayAssembly(cfg);
+  // L5@v03 pure .glb thin shell: invisible Mother (0 tris) + Child_Tray.glb. No GLB -> no stage
+  // (the driver falls back to the local V-P5 poster; zero procedural JS geometry).
+  if (!ext.glbRoot) {
+    envTarget.dispose();
+    renderer.dispose();
+    throw new Error("glb_required_thin_shell");
+  }
+  var built = buildThinShell();
   scene.add(built.root);
 
-  var geoSource = ext.glbRoot ? "glb" : "procedural";
-  if (ext.glbRoot) {
-    ext.glbRoot.name = "Child_Tray_GLB";
-    built.motherRoot.add(ext.glbRoot);
-    built.tray.visible = false;
-  }
+  var geoSource = "pure_glb_thin_shell";
+  ext.glbRoot.name = "Child_Tray_GLB";
+  built.motherRoot.add(ext.glbRoot);
 
   // Warm paper shadow-catcher ground disc (--svd-paper, never black)
   var floorGeo = new THREE.CircleGeometry(0.46, 56);
@@ -213,23 +318,124 @@ function createBundleScene(canvas, config, initialPresetName, extras) {
   scene.add(floor);
 
   function getActiveTrayRoot() {
-    return geoSource === "glb" && ext.glbRoot ? ext.glbRoot : built.tray;
+    return ext.glbRoot;
   }
 
   function getHingeNode() {
-    var r = getActiveTrayRoot();
-    return r.getObjectByName("lid_hinge") || built.hinge;
+    return getActiveTrayRoot().getObjectByName("lid_hinge") || null;
   }
 
   function resolveBayNodes() {
     var r = getActiveTrayRoot();
     var out = [];
     for (var i = 1; i <= 6; i++) {
-      var b = r.getObjectByName("bay_" + i);
-      if (b) out.push(b);
+      out.push(r.getObjectByName("bay_" + i) || null);
     }
-    return out.length === 6 ? out : built.bayCells;
+    return out;
   }
+
+  var bayMountReports = [null, null, null, null, null, null];
+
+  /* Bay items: reuse the matching mproto_<sku> node embedded in Child_Tray.glb (0 requests),
+   * otherwise ask the driver's bounded loader (MODEL_MANIFEST.json key mapping).
+   * Every mounted item passes through D3 autoFitExternalSkuToBay (center X/Z, bbox.min.y === 0,
+   * 80x86x28.5mm envelope with 2.0mm safety margin). */
+  function mountItem(mount, skuId, bayIndex) {
+    var holder = new THREE.Group();
+    holder.name = "bay_" + (bayIndex + 1) + "_item";
+    holder.userData.bayIndex = bayIndex;
+    holder.userData.skuId = skuId;
+    mount.add(holder);
+    var embedded = itemTemplates[skuId];
+    if (embedded) {
+      var fitEmb = autoFitExternalSkuToBay(embedded.clone(true), holder, BAY_ENVELOPE);
+      bayMountReports[bayIndex] = {
+        bay: "bay_" + (bayIndex + 1),
+        skuId: skuId,
+        source: "embedded_mproto",
+        appliedScale: fitEmb.appliedScale,
+        finalMinYMm: fitEmb.finalMinYMm,
+        finalSizeMm: fitEmb.finalSizeMm,
+        fitsEnvelope: fitEmb.fitsEnvelope
+      };
+    } else if (typeof ext.loadItem === "function") {
+      Promise.resolve(ext.loadItem(skuId)).then(function (obj) {
+        if (obj && !disposed && holder.parent) {
+          var fitExt = autoFitExternalSkuToBay(obj, holder, BAY_ENVELOPE);
+          bayMountReports[bayIndex] = {
+            bay: "bay_" + (bayIndex + 1),
+            skuId: skuId,
+            source: "external_glb",
+            appliedScale: fitExt.appliedScale,
+            finalMinYMm: fitExt.finalMinYMm,
+            finalSizeMm: fitExt.finalSizeMm,
+            fitsEnvelope: fitExt.fitsEnvelope
+          };
+        }
+      }).catch(function () {});
+    }
+    return holder;
+  }
+
+  function mountExternalBayObject(bayIndex, skuObj, meta) {
+    var idx = typeof bayIndex === "number"
+      ? bayIndex
+      : (typeof bayIndex === "string" && /^bay_[1-6]$/.test(bayIndex) ? Number(bayIndex.slice(4)) - 1 : -1);
+    var bayNodes = resolveBayNodes();
+    var bay = idx >= 0 && idx < 6 ? bayNodes[idx] : null;
+    if (!bay || !skuObj) return null;
+    var mount = bay.getObjectByName("bay_" + (idx + 1) + "_item_mount") || bay;
+    clearMountChildren(mount);
+    var emptyLine = bay.getObjectByName("bay_" + (idx + 1) + "_empty_outline");
+    if (emptyLine) emptyLine.visible = false;
+    var holder = new THREE.Group();
+    holder.name = "bay_" + (idx + 1) + "_item";
+    holder.userData.bayIndex = idx;
+    holder.userData.skuId = (meta && meta.skuId) || skuObj.name || ("bay_" + (idx + 1));
+    if (meta) holder.userData.slot = Object.assign({ bayIndex: idx, slotId: "bay_" + (idx + 1) }, meta);
+    mount.add(holder);
+    var fit = autoFitExternalSkuToBay(skuObj, holder, BAY_ENVELOPE);
+    bayMountReports[idx] = {
+      bay: "bay_" + (idx + 1),
+      skuId: holder.userData.skuId,
+      source: "worker_feed_glb",
+      appliedScale: fit.appliedScale,
+      finalMinYMm: fit.finalMinYMm,
+      finalSizeMm: fit.finalSizeMm,
+      fitsEnvelope: fit.fitsEnvelope
+    };
+    return bayMountReports[idx];
+  }
+
+  var itemTemplates = {};
+  resolveBayNodes().forEach(function (bay, idx) {
+    if (!bay) return;
+    var mount = bay.getObjectByName("bay_" + (idx + 1) + "_item_mount");
+    if (!mount || !mount.children.length) return;
+    var skuTag = null;
+    mount.children.forEach(function (ch) {
+      if (ch.name && ch.name.indexOf("mproto_") === 0) skuTag = ch.name.slice(7);
+    });
+    if (skuTag && !itemTemplates[skuTag]) {
+      var tpl = new THREE.Group();
+      tpl.name = "tpl_" + skuTag;
+      mount.children.forEach(function (ch) {
+        ch.traverse(function (m) { m.userData.svShared = true; });
+        var cl = ch.clone(true);
+        cl.traverse(function (m) { m.userData.svShared = true; });
+        tpl.add(cl);
+      });
+      itemTemplates[skuTag] = tpl;
+    }
+  });
+  ext.glbRoot.traverse(function (o) {
+    if (o.name && o.name.indexOf("mproto_") === 0 && o.children.length > 0 && !itemTemplates[o.name.slice(7)]) {
+      o.traverse(function (m) { m.userData.svShared = true; });
+      var cTpl = o.clone(true);
+      cTpl.traverse(function (m) { m.userData.svShared = true; });
+      itemTemplates[o.name.slice(7)] = cTpl;
+    }
+  });
 
   // Lid & Camera Tween State
   var currentLidDeg = 0;
@@ -302,7 +508,7 @@ function createBundleScene(canvas, config, initialPresetName, extras) {
     copy.forEach(function (ch) {
       mountNode.remove(ch);
       ch.traverse(function (o) {
-        if (o instanceof THREE.Mesh) {
+        if (o instanceof THREE.Mesh && !o.userData.svShared) {
           if (o.geometry) o.geometry.dispose();
           if (Array.isArray(o.material)) o.material.forEach(function (m) { m.dispose(); });
           else if (o.material) o.material.dispose();
@@ -331,10 +537,8 @@ function createBundleScene(canvas, config, initialPresetName, extras) {
 
       if (s && s.skuId) {
         if (emptyLine) emptyLine.visible = false;
-        var item = buildMProtoItem(s.skuId, { lod: 0 });
-        item.userData.bayIndex = i;
+        var item = mountItem(mount, s.skuId, i);
         item.userData.slot = Object.assign({ bayIndex: i, slotId: "bay_" + (i + 1) }, s);
-        mount.add(item);
       } else if (emptyLine) {
         emptyLine.visible = true;
       }
@@ -385,11 +589,9 @@ function createBundleScene(canvas, config, initialPresetName, extras) {
         clearMountChildren(mount);
         if (emptyLine) emptyLine.visible = false;
         var skuAdd = (opts.skuId) || (opts.slots && opts.slots[bayIdx] && opts.slots[bayIdx].skuId) || "SV_MP_SKU_01_v01";
-        var addMesh = buildMProtoItem(skuAdd, { lod: 0 });
+        var addMesh = mountItem(mount, skuAdd, bayIdx);
         addMesh.position.y = 0.036;
-        addMesh.userData.bayIndex = bayIdx;
         addMesh.userData.slot = { bayIndex: bayIdx, slotId: "bay_" + (bayIdx + 1), skuId: skuAdd };
-        mount.add(addMesh);
         currentSlots[bayIdx] = { skuId: skuAdd };
         slotTasks.push({
           type: "add",
@@ -473,11 +675,16 @@ function createBundleScene(canvas, config, initialPresetName, extras) {
     }
 
     activeHotspotId = hotspotId;
+    var link = lidForHotspot(hotspotId, currentLidDeg);
     if (hotspotId === "HS_SV_CREST") {
-      if (currentLidDeg > 0.5) {
-        startLidTween(LID_SV_LOCK.closedDeg, C1_CLIPS.clip_lid_toggle.durationMs);
+      // L5@v03 P1: open lid auto-closes to 0 deg first, then eases to the ~70 deg crest close-up
+      if (link.autoClose) {
+        startLidTween(link.targetDeg, C1_CLIPS.clip_lid_toggle.durationMs, function () {
+          startCameraPresetTween("sv_crest");
+        });
+      } else {
+        startCameraPresetTween("sv_crest");
       }
-      startCameraPresetTween("sv_crest");
       if (onTelemetry) {
         onTelemetry("sv_bundle_hotspot_focus", {
           hotspotId: "HS_SV_CREST",
@@ -492,10 +699,14 @@ function createBundleScene(canvas, config, initialPresetName, extras) {
     if (hotspotId === "HS_BAY_GRID") {
       var bIdx = typeof subBayIdx === "number" ? subBayIdx : (activeBayIndex >= 0 ? activeBayIndex : 0);
       activeBayIndex = bIdx;
-      if (currentLidDeg < LID_SV_LOCK.openDeg - 1) {
-        startLidTween(LID_SV_LOCK.openDeg, C1_CLIPS.clip_lid_toggle.durationMs);
+      // L5@v03 P1: closed (0) / peek (12) lid auto-opens to 72 deg first, then focuses the bay
+      if (link.autoOpen) {
+        startLidTween(link.targetDeg, C1_CLIPS.clip_lid_toggle.durationMs, function () {
+          startCameraPresetTween("bay_grid");
+        });
+      } else {
+        startCameraPresetTween("bay_grid");
       }
-      startCameraPresetTween("bay_grid");
       // Highlight selected bay collar
       var bays = resolveBayNodes();
       bays.forEach(function (b, idx) {
@@ -582,6 +793,7 @@ function createBundleScene(canvas, config, initialPresetName, extras) {
         pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
         pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
         raycaster.setFromCamera(pointer, cam);
+        if (selectFromRay(raycaster.ray)) return;
         var hits = raycaster.intersectObjects(getActiveTrayRoot().children, true);
         for (var i = 0; i < hits.length; i++) {
           var cur = hits[i].object;
@@ -605,6 +817,89 @@ function createBundleScene(canvas, config, initialPresetName, extras) {
     }
   };
 
+  /* ---- L5@v03 P1: padded picking, press feedback, keyboard grid, hints ---- */
+  var pressTasks = [];
+
+  function pressBay(bIdx) {
+    var t = getHotspotP1("HS_BAY_GRID");
+    var bay = resolveBayNodes()[bIdx];
+    if (!bay || !t) return;
+    var mount = bay.getObjectByName("bay_" + (bIdx + 1) + "_item_mount") || bay;
+    if (mount.userData.svRestY == null) mount.userData.svRestY = mount.position.y;
+    var off = isReducedMotion();
+    pressTasks.push({ node: mount, lift: t.pressLiftM, startMs: null, peaked: false, releaseStartMs: 0,
+      pressMs: off ? 0 : t.pressMs, releaseMs: off ? 0 : t.releaseMs });
+  }
+
+  function selectBay(bIdx) {
+    pressBay(bIdx);
+    var res = focusHotspot("HS_BAY_GRID", bIdx);
+    if (onSlotSelect) {
+      onSlotSelect(Object.assign({ bayIndex: bIdx, slotId: "bay_" + (bIdx + 1) }, currentSlots[bIdx] || {}));
+    }
+    return res;
+  }
+
+  function crestHit(ray) {
+    var t = getHotspotP1("HS_SV_CREST");
+    var logo = getActiveTrayRoot().getObjectByName("svLogoGroup") || getActiveTrayRoot().getObjectByName("HS_SV_CREST");
+    if (!logo || !t) return false;
+    var c = new THREE.Vector3();
+    logo.getWorldPosition(c);
+    return ray.distanceSqToPoint(c) <= t.hitRadiusM * t.hitRadiusM;
+  }
+
+  function selectFromRay(ray) {
+    var lidOpen = currentLidDeg >= LID_SV_LOCK.openDeg - 1;
+    var bayPick = pickBay(bayHitBoxes(getActiveTrayRoot()), ray);
+    if (bayPick && (lidOpen || !crestHit(ray))) {
+      selectBay(bayPick.bayIndex);
+      return true;
+    }
+    if (crestHit(ray)) {
+      focusHotspot("HS_SV_CREST");
+      return true;
+    }
+    return false;
+  }
+
+  function handleKey(key) {
+    var cur = "bay_" + ((activeBayIndex >= 0 ? activeBayIndex : 0) + 1);
+    if (key === "ArrowRight" || key === "ArrowLeft" || key === "ArrowUp" || key === "ArrowDown" || key === "Home" || key === "End") {
+      var nb = activeBayIndex < 0 ? "bay_1" : nextBay(cur, key);
+      return focusHotspot("HS_BAY_GRID", Number(nb.slice(4)) - 1);
+    }
+    if (key === "Enter" || key === " ") {
+      return selectBay(activeBayIndex >= 0 ? activeBayIndex : 0);
+    }
+    if (key === "Escape") {
+      return focusHotspot(null);
+    }
+    return null;
+  }
+
+  var onKeyDown = function (e) {
+    var r = handleKey(e.key);
+    if (r) e.preventDefault();
+  };
+
+  function getHint(hotspotId) {
+    var t = getHotspotP1(hotspotId || activeHotspotId || "HS_BAY_GRID");
+    return t ? { key: t.hintKey, en: t.hintEn } : null;
+  }
+
+  function getBayTouchTargets() {
+    var rect = canvas.getBoundingClientRect();
+    var w = rect.width || canvas.clientWidth || 640;
+    var h = rect.height || canvas.clientHeight || 380;
+    var min = (getHotspotP1("HS_BAY_GRID") || {}).minTouchPx || 44;
+    return bayHitBoxes(getActiveTrayRoot()).map(function (b) {
+      var sz = screenSizePx(b.box, cam, w, h);
+      return { id: b.id, wPx: Math.round(sz.w), hPx: Math.round(sz.h), cx: Math.round(sz.cx), cy: Math.round(sz.cy),
+        pass: sz.w >= min && sz.h >= min };
+    });
+  }
+
   var onWheel = function (e) {
     e.preventDefault();
     camTween = null;
@@ -617,6 +912,8 @@ function createBundleScene(canvas, config, initialPresetName, extras) {
   canvas.addEventListener("pointerup", onPointerUp);
   canvas.addEventListener("pointercancel", onPointerUp);
   canvas.addEventListener("wheel", onWheel, { passive: false });
+  canvas.addEventListener("keydown", onKeyDown);
+  if (!canvas.hasAttribute("tabindex")) canvas.setAttribute("tabindex", "0");
 
   var raf = 0;
   var paused = false;
@@ -659,6 +956,35 @@ function createBundleScene(canvas, config, initialPresetName, extras) {
       }
     }
 
+    for (var q = pressTasks.length - 1; q >= 0; q--) {
+      var pt = pressTasks[q];
+      var rest = pt.node.userData.svRestY || 0;
+      if (pt.pressMs <= 0 && pt.releaseMs <= 0) {
+        pt.node.position.y = rest;
+        pressTasks.splice(q, 1);
+        continue;
+      }
+      if (pt.startMs == null) pt.startMs = nowMs;
+      var el = nowMs - pt.startMs;
+      if (!pt.peaked) {
+        if (el >= pt.pressMs) {
+          pt.peaked = true;
+          pt.releaseStartMs = nowMs;
+          pt.node.position.y = rest + pt.lift;
+        } else {
+          pt.node.position.y = rest + pt.lift * easeOutCubic(el / pt.pressMs);
+        }
+      } else {
+        var rel = nowMs - pt.releaseStartMs;
+        if (rel >= pt.releaseMs) {
+          pt.node.position.y = rest;
+          pressTasks.splice(q, 1);
+        } else {
+          pt.node.position.y = rest + pt.lift * (1 - easeOutCubic(rel / pt.releaseMs));
+        }
+      }
+    }
+
     for (var s = slotTasks.length - 1; s >= 0; s--) {
       var task = slotTasks[s];
       var pRatio = Math.min(1, (nowMs - task.startMs) / task.durationMs);
@@ -682,10 +1008,8 @@ function createBundleScene(canvas, config, initialPresetName, extras) {
             task.swapped = true;
             clearMountChildren(task.mount);
             if (task.emptyLine) task.emptyLine.visible = false;
-            var incoming = buildMProtoItem(task.nextSku, { lod: 0 });
+            var incoming = mountItem(task.mount, task.nextSku, task.bayIndex);
             incoming.position.y = 0.034;
-            incoming.userData.bayIndex = task.bayIndex;
-            task.mount.add(incoming);
             task.newMesh = incoming;
           }
           if (task.newMesh) {
@@ -770,7 +1094,8 @@ function createBundleScene(canvas, config, initialPresetName, extras) {
       };
     },
     getSvCrestMetrics: function () {
-      var logoNode = getActiveTrayRoot().getObjectByName("svLogoGroup") || built.logo;
+      var logoNode = getActiveTrayRoot().getObjectByName("svLogoGroup");
+      if (!logoNode) return null;
       var minX = Infinity, maxX = -Infinity;
       var minY = Infinity, maxY = -Infinity;
       var minZ = Infinity, maxZ = -Infinity;
@@ -833,6 +1158,18 @@ function createBundleScene(canvas, config, initialPresetName, extras) {
       };
     },
     getHotspotScreenCoords: getHotspotScreenCoords,
+    getBayTouchTargets: getBayTouchTargets,
+    getBayLiftM: function (bIdx) {
+      var bay = resolveBayNodes()[bIdx];
+      var mount = bay && (bay.getObjectByName("bay_" + (bIdx + 1) + "_item_mount") || bay);
+      if (!mount) return 0;
+      return Number((mount.position.y - (mount.userData.svRestY != null ? mount.userData.svRestY : mount.position.y)).toFixed(5));
+    },
+    getHint: getHint,
+    handleKey: handleKey,
+    selectBay: selectBay,
+    mountExternalBayObject: mountExternalBayObject,
+    getBayMountReports: function () { return bayMountReports.slice(); },
     setCameraPreset: function (presetName, customEaseMs) {
       startCameraPresetTween(presetName, customEaseMs);
     },
@@ -886,6 +1223,7 @@ function createBundleScene(canvas, config, initialPresetName, extras) {
       canvas.removeEventListener("pointerup", onPointerUp);
       canvas.removeEventListener("pointercancel", onPointerUp);
       canvas.removeEventListener("wheel", onWheel);
+      canvas.removeEventListener("keydown", onKeyDown);
 
       // 3-Part Explicit Dispose (L5@v02 §4.2 S5_COLD_PARK / V-P6):
       // 1) Environment & Textures, 2) Geometries & Materials, 3) WebGLRenderer
@@ -927,6 +1265,8 @@ function webglAvailable() {
 }
 
 export {
+  BAY_ENVELOPE,
+  autoFitExternalSkuToBay,
   createBundleScene,
   createFiveFaceSoftboxEnv,
   isMobileViewport,

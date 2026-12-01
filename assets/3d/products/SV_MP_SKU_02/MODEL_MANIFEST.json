@@ -1,5 +1,5 @@
 {
-  "_说明": "主干模型登记（D3 全量补齐；沙箱暂存版，L4 PASS 后由 ag/ 分支落盘到 assets/3d/products/SV_MP_SKU_02/）",
+  "_说明": "主干模型登记（L5@v03 转正：正式键 sv-model/assets/bundle/ 与 sv-model/product/<商品>/；legacy_key 保留旧 m/bundle/ 键至 CFOPS 缓存切换完成，不断链；仅走自定义域 assets.spacevanta.com）",
   "protocol": "docs/protocols/12_模型资产与全局驱动层协议_v1.0.md §1",
   "models_base": "https://assets.spacevanta.com/",
   "models": [
@@ -8,33 +8,37 @@
       "id": "SV_MP_SKU_02_v01",
       "r_tier": "r3",
       "store": "R2",
-      "key": "m/bundle/products/SV_MP_SKU_02/SV_MP_SKU_02_v01.glb",
+      "key": "sv-model/product/SV_MP_SKU_02/SV_MP_SKU_02_v01.glb",
       "sha256": "899d227e5b4c188fc8aac62141d9585a8eb990fa348eebb1f07b42b4b31e0d12",
       "bytes": 7476,
       "in_repo": true,
-      "status": "IN_MAIN_REGISTERED_BOUNDS_FIXED"
+      "status": "IN_MAIN_REGISTERED_BOUNDS_FIXED",
+      "legacy_key": "m/bundle/products/SV_MP_SKU_02/SV_MP_SKU_02_v01.glb"
     },
     {
       "file": "SV_MP_SKU_02_v01_lod1.glb",
       "id": "SV_MP_SKU_02_v01_lod1",
       "r_tier": "r2",
       "store": "R2",
-      "key": "m/bundle/products/SV_MP_SKU_02/SV_MP_SKU_02_v01_lod1.glb",
+      "key": "sv-model/product/SV_MP_SKU_02/SV_MP_SKU_02_v01_lod1.glb",
       "sha256": "685283e72d61f547c485448711f88dea0b0062169c691fb7ebe78b2fd5593fc6",
       "bytes": 4948,
       "in_repo": true,
-      "status": "IN_MAIN_REGISTERED_BOUNDS_FIXED"
+      "status": "IN_MAIN_REGISTERED_BOUNDS_FIXED",
+      "legacy_key": "m/bundle/products/SV_MP_SKU_02/SV_MP_SKU_02_v01_lod1.glb"
     },
     {
       "file": "SV_MP_SKU_02_v01_lod2.glb",
       "id": "SV_MP_SKU_02_v01_lod2",
       "r_tier": "r1",
       "store": "R2",
-      "key": "m/bundle/products/SV_MP_SKU_02/SV_MP_SKU_02_v01_lod2.glb",
+      "key": "sv-model/product/SV_MP_SKU_02/SV_MP_SKU_02_v01_lod2.glb",
       "sha256": "685283e72d61f547c485448711f88dea0b0062169c691fb7ebe78b2fd5593fc6",
       "bytes": 4948,
       "in_repo": true,
-      "status": "IN_MAIN_REGISTERED_BOUNDS_FIXED"
+      "status": "IN_MAIN_REGISTERED_BOUNDS_FIXED",
+      "legacy_key": "m/bundle/products/SV_MP_SKU_02/SV_MP_SKU_02_v01_lod2.glb"
     }
-  ]
+  ],
+  "l5": "L5@v03"
 }

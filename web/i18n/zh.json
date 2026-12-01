@@ -111,8 +111,10 @@
       "view_tray": "3/4 主舞台视角",
       "bay_grid_title": "六格卡槽检视 (HS_BAY_GRID)",
       "bay_grid_desc": "自动开盖并切换至第 1 至第 6 格卡槽检视机位。",
+      "bay_grid_hint": "点选任意卡槽添加、替换或移除 · 方向键移动，回车选择",
       "sv_crest_title": "顶盖 SV 折纸徽标 (HS_SV_CREST)",
       "sv_crest_desc": "自动合盖并以斜俯角特写展示亮银金属折面与断裂蓝缝。",
+      "sv_crest_hint": "点按 SpaceVanta 徽标查看折纸断裂蓝缝特写",
       "toggle_lid": "开盒 / 合盖",
       "view_full_poster": "查看高清平面图",
       "l4_static_note": "当前启用静态暖纸平面托盘（3D 舞台已关闭或不可用）。"

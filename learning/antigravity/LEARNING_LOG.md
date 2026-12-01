@@ -20,6 +20,7 @@ REVIEW|2026-11-29 06:48|ag/global-footer-L5v01|-|0
 REVIEW|2026-11-29 07:51|ag/home-core-showcase-L5v02|-|0
 REVIEW|2026-11-29 13:14|ag/sv-dna-global-kit-L5v01|fallback,global-kit,portal,sline,sv-dna,trust-strip|0
 REVIEW|2026-11-30 04:01|ag/bundle-L5v02-U1R1|brand-terms,delivery,glb,links,manifest|0
+REVIEW|2026-12-01 00:21|ag/bundle-L5v03-final|bundle,glb,model|0
 <!-- /REVIEWS -->
 
 ## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
@@ -37,6 +38,8 @@ TRY|T0003|2026-11-29 21:46|ag/home-core-showcase-L5v02|PASS|light-alignment,sv-d
 TRY|T0002|2026-11-29 13:20|ag/sv-dna-global-kit-L5v01|PASS|fallback,global-kit,portal,sline,sv-dna,trust-strip|Implement sv-dna-global-kit L5@v01 6 global primitives|Passed Playwright 1440x900 & 375x812 (0 overflow, 44px tap, 2.5s 3-click lock, 5-round Portal Esc focus return, CSS adjacent middot, V-P5 Zero-Reset, 6 kill switches) and STRICT_HEX=1 with rgb() tokens|-
 TRY|T0003|2026-11-29 21:44|ag/sv-dna-global-kit-L5v01|PASS|400px-drawer,ov-1a,sv-dna-global-kit|Align Desktop OV-1A to 400px right slide-out drawer per L5@v01|Playwright 1440x900 verified ovWidth=400, ovHeight=900, ovRight=1440, 375x812 bottom 82vh sheet, g0 90x90 empty, 0 console errors|-
 TRY|T0013|2026-11-30 04:01|ag/bundle-L5v02-U1R1|PASS|brand-terms,delivery,glb,links,manifest|L4 PASS 后合入序列A U1-bundle-R1 资产清单、修复版GLB、LINKS、VERIFY及D1品牌词补丁|30个bounds修复GLB+14份MODEL_MANIFEST+LINKS+VERIFY+5处translate=no全部落盘|-
+TRY|T0014|2026-12-01 00:57|ag/bundle-L5v03-final|PASS|bundle,glb,model,p1,v1|L5@v03 Option B 4-corner mitre closure + Cold P2 RGBA WebP rebake + pure GLB thin shell + P1 merge|Closed 4 outer chamfer corners on tray & lid via shared-vertex 45-deg mitre ring (0 open edges, 12 mats, LOD0 1816 tris); rebaked 6 Cold P2 RGBA WebPs (borderAlphaMax=0, whiteEdge=0%); removed bundle-geometry.js; merged P1 hotspot hitPad/pressLift/keyboard/auto-lid into sv-bundle|-
+TRY|T0015|2026-12-01 02:33|ag/bundle-L5v03-final|PASS|bundle,d1,d3,d5,d9,en-hk,l5v03,sha256|HOLD_FOR_PRE_MERGE_FIX remediation on ag/bundle-L5v03-final|Merged U1 D1 732B Bundle_MOTHER.glb + D3 bayAutoMountAdapter + D5 G-0 read-only event bus + D9 live /bundle/pool & /bundle/offer feed; cleared all en-us/US·$ fallbacks to en-hk/HK·HK$; refreshed real SHA-256 across all asset.json & VERIFY_bundle.md; aligned FINAL.md L4_REF and cleaned drivepack|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）

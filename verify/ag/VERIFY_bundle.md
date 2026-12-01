@@ -171,3 +171,54 @@
 - 默认市场：旧版 `sv-core.js` 回退 `en-us` → `us`；对齐主干 `a5d4643` 后，`web/theme.config.json` 中 `sv_default_market` 为 `"hk"`，需按全站口径确认默认市场是 `us` 还是 `hk`。
 - 品牌词（`design/BRAND_TERMS.json`：SpaceVanta / Space Vanta）：web/ 下渲染文本共 8 处，**7 处缺 `translate="no" class="notranslate"`**。已备补丁 `staged/patches/D1_brand_notranslate.patch`（5 处静态文本，`git apply --check` 通过）。打补丁后剩 2 处是 hero-bridge 的设置默认值，需要 L5 决定（CR R4）。
 - 证据：`D1/d1_brand_market_audit.json`、`D1/d1_brand_audit_after_patch.json`。
+
+
+---
+
+# VERIFY_bundle · L5@v03（VP01 + 选项 B 四角斜接闭合 + U1 D1/D3/D5/D9 全量收口）转正验收报告
+
+- **唯一施工依据**：`design/model-ecosystem/bundle/L5/v03/L5_bundle_v03_施工对齐手稿_OptionB定型版.md` + `design/model-ecosystem/bundle/L5/v03/L5_bundle_v03_手册.md`（`L5@v03`）+ `design/smart-model/SMART_MODEL_REGISTRY.md`（`ACTIVE_G0_L5V03`）
+- **关联审批与复核**：`requests/P1/bundle-child-u1-rerun-v01.request.md`（文件 SHA-256 `89164ff6b5b18bc4722f89f93ff87055a1a2b7b8db762a9f9a79efd615166835` / 正文声明 `038366641a7d442a2e1ff15afb51d976f3c98a572f9f6d78c91efae3219cdbef`）· `requests/P1/bundle-child-u1-rerun-v01.review.md` · `requests/P1/bundle-child-u1-rerun-v01.approval.md`（用户批复采用选项 B）· `design/model-ecosystem/bundle/L4/L4_REVIEW_bundle_VP01_P1_V1_sculpt.md`（`L4_RESULT: PASS`）
+- **施工分支**：`ag/bundle-L5v03-final`（Antigravity，`BundleDriver.version = "L5@v03"`）
+- **三端固定树路径**：`sv-models/生态业务模型/bundle/A/U2/V1/L5@v03/正式交付/`
+- **验证环境声明**：云端 Linux VM 无物理 GPU，WebGL 渲染与集成测试均运行于 Headless Google Chrome + SwiftShader 软件光栅器（`ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)))`），FPS 仅代表软件渲染下限而非物理 GPU 真机指标。
+
+## 1. 选项 B · 外倒角四角 45° 共顶点梯形斜接闭合与资产真实哈希核验（L5@v03 §6.1 / §6.2）
+
+- **D1 显式三锚点母模型转正**：`assets/3d/ecosystem/ag/Bundle_MOTHER/Bundle_MOTHER.glb`（`732 B`，SHA-256 `d891b578c0bb4dabc382aab979114416700fb8646ee41f245709e7cd7caf24c9`），显式导出 `["Bundle_MOTHER", "anchor_A", "anchor_B", "anchor_C"]`（`0 tris / 0 mats / 0 shadows`，`anchorBRotor: false`），`MODEL_MANIFEST.json` 与 `asset.json`（`l5Version: "L5@v03"`）100% 同步。
+- **选项 B 四角闭合与网格流形核验**（`verify/ag/bundle_L5v03/closure_report.json`）：
+  - `Child_Tray.glb`（`lod0`，`126,204 B`，SHA-256 `45549b27840ba35e05fb6cb19ab4f208851a71739543971744b7da43c99dece3`）：`1,816 tris ≤ 1,920`，`materials = 12 ≤ 12`，包含全部 5 组 `extras.sculpt = true` 节点（`sculpt_chamfer45_tray`、`sculpt_chamfer45_lid`、`sculpt_waist_seam_groove`、`sculpt_waist_seam_aura`、`sculpt_sv_fold_ridge_layer`），托盘与盒盖倒角环 `open_or_nonmanifold_edges = 0`，有向体积分别为 `+1639.8036 mm³` 与 `+1633.0935 mm³`（法线朝外、零穿插、零共面 Z-fighting）。
+  - `Child_Tray_lod1.glb` / `Child_Tray_lod2.glb`（各 `119,036 B`，SHA-256 `bf742cddedc0945029c672535c4b8acc13f4d287121b40cc9644bc9fdeb738c8`）：`1,624 tris ≤ 1,640`，`materials = 12 ≤ 12`，`open_or_nonmanifold_edges = 0`（继承 D8 源模型 `lod1 = lod2` 同面数基线，如实记录）。
+- **27 个商品原型 LOD 哈希零偏差**：`assets/3d/products/SV_MP_SKU_01..09/asset.json`（`l5Version: "L5@v03"`）全部 27 个 `.glb` 与 `poster1600.png` 的 `bytes` / `sha256` 已与实际文件、`MODEL_MANIFEST.json` 及 `SHA256SUMS.txt` 逐一核对，100% 零偏差。
+- **多倍率视觉特写对比图**：
+  - `verify/ag/bundle_L5v03/compare_chamfer_waist_closeup_100pct.png`（100%）
+  - `verify/ag/bundle_L5v03/compare_chamfer_waist_closeup_200pct.png`（200%）
+  - `verify/ag/bundle_L5v03/compare_chamfer_waist_closeup_300pct.png`（300%）
+  - `verify/ag/bundle_L5v03/compare_chamfer_corner_lid_200pct.png` & `compare_chamfer_corner_tray_200pct.png`（四角零三角缺口、零闪烁）。
+
+## 2. Cold P2 无白边 RGBA WebP 同源重烘与 S0 零 WebGL 核验（L5@v03 §3.3）
+
+- **离线重烘与落盘**：基于选项 B 四角闭合终版 `Child_Tray.glb`（`45549b27840ba35e05fb6cb19ab4f208851a71739543971744b7da43c99dece3`）在 4000–4200K 同源光棚下按 90° 正交俯视重烘 6 张 `640×480` RGBA WebP，落盘于 `assets/3d/ecosystem/ag/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_01..06.webp` 与 `web/public/bundle-child-cold/cold-p2-01..06.webp`（旧 `.png`/`.svg` 已 `git rm` 清零）。
+- **像素与色差指标**（`verify/ag/bundle_L5v03/cold_p2_and_palette_analysis.json`）：
+  - 6/6 张 `borderAlphaMax = 0`，`edgeWhitePixelRatio = 0.0`（白边 `0.0%`）；
+  - 同源区域 `maxDeltaE = 0.0 ≤ 2.0`，WebP 编码色差 `0.261–0.335 ≤ 0.5`；
+  - 单张体积 `3,422–4,542 B`（远低于建议 `15 KB` 与硬上限 `90 KB`）；
+  - V1 五阶金属 `L*` 步距 `[12.85, 18.82, 19.34, 16.10]` 单调递增、粗糙度 `0.54 → 0.25` 单调递减，`seam-aura` 叠 `gunmetal` 对比度 `11.72:1`（AAA），`metalRampGuard` 2px 内相邻违规像素 `= 0`（`pewter` 距 `#DBD9DA` $\Delta E_{2000} = 8.3 \ge 8.0$），舞台帧暖冷比 `tray_view = 5.20`、`bay_grid = 3.68`（均 `≥ 1.60`）。
+- **S0 零 WebGL 实测**（`verify/ag/bundle_L5v03/s0_cold_p2_check.json`）：`375×812@3x` 与 `1440×900@2x` 下 `canvas = 0`、`getContextCalls = 0`、`glbRequests = 0`、`scrollWidth <= viewport`、6/6 WebP 完整解码、`pass = true`。
+
+## 3. 纯 `.glb` 薄壳驱动、U1（D3/D5/D9）+ P1 全量并入与 R4 市场/品牌词合规（L5@v03 §2.3 / §5 / §6）
+
+- **剥离程序化几何**：已 `git rm web/public/sv-bundle/bundle-geometry.js`（全仓零残留引用）；`BundleDriver.version = "L5@v03"`，`BundleScene3D.js` 运行时 `geoSource = "pure_glb_thin_shell"`，缺失或超时（`>3000ms`）直退 `L1_VP5` 本地海报。
+- **D3 `bayAutoMountAdapter` 并入**：`web/public/sv-bundle/bayAutoMountAdapter.js` 接入 `BundleScene3D.js` 与 `BundleDriver.js`，按 `80×86×28.5mm`（`safetyMargin = 2.0mm`）自动居中 X/Z、贴底 `bbox.min.y === 0.0000m`、超尺寸单品等比缩放（实测 6 格 `finalMinYMm === 0`、`fitsEnvelope === true`）。
+- **D5 `AGENT_SLOT_BUNDLE_G0` 只读事件总线并入**：`BundleDriver.js` 与 `bundle-mother.js` 完整接入 `sv:bundle:focus_bay` / `sv:bundle:focus_sv` / `sv:bundle:toggle_lid` → `sv:bundle:state_snapshot`（含闭盖 `0°`/`12°` 自动先开 `72°` 防穿模、`llmCallsCount === 0`、100% 拦截 `price`/`currency`/`inventory`/`prompt`/`llm` 等商业与注入键、`?sv_agent=off` 下槽位 `display: none` / `height: 0` 且事件静默忽略）。
+- **D9 `SpaceVanta.api.get('bundle', ...)` 实时拉取并入**：`BundleDriver.js`、`bundle-mother.js`、`bundle-child-hot.js` 接入只读 `/bundle/pool?count=6` 与 `/bundle/offer?count=6`（及 `/bundle/featured`、`/bundle/set`），兼容从 `[data-sv-dna]` 回读 `data-endpoint-bundle` / `data-models-base`，实时驱动 `bay_1..bay_6` 3D 挂载与档位条（`safeJoin` 零 `undefined`、零 `· ·`），`>3000ms` 硬超时 / `5xx` / 畸形 / CORS 静默回退 `V-P5`；`links/LINKS.md` 同步更新并通过 `scripts/links_check.py`。
+- **P1 热点精修实测**（`verify/ag/bundle_L5v03/p1_prod_integration.json`）：保持冻结热点组 `["HS_BAY_GRID", "HS_SV_CREST"]`（零新增热点、零裸 hex）；双端 `bay_1..bay_6` 触控 `≥ 44px`、点按 `[0,1,2,3,4,5]`、按压峰值 `+0.0012 m` 归零、`prefers-reduced-motion: reduce` 下 `0ms` 直切、3×2 键盘环绕与闭盖/开盖防穿模联动全通。
+- **R4 默认市场 `en-hk` / `HK · HK$` 与品牌词合规**：`BundleDriver.js`（全部兜底）、`bundle-mother.js`、`bundle-child-cold.js`、`bundle-child-hot.js`、`sv-promote-portal.js`、`global-header.js` 默认市场统一锁定 `'en-hk'` / `'hk'`，`global-header.html` 抽屉底栏与降级卡片同步修正为 `HK · HK$`（清零 `'en-us'` / `'US · $'` 默认残留与模板 `| default:` 过滤器）；品牌词包裹 `translate="no" class="notranslate"`；`checkout*` 与 `protected-data.json` 零触碰。
+
+## 4. 三层技术闸（Gate A / B / C）全量实测结果
+
+| 技术闸 | 检验工具与范围 | 结果 | 证据文件 |
+|---|---|---|---|
+| **Gate A** | `python3 scripts/model_gate.py check`（含 732B `Bundle_MOTHER.glb`、闭合版 `Child_Tray` lod0..2、27 个 SKU `.glb` 与 `MODEL_MANIFEST.json`） | **PASS（EXIT=0）** | CI / 本地门禁输出 |
+| **Gate B** | `gltf-validator 2.0.0-dev.3.10`（`assets/3d/` 全量 `31` 个 `.glb`） | **PASS（31 files, 0 Errors, 0 Warnings）** | `verify/ag/bundle_L5v03/gate_b_gltf_validator.json` |
+| **Gate C** | `three.js GLTFLoader r187` + `R3F 8.18 / drei useGLTF` 双引擎（`31/31` 模型加载 + `404` / `corrupt` / `503` / `>3s` 4 类异常回退海报） | **PASS（双引擎 31/31 + 4/4 海报降级，0 PageErrors）** | `verify/ag/bundle_L5v03/gate_c_dual_engine.json` |

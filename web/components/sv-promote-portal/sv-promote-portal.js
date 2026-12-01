@@ -233,7 +233,19 @@
         titleEl.textContent = opts.poolName + ' · 3D Preview';
       }
       if (motherLinkEl) {
-        motherLinkEl.href = opts.motherUrl || '/en-us/pages/bundles';
+        var defaultBundlePath = (function () {
+          if (global.SpaceVanta && global.SpaceVanta.market) {
+            if (global.SpaceVanta.market.buildPath) return global.SpaceVanta.market.buildPath('pages/bundles');
+            if (global.SpaceVanta.market.get) {
+              var mk = global.SpaceVanta.market.get();
+              var s = (mk && mk.slug) ? String(mk.slug).toLowerCase() : ((mk && mk.key) ? ('en-' + String(mk.key).toLowerCase()) : 'en-hk');
+              return '/' + s + '/pages/bundles';
+            }
+          }
+          var m = (global.location && global.location.pathname || '').match(/^\/(en-(?:us|gb|au|ca|sg|hk))(?=\/|$)/i);
+          return '/' + (m ? m[1].toLowerCase() : 'en-hk') + '/pages/bundles';
+        })();
+        motherLinkEl.href = opts.motherUrl || defaultBundlePath;
       }
 
       host.removeAttribute('hidden');
@@ -313,7 +325,7 @@
         if (driver && driver.emitEvent) {
           driver.emitEvent('sv_bundle_promote_live', {
             poolId: opts.poolId || '',
-            geoSource: mountRes.geoSource || 'procedural',
+            geoSource: mountRes.geoSource || 'pure_glb_thin_shell',
             transitionMs: s2Ms
           });
         }

@@ -1,15 +1,15 @@
-{{!-- SpaceVanta Bundle Mother Section (L5@v02 · sv_flow_bundle_v01 · r2)
+{{!-- SpaceVanta Bundle Mother Section (L5@v03 · sv_flow_bundle_v01 · r2)
      Strict D-09 Narrative Order: Trust -> Motivate -> Remember
      Pure Shopline OS 3.0 Sline double-quote syntax · Zero Liquid default filters · Zero bare hex · Zero hardcoded prices
 --}}
 {{#var sv_driver_url = "sv-bundle/BundleDriver.js" | asset_url() /}}
 {{#var sv_poster_url = "bundle-mother/poster-tray-1600.png" | asset_url() /}}
-{{#var sv_cold_01_url = "bundle-child-cold/cold-p2-01.png" | asset_url() /}}
-{{#var sv_cold_02_url = "bundle-child-cold/cold-p2-02.png" | asset_url() /}}
-{{#var sv_cold_03_url = "bundle-child-cold/cold-p2-03.png" | asset_url() /}}
-{{#var sv_cold_04_url = "bundle-child-cold/cold-p2-04.png" | asset_url() /}}
-{{#var sv_cold_05_url = "bundle-child-cold/cold-p2-05.png" | asset_url() /}}
-{{#var sv_cold_06_url = "bundle-child-cold/cold-p2-06.png" | asset_url() /}}
+{{#var sv_cold_01_url = "bundle-child-cold/cold-p2-01.webp" | asset_url() /}}
+{{#var sv_cold_02_url = "bundle-child-cold/cold-p2-02.webp" | asset_url() /}}
+{{#var sv_cold_03_url = "bundle-child-cold/cold-p2-03.webp" | asset_url() /}}
+{{#var sv_cold_04_url = "bundle-child-cold/cold-p2-04.webp" | asset_url() /}}
+{{#var sv_cold_05_url = "bundle-child-cold/cold-p2-05.webp" | asset_url() /}}
+{{#var sv_cold_06_url = "bundle-child-cold/cold-p2-06.webp" | asset_url() /}}
 
 <section
   id="sv-bundle-mother-page"
@@ -55,7 +55,7 @@
   </div>
 
   <header class="sv-bm-header">
-    <p class="sv-bm-eyebrow" data-i18n="bundle.mother.eyebrow"><span translate="no" class="notranslate">SpaceVanta</span> Modular Bundle</p>
+    <p class="sv-bm-eyebrow" data-i18n="bundle.mother.eyebrow"><span translate="no" class="notranslate">SpaceVanta</span> Modular <span translate="no" class="notranslate">Bundle</span></p>
     <h1 class="sv-bm-title" data-sv-pool-heading data-i18n="bundle.mother.title">
       {{#if section.settings.heading_override}}{{ section.settings.heading_override }}{{else}}Precision 6-Bay Curated Tray{{/if}}
     </h1>
@@ -175,7 +175,7 @@
       {{!-- L5 JS-Disabled Fallback (<noscript>): Bare HTML Curated List + True <a> Links --}}
       <noscript>
         <div class="sv-bm-noscript">
-          <h2><span translate="no" class="notranslate">SpaceVanta</span> 6-Bay Curated Bundle</h2>
+          <h2><span translate="no" class="notranslate">SpaceVanta</span> 6-Bay Curated <span translate="no" class="notranslate">Bundle</span></h2>
           <ul>
             <li>Bay 1 — Cotton White Chocolate Coffret</li>
             <li>Bay 2 — Matte Matcha Nut Crisps Pouch</li>
@@ -186,7 +186,7 @@
           </ul>
           <p>
             <a class="svd-btn" href="/cart">View Shopping Bag</a>
-            <a class="svd-btn svd-btn--ghost" href="/pages/mechanism-bundles-statement">Bundle Rules Statement</a>
+            <a class="svd-btn svd-btn--ghost" href="/pages/mechanism-bundles-statement"><span translate="no" class="notranslate">Bundle</span> Rules Statement</a>
           </p>
         </div>
       </noscript>
@@ -214,7 +214,7 @@
           <div class="sv-bm-bay-card__info">
             <span class="sv-bm-bay-card__num">Bay 1</span>
             <strong class="sv-bm-bay-card__name" data-sv-bay-title>Cotton White Chocolate Coffret</strong>
-            <span class="sv-bm-bay-card__badge" data-sv-bay-badge hidden>MTO</span>
+            <span class="sv-bm-bay-card__badge" data-sv-bay-badge hidden><span translate="no" class="notranslate">MTO</span></span>
           </div>
           <div class="sv-bm-bay-card__actions">
             <button type="button" class="sv-bm-slot-btn" data-action="slot-swap" data-bay-index="0" aria-label="Swap Bay 1 item">⇄ Swap</button>
@@ -226,7 +226,7 @@
           <div class="sv-bm-bay-card__info">
             <span class="sv-bm-bay-card__num">Bay 2</span>
             <strong class="sv-bm-bay-card__name" data-sv-bay-title>Matte Matcha Nut Crisps Pouch</strong>
-            <span class="sv-bm-bay-card__badge" data-sv-bay-badge hidden>MTO</span>
+            <span class="sv-bm-bay-card__badge" data-sv-bay-badge hidden><span translate="no" class="notranslate">MTO</span></span>
           </div>
           <div class="sv-bm-bay-card__actions">
             <button type="button" class="sv-bm-slot-btn" data-action="slot-swap" data-bay-index="1" aria-label="Swap Bay 2 item">⇄ Swap</button>
@@ -238,7 +238,7 @@
           <div class="sv-bm-bay-card__info">
             <span class="sv-bm-bay-card__num">Bay 3</span>
             <strong class="sv-bm-bay-card__name" data-sv-bay-title>Roasted Cocoa Gift Tin</strong>
-            <span class="sv-bm-bay-card__badge" data-sv-bay-badge hidden>MTO</span>
+            <span class="sv-bm-bay-card__badge" data-sv-bay-badge hidden><span translate="no" class="notranslate">MTO</span></span>
           </div>
           <div class="sv-bm-bay-card__actions">
             <button type="button" class="sv-bm-slot-btn" data-action="slot-swap" data-bay-index="2" aria-label="Swap Bay 3 item">⇄ Swap</button>
@@ -250,7 +250,7 @@
           <div class="sv-bm-bay-card__info">
             <span class="sv-bm-bay-card__num">Bay 4</span>
             <strong class="sv-bm-bay-card__name" data-sv-bay-title>Warm Cream Ceramic Cup</strong>
-            <span class="sv-bm-bay-card__badge" data-sv-bay-badge hidden>MTO</span>
+            <span class="sv-bm-bay-card__badge" data-sv-bay-badge hidden><span translate="no" class="notranslate">MTO</span></span>
           </div>
           <div class="sv-bm-bay-card__actions">
             <button type="button" class="sv-bm-slot-btn" data-action="slot-swap" data-bay-index="3" aria-label="Swap Bay 4 item">⇄ Swap</button>
@@ -262,7 +262,7 @@
           <div class="sv-bm-bay-card__info">
             <span class="sv-bm-bay-card__num">Bay 5</span>
             <strong class="sv-bm-bay-card__name" data-sv-bay-title>Oat Linen Tea Caddy</strong>
-            <span class="sv-bm-bay-card__badge" data-sv-bay-badge hidden>MTO</span>
+            <span class="sv-bm-bay-card__badge" data-sv-bay-badge hidden><span translate="no" class="notranslate">MTO</span></span>
           </div>
           <div class="sv-bm-bay-card__actions">
             <button type="button" class="sv-bm-slot-btn" data-action="slot-swap" data-bay-index="4" aria-label="Swap Bay 5 item">⇄ Swap</button>
@@ -274,7 +274,7 @@
           <div class="sv-bm-bay-card__info">
             <span class="sv-bm-bay-card__num">Bay 6</span>
             <strong class="sv-bm-bay-card__name" data-sv-bay-title>Toasted Hazelnut Praline Box</strong>
-            <span class="sv-bm-bay-card__badge" data-sv-bay-badge hidden>MTO</span>
+            <span class="sv-bm-bay-card__badge" data-sv-bay-badge hidden><span translate="no" class="notranslate">MTO</span></span>
           </div>
           <div class="sv-bm-bay-card__actions">
             <button type="button" class="sv-bm-slot-btn" data-action="slot-swap" data-bay-index="5" aria-label="Swap Bay 6 item">⇄ Swap</button>
@@ -386,7 +386,7 @@
   >
     <div class="sv-bm-crosspool__head">
       <div>
-        <h2 id="sv-bm-crosspool-heading" class="sv-bm-crosspool__title" data-i18n="bundle.mother.cross_pool_heading">Cross-Bundle Pool Picks</h2>
+        <h2 id="sv-bm-crosspool-heading" class="sv-bm-crosspool__title" data-i18n="bundle.mother.cross_pool_heading">Cross-<span translate="no" class="notranslate">Bundle</span> Pool Picks</h2>
         <p class="sv-bm-crosspool__sub" data-i18n="bundle.mother.cross_pool_sub">Planar reference cards — zero active 3D overhead until promoted.</p>
       </div>
       <div class="svd-chip" data-sv-cross-badge hidden>
@@ -401,7 +401,7 @@
           <img src="{{ sv_cold_01_url }}" width="160" height="120" alt="Bespoke Porcelain Tasting Vessel planar view" loading="lazy" decoding="async">
         </div>
         <div class="sv-bm-cold-card__body">
-          <h3 class="sv-bm-cold-card__name">Bespoke Porcelain Vessel (MTO)</h3>
+          <h3 class="sv-bm-cold-card__name">Bespoke Porcelain Vessel (<span translate="no" class="notranslate">MTO</span>)</h3>
           <button type="button" class="sv-bm-cold-card__btn" data-action="cross-add" data-sku-id="SV_MP_SKU_07_v01" data-title="Bespoke Porcelain Vessel" data-mto="true">+ Add to Tray</button>
         </div>
       </article>
@@ -419,7 +419,7 @@
           <img src="{{ sv_cold_03_url }}" width="160" height="120" alt="Champagne Brass Scoop and Clip planar view" loading="lazy" decoding="async">
         </div>
         <div class="sv-bm-cold-card__body">
-          <h3 class="sv-bm-cold-card__name">Brass Scoop &amp; Clip (MTO)</h3>
+          <h3 class="sv-bm-cold-card__name">Brass Scoop &amp; Clip (<span translate="no" class="notranslate">MTO</span>)</h3>
           <button type="button" class="sv-bm-cold-card__btn" data-action="cross-add" data-sku-id="SV_MP_SKU_09_v01" data-title="Brass Scoop & Clip" data-mto="true">+ Add to Tray</button>
         </div>
       </article>
@@ -455,7 +455,7 @@
 
   {{!-- D-09 Remember Closing: BundleVitalInfoSeo (Desktop 3-Section H2/H3 SEO; Mobile 375px Scheme D1 Target Button + JSON-LD) --}}
   <section class="sv-bm-vital" data-sv-slot="bundle-vital-info-seo" aria-labelledby="sv-bm-vital-heading">
-    <h2 id="sv-bm-vital-heading" class="sv-bm-vital__heading" data-i18n="bundle.mother.vital_heading">Tray Architecture &amp; Bundle Mechanism</h2>
+    <h2 id="sv-bm-vital-heading" class="sv-bm-vital__heading" data-i18n="bundle.mother.vital_heading">Tray Architecture &amp; <span translate="no" class="notranslate">Bundle</span> Mechanism</h2>
 
     <div class="sv-bm-vital__desktop-seo">
       <article class="sv-bm-vital__col">
@@ -471,7 +471,7 @@
         </p>
       </article>
       <article class="sv-bm-vital__col">
-        <h3 class="sv-bm-vital__sub" data-i18n="bundle.mother.vital_sec3_title">Single-Parcel Space Express &amp; MTO Coordination</h3>
+        <h3 class="sv-bm-vital__sub" data-i18n="bundle.mother.vital_sec3_title">Single-Parcel Space Express &amp; <span translate="no" class="notranslate">MTO</span> Coordination</h3>
         <p class="sv-bm-vital__body" data-i18n="bundle.mother.vital_sec3_body">
           Standard pieces ship together; mixed Made-to-Order selections offer clear dispatch options in your shopping bag.
         </p>
@@ -485,7 +485,7 @@
         href="/pages/mechanism-bundles-statement"
         data-sv-statement-link
         data-i18n="bundle.mother.statement_cta"
-      >Read Full Bundle Mechanism Statement</a>
+      >Read Full <span translate="no" class="notranslate">Bundle</span> Mechanism Statement</a>
     </div>
   </section>
 

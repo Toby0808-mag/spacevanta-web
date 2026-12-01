@@ -30,10 +30,12 @@
 
   function detectMarketSlug() {
     if (global.SpaceVanta && global.SpaceVanta.market && global.SpaceVanta.market.get) {
-      return global.SpaceVanta.market.get().slug;
+      var mk = global.SpaceVanta.market.get();
+      if (mk && mk.slug) return String(mk.slug).toLowerCase();
+      if (mk && mk.key) return 'en-' + String(mk.key).toLowerCase();
     }
     var m = (global.location && global.location.pathname || '').match(/^\/(en-(?:us|gb|au|ca|sg|hk))(?=\/|$)/i);
-    return m ? m[1].toLowerCase() : 'en-us';
+    return m ? m[1].toLowerCase() : 'en-hk';
   }
 
   function buildMarketRoute(subPath) {
@@ -393,7 +395,7 @@
       }
     }
 
-    // Mount 3D Stage (L0 GLB primary -> L1 homologous procedural / V-P5 poster -> L4 ?sv_3d=off static SVG)
+    // Mount 3D Stage (L0 pure .glb thin shell -> L1 V-P5 local poster <=3000ms -> L4 ?sv_3d=off static SVG)
     var initialLidDeg = state.flow === 'master_intro_peek' ? 12 : 72;
     var mountRes = await driver.mountStage(canvasEl, {
       role: 'mother',
@@ -409,6 +411,10 @@
       }
     });
 
+    if (driver.syncAgentSlotG0Dom) {
+      driver.syncAgentSlotG0Dom();
+    }
+
     if (!mountRes.ok) {
       if (canvasEl) canvasEl.hidden = true;
       if (hotspotsLayer) hotspotsLayer.hidden = true;
@@ -416,6 +422,16 @@
         vp5El.removeAttribute('hidden');
       } else if (l4StaticEl) {
         l4StaticEl.removeAttribute('hidden');
+      }
+      // Keep D5 G-0 deterministic read-only bus active even when WebGL stage is degraded
+      if (driver.attachSmartModelG0Bridge) {
+        driver.attachSmartModelG0Bridge(global, null, {
+          initialLidDeg: initialLidDeg,
+          onBayFocus: function (bIdx) {
+            state.activeBayIndex = bIdx;
+            renderState();
+          }
+        });
       }
     } else if (state.flow === 'master_intro_peek') {
       peekTimer = setTimeout(function () {
@@ -426,6 +442,64 @@
     }
 
     renderState();
+
+    // L5@v03 D9: Live bundle Worker read-only feed (/bundle/pool?count=6 & /bundle/offer?count=6, <=3000ms V-P5 fallback)
+    if (driver.hasConfiguredBundleWorker && driver.hasConfiguredBundleWorker() && driver.fetchLiveBundleFeed) {
+      driver.fetchLiveBundleFeed({
+        canvas: canvasEl,
+        setIndex: Number(urlParams.get('setIndex') || 0) || 0,
+        collection: urlParams.get('collection') || ''
+      }).then(function (feedRes) {
+        if (!feedRes) return;
+        if (feedRes.state === 'degraded_vp5') {
+          driver.unmountStage(canvasEl, 'worker_feed_' + (feedRes.reason || 'degraded'));
+          if (canvasEl) canvasEl.hidden = true;
+          if (hotspotsLayer) hotspotsLayer.hidden = true;
+          if (vp5El) vp5El.removeAttribute('hidden');
+          renderState();
+          return;
+        }
+        if (feedRes.plan && Array.isArray(feedRes.plan.bays)) {
+          var liveCurated = feedRes.plan.bays.map(function (b, idx) {
+            if (!b || b.empty) return null;
+            var mappedSku = b.mProtoId || ('SV_MP_SKU_0' + ((idx % 6) + 1) + '_v01');
+            return {
+              slotId: 'bay_' + (idx + 1),
+              skuId: mappedSku,
+              variantId: b.variantId || '',
+              title: b.title || mappedSku,
+              qty: 1,
+              isMto: Boolean(b.isMto),
+              fromCrossPool: false,
+              productUrl: b.url || buildMarketRoute('products/' + mappedSku.toLowerCase())
+            };
+          });
+          liveCurated.forEach(function (lc, idx) {
+            if (lc && SWAP_ROTATION_POOL[idx]) {
+              SWAP_ROTATION_POOL[idx] = { skuId: lc.skuId, title: lc.title, isMto: lc.isMto, variantId: lc.variantId, productUrl: lc.productUrl };
+            }
+          });
+          state = driver.dispatch(state, {
+            type: 'HYDRATE_POOL',
+            poolId: feedRes.plan.poolId || state.poolId,
+            poolName: feedRes.plan.poolName || state.poolName,
+            curated: liveCurated,
+            restoredSlots: state.mode === 'aux' ? state.slots : null,
+            crossLimit: state.crossLimit,
+            seasonPoolEmpty: state.seasonPoolEmpty,
+            f2SwitchOff: state.f2SwitchOff
+          });
+          if (feedRes.tiers) {
+            state = driver.dispatch(state, {
+              type: 'SET_QUOTE',
+              quote: state.quote,
+              tiers: feedRes.tiers
+            });
+          }
+          renderState();
+        }
+      }).catch(function () {});
+    }
 
     // Hydrate from Worker / SpaceVanta Data Bus (3000ms fast-fail silent degradation)
     function applyDataPayload(payload) {
