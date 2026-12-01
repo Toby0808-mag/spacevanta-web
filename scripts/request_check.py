@@ -5,7 +5,8 @@
   <id>.request.md   申请（Antigravity 写；只能新增，提交后不得改）
   <id>.review.md    Gemini 复核（design 分支写）
   <id>.approval.md  用户批准（gov 分支写；含 APPROVED_BY: user）
-类型：V1 V2 P1 P2 POSS BACKEND CFOPS
+类型：V1 V2 P1 P2 POSS BACKEND CFOPS PROJECT
+  PROJECT（立项，配额纪律 15）：PROJECT、GOAL、CLASS(STYLE|INTERACT|VARIANT|PRECISION|NEW)、ASSET(Bundle|MTO|B-*|F-*)、BREAKDOWN 各步之和=QUOTA_PCT、QUOTA_PCT、QUOTA_TOKENS、QUOTA_USD、STEPS、OVER_STANDARD、BREAKDOWN、STOP；无需 Gemini 复核，用户批准即可；完工回写 <id>.actual.md（ACTUAL_PCT、ACTUAL_TOKENS、ESTIMATED_PCT，批准后才可回写）
 必填字段（缺一不予提交）：
   V1/V2/P1/P2：BASE_ASSET（已落地资产 id）、HYPOTHESIS、BENEFIT、CAP（token 上限）、WHY_WORTH
   POSS：BENEFITS（利益）、RISKS（风险）、DIRECTION（探索方向）、APPROACH（思路）、STATEMENT（声明：不改变 L5、不作为变体偷跑）
@@ -22,7 +23,11 @@ REQ = {
     'POSS': ['BENEFITS', 'RISKS', 'DIRECTION', 'APPROACH', 'STATEMENT'],
     'BACKEND': ['KIND', 'TARGET', 'REASON', 'BENEFITS', 'RISKS', 'ROLLBACK'],
     'CFOPS': ['TARGET', 'OPERATIONS', 'WHY', 'RISKS', 'ROLLBACK'],
+    'PROJECT': ['PROJECT', 'GOAL', 'CLASS', 'ASSET', 'QUOTA_PCT', 'QUOTA_TOKENS', 'QUOTA_USD', 'STEPS', 'OVER_STANDARD', 'BREAKDOWN', 'STOP'],
 }
+STD_CAP = {'STYLE': (0.3, 5), 'INTERACT': (1.5, 15), 'VARIANT': (0.8, 10), 'PRECISION': (2.0, 20)}   # 15 §6：(封顶%, 步数)
+ASSET_OK = re.compile(r'^(Bundle|MTO|B-(r1|r2|r3|V1|V2|P1|P2)|F-(softfx|V1|V2|P1|P2))$')
+ACTUAL_REQ = ['ACTUAL_PCT', 'ACTUAL_TOKENS', 'ESTIMATED_PCT']
 COMMON = ['DRIVE_SYNCED', 'SHA256']
 
 
@@ -62,6 +67,38 @@ def check_request(path, typ, text):
         s = F.get('STATEMENT', '')
         if not ('不改变' in s and 'L5' in s and ('变体' in s)):
             err.append('%s 的 STATEMENT 必须声明：提交不改变 L5；不会作为变体偷跑' % path)
+    if typ == 'PROJECT':
+        cls = F.get('CLASS', '')
+        if not ASSET_OK.match(F.get('ASSET', '')):
+            err.append('%s 的 ASSET 不合法（Bundle|MTO|B-r1..r3|B-V1/V2/P1/P2|F-softfx|F-V1/V2/P1/P2；S 智能模型挂起不可立项）' % path)
+        try:
+            bd = [float(x) for x in re.findall(r'≈\s*([0-9.]+)\s*%', F.get('BREAKDOWN', ''))]
+            q = float(F.get('QUOTA_PCT', '').rstrip('%'))
+            if not bd:
+                err.append('%s 的 BREAKDOWN 每步须写 ≈a%%' % path)
+            elif abs(sum(bd) - q) > 0.05:
+                err.append('%s 的 BREAKDOWN 各步之和 %.2f%% 与 QUOTA_PCT %.2f%% 不符（误差应 ≤0.05）' % (path, sum(bd), q))
+        except ValueError:
+            pass
+        if cls not in STD_CAP and cls != 'NEW':
+            err.append('%s 的 CLASS 必须是 STYLE / INTERACT / VARIANT / PRECISION / NEW' % path)
+        try:
+            pct, steps = float(F.get('QUOTA_PCT', '').rstrip('%')), int(F.get('STEPS', ''))
+        except ValueError:
+            err.append('%s 的 QUOTA_PCT / STEPS 必须是数字' % path)
+        else:
+            over = F.get('OVER_STANDARD', '').startswith('是')
+            if F.get('OVER_STANDARD', '')[:1] not in ('是', '否'):
+                err.append('%s 的 OVER_STANDARD 必须写 否 或 是（+N%%）' % path)
+            elif cls in STD_CAP:
+                cap, mx = STD_CAP[cls]
+                exceeds = pct > cap or steps > mx
+                if not over and exceeds:
+                    err.append('%s 标了"否"，但 %s%% / %s 步超过 %s 封顶（%s%% / %s 步）' % (path, pct, steps, cls, cap, mx))
+                if over and not exceeds:
+                    err.append('%s 标了"是"，但未超过 %s 封顶（%s%% / %s 步），无需立项' % (path, cls, cap, mx))
+            elif cls == 'NEW' and over:
+                pass
     if typ == 'BACKEND' and F.get('KIND') not in ('MECHANISM', 'ABOLISH_WORKER', 'NEW_WORKER'):
         err.append('%s 的 KIND 必须是 MECHANISM / ABOLISH_WORKER / NEW_WORKER' % path)
     return err
@@ -73,7 +110,7 @@ def main(base, head, branch):
     changed = [l.split('\t') for l in git('diff', '--name-status', '-M', '%s...%s' % (base, head)).splitlines() if l]
     for c in changed:
         st, f = c[0][0], c[-1]
-        m = re.match(r'^requests/(V1|V2|P1|P2|POSS|BACKEND|CFOPS)/([^/]+)\.(request|review|approval)\.md$', f)
+        m = re.match(r'^requests/(V1|V2|P1|P2|POSS|BACKEND|CFOPS|PROJECT)/([^/]+)\.(request|review|approval|actual)\.md$', f)
         if f.startswith('requests/') and f.endswith('/README.md'):
             continue
         if f.startswith('requests/') and not m:
@@ -89,6 +126,18 @@ def main(base, head, branch):
                 err.append('%s：申请提交后不得修改或删除（只能新增）' % f)
             else:
                 err += check_request(f, typ, git('show', '%s:%s' % (head, f), ok=True))
+        elif kind == 'actual':
+            if typ != 'PROJECT':
+                err.append('%s：只有 PROJECT 有 .actual.md' % f)
+            elif role not in ('ag', 'cu', 'ag-u', 'cu-u'):
+                err.append('%s：完工回写只能由施工方写' % f)
+            else:
+                if not git('show', '%s:requests/PROJECT/%s.approval.md' % (base, rid), ok=True):
+                    err.append('%s：立项未获批准（base 中缺 requests/PROJECT/%s.approval.md），不得回写/开跑' % (f, rid))
+                a = fields(git('show', '%s:%s' % (head, f), ok=True))
+                for k in ACTUAL_REQ:
+                    if not a.get(k):
+                        err.append('%s 缺少 %s' % (f, k))
         elif kind == 'review' and role != 'design':
             err.append('%s：复核只能由 Gemini（design 分支）写' % f)
         elif kind == 'approval':
@@ -96,7 +145,7 @@ def main(base, head, branch):
                 err.append('%s：批准只能由用户（gov 分支）写' % f)
             elif 'APPROVED_BY: user' not in git('show', '%s:%s' % (head, f), ok=True):
                 err.append('%s：批准文件缺少 APPROVED_BY: user' % f)
-            if typ != 'CFOPS' and not git('show', '%s:requests/%s/%s.review.md' % (head, typ, rid), ok=True):
+            if typ not in ('CFOPS', 'PROJECT') and not git('show', '%s:requests/%s/%s.review.md' % (head, typ, rid), ok=True):
                 err.append('%s：没有 Gemini 复核（%s.review.md）不得批准' % (f, rid))
     # 跑之前必须有批准：V/P 的沙箱运行
     for c in changed:

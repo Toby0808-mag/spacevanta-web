@@ -1,17 +1,24 @@
 # 增量包清单（只含本次改动；未改动的文件不在包内）
 
 BASE: gov/v36
-HEAD: gov/v37d
+HEAD: gov/v38b
 
-新增 2 / 替换 7 / 删除 1
+新增 7 / 替换 9 / 删除 1
 
 删除|docs/protocols/11_交付协议_三端_v1.0.md|（请在仓库中删除此文件）
 新增|docs/protocols/11_交付协议_三端_v2.0.md|sha256=02cf8c9f1139bada5907c360493294218f403caaa68b0449e698fcb9c30c08b3
+新增|docs/protocols/15_配额纪律协议_v5.0.md|sha256=097733a5c9f40cd626b0e35b464c990c30b792466635a803336758b23bc5e1a1
+新增|docs/protocols/16_上下文接力协议_v1.0.md|sha256=6aa62728a2e359e46d6638202345eee1e0b5c740b2ded61bcf562b7b1b35db8d
+新增|quota/LEDGER.md|sha256=7138b2f6227ce68b621769bba127e47881e4458f05118ace201cd1103661004a
+新增|requests/PROJECT/README.md|sha256=430c811c119a7b864e4210fb85f6fa51b8c18e391e4bb34785d3f77c35de5f5b
 新增|scripts/gemini_unpack.py|sha256=57f3a403cfa8efe653c18425529372beddf1d18a4f6ab4d04537d66a116e0261
-替换|.agent/rules/ownership.md|sha256=5a9524b1b4eb0c91bc1916c5cc41091736a84e6d0c4b0e7ac5a12fb177428c19
-替换|docs/protocols/00_总协议_v3.0.md|sha256=4b3566edb560f8b366897344ee9c2a38eca199a38d179f9a16898ce82656d464
+新增|scripts/quota_estimate.py|sha256=9f1d59c6aef3efd3ae03edf40d0c1000f80855ef90f3028f18a2994a84bdde56
+替换|.agent/rules/ownership.md|sha256=3362e0a8c5c3829408649971fa624941f783c83584502aed74edaa2162b6e632
+替换|.cursor/rules/learning-and-delivery.mdc|sha256=dc2ead736fc477521ff46cf3cd312c4170a7dd2cd3c2a62b68d9dca2979358c6
+替换|docs/protocols/00_总协议_v3.0.md|sha256=cfaf0f292b6d6b4e4f9de796775447e631723ca64c3d97522d327665f5c4b533
 替换|docs/protocols/01_Gemini设计协议_v3.0.md|sha256=0d69f0b7ae3d13fabd98f7100de75f4f7cb67d2a22d95c5c16b39f0397da9844
 替换|docs/protocols/04_Antigravity工程施工协议_v3.0.md|sha256=033b2d9e00c43bf21d54fdf9372b9b632645fd57aafbba8a8e0a48ab46a8df77
 替换|docs/protocols/05_Cursor辅助接管协议_v3.0.md|sha256=cbc0e90ca389750872ebbc1da61f6a7a0f7fe625719578a36a4d7ef8d08ed514
 替换|docs/protocols/09_施工记录协议_v2.0.md|sha256=0578a99d985b2215b663ab9f05251de731ee436464ff80d99374e417bb7122a5
 替换|scripts/delivery_final.py|sha256=e87993ad0f76d8583076fc0299436c3b2a5ecfe5b054f512016d5b8124a07521
+替换|scripts/request_check.py|sha256=716f3a180de9bb4bfa9f09469f8806f6c570d069ac3fb15d21441c59fdf631e5
