@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "sv-scene-routine-hub": {
+      "type": "sv-scene-routine",
+      "settings": {
+        "page_mode": "hub",
+        "scene_id": "coffee-corner-30cm",
+        "fusion_variant": "half_open_cold",
+        "heading": "Curated Scene Routines",
+        "subtitle": "Select a calibrated desk or pantry routine, then fine-tune any bay in place or expand into the full 6-bay Bundle studio.",
+        "bundles_route": "/pages/bundles",
+        "lab_route": "/pages/quality-lab-reports",
+        "mto_route": "/pages/mto"
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    }
+  },
+  "order": [
+    "sv-scene-routine-hub"
+  ]
+}

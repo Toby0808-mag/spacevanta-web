@@ -1,29 +1,29 @@
-GOAL: 完成 Bundle `L3r2-A` 打回清理与 `L3r2-B` & `V1/P1/P2` 立项申请、修复全站软特效 `sv-seam-field` 实机挂载可见性、清理残留/未通过文件，并将除 `L3r2-A` Bundle 模型外的全部已验证模版纳入 `/pre-publish/` 且带 `NOTIFY`（非最终初始发布版本）标识同步合入 `main`。
+GOAL: 拉取新开模版（`ag/trust-system-L5v01` + `ag/scene-bundle-fusion-L5v01`），与主线公共资源、驱动层及已合入的 Bundle 序列 B（`L3r2-B & V1/P1/P2` -> `L5@v01`）完成全量替换对齐并跑测打包（v17）。
 
 PROGRESS:
-- [已完成 · Bundle `L3r2-A` 打回回滚与 `L3r2-B` 立项及 `V1/P1/P2` 申请]
-  - 回滚清理本地 `L3r2-A` 未通过资产（`Child_Tray/lod*/MODEL_MANIFEST.json`、`SV_CHILD_COLD_P2/*.webp`），移除首页 Bundle 沉睡区 `cold-p2-01.png` 注入（保持纯净建筑级 6 格 SVG 蓝图，`0 WebGL`），在 `links/LINKS.md` 与 `deferred/def-bundle-b-l3r2-01/PROPOSAL.md` 标明 `DEFERRED`（`NOTIFY`）。
-  - 提交并双端同步（GitHub + Drive `requests/`）：`requests/PROJECT/bundle-B-L3r2-v01.request.md`（附可视化估价单 `delivery/ag-global-resources-v01/bundle-B-L3r2-v01.estimate.html`）、`requests/V1/bundle-B-L3r2-v1.request.md`、`requests/P1/bundle-B-L3r2-p1.request.md`、`requests/P2/bundle-B-L3r2-p2.request.md`。
-- [已完成 · SoftFX 1.0 `sv-seam-field` 实机未见根因修复与验证]
-  - 根因：`web/sections/` 原先 0 个节点携带 `data-sv-seam` 属性，且部分宿主 `overflow: hidden` 裁切 `::after` 棱角。
-  - 修复：在全站 12 处结构边界（`global-header`、`hero-bridge` 根边界与 Band B/C、`home-core-showcase`、`sv-catalog-shelf`、`sv-seasonal-capsule`、`sv-privilege-faq`、`sv-global-footer`、`sv-global-pdp`、`sv-global-collection`、`sv-global-cart`、`bundle-mother`、`bundle-statement`）接入 `data-sv-seam`，修正 `sv-seam-field.css`（`bottom: 0`、`z-index: 3`、光学基线与滚动棘轮可见度）与 `sv-seam-field.js`（`MutationObserver` 兼容 Shopline 编辑器动态重绘）；Playwright 验证 `TIDAL_GLIDE` / `BEVEL_DWELL` / `WHEEL_DETENT` / `CHECKOUT_ZERO_INJECTION` 全部 PASS。
-- [已完成 · 协议级残留清理与 `/pre-publish/` + `main` 合入（`NOTIFY`）]
-  - 清理 `web/sections/` 9 处冗余重复 `.css/.js`、8 个旧骨架模板、全仓库 `0` 处 `{{!--` 注释、已作废申请（`bundle-child-u1-rerun-v01`、`scene-matcha-rerun-v01`）及 Drive 旧测试包。
-  - 更新 `pre-publish/STATUS_MATRIX.md`、`pre-publish/NOTIFY_PRE_INITIAL_RELEASE.md`、`pre-publish/NEXT_BATCH_RUNBOOK.md`，注明 `NOTIFY · STAGED_PRE_INITIAL_RELEASE`（非最终初始发布版本），打包 `spacevanta-treat5-live-v16-notify.zip` 上传 Drive 并合入 `main`。
+- [已完成 · Step 1 新开模版拉取与公共资源/驱动层对齐]
+  - 拉入 `ag/trust-system-L5v01`（`sv-trust-hub`、`sv-policy-care-doc`、`sv-trust-kit`、`page.trust/policy-doc/customer-care.json`）与 `ag/scene-bundle-fusion-L5v01`（`sv-scene-routine`、`sv-bundle-workspace`、`sv-routine-fusion`、`page.scene/routines/bundles.json`、统一版 `window.SVCart` 含 `addBatch`）。
+  - 全量修复 7 个新模版中 31 处 Sline 禁用单引号表达式（`'...'` -> `"..."`），避免 Shopline OS 3.0 `InvalidSyntaxInSline` 报错。
+  - 更新 `sv-seam-field.js` `detectProfile()`：`/pages/(trust|customer-care|policy|...)` 自动命中 `pdp_collection` 静谧档，`/pages/bundles` 命中 `bundle_mto`，`/pages/routines|scene` 命中 `home_scene_season`。
+- [已完成 · Step 2 Bundle 序列 B（`L3r2-B & V1/P1/P2`）替换对齐]
+  - 同步 `origin/main` 已合入的 PR #44–#50（`Child_Tray_B.glb` 单层 0 烘焙假块、`SV_COLD_B_T1A_isometric_3q_scene_01..04.webp`、24 款 `bundle_B_mproto`、`sv-driver-hub.js` Series B）。
+  - 修复 `sv-fusion-tray.html` / `sv-fusion-tray.js` / `sv-routine-fusion.css` 原先调用不存在 `driver.mountStage()` 导致 3 秒超时锁死的问题：接入 `SpaceVanta.models.bundle.mountCold`（T1-A WebP）与 `mountHot`（`Child_Tray_B.glb` + 实时 6 格同步 + 72° 盒盖联动）。
+  - 校准 `sv-glb-stage.js` Series B 单层 80×86×28.5mm 腔体商品卡尺寸（`0.068 × 0.016 × 0.072`）并重新 esbuild 打包 `sv-glb-stage.bundle.js`。
+  - 探活发现 R2 线上 `https://assets.spacevanta.com/assets/bundle/B/lod0/Child_Tray_B.glb` 仍返回 `404`，需用户将 `r2_upload_bundle_B_L5v01_sv-model.zip`（Drive ID: `1v4gRC0gFu4dFp4vwXB-TNOQ_McGTU21W`）上传至 R2 桶根。
+- [已完成 · Step 3 静态闸与 Playwright WebGL 跑测]
+  - 36 个 SV HTML 文件 `0` Sline 错误、`0` 单引号、`0` 裸 hex、`0` 缺失资产；`paths_check.py` & `links_check.py` PASS；Playwright WebGL 实测 `Child_Tray_B.glb` Hot（`1368×320`、`lid=open`、`hubSeries=B`）与 T1-A Cold（`1200px`）及 `/pages/trust/`（`scrollW=375`）全部 PASS。
 
 CONSTRAINTS:
-- 严格遵循 `AGENTS.md`、`docs/protocols/00_总协议_v3.0.md`、`contracts/GLOBAL_LAYER_CONTRACT.md`、`15_配额纪律协议_v5.0.md`、`16_上下文接力协议_v1.0.md`。
-- 未获用户签署「批准立项」及 Gemini 复核前，绝不偷跑 `Bundle L3r2-B` 或 `V1/P1/P2` 构建。
-- 不碰 Checkout 源码/布局；品牌词锁 `translate="no" class="notranslate"`；零裸 hex；`Matcha Nut Crisps` 永久取消。
+- 严格遵循 `AGENTS.md`、`docs/protocols/00_总协议_v3.0.md`、`contracts/GLOBAL_LAYER_CONTRACT.md`。
+- 不碰 Checkout；品牌词锁 `translate="no" class="notranslate"`；零裸 hex；`sv-cart.js` 保持单源 `window.SVCart` 兼容全站。
 
 BRANCH_OR_PATH:
-- 主线与分支：`main`（已带 `NOTIFY` 合入）& `ag/global-resources-v01`
-- 预发布中心：`pre-publish/STATUS_MATRIX.md`、`pre-publish/NOTIFY_PRE_INITIAL_RELEASE.md`
-- 立项与申请：`requests/PROJECT/bundle-B-L3r2-v01.request.md`、`requests/{V1,P1,P2}/bundle-B-L3r2-{v1,p1,p2}.request.md`
-- 锚点路径：`handoff/ag/global-resources-v01/ANCHOR.md`
+- 分支：`ag/global-resources-v01`
+- 最新 Drive 主题包：`spacevanta-treat5-live-v17.zip`（Parent: `0AGu6DP2umvJSUk9PVA`）
+- 待上传 R2 的 Bundle B 包：`r2_upload_bundle_B_L5v01_sv-model.zip`（Drive ID: `1v4gRC0gFu4dFp4vwXB-TNOQ_McGTU21W`）
 
 NEXT:
-1. 等待用户对 `bundle-B-L3r2-v01.request.md` 签署「批准立项」及 Gemini 对 `V1/P1/P2` 复核 + 用户批准。
-2. 获批后执行 `Bundle L3r2-B` 单层零穿模 GLB 与 4100K 正交 Cold P2 2D 映射构建，上传 R2 并收口剩余 `DEFERRED` 路由后解除 `NOTIFY` 转正式初始发布版。
+1. 用户将 `r2_upload_bundle_B_L5v01_sv-model.zip` 上传至 R2 `sv-model` 桶根，并上传 `spacevanta-treat5-live-v17.zip` 至 Shopline OS 3.0 实机验收。
+2. 实机确认通过后合入 `main`。
 
-UPDATED: 2026-12-01 17:22
+UPDATED: 2026-12-01 22:16

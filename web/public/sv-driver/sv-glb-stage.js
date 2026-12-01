@@ -434,7 +434,10 @@ export async function mountGlbStage(container, opts) {
           if (/item_mount$/.test(ch.name || '')) mountNode = ch;
         });
         // Measure baked M-Proto dummy bounding box BEFORE hiding so live cards fit single-layer with zero clipping!
-        let dims = { w: 0.064, h: 0.014, d: 0.064, minY: 0 };
+        // Series B Child_Tray_B has clean 80x86x28.5mm single-layer cavities (0 baked mproto).
+        let dims = cfg.series === 'B'
+          ? { w: 0.068, h: 0.016, d: 0.072, minY: 0.001 }
+          : { w: 0.064, h: 0.014, d: 0.064, minY: 0 };
         try {
           const tmpBox = new THREE.Box3();
           mountNode.traverse((ch) => {

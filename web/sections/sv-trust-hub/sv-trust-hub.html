@@ -1,0 +1,220 @@
+{{#var sv_motion_css = "sv-driver/sv-motion.css" | asset_url() /}}
+{{#stylesheet sv_motion_css unique_key=sv_motion_css preload=true rel="stylesheet" /}}
+{{#var sv_tk_css = "sv-trust-kit/sv-trust-kit.css" | asset_url() /}}
+{{#stylesheet sv_tk_css unique_key=sv_tk_css preload=true rel="stylesheet" /}}
+{{#var sv_th_css = "sv-trust-hub/sv-trust-hub.css" | asset_url() /}}
+{{#stylesheet sv_th_css unique_key=sv_th_css preload=true rel="stylesheet" /}}
+
+<section
+  id="sv-trust-hub-{{ section.id }}"
+  class="sv-th-page"
+  data-sv-module="sv_trust_hub_v01"
+  data-sv-l5="L5@v01"
+  data-sv-delta="0"
+  data-sv-state="trust_idle"
+  data-sv-variant-order="{{ section.settings.v_tr_order | default("A") }}"
+  data-sv-variant-grid="{{ section.settings.v_tr_grid | default("A") }}"
+>
+  <div class="sv-th-inner">
+    <header class="sv-th-band sv-th-t1" id="sv-trust-hero" data-sv-seam="primary">
+      <nav class="sv-th-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Trust &amp; Verification Hub</span>
+      </nav>
+      <div class="sv-th-t1__head">
+        <h1 class="sv-th-h1">{{ section.settings.heading | default("Trust, Compliance & Lab Archive") }}</h1>
+        <p class="sv-th-sub">
+          {{ section.settings.subtitle | default("Transparent DDP logistics, CNAS / PONY batch certificates, and hand-translated policies under our Hong Kong registered entity.") }}
+        </p>
+      </div>
+      <div class="sv-tk-passport" data-sv-tk-passport data-sv-state="trust_idle" role="region" aria-label="Edge DDP Passport">
+        <div class="sv-tk-passport__rail">
+          <span class="sv-tk-passport__seg" data-sv-tk-slot="market" hidden></span>
+          <span class="sv-tk-passport__seg" data-sv-tk-slot="duty" hidden></span>
+          <span class="sv-tk-passport__seg" data-sv-tk-slot="leadtime" hidden></span>
+          <span class="sv-tk-passport__seg" data-sv-tk-slot="threshold" hidden></span>
+          <span class="sv-tk-passport__seg" data-sv-tk-slot="settle" hidden></span>
+          <a class="sv-tk-passport__seg sv-th-inline-link" href="/pages/shipping-by-market" data-sv-market-link>Details by Market ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="sv-th-t2-stack">
+      <section class="sv-th-band sv-th-commitments" id="sv-trust-commitments" data-sv-seam="secondary" aria-labelledby="sv-th-commit-h2">
+        <h2 id="sv-th-commit-h2" class="sv-th-h2">Four Core Commitments</h2>
+        <div class="sv-th-commit-grid">
+          <a class="sv-th-card" href="/pages/shipping-policy" data-sv-trust-route>
+            <span class="sv-tk-c3-chip">01 · Logistics</span>
+            <h3 class="sv-th-card__title">Shipping &amp; DDP Policy</h3>
+            <p class="sv-th-card__copy">Destination-calibrated duties, consolidation timelines, and customs clearance rules.</p>
+          </a>
+          <a class="sv-th-card" href="/pages/return-policy" data-sv-trust-route>
+            <span class="sv-tk-c3-chip">02 · Protection</span>
+            <h3 class="sv-th-card__title">Return &amp; Refund Policy</h3>
+            <p class="sv-th-card__copy">Clear replacement and refund coverage for transit damage and sealed non-perishables.</p>
+          </a>
+          <a class="sv-th-card" href="/pages/payment-security" data-sv-trust-route>
+            <span class="sv-tk-c3-chip">03 · Settlement</span>
+            <h3 class="sv-th-card__title">Payment &amp; Security</h3>
+            <p class="sv-th-card__copy">Single Stripe gateway settlement in HKD with native Shopline checkout isolation.</p>
+          </a>
+          <a class="sv-th-card" href="/pages/shipping-by-market" data-sv-trust-route>
+            <span class="sv-tk-c3-chip">04 · Regional</span>
+            <h3 class="sv-th-card__title">Details by Market</h3>
+            <p class="sv-th-card__copy">Inspect market-specific eligibility, CA edible isolation, and carrier coverage.</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="sv-th-band sv-th-reports" id="sv-trust-reports" data-sv-seam="secondary" aria-labelledby="sv-th-rep-h2">
+        <div class="sv-th-band__head">
+          <div>
+            <span class="sv-tk-c3-chip">Origin Traceability</span>
+            <h2 id="sv-th-rep-h2" class="sv-th-h2">Test Reports &amp; Certificates</h2>
+          </div>
+          <a class="sv-act sv-tk-btn-a2" href="/pages/customer-care" data-sv-trust-route>Message us for Chinese Originals →</a>
+        </div>
+
+        <div class="sv-th-report-grid">
+          <article class="sv-th-card">
+            <span class="sv-tk-c3-chip">CNAS-2026-P101</span>
+            <h3 class="sv-th-card__title">Roasted Nut &amp; Grain Series</h3>
+            <p class="sv-th-card__copy">ISO 17025 microbiology, aflatoxin, and Dongguan compliance over-label verification.</p>
+            <button type="button" class="sv-act sv-tk-btn-a2" data-sv-open-report="cnas-food-01">Preview Report / Label ↗</button>
+          </article>
+          <article class="sv-th-card">
+            <span class="sv-tk-c3-chip">PONY-2026-P202</span>
+            <h3 class="sv-th-card__title">First-Harvest Tea &amp; Pour-Over</h3>
+            <p class="sv-th-card__copy">Multi-residue pesticide and heavy metal screening with sealed workshop lot tracking.</p>
+            <button type="button" class="sv-act sv-tk-btn-a2" data-sv-open-report="pony-tea-02">Preview Report / Label ↗</button>
+          </article>
+          <article class="sv-th-card">
+            <span class="sv-tk-c3-chip">CNAS-2026-P401</span>
+            <h3 class="sv-th-card__title">Vessels &amp; 48h Laser Anchors</h3>
+            <p class="sv-th-card__copy">LFGB / FDA food-contact migration certification for tumblers, carafes, and laser goods.</p>
+            <button type="button" class="sv-act sv-tk-btn-a2" data-sv-open-report="cnas-vessel-03">Preview Report / Label ↗</button>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <section class="sv-th-band sv-th-t3" id="sv-trust-selfservice" data-sv-seam="edge" aria-labelledby="sv-th-ss-h2">
+      <h2 id="sv-th-ss-h2" class="sv-th-h2">Self-Service Routing</h2>
+      <div class="sv-th-ss-grid">
+        <a class="sv-act sv-th-ss-card" href="/pages/order-tracking" data-sv-trust-route>Order Tracking →</a>
+        <a class="sv-act sv-th-ss-card" href="/pages/mto" data-sv-trust-route><span translate="no" class="notranslate">MTO</span> Request Process →</a>
+        <a class="sv-act sv-th-ss-card" href="/pages/customer-care" data-sv-trust-route>Customer Care →</a>
+        <a class="sv-act sv-th-ss-card" href="/pages/bundles" data-sv-trust-route><span translate="no" class="notranslate">Bundle</span> &amp; <span translate="no" class="notranslate">Privilege</span> Rules →</a>
+      </div>
+    </section>
+
+    <section class="sv-th-band sv-th-t4" id="sv-trust-faq" data-sv-seam="secondary" aria-labelledby="sv-th-faq-h2">
+      <h2 id="sv-th-faq-h2" class="sv-th-h2">Frequently Asked Questions</h2>
+      {{#component "sv-trust-kit/sv-global-faq" faq_mode="full_hub" faq_topic="all" emit_faq_jsonld="true" /}}
+    </section>
+
+    <section class="sv-th-band sv-th-t5" id="sv-trust-social" aria-labelledby="sv-th-soc-h2">
+      <h2 id="sv-th-soc-h2" class="sv-th-h2">Packaging Archive &amp; Official Channels</h2>
+      {{#component "sv-trust-kit/sv-global-social" social_mode="curated_grid" /}}
+
+      <footer class="sv-th-entity" id="sv-trust-entity">
+        <div class="sv-th-entity__info">
+          <span class="sv-tk-c3-chip">Registered Legal Entity</span>
+          <p class="sv-th-entity__name">CHINA SHIPPING GROUPS LIMITED</p>
+          <p class="sv-th-entity__addr">
+            Flat/Rm 05A, 17/F, Billion Plaza 2, 10 Cheung Yue Street, Cheung Sha Wan, Kowloon, Hong Kong
+          </p>
+        </div>
+        <div class="sv-th-cards" aria-label="Supported Stripe Payment Methods">
+          <span class="sv-tk-c3-chip">VISA</span>
+          <span class="sv-tk-c3-chip">Mastercard</span>
+          <span class="sv-tk-c3-chip">JCB</span>
+          <span class="sv-tk-c3-chip">Diners</span>
+          <span class="sv-tk-c3-chip">Discover</span>
+          <span class="sv-tk-c3-chip">AMEX</span>
+          <span class="sv-tk-c3-chip">UnionPay</span>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <div
+    class="sv-tk-drawer"
+    id="sv-ov2a-drawer"
+    data-sv-ov2a-drawer
+    data-sv-delta="0"
+    data-sv-state="trust_idle"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="sv-ov2a-heading"
+    hidden
+  >
+    <header class="sv-tk-drawer__head">
+      <div>
+        <span class="sv-tk-c3-chip" data-sv-ov2a-code>CNAS / ISO 17025</span>
+        <h2 id="sv-ov2a-heading" class="sv-tk-drawer__title" data-sv-ov2a-title>Compliance &amp; Lab Report Preview</h2>
+      </div>
+      <button type="button" class="sv-act sv-tk-drawer__close" data-sv-ov2a-close aria-label="Close report preview">×</button>
+    </header>
+    <div class="sv-tk-drawer__body">
+      <div class="sv-tk-drawer__mode-tabs" role="tablist" aria-label="Preview Mode">
+        <button type="button" class="sv-act sv-tk-tab" role="tab" data-sv-ov2a-mode="overlabel" aria-selected="true">Compliance Over-Label</button>
+        <button type="button" class="sv-act sv-tk-tab" role="tab" data-sv-ov2a-mode="origin" aria-selected="false">Origin Pouch</button>
+      </div>
+      <div class="sv-tk-drawer__panel" data-sv-ov2a-copy></div>
+    </div>
+    <footer class="sv-tk-drawer__foot">
+      <span class="sv-tk-c3-chip">English Summary</span>
+      <a class="sv-act sv-tk-btn-a1" href="/pages/customer-care" data-sv-trust-route>Message us (Chinese Original)</a>
+    </footer>
+  </div>
+</section>
+
+<script src="{{ "sv-trust-kit/sv-trust-kit.js" | asset_url() }}" defer></script>
+<script src="{{ "sv-trust-hub/sv-trust-hub.js" | asset_url() }}" defer></script>
+
+{{#schema}}
+{
+  "name": "SV Trust Hub (L5@v01)",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Trust, Compliance & Lab Archive"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Transparent DDP logistics, CNAS / PONY batch certificates, and hand-translated policies under our Hong Kong registered entity."
+    },
+    {
+      "type": "select",
+      "id": "v_tr_order",
+      "label": "V-TR-ORDER Variant Slot",
+      "default": "A",
+      "options": [
+        { "value": "A", "label": "A: Commitments -> Lab Reports (Default)" },
+        { "value": "B", "label": "B: Lab Reports -> Commitments (V1 Option)" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "v_tr_grid",
+      "label": "V-TR-GRID Variant Slot",
+      "default": "A",
+      "options": [
+        { "value": "A", "label": "A: Desktop 4 Columns (Default)" },
+        { "value": "B", "label": "B: Desktop 2x2 Grid (V1 Option)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "SV Trust Hub (L5@v01)"
+    }
+  ]
+}
+{{/schema}}

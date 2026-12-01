@@ -49,3 +49,14 @@ LINK|bundle-pg-routines|page|/{market}/pages/routines/*|DEFERRED|def-bundle-pg-r
 LINK|bundle-pg-lab-reports|page|/{market}/pages/quality-lab-reports|DEFERRED|def-bundle-pg-lab-reports-01|L5@v01 §5：CNAS/ISO 17025 质检报告独立页待开放，当前由 G-0 只读条与抽屉承接
 LINK|bundle-pg-privilege-bonus|page|/{market}/pages/privilege-bonus|DEFERRED|def-bundle-pg-privilege-bonus-01|L5@v01 §5：Privilege 试吃增益说明页待开放，当前由第 6 格 T3-A/T3-B 动态槽承接
 LINK|bundle-wk-ext-fields|worker|bundle|DEFERRED|def-bundle-wk-ext-fields-01|L5@v01 §5：若需在 workers/bundle/ 新增 labReportId/dietTags/engraveEligible/seasonSwapSku/glbKey 须先走 requests/BACKEND/ 批准；开放前由前端配置与 MODEL_MANIFEST.json 承接
+LINK|trust-wk-shipping|worker|shipping-intelligence|LINKED|-|Trust Hub & Policy Care Doc 市场 DDP/免运门槛只读注入（3s 超时静默）
+LINK|trust-wk-bundle|worker|bundle|LINKED|-|只读注入合箱免运门槛与阶梯口径 {{THRESHOLD}}，严禁写死金额
+LINK|trust-wk-mto-status|worker|mto-status|LINKED|-|只读链接 MTO 进度与批准报价前零扣款口径
+LINK|trust-pg-routes|page|route.home / route.collection_all / route.trust_hub / route.shipping_policy / route.shipping_by_market / route.return_policy / route.order_tracking / route.payment_security / route.customer_care / route.mto_status / route.bundle / route.privacy_policy / route.terms_of_service|DEFERRED|def-site-routes-01|待全站独立页上线统一绑定真实路由表，未绑期走 2.5s 幂等轻回执
+LINK|trust-doc-reports|page|lab-reports-manifest|DEFERRED|def-trust-reports-01|CNAS/PONY 正式扫描件就绪前走离线结构化占位抽屉（含编号、英文参考说明与 Message us 索取原件）
+LINK|trust-social-media|page|social-cold-2d-stills|DEFERRED|def-trust-social-01|4 格自托管 Cold 2D 包材/覆标实拍图源就绪前走标准化离线占位图，0 第三方社媒 SDK
+LINK|fusion-md-l3r2b|model|https://assets.spacevanta.com/assets/bundle/B/lod0/Child_Tray_B.glb|LINKED|-|sv-fusion-tray 已对齐序列 B L5@v01（Cold 默认 T1-A WebP；Hot 直调 SpaceVanta.models.bundle.mountHot -> Child_Tray_B.glb，3s 自动回退 Cold）
+LINK|fusion-wk-shipping|worker|shipping-intelligence|LINKED|-|只读注入 Edge DDP Passport，3000ms 超时静默折叠
+LINK|fusion-wk-bundle|worker|bundle|LINKED|-|只读校验 5 Pool 45 SKU、T1..T4 阶梯与 crossPoolLimit=2
+LINK|fusion-wk-catalog|worker|catalog|DEFERRED|def-fusion-wk-catalog-01|动态价格与库存开放前由 Shopline Storefront 原生对象与 public/sv-cart/ 承接
+LINK|fusion-pg-routes|page|route.routines / route.bundles / route.quality_lab_reports / route.mto / route.cart|DEFERRED|def-site-routes-01|全站路由表统一绑定前保持参数化透传 /{market}/

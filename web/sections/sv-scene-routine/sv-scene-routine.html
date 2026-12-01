@@ -1,0 +1,219 @@
+{{#var sv_motion_css = "sv-driver/sv-motion.css" | asset_url() /}}
+{{#stylesheet sv_motion_css unique_key=sv_motion_css preload=true rel="stylesheet" /}}
+{{#var sv_rf_css = "sv-routine-fusion/sv-routine-fusion.css" | asset_url() /}}
+{{#stylesheet sv_rf_css unique_key=sv_rf_css preload=true rel="stylesheet" /}}
+{{#var sv_sr_css = "sv-scene-routine/sv-scene-routine.css" | asset_url() /}}
+{{#stylesheet sv_sr_css unique_key=sv_sr_css preload=true rel="stylesheet" /}}
+
+<section
+  id="sv-scene-routine-{{ section.id }}"
+  class="sv-sr-page"
+  data-sv-module="sv_scene_routine_v01"
+  data-sv-l5="L5@v01"
+  data-sv-state="scene_idle"
+  data-sv-mode="{{ section.settings.page_mode | default("detail") }}"
+  data-sv-scene-id="{{ section.settings.scene_id | default("coffee-corner-30cm") }}"
+  data-sv-variant-fusion="{{ section.settings.fusion_variant | default("half_open_cold") }}"
+  data-sv-bundles-path="{{ section.settings.bundles_route | default("/pages/bundles") }}"
+  data-sv-lab-path="{{ section.settings.lab_route | default("/pages/quality-lab-reports") }}"
+  data-sv-mto-path="{{ section.settings.mto_route | default("/pages/mto") }}"
+>
+  <div class="sv-sr-inner">
+    <div class="sv-sr-band sv-sr-s1" data-sv-seam="primary">
+      <nav class="sv-sr-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/pages/routines" data-sv-hub-link><span translate="no" class="notranslate">Scene</span> Routines</a>
+        <span aria-hidden="true" data-sv-crumb-sep>/</span>
+        <span data-sv-crumb-current>{{ section.settings.heading | default("30cm Compact Coffee Corner") }}</span>
+      </nav>
+      <div class="sv-sr-s1__head">
+        <h1 class="sv-sr-h1" data-sv-scene-h1>{{ section.settings.heading | default("30cm Compact Coffee Corner") }}</h1>
+        <p class="sv-sr-sub" data-sv-scene-sub>
+          {{ section.settings.subtitle | default("Calibrated desk vessels and origin-sealed daily rituals built on our 6-bay architecture.") }}
+        </p>
+      </div>
+      {{#component "sv-routine-fusion/sv-ddp-passport" /}}
+    </div>
+
+    <div class="sv-sr-hub" data-sv-scene-hub {{#if section.settings.page_mode != "hub"}}hidden{{/if}}>
+      <div class="sv-sr-hub__grid" data-sv-hub-grid role="list" aria-label="Curated Scene Routines"></div>
+    </div>
+
+    <div class="sv-sr-detail" data-sv-scene-detail {{#if section.settings.page_mode == "hub"}}hidden{{/if}}>
+      <div class="sv-sr-band sv-sr-s2" data-sv-seam="secondary">
+        <div class="sv-sr-hero-media" data-sv-hero-media data-sv-role="COLD" data-sv-webgl="0">
+          {{#if section.settings.hero_image}}
+            {{#component "image" data=section.settings.hero_image class="sv-sr-hero-media__img" desktop_size="56vw" mobile_size="100vw" lazy=false /}}
+          {{#else /}}
+            <div class="sv-sr-hero-media__plate">
+              <span class="sv-rf-c3-chip">4000K–4200K Warm Studio · 0 WebGL Hero</span>
+              <strong class="sv-sr-hero-media__title" data-sv-hero-title>{{ section.settings.heading | default("30cm Compact Coffee Corner") }}</strong>
+              <p class="sv-sr-hero-media__note">Zero blue-light bleed on food surfaces · Calibrated static LCP plate</p>
+            </div>
+          {{/if}}
+          <div class="sv-sr-hotspots" data-sv-hero-hotspots aria-label="Included item origin checkpoints"></div>
+        </div>
+
+        <aside class="sv-sr-hero-panel" aria-label="Routine Summary and Actions">
+          <div class="sv-sr-tier-row">
+            <span class="sv-rf-c3-chip" data-sv-tier-chip>6-Bay Calibrated Set</span>
+            <span class="sv-rf-c3-chip sv-sr-priv-chip" data-sv-privilege-chip>Privilege Bonus Tasting Unlocked</span>
+          </div>
+
+          <div class="sv-sr-included" data-sv-included-list aria-label="Included routine items"></div>
+
+          <div class="sv-sr-cta-stack">
+            <button
+              type="button"
+              class="sv-act sv-act--a1 sv-m04-checkout sv-sr-btn-a1"
+              data-sv-take-set
+            >Take This Set</button>
+            <button
+              type="button"
+              class="sv-act sv-act--a2 sv-sr-btn-a2"
+              data-sv-customize-routine
+              aria-expanded="false"
+            >Customize This Routine ↓</button>
+          </div>
+
+          <p class="sv-sr-status-note" data-sv-a1-feedback aria-live="polite"></p>
+        </aside>
+      </div>
+
+      <section class="sv-sr-band sv-sr-s3" id="sv-scene-fusion-bridge" data-sv-fusion-bridge data-sv-seam="edge" aria-label="In-Place Routine Fusion">
+        <header class="sv-sr-s3__head">
+          <div>
+            <span class="sv-rf-c3-chip"><span translate="no" class="notranslate">Scene</span> × <span translate="no" class="notranslate">Bundle</span> In-Place Fusion</span>
+            <h2 class="sv-sr-h2">Calibrate Any Bay Without Leaving This Routine</h2>
+          </div>
+          <a
+            class="sv-act sv-rf-btn-ghost sv-sr-btn-a3"
+            href="/pages/bundles"
+            data-sv-open-full-studio
+          >Open Full 6-Bay Studio ↗</a>
+        </header>
+
+        <div class="sv-sr-cold-peek" data-sv-cold-peek>
+          <div class="sv-sr-cold-peek__strip" data-sv-cold-peek-strip></div>
+          <button type="button" class="sv-act sv-rf-btn-ghost" data-sv-promote-fusion>Wake 6-Bay Tray</button>
+        </div>
+
+        <div class="sv-sr-fusion-body" data-sv-fusion-body hidden>
+          {{#component "sv-routine-fusion/sv-fusion-tray" view_mode="three_quarter" /}}
+          {{#component "sv-routine-fusion/sv-fusion-controls" /}}
+        </div>
+      </section>
+
+      <section class="sv-sr-band sv-sr-s4" data-sv-seam="secondary" aria-label="Workshop Origin and Lab Verification">
+        <div class="sv-sr-s4__copy">
+          <span class="sv-rf-c3-chip">Origin Traceability</span>
+          <h2 class="sv-sr-h2">CNAS / ISO 17025 / PONY Batch Inspection</h2>
+          <p class="sv-sr-body">
+            Every edible and vessel component in this <span translate="no" class="notranslate">Scene</span> is sealed at its source workshop, over-labeled at our Dongguan hub for your destination market, and archived under batch-level lab certificates.
+          </p>
+        </div>
+        <a class="sv-act sv-rf-btn-ghost" href="/pages/quality-lab-reports" data-sv-lab-link>View Lab Certificates →</a>
+      </section>
+
+      <section class="sv-sr-band sv-sr-s5" aria-label="Custom MTO Inquiry">
+        <div class="sv-sr-s5__copy">
+          <span class="sv-rf-c3-chip"><span translate="no" class="notranslate">MTO</span> Atelier · Zero Deposit</span>
+          <p class="sv-sr-body">
+            Need architectural dimensions or bespoke finishes beyond our 48h laser anchors? Request a zero-deposit <span translate="no" class="notranslate">MTO</span> studio calibration.
+          </p>
+        </div>
+        <a class="sv-act sv-rf-btn-ghost" href="/pages/mto" data-sv-mto-link>Explore <span translate="no" class="notranslate">MTO</span> →</a>
+      </section>
+    </div>
+  </div>
+
+  {{#component "sv-routine-fusion/sv-what-arrives-drawer" /}}
+</section>
+
+<script src="{{ "sv-routine-fusion/sv-routine-draft.js" | asset_url() }}" defer></script>
+<script src="{{ "sv-routine-fusion/sv-fusion-tray.js" | asset_url() }}" defer></script>
+<script src="{{ "sv-routine-fusion/sv-fusion-controls.js" | asset_url() }}" defer></script>
+<script src="{{ "sv-routine-fusion/sv-what-arrives.js" | asset_url() }}" defer></script>
+<script src="{{ "sv-routine-fusion/sv-ddp-passport.js" | asset_url() }}" defer></script>
+<script src="{{ "sv-scene-routine/sv-scene-routine.js" | asset_url() }}" defer></script>
+
+{{#schema}}
+{
+  "name": "SV Scene Routine (L5@v01)",
+  "settings": [
+    {
+      "type": "select",
+      "id": "page_mode",
+      "label": "Page Mode",
+      "default": "detail",
+      "options": [
+        { "value": "detail", "label": "Scene Detail + Fusion" },
+        { "value": "hub", "label": "Routines Hub Overview" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "scene_id",
+      "label": "Flagship Scene",
+      "default": "coffee-corner-30cm",
+      "options": [
+        { "value": "coffee-corner-30cm", "label": "30cm Compact Coffee Corner" },
+        { "value": "morning-box-14d", "label": "14-Day Zero-Decision Morning Box" },
+        { "value": "savory-pantry-set", "label": "Savory High-Fiber Pantry Set" },
+        { "value": "iced-matcha-ritual", "label": "Home Iced Matcha Ritual Gift Set" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "fusion_variant",
+      "label": "V-SCN-FUSION Variant Slot",
+      "default": "half_open_cold",
+      "options": [
+        { "value": "half_open_cold", "label": "Half-Open Cold Peek Strip (Default)" },
+        { "value": "collapsed_minimal", "label": "Collapsed Minimal Bar (V1 Option)" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Scene Title Override",
+      "default": "30cm Compact Coffee Corner"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Calibrated desk vessels and origin-sealed daily rituals built on our 6-bay architecture."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "4000K-4200K Warm Studio Hero Photo (0 WebGL)"
+    },
+    {
+      "type": "text",
+      "id": "bundles_route",
+      "label": "Bundle Studio Route",
+      "default": "/pages/bundles"
+    },
+    {
+      "type": "text",
+      "id": "lab_route",
+      "label": "Quality Lab Reports Route",
+      "default": "/pages/quality-lab-reports"
+    },
+    {
+      "type": "text",
+      "id": "mto_route",
+      "label": "MTO Inquiry Route",
+      "default": "/pages/mto"
+    }
+  ],
+  "presets": [
+    {
+      "name": "SV Scene Routine (L5@v01)"
+    }
+  ]
+}
+{{/schema}}

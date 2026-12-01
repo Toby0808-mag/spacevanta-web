@@ -1,0 +1,62 @@
+<div
+  class="sv-tk-faq"
+  data-sv-global-faq
+  data-sv-module="sv_trust_kit_v01"
+  data-sv-l5="L5@v01"
+  data-sv-variant-policy="NO_VARIANT"
+  data-sv-delta="0"
+  data-sv-state="trust_idle"
+  data-sv-faq-mode="{{ faq_mode | default("full_hub") }}"
+  data-sv-faq-topic="{{ faq_topic | default("all") }}"
+  data-sv-emit-jsonld="{{ emit_faq_jsonld | default("false") }}"
+>
+  {{#if faq_mode != "contextual_slice"}}
+    <div class="sv-tk-faq__tabs" data-sv-faq-tabs role="tablist" aria-label="FAQ Topic Filter">
+      <button type="button" class="sv-act sv-tk-tab" role="tab" data-sv-faq-filter="all" aria-selected="true">All</button>
+      <button type="button" class="sv-act sv-tk-tab" role="tab" data-sv-faq-filter="shipping" aria-selected="false">Shipping &amp; DDP</button>
+      <button type="button" class="sv-act sv-tk-tab" role="tab" data-sv-faq-filter="returns" aria-selected="false">Returns &amp; Refunds</button>
+      <button type="button" class="sv-act sv-tk-tab" role="tab" data-sv-faq-filter="food_lab" aria-selected="false">Food &amp; Lab</button>
+      <button type="button" class="sv-act sv-tk-tab" role="tab" data-sv-faq-filter="bundle_mto" aria-selected="false">
+        <span translate="no" class="notranslate">Bundle</span> &amp; <span translate="no" class="notranslate">MTO</span>
+      </button>
+    </div>
+  {{/if}}
+
+  <div class="sv-tk-faq__list" data-sv-faq-list>
+    <details class="sv-tk-faq__item" data-sv-faq-item data-sv-topic="shipping">
+      <summary class="sv-tk-faq__q">How are duties, taxes, and DDP customs handled across markets?</summary>
+      <div class="sv-tk-faq__a">
+        Every parcel dispatched from our Dongguan consolidation hub follows the published DDP rules for your selected destination URL market. Live duty and shipping thresholds are read directly from our regional shipping registry at checkout.
+      </div>
+    </details>
+    <details class="sv-tk-faq__item" data-sv-faq-item data-sv-topic="shipping">
+      <summary class="sv-tk-faq__q">Which currency is displayed and how does Stripe settlement work?</summary>
+      <div class="sv-tk-faq__a">
+        Storefront prices display in your selected destination market currency. All payments process through our single Stripe gateway and settle automatically in HKD under our Hong Kong registered entity.
+      </div>
+    </details>
+    <details class="sv-tk-faq__item" data-sv-faq-item data-sv-topic="returns">
+      <summary class="sv-tk-faq__q">How do returns and damaged-in-transit replacements work?</summary>
+      <div class="sv-tk-faq__a">
+        Sealed non-perishable vessels and transit-damaged items qualify for inspection-backed replacement or refund under our published Return Policy. Contact Customer Care with your order reference for priority resolution.
+      </div>
+    </details>
+    <details class="sv-tk-faq__item" data-sv-faq-item data-sv-topic="food_lab">
+      <summary class="sv-tk-faq__q">How are edible items sealed, over-labeled, and lab-verified?</summary>
+      <div class="sv-tk-faq__a">
+        Origin workshops seal every pouch before consolidation. Our Dongguan hub applies destination-compliant English or bilingual over-labels backed by CNAS, ISO 17025, and PONY batch certificates.
+      </div>
+    </details>
+    <details class="sv-tk-faq__item" data-sv-faq-item data-sv-topic="bundle_mto">
+      <summary class="sv-tk-faq__q">How do <span translate="no" class="notranslate">Bundle</span> sets, <span translate="no" class="notranslate">Privilege</span> tasting, and <span translate="no" class="notranslate">MTO</span> requests ship together?</summary>
+      <div class="sv-tk-faq__a">
+        Calibrated <span translate="no" class="notranslate">Bundle</span> boxes and 48h laser anchors consolidate into one DDP parcel. Custom <span translate="no" class="notranslate">MTO</span> studio requests require zero deposit prior to formal written quote approval.
+      </div>
+    </details>
+  </div>
+
+  <div class="sv-tk-faq__fallback" data-sv-faq-fallback hidden>
+    <p class="sv-tk-faq__fallback-copy">No entries match the active filter.</p>
+    <button type="button" class="sv-act sv-tk-btn-a2" data-sv-faq-reset>Reset Filter</button>
+  </div>
+</div>
