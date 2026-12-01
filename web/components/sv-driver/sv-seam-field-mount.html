@@ -1,0 +1,5 @@
+{{#if request.page_type != "checkout"}}
+{{#var sv_seam_field_css = "sv-driver/sv-seam-field.css" | asset_url() /}}
+{{#stylesheet sv_seam_field_css unique_key=sv_seam_field_css rel="stylesheet" /}}
+<script src="{{ "sv-driver/sv-seam-field.js" | asset_url() }}" defer></script>
+{{/if}}
