@@ -26,8 +26,8 @@ LINK|hcs-wk-mto-model|worker|mto-model|DEFERRED|def-hcs-workers-01|未开放且�
 LINK|hcs-wk-season|worker|market-festival|LINKED|-|已通过 SpaceVanta.api 对接（/market/active?market=hk 实测 200 OK）
 LINK|hcs-drv-global|model|web/public/sv-driver/sv-driver-hub.js|LINKED|-|全局驱动总控已收拢 MTO / Bundle / Scene 沉睡与活跃模型直调
 LINK|hcs-mdl-scene-props|model|https://assets.spacevanta.com/product/prod_scene_tumbler_v01.glb|LINKED|-|Scene 3 Batch 商品模型实测 200 OK
-LINK|hcs-mdl-bundle-cold|model|https://assets.spacevanta.com/assets/bundle/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_01_v01.png|DEFERRED|def-bundle-b-l3r2-01|L3r2-A 已打回，已立项 L3r2-B & V1/P1/P2（requests/PROJECT/bundle-B-L3r2-v01.request.md），批准前保持纯净蓝图 SVG（NOTIFY）
-LINK|hcs-mdl-bundle-hot|model|https://assets.spacevanta.com/assets/bundle/child/lod0/Child_Tray.glb|DEFERRED|def-bundle-b-l3r2-01|L3r2-A 双层穿模已打回，已立项 L3r2-B & V1/P1/P2（NOTIFY 非最终初始发布版）
+LINK|hcs-mdl-bundle-cold|model|web/public/bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_01.webp|LINKED|-|序列 B L5@v01 T1-A 3/4 等轴测沉睡子模型（0 WebGL / 0 GLB，CIEDE2000=0.05，Shopline CDN 静态资产）
+LINK|hcs-mdl-bundle-hot|model|https://assets.spacevanta.com/assets/bundle/B/lod1/Child_Tray_B_lod1.glb|LINKED|-|序列 B L5@v01 活跃子模型（LOD1 降级档，与母模型 LOD0 同源单层零穿模，28/28 Khronos 0 Errors）
 LINK|hcs-mdl-mto-cold|model|web/public/sv-mto-showcase/SV_CHILD_COLD_MTO_V1C_01.webp|LINKED|-|MTO 沉睡子模型（0 WebGL，Shopline CDN 静态资产）
 LINK|hcs-mdl-mto-stage|model|https://assets.spacevanta.com/assets/mto/SV_MP_MTO_STAGE_V1C_v01.glb|LINKED|-|MTO 活跃子模型 1+4 独立方块（含 lod1/lod2 + MODEL_MANIFEST.json）实测 200 OK
 LINK|hcs-pg-scene|page|{{ROUTE_SCENE_HUB}}|DEFERRED|def-hcs-routes-01|待全站模版跑完统一绑定路由
@@ -42,3 +42,10 @@ LINK|pdp-tpl-default|page|web/templates/product.json|LINKED|-|默认商品详情
 LINK|col-tpl-default|page|web/templates/collection.json|LINKED|-|默认商品集合页模版 sv-global-collection（旧占位已移除）
 LINK|col-all-redirect|page|/collections/all|LINKED|-|collections_all.json (sv-collections-redirect) 禁用 /collections 总表并重定向至 /collections/all
 LINK|cart-tpl-default|page|web/templates/cart.json|LINKED|-|默认购物车模版 sv-global-cart（零触碰 Checkout）
+LINK|bundle-B-mother|model|https://assets.spacevanta.com/assets/bundle/Bundle_MOTHER.glb|LINKED|-|序列 B L5@v01 732 B 显式三锚点装配根（0 tris / 0 mats / 0 shadows）
+LINK|bundle-B-tray-lod0|model|https://assets.spacevanta.com/assets/bundle/B/lod0/Child_Tray_B.glb|LINKED|-|序列 B L5@v01 唯一实体母模型（LOD0 1100 tris / 12 PBR / 0 烘焙假块）
+LINK|bundle-B-mproto-24|model|https://assets.spacevanta.com/product/p1-01/SV_MPROTO_P1_01_lod2.glb|LINKED|-|序列 B L5@v01 24 款 1:1 轻量 M-Proto（MODEL_MANIFEST.json 全量登记，28/28 Khronos 0 Errors）
+LINK|bundle-pg-routines|page|/{market}/pages/routines/*|DEFERRED|def-bundle-pg-routines-01|L5@v01 §5：Scene 交融独立路由待全站页面开放后统一绑定
+LINK|bundle-pg-lab-reports|page|/{market}/pages/quality-lab-reports|DEFERRED|def-bundle-pg-lab-reports-01|L5@v01 §5：CNAS/ISO 17025 质检报告独立页待开放，当前由 G-0 只读条与抽屉承接
+LINK|bundle-pg-privilege-bonus|page|/{market}/pages/privilege-bonus|DEFERRED|def-bundle-pg-privilege-bonus-01|L5@v01 §5：Privilege 试吃增益说明页待开放，当前由第 6 格 T3-A/T3-B 动态槽承接
+LINK|bundle-wk-ext-fields|worker|bundle|DEFERRED|def-bundle-wk-ext-fields-01|L5@v01 §5：若需在 workers/bundle/ 新增 labReportId/dietTags/engraveEligible/seasonSwapSku/glbKey 须先走 requests/BACKEND/ 批准；开放前由前端配置与 MODEL_MANIFEST.json 承接

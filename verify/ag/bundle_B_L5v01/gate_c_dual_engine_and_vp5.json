@@ -1,0 +1,780 @@
+{
+  "summary": {
+    "engine1_threeGLTFLoader_pass": "28/28",
+    "engine2_r3fUseGLTF_pass": "28/28",
+    "vp5_4ClassFallbacks_pass": "4/4",
+    "pageErrors": [],
+    "unexpectedConsoleErrors": [],
+    "allPass": true
+  },
+  "l5Version": "B-L5@v01",
+  "threeVersion": "170",
+  "bundleDriverVersion": "B-L5@v01",
+  "engine1_threeGLTFLoader": [
+    {
+      "ok": true,
+      "bytes": 732,
+      "meshes": 0,
+      "materials": 0,
+      "animations": 0,
+      "minYMm": 0,
+      "sizeMm": [
+        0,
+        0,
+        0
+      ],
+      "elapsedMs": 18,
+      "explicitAnchors": [
+        "Bundle_MOTHER",
+        "anchor_A",
+        "anchor_B",
+        "anchor_C"
+      ],
+      "file": "assets/3d/ecosystem/ag/Bundle_MOTHER/Bundle_MOTHER.glb"
+    },
+    {
+      "ok": true,
+      "bytes": 106216,
+      "meshes": 34,
+      "materials": 12,
+      "animations": 4,
+      "minYMm": 0,
+      "sizeMm": [
+        281.2,
+        46.2,
+        213.62
+      ],
+      "elapsedMs": 21,
+      "file": "assets/3d/ecosystem/ag/Child_Tray_B/lod0/Child_Tray_B.glb"
+    },
+    {
+      "ok": true,
+      "bytes": 99592,
+      "meshes": 33,
+      "materials": 12,
+      "animations": 4,
+      "minYMm": 0,
+      "sizeMm": [
+        281.2,
+        46.2,
+        213.62
+      ],
+      "elapsedMs": 11,
+      "file": "assets/3d/ecosystem/ag/Child_Tray_B/lod1/Child_Tray_B_lod1.glb"
+    },
+    {
+      "ok": true,
+      "bytes": 95308,
+      "meshes": 33,
+      "materials": 12,
+      "animations": 4,
+      "minYMm": 0,
+      "sizeMm": [
+        281.2,
+        46.2,
+        213.62
+      ],
+      "elapsedMs": 10,
+      "file": "assets/3d/ecosystem/ag/Child_Tray_B/lod2/Child_Tray_B_lod2.glb"
+    },
+    {
+      "ok": true,
+      "bytes": 5220,
+      "meshes": 3,
+      "materials": 3,
+      "animations": 0,
+      "minYMm": 0,
+      "sizeMm": [
+        65,
+        18.9,
+        72
+      ],
+      "elapsedMs": 5,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P1_01_lod2.glb"
+    },
+    {
+      "ok": true,
+      "bytes": 5212,
+      "meshes": 3,
+      "materials": 3,
+      "animations": 0,
+      "minYMm": 0,
+      "sizeMm": [
+        63,
+        16.8,
+        71
+      ],
+      "elapsedMs": 5,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P1_02_lod2.glb"
+    },
+    {
+      "ok": true,
+      "bytes": 5212,
+      "meshes": 3,
+      "materials": 3,
+      "animations": 0,
+      "minYMm": 0,
+      "sizeMm": [
+        63,
+        16.8,
+        71
+      ],
+      "elapsedMs": 5,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P1_06_lod2.glb"
+    },
+    {
+      "ok": true,
+      "bytes": 5220,
+      "meshes": 3,
+      "materials": 3,
+      "animations": 0,
+      "minYMm": 0,
+      "sizeMm": [
+        65,
+        18.9,
+        72
+      ],
+      "elapsedMs": 5,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P1_08_lod2.glb"
+    },
+    {
+      "ok": true,
+      "bytes": 5212,
+      "meshes": 3,
+      "materials": 3,
+      "animations": 0,
+      "minYMm": 0,
+      "sizeMm": [
+        63,
+        16.8,
+        71
+      ],
+      "elapsedMs": 5,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P2_01_lod2.glb"
+    },
+    {
+      "ok": true,
+      "bytes": 5220,
+      "meshes": 3,
+      "materials": 3,
+      "animations": 0,
+      "minYMm": 0,
+      "sizeMm": [
+        65,
+        18.9,
+        72
+      ],
+      "elapsedMs": 4,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P2_02_lod2.glb"
+    },
+    {
+      "ok": true,
+      "bytes": 5224,
+      "meshes": 3,
+      "materials": 3,
+      "animations": 0,
+      "minYMm": 0,
+      "sizeMm": [
+        65,
+        18.9,
+        72
+      ],
+      "elapsedMs": 5,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P2_04R_lod2.glb"
+    },
+    {
+      "ok": true,
+      "bytes": 5220,
+      "meshes": 3,
+      "materials": 3,
+      "animations": 0,
+      "minYMm": 0,
+      "sizeMm": [
+        63.2,
+        20.2,
+        68
+      ],
+      "elapsedMs": 5,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P2_09_lod2.glb"
+    },
+    {
+      "ok": true,
+      "bytes": 5212,
+      "meshes": 3,
+      "materials": 3,
+      "animations": 0,
+      "minYMm": 0,
+      "sizeMm": [
+        63,
+        16.8,
+        71
+      ],
+      "elapsedMs": 5,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_01_lod2.glb"
+    },
+    {
+      "ok": true,
+      "bytes": 5212,
+      "meshes": 3,
+      "materials": 3,
+      "animations": 0,
+      "minYMm": 0,
+      "sizeMm": [
+        63,
+        16.8,
+        71
+      ],
+      "elapsedMs": 7,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_02_lod2.glb"
+    },
+    {
+      "ok": true,
+      "bytes": 5220,
+      "meshes": 3,
+      "materials": 3,
+      "animations": 0,
+      "minYMm": 0,
+      "sizeMm": [
+        63.2,
+        20.2,
+        68
+      ],
+      "elapsedMs": 4,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_03_lod2.glb"
+    },
+    {
+      "ok": true,
+      "bytes": 5220,
+      "meshes": 3,
+      "materials": 3,
+      "animations": 0,
+      "minYMm": 0,
+      "sizeMm": [
+        65,
+        18.9,
+        72
+      ],
+      "elapsedMs": 4,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_05_lod2.glb"
+    },
+    {
+      "ok": true,
+      "bytes": 5212,
+      "meshes": 3,
+      "materials": 3,
+      "animations": 0,
+      "minYMm": 0,
+      "sizeMm": [
+        63,
+        16.8,
+        71
+      ],
+      "elapsedMs": 5,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_06_lod2.glb"
+    },
+    {
+      "ok": true,
+      "bytes": 5212,
+      "meshes": 3,
+      "materials": 3,
+      "animations": 0,
+      "minYMm": 0,
+      "sizeMm": [
+        63,
+        16.8,
+        71
+      ],
+      "elapsedMs": 4,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_08_lod2.glb"
+    },
+    {
+      "ok": true,
+      "bytes": 12080,
+      "meshes": 3,
+      "materials": 3,
+      "animations": 0,
+      "minYMm": 0,
+      "sizeMm": [
+        47.6,
+        23,
+        47.6
+      ],
+      "elapsedMs": 6,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_02_lod2.glb"
+    },
+    {
+      "ok": true,
+      "bytes": 5220,
+      "meshes": 3,
+      "materials": 3,
+      "animations": 0,
+      "minYMm": 0,
+      "sizeMm": [
+        66,
+        13.8,
+        72
+      ],
+      "elapsedMs": 5,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_04_lod2.glb"
+    },
+    {
+      "ok": true,
+      "bytes": 12080,
+      "meshes": 3,
+      "materials": 3,
+      "animations": 0,
+      "minYMm": 0,
+      "sizeMm": [
+        47.6,
+        23,
+        47.6
+      ],
+      "elapsedMs": 6,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_05_lod2.glb"
+    },
+    {
+      "ok": true,
+      "bytes": 5220,
+      "meshes": 3,
+      "materials": 3,
+      "animations": 0,
+      "minYMm": 0,
+      "sizeMm": [
+        65,
+        18.9,
+        72
+      ],
+      "elapsedMs": 5,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_06_lod2.glb"
+    },
+    {
+      "ok": true,
+      "bytes": 15724,
+      "meshes": 3,
+      "materials": 3,
+      "animations": 0,
+      "minYMm": 0,
+      "sizeMm": [
+        52,
+        23.2,
+        52
+      ],
+      "elapsedMs": 5,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_07_lod2.glb"
+    },
+    {
+      "ok": true,
+      "bytes": 15724,
+      "meshes": 3,
+      "materials": 3,
+      "animations": 0,
+      "minYMm": 0,
+      "sizeMm": [
+        52,
+        23.2,
+        52
+      ],
+      "elapsedMs": 4,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_08_lod2.glb"
+    },
+    {
+      "ok": true,
+      "bytes": 12076,
+      "meshes": 3,
+      "materials": 3,
+      "animations": 0,
+      "minYMm": 0,
+      "sizeMm": [
+        47.6,
+        23,
+        47.6
+      ],
+      "elapsedMs": 5,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_01_lod2.glb"
+    },
+    {
+      "ok": true,
+      "bytes": 5220,
+      "meshes": 3,
+      "materials": 3,
+      "animations": 0,
+      "minYMm": 0,
+      "sizeMm": [
+        66,
+        13.8,
+        72
+      ],
+      "elapsedMs": 4,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_04_lod2.glb"
+    },
+    {
+      "ok": true,
+      "bytes": 15724,
+      "meshes": 3,
+      "materials": 3,
+      "animations": 0,
+      "minYMm": 0,
+      "sizeMm": [
+        52,
+        23.2,
+        52
+      ],
+      "elapsedMs": 6,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_05_lod2.glb"
+    },
+    {
+      "ok": true,
+      "bytes": 5220,
+      "meshes": 3,
+      "materials": 3,
+      "animations": 0,
+      "minYMm": 0,
+      "sizeMm": [
+        65,
+        18.9,
+        72
+      ],
+      "elapsedMs": 4,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_08_lod2.glb"
+    }
+  ],
+  "engine2_r3fUseGLTF": [
+    {
+      "ok": true,
+      "nodes": 5,
+      "meshes": 0,
+      "animations": 0,
+      "elapsedMs": 119,
+      "file": "assets/3d/ecosystem/ag/Bundle_MOTHER/Bundle_MOTHER.glb"
+    },
+    {
+      "ok": true,
+      "nodes": 56,
+      "meshes": 34,
+      "animations": 4,
+      "elapsedMs": 73,
+      "file": "assets/3d/ecosystem/ag/Child_Tray_B/lod0/Child_Tray_B.glb"
+    },
+    {
+      "ok": true,
+      "nodes": 55,
+      "meshes": 33,
+      "animations": 4,
+      "elapsedMs": 27,
+      "file": "assets/3d/ecosystem/ag/Child_Tray_B/lod1/Child_Tray_B_lod1.glb"
+    },
+    {
+      "ok": true,
+      "nodes": 55,
+      "meshes": 33,
+      "animations": 4,
+      "elapsedMs": 23,
+      "file": "assets/3d/ecosystem/ag/Child_Tray_B/lod2/Child_Tray_B_lod2.glb"
+    },
+    {
+      "ok": true,
+      "nodes": 5,
+      "meshes": 3,
+      "animations": 0,
+      "elapsedMs": 13,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P1_01_lod2.glb"
+    },
+    {
+      "ok": true,
+      "nodes": 5,
+      "meshes": 3,
+      "animations": 0,
+      "elapsedMs": 9,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P1_02_lod2.glb"
+    },
+    {
+      "ok": true,
+      "nodes": 5,
+      "meshes": 3,
+      "animations": 0,
+      "elapsedMs": 12,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P1_06_lod2.glb"
+    },
+    {
+      "ok": true,
+      "nodes": 5,
+      "meshes": 3,
+      "animations": 0,
+      "elapsedMs": 11,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P1_08_lod2.glb"
+    },
+    {
+      "ok": true,
+      "nodes": 5,
+      "meshes": 3,
+      "animations": 0,
+      "elapsedMs": 14,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P2_01_lod2.glb"
+    },
+    {
+      "ok": true,
+      "nodes": 5,
+      "meshes": 3,
+      "animations": 0,
+      "elapsedMs": 8,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P2_02_lod2.glb"
+    },
+    {
+      "ok": true,
+      "nodes": 5,
+      "meshes": 3,
+      "animations": 0,
+      "elapsedMs": 11,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P2_04R_lod2.glb"
+    },
+    {
+      "ok": true,
+      "nodes": 5,
+      "meshes": 3,
+      "animations": 0,
+      "elapsedMs": 10,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P2_09_lod2.glb"
+    },
+    {
+      "ok": true,
+      "nodes": 5,
+      "meshes": 3,
+      "animations": 0,
+      "elapsedMs": 10,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_01_lod2.glb"
+    },
+    {
+      "ok": true,
+      "nodes": 5,
+      "meshes": 3,
+      "animations": 0,
+      "elapsedMs": 10,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_02_lod2.glb"
+    },
+    {
+      "ok": true,
+      "nodes": 5,
+      "meshes": 3,
+      "animations": 0,
+      "elapsedMs": 11,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_03_lod2.glb"
+    },
+    {
+      "ok": true,
+      "nodes": 5,
+      "meshes": 3,
+      "animations": 0,
+      "elapsedMs": 8,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_05_lod2.glb"
+    },
+    {
+      "ok": true,
+      "nodes": 5,
+      "meshes": 3,
+      "animations": 0,
+      "elapsedMs": 9,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_06_lod2.glb"
+    },
+    {
+      "ok": true,
+      "nodes": 5,
+      "meshes": 3,
+      "animations": 0,
+      "elapsedMs": 8,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_08_lod2.glb"
+    },
+    {
+      "ok": true,
+      "nodes": 5,
+      "meshes": 3,
+      "animations": 0,
+      "elapsedMs": 9,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_02_lod2.glb"
+    },
+    {
+      "ok": true,
+      "nodes": 5,
+      "meshes": 3,
+      "animations": 0,
+      "elapsedMs": 8,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_04_lod2.glb"
+    },
+    {
+      "ok": true,
+      "nodes": 5,
+      "meshes": 3,
+      "animations": 0,
+      "elapsedMs": 6,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_05_lod2.glb"
+    },
+    {
+      "ok": true,
+      "nodes": 5,
+      "meshes": 3,
+      "animations": 0,
+      "elapsedMs": 10,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_06_lod2.glb"
+    },
+    {
+      "ok": true,
+      "nodes": 5,
+      "meshes": 3,
+      "animations": 0,
+      "elapsedMs": 8,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_07_lod2.glb"
+    },
+    {
+      "ok": true,
+      "nodes": 5,
+      "meshes": 3,
+      "animations": 0,
+      "elapsedMs": 7,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_08_lod2.glb"
+    },
+    {
+      "ok": true,
+      "nodes": 5,
+      "meshes": 3,
+      "animations": 0,
+      "elapsedMs": 10,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_01_lod2.glb"
+    },
+    {
+      "ok": true,
+      "nodes": 5,
+      "meshes": 3,
+      "animations": 0,
+      "elapsedMs": 7,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_04_lod2.glb"
+    },
+    {
+      "ok": true,
+      "nodes": 5,
+      "meshes": 3,
+      "animations": 0,
+      "elapsedMs": 9,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_05_lod2.glb"
+    },
+    {
+      "ok": true,
+      "nodes": 5,
+      "meshes": 3,
+      "animations": 0,
+      "elapsedMs": 8,
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_08_lod2.glb"
+    }
+  ],
+  "vp5_4ClassFallbacks": [
+    {
+      "faultClass": "404_not_found",
+      "url": "http://127.0.0.1:36651/fault/404.glb",
+      "ok": false,
+      "level": "L1_VP5",
+      "reason": "http_404",
+      "geoSource": "vp5_poster_t1a",
+      "elapsedMs": 22,
+      "within3000ms": true,
+      "silentFallbackToT1APoster": true,
+      "posterNaturalWidth": 1200
+    },
+    {
+      "faultClass": "corrupt_binary",
+      "url": "http://127.0.0.1:36651/fault/corrupt.glb",
+      "ok": false,
+      "level": "L1_VP5",
+      "reason": "corrupt_glb",
+      "geoSource": "vp5_poster_t1a",
+      "elapsedMs": 150,
+      "within3000ms": true,
+      "silentFallbackToT1APoster": true,
+      "posterNaturalWidth": 1200
+    },
+    {
+      "faultClass": "503_unavailable",
+      "url": "http://127.0.0.1:36651/fault/503.glb",
+      "ok": false,
+      "level": "L1_VP5",
+      "reason": "http_503",
+      "geoSource": "vp5_poster_t1a",
+      "elapsedMs": 19,
+      "within3000ms": true,
+      "silentFallbackToT1APoster": true,
+      "posterNaturalWidth": 1200
+    },
+    {
+      "faultClass": "timeout_gt_3000ms",
+      "url": "http://127.0.0.1:36651/fault/slow_timeout.glb",
+      "ok": false,
+      "level": "L1_VP5",
+      "reason": "timeout_3000ms",
+      "geoSource": "vp5_poster_t1a",
+      "elapsedMs": 3009,
+      "within3000ms": true,
+      "silentFallbackToT1APoster": true,
+      "posterNaturalWidth": 1200
+    }
+  ],
+  "seriesB_runtimeChecks": {
+    "desktopStandalone": {
+      "ok": true,
+      "viewMode": "bundle_standalone",
+      "shadowProfile": {
+        "id": "T2-A",
+        "minViewportPx": 768,
+        "shadowMapEnabled": true,
+        "shadowMapSize": 512,
+        "shadowType": "PCFShadowMap",
+        "bakedContactAo": false
+      },
+      "disposeDelta": 0
+    },
+    "mobileSceneHybrid": {
+      "ok": true,
+      "viewMode": "scene_hybrid",
+      "shadowProfile": {
+        "id": "T2-B",
+        "maxViewportPx": 767,
+        "shadowMapEnabled": false,
+        "shadowMapSize": 0,
+        "shadowType": "baked_contact_ao",
+        "bakedContactAo": true
+      },
+      "disposeDelta": 0
+    },
+    "drawerDensityDesktop": "T4-A",
+    "drawerDensityMobile": "T4-B",
+    "shadowSelectDesktop": "T2-A",
+    "shadowSelectMobile": "T2-B",
+    "p2CriticalDamping": {
+      "monotonic": true,
+      "maxOvershootDeg": 0
+    },
+    "v1T3Privilege": {
+      "defaultMode": "T3-A",
+      "hoverUsMode": "T3-B",
+      "hoverUsShowsAirHint": true,
+      "hoverUkHidesUsAirHint": true
+    },
+    "g0Bridge": {
+      "slotId": "AGENT_SLOT_BUNDLE_B_G0",
+      "snapshotsCount": 2,
+      "lastSnapshot": {
+        "slotId": "AGENT_SLOT_BUNDLE_B_G0",
+        "sourceEvent": "sv:bundle:focus_bay",
+        "viewMode": "scene_hybrid",
+        "lidDeg": 72,
+        "activeHotspot": "HS_BAY_GRID",
+        "focusedBay": 2,
+        "skuId": "P4-02",
+        "labReportRef": "ISO17025-2026-P402",
+        "activeDietFilter": "Nut-Free",
+        "motionOff": false,
+        "smartModelBound": true,
+        "llmCallsCount": 0
+      },
+      "llmCallsCount": 0,
+      "badPriceRejected": true,
+      "badPromptRejected": true
+    }
+  }
+}

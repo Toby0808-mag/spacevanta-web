@@ -1,0 +1,21 @@
+{
+  "_说明": "序列 B L5@v01 主干母装配根登记（显式三锚点 732 B 正式版；正式键 sv-model/assets/bundle/Bundle_MOTHER.glb；legacy_key 保留旧 m/bundle/ 键兼容不断链；仅走自定义域 assets.spacevanta.com）",
+  "protocol": "docs/protocols/12_模型资产与全局驱动层协议_v1.0.md §1",
+  "models_base": "https://assets.spacevanta.com/",
+  "series": "B",
+  "l5": "L5@v01",
+  "models": [
+    {
+      "file": "Bundle_MOTHER.glb",
+      "id": "Bundle_MOTHER",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "sv-model/assets/bundle/Bundle_MOTHER.glb",
+      "legacy_key": "m/bundle/mother/Bundle_MOTHER.glb",
+      "sha256": "d891b578c0bb4dabc382aab979114416700fb8646ee41f245709e7cd7caf24c9",
+      "bytes": 732,
+      "in_repo": true,
+      "status": "IN_MAIN_REGISTERED"
+    }
+  ]
+}
