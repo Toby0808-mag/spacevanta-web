@@ -10,6 +10,7 @@ SCOPE: web/public/sv-global-cart/
 SCOPE: web/public/sv-cart/
 SCOPE: web/components/sv-cart/sv-cart-drawer.html
 SCOPE: web/public/sv-driver/
+L4_REF: sv-theme/global-cart/X/X/L4/global_cart_l4.md
 VERIFY_REF: verify/ag/VERIFY_global-cart_v01.md
 DRIVE_SYNCED: yes
 TRIAL_CLEANED: yes
