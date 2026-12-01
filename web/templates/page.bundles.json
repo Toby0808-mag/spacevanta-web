@@ -1,13 +1,10 @@
 {
   "sections": {
-    "bundle-mother": {
-      "type": "bundle-mother",
+    "sv-bundle-workspace": {
+      "type": "sv-bundle-workspace",
       "settings": {
-        "heading_override": "Precision 6-Bay Curated Tray",
-        "enable_cross_pool": true,
-        "enable_f2_mto_hint": true,
-        "allow_seasonal_accent": true,
-        "color_scheme": "scheme-1"
+        "heading": "Build Your 6-Bay",
+        "view_variant": "three_quarter"
       },
       "disabled": false,
       "blocks": {},
@@ -15,6 +12,6 @@
     }
   },
   "order": [
-    "bundle-mother"
+    "sv-bundle-workspace"
   ]
 }

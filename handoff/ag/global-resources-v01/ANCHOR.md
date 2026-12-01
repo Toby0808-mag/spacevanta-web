@@ -1,29 +1,24 @@
-GOAL: 完成 Bundle `L3r2-A` 打回清理与 `L3r2-B` & `V1/P1/P2` 立项申请、修复全站软特效 `sv-seam-field` 实机挂载可见性、清理残留/未通过文件，并将除 `L3r2-A` Bundle 模型外的全部已验证模版纳入 `/pre-publish/` 且带 `NOTIFY`（非最终初始发布版本）标识同步合入 `main`。
+GOAL: 重构 Bundle 3D 交互机制（真实 Worker 链接、3D 内直接拉出/互换/拖入、0ms 零延迟同步、消除防误触与抖动）、优化 MTO 中心块点击弹出 Short Info Intro，并将新开模版（`trust-system` + `scene-bundle-fusion`）与全部改动带 `NOTIFY`（V1 跑动与全部模版后续升级变动）批准合入 `main`。
 
 PROGRESS:
-- [已完成 · Bundle `L3r2-A` 打回回滚与 `L3r2-B` 立项及 `V1/P1/P2` 申请]
-  - 回滚清理本地 `L3r2-A` 未通过资产（`Child_Tray/lod*/MODEL_MANIFEST.json`、`SV_CHILD_COLD_P2/*.webp`），移除首页 Bundle 沉睡区 `cold-p2-01.png` 注入（保持纯净建筑级 6 格 SVG 蓝图，`0 WebGL`），在 `links/LINKS.md` 与 `deferred/def-bundle-b-l3r2-01/PROPOSAL.md` 标明 `DEFERRED`（`NOTIFY`）。
-  - 提交并双端同步（GitHub + Drive `requests/`）：`requests/PROJECT/bundle-B-L3r2-v01.request.md`（附可视化估价单 `delivery/ag-global-resources-v01/bundle-B-L3r2-v01.estimate.html`）、`requests/V1/bundle-B-L3r2-v1.request.md`、`requests/P1/bundle-B-L3r2-p1.request.md`、`requests/P2/bundle-B-L3r2-p2.request.md`。
-- [已完成 · SoftFX 1.0 `sv-seam-field` 实机未见根因修复与验证]
-  - 根因：`web/sections/` 原先 0 个节点携带 `data-sv-seam` 属性，且部分宿主 `overflow: hidden` 裁切 `::after` 棱角。
-  - 修复：在全站 12 处结构边界（`global-header`、`hero-bridge` 根边界与 Band B/C、`home-core-showcase`、`sv-catalog-shelf`、`sv-seasonal-capsule`、`sv-privilege-faq`、`sv-global-footer`、`sv-global-pdp`、`sv-global-collection`、`sv-global-cart`、`bundle-mother`、`bundle-statement`）接入 `data-sv-seam`，修正 `sv-seam-field.css`（`bottom: 0`、`z-index: 3`、光学基线与滚动棘轮可见度）与 `sv-seam-field.js`（`MutationObserver` 兼容 Shopline 编辑器动态重绘）；Playwright 验证 `TIDAL_GLIDE` / `BEVEL_DWELL` / `WHEEL_DETENT` / `CHECKOUT_ZERO_INJECTION` 全部 PASS。
-- [已完成 · 协议级残留清理与 `/pre-publish/` + `main` 合入（`NOTIFY`）]
-  - 清理 `web/sections/` 9 处冗余重复 `.css/.js`、8 个旧骨架模板、全仓库 `0` 处 `{{!--` 注释、已作废申请（`bundle-child-u1-rerun-v01`、`scene-matcha-rerun-v01`）及 Drive 旧测试包。
-  - 更新 `pre-publish/STATUS_MATRIX.md`、`pre-publish/NOTIFY_PRE_INITIAL_RELEASE.md`、`pre-publish/NEXT_BATCH_RUNBOOK.md`，注明 `NOTIFY · STAGED_PRE_INITIAL_RELEASE`（非最终初始发布版本），打包 `spacevanta-treat5-live-v16-notify.zip` 上传 Drive 并合入 `main`。
+- [已完成 · Bundle 交互重构]
+  - `sv-glb-stage.js` -> `sv-glb-stage.bundle.js`：为 `bay_1..bay_6` 挂载静态不可见 `bayHitMeshes`（消除边缘/空槽穿透与误合盒盖）；仅点击 `lid_panel/lidPivot/lid_hinge/HS_SV_CREST/svLogoGroup` 才开关盒盖；改用起止点 `12px` 直线位移死区且悬停倾角归零（消除抖动与选中变成旋转模型）；按槽位同步 diff + `gen` 防竞态 + 纹理缓存预热实现 **0ms 瞬时删除/替换**；支持直接按住 3D 盒内商品卡拉出托盘外/拖至 `Don't want it` 移除或拖向另一槽位互换，并支持从页面卡片直接拖入任意 3D 槽位。
+  - `sv-home-core-showcase.js` + `sv-routine-draft.js` + `sv-fusion-tray.js` + `sv-bundle-workspace.js`：首页与新开的 Bundle/Scene 独立页均接入 `/bundle/pool` 真实 Worker 数据，3D 盒中点击与页面商品卡均直连真实 `/products/...` 链接与实图。
+- [已完成 · MTO 中心块 Short Info Intro]
+  - 四周 4 块独立小方块负责切换中心主方块商品；点击中心主方块不再切换下一件，改为触发 `onMtoCenterInfo` 展开当前商品 **Short Info Intro** 精简简介卡（真实商品图、规格标签、`/products/...` 详情入口与定制参数直达）。
+- [已完成 · 新开模版批准合入 `main`（`NOTIFY`）]
+  - 更新 `pre-publish/STATUS_MATRIX.md`、`pre-publish/NOTIFY_PRE_INITIAL_RELEASE.md`，明确标注 **`NOTIFY`：V1 跑动与全部模版后续升级变动仍在进行中**，并合入 `main` 且打包上传 `spacevanta-treat5-live-v18-notify.zip`。
 
 CONSTRAINTS:
-- 严格遵循 `AGENTS.md`、`docs/protocols/00_总协议_v3.0.md`、`contracts/GLOBAL_LAYER_CONTRACT.md`、`15_配额纪律协议_v5.0.md`、`16_上下文接力协议_v1.0.md`。
-- 未获用户签署「批准立项」及 Gemini 复核前，绝不偷跑 `Bundle L3r2-B` 或 `V1/P1/P2` 构建。
-- 不碰 Checkout 源码/布局；品牌词锁 `translate="no" class="notranslate"`；零裸 hex；`Matcha Nut Crisps` 永久取消。
+- 严格遵循 `AGENTS.md`、`docs/protocols/00_总协议_v3.0.md`、`contracts/GLOBAL_LAYER_CONTRACT.md`。
+- 不碰 Checkout；品牌词锁 `translate="no" class="notranslate"`；零裸 hex；R2 `Child_Tray_B.glb`（lod0/1/2）已实测 `200 OK`。
 
 BRANCH_OR_PATH:
 - 主线与分支：`main`（已带 `NOTIFY` 合入）& `ag/global-resources-v01`
-- 预发布中心：`pre-publish/STATUS_MATRIX.md`、`pre-publish/NOTIFY_PRE_INITIAL_RELEASE.md`
-- 立项与申请：`requests/PROJECT/bundle-B-L3r2-v01.request.md`、`requests/{V1,P1,P2}/bundle-B-L3r2-{v1,p1,p2}.request.md`
-- 锚点路径：`handoff/ag/global-resources-v01/ANCHOR.md`
+- 最新 Drive 主题包：`spacevanta-treat5-live-v18-notify.zip`（Parent: `0AGu6DP2umvJSUk9PVA`）
 
 NEXT:
-1. 等待用户对 `bundle-B-L3r2-v01.request.md` 签署「批准立项」及 Gemini 对 `V1/P1/P2` 复核 + 用户批准。
-2. 获批后执行 `Bundle L3r2-B` 单层零穿模 GLB 与 4100K 正交 Cold P2 2D 映射构建，上传 R2 并收口剩余 `DEFERRED` 路由后解除 `NOTIFY` 转正式初始发布版。
+1. 用户上传 `spacevanta-treat5-live-v18-notify.zip` 至 Shopline OS 3.0 实机验收 Bundle 3D 直接拉出/拖入 0ms 响应与 MTO 中心块 Short Info Intro。
+2. 推进各模版 V1 跑动与后续升级变动。
 
-UPDATED: 2026-12-01 17:22
+UPDATED: 2026-12-01 22:45

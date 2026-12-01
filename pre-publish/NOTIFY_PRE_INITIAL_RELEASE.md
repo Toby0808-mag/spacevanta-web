@@ -1,39 +1,28 @@
-# NOTIFY · 阶段性预发布合入声明（非最终初始发布版本）
+# NOTIFY · 阶段性预发布合入声明（V1 跑动与全部模版后续升级变动）
 
 - **STAMP**: `NOTIFY`
-- **RELEASE_STAGE**: `PRE_INITIAL_RELEASE`（**非最终初始发布版本**）
-- **APPROVED_ACTION**: 除被打回的 `L3r2-A` Bundle 模型外，其余已通过实机编译与结构校验的全站模版与全局软特效纳入 `/pre-publish/` 并同步合入 `main`。
+- **RELEASE_STAGE**: `STAGED_PRE_INITIAL_RELEASE · V1_RUNNER_AND_ALL_TEMPLATE_UPGRADES_PENDING`
+- **NOTICE**: **本版本并非最终初始发布版本。所有新开模版与已合入模版后续仍包含 V1 变体跑动及全量模版的升级变动。**
+- **APPROVED_ACTION**: 将新开模版（`trust-system`、`scene-bundle-fusion`）、Bundle 序列 B（`L3r2-B & V1/P1/P2` -> `L5@v01`）交互重构及 MTO 中心块 Short Info Intro 同步合入 `main`。
 - **DATE**: `2026-12-01`
 
 ---
 
-## 1. 本次 `NOTIFY` 纳入并合入 `main` 的范围
+## 1. 本次 `NOTIFY` 同步合入 `main` 的新增与重构项
 
-1. **全局底层与驱动层**：
-   - `sv-dna-global-kit`（`L5@v01`）
-   - `sv-driver-hub.js`（`v1.2.0`，对齐 R2 桶根路径与 MTO `1+4` 独立方块、Scene 双商品轮播与浮空升维舞台）
-   - `sv-seam-field`（SoftFX 1.0 · `L5@v01`，已完成全站 12 处 `[data-sv-seam]` 结构缝绑定、`overflow: hidden` 防裁切修正、编辑器 `MutationObserver` 动态重扫及 Checkout 双重物理零注入验证）
-2. **首页与全局头尾模版**：
-   - `global-header`（`L5@v01`）
-   - `hero-bridge`（`L5@v04` · Scene 轮播 + 正中无背景板浮空 3D 空间）
-   - `home-core-showcase`（`L5@v02` · Scene 实时舞台 + MTO `1+4` 独立方块 `200 OK` + Bundle 6 槽 `Don't want it` 移出交互框架；Bundle 沉睡区暂保纯净建筑级 6 格 SVG 蓝图）
-   - `sv-catalog-shelf`（`L5@v01` V02）
-   - `sv-seasonal-capsule`（`L5@v01`）
-   - `sv-privilege-faq`（`L5@v01`）
-   - `sv-global-footer`（`L5@v01`）
-3. **核心交易与目录默认模版（旧骨架占位已全部移除）**：
-   - `sv-global-pdp` -> 默认 `web/templates/product.json`
-   - `sv-global-collection` -> 默认 `web/templates/collection.json`
-   - `sv-collections-redirect` -> `web/templates/collections_all.json`（禁用 `/collections` 总表并重定向至 `/collections/all`，保留 All Products）
-   - `sv-global-cart` -> 默认 `web/templates/cart.json`（零触碰 Shopline Checkout）
+1. **新开独立页模版（已修全量 Sline 单引号、对齐公共 `SVCart` 与 SoftFX）**：
+   - `sv-trust-hub` + `sv-policy-care-doc` + `sv-trust-kit`（`page.trust.json`、`page.policy-doc.json`、`page.customer-care.json`）
+   - `sv-scene-routine` + `sv-bundle-workspace` + `sv-routine-fusion`（`page.scene.json`、`page.routines.json`、`page.bundles.json`）
+2. **Bundle 交互机制重构（`sv-glb-stage.js` + `sv-home-core-showcase.js` + `sv-routine-draft.js` + `sv-fusion-tray.js` + `sv-bundle-workspace.js`）**：
+   - **真实 Worker 数据双端直连**：首页与新开的 Bundle/Scene 独立页均接入 `/bundle/pool` 实时数据；点击 3D 盒中商品卡与页面商品卡均可直接打开真实 Shopline 商品链接（`/products/...`）并查看实时规格与商品图。
+   - **3D 盒内直接拉出 / 互换 / 拖入 & 0ms 零延迟**：按住 3D 盒内已占槽位可直接将商品卡拉出托盘外或拖到「Don't want it」移除、或直接拖至另一槽位互换；从下方列表可直接拖入任意 3D 槽位。移除/替换采用同步按槽位 diff + 每槽位 generation 计数 + 纹理缓存预热，消除异步串行重载延迟。
+   - **消除误触与抖动**：每个槽位挂静态不可见 hitbox（空槽/边缘点击不会穿透至盒体或误合盒盖）；仅点击盒盖/铰链/徽标才开关盒盖；改用起止点直线位移死区（`12px`）且取消悬停倾角抖动。
+3. **MTO 交互优化**：
+   - 四周 4 块独立小方块负责切换中心主方块商品；点击中心独立方块不再切换下一件，改为弹出当前居中商品的 **Short Info Intro** 精简简介卡（真实商品图、规格标签、`/products/...` 详情入口与定制参数直达）。
 
 ---
 
-## 2. 未纳入项与转为「最终初始发布版本」的前置收口条件
-
-1. **Bundle 模型 B 代次重建（`L3r2-A` 已打回）**：
-   - 立项申请：`requests/PROJECT/bundle-B-L3r2-v01.request.md`（附可视化估价单 `delivery/ag-global-resources-v01/bundle-B-L3r2-v01.estimate.html`）
-   - 变体与精细度申请：`requests/V1/bundle-B-L3r2-v1.request.md`、`requests/P1/bundle-B-L3r2-p1.request.md`、`requests/P2/bundle-B-L3r2-p2.request.md`
-   - 待用户批准立项及 Gemini 复核通过后，执行单层零内胆双层穿模的 `Child_Tray` B 代次构建与 4100K 高精正交 Cold P2 2D 映射渲染并覆盖 R2。
-2. **全站 `links/LINKS.md` 剩余 `DEFERRED` 项收口**：
-   - 待独立页模版（Bundle Mother / MTO Mother / Scene Hub / 政策页）与 `catalog` / `mto-model` Worker 全量开放后，清零 `DEFERRED` 并晋升至 `pre-publish/ready/*.check.md` 正式初始发布版本。
+## 2. `NOTIFY` 后续演进清单（解除 `NOTIFY` 前置条件）
+- 各模版 V1 变体跑动与择优转正（含 Trust / Scene-Bundle Fusion / Global PDP / Collection / Cart 后续升级变动）。
+- MTO / Scene 剩余已登记 P1/P2 升级项验收与 R2 同步。
+- 全站 `links/LINKS.md` 剩余 `DEFERRED` 路由与 `catalog` / `mto-model` Worker 收口清零后，晋升 `pre-publish/ready/*.check.md` 正式初始发布版。
