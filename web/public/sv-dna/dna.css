@@ -68,6 +68,13 @@
   --sv-dur: var(--svd-dur);
   --svd-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --svd-focus: 0 0 0 2px var(--svd-paper), 0 0 0 4px var(--svd-seam);
+
+  /* MTO L5@v02 PALETTE v1.2.1 Calibration */
+  --svd-sage-tint: #EDF3EC;
+  --sv-sage-tint: var(--svd-sage-tint);
+  --svd-ink-muted: #6B655C;
+  --sv-ink-muted: var(--svd-ink-muted);
+  --sv-border-warm: var(--svd-line);
 }
 
 /* E2 Season Kill Switch (?sv_season=off): lock seam & accent to base DNA */

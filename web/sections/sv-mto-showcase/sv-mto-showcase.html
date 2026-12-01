@@ -1,0 +1,156 @@
+{{#var sv_mto_css = "sv-mto-showcase/sv-mto-showcase.css" | asset_url() /}}
+{{#var sv_mto_driver = "sv-driver/MtoGlobalDriver.js" | asset_url() /}}
+{{#var sv_mto_cold_01 = "sv-mto-showcase/SV_CHILD_COLD_MTO_V1C_01.webp" | asset_url() /}}
+{{#var sv_mto_cold_02 = "sv-mto-showcase/SV_CHILD_COLD_MTO_V1C_02.webp" | asset_url() /}}
+{{#var sv_mto_cold_03 = "sv-mto-showcase/SV_CHILD_COLD_MTO_V1C_03.webp" | asset_url() /}}
+{{#var sv_mto_cold_04 = "sv-mto-showcase/SV_CHILD_COLD_MTO_V1C_04.webp" | asset_url() /}}
+{{#stylesheet sv_mto_css unique_key=sv_mto_css preload=true rel="stylesheet" /}}
+
+<section
+  class="sv-mto-v1c"
+  data-sv-mto-v1c
+  data-sv-l5="L5@v02"
+  data-sv-market="{{ section.settings.market | default('hk') }}"
+  data-sv-mode="{{ section.settings.initial_mode | default('cold') }}"
+  data-sv-models-base="{{ section.settings.models_base | default('https://assets.spacevanta.com/sv-model/assets/mto/') }}"
+  aria-labelledby="sv-mto-v1c-heading"
+>
+  <header class="sv-mto-v1c__head">
+    <p class="sv-mto-v1c__eyebrow">
+      <span translate="no" class="notranslate">SpaceVanta</span> · <span translate="no" class="notranslate">MTO</span> Bespoke Hardware
+    </p>
+    <h2 id="sv-mto-v1c-heading" class="sv-mto-v1c__title">
+      4100K Architectural <span translate="no" class="notranslate">MTO</span> Showcase
+    </h2>
+    <p class="sv-mto-v1c__sub">
+      Crafted beyond standard <span translate="no" class="notranslate">Scene</span> &amp; <span translate="no" class="notranslate">Bundle</span> editions by <span translate="no" class="notranslate">Space Vanta</span> — select an edition to inspect on the central brushed pedestal.
+    </p>
+  </header>
+
+  <div class="sv-mto-v1c__grid" role="tablist" aria-label="Featured MTO Products">
+    <div class="sv-mto-v1c__col">
+      <button type="button" class="sv-mto-v1c__card" role="tab" id="mto-card-01" aria-selected="true" data-mto-index="0">
+        <span class="sv-mto-v1c__collection">{{ section.settings.card1_collection | default('Bespoke Tea Architecture') }}</span>
+        <span class="sv-mto-v1c__name">{{ section.settings.card1_title | default('Architectural Tea Caddy') }}</span>
+        <span class="sv-mto-v1c__craft">{{ section.settings.card1_craft | default('Double-Wall Anodized · 45° Pewter Lid') }}</span>
+      </button>
+      <button type="button" class="sv-mto-v1c__card" role="tab" id="mto-card-02" aria-selected="false" data-mto-index="1">
+        <span class="sv-mto-v1c__collection">{{ section.settings.card2_collection | default('Atelier Scent Hardware') }}</span>
+        <span class="sv-mto-v1c__name">{{ section.settings.card2_title | default('Modular Incense Monolith') }}</span>
+        <span class="sv-mto-v1c__craft">{{ section.settings.card2_craft | default('5-Step Brushed Louvers · Seam Slot') }}</span>
+      </button>
+    </div>
+
+    <div class="sv-mto-v1c__stage-wrap">
+      <div class="sv-mto-v1c__stage">
+        <img
+          class="sv-mto-v1c__poster"
+          src="{{ sv_mto_cold_01 }}"
+          alt="{{ section.settings.card1_title | default('Architectural Tea Caddy') }}"
+          width="800"
+          height="800"
+          decoding="async"
+        >
+        <div class="sv-mto-v1c__stage-caption">
+          <span data-sv-stage-name>{{ section.settings.card1_title | default('Architectural Tea Caddy') }}</span>
+        </div>
+      </div>
+      <a
+        class="sv-mto-v1c__cta"
+        id="mto-customize-cta"
+        href="/{{ section.settings.market | default('hk') }}/pages/made-to-order?track=02&amp;sku=mto-caddy-01&amp;collection=bespoke-tea-architecture&amp;zero_reset=1"
+      >
+        Customize <span translate="no" class="notranslate">&nbsp;MTO&nbsp;</span> Specification →
+      </a>
+    </div>
+
+    <div class="sv-mto-v1c__col">
+      <button type="button" class="sv-mto-v1c__card" role="tab" id="mto-card-03" aria-selected="false" data-mto-index="2">
+        <span class="sv-mto-v1c__collection">{{ section.settings.card3_collection | default('Precision Brew Vessels') }}</span>
+        <span class="sv-mto-v1c__name">{{ section.settings.card3_title | default('Bespoke Pour-Over Carafe') }}</span>
+        <span class="sv-mto-v1c__craft">{{ section.settings.card3_craft | default('Tapered Thermal Collar · Flared Spout') }}</span>
+      </button>
+      <button type="button" class="sv-mto-v1c__card" role="tab" id="mto-card-04" aria-selected="false" data-mto-index="3">
+        <span class="sv-mto-v1c__collection">{{ section.settings.card4_collection | default('Signature Desk Objects') }}</span>
+        <span class="sv-mto-v1c__name">{{ section.settings.card4_title | default('Presentation Valet Coffret') }}</span>
+        <span class="sv-mto-v1c__craft">{{ section.settings.card4_craft | default('360° Seam Reveal · Stepped Lid') }}</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script type="application/json" data-sv-mto-schema>
+{
+  "market": "{{ section.settings.market | default('hk') }}",
+  "mode": "{{ section.settings.initial_mode | default('cold') }}",
+  "stageKey": "sv-model/assets/mto/SV_MP_MTO_STAGE_V1C_v01.glb",
+  "modelsBase": "{{ section.settings.models_base | default('https://assets.spacevanta.com/sv-model/assets/mto/') }}",
+  "items": [
+    {
+      "sku": "mto-caddy-01",
+      "collectionSlug": "bespoke-tea-architecture",
+      "collectionLabel": "{{ section.settings.card1_collection | default('Bespoke Tea Architecture') }}",
+      "title": "{{ section.settings.card1_title | default('Architectural Tea Caddy') }}",
+      "r2Key": "sv-model/product/mto/SV_MTO_PROD_01_v01.glb",
+      "coldImage": "{{ sv_mto_cold_01 }}"
+    },
+    {
+      "sku": "mto-monolith-02",
+      "collectionSlug": "atelier-scent-hardware",
+      "collectionLabel": "{{ section.settings.card2_collection | default('Atelier Scent Hardware') }}",
+      "title": "{{ section.settings.card2_title | default('Modular Incense Monolith') }}",
+      "r2Key": "sv-model/product/mto/SV_MTO_PROD_02_v01.glb",
+      "coldImage": "{{ sv_mto_cold_02 }}"
+    },
+    {
+      "sku": "mto-carafe-03",
+      "collectionSlug": "precision-brew-vessels",
+      "collectionLabel": "{{ section.settings.card3_collection | default('Precision Brew Vessels') }}",
+      "title": "{{ section.settings.card3_title | default('Bespoke Pour-Over Carafe') }}",
+      "r2Key": "sv-model/product/mto/SV_MTO_PROD_03_v01.glb",
+      "coldImage": "{{ sv_mto_cold_03 }}"
+    },
+    {
+      "sku": "mto-coffret-04",
+      "collectionSlug": "signature-desk-objects",
+      "collectionLabel": "{{ section.settings.card4_collection | default('Signature Desk Objects') }}",
+      "title": "{{ section.settings.card4_title | default('Presentation Valet Coffret') }}",
+      "r2Key": "sv-model/product/mto/SV_MTO_PROD_04_v01.glb",
+      "coldImage": "{{ sv_mto_cold_04 }}"
+    }
+  ]
+}
+</script>
+
+<script type="module">
+  import { bindShoplineLifecycle } from "{{ sv_mto_driver }}";
+  bindShoplineLifecycle();
+</script>
+
+{{#schema}}
+{
+  "name": "MTO Showcase V1-C",
+  "settings": [
+    { "type": "text", "id": "market", "label": "Default market", "default": "hk" },
+    { "type": "text", "id": "initial_mode", "label": "Initial stage mode (cold|hot)", "default": "cold" },
+    { "type": "text", "id": "models_base", "label": "R2 MTO base URL", "default": "https://assets.spacevanta.com/sv-model/assets/mto/" },
+    { "type": "text", "id": "card1_collection", "label": "Card 1 collection", "default": "Bespoke Tea Architecture" },
+    { "type": "text", "id": "card1_title", "label": "Card 1 title", "default": "Architectural Tea Caddy" },
+    { "type": "text", "id": "card1_craft", "label": "Card 1 craft", "default": "Double-Wall Anodized · 45° Pewter Lid" },
+    { "type": "text", "id": "card2_collection", "label": "Card 2 collection", "default": "Atelier Scent Hardware" },
+    { "type": "text", "id": "card2_title", "label": "Card 2 title", "default": "Modular Incense Monolith" },
+    { "type": "text", "id": "card2_craft", "label": "Card 2 craft", "default": "5-Step Brushed Louvers · Seam Slot" },
+    { "type": "text", "id": "card3_collection", "label": "Card 3 collection", "default": "Precision Brew Vessels" },
+    { "type": "text", "id": "card3_title", "label": "Card 3 title", "default": "Bespoke Pour-Over Carafe" },
+    { "type": "text", "id": "card3_craft", "label": "Card 3 craft", "default": "Tapered Thermal Collar · Flared Spout" },
+    { "type": "text", "id": "card4_collection", "label": "Card 4 collection", "default": "Signature Desk Objects" },
+    { "type": "text", "id": "card4_title", "label": "Card 4 title", "default": "Presentation Valet Coffret" },
+    { "type": "text", "id": "card4_craft", "label": "Card 4 craft", "default": "360° Seam Reveal · Stepped Lid" }
+  ],
+  "presets": [
+    {
+      "name": "MTO Showcase V1-C"
+    }
+  ]
+}
+{{/schema}}
