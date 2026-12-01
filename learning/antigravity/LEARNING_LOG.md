@@ -21,6 +21,7 @@ REVIEW|2026-11-29 06:48|ag/global-footer-L5v01|-|0
 REVIEW|2026-11-29 07:51|ag/home-core-showcase-L5v02|-|0
 REVIEW|2026-11-29 13:14|ag/sv-dna-global-kit-L5v01|fallback,global-kit,portal,sline,sv-dna,trust-strip|0
 REVIEW|2026-11-30 14:53|ag/home-catalog-shelf-L5v01-v02|-|0
+REVIEW|2026-12-01 00:09|ag/mto-r2-v1c-final-L5v02|driver,mto,shopline,v1c|0
 <!-- /REVIEWS -->
 
 ## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
@@ -39,6 +40,7 @@ TRY|T0003|2026-11-29 21:46|ag/home-core-showcase-L5v02|PASS|light-alignment,sv-d
 TRY|T0002|2026-11-29 13:20|ag/sv-dna-global-kit-L5v01|PASS|fallback,global-kit,portal,sline,sv-dna,trust-strip|Implement sv-dna-global-kit L5@v01 6 global primitives|Passed Playwright 1440x900 & 375x812 (0 overflow, 44px tap, 2.5s 3-click lock, 5-round Portal Esc focus return, CSS adjacent middot, V-P5 Zero-Reset, 6 kill switches) and STRICT_HEX=1 with rgb() tokens|-
 TRY|T0003|2026-11-29 21:44|ag/sv-dna-global-kit-L5v01|PASS|400px-drawer,ov-1a,sv-dna-global-kit|Align Desktop OV-1A to 400px right slide-out drawer per L5@v01|Playwright 1440x900 verified ovWidth=400, ovHeight=900, ovRight=1440, 375x812 bottom 82vh sheet, g0 90x90 empty, 0 console errors|-
 TRY|T0014|2026-11-30 14:53|ag/home-catalog-shelf-L5v01-v02|PASS|final-delivery,home-catalog-shelf,v1-v02-winner|Promote V02 winning E1 parameters (4:5, 20px gap, 44px pad, flex-start tabs, subtle [+], 160ms, 2px chamfer) and clean _trial/|All gates PASS (STRICT_HEX=1, paths, links, global-scan), 0 _trial/ remaining, 0 Sline errors, pure-code V02 zip packed|-
+TRY|T0015|2026-12-01 00:11|ag/mto-r2-v1c-final-L5v02|PASS|driver,mto,shopline,v1c|V1-C L4_RESULT: PASS 转正收口与三端交付|并入单一 MtoGlobalDriver.js 与 sv-mto-showcase Sline 区块（移除调试角标、补齐 &track=02、合并单一 MODEL_MANIFEST.json），清理 _trial/ 与落选变体并三端同发|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）
