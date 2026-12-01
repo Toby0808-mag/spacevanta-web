@@ -318,14 +318,17 @@
           existing = document.createElement('div');
           existing.id = slotId;
           existing.className = 'sv-overlay';
+          existing.setAttribute('data-sv-overlay-kind', 'float-3d');
           existing.setAttribute('data-sv-open', 'false');
           existing.setAttribute('hidden', '');
           existing.innerHTML =
-            '<div class="sv-overlay__head" style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--svd-line);">' +
-              '<strong data-sv-promote-title>3D Inspection</strong>' +
-              '<button type="button" class="sv-act sv-act--a3" data-portal-close aria-label="Close 3D inspection">Close</button>' +
+            '<div style="position:relative;width:min(760px,92vw);height:min(72vh,620px);pointer-events:auto;">' +
+              '<div data-sv-promote-stage style="width:100%;height:100%;background:transparent;"></div>' +
             '</div>' +
-            '<div data-sv-promote-stage style="width:100%;height:min(68vh,540px);min-height:320px;"></div>';
+            '<div style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:12px;padding:8px 14px;background:rgba(251,247,240,0.9);border:1px solid var(--svd-line);border-radius:999px;backdrop-filter:blur(10px);pointer-events:auto;">' +
+              '<strong data-sv-promote-title style="font-size:12px;color:var(--svd-ink);">3D Inspection</strong>' +
+              '<button type="button" class="sv-act sv-act--a3" data-portal-close aria-label="Close 3D inspection" style="padding:5px 12px;border-radius:999px;">Close ×</button>' +
+            '</div>';
         }
         var titleEl = existing.querySelector('[data-sv-promote-title]');
         if (titleEl) titleEl.textContent = titleText || 'SpaceVanta 3D Product Inspection';
@@ -339,7 +342,11 @@
         });
         portal.registerSlot(slotId, existing);
         portal.open(slotId, triggerEl);
-        return registry.scene.mountProduct(host, skuId, { lod: 'lod0' });
+        return registry.scene.mountProduct(host, skuId, {
+          lod: 'lod0',
+          transparentBg: true,
+          onEmptyTap: function () { portal.close(); }
+        });
       }
     })
   });

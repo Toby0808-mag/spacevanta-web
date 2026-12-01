@@ -74,43 +74,127 @@ function loadProductTexture(url) {
   });
 }
 
-function createLiveProductCardMesh(tex, accentHex) {
+function createLiveProductCardMesh(tex, accentHex, dims) {
   const group = new THREE.Group();
   group.name = 'sv_live_slot_card';
-  // Warm paper packaged box body + top real product image label
-  const bodyGeo = new THREE.BoxGeometry(0.068, 0.022, 0.068);
+  const w = (dims && dims.w) || 0.066;
+  const h = (dims && dims.h) || 0.014;
+  const d = (dims && dims.d) || 0.066;
+
+  // Single-layer warm paper packaged box body (sized to fit inside bay with zero clipping)
+  const bodyGeo = new THREE.BoxGeometry(w, h, d);
   const bodyMat = new THREE.MeshStandardMaterial({
     color: 0xfbf7f0,
     roughness: 0.78,
     metalness: 0.04
   });
   const body = new THREE.Mesh(bodyGeo, bodyMat);
-  body.position.y = 0.011;
+  body.position.y = h * 0.5;
   group.add(body);
 
-  // Brushed metal framing rim
-  const rimGeo = new THREE.BoxGeometry(0.071, 0.003, 0.071);
+  // Subtle brushed metal framing rim flush with top edge
+  const rimH = Math.max(0.002, h * 0.16);
+  const rimGeo = new THREE.BoxGeometry(w + 0.0025, rimH, d + 0.0025);
   const rimMat = new THREE.MeshStandardMaterial({
     color: accentHex || 0x313540,
     roughness: 0.42,
     metalness: 0.65
   });
   const rim = new THREE.Mesh(rimGeo, rimMat);
-  rim.position.y = 0.0215;
+  rim.position.y = h - rimH * 0.4;
+  rim.userData.isAccentRim = true;
   group.add(rim);
 
   // Top face real Worker product image plate
-  const topGeo = new THREE.PlaneGeometry(0.064, 0.064);
+  const topGeo = new THREE.PlaneGeometry(w * 0.92, d * 0.92);
   const topMat = new THREE.MeshBasicMaterial({
     color: 0xffffff,
     map: tex || null
   });
   const top = new THREE.Mesh(topGeo, topMat);
   top.rotation.x = -Math.PI / 2;
-  top.position.y = 0.0232;
+  top.position.y = h + 0.0008;
   group.add(top);
 
   return group;
+}
+
+function buildIndependentBlockUnit(w, h, d, name, mountName) {
+  const unit = new THREE.Group();
+  unit.name = name;
+
+  const metalMat = new THREE.MeshStandardMaterial({
+    color: 0x313540,
+    roughness: 0.36,
+    metalness: 0.72
+  });
+  const seamMat = new THREE.MeshStandardMaterial({
+    color: 0x1d6bff,
+    emissive: 0x0b2a78,
+    roughness: 0.28,
+    metalness: 0.18
+  });
+  const auraMat = new THREE.MeshStandardMaterial({
+    color: 0xe5ffff,
+    emissive: 0x5f8892,
+    roughness: 0.25,
+    metalness: 0.0
+  });
+  const paperMat = new THREE.MeshStandardMaterial({
+    color: 0xfbf7f0,
+    roughness: 0.78,
+    metalness: 0.04
+  });
+
+  const baseH = h * 0.72;
+  const base = new THREE.Mesh(new THREE.BoxGeometry(w, baseH, d), metalMat);
+  base.position.y = baseH * 0.5;
+  unit.add(base);
+
+  const seamH = h * 0.09;
+  const seam = new THREE.Mesh(new THREE.BoxGeometry(w * 0.97, seamH, d * 0.97), seamMat);
+  seam.position.y = baseH + seamH * 0.5;
+  seam.userData.isAccentRim = true;
+  unit.add(seam);
+
+  const auraH = h * 0.03;
+  const aura = new THREE.Mesh(new THREE.BoxGeometry(w * 0.98, auraH, d * 0.98), auraMat);
+  aura.position.y = baseH + seamH * 0.5;
+  unit.add(aura);
+
+  const deckH = h * 0.19;
+  const deck = new THREE.Mesh(new THREE.BoxGeometry(w * 0.94, deckH, d * 0.94), paperMat);
+  deck.position.y = baseH + seamH + deckH * 0.5;
+  unit.add(deck);
+
+  const mount = new THREE.Group();
+  mount.name = mountName;
+  mount.position.set(0, baseH + seamH + deckH, 0);
+  unit.add(mount);
+
+  return { unit, mount };
+}
+
+function buildProceduralMtoBlocksRig() {
+  const rig = new THREE.Group();
+  rig.name = 'SV_MP_MTO_BLOCK_PROCEDURAL';
+
+  const center = buildIndependentBlockUnit(0.21, 0.056, 0.21, 'MtoCenterShowcase', 'hero_mto_mount');
+  rig.add(center.unit);
+
+  const satCoords = [
+    [-0.21, 0, -0.16],
+    [0.21, 0, -0.16],
+    [-0.21, 0, 0.16],
+    [0.21, 0, 0.16]
+  ];
+  satCoords.forEach((pos, idx) => {
+    const sat = buildIndependentBlockUnit(0.11, 0.036, 0.11, 'HS_MTO_01_SAT_0' + (idx + 1), 'sat_mount_0' + (idx + 1));
+    sat.unit.position.set(pos[0], pos[1], pos[2]);
+    rig.add(sat.unit);
+  });
+
+  return rig;
 }
 
 function isReducedMotion() {
@@ -227,12 +311,16 @@ export async function mountGlbStage(container, opts) {
   const width = Math.max(container.clientWidth || 480, 260);
   const height = Math.max(container.clientHeight || 360, 240);
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+  const useTransparentBg = Boolean(cfg.transparentBg);
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: useTransparentBg, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(width, height, false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.1;
+  if (useTransparentBg) {
+    renderer.setClearColor(0x000000, 0);
+  }
 
   const canvas = renderer.domElement;
   canvas.className = 'sv-glb-canvas';
@@ -250,7 +338,7 @@ export async function mountGlbStage(container, opts) {
   container.appendChild(canvas);
 
   const scene = new THREE.Scene();
-  scene.background = readPaperColor();
+  scene.background = useTransparentBg ? null : readPaperColor();
 
   // 4100K Warm Studio Lighting
   scene.add(new THREE.HemisphereLight(0xfff9f0, 0xd8cfc2, 1.45));
@@ -288,11 +376,48 @@ export async function mountGlbStage(container, opts) {
   let lidNode = null;
   let lidOpen = cfg.initialLidOpen !== false;
   let targetLidRad = lidOpen ? (-72 * Math.PI / 180) : 0;
-  const bundleBayMounts = []; // index 0..5 -> { bayNode, mountNode, liveCard }
-  const mtoSlotMounts = [];   // index 0..3 -> { satNode, liveCard, basePos }
+  const bundleBayMounts = []; // index 0..5 -> { bayNode, mountNode, liveCard, dims }
+  const mtoSlotMounts = [];   // index 0..3 -> { satNode, mountNode, liveCard }
   const mtoPrismLayers = [];
+  let mtoCenterNode = null;
+  let mtoCenterMount = null;
+  let mtoCenterCard = null;
+  let mtoActiveCenterIdx = 0;
+  let lastSlotItems = [];
   let mtoExpandedToggle = false;
   let selectedSlotIdx = -1;
+
+  function discoverMtoNodes(targetRoot) {
+    mtoSlotMounts.length = 0;
+    mtoCenterNode = null;
+    mtoCenterMount = null;
+    targetRoot.traverse((n) => {
+      const nm = String(n.name || '');
+      if (nm === 'MtoCenterShowcase') {
+        mtoCenterNode = n;
+        n.children.forEach((ch) => {
+          if (ch.name === 'hero_mto_mount') mtoCenterMount = ch;
+        });
+      }
+      if (nm === 'hero_mto_mount' && !mtoCenterMount) {
+        mtoCenterMount = n;
+      }
+      const satMatch = /^HS_MTO_01_SAT_0([1-4])$/.exec(nm);
+      if (satMatch) {
+        const idx = Number(satMatch[1]) - 1;
+        n.userData.basePos = n.position.clone();
+        let mNode = null;
+        n.children.forEach((ch) => {
+          if (/^sat_mount_0[1-4]$/.test(ch.name || '')) mNode = ch;
+        });
+        mtoSlotMounts[idx] = { satNode: n, mountNode: mNode, liveCard: null, idx };
+      }
+      if (/^HS_MTO_02_(FORM|FINISH|SPEC)$/.test(nm)) {
+        n.userData.basePos = n.position.clone();
+        mtoPrismLayers.push(n);
+      }
+    });
+  }
 
   if (loaded[0] && loaded[0].model) {
     const rootModel = loaded[0].model;
@@ -301,10 +426,6 @@ export async function mountGlbStage(container, opts) {
       if ((nm === 'lid_hinge' || nm === 'lidPivot') && !lidNode) {
         lidNode = n;
       }
-      // Hide baked dummy M-Proto meshes inside Child_Tray so real Worker product cards replace them!
-      if (kind === 'bundle' && /^mproto_/i.test(nm)) {
-        n.visible = false;
-      }
       const bayMatch = /^bay_([1-6])$/.exec(nm);
       if (bayMatch) {
         const idx = Number(bayMatch[1]) - 1;
@@ -312,25 +433,80 @@ export async function mountGlbStage(container, opts) {
         n.children.forEach((ch) => {
           if (/item_mount$/.test(ch.name || '')) mountNode = ch;
         });
-        bundleBayMounts[idx] = { bayNode: n, mountNode, liveCard: null, idx };
+        // Measure baked M-Proto dummy bounding box BEFORE hiding so live cards fit single-layer with zero clipping!
+        let dims = { w: 0.064, h: 0.014, d: 0.064, minY: 0 };
+        try {
+          const tmpBox = new THREE.Box3();
+          mountNode.traverse((ch) => {
+            const cn = String(ch.name || '');
+            if (ch.isMesh && ch.geometry && (/^mproto_/i.test(cn) || /^d8_bay\d+_item_mat_mproto/i.test(cn))) {
+              ch.geometry.computeBoundingBox();
+              if (ch.geometry.boundingBox) tmpBox.union(ch.geometry.boundingBox);
+            }
+          });
+          if (isFinite(tmpBox.max.x) && isFinite(tmpBox.min.x)) {
+            const sz = tmpBox.getSize(new THREE.Vector3());
+            if (sz.x > 0.01 && sz.z > 0.01) {
+              dims = {
+                w: Math.max(0.042, Math.min(0.074, sz.x * 0.96)),
+                h: Math.max(0.010, Math.min(0.016, sz.y * 0.85)),
+                d: Math.max(0.042, Math.min(0.074, sz.z * 0.96)),
+                minY: Math.max(0, tmpBox.min.y)
+              };
+            }
+          }
+        } catch (_) {}
+        bundleBayMounts[idx] = { bayNode: n, mountNode, liveCard: null, dims, idx };
       }
-      const satMatch = /^HS_MTO_01_SAT_0([1-4])$/.exec(nm);
-      if (satMatch) {
-        const idx = Number(satMatch[1]) - 1;
-        n.userData.basePos = n.position.clone();
-        mtoSlotMounts[idx] = { satNode: n, liveCard: null, idx };
-      }
-      if (/^HS_MTO_02_(FORM|FINISH|SPEC)$/.test(nm)) {
-        n.userData.basePos = n.position.clone();
-        mtoPrismLayers.push(n);
+      // Hide BOTH empty mproto_* placeholder AND D8 batched d8_bay*_item_mat_mproto_* meshes to eliminate double-layer clipping!
+      if (kind === 'bundle' && (/^mproto_/i.test(nm) || /^d8_bay\d+_item_mat_mproto/i.test(nm))) {
+        n.visible = false;
       }
     });
+
+    if (kind === 'mto') {
+      discoverMtoNodes(rootModel);
+      // Parallel safety net: if R2 still serves legacy circular V1-C pedestal without 4 aligned satellite blocks,
+      // seamlessly replace with homologous 1-center + 4-aligned independent blocks rig!
+      if (mtoSlotMounts.filter(Boolean).length < 4 || !mtoCenterNode) {
+        rootModel.visible = false;
+        const procRig = buildProceduralMtoBlocksRig();
+        const pBox = new THREE.Box3().setFromObject(procRig);
+        const pSize = pBox.getSize(new THREE.Vector3());
+        const pCenter = pBox.getCenter(new THREE.Vector3());
+        const pScale = 1.85 / Math.max(pSize.x, pSize.y, pSize.z, 0.001);
+        procRig.scale.setScalar(pScale);
+        procRig.position.set(-pCenter.x * pScale, -pCenter.y * pScale, -pCenter.z * pScale);
+        loadedHolders[0].add(procRig);
+        discoverMtoNodes(procRig);
+      }
+    }
   }
   if (lidNode) lidNode.rotation.x = targetLidRad;
 
-  // Live update 3D product cards inside Bundle 6 bays or MTO 4 satellite blocks (zero clipping!)
-  async function updateSlotItems(slotItems) {
+  async function renderMtoCenterCard(item) {
+    const host = mtoCenterMount || mtoCenterNode;
+    if (!host) return;
+    if (mtoCenterCard && mtoCenterCard.parent) {
+      mtoCenterCard.parent.remove(mtoCenterCard);
+      disposeObject(mtoCenterCard);
+      mtoCenterCard = null;
+    }
+    if (!item) return;
+    const tex = await loadProductTexture(item.image || '');
+    const cardMesh = createLiveProductCardMesh(tex, 0x1d6bff, { w: 0.165, h: 0.032, d: 0.165 });
+    const baseY = mtoCenterMount ? 0.002 : 0.058;
+    cardMesh.position.set(0, baseY + 0.025, 0);
+    cardMesh.userData.baseY = baseY;
+    cardMesh.userData.isMtoCenter = true;
+    host.add(cardMesh);
+    mtoCenterCard = cardMesh;
+  }
+
+  // Live update 3D product cards inside Bundle 6 bays or MTO 1-center + 4-aligned independent blocks (zero clipping!)
+  async function updateSlotItems(slotItems, centerIdxOverride) {
     const arr = Array.isArray(slotItems) ? slotItems : [];
+    lastSlotItems = arr.slice();
     if (kind === 'bundle') {
       for (let i = 0; i < 6; i++) {
         const slot = bundleBayMounts[i];
@@ -343,15 +519,26 @@ export async function mountGlbStage(container, opts) {
         const item = arr[i] || null;
         if (item) {
           const tex = await loadProductTexture(item.image || '');
-          const cardMesh = createLiveProductCardMesh(tex, i === selectedSlotIdx ? 0x1d6bff : 0x313540);
+          const cardMesh = createLiveProductCardMesh(tex, i === selectedSlotIdx ? 0x1d6bff : 0x313540, slot.dims);
+          const baseY = (slot.dims && slot.dims.minY) || 0;
           cardMesh.userData.bayIdx = i;
-          cardMesh.userData.baseY = 0.0;
-          cardMesh.position.y = 0.032; // spring drop-in from above
+          cardMesh.userData.baseY = baseY;
+          cardMesh.position.y = baseY + 0.022; // gentle drop-in from above
           slot.mountNode.add(cardMesh);
           slot.liveCard = cardMesh;
         }
       }
     } else if (kind === 'mto') {
+      if (typeof centerIdxOverride === 'number' && centerIdxOverride >= 0 && centerIdxOverride < 4) {
+        mtoActiveCenterIdx = centerIdxOverride;
+      } else if (!arr[mtoActiveCenterIdx]) {
+        const firstValid = arr.findIndex(Boolean);
+        mtoActiveCenterIdx = firstValid >= 0 ? firstValid : 0;
+      }
+      // 1) Render active/first product on the Center Independent Block
+      await renderMtoCenterCard(arr[mtoActiveCenterIdx] || null);
+
+      // 2) Render 4 selectable MTO products on the 4 surrounding aligned independent small blocks
       for (let i = 0; i < mtoSlotMounts.length; i++) {
         const slot = mtoSlotMounts[i];
         if (!slot || !slot.satNode) continue;
@@ -362,35 +549,19 @@ export async function mountGlbStage(container, opts) {
         }
         const item = arr[i] || null;
         if (item) {
-          // Compute exact local top of satellite mesh so the 3D card NEVER clips into the cylinder/pad!
-          let localMaxY = 0.045;
-          try {
-            slot.satNode.updateMatrixWorld(true);
-            const tmpBox = new THREE.Box3();
-            slot.satNode.traverse((ch) => {
-              if (ch.isMesh && ch.geometry) {
-                ch.geometry.computeBoundingBox();
-                if (ch.geometry.boundingBox) {
-                  tmpBox.union(ch.geometry.boundingBox);
-                }
-              }
-            });
-            if (isFinite(tmpBox.max.y) && tmpBox.max.y > 0) {
-              localMaxY = Math.max(localMaxY, tmpBox.max.y);
-            }
-          } catch (_) {}
-
           const tex = await loadProductTexture(item.image || '');
-          const cardMesh = createLiveProductCardMesh(tex, i === selectedSlotIdx ? 0x1d6bff : 0x232833);
-          cardMesh.scale.setScalar(1.25);
-          const safeY = localMaxY + 0.018;
-          cardMesh.position.set(0, safeY + 0.025, 0);
-          cardMesh.userData.baseY = safeY;
+          const isCenterActive = i === mtoActiveCenterIdx;
+          const cardMesh = createLiveProductCardMesh(tex, isCenterActive ? 0x1d6bff : 0x313540, { w: 0.088, h: 0.018, d: 0.088 });
+          const mountTarget = slot.mountNode || slot.satNode;
+          const baseY = slot.mountNode ? 0.002 : 0.038;
+          cardMesh.position.set(0, baseY + 0.016, 0);
+          cardMesh.userData.baseY = baseY;
           cardMesh.userData.mtoSlotIdx = i;
-          slot.satNode.add(cardMesh);
+          mountTarget.add(cardMesh);
           slot.liveCard = cardMesh;
         }
       }
+      selectedSlotIdx = mtoActiveCenterIdx;
     }
   }
 
@@ -400,11 +571,19 @@ export async function mountGlbStage(container, opts) {
     slots.forEach((s, i) => {
       if (!s || !s.liveCard) return;
       s.liveCard.traverse((ch) => {
-        if (ch.material && ch.material.metalness > 0.4) {
+        if (ch.material && (ch.userData.isAccentRim || ch.material.metalness > 0.4)) {
           ch.material.color.setHex(i === idx ? 0x1d6bff : 0x313540);
         }
       });
     });
+  }
+
+  function setMtoCenterIndex(idx) {
+    if (kind !== 'mto') return;
+    if (idx < 0 || idx >= 4 || !lastSlotItems[idx]) return;
+    mtoActiveCenterIdx = idx;
+    highlightSlot(idx);
+    renderMtoCenterCard(lastSlotItems[idx]);
   }
 
   if (Array.isArray(cfg.slotItems) && cfg.slotItems.length) {
@@ -412,7 +591,7 @@ export async function mountGlbStage(container, opts) {
   }
 
   // Optional seamless surface background matching parent card (--svd-paper-2)
-  if (cfg.seamlessSurface) {
+  if (cfg.seamlessSurface && !useTransparentBg) {
     try {
       const raw2 = getComputedStyle(document.documentElement).getPropertyValue('--svd-paper-2').trim();
       const m2 = raw2.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
@@ -420,8 +599,8 @@ export async function mountGlbStage(container, opts) {
     } catch (_) {}
   }
 
-  pivot.rotation.y = typeof cfg.initialRotY === 'number' ? cfg.initialRotY : (isMulti ? 0.08 : (kind === 'bundle' ? 0.0 : 0.42));
-  pivot.rotation.x = typeof cfg.initialRotX === 'number' ? cfg.initialRotX : (kind === 'bundle' ? 0.56 : (kind === 'mto' ? 0.48 : 0.16));
+  pivot.rotation.y = typeof cfg.initialRotY === 'number' ? cfg.initialRotY : (isMulti ? 0.08 : (kind === 'bundle' ? 0.0 : (kind === 'mto' ? 0.35 : 0.42)));
+  pivot.rotation.x = typeof cfg.initialRotX === 'number' ? cfg.initialRotX : (kind === 'bundle' ? 0.56 : (kind === 'mto' ? 0.52 : 0.16));
   scene.add(pivot);
 
   const camera = new THREE.PerspectiveCamera(34, width / height, 0.05, 50);
@@ -502,8 +681,16 @@ export async function mountGlbStage(container, opts) {
     const hits = raycastAtClientXY(clientX, clientY);
     if (!hits.length) {
       if (isMulti && activeFocusIdx !== -1) handle.focusIndex(-1);
-      if (kind === 'bundle' && selectedSlotIdx !== -1) highlightSlot(-1);
+      if (kind === 'bundle' && selectedSlotIdx !== -1) {
+        highlightSlot(-1);
+        if (typeof cfg.onBaySelect === 'function') {
+          try { cfg.onBaySelect(-1, 0, false); } catch (_) {}
+        }
+      }
       targetCamZ = baseCamZ;
+      if (typeof cfg.onEmptyTap === 'function') {
+        try { cfg.onEmptyTap(); } catch (_) {}
+      }
       return;
     }
     const hitObj = hits[0].object;
@@ -532,10 +719,10 @@ export async function mountGlbStage(container, opts) {
           ? hitBay.userData.bayIdx
           : (Number(String(hitBay.name).split('_')[1]) - 1);
         if (!lidOpen) toggleBundleLid(true);
-        // Toggle focus-lift on same bay, or lift new bay
-        highlightSlot(selectedSlotIdx === bayIdx ? -1 : bayIdx);
+        const nextSel = selectedSlotIdx === bayIdx ? -1 : bayIdx;
+        highlightSlot(nextSel);
         if (typeof cfg.onBaySelect === 'function') {
-          try { cfg.onBaySelect(bayIdx, bayIdx + 1); } catch (_) {}
+          try { cfg.onBaySelect(nextSel, nextSel >= 0 ? nextSel + 1 : 0, nextSel >= 0); } catch (_) {}
         }
         return;
       }
@@ -544,15 +731,37 @@ export async function mountGlbStage(container, opts) {
     }
 
     if (kind === 'mto') {
+      // Tap any of the 4 surrounding aligned independent small blocks -> swap/display that product on Center Block!
       const hitSat = findAncestorMatch(hitObj, (n) => /^HS_MTO_01_SAT_0[1-4]$/.test(n.name || '') || typeof n.userData.mtoSlotIdx === 'number');
       if (hitSat) {
         const sIdx = typeof hitSat.userData.mtoSlotIdx === 'number'
           ? hitSat.userData.mtoSlotIdx
           : (Number(String(hitSat.name).slice(-1)) - 1);
-        toggleMtoExpand(true);
-        highlightSlot(selectedSlotIdx === sIdx ? -1 : sIdx);
+        setMtoCenterIndex(sIdx);
         if (typeof cfg.onMtoSlotSelect === 'function') {
-          try { cfg.onMtoSlotSelect(sIdx); } catch (_) {}
+          try { cfg.onMtoSlotSelect(sIdx, lastSlotItems[sIdx] || null); } catch (_) {}
+        }
+        return;
+      }
+      // Tap Center Independent Block -> cycle to next available MTO product on center block
+      const hitCenter = findAncestorMatch(hitObj, (n) => n.name === 'MtoCenterShowcase' || Boolean(n.userData.isMtoCenter));
+      if (hitCenter) {
+        const validIndices = [];
+        for (let i = 0; i < 4; i++) {
+          if (lastSlotItems[i]) validIndices.push(i);
+        }
+        if (validIndices.length > 1) {
+          const curPos = validIndices.indexOf(mtoActiveCenterIdx);
+          const nextIdx = validIndices[(curPos + 1) % validIndices.length];
+          setMtoCenterIndex(nextIdx);
+          if (typeof cfg.onMtoSlotSelect === 'function') {
+            try { cfg.onMtoSlotSelect(nextIdx, lastSlotItems[nextIdx] || null); } catch (_) {}
+          }
+        } else {
+          toggleMtoExpand();
+          if (typeof cfg.onPartSelect === 'function') {
+            try { cfg.onPartSelect('MtoCenterShowcase', mtoExpandedToggle); } catch (_) {}
+          }
         }
         return;
       }
@@ -576,15 +785,29 @@ export async function mountGlbStage(container, opts) {
     if (kind !== 'bundle' && kind !== 'mto') return;
     e.preventDefault();
     if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+    const hits = raycastAtClientXY(e.clientX, e.clientY);
+    let nextHover = -1;
+    if (hits.length) {
+      const h = hits[0].object;
+      if (kind === 'bundle') {
+        const hb = findAncestorMatch(h, (n) => /^bay_[1-6]$/.test(n.name || '') || typeof n.userData.bayIdx === 'number');
+        if (hb) nextHover = typeof hb.userData.bayIdx === 'number' ? hb.userData.bayIdx : (Number(String(hb.name).split('_')[1]) - 1);
+      } else {
+        const hs = findAncestorMatch(h, (n) => /^HS_MTO_01_SAT_0[1-4]$/.test(n.name || '') || typeof n.userData.mtoSlotIdx === 'number');
+        if (hs) nextHover = typeof hs.userData.mtoSlotIdx === 'number' ? hs.userData.mtoSlotIdx : (Number(String(hs.name).slice(-1)) - 1);
+      }
+    }
+    hoveredSlotIdx = nextHover;
   }
   function onDrop(e) {
     if (kind !== 'bundle' && kind !== 'mto') return;
     e.preventDefault();
+    hoveredSlotIdx = -1;
     let raw = '';
     try { raw = e.dataTransfer.getData('text/plain') || ''; } catch (_) {}
     if (!raw) return;
     const hits = raycastAtClientXY(e.clientX, e.clientY);
-    let targetIdx = selectedSlotIdx >= 0 ? selectedSlotIdx : 0;
+    let targetIdx = selectedSlotIdx >= 0 ? selectedSlotIdx : (kind === 'mto' ? mtoActiveCenterIdx : 0);
     if (hits.length) {
       const hitObj = hits[0].object;
       if (kind === 'bundle') {
@@ -687,29 +910,35 @@ export async function mountGlbStage(container, opts) {
     if (lidNode) {
       lidNode.rotation.x += (targetLidRad - lidNode.rotation.x) * (reduced ? 1 : 0.14);
     }
-    // Bundle bay cards: hover lift + selected focus-lift & tilt toward viewer!
+    // Bundle bay cards: single-layer zero-clip hover lift + selected pull-out lift
     bundleBayMounts.forEach((s, i) => {
       if (!s || !s.liveCard) return;
       const baseY = typeof s.liveCard.userData.baseY === 'number' ? s.liveCard.userData.baseY : 0;
       const isSel = i === selectedSlotIdx && lidOpen;
       const isHov = i === hoveredSlotIdx && lidOpen;
-      const wantY = baseY + (isSel ? 0.036 : (isHov ? 0.012 : 0));
-      const wantTiltX = isSel ? 0.32 : (isHov ? 0.1 : 0);
+      const wantY = baseY + (isSel ? 0.024 : (isHov ? 0.009 : 0));
+      const wantTiltX = isSel ? 0.24 : (isHov ? 0.08 : 0);
       const k = reduced ? 1 : 0.18;
       s.liveCard.position.y += (wantY - s.liveCard.position.y) * k;
       s.liveCard.rotation.x += (wantTiltX - s.liveCard.rotation.x) * k;
     });
-    // MTO satellite cards: zero-clip hover lift & selected tilt
+    // MTO Center Independent Block card: smooth settle + subtle breathing hover
+    if (mtoCenterCard) {
+      const cBaseY = typeof mtoCenterCard.userData.baseY === 'number' ? mtoCenterCard.userData.baseY : 0.002;
+      const k = reduced ? 1 : 0.16;
+      mtoCenterCard.position.y += (cBaseY - mtoCenterCard.position.y) * k;
+    }
+    // MTO 4 surrounding aligned small block cards: zero-clip hover lift & active highlight
     mtoSlotMounts.forEach((s, i) => {
       if (s && s.satNode && s.satNode.userData.targetPos) {
         s.satNode.position.lerp(s.satNode.userData.targetPos, reduced ? 1 : 0.15);
       }
       if (s && s.liveCard) {
-        const baseY = typeof s.liveCard.userData.baseY === 'number' ? s.liveCard.userData.baseY : 0.06;
+        const baseY = typeof s.liveCard.userData.baseY === 'number' ? s.liveCard.userData.baseY : 0.002;
         const isSel = i === selectedSlotIdx;
         const isHov = i === hoveredSlotIdx;
-        const wantY = baseY + (isSel ? 0.028 : (isHov ? 0.01 : 0));
-        const wantTiltX = isSel ? 0.25 : 0;
+        const wantY = baseY + (isSel ? 0.014 : (isHov ? 0.007 : 0));
+        const wantTiltX = isSel ? 0.16 : 0;
         const k = reduced ? 1 : 0.18;
         s.liveCard.position.y += (wantY - s.liveCard.position.y) * k;
         s.liveCard.rotation.x += (wantTiltX - s.liveCard.rotation.x) * k;
@@ -752,6 +981,8 @@ export async function mountGlbStage(container, opts) {
     toggleMtoExpand,
     updateSlotItems,
     highlightSlot,
+    setMtoCenterIndex,
+    getSelectedSlot: () => selectedSlotIdx,
     focusIndex(idx) {
       if (!isMulti || idx < 0 || idx >= loadedHolders.length) {
         activeFocusIdx = -1;

@@ -1,0 +1,45 @@
+{{#var redirect_target = section.settings.redirect_url | default("/collections/all") /}}
+<section class="sv-col-redirect" data-sv-module="collections-redirect" style="max-width:720px;margin:0 auto;padding:64px 24px;text-align:center;">
+  {{#if request.design_mode}}
+    <p style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--svd-ink-soft);margin:0 0 8px;">ALL COLLECTIONS REDIRECT ACTIVE</p>
+    <h1 style="font-size:24px;margin:0 0 12px;color:var(--svd-ink);">This route redirects visitors to {{ redirect_target }}</h1>
+    <p style="font-size:14px;color:var(--svd-ink-soft);margin:0 0 20px;">Internal/hidden collections are never listed publicly. All Products remains accessible at <strong>/collections/all</strong>.</p>
+    <a class="sv-act sv-act--a2" href="{{ redirect_target }}" style="display:inline-flex;align-items:center;padding:10px 20px;text-decoration:none;">Open All Products →</a>
+  {{#else /}}
+    <meta http-equiv="refresh" content="0;url={{ redirect_target }}">
+    <script>
+      (function () {
+        var target = "{{ redirect_target }}";
+        if (window.location && window.location.pathname !== target) {
+          window.location.replace(target);
+        }
+      })();
+    </script>
+    <noscript>
+      <p style="font-size:14px;color:var(--svd-ink-soft);">Redirecting to <a href="{{ redirect_target }}">All Products</a>…</p>
+    </noscript>
+  {{/if}}
+</section>
+
+{{#schema}}
+{
+  "name": "SpaceVanta All Collections Redirect",
+  "icon": "link",
+  "tag": "div",
+  "class": "sv-collections-redirect-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "redirect_url",
+      "label": "Redirect Target URL",
+      "default": "/collections/all"
+    }
+  ],
+  "presets": [
+    {
+      "name": "SpaceVanta All Collections Redirect",
+      "category": "Collection"
+    }
+  ]
+}
+{{/schema}}

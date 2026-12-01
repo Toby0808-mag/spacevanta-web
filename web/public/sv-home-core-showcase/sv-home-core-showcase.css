@@ -803,3 +803,130 @@
   border-radius: 0 var(--svd-r-pill) var(--svd-r-pill) 0;
   padding-left: 12px;
 }
+
+/* Bundle In-Tray 6-Bay Dock & "Don't want it" Removal Zone (Zero Raw Hex) */
+.sv-hcs-tray-dock {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--svd-s2);
+  padding: var(--svd-s3);
+  background: var(--svd-paper);
+  border: 1px solid var(--svd-line);
+  border-radius: var(--svd-r-md);
+}
+
+.sv-hcs-tray-dock__slots {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--svd-s2);
+}
+
+@media (max-width: 900px) {
+  .sv-hcs-tray-dock__slots {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.sv-hcs-bay-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: var(--svd-paper-2);
+  border: 1px solid var(--svd-line);
+  border-radius: var(--svd-r-sm);
+  cursor: grab;
+  transition: border-color var(--svd-dur) var(--svd-ease), transform var(--svd-dur) var(--svd-ease);
+}
+
+.sv-hcs-bay-pill.is-empty {
+  border-style: dashed;
+  opacity: 0.72;
+  cursor: pointer;
+}
+
+.sv-hcs-bay-pill.is-selected,
+.sv-hcs-bay-pill.is-dragover {
+  border-color: var(--svd-seam);
+  box-shadow: 0 0 0 1px var(--svd-seam);
+  transform: translateY(-2px);
+}
+
+.sv-hcs-bay-pill__num {
+  flex: 0 0 auto;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--svd-ink-soft);
+}
+
+.sv-hcs-bay-pill__img {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  object-fit: cover;
+  background: var(--svd-paper);
+}
+
+.sv-hcs-bay-pill__title {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--svd-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sv-hcs-remove-zone {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--svd-s2);
+  padding: 10px 14px;
+  border: 1.5px dashed var(--svd-line);
+  border-radius: var(--svd-r-sm);
+  background: var(--svd-paper-2);
+  color: var(--svd-ink-soft);
+  font-size: 12px;
+  transition: border-color var(--svd-dur) var(--svd-ease), background var(--svd-dur) var(--svd-ease);
+}
+
+.sv-hcs-tray-dock.is-dragging-out .sv-hcs-remove-zone,
+.sv-hcs-remove-zone.is-active,
+.sv-hcs-remove-zone.is-dragover {
+  border-color: var(--svd-seam);
+  background: var(--svd-paper);
+  color: var(--svd-ink);
+}
+
+.sv-hcs-remove-zone__btn {
+  padding: 6px 12px;
+  min-height: 32px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--svd-paper);
+  background: var(--svd-gunmetal);
+  border: 1px solid var(--svd-seam);
+  border-radius: var(--svd-r-pill);
+  cursor: pointer;
+}
+
+.sv-hcs-deck-heading {
+  grid-column: 1 / -1;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--svd-ink-soft);
+  padding-top: var(--svd-s2);
+}
+
+.sv-hcs-tray-card.is-in-tray {
+  opacity: 0.72;
+}
+
+.sv-hcs-tray-card.is-selected {
+  border-color: var(--svd-seam);
+  box-shadow: 0 0 0 1px var(--svd-seam);
+}

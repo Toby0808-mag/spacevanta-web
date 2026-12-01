@@ -16,7 +16,7 @@
   <div class="sv-cart-page__inner">
     <header class="sv-cart-head">
       <div class="sv-cart-head__left">
-        <a class="sv-cart-a3-link" href="#tbd" data-sv-route-key="route.collection_all" data-sv-deferred="true">← Continue Shopping</a>
+        <a class="sv-cart-a3-link" href="/collections/all">← Continue Shopping</a>
         <h1 class="sv-cart-title">Your Bag (<span data-sv-cart-count>{{#if cart.item_count}}{{cart.item_count}}{{#else /}}0{{/if}}</span>)</h1>
       </div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -60,7 +60,7 @@
 
         <div class="sv-cart-summary__row">
           <span>Subtotal</span>
-          <strong data-sv-cart-subtotal>{{#if cart.total_price}}{{cart.total_price}}{{#else /}}HK$0.00{{/if}}</strong>
+          <strong data-sv-cart-subtotal>{{#if cart.total_price}}{{ cart.total_price | money() }}{{#else /}}HK$0.00{{/if}}</strong>
         </div>
 
         <form action="/cart" method="post" novalidate>
@@ -75,71 +75,50 @@
       </aside>
     </div>
 
-    <div class="sv-cart-empty" data-sv-cart-empty>
+    <div class="sv-cart-empty" data-sv-cart-empty {{#if cart.item_count}}hidden{{/if}}>
       <p class="sv-cart-title" style="font-size:1.125rem;">Your bag is currently empty.</p>
       <p class="sv-cart-degraded-note">
         Explore calibrated objects, modular <span translate="no" class="notranslate">Bundle</span> kits, or <span translate="no" class="notranslate">MTO</span> pieces.
       </p>
-      <a class="sv-act sv-act--a2 sv-cart-a2-btn" href="#tbd" data-sv-route-key="route.collection_all" data-sv-deferred="true">Explore Core Shelf →</a>
+      <a class="sv-act sv-act--a2 sv-cart-a2-btn" href="/collections/all">Explore All Products →</a>
     </div>
 
-    {{#if section.settings.show_companion_row}}
-      <section class="sv-cart-companion" aria-labelledby="sv-cart-comp-heading">
-        <h2 id="sv-cart-comp-heading" class="sv-cart-companion__h2">
-          {{ section.settings.companion_heading | default("Companion Small Objects") }}
-        </h2>
-        <div class="sv-cart-companion__grid">
-          {{#if section.settings.companion_collection.products}}
-            {{#for item in section.settings.companion_collection.products}}
-              {{#if forloop.index > 4}}{{#break/}}{{/if}}
+    {{#if section.settings.show_companion_row && section.settings.companion_collection}}
+      {{#var comp_pag = section.settings.companion_collection | get_product_pagination(4) /}}
+      {{#if comp_pag.list}}
+        <section class="sv-cart-companion" aria-labelledby="sv-cart-comp-heading">
+          <h2 id="sv-cart-comp-heading" class="sv-cart-companion__h2">
+            {{ section.settings.companion_heading | default("Companion Small Objects") }}
+          </h2>
+          <div class="sv-cart-companion__grid">
+            {{#for item in comp_pag.list}}
+              {{#var c_vars = item | get_variants() /}}
+              {{#var c_first = item.selected_or_first_available_variant | default(c_vars | first()) /}}
               <article class="sv-cart-pcard" data-sv-role="COLD">
-                <div class="sv-cart-pcard__media">{{item.title}}</div>
+                <a class="sv-cart-pcard__media" href="{{ item.url }}">
+                  {{#if item.featured_media}}
+                    {{#component "image" data=item.featured_media class="sv-cart-pcard__img" desktop_size="25%" mobile_size="50%" lazy=true /}}
+                  {{#else /}}
+                    <span>{{ item.title }}</span>
+                  {{/if}}
+                </a>
                 <div class="sv-cart-pcard__foot">
-                  <span>{{item.title}}</span>
+                  <a href="{{ item.url }}">{{ item.title }}</a>
                   <button
                     type="button"
                     class="sv-act sv-cart-pcard__plus"
                     data-sv-companion-plus
-                    data-sv-sku="{{item.id}}"
-                    data-sv-variant-id="{{item.selected_or_first_available_variant.id}}"
-                    data-sv-title="{{item.title}}"
-                    aria-label="Add {{item.title}}"
+                    data-sv-sku="{{ item.id }}"
+                    data-sv-variant-id="{{ c_first.id }}"
+                    data-sv-title="{{ item.title }}"
+                    aria-label="Add {{ item.title }}"
                   >+</button>
                 </div>
               </article>
             {{/for}}
-          {{#else /}}
-            <article class="sv-cart-pcard" data-sv-role="COLD">
-              <div class="sv-cart-pcard__media">Cable Alignment Pin</div>
-              <div class="sv-cart-pcard__foot">
-                <span>Cable Alignment Pin</span>
-                <button type="button" class="sv-act sv-cart-pcard__plus" data-sv-companion-plus data-sv-sku="comp-01" data-sv-variant-id="comp-var-01" data-sv-title="Cable Alignment Pin" aria-label="Add Cable Alignment Pin">+</button>
-              </div>
-            </article>
-            <article class="sv-cart-pcard" data-sv-role="COLD">
-              <div class="sv-cart-pcard__media">Felt Base Pad</div>
-              <div class="sv-cart-pcard__foot">
-                <span>Felt Base Pad</span>
-                <button type="button" class="sv-act sv-cart-pcard__plus" data-sv-companion-plus data-sv-sku="comp-02" data-sv-variant-id="comp-var-02" data-sv-title="Felt Base Pad" aria-label="Add Felt Base Pad">+</button>
-              </div>
-            </article>
-            <article class="sv-cart-pcard" data-sv-role="COLD">
-              <div class="sv-cart-pcard__media">Micro-Hex Key</div>
-              <div class="sv-cart-pcard__foot">
-                <span>Micro-Hex Key</span>
-                <button type="button" class="sv-act sv-cart-pcard__plus" data-sv-companion-plus data-sv-sku="comp-03" data-sv-variant-id="comp-var-03" data-sv-title="Micro-Hex Key" aria-label="Add Micro-Hex Key">+</button>
-              </div>
-            </article>
-            <article class="sv-cart-pcard" data-sv-role="COLD">
-              <div class="sv-cart-pcard__media">Calibration Card</div>
-              <div class="sv-cart-pcard__foot">
-                <span>Calibration Card</span>
-                <button type="button" class="sv-act sv-cart-pcard__plus" data-sv-companion-plus data-sv-sku="comp-04" data-sv-variant-id="comp-var-04" data-sv-title="Calibration Card" aria-label="Add Calibration Card">+</button>
-              </div>
-            </article>
-          {{/if}}
-        </div>
-      </section>
+          </div>
+        </section>
+      {{/if}}
     {{/if}}
   </div>
 

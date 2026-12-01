@@ -48,7 +48,7 @@
 
 ---
 
-## 四、Shopline OS 3.0 Sline 已实机验证合法语法与红线（v01–v13 实机跑测沉淀）
+## 四、Shopline OS 3.0 Sline 已实机验证合法语法与红线（v01–v14 实机跑测沉淀）
 
 1. **禁止空 `if` 分支（`is empty branch` 报错红线）**：
    - 严禁 `{{#if cond}}{{#else /}}...{{/if}}`（Shopline Sline 编译器报 `InvalidSyntaxInSline: if tag ... is empty branch`）。
@@ -56,20 +56,24 @@
 2. **禁止 `{{#for}}` 尾部 Liquid 修饰符（`build strict expression error` 红线）**：
    - 严禁 `{{#for item in list limit:4}}` / `offset:` / `reversed`（Shopline Sline 报 `tag for statement error: build strict expression error`）。
    - **合法写法**：`{{#for item in list}}` 后在循环体内使用 `{{#if forloop.index > 4}}{{#break/}}{{/if}}`（参照 Treat5 官方 `cart-coupon.html`），或使用 `collection | get_product_pagination(4)`。
-3. **分支关键字**：
+3. **商品图片 / 变体 / 富文本描述 Sline 正确写法（v14 实机打回沉淀）**：
+   - **严禁** `<img src="{{product.featured_image}}">`（对象输出破图）；必须使用 `{{#component "image" data=product.featured_media /}}` 或 `media.preview_image | image_url(width = 1200)`。
+   - **严禁**直读 `product.variants`（Sline 中常为空）；必须使用 `{{#var variants = product | get_variants() /}}` 与 `variants | size()`。
+   - **富文本描述**（`product.description` / `collection.description`）必须使用**三花括号** `{{{ ... }}}` 防 HTML 标签原文转义。
+4. **分支关键字**：
    - 只用 `{{#if ...}}...{{#else /}}...{{/if}}` 或 `{{#else/}}`；**严禁** Liquid 风格的 `{{else}}` 或 `{% ... %}`。
-4. **字符串与 `default()` 传参**：
+5. **字符串与 `default()` 传参**：
    - 表达式内字符串**必须用双引号 `"..."`**，**严禁单引号 `'...'`** 与反斜杠转义。
    - 默认值**必须用函数调用** `| default("...")`，**严禁** Liquid 过滤参数 `| default: "..."`。
    - **严禁嵌套管道**：`| default("a" | asset_url())` 会报 `missing ',' separator`；必须先用 `{{#var def = "a" | asset_url() /}}` 赋值，再 `| default(def)`。
-5. **注释与打包路径**：
+6. **注释与打包路径**：
    - **严禁** `{{!-- ... --}}` 或 `{{#comment}}` 模板注释。
    - **严禁**在主题 `.zip` 根目录放置 `README.md` 或 `.DS_Store`（`InvalidFilePath`）。
-6. **CDN 脚本加载（Three.js / ES Module）**：
+7. **CDN 脚本加载（Three.js / ES Module）**：
    - Shopline `asset_url()` 会为文件名追加内容哈希，导致静态 `import './three.core.js'` 相对路径 404。
    - 3D 渲染引擎必须使用单文件 `esbuild` bundle（`sv-glb-stage.bundle.js`），Draco 解码器 URL 通过 `sv-dna-body` 的 `asset_url()` 注入。
-7. **R2 模型路径对齐（`https://assets.spacevanta.com`，不含桶名 `sv-model/` 前缀）**：
-   - **MTO**：`assets/mto/MODEL_MANIFEST.json`（200）、`assets/mto/SV_MOTHER_MTO_v01.glb`（200）、`assets/mto/SV_MP_MTO_STAGE_V1C_v01[_lod1|_lod2].glb`（200）、`product/mto/SV_MTO_PROD_01..04_v01[_lod1|_lod2].glb`（200）。
-   - **Bundle**：`assets/bundle/Bundle_MOTHER.glb`（200）、`assets/bundle/child/lod0/Child_Tray.glb`（200）、`assets/bundle/child/lod1/Child_Tray_lod1.glb`（200）、`assets/bundle/child/lod2/Child_Tray_lod2.glb`（200）。
+8. **R2 模型路径对齐（`https://assets.spacevanta.com`，不含桶名 `sv-model/` 前缀）**：
+   - **MTO**：`assets/mto/MODEL_MANIFEST.json`（200）、`assets/mto/SV_MOTHER_MTO_v01.glb`（200）、`assets/mto/SV_MP_MTO_STAGE_V1C_v01[_lod1|_lod2].glb`（v14 已升级为 1 中心独立主方块 + 4 四周对齐独立小方块，且驱动层含同源保底）、`product/mto/SV_MTO_PROD_01..04_v01[_lod1|_lod2].glb`（200）。
+   - **Bundle**：`assets/bundle/Bundle_MOTHER.glb`（200）、`assets/bundle/child/lod0/Child_Tray.glb`（200）、`assets/bundle/child/lod1/Child_Tray_lod1.glb`（200）、`assets/bundle/child/lod2/Child_Tray_lod2.glb`（200）；驱动层同步隐藏 `d8_bay*_item_mat_mproto_*` 与 `mproto_*` 消除双层穿模。
    - **Scene**：`product/prod_scene_tumbler_v01.glb`（200）、`product/prod_scene_choco_v01.glb`（200）；`Matcha Nut Crisps` 已永久取消。
 

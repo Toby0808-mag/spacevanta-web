@@ -1,31 +1,35 @@
-GOAL: 完成全局资源整合分支 `ag/global-resources-v01` 的 Shopline OS 3.0 实机编译通过（v13）、R2 模型与 `MODEL_MANIFEST.json` 路径对齐（Bundle + MTO），并接入 SoftFX 1.0 `sv-seam-field` 全局软特效进实机跑测。
+GOAL: 完成全局资源整合分支 `ag/global-resources-v01` 的 v14 三模块打回修复（1. 模型状态确认与优化：Bundle 单层零穿模 + Don't want it 移出区 + 候选优先 & MTO 1+4 独立方块；2. PDP/Collection/Cart Sline 重写 + 默认模板替换 + 旧骨架清理 + `/collections` 重定向至 `/collections/all`；3. Hero-Bridge Scene 轮播 + 屏幕正中无背景板浮空 3D 独立空间）。
 
 PROGRESS:
-- [已完成] 对齐更新后协议（含 15 配额纪律 v5.0、16 上下文接力 v1.0），合入 `origin/main`（`a2e6d45`）。
-- [已完成] 拉入 `sv-global-pdp`（PR #29）、`sv-global-cart`（PR #41）、`sv-global-collection`（PR #42）；拉入重跑模型 MTO V1-C（PR #37）、Bundle L5@v03（PR #39）、Tumbler VP-R2 `MISSWISS`（PR #40）；移除已取消的 `Matcha Nut Crisps`。
-- [已完成] 修复 v11 实机编译 5 处 Sline 空 `if` 分支（`sv-global-cart/collection/pdp`），补录 Sline 红线至 `contracts/GLOBAL_LAYER_CONTRACT.md` §四与 `learning/antigravity/LEARNING_LOG.md`（B006–B008 / T0015）。
-- [已完成 · v13-1] 修复 v12 实机编译报错 `web/sections/sv-global-cart/sv-global-cart.html:93`（`limit:4` → `{{#if forloop.index > 4}}{{#break/}}{{/if}}`），全量扫描 `web/**/*.html` 所有 `{{#for` 标签确认 0 处非法修饰符；补录 `B009` 至 `LEARNING_LOG.md` 与 `GLOBAL_LAYER_CONTRACT.md` §四。
-- [已完成 · v13-2] `curl -I` 复检 R2 并同步 `sv-driver-hub.js`（v1.2.0）与 `MtoGlobalDriver.js`：
-  - MTO：`assets/mto/MODEL_MANIFEST.json`（200）、`SV_MOTHER_MTO_v01.glb`（200）、`SV_MP_MTO_STAGE_V1C_v01[_lod1|_lod2].glb`（200）、`product/mto/SV_MTO_PROD_01..04_v01[_lod1|_lod2].glb`（200）；去除自定义域多余 `sv-model/` 桶名前缀。
-  - Bundle：`assets/bundle/Bundle_MOTHER.glb`（200）、`assets/bundle/child/lod0/Child_Tray.glb`（200）、`child/lod1/Child_Tray_lod1.glb`（200）、`child/lod2/Child_Tray_lod2.glb`（200）；冷态 fallback 优先走 Shopline CDN `bundle-child-cold/cold-p2-01.png`；同步移除 `sv-driver-hub.js` 残留的 `sku_matcha_nut_crisps`。
-  - 注：根路径 `/MODEL_MANIFEST.json` 与 `assets/bundle/MODEL_MANIFEST.json` 当前仍返回 404（仅 `assets/mto/MODEL_MANIFEST.json` 为 200），已提醒用户按需补传。
-- [已完成 · v13-3] 拉入 SoftFX 1.0 全局驱动 `sv-seam-field` L5@v01（来自 `ag/sv-seam-field-L5v01` `9f5731a`：`sv-seam-field-mount.html` + `sv-seam-field.{css,js}` + `VERIFY_sv-seam-field_L5v01.md` + `links/LINKS.md`），挂载至 `web/components/sv-dna-head.html`（含 Checkout 双重零注入守卫）；打包 `spacevanta-treat5-live-v13.zip` 上传 Drive（ID: `1oErlfKL8GS25u6a85WbsItjTYNB1wtqh`）。
+- [已完成 · v11–v13] 协议 15/16 对齐、全局页与模型拉入、Sline 空 `if` 与 `{{#for limit:4}}` 编译修复、R2 路径对齐、SoftFX 1.0 `sv-seam-field` 全局挂载。
+- [已完成 · v14-1 模型状态与交互优化]
+  - **Bundle**：解剖 `Child_Tray.glb` 定位两层穿模根因为合批网格 `d8_bay*_item_mat_mproto_*` 未隐藏；在 `sv-glb-stage.js` 先测局部 `Box3` 再同时隐藏 `mproto_*` 与 `d8_bay*_item_mat_mproto_*`，实现单层零穿模；重构 `sv-home-core-showcase.js` 新增顶部 6 槽状态条 + 「Don't want it」拖拽/点击移除区，下方选择卡优先展示不在盒中的商品。
+  - **MTO（并行双保险）**：生成并导出 1 中心独立主方块 + 4 四周对齐独立小方块新 GLB（`assets/3d/ecosystem/mto/SV_MP_MTO_STAGE_V1C_v01[_lod1|_lod2].glb` + `MODEL_MANIFEST.json`，打包 `mto-blocks-r2-upload-v14.zip` 上传 Drive）；`sv-glb-stage.js` 同时内置同源 1+4 独立方块保底，点击四周小方块即切换中心主方块展示。
+  - 已重新 esbuild 打包 `sv-glb-stage.bundle.js` 并通过 Playwright WebGL 实图验证。
+- [已完成 · v14-2 PDP/Collection/Cart Sline 重写 + 默认模板 + All Collections 重定向]
+  - 重写 `sv-global-pdp.html` / `sv-global-pdp.js`：采用 `{{#component "image" data=product.featured_media /}}`、多图缩略图真实切换、`product | get_variants()`、`{{{ product.description }}}`，彻底清除所有硬编码铝加工/Kuroda/Matte Gunmetal 假文案。
+  - 重写 `sv-global-collection.html`：修复 `{{{ collection.description }}}` 转义、4:5 真实商品图渲染、空 `vendor` 隐藏、`get_variants()` 多规格判断。
+  - 提升 `sv-global-pdp` / `sv-global-collection` / `sv-global-cart` 为默认 `product.json` / `collection.json` / `cart.json`，删除 8 个旧骨架/冗余副模板。
+  - 新增 `sv-collections-redirect`，将 `collections_all.json`（`/collections`）重定向至 `/collections/all`（保留 All Products 正常可用）。
+- [已完成 · v14-3 Hero-Bridge 优化]
+  - Playwright 重新渲染 4100K 暖纸底 `tumbler-poster.png`（消除黑底割裂）；`sv-hero-bridge.js` / `.css` 改为单主视觉 Scene 轮播舞台；点击升维改为 `data-sv-overlay-kind="float-3d"` + `transparentBg: true` 的屏幕正中无背景板浮空 3D 空间（同步统一 `sv-driver-hub.js` `promoteModal`）。
 
 CONSTRAINTS:
 - 严格遵循 `AGENTS.md`、`docs/protocols/00_总协议_v3.0.md`、`contracts/GLOBAL_LAYER_CONTRACT.md` §一–四、`15_配额纪律协议_v5.0.md`、`16_上下文接力协议_v1.0.md`。
 - 不碰 Checkout 源码/布局；品牌词 `Space Vanta` / `SpaceVanta` 锁 `translate="no" class="notranslate"`；零裸 hex；zip 根目录不含 `README.md` / `.DS_Store` / `_trial/`。
-- `Matcha Nut Crisps`（`sku_matcha_nut_crisps`）已永久取消，不再引入。
+- `Matcha Nut Crisps`（`sku_matcha_nut_crisps`）已永久取消。
 - 仅在用户确认后合入 `main`，当前工作均在 `ag/global-resources-v01`。
 
 BRANCH_OR_PATH:
 - GitHub 分支：`ag/global-resources-v01`
 - 规范与学习：`contracts/GLOBAL_LAYER_CONTRACT.md`、`learning/antigravity/LEARNING_LOG.md`
-- 最新 Drive 主题包：`spacevanta-treat5-live-v13.zip`（File ID: `1oErlfKL8GS25u6a85WbsItjTYNB1wtqh`，Parent: `0AGu6DP2umvJSUk9PVA`）
+- 最新 Drive 主题包：`spacevanta-treat5-live-v14.zip`（File ID: `1tWczLawklrAveqfkqNhRUvib55FtoogJ`，Parent: `0AGu6DP2umvJSUk9PVA`）
+- MTO 独立方块 R2 替换包：`mto-blocks-r2-upload-v14.zip`（File ID: `1a24WwGZfCBrD9gpkcBCpQuVRxn4bjIM6`，Parent: `0AGu6DP2umvJSUk9PVA`，解压覆盖 R2 `assets/mto/`）
 - 锚点路径：`handoff/ag/global-resources-v01/ANCHOR.md`
 
 NEXT:
-1. 用户上传 `spacevanta-treat5-live-v13.zip` 至 Shopline OS 3.0 实机编译与预览验证（重点检查 Cart / Collection / PDP / Bundle 3D / MTO 3D / SoftFX 潮汐微隙）。
-2. 如需补齐根路径 `/MODEL_MANIFEST.json` 或 `assets/bundle/MODEL_MANIFEST.json`（当前 404），用户补传后复检即可。
-3. 实机验证通过且用户批准后，整理 PR 合入 `main`。
+1. 用户上传 `spacevanta-treat5-live-v14.zip` 至 Shopline OS 3.0 实机验收（Home Hero-Bridge 轮播 & 浮空 3D / Bundle 单层零穿模 & Don't want it / MTO 1+4 独立方块 / PDP & Collection & Cart 默认模板 / `/collections` 重定向至 `/collections/all`）。
+2. 用户按需将 `mto-blocks-r2-upload-v14.zip` 内 4 个文件覆盖上传至 R2 `assets/mto/`（未上传前代码保底也会立即呈现 1+4 独立方块）。
+3. 实机验收通过并获用户批准后合入 `main`。
 
-UPDATED: 2026-12-01 14:35
+UPDATED: 2026-12-01 16:20

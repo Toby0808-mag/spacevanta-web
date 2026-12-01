@@ -28,22 +28,19 @@
       "r_tier": "r2",
       "store": "R2",
       "key": "sv-model/assets/mto/SV_MP_MTO_STAGE_V1C_v01.glb",
-      "sha256": "480e60b57e7a0f96d619776b3e9363b5b6719e8bc94263ac214998174cdda33f",
-      "bytes": 16864,
+      "sha256": "9e8afb7547661262f941798221b3891bcab42b3ea1d9282e88d4b7dcac2567e1",
+      "bytes": 18020,
       "in_repo": true,
       "triangles": 448,
       "materials": 4,
       "anchors": [
-        "hero_mto_mount"
-      ],
-      "mtoExclusive": true,
-      "retiredNodes": [
+        "hero_mto_mount",
         "HS_MTO_01_SAT_01",
         "HS_MTO_01_SAT_02",
         "HS_MTO_01_SAT_03",
-        "HS_MTO_01_SAT_04",
-        "sat_mount_top"
-      ]
+        "HS_MTO_01_SAT_04"
+      ],
+      "mtoExclusive": true
     },
     {
       "file": "SV_MP_MTO_STAGE_V1C_v01_lod1.glb",
@@ -51,22 +48,19 @@
       "r_tier": "r2",
       "store": "R2",
       "key": "sv-model/assets/mto/SV_MP_MTO_STAGE_V1C_v01_lod1.glb",
-      "sha256": "d98ba2e898f0c51c69fdf1d41164c4601247ef3599388aa412a676e50ddc8703",
-      "bytes": 11812,
+      "sha256": "44e93b73a3d521689e662e291a8b0cb68313dc0fcc5bf4e1fc6cc066c3e8e407",
+      "bytes": 18020,
       "in_repo": true,
       "triangles": 280,
       "materials": 4,
       "anchors": [
-        "hero_mto_mount"
-      ],
-      "mtoExclusive": true,
-      "retiredNodes": [
+        "hero_mto_mount",
         "HS_MTO_01_SAT_01",
         "HS_MTO_01_SAT_02",
         "HS_MTO_01_SAT_03",
-        "HS_MTO_01_SAT_04",
-        "sat_mount_top"
-      ]
+        "HS_MTO_01_SAT_04"
+      ],
+      "mtoExclusive": true
     },
     {
       "file": "SV_MP_MTO_STAGE_V1C_v01_lod2.glb",
@@ -74,22 +68,19 @@
       "r_tier": "r2",
       "store": "R2",
       "key": "sv-model/assets/mto/SV_MP_MTO_STAGE_V1C_v01_lod2.glb",
-      "sha256": "5c4daf94b566bf6036ae78787988ca2b97e081cdad3335749cf62a6435a44813",
-      "bytes": 8444,
+      "sha256": "3dd46cacdffe2253bbaff0ab545b78756814f5d637bb5d7eb368a8519ec37c9f",
+      "bytes": 13928,
       "in_repo": true,
       "triangles": 168,
       "materials": 4,
       "anchors": [
-        "hero_mto_mount"
-      ],
-      "mtoExclusive": true,
-      "retiredNodes": [
+        "hero_mto_mount",
         "HS_MTO_01_SAT_01",
         "HS_MTO_01_SAT_02",
         "HS_MTO_01_SAT_03",
-        "HS_MTO_01_SAT_04",
-        "sat_mount_top"
-      ]
+        "HS_MTO_01_SAT_04"
+      ],
+      "mtoExclusive": true
     },
     {
       "file": "SV_MTO_PROD_01_v01.glb",
@@ -259,5 +250,6 @@
       "anchors": [],
       "mtoExclusive": true
     }
-  ]
+  ],
+  "layout": "1_center_block_plus_4_aligned_sat_blocks"
 }

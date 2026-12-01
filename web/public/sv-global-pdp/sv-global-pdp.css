@@ -161,6 +161,14 @@
   box-shadow: inset 0 -2px 0 var(--sv-seam, var(--svd-seam));
 }
 
+.sv-pdp-thumb__img,
+.sv-pdp-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 /* Buy Box */
 .sv-pdp-buybox {
   display: flex;

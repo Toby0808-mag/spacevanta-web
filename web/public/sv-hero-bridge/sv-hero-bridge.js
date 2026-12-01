@@ -454,7 +454,7 @@
     }
   });
 
-  // Hero Bridge Right Canvas: 0-WebGL 2D-Mapped 3D Product Showcase -> Click to Promote to Real 3D Stage (with Multi-Product Switcher)
+  // Hero Bridge Right Canvas: 0-WebGL Scene Carousel -> Click to Promote to Centered Frameless Floating 3D Space
   var HB_3D_SKUS = [
     { sku: "sku_oil_coffee_tumbler", label: "Oil Coffee Tumbler", posterKey: "posterTumbler" },
     { sku: "sku_handmade_filled_choco", label: "Handmade Filled Choco", posterKey: "posterChoco" }
@@ -470,19 +470,29 @@
     if (!modal) {
       modal = document.createElement("div");
       modal.id = slotId;
-      modal.className = "sv-overlay";
+      modal.className = "sv-overlay sv-hb-float3d";
+      modal.setAttribute("data-sv-overlay-kind", "float-3d");
       modal.setAttribute("data-sv-open", "false");
       modal.setAttribute("hidden", "");
       modal.innerHTML =
-        '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--svd-line);">' +
-          '<div style="display:flex;gap:8px;flex-wrap:wrap;" data-hb-modal-tabs></div>' +
-          '<button type="button" class="sv-act sv-act--a3" data-portal-close aria-label="Close 3D stage">Close</button>' +
+        '<div class="sv-hb-float3d__stage-wrap">' +
+          '<div class="sv-hb-float3d__stage" data-hb-modal-stage></div>' +
         '</div>' +
-        '<div data-hb-modal-stage style="width:100%;height:min(68vh,540px);min-height:340px;"></div>';
+        '<div class="sv-hb-float3d__dock">' +
+          '<div class="sv-hb-float3d__tabs" data-hb-modal-tabs></div>' +
+          '<button type="button" class="sv-hb-float3d__close" data-portal-close aria-label="Close floating 3D stage">Close ×</button>' +
+        '</div>';
     }
 
     var tabsWrap = modal.querySelector("[data-hb-modal-tabs]");
     var stageHost = modal.querySelector("[data-hb-modal-stage]");
+    var portal = window.SVRootPortal.create({
+      onClose: function () {
+        if (stageHost && stageHost.__svGlbStage && typeof stageHost.__svGlbStage.dispose === "function") {
+          stageHost.__svGlbStage.dispose();
+        }
+      }
+    });
 
     function renderModalSku(idx) {
       curIdx = idx;
@@ -499,16 +509,15 @@
         });
       }
       var target = HB_3D_SKUS[curIdx];
-      models.scene.mountHot(stageHost, target.sku, { lod: "lod0" });
+      models.scene.mountHot(stageHost, target.sku, {
+        lod: "lod0",
+        transparentBg: true,
+        onEmptyTap: function () {
+          portal.close();
+        }
+      });
     }
 
-    var portal = window.SVRootPortal.create({
-      onClose: function () {
-        if (stageHost && stageHost.__svGlbStage && typeof stageHost.__svGlbStage.dispose === "function") {
-          stageHost.__svGlbStage.dispose();
-        }
-      }
-    });
     portal.registerSlot(slotId, modal);
     portal.open(slotId, triggerEl);
     renderModalSku(curIdx);
@@ -520,42 +529,113 @@
     var ds = (dnaEl && dnaEl.dataset) || {};
     if (!mediaEl) return;
 
-    // Hide misaligned legacy 1/2/3 pin dots; each 3D-mapped studio figure is directly interactive
+    // Hide legacy pin dots; Scene Carousel promotes directly to floating 3D
     root.querySelectorAll("[data-sv-pin]").forEach(function (pinBtn) {
       pinBtn.setAttribute("hidden", "");
     });
 
-    // Seamless Studio Plinth: 3 depth-staged baked 3D objects on one unified warm-paper stage (0 WebGL on paint)
-    var plinth = document.createElement("div");
-    plinth.className = "sv-hb-plinth";
-    HB_3D_SKUS.forEach(function (it, idx) {
-      var fig = document.createElement("button");
-      fig.type = "button";
-      fig.className = "sv-hb-plinth__item" + (idx === 1 ? " sv-hb-plinth__item--hero" : "");
-      fig.setAttribute("aria-label", "Inspect " + it.label + " in interactive 3D");
-      var posterSrc = ds[it.posterKey] || "";
-      if (posterSrc) {
-        var img = document.createElement("img");
-        img.className = "sv-hb-plinth__img";
-        img.src = posterSrc;
-        img.alt = it.label;
-        img.decoding = "async";
-        fig.appendChild(img);
-      }
-      var cap = document.createElement("span");
-      cap.className = "sv-hb-plinth__cap";
-      cap.textContent = it.label;
-      fig.appendChild(cap);
+    var carousel = document.createElement("div");
+    carousel.className = "sv-hb-carousel";
+    carousel.setAttribute("role", "region");
+    carousel.setAttribute("aria-label", "SpaceVanta Scene Showcase Carousel");
 
-      fig.addEventListener("click", function (ev) {
-        ev.stopPropagation();
-        openHeroPromoteModal(idx, fig);
+    var stageBtn = document.createElement("button");
+    stageBtn.type = "button";
+    stageBtn.className = "sv-hb-carousel__stage";
+
+    var img = document.createElement("img");
+    img.className = "sv-hb-carousel__img";
+    img.decoding = "async";
+    stageBtn.appendChild(img);
+
+    var hint = document.createElement("span");
+    hint.className = "sv-hb-carousel__hint";
+    hint.textContent = "Tap to float in 3D ↗";
+    stageBtn.appendChild(hint);
+
+    var navBar = document.createElement("div");
+    navBar.className = "sv-hb-carousel__bar";
+
+    var prevBtn = document.createElement("button");
+    prevBtn.type = "button";
+    prevBtn.className = "sv-hb-carousel__arrow";
+    prevBtn.setAttribute("aria-label", "Previous Scene item");
+    prevBtn.textContent = "‹";
+
+    var dotsWrap = document.createElement("div");
+    dotsWrap.className = "sv-hb-carousel__dots";
+
+    var nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.className = "sv-hb-carousel__arrow";
+    nextBtn.setAttribute("aria-label", "Next Scene item");
+    nextBtn.textContent = "›";
+
+    navBar.appendChild(prevBtn);
+    navBar.appendChild(dotsWrap);
+    navBar.appendChild(nextBtn);
+
+    carousel.appendChild(stageBtn);
+    carousel.appendChild(navBar);
+
+    var activeIdx = 0;
+    var autoTimer = 0;
+
+    function showSlide(nextIdx) {
+      activeIdx = (nextIdx + HB_3D_SKUS.length) % HB_3D_SKUS.length;
+      var cur = HB_3D_SKUS[activeIdx];
+      var posterSrc = ds[cur.posterKey] || "";
+      if (posterSrc) {
+        img.src = posterSrc;
+        img.alt = cur.label;
+      }
+      stageBtn.setAttribute("aria-label", "Inspect " + cur.label + " in floating 3D");
+      dotsWrap.innerHTML = "";
+      HB_3D_SKUS.forEach(function (it, i) {
+        var dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "sv-hb-carousel__dot";
+        dot.setAttribute("aria-pressed", i === activeIdx ? "true" : "false");
+        dot.textContent = it.label;
+        dot.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          showSlide(i);
+        });
+        dotsWrap.appendChild(dot);
       });
-      plinth.appendChild(fig);
+    }
+
+    stageBtn.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      openHeroPromoteModal(activeIdx, stageBtn);
+    });
+    prevBtn.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      showSlide(activeIdx - 1);
+    });
+    nextBtn.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      showSlide(activeIdx + 1);
     });
 
+    function startAuto() {
+      if (prefersReducedMotion()) return;
+      clearInterval(autoTimer);
+      autoTimer = setInterval(function () { showSlide(activeIdx + 1); }, 4500);
+    }
+    function stopAuto() {
+      clearInterval(autoTimer);
+    }
+    carousel.addEventListener("mouseenter", stopAuto);
+    carousel.addEventListener("mouseleave", startAuto);
+    carousel.addEventListener("focusin", stopAuto);
+    carousel.addEventListener("focusout", startAuto);
+
+    showSlide(0);
+    startAuto();
+
     mediaEl.innerHTML = "";
-    mediaEl.appendChild(plinth);
+    mediaEl.appendChild(carousel);
   }
 
   applyKillSwitches();

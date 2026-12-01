@@ -9,7 +9,7 @@
   data-sv-l5="L5@v01"
   data-sv-state="{{#if paginate.list}}col_idle{{#else /}}col_empty_filtered{{/if}}"
   data-sv-v-grid="{{ section.settings.desktop_columns | default("4") }}"
-  data-sv-col-handle="{{#if collection.handle}}{{collection.handle}}{{#else /}}{{ section.settings.default_handle | default("all") }}{{/if}}"
+  data-sv-col-handle="{{#if collection.handle}}{{ collection.handle }}{{#else /}}all{{/if}}"
   data-sv-col-food="{{#if collection.handle == "breakfast-drinks" || collection.handle == "snacks-treats"}}true{{#else /}}false{{/if}}"
   data-sv-season-enabled="{{ section.settings.season_enabled | default("false") }}"
   data-sv-season-reviewed="{{ section.settings.season_reviewed | default("false") }}"
@@ -17,14 +17,16 @@
   <div class="sv-col-page__inner">
     <header class="sv-col-header" id="sv-col-header">
       <nav class="sv-col-crumb" aria-label="Breadcrumb">
-        <a class="sv-col-crumb__link" href="/" data-sv-route-key="route.home">Home</a>
+        <a class="sv-col-crumb__link" href="{{ routes.root_url | default("/") }}">Home</a>
         <span aria-hidden="true">/</span>
-        <span data-sv-col-crumb>{{#if collection.title}}{{collection.title}}{{#else /}}{{ section.settings.fallback_title | default("All Products") }}{{/if}}</span>
+        <span data-sv-col-crumb>{{#if collection.title}}{{ collection.title }}{{#else /}}All Products{{/if}}</span>
       </nav>
-      <h1 class="sv-col-title">{{#if collection.title}}{{collection.title}}{{#else /}}{{ section.settings.fallback_title | default("All Products") }}{{/if}}</h1>
-      <p class="sv-col-intro">
-        {{#if collection.description}}{{collection.description}}{{#else /}}Calibrated pantry and home objects selected by <span translate="no" class="notranslate">Space Vanta</span> for daily precision.{{/if}}
-      </p>
+      <h1 class="sv-col-title">{{#if collection.title}}{{ collection.title }}{{#else /}}All Products{{/if}}</h1>
+      {{#if collection.description}}
+        <div class="sv-col-intro">{{{ collection.description }}}</div>
+      {{#else /}}
+        <p class="sv-col-intro">Calibrated pantry and home objects selected by <span translate="no" class="notranslate">Space Vanta</span> for daily precision.</p>
+      {{/if}}
     </header>
 
     <div class="sv-col-bar" id="sv-col-bar">
@@ -33,7 +35,7 @@
           class="sv-col-a5-tab"
           href="{{ section.settings.tab_01_url | default("/collections/all") }}"
           data-sv-col-tab="all"
-          {{#if collection.handle == "all" || !collection.handle}}aria-current="page"{{/if}}
+          {{#if collection.handle == "all" || !(collection.handle)}}aria-current="page"{{/if}}
         >{{ section.settings.tab_01_label | default("All Products") }}</a>
         <a
           class="sv-col-a5-tab"
@@ -56,7 +58,7 @@
       </nav>
 
       <div class="sv-col-controls">
-        <span class="sv-col-count" data-sv-col-count>{{#if collection.products_count}}{{collection.products_count}}{{#else /}}0{{/if}} items</span>
+        <span class="sv-col-count" data-sv-col-count>{{#if collection.products_count}}{{ collection.products_count }}{{#else /}}0{{/if}} items</span>
         <label class="sv-col-toggle">
           <input type="checkbox" data-sv-col-instock>
           <span>In Stock Only</span>
@@ -74,40 +76,57 @@
       <div class="sv-col-grid" data-sv-col-grid {{#if !(paginate.list)}}hidden{{/if}}>
         {{#if paginate.list}}
           {{#for product in paginate.list}}
+            {{#var p_variants = product | get_variants() /}}
+            {{#var p_var_count = p_variants | size() /}}
+            {{#var p_first = product.selected_or_first_available_variant | default(p_variants | first()) /}}
+            {{#var p_price = p_first.price | default(product.price) /}}
             <article
               class="sv-col-card"
               data-sv-col-card
-              data-sv-sku="{{product.id}}"
-              data-sv-variant-id="{{product.selected_or_first_available_variant.id}}"
-              data-sv-title="{{product.title}}"
-              data-sv-vendor="{{product.vendor}}"
-              data-sv-url="{{product.url}}"
-              data-sv-price-label="{{ product.price | money() }}"
-              data-sv-price-num="{{product.price}}"
+              data-sv-sku="{{ product.id }}"
+              data-sv-variant-id="{{ p_first.id }}"
+              data-sv-title="{{ product.title }}"
+              data-sv-vendor="{{ product.vendor }}"
+              data-sv-url="{{ product.url }}"
+              data-sv-price-label="{{ p_price | money() }}"
+              data-sv-price-num="{{ p_price }}"
               data-sv-in-stock="{{#if product.available}}true{{#else /}}false{{/if}}"
-              data-sv-multi="{{#if product.variants.size > 1}}true{{#else /}}false{{/if}}"
+              data-sv-multi="{{#if p_var_count > 1}}true{{#else /}}false{{/if}}"
               data-sv-is-food="{{#if collection.handle == "breakfast-drinks" || collection.handle == "snacks-treats"}}true{{#else /}}false{{/if}}"
               data-sv-season-eligible="{{#if collection.handle == "home-essentials"}}true{{#else /}}false{{/if}}"
-              data-sv-order-feat="{{forloop.index}}"
-              data-sv-order-new="{{forloop.index}}"
+              data-sv-order-feat="{{ forloop.index }}"
+              data-sv-order-new="{{ forloop.index }}"
             >
-              <a class="sv-col-card__media" href="{{product.url}}">
-                <span>4:5</span>
+              <a class="sv-col-card__media" href="{{ product.url }}">
+                {{#if product.featured_media}}
+                  {{#component
+                    "image"
+                    data=product.featured_media
+                    class="sv-col-card__img"
+                    desktop_size="25%"
+                    mobile_size="50%"
+                    lazy=true
+                  /}}
+                {{#else /}}
+                  <span class="sv-col-card__empty-media">{{ product.title }}</span>
+                {{/if}}
                 {{#if collection.handle == "home-essentials"}}
                   <span class="sv-col-card__season-tag" data-sv-col-season-tag hidden>{{ section.settings.season_tag | default("Seasonal") }}</span>
                 {{/if}}
               </a>
               <div class="sv-col-card__body">
-                <h2 class="sv-col-card__title"><a href="{{product.url}}">{{product.title}}</a></h2>
-                <p class="sv-col-card__maker">Maker: {{product.vendor}}</p>
+                <h2 class="sv-col-card__title"><a href="{{ product.url }}">{{ product.title }}</a></h2>
+                {{#if product.vendor}}
+                  <p class="sv-col-card__maker">{{ product.vendor }}</p>
+                {{/if}}
                 <div class="sv-col-card__foot">
-                  <span class="sv-col-card__price" data-sv-col-price-row>{{ product.price | money() }}</span>
+                  <span class="sv-col-card__price" data-sv-col-price-row>{{ p_price | money() }}</span>
                   <button
                     type="button"
                     class="sv-act sv-col-card__add"
                     data-sv-col-add
                     {{#if !(product.available)}}aria-disabled="true"{{/if}}
-                    aria-label="Add {{product.title}} to bag"
+                    aria-label="Add {{ product.title }} to bag"
                   >+</button>
                 </div>
               </div>
@@ -129,9 +148,9 @@
       <nav class="sv-col-pagination" id="sv-col-pagination" data-sv-col-pagination aria-label="Pagination">
         {{#for part in paginate.parts}}
           {{#if part.is_link}}
-            <a class="sv-col-page-link" href="{{part.url}}">{{part.title}}</a>
+            <a class="sv-col-page-link" href="{{ part.url }}">{{ part.title }}</a>
           {{#else /}}
-            <a class="sv-col-page-link" href="?page={{part.title}}" aria-current="page">{{part.title}}</a>
+            <a class="sv-col-page-link" href="?page={{ part.title }}" aria-current="page">{{ part.title }}</a>
           {{/if}}
         {{/for}}
       </nav>
@@ -141,9 +160,9 @@
       <aside class="sv-col-biz-strip" id="sv-col-biz-strip" aria-label="Modular programs">
         <p class="sv-col-biz-strip__label">Looking for modular kits or custom-calibrated pieces?</p>
         <div class="sv-col-biz-strip__links">
-          <a class="sv-col-a3-link" href="#tbd" data-sv-route-key="route.bundle" data-sv-deferred="true"><span translate="no" class="notranslate">Bundle</span> Kits →</a>
-          <a class="sv-col-a3-link" href="#tbd" data-sv-route-key="route.scene" data-sv-deferred="true"><span translate="no" class="notranslate">Scene</span> Systems →</a>
-          <a class="sv-col-a3-link" href="#tbd" data-sv-route-key="route.mto" data-sv-deferred="true"><span translate="no" class="notranslate">MTO</span> Studio →</a>
+          <a class="sv-col-a3-link" href="/pages/bundles"><span translate="no" class="notranslate">Bundle</span> Kits →</a>
+          <a class="sv-col-a3-link" href="/pages/scene"><span translate="no" class="notranslate">Scene</span> Systems →</a>
+          <a class="sv-col-a3-link" href="/pages/mto"><span translate="no" class="notranslate">MTO</span> Studio →</a>
         </div>
       </aside>
     {{/if}}

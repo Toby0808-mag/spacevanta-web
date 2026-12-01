@@ -110,8 +110,9 @@
       });
     }
 
-    // Gallery thumbnail switching (Zero-Reset: preserves activeVariantId & qty)
+    // Gallery thumbnail switching (Zero-Reset: swaps real product image while preserving activeVariantId & qty)
     var stageCaption = root.querySelector('[data-sv-stage-caption]');
+    var stageEl = root.querySelector('[data-sv-pdp-stage]');
     root.addEventListener('click', function (e) {
       var thumb = e.target && e.target.closest ? e.target.closest('[data-sv-thumb]') : null;
       if (!thumb) return;
@@ -119,8 +120,19 @@
       for (var i = 0; i < thumbs.length; i++) {
         thumbs[i].setAttribute('aria-pressed', thumbs[i] === thumb ? 'true' : 'false');
       }
+      var nextSrc = thumb.getAttribute('data-sv-thumb-src') || '';
+      var nextAlt = thumb.getAttribute('data-sv-thumb-alt') || '';
+      var thumbImg = thumb.querySelector('img');
+      if (stageEl) {
+        var mainImg = stageEl.querySelector('img');
+        if (mainImg && (nextSrc || (thumbImg && thumbImg.src))) {
+          mainImg.removeAttribute('srcset');
+          mainImg.src = nextSrc || thumbImg.src;
+          if (nextAlt) mainImg.alt = nextAlt;
+        }
+      }
       if (stageCaption) {
-        stageCaption.textContent = thumb.getAttribute('data-sv-thumb-label') || 'ARCHITECTURAL STILL';
+        stageCaption.textContent = thumb.getAttribute('data-sv-thumb-label') || nextAlt || '';
       }
     });
 
@@ -128,6 +140,7 @@
     var unavailNote = root.querySelector('[data-sv-unavail-note]');
     var priceEl = root.querySelector('[data-sv-pdp-price]');
     var specVariantEl = root.querySelector('[data-sv-spec-variant]');
+    var specSkuEl = root.querySelector('[data-sv-spec-sku]');
 
     root.addEventListener('click', function (e) {
       var pill = e.target && e.target.closest ? e.target.closest('[data-sv-variant-pill]') : null;
@@ -136,7 +149,7 @@
       if (pill.getAttribute('aria-disabled') === 'true') {
         setState('unavailable_muted');
         if (unavailNote) unavailNote.removeAttribute('hidden');
-        notify('Selected option is currently out of stock. Explore other options or MTO below.');
+        notify('Selected option is currently out of stock. Please choose another available option above.');
         return;
       }
 
@@ -153,6 +166,10 @@
       }
       if (specVariantEl) {
         specVariantEl.textContent = pill.textContent.trim();
+      }
+      var nextSku = pill.getAttribute('data-sv-variant-sku');
+      if (specSkuEl && nextSku) {
+        specSkuEl.textContent = nextSku;
       }
       setState('pdp_variant_selected');
     });

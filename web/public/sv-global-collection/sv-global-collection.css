@@ -210,6 +210,19 @@ html:not([data-sv-season="off"]) .sv-col-card[data-sv-season-card="pc2"] {
   color: var(--sv-ink-soft, var(--svd-ink-soft));
   font-size: 0.75rem;
   text-decoration: none;
+  overflow: hidden;
+}
+
+.sv-col-card__img,
+.sv-col-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sv-col-intro p {
+  margin: 0;
 }
 
 .sv-col-card__season-tag {

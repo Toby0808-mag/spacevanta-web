@@ -185,6 +185,8 @@
     }
   }
 
+  var selectedBundleBayIdx = -1;
+
   function renderSlotDeck(opts) {
     var container = opts.container;
     var slots = opts.slots;
@@ -196,13 +198,257 @@
 
     container.innerHTML = "";
 
+    if (allowCartAdd) {
+      // ===== BUNDLE CURATION UX: Compact In-Tray Strip + "Don't want it" Drop Zone + Out-of-Tray Candidates First =====
+      var inTrayIds = Object.create(null);
+      slots.forEach(function (it, idx) {
+        if (it && it.id) {
+          if (!inTrayIds[it.id]) inTrayIds[it.id] = [];
+          inTrayIds[it.id].push(idx + 1);
+        }
+      });
+
+      var trayBarWrap = document.createElement("div");
+      trayBarWrap.className = "sv-hcs-tray-dock";
+
+      var traySlotsRow = document.createElement("div");
+      traySlotsRow.className = "sv-hcs-tray-dock__slots";
+
+      slots.forEach(function (item, idx) {
+        var pill = document.createElement("div");
+        pill.className = "sv-hcs-bay-pill" + (item ? " is-filled" : " is-empty") + (selectedBundleBayIdx === idx ? " is-selected" : "");
+        pill.setAttribute("data-slot-index", String(idx));
+        pill.draggable = Boolean(item);
+        pill.setAttribute("role", "button");
+        pill.setAttribute("tabindex", "0");
+
+        pill.addEventListener("click", function () {
+          selectedBundleBayIdx = selectedBundleBayIdx === idx ? -1 : idx;
+          if (bundleStageHandle && typeof bundleStageHandle.highlightSlot === "function") {
+            bundleStageHandle.highlightSlot(selectedBundleBayIdx);
+          }
+          refreshBundleDeck();
+        });
+        pill.addEventListener("dragstart", function (ev) {
+          if (!item || !ev.dataTransfer) return;
+          selectedBundleBayIdx = idx;
+          trayBarWrap.classList.add("is-dragging-out");
+          ev.dataTransfer.setData("text/plain", JSON.stringify({ kind: "slot", fromIdx: idx }));
+        });
+        pill.addEventListener("dragend", function () {
+          trayBarWrap.classList.remove("is-dragging-out");
+        });
+        pill.addEventListener("dragover", function (ev) {
+          ev.preventDefault();
+          pill.classList.add("is-dragover");
+        });
+        pill.addEventListener("dragleave", function () {
+          pill.classList.remove("is-dragover");
+        });
+        pill.addEventListener("drop", function (ev) {
+          ev.preventDefault();
+          pill.classList.remove("is-dragover");
+          trayBarWrap.classList.remove("is-dragging-out");
+          var raw = "";
+          try { raw = ev.dataTransfer.getData("text/plain") || ""; } catch (_) {}
+          if (!raw) return;
+          try {
+            var payload = JSON.parse(raw);
+            if (payload.kind === "slot" && typeof payload.fromIdx === "number" && payload.fromIdx !== idx) {
+              var tmp = slots[idx];
+              slots[idx] = slots[payload.fromIdx];
+              slots[payload.fromIdx] = tmp;
+              selectedBundleBayIdx = idx;
+              onChanged("Swapped BAY 0" + (payload.fromIdx + 1) + " ↔ BAY 0" + (idx + 1));
+            } else if (payload.kind === "pool" && typeof payload.poolIdx === "number" && candidates[payload.poolIdx]) {
+              slots[idx] = candidates[payload.poolIdx];
+              selectedBundleBayIdx = idx;
+              onChanged("Placed " + slots[idx].title + " into BAY 0" + (idx + 1));
+            }
+          } catch (_) {}
+        });
+
+        var tag = document.createElement("span");
+        tag.className = "sv-hcs-bay-pill__num";
+        tag.textContent = "0" + (idx + 1);
+        pill.appendChild(tag);
+
+        if (item && item.image) {
+          var th = document.createElement("img");
+          th.className = "sv-hcs-bay-pill__img";
+          th.src = item.image;
+          th.alt = item.title || ("Bay " + (idx + 1));
+          pill.appendChild(th);
+        }
+
+        var nm = document.createElement("span");
+        nm.className = "sv-hcs-bay-pill__title";
+        nm.textContent = item ? item.title : "Empty Bay";
+        pill.appendChild(nm);
+
+        traySlotsRow.appendChild(pill);
+      });
+
+      trayBarWrap.appendChild(traySlotsRow);
+
+      // Dedicated "Don't want it" drag-out & one-tap removal zone
+      var removeZone = document.createElement("div");
+      removeZone.className = "sv-hcs-remove-zone" + (selectedBundleBayIdx >= 0 && slots[selectedBundleBayIdx] ? " is-active" : "");
+      removeZone.setAttribute("data-sv-drop-remove", "true");
+      var selItem = selectedBundleBayIdx >= 0 ? slots[selectedBundleBayIdx] : null;
+      removeZone.innerHTML = selItem
+        ? '<span class="sv-hcs-remove-zone__text">Selected <strong>BAY 0' + (selectedBundleBayIdx + 1) + '</strong> (' + selItem.title + ') — drop here or tap to remove</span>' +
+          '<button type="button" class="sv-hcs-remove-zone__btn" data-sv-dont-want-btn>Don\'t want it ×</button>'
+        : '<span class="sv-hcs-remove-zone__text">Don\'t want it? Drag any bay item here to take it out of the tray</span>';
+
+      removeZone.addEventListener("dragover", function (ev) {
+        ev.preventDefault();
+        removeZone.classList.add("is-dragover");
+      });
+      removeZone.addEventListener("dragleave", function () {
+        removeZone.classList.remove("is-dragover");
+      });
+      removeZone.addEventListener("drop", function (ev) {
+        ev.preventDefault();
+        removeZone.classList.remove("is-dragover");
+        trayBarWrap.classList.remove("is-dragging-out");
+        var raw = "";
+        try { raw = ev.dataTransfer.getData("text/plain") || ""; } catch (_) {}
+        if (!raw) return;
+        try {
+          var p = JSON.parse(raw);
+          if (p.kind === "slot" && typeof p.fromIdx === "number" && slots[p.fromIdx]) {
+            var removedTitle = slots[p.fromIdx].title;
+            slots[p.fromIdx] = null;
+            selectedBundleBayIdx = p.fromIdx;
+            onChanged("Removed " + removedTitle + " from BAY 0" + (p.fromIdx + 1) + " — pick a replacement below");
+          }
+        } catch (_) {}
+      });
+      var dwBtn = removeZone.querySelector("[data-sv-dont-want-btn]");
+      if (dwBtn) {
+        dwBtn.addEventListener("click", function () {
+          if (selectedBundleBayIdx >= 0 && slots[selectedBundleBayIdx]) {
+            var rt = slots[selectedBundleBayIdx].title;
+            var clearedIdx = selectedBundleBayIdx;
+            slots[clearedIdx] = null;
+            onChanged("Removed " + rt + " from BAY 0" + (clearedIdx + 1) + " — pick a replacement below");
+          }
+        });
+      }
+      trayBarWrap.appendChild(removeZone);
+      container.appendChild(trayBarWrap);
+
+      // Prioritize items NOT currently in the tray first!
+      var indexedCandidates = candidates.map(function (cand, pIdx) {
+        var bays = (cand && cand.id && inTrayIds[cand.id]) ? inTrayIds[cand.id] : [];
+        return { cand: cand, pIdx: pIdx, inTray: bays.length > 0, bays: bays };
+      });
+      indexedCandidates.sort(function (a, b) {
+        if (a.inTray !== b.inTray) return a.inTray ? 1 : -1;
+        return a.pIdx - b.pIdx;
+      });
+
+      var deckHeader = document.createElement("div");
+      deckHeader.className = "sv-hcs-deck-heading";
+      var outCount = indexedCandidates.filter(function (x) { return !x.inTray; }).length;
+      deckHeader.textContent = outCount > 0
+        ? ("AVAILABLE TO ADD OR SWAP (" + outCount + " NOT IN TRAY — DRAG INTO 3D TRAY OR TAP)")
+        : "ALL POOL ITEMS CURRENTLY IN TRAY — REMOVE A BAY ABOVE TO SWAP";
+      container.appendChild(deckHeader);
+
+      indexedCandidates.forEach(function (entry) {
+        var item = entry.cand;
+        var pIdx = entry.pIdx;
+        var card = document.createElement("div");
+        card.className = "sv-hcs-tray-card sv-hcs-tray-card--live" + (entry.inTray ? " is-in-tray" : " is-candidate");
+        card.draggable = true;
+
+        card.addEventListener("dragstart", function (ev) {
+          if (!ev.dataTransfer) return;
+          ev.dataTransfer.setData("text/plain", JSON.stringify({ kind: "pool", poolIdx: pIdx }));
+        });
+
+        var topRow = document.createElement("div");
+        topRow.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:6px;";
+        var badge = document.createElement("span");
+        badge.className = "sv-hcs-tray-card__slot";
+        badge.textContent = entry.inTray ? ("IN BAY 0" + entry.bays.join(", 0")) : "AVAILABLE";
+        topRow.appendChild(badge);
+
+        if (entry.inTray) {
+          var rmQuick = document.createElement("button");
+          rmQuick.type = "button";
+          rmQuick.className = "sv-hcs-slot-op";
+          rmQuick.textContent = "Remove";
+          rmQuick.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            var bIdx = entry.bays[0] - 1;
+            if (bIdx >= 0 && slots[bIdx]) {
+              slots[bIdx] = null;
+              selectedBundleBayIdx = bIdx;
+              onChanged("Removed " + item.title + " from BAY 0" + (bIdx + 1));
+            }
+          });
+          topRow.appendChild(rmQuick);
+        }
+        card.appendChild(topRow);
+
+        if (item.image) {
+          var img = document.createElement("img");
+          img.className = "sv-hcs-tray-card__img";
+          img.src = item.image;
+          img.alt = item.title || "Product";
+          img.loading = "lazy";
+          img.decoding = "async";
+          card.appendChild(img);
+        }
+
+        var title = document.createElement("a");
+        title.className = "sv-hcs-tray-card__name";
+        title.href = item.url || "#";
+        title.textContent = item.title || "Bundle Item";
+        card.appendChild(title);
+
+        var placeBtn = document.createElement("button");
+        placeBtn.type = "button";
+        placeBtn.className = "sv-hcs-tray-card__add";
+        var targetEmpty = slots.findIndex(function (s) { return !s; });
+        var targetSlot = selectedBundleBayIdx >= 0 ? selectedBundleBayIdx : (targetEmpty >= 0 ? targetEmpty : 0);
+        placeBtn.textContent = entry.inTray
+          ? ("+ Add Another to BAY 0" + (targetSlot + 1))
+          : (slots[targetSlot] ? ("⇄ Swap into BAY 0" + (targetSlot + 1)) : ("+ Place in BAY 0" + (targetSlot + 1)));
+        placeBtn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          slots[targetSlot] = item;
+          selectedBundleBayIdx = targetSlot;
+          onChanged("Placed " + item.title + " into BAY 0" + (targetSlot + 1));
+        });
+        card.appendChild(placeBtn);
+
+        container.appendChild(card);
+      });
+      return;
+    }
+
+    // ===== MTO INDEPENDENT BLOCKS DECK (Center Block + 4 Aligned Surrounding Small Blocks) =====
     slots.forEach(function (item, idx) {
       var card = document.createElement("div");
-      card.className = "sv-hcs-tray-card sv-hcs-tray-card--live";
+      card.className = "sv-hcs-tray-card sv-hcs-tray-card--live" + (selectedMtoSlotIdx === idx ? " is-selected" : "");
       card.setAttribute("data-slot-index", String(idx));
       card.draggable = Boolean(item);
 
-      // Drag & Drop between slot cards (move / swap) or from candidate pool
+      card.addEventListener("click", function () {
+        selectedMtoSlotIdx = idx;
+        if (mtoStageHandle && typeof mtoStageHandle.setMtoCenterIndex === "function") {
+          mtoStageHandle.setMtoCenterIndex(idx);
+        }
+        if (mtoPrefillEl) mtoPrefillEl.hidden = false;
+        if (mtoWhisperEl && item) {
+          mtoWhisperEl.textContent = "Center Block showing MTO 0" + (idx + 1) + ": " + item.title + " — click any surrounding block to switch.";
+        }
+        refreshMtoDeck();
+      });
       card.addEventListener("dragstart", function (ev) {
         if (!item || !ev.dataTransfer) return;
         ev.dataTransfer.setData("text/plain", JSON.stringify({ kind: "slot", fromIdx: idx }));
@@ -226,9 +472,11 @@
             var tmp = slots[idx];
             slots[idx] = slots[payload.fromIdx];
             slots[payload.fromIdx] = tmp;
-            onChanged("Moved " + slotPrefix + " 0" + (payload.fromIdx + 1) + " ↔ 0" + (idx + 1));
+            selectedMtoSlotIdx = idx;
+            onChanged("Swapped " + slotPrefix + " 0" + (payload.fromIdx + 1) + " ↔ 0" + (idx + 1));
           } else if (payload.kind === "pool" && typeof payload.poolIdx === "number" && candidates[payload.poolIdx]) {
             slots[idx] = candidates[payload.poolIdx];
+            selectedMtoSlotIdx = idx;
             onChanged("Placed " + slots[idx].title + " into " + slotPrefix + " 0" + (idx + 1));
           }
         } catch (_) {}
@@ -238,14 +486,12 @@
       topRow.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:6px;";
       var bay = document.createElement("span");
       bay.className = "sv-hcs-tray-card__slot";
-      bay.textContent = slotPrefix + " 0" + (idx + 1);
+      bay.textContent = (selectedMtoSlotIdx === idx ? "● CENTER · " : "") + slotPrefix + " 0" + (idx + 1);
       topRow.appendChild(bay);
 
       var ops = document.createElement("div");
       ops.style.cssText = "display:flex;gap:4px;";
-
       if (item) {
-        // Swap button (cycles next unused/available candidate from Worker pool)
         var swapBtn = document.createElement("button");
         swapBtn.type = "button";
         swapBtn.className = "sv-hcs-slot-op";
@@ -256,62 +502,19 @@
           var curPos = candidates.findIndex(function (c) { return c.id === item.id; });
           var nextItem = candidates[(curPos + 1) % candidates.length];
           slots[idx] = nextItem;
+          selectedMtoSlotIdx = idx;
           onChanged("Swapped " + slotPrefix + " 0" + (idx + 1) + " → " + nextItem.title);
         });
         ops.appendChild(swapBtn);
-
-        // Remove button (empties this 3D bay/module)
-        var rmBtn = document.createElement("button");
-        rmBtn.type = "button";
-        rmBtn.className = "sv-hcs-slot-op";
-        rmBtn.textContent = "×";
-        rmBtn.setAttribute("aria-label", "Remove item from " + slotPrefix + " 0" + (idx + 1));
-        rmBtn.addEventListener("click", function (ev) {
-          ev.stopPropagation();
-          slots[idx] = null;
-          onChanged("Cleared " + slotPrefix + " 0" + (idx + 1));
-        });
-        ops.appendChild(rmBtn);
       }
       topRow.appendChild(ops);
       card.appendChild(topRow);
 
-      if (!item) {
-        // Empty slot: + Add selector from live Worker candidates
-        var emptyBox = document.createElement("div");
-        emptyBox.className = "sv-hcs-slot-empty";
-        emptyBox.textContent = "Empty slot — drag item here or pick below:";
-        card.appendChild(emptyBox);
-
-        var addSel = document.createElement("select");
-        addSel.className = "sv-hcs-tray-card__select";
-        var defOp = document.createElement("option");
-        defOp.value = "";
-        defOp.textContent = "+ Add product to " + slotPrefix + " 0" + (idx + 1) + "…";
-        addSel.appendChild(defOp);
-        candidates.forEach(function (c, cIdx) {
-          var op = document.createElement("option");
-          op.value = String(cIdx);
-          op.textContent = c.title;
-          addSel.appendChild(op);
-        });
-        addSel.addEventListener("change", function () {
-          var cIdx = parseInt(addSel.value, 10);
-          if (!isNaN(cIdx) && candidates[cIdx]) {
-            slots[idx] = candidates[cIdx];
-            onChanged("Added " + candidates[cIdx].title + " to " + slotPrefix + " 0" + (idx + 1));
-          }
-        });
-        card.appendChild(addSel);
-        container.appendChild(card);
-        return;
-      }
-
-      if (item.image) {
+      if (item && item.image) {
         var img = document.createElement("img");
         img.className = "sv-hcs-tray-card__img";
         img.src = item.image;
-        img.alt = item.title || "Item";
+        img.alt = item.title || "MTO Item";
         img.loading = "lazy";
         img.decoding = "async";
         card.appendChild(img);
@@ -319,97 +522,30 @@
 
       var title = document.createElement("a");
       title.className = "sv-hcs-tray-card__name";
-      title.href = item.url || "#";
-      title.textContent = item.title || (slotPrefix + " Item " + (idx + 1));
+      title.href = (item && item.url) || "#";
+      title.textContent = (item && item.title) || (slotPrefix + " Item " + (idx + 1));
       card.appendChild(title);
 
-      var chosenVariantId = String(item.variantId || "");
-      var optList = Array.isArray(item.options) ? item.options : [];
-      if (optList.length > 1) {
-        var sel = document.createElement("select");
-        sel.className = "sv-hcs-tray-card__select";
-        optList.forEach(function (o) {
-          var op = document.createElement("option");
-          op.value = String(o.id || "");
-          op.textContent = o.title || "Option";
-          if (o.available === false) op.disabled = true;
-          if (String(o.id) === chosenVariantId) op.selected = true;
-          sel.appendChild(op);
-        });
-        sel.addEventListener("change", function () { chosenVariantId = sel.value; });
-        card.appendChild(sel);
-      }
-
-      if (allowCartAdd) {
-        var addBtn = document.createElement("button");
-        addBtn.type = "button";
-        addBtn.className = "sv-hcs-tray-card__add";
-        addBtn.disabled = item.available === false;
-        addBtn.textContent = item.available === false ? "Sold Out" : "+ Add to Bag";
-        addBtn.addEventListener("click", function (ev) {
-          ev.stopPropagation();
-          if (!chosenVariantId || !window.SVCart) return;
-          window.SVCart.add({ skuId: String(item.id || ""), variantId: chosenVariantId, qty: 1 }).then(function (r) {
-            if (r && r.deduped) showToast("Already queued — please wait a moment.");
-            else if (r && r.ok) showToast("Added " + (item.title || "item") + " to bag.");
-          });
-        });
-        card.appendChild(addBtn);
-      } else {
-        var cfgBtn = document.createElement("button");
-        cfgBtn.type = "button";
-        cfgBtn.className = "sv-hcs-tray-card__add";
-        cfgBtn.textContent = "Configure MTO Spec";
-        cfgBtn.addEventListener("click", function (ev) {
-          ev.stopPropagation();
-          selectedMtoSlotIdx = idx;
-          if (mtoPrefillEl) mtoPrefillEl.hidden = false;
-          if (mtoStageHandle && typeof mtoStageHandle.highlightSlot === "function") {
-            mtoStageHandle.highlightSlot(idx);
-          }
-          if (mtoWhisperEl) {
-            mtoWhisperEl.textContent = "Configuring MTO Module 0" + (idx + 1) + ": " + item.title + " — zero charge until design approval.";
-          }
-        });
-        card.appendChild(cfgBtn);
-      }
+      var cfgBtn = document.createElement("button");
+      cfgBtn.type = "button";
+      cfgBtn.className = "sv-hcs-tray-card__add";
+      cfgBtn.textContent = selectedMtoSlotIdx === idx ? "Viewing on Center Block" : "Show on Center Block";
+      cfgBtn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        selectedMtoSlotIdx = idx;
+        if (mtoPrefillEl) mtoPrefillEl.hidden = false;
+        if (mtoStageHandle && typeof mtoStageHandle.setMtoCenterIndex === "function") {
+          mtoStageHandle.setMtoCenterIndex(idx);
+        }
+        if (mtoWhisperEl && item) {
+          mtoWhisperEl.textContent = "Center Block showing MTO 0" + (idx + 1) + ": " + item.title + " — zero charge until design approval.";
+        }
+        refreshMtoDeck();
+      });
+      card.appendChild(cfgBtn);
 
       container.appendChild(card);
     });
-
-    // Draggable spare pool strip below slots so users can also drag new items directly onto the 3D box/satellites!
-    if (candidates.length > slots.length) {
-      var poolStrip = document.createElement("div");
-      poolStrip.className = "sv-hcs-pool-strip";
-      var poolLabel = document.createElement("span");
-      poolLabel.className = "sv-hcs-tray-card__slot";
-      poolLabel.textContent = "DRAG OR TAP SPARE POOL TO REPLACE / ADD INTO 3D SLOTS:";
-      poolStrip.appendChild(poolLabel);
-
-      var pills = document.createElement("div");
-      pills.className = "sv-hcs-pool-strip__items";
-      candidates.forEach(function (cand, pIdx) {
-        var chip = document.createElement("button");
-        chip.type = "button";
-        chip.className = "sv-hcs-pool-chip";
-        chip.draggable = true;
-        chip.textContent = "+ " + cand.title;
-        chip.addEventListener("dragstart", function (ev) {
-          if (ev.dataTransfer) {
-            ev.dataTransfer.setData("text/plain", JSON.stringify({ kind: "pool", poolIdx: pIdx }));
-          }
-        });
-        chip.addEventListener("click", function () {
-          var emptyIdx = slots.findIndex(function (s) { return !s; });
-          var targetIdx = emptyIdx >= 0 ? emptyIdx : 0;
-          slots[targetIdx] = cand;
-          onChanged("Placed " + cand.title + " into " + slotPrefix + " 0" + (targetIdx + 1));
-        });
-        pills.appendChild(chip);
-      });
-      poolStrip.appendChild(pills);
-      container.appendChild(poolStrip);
-    }
   }
 
   function refreshBundleDeck(toastMsg) {
@@ -440,7 +576,9 @@
         refreshMtoDeck(msg);
       }
     });
-    syncMto3DSlots();
+    if (mtoStageHandle && typeof mtoStageHandle.updateSlotItems === "function") {
+      mtoStageHandle.updateSlotItems(mtoSlots, selectedMtoSlotIdx);
+    }
     if (toastMsg) showToast(toastMsg);
   }
 
@@ -453,7 +591,7 @@
       return false;
     }
 
-    // 1. Real Bundle 3D Stage + Live Worker Product Cards IN 3D Bays + Touch/Drag Curation
+    // 1. Real Bundle 3D Stage + Single-Layer Live Worker Product Cards + Don't Want It Drag Removal
     if (models && owner === "bundle" && typeof models.bundle.mountHot === "function") {
       stageState.owner = "bundle";
       fetchSharedWorkerSets().then(function (sets) {
@@ -477,27 +615,25 @@
             stageState.lidDeg = deg;
             announce(deg > 0 ? "Bundle tray lid opened" : "Bundle tray lid closed");
           },
-          onBaySelect: function (bayIdx, bayNum) {
-            var cards = root.querySelectorAll("[data-sv-tray-cards] .sv-hcs-tray-card");
-            cards.forEach(function (c, i) {
-              c.style.outline = i === bayIdx ? "2px solid var(--svd-seam)" : "";
-              if (i === bayIdx && typeof c.scrollIntoView === "function") {
-                c.scrollIntoView({ behavior: "smooth", block: "nearest" });
-              }
-            });
-            showToast("Touched 3D Bay 0" + bayNum + " — drag or swap below");
+          onBaySelect: function (bayIdx, bayNum, isSelected) {
+            selectedBundleBayIdx = isSelected ? bayIdx : -1;
+            refreshBundleDeck(isSelected
+              ? ("Selected BAY 0" + bayNum + " — tap 'Don't want it' to remove or choose a replacement below")
+              : "");
           },
           onSlotDrop: function (bayIdx, rawJson) {
             try {
               var p = JSON.parse(rawJson);
               if (p.kind === "pool" && bundlePoolCandidates[p.poolIdx]) {
                 bundleSlots[bayIdx] = bundlePoolCandidates[p.poolIdx];
-                refreshBundleDeck("Dropped " + bundleSlots[bayIdx].title + " directly into 3D Bay 0" + (bayIdx + 1));
+                selectedBundleBayIdx = bayIdx;
+                refreshBundleDeck("Dropped " + bundleSlots[bayIdx].title + " directly into 3D BAY 0" + (bayIdx + 1));
               } else if (p.kind === "slot" && typeof p.fromIdx === "number" && p.fromIdx !== bayIdx) {
                 var t = bundleSlots[bayIdx];
                 bundleSlots[bayIdx] = bundleSlots[p.fromIdx];
                 bundleSlots[p.fromIdx] = t;
-                refreshBundleDeck("Swapped 3D Bay 0" + (p.fromIdx + 1) + " ↔ 0" + (bayIdx + 1));
+                selectedBundleBayIdx = bayIdx;
+                refreshBundleDeck("Swapped 3D BAY 0" + (p.fromIdx + 1) + " ↔ 0" + (bayIdx + 1));
               }
             } catch (_) {}
           }
@@ -511,7 +647,7 @@
       return true;
     }
 
-    // 2. Real MTO 3D Stage + Live Worker Ondemand/Hardware Cards ON 3D Satellites + Real Config
+    // 2. Real MTO 3D Stage (1 Center Independent Block + 4 Aligned Surrounding Small Blocks)
     if (models && owner === "mto" && typeof models.mto.mountHot === "function") {
       stageState.owner = "mto";
       fetchSharedWorkerSets().then(function (sets) {
@@ -535,33 +671,27 @@
             var curItem = mtoSlots[sIdx];
             if (mtoWhisperEl) {
               mtoWhisperEl.textContent = curItem
-                ? ("Touched MTO Module 0" + (sIdx + 1) + " (" + curItem.title + ") — edit Form/Finish/Spec below.")
-                : ("Touched empty MTO Module 0" + (sIdx + 1) + " — add or drag a module below.");
+                ? ("Center Block showing MTO 0" + (sIdx + 1) + " (" + curItem.title + ") — tap any surrounding block to switch.")
+                : ("Selected empty MTO block 0" + (sIdx + 1));
             }
-            var cards = root.querySelectorAll("[data-sv-mto-cards] .sv-hcs-tray-card");
-            cards.forEach(function (c, i) {
-              c.style.outline = i === sIdx ? "2px solid var(--svd-seam)" : "";
-            });
+            refreshMtoDeck();
           },
           onPartSelect: function (_partName, expanded) {
             if (mtoPrefillEl) mtoPrefillEl.hidden = !expanded;
-            if (mtoWhisperEl) {
-              mtoWhisperEl.textContent = expanded
-                ? "MTO modules expanded via touch — tap any satellite card or drag to customize."
-                : "MTO modules docked — tap center or any satellite block on 3D stage.";
-            }
           },
           onSlotDrop: function (sIdx, rawJson) {
             try {
               var p = JSON.parse(rawJson);
               if (p.kind === "pool" && mtoPoolCandidates[p.poolIdx]) {
                 mtoSlots[sIdx] = mtoPoolCandidates[p.poolIdx];
-                refreshMtoDeck("Dropped " + mtoSlots[sIdx].title + " onto 3D MTO Module 0" + (sIdx + 1));
+                selectedMtoSlotIdx = sIdx;
+                refreshMtoDeck("Placed " + mtoSlots[sIdx].title + " onto MTO Block 0" + (sIdx + 1));
               } else if (p.kind === "slot" && typeof p.fromIdx === "number" && p.fromIdx !== sIdx) {
                 var t = mtoSlots[sIdx];
                 mtoSlots[sIdx] = mtoSlots[p.fromIdx];
                 mtoSlots[p.fromIdx] = t;
-                refreshMtoDeck("Swapped 3D MTO Module 0" + (p.fromIdx + 1) + " ↔ 0" + (sIdx + 1));
+                selectedMtoSlotIdx = sIdx;
+                refreshMtoDeck("Swapped MTO Block 0" + (p.fromIdx + 1) + " ↔ 0" + (sIdx + 1));
               }
             } catch (_) {}
           }
