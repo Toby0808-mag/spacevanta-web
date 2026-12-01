@@ -27,3 +27,9 @@ STATUS: APPROVED
    - 完成后须在 `u-runs/ag/VP/` 产出同机位 `100%` / `200%` 对比图（含高 DPI 验证）、实测面数/体积/色差报告，跑通三层技术闸（`model_gate.py` + `glTF-Validator` 0 Errors + `GLTFLoader` & `useGLTF` 双引擎实测）；
    - 【转录补全】默认市场 HK + 英文内容对齐、`checkout*` 零触碰、守 KV 五禁、禁 `r2.dev`；不修改原 `.request.md`。
    - 【转录补全】完成后提交复核；经用户批准采用后，方可按协议 11「先清后交」执行三端交付（成果不改变原 L5，采用后以新 L5 版本落位）。
+
+## 采用批复（ADOPTION · 2026-12-01 · 用户文字批准转录）
+- **ADOPTION**: APPROVED_BY_USER — 批准采用 `bundle-child-u1-rerun-v01`（VP01），走 **选项 B**：转正时补外倒角四角微角块闭合（`sculpt_chamfer45_tray` / `sculpt_chamfer45_lid` 精确 45° 共顶点梯形斜接或同材质 `mat_metal_pewter` 微型斜接角块，零缺口/零穿插/零 Z-fighting，材质槽 12 <= 12，LOD0 <= 1,920 tris）。
+- **NEW_L5**: `design/model-ecosystem/bundle/L5/v03/`（不可变；Drive `sv-model/bundle/L5/v03/`，`GEMINI_DRIVE_UPLOAD: ACTIVE`）；`SMART_MODEL_REGISTRY_bundle_v03.md`。
+- **L4_REF**: `design/model-ecosystem/bundle/L4/L4_REVIEW_bundle_VP01_P1_V1_sculpt.md`（L4_RESULT: PASS）。
+- **DELIVERY**: 协议 11 v2.0「先清后交」：清 `_trial/`/沙箱临时脚本/旧候选残留（保留 L5@v01..v03）→ FINAL.md（`TREE_PATH: sv-models/生态业务模型/bundle/A/U2/V1/L5@v03/正式交付/`）+ MANIFEST.md 过 `scripts/delivery_final.py check` → GitHub 完整版 PR + Drive drivepack（`DRIVE_SYNCED: yes`）+ 对话 `--kind chat` 增量包。
