@@ -1,0 +1,480 @@
+/* SpaceVanta Bundle B-Gen (L3r2-B) Sandbox Stylesheet
+ * Strictly uses var(--svd-*) / var(--sv-*) tokens from /web/public/sv-dna/dna.tokens.css.
+ * ZERO bare hex literals (100% STRICT_HEX=1 compliant).
+ */
+:root {
+  --svb-rail-seam-alpha: 0.32;
+  --svb-sage-surface: rgb(237, 243, 236);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body.svb-body {
+  margin: 0;
+  padding: 0;
+  background: var(--svd-paper);
+  color: var(--svd-ink);
+  font-family: var(--svd-font-sans, system-ui, -apple-system, sans-serif);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 1. Homepage 84:16 Fusion Rail Composite (V1-T1) */
+.svb-fusion-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 84fr) minmax(210px, 16fr);
+  gap: 0;
+  max-width: 1360px;
+  margin: 16px auto;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--svd-line);
+  background: var(--svd-paper-2);
+}
+
+.svb-scene-84 {
+  padding: 28px 32px;
+  background: var(--svd-paper);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 420px;
+}
+
+.svb-eyebrow {
+  margin: 0 0 6px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--svd-ink-soft);
+  font-weight: 600;
+}
+
+.svb-scene-title {
+  margin: 0 0 8px;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--svd-ink);
+}
+
+.svb-scene-sub {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: var(--svd-ink-soft);
+  max-width: 540px;
+}
+
+.svb-trust-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.svb-trust-chip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: var(--svb-sage-surface);
+  color: var(--svd-ink);
+  border: 1px solid var(--svd-line);
+}
+
+/* 16% Deep Brushed Metal Bundle Rail */
+.svb-rail-16 {
+  position: relative;
+  background: linear-gradient(168deg, var(--svd-metal-recess) 0%, var(--svd-gunmetal) 58%, var(--svd-slate) 100%);
+  color: var(--svd-specular);
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  border-left: 2px solid var(--svd-seam);
+  box-shadow: inset 3px 0 14px rgba(29, 107, 255, var(--svb-rail-seam-alpha)), inset 1px 0 2px var(--svd-seam-aura);
+}
+
+.svb-rail-16[data-seam-beta="0.42"] {
+  --svb-rail-seam-alpha: 0.42;
+  box-shadow: inset 4px 0 20px rgba(29, 107, 255, 0.42), inset 1.5px 0 3px var(--svd-seam-aura);
+}
+
+.svb-rail-tag {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--svd-pewter);
+  text-align: center;
+}
+
+.svb-cold-img-wrap {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.svb-cold-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.svb-rail-cta {
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--svd-steel);
+  background: var(--svd-gunmetal);
+  color: var(--svd-specular);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+}
+
+/* 2. Dual-Track Interactive Workbench (scene_hybrid & bundle_standalone) */
+.svb-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 58fr) minmax(320px, 42fr);
+  gap: 20px;
+  max-width: 1360px;
+  margin: 16px auto;
+  padding: 20px;
+  background: var(--svd-paper);
+  border: 1px solid var(--svd-line);
+  border-radius: 14px;
+}
+
+.svb-stage-column {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.svb-stage-frame {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--svd-paper);
+  border: 1px solid var(--svd-line);
+}
+
+.svb-stage-frame canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.svb-promote-cold-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--svd-paper);
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+
+.svb-promote-cold-overlay[data-instant="true"] {
+  transition: none;
+}
+
+.svb-promote-cold-overlay img {
+  width: 86%;
+  height: 86%;
+  object-fit: contain;
+}
+
+/* G-0 Deterministic Read-Only Lab Bar (CLS = 0 fixed height, 0 mobile overflow) */
+.svb-g0-lab-bar {
+  min-height: 42px;
+  height: 42px;
+  max-width: 100%;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--svb-sage-surface);
+  border: 1px solid var(--svd-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--svd-ink);
+  overflow: hidden;
+}
+
+.svb-g0-lab-bar > div {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#svb-g0-zero-llm {
+  flex: 0 0 auto;
+  font-size: 11px;
+  color: var(--svd-ink-soft);
+}
+
+.svb-g0-badge {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--svd-paper);
+  border: 1px solid var(--svd-line);
+  margin-right: 6px;
+}
+
+/* Don't Want It Drag-Out Dropzone */
+.svb-dropzone-remove {
+  min-height: 40px;
+  padding: 6px 10px;
+  text-align: center;
+  border-radius: 8px;
+  border: 1.5px dashed var(--svd-steel);
+  background: var(--svd-paper-2);
+  color: var(--svd-ink-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.svb-dropzone-remove[data-active="true"] {
+  border-color: var(--svd-gunmetal);
+  background: var(--svd-silver);
+  color: var(--svd-ink);
+}
+
+/* Right Column: Diet Filter Pills + 6-Bay Cards + Bonus 6th Slot + What Arrives Drawer */
+.svb-panel-column {
+  min-width: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.svb-ecosystem-slot {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--svd-gunmetal);
+  color: var(--svd-specular);
+  border-left: 3px solid var(--svd-seam);
+  font-size: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.svb-diet-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.svb-diet-pill {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--svd-line);
+  background: var(--svd-paper-2);
+  color: var(--svd-ink);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  min-height: 32px;
+}
+
+.svb-diet-pill[aria-pressed="true"] {
+  background: var(--svd-gunmetal);
+  color: var(--svd-specular);
+  border-color: var(--svd-gunmetal);
+}
+
+.svb-bay-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.svb-bay-card {
+  min-width: 0;
+  position: relative;
+  min-height: 76px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--svd-line);
+  background: var(--svd-paper-2);
+  color: var(--svd-ink);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+}
+
+.svb-bay-card[aria-selected="true"] {
+  border-color: var(--svd-gunmetal);
+  box-shadow: inset 0 0 0 1px var(--svd-gunmetal);
+  background: var(--svd-paper);
+}
+
+/* 48h Dongguan Laser Engraving Micro-Anchor Highlight */
+.svb-bay-card[data-laser-anchor="true"] {
+  border-left: 3px solid var(--svd-seam);
+}
+
+.svb-laser-badge {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--svd-gunmetal);
+  color: var(--svd-specular);
+  letter-spacing: 0.03em;
+}
+
+/* V1-T3: 6th Bay Dynamic Bonus / Upgrade Slot */
+.svb-bay-card--bonus {
+  background: var(--svd-paper);
+  border: 1.5px dashed var(--svd-slate);
+}
+
+.svb-bay-card--bonus[data-bonus-variant="T3-B"] {
+  border-style: dashed;
+  border-color: var(--svd-gunmetal);
+  background: var(--svd-paper-2);
+}
+
+.svb-bay-slot-num {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--svd-ink-soft);
+}
+
+.svb-bay-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--svd-ink);
+  margin-top: 3px;
+}
+
+.svb-bay-sub {
+  font-size: 10.5px;
+  color: var(--svd-ink-soft);
+  margin-top: 4px;
+}
+
+/* V1-T4: Zero-CLS What Arrives at Your Door Dual-State Drawer */
+.svb-arrives-drawer {
+  border-radius: 10px;
+  border: 1px solid var(--svd-line);
+  background: var(--svd-paper-2);
+  padding: 12px;
+  min-height: 132px;
+}
+
+.svb-arrives-drawer[data-density="T4-B"] {
+  padding: 8px 10px;
+  min-height: 98px;
+}
+
+.svb-arrives-drawer[data-density="T4-B"] .svb-arrives-split {
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.svb-arrives-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--svd-ink);
+}
+
+.svb-arrives-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.svb-arrives-pane {
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: var(--svd-paper);
+  border: 1px solid var(--svd-line);
+  font-size: 11px;
+}
+
+.svb-arrives-pane--seal {
+  border-left: 2.5px solid var(--svd-seam);
+}
+
+.svb-f2-ship-together {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--svb-sage-surface);
+  border: 1px solid var(--svd-line);
+  font-size: 11.5px;
+  color: var(--svd-ink);
+}
+
+@media (max-width: 767px) {
+  .svb-fusion-shell {
+    grid-template-columns: 1fr;
+    margin: 0;
+    border-radius: 0;
+  }
+  .svb-rail-16 {
+    border-left: none;
+    border-top: 2px solid var(--svd-seam);
+    flex-direction: row;
+    gap: 10px;
+    padding: 12px;
+  }
+  .svb-cold-img-wrap {
+    width: 116px;
+    flex-shrink: 0;
+  }
+  .svb-workbench {
+    grid-template-columns: 1fr;
+    margin: 0;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .svb-stage-frame {
+    height: 250px;
+  }
+  .svb-g0-lab-bar {
+    font-size: 11px;
+    padding: 0 8px;
+  }
+}

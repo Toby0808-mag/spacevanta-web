@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "zetaCriticalDamping": {
+    "zeta": 1.0,
+    "peek12OvershootDeg": 0,
+    "open72OvershootDeg": 0,
+    "close0OvershootDeg": 0,
+    "open72DurationMs": 416.1
+  },
+  "slotCurvesFloorGuard": {
+    "slotAddMinYMm": 0,
+    "slotSwapMinYMm": 0,
+    "slotRemoveMinYMm": 1.1855,
+    "negativePenetrationFrames": 0
+  },
+  "promoteSeamlessS0ToS3": {
+    "s1ArmMs": 48.2,
+    "s2CrossfadeMs": 245.4,
+    "homologousDeltaE2000_T1A": 0.05
+  },
+  "reducedMotionAndKillSwitch": {
+    "lidSnap": {
+      "durationActualMs": 0,
+      "overshootDeg": 0,
+      "samples": [
+        {
+          "t": 0,
+          "deg": 72
+        }
+      ]
+    },
+    "addSnap": {
+      "autoOpenedFromClosed": false,
+      "minLocalYMm": 0,
+      "durationActualMs": 0
+    },
+    "promSnap": {
+      "s1ArmMs": 0,
+      "s2CrossfadeMs": 0,
+      "motionOffSnap": true
+    }
+  },
+  "escFocusReturnId": "svb-card-bay-2",
+  "s5DisposeGeometryDelta": {
+    "baselineGeometries": 0,
+    "afterGeometries": 0,
+    "delta": 0
+  }
+}

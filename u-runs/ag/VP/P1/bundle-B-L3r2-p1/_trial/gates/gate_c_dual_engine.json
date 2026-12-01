@@ -1,0 +1,150 @@
+{
+  "status": "PASS",
+  "dualLoaderVerified": [
+    "THREE.GLTFLoader (imperative)",
+    "glbPromiseCache (declarative useGLTF-equivalent)"
+  ],
+  "desktop_1440x900_lod0": {
+    "motherLoadMs": 851.9,
+    "trayLoadMs": 867,
+    "firstFrameMs": 4776,
+    "drawCalls": 105,
+    "trianglesRendered": 2922
+  },
+  "mobile_375x812_lod1_T2A": {
+    "lod": 1,
+    "shadowProfile": "T2-A",
+    "firstFrameMs": 4516.2,
+    "trayLoadMs": 1333.1,
+    "drawCalls": 106,
+    "trianglesRendered": 3046,
+    "minMobileHitPx": 61.5,
+    "rectsMobile": [
+      {
+        "bay": "bay_1",
+        "widthPx": 80.6,
+        "heightPx": 61.5,
+        "centerNdc": [
+          -0.4057,
+          -0.0306
+        ]
+      },
+      {
+        "bay": "bay_2",
+        "widthPx": 75.2,
+        "heightPx": 61.5,
+        "centerNdc": [
+          0,
+          -0.0306
+        ]
+      },
+      {
+        "bay": "bay_3",
+        "widthPx": 80.6,
+        "heightPx": 61.5,
+        "centerNdc": [
+          0.4057,
+          -0.0306
+        ]
+      },
+      {
+        "bay": "bay_4",
+        "widthPx": 95.4,
+        "heightPx": 77.2,
+        "centerNdc": [
+          -0.4726,
+          -0.4385
+        ]
+      },
+      {
+        "bay": "bay_5",
+        "widthPx": 88.1,
+        "heightPx": 77.2,
+        "centerNdc": [
+          0,
+          -0.4385
+        ]
+      },
+      {
+        "bay": "bay_6",
+        "widthPx": 95.4,
+        "heightPx": 77.2,
+        "centerNdc": [
+          0.4726,
+          -0.4385
+        ]
+      }
+    ]
+  },
+  "mobile_375x812_lod1_T2B": {
+    "lod": 1,
+    "shadowProfile": "T2-B",
+    "firstFrameMs": 4701.7,
+    "trayLoadMs": 15.2,
+    "drawCalls": 59,
+    "trianglesRendered": 1580,
+    "minMobileHitPx": 61.5,
+    "rectsMobile": [
+      {
+        "bay": "bay_1",
+        "widthPx": 80.6,
+        "heightPx": 61.5,
+        "centerNdc": [
+          -0.4057,
+          -0.0306
+        ]
+      },
+      {
+        "bay": "bay_2",
+        "widthPx": 75.2,
+        "heightPx": 61.5,
+        "centerNdc": [
+          0,
+          -0.0306
+        ]
+      },
+      {
+        "bay": "bay_3",
+        "widthPx": 80.6,
+        "heightPx": 61.5,
+        "centerNdc": [
+          0.4057,
+          -0.0306
+        ]
+      },
+      {
+        "bay": "bay_4",
+        "widthPx": 95.4,
+        "heightPx": 77.2,
+        "centerNdc": [
+          -0.4726,
+          -0.4385
+        ]
+      },
+      {
+        "bay": "bay_5",
+        "widthPx": 88.1,
+        "heightPx": 77.2,
+        "centerNdc": [
+          0,
+          -0.4385
+        ]
+      },
+      {
+        "bay": "bay_6",
+        "widthPx": 95.4,
+        "heightPx": 77.2,
+        "centerNdc": [
+          0.4726,
+          -0.4385
+        ]
+      }
+    ]
+  },
+  "disposeMemoryCheck": {
+    "baselineGeometries": 0,
+    "afterGeometries": 0,
+    "delta": 0
+  },
+  "environmentNote": "Headless Chrome WebGL (ANGLE/SwiftShader software rasterizer; hardware GPU faster in production)"
+}

@@ -1,0 +1,68 @@
+{
+  "series": "B",
+  "l3Baseline": "L3r2-B",
+  "models": [
+    {
+      "file": "Bundle_MOTHER.glb",
+      "id": "Bundle_MOTHER",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/assets/bundle/Bundle_MOTHER.glb",
+      "sha256": "e69ccea493b838dd5c5a1f607a706237606fe96f80c15c7f9a1f5dda8ea85cc7",
+      "bytes": 428,
+      "triangles": 0,
+      "materials": 0
+    },
+    {
+      "file": "Child_Tray_B.glb",
+      "id": "Child_Tray_B",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/assets/bundle/B/lod0/Child_Tray_B.glb",
+      "sha256": "c6441e13cb3174781076a3387f4d85719eacddca48e496e5d8def6496f14a47d",
+      "bytes": 102008,
+      "triangles": 1100,
+      "materials": 12,
+      "bakedDummyMeshes": 0,
+      "bayClearanceMm": [
+        80.0,
+        86.0,
+        28.5
+      ]
+    },
+    {
+      "file": "Child_Tray_B_lod1.glb",
+      "id": "Child_Tray_B_lod1",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/assets/bundle/B/lod1/Child_Tray_B_lod1.glb",
+      "sha256": "5e2c767372d9a5274dfd2c79ce6449c5293bbecee9935db5ca4d0e41f37d2069",
+      "bytes": 95464,
+      "triangles": 1004,
+      "materials": 12,
+      "bakedDummyMeshes": 0,
+      "bayClearanceMm": [
+        80.0,
+        86.0,
+        28.5
+      ]
+    },
+    {
+      "file": "Child_Tray_B_lod2.glb",
+      "id": "Child_Tray_B_lod2",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "sv-model/assets/bundle/B/lod2/Child_Tray_B_lod2.glb",
+      "sha256": "12514f62e53b8cb5940b53d3cf2b7f48c2d872c6459d97b514e9e7eab07ab251",
+      "bytes": 91176,
+      "triangles": 932,
+      "materials": 12,
+      "bakedDummyMeshes": 0,
+      "bayClearanceMm": [
+        80.0,
+        86.0,
+        28.5
+      ]
+    }
+  ]
+}

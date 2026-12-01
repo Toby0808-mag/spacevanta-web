@@ -1,0 +1,245 @@
+{
+  "status": "PASS",
+  "checkedCount": 28,
+  "results": [
+    {
+      "file": "Bundle_MOTHER.glb",
+      "bytes": 428,
+      "sha256": "e69ccea493b838dd5c5a1f607a706237606fe96f80c15c7f9a1f5dda8ea85cc7",
+      "materials": 0,
+      "animations": [],
+      "gateA": "PASS"
+    },
+    {
+      "file": "Child_Tray_B.glb",
+      "bytes": 102008,
+      "sha256": "c6441e13cb3174781076a3387f4d85719eacddca48e496e5d8def6496f14a47d",
+      "materials": 12,
+      "animations": [
+        "clip_lid_toggle",
+        "clip_slot_add",
+        "clip_slot_swap",
+        "clip_slot_remove"
+      ],
+      "gateA": "PASS"
+    },
+    {
+      "file": "Child_Tray_B_lod1.glb",
+      "bytes": 95464,
+      "sha256": "5e2c767372d9a5274dfd2c79ce6449c5293bbecee9935db5ca4d0e41f37d2069",
+      "materials": 12,
+      "animations": [
+        "clip_lid_toggle",
+        "clip_slot_add",
+        "clip_slot_swap",
+        "clip_slot_remove"
+      ],
+      "gateA": "PASS"
+    },
+    {
+      "file": "Child_Tray_B_lod2.glb",
+      "bytes": 91176,
+      "sha256": "12514f62e53b8cb5940b53d3cf2b7f48c2d872c6459d97b514e9e7eab07ab251",
+      "materials": 12,
+      "animations": [
+        "clip_lid_toggle",
+        "clip_slot_add",
+        "clip_slot_swap",
+        "clip_slot_remove"
+      ],
+      "gateA": "PASS"
+    },
+    {
+      "file": "mproto/SV_MPROTO_P1_01_lod2.glb",
+      "bytes": 4972,
+      "sha256": "54fd7202af687c623387de2c799a107d53fbc5fe46b75ed2c5af26c97b116632",
+      "materials": 3,
+      "animations": [],
+      "gateA": "PASS"
+    },
+    {
+      "file": "mproto/SV_MPROTO_P1_02_lod2.glb",
+      "bytes": 4976,
+      "sha256": "c4d588f6058ca79eb0c3fdaf98d7489ba93cf58af2f1c877dd7aa9d1e23a3504",
+      "materials": 3,
+      "animations": [],
+      "gateA": "PASS"
+    },
+    {
+      "file": "mproto/SV_MPROTO_P1_06_lod2.glb",
+      "bytes": 4976,
+      "sha256": "269395e67aa4dc5ce6eb5bba5cd519a942295ed1618fad59c68c842961090b9c",
+      "materials": 3,
+      "animations": [],
+      "gateA": "PASS"
+    },
+    {
+      "file": "mproto/SV_MPROTO_P1_08_lod2.glb",
+      "bytes": 4976,
+      "sha256": "26c9383dc36d7a2a45bebf5d81a787cd21958961f3f8db07447fe699902d01c0",
+      "materials": 3,
+      "animations": [],
+      "gateA": "PASS"
+    },
+    {
+      "file": "mproto/SV_MPROTO_P2_01_lod2.glb",
+      "bytes": 4976,
+      "sha256": "d9c87b32417851b47fac2cd6c281b3cbb8515948eb65454dc16a2806e806fa7e",
+      "materials": 3,
+      "animations": [],
+      "gateA": "PASS"
+    },
+    {
+      "file": "mproto/SV_MPROTO_P2_02_lod2.glb",
+      "bytes": 4976,
+      "sha256": "a2086ff092bbac1cdd2bc1fc3ba5c1789944f570dfcb3ddda9ac8a415693a637",
+      "materials": 3,
+      "animations": [],
+      "gateA": "PASS"
+    },
+    {
+      "file": "mproto/SV_MPROTO_P2_04R_lod2.glb",
+      "bytes": 4980,
+      "sha256": "015f401b733af12235c6088406e98ae855fe1d475ec08c1775201bbfb9bf7cb0",
+      "materials": 3,
+      "animations": [],
+      "gateA": "PASS"
+    },
+    {
+      "file": "mproto/SV_MPROTO_P2_09_lod2.glb",
+      "bytes": 4976,
+      "sha256": "57fd038081fecd15808c40d98eb7b90d0520f498cba2af0b7713fac0089905cc",
+      "materials": 3,
+      "animations": [],
+      "gateA": "PASS"
+    },
+    {
+      "file": "mproto/SV_MPROTO_P3_01_lod2.glb",
+      "bytes": 4976,
+      "sha256": "f2547b2d8994d87393625a56196f3180a24f1d024a5404c6f26d9da15723e9d9",
+      "materials": 3,
+      "animations": [],
+      "gateA": "PASS"
+    },
+    {
+      "file": "mproto/SV_MPROTO_P3_02_lod2.glb",
+      "bytes": 4976,
+      "sha256": "5cbaddc13890cd6173275f68ce0edb131842dee709648f0d6ec722f9d924c726",
+      "materials": 3,
+      "animations": [],
+      "gateA": "PASS"
+    },
+    {
+      "file": "mproto/SV_MPROTO_P3_03_lod2.glb",
+      "bytes": 4976,
+      "sha256": "f3cb67b60dc69bbc86f27efb3badc5fd963b714b17bf5c6dca4ae73626cbf1b8",
+      "materials": 3,
+      "animations": [],
+      "gateA": "PASS"
+    },
+    {
+      "file": "mproto/SV_MPROTO_P3_05_lod2.glb",
+      "bytes": 4976,
+      "sha256": "8e89cb75b4a17bc2214e973a05a7c73ff79a53d8f152e4803aeb69f4faacf77d",
+      "materials": 3,
+      "animations": [],
+      "gateA": "PASS"
+    },
+    {
+      "file": "mproto/SV_MPROTO_P3_06_lod2.glb",
+      "bytes": 4976,
+      "sha256": "f3e22c190fc4a02d2c5d00c48bfc552d3496d4be2670fa0139700645bdfa4584",
+      "materials": 3,
+      "animations": [],
+      "gateA": "PASS"
+    },
+    {
+      "file": "mproto/SV_MPROTO_P3_08_lod2.glb",
+      "bytes": 4976,
+      "sha256": "c9bd6c3bb62208ff7df9505c7f18c751f247307615391abc3727ab98db9288ce",
+      "materials": 3,
+      "animations": [],
+      "gateA": "PASS"
+    },
+    {
+      "file": "mproto/SV_MPROTO_P4_02_lod2.glb",
+      "bytes": 11712,
+      "sha256": "ae97d48a35fd8d82a3a42d233294d07476e8d3b9651b6c64b6d931783e2264e8",
+      "materials": 3,
+      "animations": [],
+      "gateA": "PASS"
+    },
+    {
+      "file": "mproto/SV_MPROTO_P4_04_lod2.glb",
+      "bytes": 4972,
+      "sha256": "50fce0f6a54aea4b8d29a48183b177b722fa446988ea16dfebfc1e15a1608d61",
+      "materials": 3,
+      "animations": [],
+      "gateA": "PASS"
+    },
+    {
+      "file": "mproto/SV_MPROTO_P4_05_lod2.glb",
+      "bytes": 11712,
+      "sha256": "cce30e6d589e3ef9189bdc45ac51b718600d1c39b872feef9d9bbd7fa32b16ed",
+      "materials": 3,
+      "animations": [],
+      "gateA": "PASS"
+    },
+    {
+      "file": "mproto/SV_MPROTO_P4_06_lod2.glb",
+      "bytes": 4972,
+      "sha256": "c994df6ceac2c6dd53f2924779f15211421691a0547c01919e4ee60f9a3193f3",
+      "materials": 3,
+      "animations": [],
+      "gateA": "PASS"
+    },
+    {
+      "file": "mproto/SV_MPROTO_P4_07_lod2.glb",
+      "bytes": 15300,
+      "sha256": "6fe62660f2b549f03a36c2462ab977e4c97d4c0506cfd8f1e6108f623a79232b",
+      "materials": 3,
+      "animations": [],
+      "gateA": "PASS"
+    },
+    {
+      "file": "mproto/SV_MPROTO_P4_08_lod2.glb",
+      "bytes": 15300,
+      "sha256": "06a08898436ed2bddc80ab0dc3d69d4e8ad575c157b90a3a71b288ab3bfc2305",
+      "materials": 3,
+      "animations": [],
+      "gateA": "PASS"
+    },
+    {
+      "file": "mproto/SV_MPROTO_P5_01_lod2.glb",
+      "bytes": 11712,
+      "sha256": "541c48f13ec22abde67ffcde3115bd8ad06f23d7542a1d0ddd7dbd8f4f562100",
+      "materials": 3,
+      "animations": [],
+      "gateA": "PASS"
+    },
+    {
+      "file": "mproto/SV_MPROTO_P5_04_lod2.glb",
+      "bytes": 4972,
+      "sha256": "4d0bff93b770a75274011aa827506940ec0737b877e688f501fe0459551821ba",
+      "materials": 3,
+      "animations": [],
+      "gateA": "PASS"
+    },
+    {
+      "file": "mproto/SV_MPROTO_P5_05_lod2.glb",
+      "bytes": 15296,
+      "sha256": "5323fbcb9af157fbec4f6009610cdf6f8ae9ab6696c25fba62740622c5f5b5a1",
+      "materials": 3,
+      "animations": [],
+      "gateA": "PASS"
+    },
+    {
+      "file": "mproto/SV_MPROTO_P5_08_lod2.glb",
+      "bytes": 4972,
+      "sha256": "d7b19ff4a74280a4f97ea9030308305906ceb3d20ed819cd04216574a1807b88",
+      "materials": 3,
+      "animations": [],
+      "gateA": "PASS"
+    }
+  ]
+}

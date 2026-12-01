@@ -1,0 +1,142 @@
+{
+  "audit360": {
+    "totalFrames": 144,
+    "interpenetrationFrames": 0,
+    "minWallMarginMm": 7,
+    "minFloorOffsetMm": 0,
+    "cavityPresent": true
+  },
+  "rectsDesktop": [
+    {
+      "bay": "bay_1",
+      "widthPx": 148.9,
+      "heightPx": 113.5,
+      "centerNdc": [
+        -0.3482,
+        -0.0306
+      ]
+    },
+    {
+      "bay": "bay_2",
+      "widthPx": 138.9,
+      "heightPx": 113.5,
+      "centerNdc": [
+        0,
+        -0.0306
+      ]
+    },
+    {
+      "bay": "bay_3",
+      "widthPx": 148.9,
+      "heightPx": 113.5,
+      "centerNdc": [
+        0.3482,
+        -0.0306
+      ]
+    },
+    {
+      "bay": "bay_4",
+      "widthPx": 176.1,
+      "heightPx": 142.5,
+      "centerNdc": [
+        -0.4056,
+        -0.4385
+      ]
+    },
+    {
+      "bay": "bay_5",
+      "widthPx": 162.7,
+      "heightPx": 142.5,
+      "centerNdc": [
+        0,
+        -0.4385
+      ]
+    },
+    {
+      "bay": "bay_6",
+      "widthPx": 176.1,
+      "heightPx": 142.5,
+      "centerNdc": [
+        0.4056,
+        -0.4385
+      ]
+    }
+  ],
+  "rayHits": [
+    {
+      "bay": "bay_1",
+      "hit": {
+        "hotspotGroup": "HS_BAY_GRID",
+        "bayIndex": 0,
+        "slotId": "bay_1"
+      }
+    },
+    {
+      "bay": "bay_2",
+      "hit": {
+        "hotspotGroup": "HS_BAY_GRID",
+        "bayIndex": 1,
+        "slotId": "bay_2"
+      }
+    },
+    {
+      "bay": "bay_3",
+      "hit": {
+        "hotspotGroup": "HS_BAY_GRID",
+        "bayIndex": 2,
+        "slotId": "bay_3"
+      }
+    },
+    {
+      "bay": "bay_4",
+      "hit": {
+        "hotspotGroup": "HS_BAY_GRID",
+        "bayIndex": 3,
+        "slotId": "bay_4"
+      }
+    },
+    {
+      "bay": "bay_5",
+      "hit": {
+        "hotspotGroup": "HS_BAY_GRID",
+        "bayIndex": 4,
+        "slotId": "bay_5"
+      }
+    },
+    {
+      "bay": "bay_6",
+      "hit": {
+        "hotspotGroup": "HS_BAY_GRID",
+        "bayIndex": 5,
+        "slotId": "bay_6"
+      }
+    }
+  ],
+  "clsShiftPx": 0,
+  "llmCallsCount": 0,
+  "keyboard": {
+    "afterRight": 1,
+    "afterDown": 4,
+    "afterEnd": 5,
+    "afterHome": 0,
+    "escRestoredId": "svb-card-bay-2"
+  },
+  "closedLidGuard": {
+    "autoOpenedFromClosed": true,
+    "minLocalYMm": 0,
+    "durationActualMs": 333.2,
+    "lidAfterDeg": 72
+  },
+  "dragRemove": {
+    "autoOpenedFromClosed": false,
+    "minLocalYMm": 1.1782,
+    "durationActualMs": 228.2
+  },
+  "gateCDesktop": {
+    "motherLoadMs": 851.9,
+    "trayLoadMs": 867,
+    "firstFrameMs": 4776,
+    "drawCalls": 105,
+    "trianglesRendered": 2922
+  }
+}

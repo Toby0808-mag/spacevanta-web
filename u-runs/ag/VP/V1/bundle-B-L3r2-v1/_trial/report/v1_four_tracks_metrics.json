@@ -1,0 +1,340 @@
+{
+  "status": "PASS",
+  "V1_T1_cold_replica_and_rail": {
+    "T1A_isometric_beta032": {
+      "deltaE2000_vs_S3": 0.05,
+      "borderAlphaMax": 0,
+      "whiteFringePct": 0.0,
+      "pureBlackPct": 0.0,
+      "s0Check": {
+        "glbRequests": 0,
+        "canvasElements": 0,
+        "s0WebGLContexts": 0
+      },
+      "warmCoolRatio": 2.52
+    },
+    "T1B_cutaway_beta042": {
+      "deltaE2000_vs_S3": 2.839,
+      "borderAlphaMax": 0,
+      "whiteFringePct": 0.0,
+      "pureBlackPct": 0.0,
+      "s0Check": {
+        "glbRequests": 0,
+        "canvasElements": 0,
+        "s0WebGLContexts": 0
+      },
+      "warmCoolRatio": 2.38
+    },
+    "batchRenderedFiles": [
+      {
+        "file": "SV_COLD_B_T1A_isometric_3q_scene_01.webp",
+        "framing": "T1A_isometric_3q",
+        "sceneId": "scene_01",
+        "bytes": 35594,
+        "sha256": "afcbfb007e291ca2182d267cce859df037184c5687ae1de6221a047d9dbf0036",
+        "borderAlphaMax": 0,
+        "whiteFringePct": 0.0,
+        "pureBlackPct": 0.0,
+        "opaqueCoveragePct": 67.31,
+        "meanTrayRgb": [
+          201.41,
+          199.72,
+          198.88
+        ]
+      },
+      {
+        "file": "SV_COLD_B_T1A_isometric_3q_scene_02.webp",
+        "framing": "T1A_isometric_3q",
+        "sceneId": "scene_02",
+        "bytes": 34200,
+        "sha256": "fef4910d347da061a2fd12a5cb6ae3a0ead10d94144aa2e4d6562a8718758f59",
+        "borderAlphaMax": 0,
+        "whiteFringePct": 0.0,
+        "pureBlackPct": 0.0,
+        "opaqueCoveragePct": 67.31,
+        "meanTrayRgb": [
+          205.77,
+          203.98,
+          202.35
+        ]
+      },
+      {
+        "file": "SV_COLD_B_T1A_isometric_3q_scene_03.webp",
+        "framing": "T1A_isometric_3q",
+        "sceneId": "scene_03",
+        "bytes": 35628,
+        "sha256": "e45895733e7352d0deae8bf1c41f6ee62fb3f0430e58bd727b1abbaf4ebdab32",
+        "borderAlphaMax": 0,
+        "whiteFringePct": 0.0,
+        "pureBlackPct": 0.0,
+        "opaqueCoveragePct": 67.31,
+        "meanTrayRgb": [
+          197.6,
+          197.55,
+          194.19
+        ]
+      },
+      {
+        "file": "SV_COLD_B_T1A_isometric_3q_scene_04.webp",
+        "framing": "T1A_isometric_3q",
+        "sceneId": "scene_04",
+        "bytes": 34338,
+        "sha256": "0f2f7cfc08a630dbf8562e594f01c6074fd70e1f5a454b41791f4db898604cb3",
+        "borderAlphaMax": 0,
+        "whiteFringePct": 0.0,
+        "pureBlackPct": 0.0,
+        "opaqueCoveragePct": 67.31,
+        "meanTrayRgb": [
+          203.68,
+          202.89,
+          200.42
+        ]
+      },
+      {
+        "file": "SV_COLD_B_T1A_isometric_3q_scene_seasonal_warm.webp",
+        "framing": "T1A_isometric_3q",
+        "sceneId": "scene_seasonal_warm",
+        "bytes": 35872,
+        "sha256": "6e41e2ed4703e647c042c6224dc943904c64b9a6e2c64b8e701c722bc121c27e",
+        "borderAlphaMax": 0,
+        "whiteFringePct": 0.0,
+        "pureBlackPct": 0.0,
+        "opaqueCoveragePct": 67.31,
+        "meanTrayRgb": [
+          202.75,
+          200.44,
+          198.39
+        ]
+      },
+      {
+        "file": "SV_COLD_B_T1B_cutaway_tilt_scene_01.webp",
+        "framing": "T1B_cutaway_tilt",
+        "sceneId": "scene_01",
+        "bytes": 34546,
+        "sha256": "e3a241822ec1e6a74b44ca62e4dc42dcfbdc4adda03ec0829ccc6962cbbd8f9f",
+        "borderAlphaMax": 0,
+        "whiteFringePct": 0.0,
+        "pureBlackPct": 0.0,
+        "opaqueCoveragePct": 86.38,
+        "meanTrayRgb": [
+          213.96,
+          211.06,
+          208.87
+        ]
+      },
+      {
+        "file": "SV_COLD_B_T1B_cutaway_tilt_scene_02.webp",
+        "framing": "T1B_cutaway_tilt",
+        "sceneId": "scene_02",
+        "bytes": 33040,
+        "sha256": "0bc53af6431fc61712d17dd4dcbb6fac3962cb956dcfe7034f82bca9af08d37b",
+        "borderAlphaMax": 0,
+        "whiteFringePct": 0.0,
+        "pureBlackPct": 0.0,
+        "opaqueCoveragePct": 86.38,
+        "meanTrayRgb": [
+          221.45,
+          218.16,
+          214.38
+        ]
+      },
+      {
+        "file": "SV_COLD_B_T1B_cutaway_tilt_scene_03.webp",
+        "framing": "T1B_cutaway_tilt",
+        "sceneId": "scene_03",
+        "bytes": 34264,
+        "sha256": "565a9f0539fbd0b25781b164634c6821cd740ada9474e608a28c4edbfe19c778",
+        "borderAlphaMax": 0,
+        "whiteFringePct": 0.0,
+        "pureBlackPct": 0.0,
+        "opaqueCoveragePct": 86.38,
+        "meanTrayRgb": [
+          208.74,
+          209.01,
+          202.09
+        ]
+      },
+      {
+        "file": "SV_COLD_B_T1B_cutaway_tilt_scene_04.webp",
+        "framing": "T1B_cutaway_tilt",
+        "sceneId": "scene_04",
+        "bytes": 33036,
+        "sha256": "c147fd4bf3f133e57a797b4b50d3ce411afffda1267e9c37826a244b75a3806e",
+        "borderAlphaMax": 0,
+        "whiteFringePct": 0.0,
+        "pureBlackPct": 0.0,
+        "opaqueCoveragePct": 86.38,
+        "meanTrayRgb": [
+          218.19,
+          217.15,
+          211.64
+        ]
+      },
+      {
+        "file": "SV_COLD_B_T1B_cutaway_tilt_scene_seasonal_warm.webp",
+        "framing": "T1B_cutaway_tilt",
+        "sceneId": "scene_seasonal_warm",
+        "bytes": 34582,
+        "sha256": "a3bbc65faa67c8c1316fee7b7fc369f6725a6cb63380fd06045c4a0476ddbeff",
+        "borderAlphaMax": 0,
+        "whiteFringePct": 0.0,
+        "pureBlackPct": 0.0,
+        "opaqueCoveragePct": 86.38,
+        "meanTrayRgb": [
+          217.08,
+          212.7,
+          207.89
+        ]
+      }
+    ]
+  },
+  "V1_T2_lod1_shadow_profile": {
+    "T2-A": {
+      "lod": 1,
+      "shadowProfile": "T2-A",
+      "firstFrameMs": 4516.2,
+      "trayLoadMs": 1333.1,
+      "drawCalls": 106,
+      "trianglesRendered": 3046,
+      "minMobileHitPx": 61.5,
+      "rectsMobile": [
+        {
+          "bay": "bay_1",
+          "widthPx": 80.6,
+          "heightPx": 61.5,
+          "centerNdc": [
+            -0.4057,
+            -0.0306
+          ]
+        },
+        {
+          "bay": "bay_2",
+          "widthPx": 75.2,
+          "heightPx": 61.5,
+          "centerNdc": [
+            0,
+            -0.0306
+          ]
+        },
+        {
+          "bay": "bay_3",
+          "widthPx": 80.6,
+          "heightPx": 61.5,
+          "centerNdc": [
+            0.4057,
+            -0.0306
+          ]
+        },
+        {
+          "bay": "bay_4",
+          "widthPx": 95.4,
+          "heightPx": 77.2,
+          "centerNdc": [
+            -0.4726,
+            -0.4385
+          ]
+        },
+        {
+          "bay": "bay_5",
+          "widthPx": 88.1,
+          "heightPx": 77.2,
+          "centerNdc": [
+            0,
+            -0.4385
+          ]
+        },
+        {
+          "bay": "bay_6",
+          "widthPx": 95.4,
+          "heightPx": 77.2,
+          "centerNdc": [
+            0.4726,
+            -0.4385
+          ]
+        }
+      ]
+    },
+    "T2-B": {
+      "lod": 1,
+      "shadowProfile": "T2-B",
+      "firstFrameMs": 4701.7,
+      "trayLoadMs": 15.2,
+      "drawCalls": 59,
+      "trianglesRendered": 1580,
+      "minMobileHitPx": 61.5,
+      "rectsMobile": [
+        {
+          "bay": "bay_1",
+          "widthPx": 80.6,
+          "heightPx": 61.5,
+          "centerNdc": [
+            -0.4057,
+            -0.0306
+          ]
+        },
+        {
+          "bay": "bay_2",
+          "widthPx": 75.2,
+          "heightPx": 61.5,
+          "centerNdc": [
+            0,
+            -0.0306
+          ]
+        },
+        {
+          "bay": "bay_3",
+          "widthPx": 80.6,
+          "heightPx": 61.5,
+          "centerNdc": [
+            0.4057,
+            -0.0306
+          ]
+        },
+        {
+          "bay": "bay_4",
+          "widthPx": 95.4,
+          "heightPx": 77.2,
+          "centerNdc": [
+            -0.4726,
+            -0.4385
+          ]
+        },
+        {
+          "bay": "bay_5",
+          "widthPx": 88.1,
+          "heightPx": 77.2,
+          "centerNdc": [
+            0,
+            -0.4385
+          ]
+        },
+        {
+          "bay": "bay_6",
+          "widthPx": 95.4,
+          "heightPx": 77.2,
+          "centerNdc": [
+            0.4726,
+            -0.4385
+          ]
+        }
+      ]
+    }
+  },
+  "V1_T3_sixth_bay_and_laser_anchor": {
+    "T3A": "+$0 Privilege Complimentary New-Arrival Tasting Slot ($0 Extra Shipping) + P5-05 48h Laser Badge",
+    "T3B": "Add 6th Piece -> Unlock 10% Routine Saving + Free US Air Express >= $130 + P5-05 48h Laser Badge",
+    "f2ShipTogether": "Defaults to Ship Together in Cart (checkout* zero touch)"
+  },
+  "V1_T4_trust_widgets_and_drawer": {
+    "dietPills": [
+      "Nut-Free",
+      "Caffeine-Free",
+      "0g Added Sugar",
+      "100% Vegan"
+    ],
+    "clsShiftPx": 0,
+    "g0LlmCallsCount": 0,
+    "T4A": "Standard two-column What Arrives split drawer + pinned G-0 bar",
+    "T4B": "Compact vertical-budget drawer for 375px mobile"
+  }
+}

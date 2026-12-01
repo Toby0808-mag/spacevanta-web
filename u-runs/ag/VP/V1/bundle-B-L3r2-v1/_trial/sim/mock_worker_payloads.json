@@ -1,0 +1,104 @@
+{
+  "defaultMarket": "en-hk",
+  "markets": {
+    "en-hk": {
+      "currency": "HKD",
+      "symbol": "HK$",
+      "label": "HK · HK$",
+      "dutyNote": "Local Dispatch · Duties Included",
+      "leadTime": "2–4 business days",
+      "thresholdNote": "Routine Saving: 3 pcs 5% · 4–5 pcs 8% · 6 pcs 10%",
+      "allowedPools": [1, 2, 3, 4, 5]
+    },
+    "en-gb": {
+      "currency": "GBP",
+      "symbol": "£",
+      "label": "UK · £",
+      "dutyNote": "VAT & duties included (0% customs duty <= £135 · 0% VAT pantry split)",
+      "leadTime": "Air Express: 6–10 business days",
+      "thresholdNote": "Free UK Air Express DDP over £45 pre-discount",
+      "allowedPools": [1, 2, 3, 4, 5]
+    },
+    "en-us": {
+      "currency": "USD",
+      "symbol": "$",
+      "label": "US · $",
+      "dutyNote": "Duties & taxes included · FDA Prior Notice per parcel",
+      "leadTime": "Sea DDP 16–20d (Free >= $55) · Air Express 7–12d (Free >= $130 or +$4.90–$8.90 Air Co-Pay)",
+      "thresholdNote": "Free US Sea DDP >= $55 · Free US Air Express >= $130 pre-discount",
+      "allowedPools": [1, 2, 3, 4, 5]
+    },
+    "en-ca": {
+      "currency": "CAD",
+      "symbol": "C$",
+      "label": "CA · C$",
+      "dutyNote": "Duties included · CANFER bilingual wood/craft compliance",
+      "leadTime": "Air DDP: 8–13 business days (Phase-1 Pool 4 + Pool 5 Craft & Barware)",
+      "thresholdNote": "Canada Phase-1: Pool 4 Compact Bar Tools + Pool 5 48h Custom Studio open",
+      "allowedPools": [4, 5]
+    }
+  },
+  "offerTiers": [
+    { "minItems": 3, "maxItems": 3, "savingLabel": "5% Routine Saving" },
+    { "minItems": 4, "maxItems": 5, "savingLabel": "8% Routine Saving" },
+    { "minItems": 6, "maxItems": 6, "savingLabel": "10% Full-Tray Routine Saving" }
+  ],
+  "crossPoolLimit": 2,
+  "scenes": [
+    {
+      "sceneId": "scene_01",
+      "slug": "/routines/30cm-micro-coffee-station",
+      "title": "Scene 01 · 30cm Micro Coffee Bar",
+      "subtitle": "Narrow apartment counter setup with 48h laser-engraved tumbler anchor",
+      "baySkus": ["P4-06", "P4-04", "P4-05", "P1-02", "P5-05", null],
+      "laserAnchorSku": "P5-05",
+      "shipTogetherHint": "Includes 48h Dongguan laser-engraved tumbler — defaults to Ship Together in One DDP Parcel"
+    },
+    {
+      "sceneId": "scene_02",
+      "slug": "/routines/zero-decision-morning-kit",
+      "title": "Scene 02 · 14-Day Zero-Decision Morning",
+      "subtitle": "30-second high-fibre oats, ambient espresso sticks & dry-wet shaker",
+      "baySkus": ["P2-01", "P2-02", "P1-01", "P4-07", "P3-02", null],
+      "laserAnchorSku": null,
+      "shipTogetherHint": "One DDP Parcel · Eligible for complimentary New-Arrival Tasting Pack in Bay 06"
+    },
+    {
+      "sceneId": "scene_03",
+      "slug": "/routines/savory-high-fibre-breakfast",
+      "title": "Scene 03 · Savory Satiety High-Fibre Box",
+      "subtitle": "100% plant-based savory mushroom & kombu oats + clean high-fibre snacks",
+      "baySkus": ["P2-04R", "P2-01", "P3-08", "P3-05", "P4-02", "P2-09"],
+      "laserAnchorSku": "P4-02",
+      "shipTogetherHint": "Full 6-Bay Tray · Unlocks 10% Routine Saving · 100% Plant-Based Customs Clear"
+    },
+    {
+      "sceneId": "scene_04",
+      "slug": "/routines/ceremonial-iced-matcha-studio",
+      "title": "Scene 04 · Ceremonial Iced Matcha Studio",
+      "subtitle": "Dehua kiln-glaze matcha bowl engraved gift box & zero-sugar cold matcha",
+      "baySkus": ["P5-08", "P1-06", "P1-08", "P4-08", "P5-04", null],
+      "laserAnchorSku": "P5-08",
+      "shipTogetherHint": "Includes 48h engraved wood box & custom-cut NAD diatomite mat — Ship Together DDP"
+    },
+    {
+      "sceneId": "scene_seasonal_warm",
+      "slug": "/routines/summer-heat-safe-curated-box",
+      "title": "Seasonal Guard (May–Sep) · Heat-Safe Curated Tray",
+      "subtitle": "Automatic warm-season swap: P3-03 dark choco replaced by P3-06 slow-roasted cashews",
+      "baySkus": ["P1-01", "P2-01", "P3-06", "P3-02", "P4-08", "P5-05"],
+      "laserAnchorSku": "P5-05",
+      "shipTogetherHint": "May–Sep Thermal Guard Active · Zero melt risk in transit"
+    }
+  ],
+  "poolSummary": {
+    "totalSkus": 45,
+    "pools": [
+      { "poolId": 1, "name": "Pool 1 · Specialty Coffee & Tea", "count": 9, "featured": ["P1-01", "P1-02", "P1-06", "P1-08"], "replacements": ["P1-05R Decaf Black Sesame & Hojicha Grain Latte"] },
+      { "poolId": 2, "name": "Pool 2 · High-Fibre Breakfast", "count": 9, "featured": ["P2-01", "P2-02", "P2-04R", "P2-09"], "replacements": ["P2-04R Vegan Mushroom Savory Oats", "P2-08R Organic Low-GI Coconut Sugar"] },
+      { "poolId": 3, "name": "Pool 3 · Clean-Label Snacks", "count": 9, "featured": ["P3-01", "P3-02", "P3-05", "P3-06", "P3-08"], "note": "P3-01 Low-GI Matcha Nut Crisps (GI=28) available in Pool 3 shared selection; excluded from Scene hero per rule" },
+      { "poolId": 4, "name": "Pool 4 · Compact Bar & Desk Tools", "count": 9, "featured": ["P4-02", "P4-04", "P4-05", "P4-06", "P4-07", "P4-08"], "note": "Bundled curation only; SV micro-laser mark in Dongguan" },
+      { "poolId": 5, "name": "Pool 5 · 48h–7d Custom & Gift Studio", "count": 9, "featured": ["P5-01", "P5-04", "P5-05", "P5-08"], "replacements": ["P5-02R Dairy-Free Dark Choco Engraved Wood Box", "P5-03R USB-C Corded Warm White-Noise Lamp"] }
+    ]
+  }
+}

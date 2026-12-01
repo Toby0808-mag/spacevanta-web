@@ -19,6 +19,7 @@ BASE|B011|shopline-sline,pdp,collection|Sline 商品图片用 {{#component "imag
 BASE|B012|threejs,bundle,mto|Child_Tray.glb D8 合批烘焙块为 d8_bay*_item_mat_mproto_*（bay_i_item_mount 同级子节点），替换实时商品卡时必须先测 Box3 再同时隐藏 mproto_* 与 d8_bay*_item_mat_mproto_* 防止双层穿模|来源：v14 GLB 节点树解剖 + Playwright 实测|实测
 BASE|B013|shopline-sline|Sline 过滤器 default(...) 内部严禁嵌套管道（如 default(vars ／ first()) 报 missing ',' separator），必须先用 {{#var fb = vars ／ first() /}} 抽出变量再写 default(fb)|来源：Shopline OS 3.0 v14-v15 实机编译|实测
 BASE|B014|softfx,sv-seam-field|SoftFX 1.0 sv-seam-field 不仅须在 sv-dna-head 挂载脚本，各区块边界节点还必须显式标注 data-sv-seam="primary/secondary/edge/progress"，且宿主严禁 overflow:hidden 裁切伪元素 ::after（bottom:0, z-index:3）并配合 MutationObserver 兼容编辑器异步重绘|来源：v16 SoftFX 实机未见根因排查 + Playwright 实测|实测
+BASE|B015|bundle-b,glb,manifold,webp|B代Child_Tray_B剥离内部mproto烘焙块改为80x86x28.5mm单层净空腔体+四角45度斜接水密环(nonManifoldHalfEdges=0,12槽共享PBR)；离线批渲染RGBA WebP时WebGL设premultipliedAlpha:false且clearColor=(49,53,64,0)根除深金属侧栏白边(whiteFringe=0.0%,borderAlphaMax=0,T1-A同源DeltaE2000=0.05)|来源：L3r2-B Gate A/B/C 与 Playwright WebGL 实测|2026-12-01 12:11
 <!-- /BASELINE -->
 
 ## 2. 施工前已读 REVIEWS（REVIEW|时间|分支|标签|看到的失败条数）
@@ -30,6 +31,7 @@ REVIEW|2026-11-29 06:48|ag/global-footer-L5v01|-|0
 REVIEW|2026-11-29 07:51|ag/home-core-showcase-L5v02|-|0
 REVIEW|2026-11-29 13:14|ag/sv-dna-global-kit-L5v01|fallback,global-kit,portal,sline,sv-dna,trust-strip|0
 REVIEW|2026-11-30 14:53|ag/home-catalog-shelf-L5v01-v02|-|0
+REVIEW|2026-12-01 11:46|ag-u/bundle-B-L3r2-vp-v01|bundle,glb,threejs,webp|0
 <!-- /REVIEWS -->
 
 ## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
@@ -52,6 +54,7 @@ TRY|T0015|2026-12-01 13:50|ag/global-resources-v01|PASS|r2-path,shopline-sline,s
 TRY|T0016|2026-12-01 14:30|ag/global-resources-v01|PASS|r2-path,shopline-sline,softfx,sv-global-cart,sv-seam-field|Fix v12 Sline {{#for ... limit:4}} error, align R2 Bundle/MTO paths, and integrate SoftFX 1.0 sv-seam-field into global layer (v13)|Replaced limit:4 in sv-global-cart.html:93 with {{#if forloop.index > 4}}{{#break/}}{{/if}} after full-repo {{#for}} scan; verified R2 assets/bundle/child/lod0..2/Child_Tray*.glb=200 & assets/mto/MODEL_MANIFEST.json=200 & stripped sv-model/ bucket prefix in MtoGlobalDriver.js + sv-driver-hub.js; mounted SoftFX 1.0 sv-seam-field in sv-dna-head.html|Used Treat5 native forloop.index + {{#break/}} instead of Liquid limit: modifier
 TRY|T0017|2026-12-01 16:18|ag/global-resources-v01|PASS|bundle,hero-bridge,mto,pdp,collection,shopline-sline|Execute v14 3-module overhaul: 1) Bundle single-layer zero-clip + Don't want it removal + out-of-tray priority & MTO 1+4 independent blocks; 2) PDP/Collection/Cart Sline rewrite + default template promotion + /collections redirect; 3) Hero-Bridge Scene carousel + centered frameless floating 3D|Playwright verified warm-paper tumbler-poster.png, single-layer Bundle 6-bay render, and 1-center+4-sat independent blocks MTO render; 0 Sline audit errors, 0 raw hex, 0 JS syntax errors; legacy skeleton templates deleted|Replaced legacy circular MTO stage & hidden d8_bay mproto meshes; switched PDP/Collection to Treat5 native image component, get_variants(), and triple-brace descriptions
 TRY|T0018|2026-12-01 17:20|ag/global-resources-v01|PASS|bundle-b,cleanup,notify,pre-publish,softfx,sv-seam-field|Reject Bundle L3r2-A & submit L3r2-B + V1/P1/P2 requests, fix SoftFX sv-seam-field live visibility across 12 sections, clean dead duplicates/comments, and stage approved templates into pre-publish + main under NOTIFY|Playwright verified seamCount=6, TIDAL_GLIDE, BEVEL_DWELL (opacity=0.234), WHEEL_DETENT, and CHECKOUT_ZERO_INJECTION; 0 Sline comments/errors, 0 raw hex, 4 Bundle B requests PASS request_check.py|Bound data-sv-seam across 12 storefront sections, fixed overflow:hidden clipping (bottom:0, z-index:3), and added MutationObserver rescan
+TRY|T0019|2026-12-01 12:11|ag-u/bundle-B-L3r2-vp-v01|PASS|bundle-b,glb,manifold,p1,p2,v1,webp|Execute Bundle B-gen L3r2-B Step 1 single-layer Child_Tray_B (LOD0/1/2) + P1 zero-interpenetration + V1 4-tracks (T1..T4) + P2 critical damping sandbox trial|28/28 GLBs pass Gate A/B/C with 0 baked dummies, 12 PBR slots, 0 non-manifold edges, 0/144 interpenetration frames; T1-A RGBA WebP achieves borderAlphaMax=0, whiteFringe=0.0%, DeltaE2000=0.05; P2 zeta=1.0 overshoot=0.000deg, minY>=0mm, 375px scrollWidth=375, S5 dispose delta=0|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）
@@ -61,4 +64,5 @@ SUCC|T0015|2026-12-01 13:50|r2-path,shopline-sline,sv-global-cart,sv-global-coll
 SUCC|T0016|2026-12-01 14:30|r2-path,shopline-sline,softfx,sv-global-cart,sv-seam-field|Pack spacevanta-treat5-live-v13.zip, upload to Drive, and run Shopline OS 3.0 live compile verification
 SUCC|T0017|2026-12-01 16:18|bundle,hero-bridge,mto,pdp,collection,shopline-sline|Pack spacevanta-treat5-live-v14.zip + mto-blocks-r2-upload-v14.zip, upload to Drive, and run Shopline OS 3.0 live preview check
 SUCC|T0018|2026-12-01 17:20|bundle-b,cleanup,notify,pre-publish,softfx,sv-seam-field|Merge staged NOTIFY pre-initial-release storefront into main, upload spacevanta-treat5-live-v16-notify.zip, and await user/Gemini approval on Bundle L3r2-B + V1/P1/P2
+SUCC|T0019|2026-12-01 12:11|bundle-b,glb,manifold,p1,p2,v1,webp|User selects V1-T1..T4 winners and Gemini issues L4_RESULT:PASS + B-gen L5@v01 for formal web/ & R2 promotion
 <!-- /SUCCESS -->
