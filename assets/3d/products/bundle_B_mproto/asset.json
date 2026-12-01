@@ -1,0 +1,18 @@
+{
+  "id": "SV_MPROTO_BUNDLE_B_24",
+  "series": "B",
+  "l5Version": "L5@v01",
+  "owner": "Antigravity",
+  "count": 24,
+  "r_target": "r1",
+  "bayEnvelopeMm": {
+    "width": 80.0,
+    "depth": 86.0,
+    "height": 28.5,
+    "safetyMargin": 2.0
+  },
+  "groundedMinYMm": 0.0,
+  "nonManifoldHalfEdges": 0,
+  "interpenetration360Frames": 144,
+  "interpenetrationCount": 0
+}

@@ -196,7 +196,7 @@
     var onChanged = opts.onChanged;
     if (!container) return;
 
-    container.innerHTML = "";
+    container.replaceChildren();
 
     if (allowCartAdd) {
       // ===== BUNDLE CURATION UX: Compact In-Tray Strip + "Don't want it" Drop Zone + Out-of-Tray Candidates First =====
@@ -291,15 +291,30 @@
 
       trayBarWrap.appendChild(traySlotsRow);
 
-      // Dedicated "Don't want it" drag-out & one-tap removal zone
+      // Dedicated "Don't want it" drag-out & one-tap removal zone (100% textContent, zero innerHTML)
       var removeZone = document.createElement("div");
       removeZone.className = "sv-hcs-remove-zone" + (selectedBundleBayIdx >= 0 && slots[selectedBundleBayIdx] ? " is-active" : "");
       removeZone.setAttribute("data-sv-drop-remove", "true");
       var selItem = selectedBundleBayIdx >= 0 ? slots[selectedBundleBayIdx] : null;
-      removeZone.innerHTML = selItem
-        ? '<span class="sv-hcs-remove-zone__text">Selected <strong>BAY 0' + (selectedBundleBayIdx + 1) + '</strong> (' + selItem.title + ') — drop here or tap to remove</span>' +
-          '<button type="button" class="sv-hcs-remove-zone__btn" data-sv-dont-want-btn>Don\'t want it ×</button>'
-        : '<span class="sv-hcs-remove-zone__text">Don\'t want it? Drag any bay item here to take it out of the tray</span>';
+      var rmText = document.createElement("span");
+      rmText.className = "sv-hcs-remove-zone__text";
+      if (selItem) {
+        rmText.appendChild(document.createTextNode("Selected "));
+        var strongBay = document.createElement("strong");
+        strongBay.textContent = "BAY 0" + (selectedBundleBayIdx + 1);
+        rmText.appendChild(strongBay);
+        rmText.appendChild(document.createTextNode(" (" + String(selItem.title || "") + ") — drop here or tap to remove"));
+        removeZone.appendChild(rmText);
+        var rmBtn = document.createElement("button");
+        rmBtn.type = "button";
+        rmBtn.className = "sv-hcs-remove-zone__btn";
+        rmBtn.setAttribute("data-sv-dont-want-btn", "");
+        rmBtn.textContent = "Don't want it ×";
+        removeZone.appendChild(rmBtn);
+      } else {
+        rmText.textContent = "Don't want it? Drag any bay item here to take it out of the tray";
+        removeZone.appendChild(rmText);
+      }
 
       removeZone.addEventListener("dragover", function (ev) {
         ev.preventDefault();
@@ -609,7 +624,8 @@
           }
         }
         return models.bundle.mountHot(hostEl, {
-          lod: "lod0",
+          lod: "lod1",
+          viewMode: "scene_hybrid",
           slotItems: bundleSlots,
           onLidToggle: function (deg) {
             stageState.lidDeg = deg;
@@ -724,8 +740,7 @@
     }
 
     if (stageState.canvas.parentElement !== hostEl) {
-      hostEl.innerHTML = "";
-      hostEl.appendChild(stageState.canvas);
+      hostEl.replaceChildren(stageState.canvas);
     }
     stageState.owner = owner;
     root.setAttribute("data-sv-geometries", String(stageState.geometries));
@@ -752,7 +767,13 @@
 
   function renderFallbackSnapshot(hostEl, label) {
     if (!hostEl) return;
-    hostEl.innerHTML = '<div class="sv-hcs-snapshot"><p class="sv-hcs-copy">' + label + '</p></div>';
+    var snap = document.createElement("div");
+    snap.className = "sv-hcs-snapshot";
+    var pEl = document.createElement("p");
+    pEl.className = "sv-hcs-copy";
+    pEl.textContent = String(label || "");
+    snap.appendChild(pEl);
+    hostEl.replaceChildren(snap);
   }
 
   // Global RootModalPortal reuse for V-P5
@@ -1089,7 +1110,7 @@
 
     var stageBox = visualEl.querySelector("[data-sv-scene-3d-box]");
     if (!stageBox) {
-      visualEl.innerHTML = "";
+      visualEl.replaceChildren();
       visualEl.style.position = "relative";
       stageBox = document.createElement("div");
       stageBox.setAttribute("data-sv-scene-3d-box", "true");
@@ -1138,10 +1159,14 @@
   function hydrateInitialRealModels() {
     var models = window.SpaceVanta && window.SpaceVanta.models;
     if (!models) return;
-    // Note: Bundle L3r2-A Cold P2 2D mapping rejected -> keep clean architectural 6-bay SVG until L3r2-B lands.
+    // 1. Series B L5@v01: Bundle 84:16 rail S0 Cold 2D renders T1-A 3/4 isometric RGBA WebP directly (0 WebGL / 0 GLB)
+    var dnaDs = (document.querySelector("[data-sv-dna]") || {}).dataset || {};
+    var bundlePeekImg = root.querySelector(".sv-hcs-bundle-peek__map");
+    if (bundlePeekImg && bundlePeekImg.tagName === "IMG" && !bundlePeekImg.getAttribute("src") && dnaDs.bundleColdPoster) {
+      bundlePeekImg.src = dnaDs.bundleColdPoster;
+    }
     // 2. Replace MTO dormant SVG placeholder with real 4100K Cold V1-C image (0 WebGL)
     var mtoSvg = root.querySelector(".sv-hcs-mto-01map__svg");
-    var dnaDs = (document.querySelector("[data-sv-dna]") || {}).dataset || {};
     if (mtoSvg && dnaDs.mtoColdPoster) {
       var mtoImg = document.createElement("img");
       mtoImg.className = "sv-hcs-mto-01map__svg";

@@ -3,8 +3,8 @@
   "category": "Ecosystem Invisible Assembly Root",
   "owner": "Antigravity",
   "evaluationStandard": "dimension",
-  "l5Version": "L5@v02",
-  "r_target": "r2",
+  "l5Version": "L5@v01",
+  "r_target": "r1",
   "promoteStates": [
     "S0_COLD_IDLE",
     "S1_PROMOTE_ARM",
@@ -24,10 +24,14 @@
     "file": "Bundle_MOTHER.glb",
     "triangles": 0,
     "materialsCount": 0,
-    "bytes": 428,
-    "sha256": "e69ccea493b838dd5c5a1f607a706237606fe96f80c15c7f9a1f5dda8ea85cc7",
+    "bytes": 732,
+    "sha256": "d891b578c0bb4dabc382aab979114416700fb8646ee41f245709e7cd7caf24c9",
+    "rootNode": "Bundle_MOTHER",
     "anchors": [
-      "Bundle_MOTHER_1"
+      "Bundle_MOTHER",
+      "anchor_A",
+      "anchor_B",
+      "anchor_C"
     ]
   },
   "anchors": {
@@ -37,6 +41,23 @@
       "anchor_C",
       "anchor_A"
     ],
+    "coords": {
+      "anchor_A": [
+        0,
+        0.036,
+        -0.105
+      ],
+      "anchor_B": [
+        -0.124,
+        0.022,
+        0.082
+      ],
+      "anchor_C": [
+        0.124,
+        0.01,
+        0.082
+      ]
+    },
     "allowedSlots": {
       "anchor_A": [
         "lid",
@@ -64,5 +85,6 @@
     "r2",
     "r1",
     "poster_mother_1600.png"
-  ]
+  ],
+  "series": "B"
 }

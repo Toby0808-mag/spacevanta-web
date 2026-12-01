@@ -7,12 +7,12 @@
   'use strict';
 
   var SINGLE_POOL_SKUS = [
-    { skuId: 'SV_MP_SKU_01_v01', title: 'Cotton White Coffret' },
-    { skuId: 'SV_MP_SKU_02_v01', title: 'Matte Matcha Crisps' },
-    { skuId: 'SV_MP_SKU_03_v01', title: 'Roasted Cocoa Tin' },
-    { skuId: 'SV_MP_SKU_04_v01', title: 'Warm Cream Ceramic Cup' },
-    { skuId: 'SV_MP_SKU_05_v01', title: 'Oat Linen Tea Caddy' },
-    { skuId: 'SV_MP_SKU_06_v01', title: 'Toasted Praline Box' }
+    { skuId: 'P1-01', title: 'Single-Origin Drip Coffee Box' },
+    { skuId: 'P4-02', title: 'Matte Porcelain Pour-Over Dripper' },
+    { skuId: 'P4-04', title: 'Micro-Scale Espresso & Drip Timer' },
+    { skuId: 'P5-01', title: '48h Laser-Engraved Matte Coffee Tumbler' },
+    { skuId: 'P3-02', title: 'Sea Salt Roasted Chickpea Crunch' },
+    { skuId: 'P3-06', title: 'Slow-Roasted Tamari Cashews' }
   ];
 
   async function initHotChild(root) {
@@ -38,11 +38,15 @@
     var assignedChip = root.querySelector('[data-sv-assigned-chip]');
     var assignedNameEl = root.querySelector('[data-sv-field="assigned-pool-name"]');
     var slotRows = Array.prototype.slice.call(root.querySelectorAll('.sv-bch-slot'));
+    var bay6SlotEl = root.querySelector('[data-sv-bay6-slot]');
+    var bay6HintEl = root.querySelector('[data-sv-field="bay6-hint"]');
     var priceEl = root.querySelector('[data-sv-field="locale-price"]');
     var commitBtn = root.querySelector('[data-sv-commit]');
     var commitLabel = root.querySelector('[data-sv-commit-label]');
     var handoffLink = root.querySelector('[data-sv-handoff-link]');
     var toastEl = root.querySelector('[data-sv-toast]');
+    var bay6Hovered = false;
+    var workerBay6Meta = { privilegeLabel: '', savingLabel: '', airLabel: '' };
 
     if (!driver) {
       if (canvasEl) canvasEl.hidden = true;
@@ -53,21 +57,60 @@
     var state = driver.createInitialState('hot_child');
     state = driver.dispatch(state, {
       type: 'HYDRATE_POOL',
-      poolId: 'scene_assigned_01',
-      poolName: 'Desk Tea & Tasting Pool',
-      curated: SINGLE_POOL_SKUS.map(function (it, i) {
-        return { slotId: 'bay_' + (i + 1), skuId: it.skuId, title: it.title, qty: 1, isMto: false, fromCrossPool: false };
-      }),
+      poolId: 'scene_01_coffee_corner',
+      poolName: 'Scene 01 · 30cm Coffee Corner',
+      curated: SINGLE_POOL_SKUS.slice(0, 5).map(function (it, i) {
+        return { slotId: 'bay_' + (i + 1), skuId: it.skuId, title: it.title, qty: 1, isMto: it.skuId.indexOf('P5-') === 0, fromCrossPool: false };
+      }).concat([null]),
       crossLimit: 0
     }, 'ephemeral');
+
+    function syncBay6Privilege() {
+      if (!bay6SlotEl || typeof driver.evaluateBay6PrivilegeState !== 'function') return;
+      var filledCount = state.slots.filter(function (s) { return Boolean(s && s.skuId); }).length;
+      var evalRes = driver.evaluateBay6PrivilegeState({
+        filledCount: filledCount,
+        hovered: bay6Hovered,
+        market: state.market,
+        workerPrivilegeLabel: workerBay6Meta.privilegeLabel,
+        workerFullTraySavingLabel: workerBay6Meta.savingLabel,
+        workerAirThresholdLabel: workerBay6Meta.airLabel
+      });
+      bay6SlotEl.setAttribute('data-sv-bay6-mode', evalRes.mode);
+      if (bay6HintEl) {
+        var parts = [];
+        if (evalRes.mode === 'T3-B') {
+          if (evalRes.fullTraySavingText) parts.push(evalRes.fullTraySavingText);
+          if (evalRes.showUsAirHint && evalRes.usAirHintText) parts.push(evalRes.usAirHintText);
+        } else if (evalRes.privilegeTastingText) {
+          parts.push(evalRes.privilegeTastingText);
+        }
+        var joined = parts.join(' · ');
+        bay6HintEl.textContent = joined;
+        if (joined) bay6HintEl.removeAttribute('hidden');
+        else bay6HintEl.setAttribute('hidden', '');
+      }
+    }
+
+    if (bay6SlotEl) {
+      bay6SlotEl.addEventListener('mouseenter', function () { bay6Hovered = true; syncBay6Privilege(); });
+      bay6SlotEl.addEventListener('mouseleave', function () { bay6Hovered = false; syncBay6Privilege(); });
+      bay6SlotEl.addEventListener('focusin', function () { bay6Hovered = true; syncBay6Privilege(); });
+      bay6SlotEl.addEventListener('focusout', function () { bay6Hovered = false; syncBay6Privilege(); });
+    }
 
     function render(clipHint) {
       root.setAttribute('data-sv-state', state.flow);
       slotRows.forEach(function (row, idx) {
         var lbl = row.querySelector('[data-sv-slot-name]');
         var s = state.slots[idx];
-        if (lbl && s) lbl.textContent = 'Bay ' + (idx + 1) + ' · ' + (s.title || s.skuId);
+        if (lbl) {
+          lbl.textContent = s
+            ? ('Bay ' + (idx + 1) + ' · ' + (s.title || s.skuId))
+            : ('Bay ' + (idx + 1) + ' · Privilege Tasting Slot');
+        }
       });
+      syncBay6Privilege();
       if (handoffLink) {
         handoffLink.href = driver.buildMotherHandoffUrl(state.poolId, state.slots);
       }
@@ -99,6 +142,7 @@
 
     var mountRes = await driver.mountStage(canvasEl, {
       role: 'hot_child',
+      viewMode: 'scene_hybrid',
       slots: state.slots,
       lidOpenDeg: 72,
       posterUrl: posterUrl

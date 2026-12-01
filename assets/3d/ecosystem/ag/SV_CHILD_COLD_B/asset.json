@@ -1,0 +1,75 @@
+{
+  "id": "SV_CHILD_COLD_B",
+  "series": "B",
+  "l5Version": "L5@v01",
+  "owner": "Antigravity",
+  "adoptedTrack": "V1-T1: T1-A (3/4 isometric 1:1 locked to Hot S3 camera; beta=0.32; T1-B dropped)",
+  "webglCount": 0,
+  "glbCount": 0,
+  "studioColorTempK": "4000-4200K",
+  "ciede2000": 0.05,
+  "borderAlphaMax": 0,
+  "whiteHaloPct": 0.0,
+  "assets": [
+    {
+      "file": "SV_COLD_B_T1A_isometric_3q_scene_01.webp",
+      "bytes": 35594,
+      "sha256": "afcbfb007e291ca2182d267cce859df037184c5687ae1de6221a047d9dbf0036",
+      "r2Key": "sv-model/assets/bundle/B/cold/SV_COLD_B_T1A_isometric_3q_scene_01.webp",
+      "webPath": "web/public/bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_01.webp",
+      "variant": "T1-A",
+      "format": "RGBA WebP",
+      "borderAlphaMax": 0,
+      "whiteHaloPct": 0.0,
+      "ciede2000": 0.05
+    },
+    {
+      "file": "SV_COLD_B_T1A_isometric_3q_scene_02.webp",
+      "bytes": 34200,
+      "sha256": "fef4910d347da061a2fd12a5cb6ae3a0ead10d94144aa2e4d6562a8718758f59",
+      "r2Key": "sv-model/assets/bundle/B/cold/SV_COLD_B_T1A_isometric_3q_scene_02.webp",
+      "webPath": "web/public/bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_02.webp",
+      "variant": "T1-A",
+      "format": "RGBA WebP",
+      "borderAlphaMax": 0,
+      "whiteHaloPct": 0.0,
+      "ciede2000": 0.05
+    },
+    {
+      "file": "SV_COLD_B_T1A_isometric_3q_scene_03.webp",
+      "bytes": 35628,
+      "sha256": "e45895733e7352d0deae8bf1c41f6ee62fb3f0430e58bd727b1abbaf4ebdab32",
+      "r2Key": "sv-model/assets/bundle/B/cold/SV_COLD_B_T1A_isometric_3q_scene_03.webp",
+      "webPath": "web/public/bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_03.webp",
+      "variant": "T1-A",
+      "format": "RGBA WebP",
+      "borderAlphaMax": 0,
+      "whiteHaloPct": 0.0,
+      "ciede2000": 0.05
+    },
+    {
+      "file": "SV_COLD_B_T1A_isometric_3q_scene_04.webp",
+      "bytes": 34338,
+      "sha256": "0f2f7cfc08a630dbf8562e594f01c6074fd70e1f5a454b41791f4db898604cb3",
+      "r2Key": "sv-model/assets/bundle/B/cold/SV_COLD_B_T1A_isometric_3q_scene_04.webp",
+      "webPath": "web/public/bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_04.webp",
+      "variant": "T1-A",
+      "format": "RGBA WebP",
+      "borderAlphaMax": 0,
+      "whiteHaloPct": 0.0,
+      "ciede2000": 0.05
+    },
+    {
+      "file": "SV_COLD_B_T1A_isometric_3q_scene_seasonal_warm.webp",
+      "bytes": 35872,
+      "sha256": "6e41e2ed4703e647c042c6224dc943904c64b9a6e2c64b8e701c722bc121c27e",
+      "r2Key": "sv-model/assets/bundle/B/cold/SV_COLD_B_T1A_isometric_3q_scene_seasonal_warm.webp",
+      "webPath": "web/public/bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_seasonal_warm.webp",
+      "variant": "T1-A",
+      "format": "RGBA WebP",
+      "borderAlphaMax": 0,
+      "whiteHaloPct": 0.0,
+      "ciede2000": 0.05
+    }
+  ]
+}

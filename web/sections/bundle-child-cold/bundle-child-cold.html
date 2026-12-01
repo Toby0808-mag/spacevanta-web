@@ -1,20 +1,23 @@
 {{#var sv_bundle_child_cold_css = "sv-bundle-pages/bundle-child-cold.css" | asset_url() /}}
 {{#stylesheet sv_bundle_child_cold_css unique_key=sv_bundle_child_cold_css rel="stylesheet" /}}
 {{#var sv_driver_url = "sv-bundle/BundleDriver.js" | asset_url() /}}
-{{#var sv_p2_01 = "bundle-child-cold/cold-p2-01.png" | asset_url() /}}
-{{#var sv_p2_02 = "bundle-child-cold/cold-p2-02.png" | asset_url() /}}
-{{#var sv_p2_03 = "bundle-child-cold/cold-p2-03.png" | asset_url() /}}
+{{#var sv_t1a_01 = "bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_01.webp" | asset_url() /}}
+{{#var sv_t1a_02 = "bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_02.webp" | asset_url() /}}
+{{#var sv_t1a_04 = "bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_04.webp" | asset_url() /}}
 
 <section
   class="sv-bcc"
   data-sv-module="sv_flow_child_promote_v01"
+  data-sv-series="B"
+  data-sv-l5="L5@v01"
+  data-sv-cold-track="T1-A"
   data-sv-role="cold_p2"
   data-sv-webgl="0"
   data-sv-driver-url="{{ sv_driver_url }}"
   aria-labelledby="sv-bcc-heading"
 >
   <header class="sv-bcc-head">
-    <p class="sv-bcc-eyebrow" data-i18n="bundle.child_cold.eyebrow">Curated 6-Bay Set · 2D Planar View</p>
+    <p class="sv-bcc-eyebrow" data-i18n="bundle.child_cold.eyebrow"><span translate="no" class="notranslate">SpaceVanta</span> · Curated 6-Bay <span translate="no" class="notranslate">Scene</span> · 2D Replica</p>
     <h2 id="sv-bcc-heading" class="sv-bcc-title">
       {{#if section.settings.heading}}{{ section.settings.heading }}{{#else/}}Related 6-Bay Curated Sets{{/if}}
     </h2>
@@ -27,24 +30,24 @@
       class="sv-bcc-card"
       data-sv-cold-card
       data-sv-promote-state="S0_COLD_IDLE"
-      data-pool-id="pool_daily_01"
-      data-pool-name="Daily Tasting 6-Bay Set"
-      data-poster-url="{{ sv_p2_01 }}"
-      data-skus="SV_MP_SKU_01_v01,SV_MP_SKU_02_v01,SV_MP_SKU_03_v01,SV_MP_SKU_04_v01,SV_MP_SKU_05_v01,SV_MP_SKU_06_v01"
+      data-pool-id="scene_01_coffee_corner"
+      data-pool-name="Scene 01 · 30cm Compact Coffee Corner"
+      data-poster-url="{{ sv_t1a_01 }}"
+      data-skus="P1-01,P4-02,P4-04,P5-01,P3-02"
     >
       <button
         type="button"
         class="sv-bcc-planar-trigger"
         data-action="cold-promote"
-        aria-label="Inspect Daily Tasting 6-Bay Set in 3D preview"
+        aria-label="Inspect Scene 01 30cm Compact Coffee Corner in 3D preview"
       >
         <span class="sv-bcc-planar-frame">
           <img
             class="sv-bcc-planar-img"
-            src="{{ sv_p2_01 }}"
+            src="{{ sv_t1a_01 }}"
             width="640"
             height="480"
-            alt="90-degree orthographic top-down planar view of SpaceVanta Daily Tasting 6-bay modular tray"
+            alt="3/4 isometric replica of SpaceVanta Scene 01 30cm Compact Coffee Corner 6-bay modular tray"
             loading="lazy"
             decoding="async"
           >
@@ -53,7 +56,7 @@
       </button>
 
       <div class="sv-bcc-card__meta">
-        <h3 class="sv-bcc-card__title" data-sv-field="pool-name">Daily Tasting 6-Bay Set</h3>
+        <h3 class="sv-bcc-card__title" data-sv-field="pool-name"><span translate="no" class="notranslate">Scene</span> 01 · 30cm Coffee Corner</h3>
         <span class="sv-bcc-card__count" data-sv-field="curated-count" hidden></span>
         <span class="sv-bcc-card__price" data-sv-field="locale-price" hidden></span>
       </div>
@@ -63,17 +66,17 @@
           type="button"
           class="svd-btn sv-bcc-add-btn"
           data-action="cold-add-set"
-          data-pool-id="pool_daily_01"
+          data-pool-id="scene_01_coffee_corner"
           data-i18n="bundle.child_cold.add_curated_btn"
-        >Add Curated Set</button>
+        >Take This Set</button>
 
         <a
           class="sv-bcc-mother-link"
-          href="/pages/bundles?poolId=pool_daily_01"
+          href="/pages/bundles?poolId=scene_01_coffee_corner"
           data-sv-mother-link
-          data-pool-id="pool_daily_01"
+          data-pool-id="scene_01_coffee_corner"
           data-i18n="bundle.child_cold.customize_link"
-        >Customize on Bundle Page ↗</a>
+        >Customize on <span translate="no" class="notranslate">Bundle</span> Page ↗</a>
       </div>
     </article>
 
@@ -81,24 +84,24 @@
       class="sv-bcc-card"
       data-sv-cold-card
       data-sv-promote-state="S0_COLD_IDLE"
-      data-pool-id="pool_pour_over_02"
-      data-pool-name="Pour-Over Studio 6-Bay Set"
-      data-poster-url="{{ sv_p2_02 }}"
-      data-skus="SV_MP_SKU_04_v01,SV_MP_SKU_08_v01,SV_MP_SKU_01_v01,SV_MP_SKU_06_v01,SV_MP_SKU_03_v01,SV_MP_SKU_09_v01"
+      data-pool-id="scene_02_morning_box"
+      data-pool-name="Scene 02 · 14-Day Zero-Decision Morning Box"
+      data-poster-url="{{ sv_t1a_02 }}"
+      data-skus="P1-02,P2-01,P2-02,P4-07,P3-05"
     >
       <button
         type="button"
         class="sv-bcc-planar-trigger"
         data-action="cold-promote"
-        aria-label="Inspect Pour-Over Studio 6-Bay Set in 3D preview"
+        aria-label="Inspect Scene 02 14-Day Morning Box in 3D preview"
       >
         <span class="sv-bcc-planar-frame">
           <img
             class="sv-bcc-planar-img"
-            src="{{ sv_p2_02 }}"
+            src="{{ sv_t1a_02 }}"
             width="640"
             height="480"
-            alt="90-degree orthographic top-down planar view of SpaceVanta Pour-Over Studio 6-bay modular tray"
+            alt="3/4 isometric replica of SpaceVanta Scene 02 14-Day Morning Box 6-bay modular tray"
             loading="lazy"
             decoding="async"
           >
@@ -107,7 +110,7 @@
       </button>
 
       <div class="sv-bcc-card__meta">
-        <h3 class="sv-bcc-card__title" data-sv-field="pool-name">Pour-Over Studio 6-Bay Set</h3>
+        <h3 class="sv-bcc-card__title" data-sv-field="pool-name"><span translate="no" class="notranslate">Scene</span> 02 · 14-Day Morning Box</h3>
         <span class="sv-bcc-card__count" data-sv-field="curated-count" hidden></span>
         <span class="sv-bcc-card__price" data-sv-field="locale-price" hidden></span>
       </div>
@@ -117,17 +120,17 @@
           type="button"
           class="svd-btn sv-bcc-add-btn"
           data-action="cold-add-set"
-          data-pool-id="pool_pour_over_02"
+          data-pool-id="scene_02_morning_box"
           data-i18n="bundle.child_cold.add_curated_btn"
-        >Add Curated Set</button>
+        >Take This Set</button>
 
         <a
           class="sv-bcc-mother-link"
-          href="/pages/bundles?poolId=pool_pour_over_02"
+          href="/pages/bundles?poolId=scene_02_morning_box"
           data-sv-mother-link
-          data-pool-id="pool_pour_over_02"
+          data-pool-id="scene_02_morning_box"
           data-i18n="bundle.child_cold.customize_link"
-        >Customize on Bundle Page ↗</a>
+        >Customize on <span translate="no" class="notranslate">Bundle</span> Page ↗</a>
       </div>
     </article>
 
@@ -135,24 +138,24 @@
       class="sv-bcc-card"
       data-sv-cold-card
       data-sv-promote-state="S0_COLD_IDLE"
-      data-pool-id="pool_matcha_tea_03"
-      data-pool-name="Matcha & Linen Tea 6-Bay Set"
-      data-poster-url="{{ sv_p2_03 }}"
-      data-skus="SV_MP_SKU_02_v01,SV_MP_SKU_05_v01,SV_MP_SKU_07_v01,SV_MP_SKU_01_v01,SV_MP_SKU_04_v01,SV_MP_SKU_06_v01"
+      data-pool-id="scene_04_iced_matcha"
+      data-pool-name="Scene 04 · Home Iced-Matcha Ritual Gift Box"
+      data-poster-url="{{ sv_t1a_04 }}"
+      data-skus="P5-08,P1-06,P1-08,P4-08,P5-04"
     >
       <button
         type="button"
         class="sv-bcc-planar-trigger"
         data-action="cold-promote"
-        aria-label="Inspect Matcha and Linen Tea 6-Bay Set in 3D preview"
+        aria-label="Inspect Scene 04 Home Iced-Matcha Ritual Gift Box in 3D preview"
       >
         <span class="sv-bcc-planar-frame">
           <img
             class="sv-bcc-planar-img"
-            src="{{ sv_p2_03 }}"
+            src="{{ sv_t1a_04 }}"
             width="640"
             height="480"
-            alt="90-degree orthographic top-down planar view of SpaceVanta Matcha and Linen Tea 6-bay modular tray"
+            alt="3/4 isometric replica of SpaceVanta Scene 04 Home Iced-Matcha Ritual 6-bay modular tray"
             loading="lazy"
             decoding="async"
           >
@@ -161,7 +164,7 @@
       </button>
 
       <div class="sv-bcc-card__meta">
-        <h3 class="sv-bcc-card__title" data-sv-field="pool-name">Matcha &amp; Linen Tea 6-Bay Set</h3>
+        <h3 class="sv-bcc-card__title" data-sv-field="pool-name"><span translate="no" class="notranslate">Scene</span> 04 · Iced-Matcha Ritual</h3>
         <span class="sv-bcc-card__count" data-sv-field="curated-count" hidden></span>
         <span class="sv-bcc-card__price" data-sv-field="locale-price" hidden></span>
       </div>
@@ -171,17 +174,17 @@
           type="button"
           class="svd-btn sv-bcc-add-btn"
           data-action="cold-add-set"
-          data-pool-id="pool_matcha_tea_03"
+          data-pool-id="scene_04_iced_matcha"
           data-i18n="bundle.child_cold.add_curated_btn"
-        >Add Curated Set</button>
+        >Take This Set</button>
 
         <a
           class="sv-bcc-mother-link"
-          href="/pages/bundles?poolId=pool_matcha_tea_03"
+          href="/pages/bundles?poolId=scene_04_iced_matcha"
           data-sv-mother-link
-          data-pool-id="pool_matcha_tea_03"
+          data-pool-id="scene_04_iced_matcha"
           data-i18n="bundle.child_cold.customize_link"
-        >Customize on Bundle Page ↗</a>
+        >Customize on <span translate="no" class="notranslate">Bundle</span> Page ↗</a>
       </div>
     </article>
   </div>

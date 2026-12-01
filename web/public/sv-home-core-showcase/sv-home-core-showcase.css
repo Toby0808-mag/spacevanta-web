@@ -213,9 +213,16 @@
   color: var(--svd-silver, var(--sv-silver));
 }
 .sv-hcs-bundle-peek__map {
+  display: block;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
   margin: var(--svd-s2) 0;
+  border-radius: var(--svd-r-sm);
+}
+.sv-hcs-bundle-peek[data-sv-seam-beta="0.32"] {
+  border-left-width: 2px;
+  border-left-color: var(--svd-seam, var(--sv-seam));
 }
 .sv-hcs-bundle-peek__cta {
   font-size: 12px;

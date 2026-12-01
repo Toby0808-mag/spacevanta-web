@@ -1,0 +1,23 @@
+{
+  "_说明": "序列 B L5@v01 唯一实体母模型 Child_Tray_B_lod2.glb（单层净空 6 格 80x86x28.5mm，0 烘焙假块，12 槽共享 PBR，45° 水密斜接）",
+  "protocol": "docs/protocols/12_模型资产与全局驱动层协议_v1.0.md §1",
+  "models_base": "https://assets.spacevanta.com/",
+  "series": "B",
+  "l5": "L5@v01",
+  "models": [
+    {
+      "file": "Child_Tray_B_lod2.glb",
+      "id": "Child_Tray_B_lod2",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "sv-model/assets/bundle/B/lod2/Child_Tray_B_lod2.glb",
+      "legacy_key": "m/bundle/child/lod2/Child_Tray_lod2.glb",
+      "sha256": "64f46531076c2e880c8fb95396114e121265383cb912db1b32d2a52643fdc73e",
+      "bytes": 95308,
+      "triangles": 932,
+      "materials": 12,
+      "in_repo": true,
+      "status": "IN_MAIN_REGISTERED"
+    }
+  ]
+}

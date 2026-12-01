@@ -13,7 +13,7 @@
       return global.SpaceVanta.market.get().slug;
     }
     var m = (global.location && global.location.pathname || '').match(/^\/(en-(?:us|gb|au|ca|sg|hk))(?=\/|$)/i);
-    return m ? m[1].toLowerCase() : 'en-us';
+    return m ? m[1].toLowerCase() : 'en-hk';
   }
 
   function buildMotherPoolUrl(poolId) {

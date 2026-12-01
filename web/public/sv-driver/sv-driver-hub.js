@@ -81,8 +81,7 @@
       img.style.height = '100%';
       img.style.objectFit = 'contain';
       img.style.display = 'block';
-      container.innerHTML = '';
-      container.appendChild(img);
+      container.replaceChildren(img);
     }
     img.src = url;
     img.alt = altText || 'SpaceVanta 2D preview';
@@ -95,11 +94,19 @@
     return '';
   }
 
-  function bundleLodPath(lod) {
-    if (lod === 'lod1' || lod === 1) return 'assets/bundle/child/lod1/Child_Tray_lod1.glb';
-    if (lod === 'lod2' || lod === 2) return 'assets/bundle/child/lod2/Child_Tray_lod2.glb';
-    return 'assets/bundle/child/lod0/Child_Tray.glb';
+  function bundleLodPath(lod, viewMode) {
+    if (lod === 'lod2' || lod === 2) return 'assets/bundle/B/lod2/Child_Tray_B_lod2.glb';
+    if (lod === 'lod1' || lod === 1 || viewMode === 'scene_hybrid') return 'assets/bundle/B/lod1/Child_Tray_B_lod1.glb';
+    return 'assets/bundle/B/lod0/Child_Tray_B.glb';
   }
+
+  var BUNDLE_T1A_SCENES = [
+    'SV_COLD_B_T1A_isometric_3q_scene_01.webp',
+    'SV_COLD_B_T1A_isometric_3q_scene_02.webp',
+    'SV_COLD_B_T1A_isometric_3q_scene_03.webp',
+    'SV_COLD_B_T1A_isometric_3q_scene_04.webp',
+    'SV_COLD_B_T1A_isometric_3q_scene_seasonal_warm.webp'
+  ];
 
   var SCENE_FILE_PREFIX = {
     sku_oil_coffee_tumbler: 'prod_scene_tumbler_v01',
@@ -195,41 +202,52 @@
       }
     }),
 
-    /* ---- 2. Bundle (Mother + Hot Child_Tray lod0..2 + Cold P2 01..06 0-WebGL + Worker) ---- */
+    /* ---- 2. Bundle Series B L5@v01 (732B Mother + Child_Tray_B lod0..2 + T1-A Cold WebP + 24 M-Proto) ---- */
     bundle: Object.freeze({
-      r2AssetsBase: function () { return resolveR2('assets/bundle'); },
+      series: 'B',
+      l5Version: 'L5@v01',
+      r2AssetsBase: function () { return resolveR2('assets/bundle/B'); },
       r2ProductBase: function (sku) { return resolveR2('product/' + toKebabSku(sku)); },
-      manifestUrl: function () { return resolveR2('assets/bundle/MODEL_MANIFEST.json'); },
+      manifestUrl: function () { return resolveR2('assets/bundle/B/lod0/MODEL_MANIFEST.json'); },
       motherUrl: function () { return resolveR2('assets/bundle/Bundle_MOTHER.glb'); },
-      hotUrl: function (lod) {
-        return resolveR2(bundleLodPath(lod));
+      hotUrl: function (lod, viewMode) {
+        return resolveR2(bundleLodPath(lod, viewMode));
       },
-      coldUrl: function (index, ext) {
-        var idx = Math.max(1, Math.min(6, parseInt(index, 10) || 1));
+      mprotoUrl: function (skuId) {
+        var clean = String(skuId || '').trim();
+        var code = clean.toUpperCase().replace(/-/g, '_');
+        return resolveR2('product/' + toKebabSku(clean) + '/SV_MPROTO_' + code + '_lod2.glb');
+      },
+      coldUrl: function (index) {
+        var idx = Math.max(1, Math.min(BUNDLE_T1A_SCENES.length, parseInt(index, 10) || 1));
         var ds = getHostDataset();
         if (idx === 1 && ds.bundleColdPoster) return ds.bundleColdPoster;
-        var pad = idx < 10 ? '0' + idx : String(idx);
-        var fmt = ext === 'svg' ? 'svg' : 'png';
-        return resolveR2('assets/bundle/SV_CHILD_COLD_P2/SV_CHILD_COLD_P2_' + pad + '_v01.' + fmt);
+        return resolveR2('assets/bundle/B/cold/' + BUNDLE_T1A_SCENES[idx - 1]);
       },
       workerKey: 'bundle',
       loadDriver: function () {
         return loadModuleOnce('bundle', getHostDataset().driverBundle);
       },
       mountCold: function (container, index, altText) {
-        return renderColdImage(container, registry.bundle.coldUrl(index, 'png'), altText || 'SpaceVanta 6-Bay Curated Tray preview');
+        return renderColdImage(container, registry.bundle.coldUrl(index), altText || 'SpaceVanta Series B 6-Bay Curated Tray preview');
       },
       mountHot: function (container, options) {
         if (getFlags().no3d) return Promise.resolve(registry.bundle.mountCold(container, 1));
-        var glbUrl = registry.bundle.hotUrl(options && options.lod);
+        var opts = options || {};
+        var viewMode = opts.viewMode || 'bundle_standalone';
+        var glbUrl = registry.bundle.hotUrl(opts.lod, viewMode);
+        var shadowProfile = (global.innerWidth || 1280) >= 768 ? 'T2-A' : 'T2-B';
         return loadGlbStage().then(function (mod) {
           return mod.mountGlbStage(container, Object.assign({
             kind: 'bundle',
+            series: 'B',
+            viewMode: viewMode,
+            shadowProfile: shadowProfile,
             glbUrl: glbUrl,
             initialRotX: 0.46,
             initialRotY: 0.48,
             ariaLabel: 'SpaceVanta 6-Bay Curated Bundle 3D Tray'
-          }, options || {}));
+          }, opts));
         }).catch(function () {
           return registry.bundle.mountCold(container, 1);
         });
@@ -245,7 +263,7 @@
       }
     }),
 
-    /* ---- 3. Scene Products (Tumbler + Choco; Matcha permanently cancelled) ---- */
+    /* ---- 3. Scene Products (Tumbler + Choco; Matcha Nut Crisps stays in Pool 3 self-pick only) ---- */
     scene: Object.freeze({
       r2ProductBase: function () { return resolveR2('product'); },
       coldUrl: function (sku) {
@@ -321,14 +339,54 @@
           existing.setAttribute('data-sv-overlay-kind', 'float-3d');
           existing.setAttribute('data-sv-open', 'false');
           existing.setAttribute('hidden', '');
-          existing.innerHTML =
-            '<div style="position:relative;width:min(760px,92vw);height:min(72vh,620px);pointer-events:auto;">' +
-              '<div data-sv-promote-stage style="width:100%;height:100%;background:transparent;"></div>' +
-            '</div>' +
-            '<div style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:12px;padding:8px 14px;background:rgba(251,247,240,0.9);border:1px solid var(--svd-line);border-radius:999px;backdrop-filter:blur(10px);pointer-events:auto;">' +
-              '<strong data-sv-promote-title style="font-size:12px;color:var(--svd-ink);">3D Inspection</strong>' +
-              '<button type="button" class="sv-act sv-act--a3" data-portal-close aria-label="Close 3D inspection" style="padding:5px 12px;border-radius:999px;">Close ×</button>' +
-            '</div>';
+
+          var stageWrap = document.createElement('div');
+          stageWrap.style.position = 'relative';
+          stageWrap.style.width = 'min(760px,92vw)';
+          stageWrap.style.height = 'min(72vh,620px)';
+          stageWrap.style.pointerEvents = 'auto';
+
+          var stageNode = document.createElement('div');
+          stageNode.setAttribute('data-sv-promote-stage', '');
+          stageNode.style.width = '100%';
+          stageNode.style.height = '100%';
+          stageNode.style.background = 'transparent';
+          stageWrap.appendChild(stageNode);
+
+          var bar = document.createElement('div');
+          bar.style.position = 'fixed';
+          bar.style.left = '50%';
+          bar.style.bottom = '24px';
+          bar.style.transform = 'translateX(-50%)';
+          bar.style.display = 'inline-flex';
+          bar.style.alignItems = 'center';
+          bar.style.gap = '12px';
+          bar.style.padding = '8px 14px';
+          bar.style.background = 'var(--svd-paper, var(--sv-paper))';
+          bar.style.border = '1px solid var(--svd-line)';
+          bar.style.borderRadius = '999px';
+          bar.style.backdropFilter = 'blur(10px)';
+          bar.style.pointerEvents = 'auto';
+
+          var titleStrong = document.createElement('strong');
+          titleStrong.setAttribute('data-sv-promote-title', '');
+          titleStrong.style.fontSize = '12px';
+          titleStrong.style.color = 'var(--svd-ink)';
+          titleStrong.textContent = '3D Inspection';
+
+          var closeBtn = document.createElement('button');
+          closeBtn.type = 'button';
+          closeBtn.className = 'sv-act sv-act--a3';
+          closeBtn.setAttribute('data-portal-close', '');
+          closeBtn.setAttribute('aria-label', 'Close 3D inspection');
+          closeBtn.style.padding = '5px 12px';
+          closeBtn.style.borderRadius = '999px';
+          closeBtn.textContent = 'Close ×';
+
+          bar.appendChild(titleStrong);
+          bar.appendChild(closeBtn);
+          existing.appendChild(stageWrap);
+          existing.appendChild(bar);
         }
         var titleEl = existing.querySelector('[data-sv-promote-title]');
         if (titleEl) titleEl.textContent = titleText || 'SpaceVanta 3D Product Inspection';
@@ -352,7 +410,7 @@
   });
 
   SV.models = Object.freeze({
-    __version: '1.2.0',
+    __version: '1.3.0',
     r2Root: getR2Root,
     resolveR2: resolveR2,
     flags: getFlags,

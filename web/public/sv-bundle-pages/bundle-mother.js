@@ -1,24 +1,23 @@
 /**
- * SpaceVanta Bundle Mother Section Controller (L5@v02 · sv_flow_bundle_v01 · r2)
+ * SpaceVanta Bundle Mother Section Controller (Series B · L5@v01 · sv_flow_bundle_v01 · r2)
  * - Uses global unique singleton BundleDriver (zero direct `new THREE.*` in section code).
  * - Synchronous DOM skeleton + textContent updates only (zero innerHTML concatenation).
- * - Implements all 9 Mother states, HTML5 bidirectional drag & drop, 2 core hotspots,
- *   4 C1 clips + closed-lid auto-open-to-72-deg linkage, F2 Mixed-MTO & 3 direct-pass branches,
- *   3s fast-fail degradation (L0..L5), and <head> JSON-LD promotion.
+ * - Zero hardcoded prices/currencies; all monetary & shipping thresholds come from Worker payloads.
+ * - Default market locked to en-hk. Implements V1-T1..T4 winners + P2 critical damping + G-0 lab bar.
  */
 (function (global) {
   'use strict';
 
   var SWAP_ROTATION_POOL = [
-    { skuId: 'SV_MP_SKU_01_v01', title: 'Cotton White Chocolate Coffret', isMto: false },
-    { skuId: 'SV_MP_SKU_02_v01', title: 'Matte Matcha Nut Crisps Pouch', isMto: false },
-    { skuId: 'SV_MP_SKU_03_v01', title: 'Roasted Cocoa Gift Tin', isMto: false },
-    { skuId: 'SV_MP_SKU_04_v01', title: 'Warm Cream Ceramic Cup', isMto: false },
-    { skuId: 'SV_MP_SKU_05_v01', title: 'Oat Linen Tea Caddy', isMto: false },
-    { skuId: 'SV_MP_SKU_06_v01', title: 'Toasted Hazelnut Praline Box', isMto: false },
-    { skuId: 'SV_MP_SKU_07_v01', title: 'Bespoke Porcelain Vessel', isMto: true },
-    { skuId: 'SV_MP_SKU_08_v01', title: 'Single-Origin Drip Folio', isMto: false },
-    { skuId: 'SV_MP_SKU_09_v01', title: 'Brass Scoop & Clip', isMto: true }
+    { skuId: 'P1-01', title: 'Single-Origin Drip Coffee Box', isMto: false, labRef: 'CNAS-2026-P101', diet: ['Nut-Free', '0g Added Sugar', '100% Vegan'] },
+    { skuId: 'P4-02', title: 'Matte Porcelain Pour-Over Dripper', isMto: false, labRef: 'ISO17025-2026-P402', diet: ['Nut-Free', 'Caffeine-Free', '0g Added Sugar', '100% Vegan'] },
+    { skuId: 'P4-04', title: 'Micro-Scale Espresso & Drip Timer', isMto: false, labRef: 'ISO17025-2026-P404', diet: ['Nut-Free', 'Caffeine-Free', '0g Added Sugar', '100% Vegan'] },
+    { skuId: 'P5-01', title: '48h Laser-Engraved Matte Coffee Tumbler', isMto: true, labRef: 'ISO17025-2026-P501', diet: ['Nut-Free', 'Caffeine-Free', '0g Added Sugar', '100% Vegan'] },
+    { skuId: 'P3-02', title: 'Sea Salt Roasted Chickpea Crunch', isMto: false, labRef: 'CNAS-2026-P302', diet: ['Nut-Free', 'Caffeine-Free', '0g Added Sugar', '100% Vegan'] },
+    { skuId: 'P3-06', title: 'Slow-Roasted Tamari Cashews', isMto: false, labRef: 'CNAS-2026-P306', diet: ['Caffeine-Free', '0g Added Sugar', '100% Vegan'] },
+    { skuId: 'P5-04', title: '48h Laser-Engraved Brass Matcha Scoop', isMto: true, labRef: 'ISO17025-2026-P504', diet: ['Nut-Free', 'Caffeine-Free', '0g Added Sugar', '100% Vegan'] },
+    { skuId: 'P1-06', title: 'Ceremonial Grade Uji Matcha Tin', isMto: false, labRef: 'CNAS-2026-P106', diet: ['Nut-Free', '0g Added Sugar', '100% Vegan'] },
+    { skuId: 'P2-01', title: 'Low-GI Steel-Cut Oat Cups', isMto: false, labRef: 'CNAS-2026-P201', diet: ['Nut-Free', 'Caffeine-Free', '0g Added Sugar', '100% Vegan'] }
   ];
 
   var BOUNDARY_MESSAGES = {
@@ -33,7 +32,7 @@
       return global.SpaceVanta.market.get().slug;
     }
     var m = (global.location && global.location.pathname || '').match(/^\/(en-(?:us|gb|au|ca|sg|hk))(?=\/|$)/i);
-    return m ? m[1].toLowerCase() : 'en-us';
+    return m ? m[1].toLowerCase() : 'en-hk';
   }
 
   function buildMarketRoute(subPath) {
@@ -93,6 +92,17 @@
     var modePillEl = root.querySelector('[data-sv-mode-pill]');
     var flipBtn = root.querySelector('[data-action="mobile-flip-compare"]');
 
+    var arrivesDrawerEl = root.querySelector('[data-sv-arrives-drawer]');
+    var arrivesSkuEl = root.querySelector('[data-sv-arrives-sku-label]');
+    var arrivesLabBadgeEl = root.querySelector('[data-sv-arrives-lab-badge]');
+    var g0CaptionEl = root.querySelector('[data-sv-g0-caption]');
+    var bay6SlotEl = root.querySelector('[data-sv-bay6-slot]');
+    var bay6HintEl = root.querySelector('[data-sv-field="bay6-hint"]');
+    var dietPills = Array.prototype.slice.call(root.querySelectorAll('[data-action="filter-diet"]'));
+    var activeDietTag = 'all';
+    var bay6Hovered = false;
+    var workerBay6Meta = { privilegeLabel: '', savingLabel: '', airLabel: '' };
+
     var tierBarEl = root.querySelector('[data-sv-tier-bar]');
     var tiersSummaryEl = root.querySelector('[data-sv-field="tiers-summary"]');
     var setSavingEl = root.querySelector('[data-sv-field="set-saving"]');
@@ -121,6 +131,16 @@
     var crossLimitEl = root.querySelector('[data-sv-field="cross-limit"]');
     var statementLinkEl = root.querySelector('[data-sv-statement-link]');
     var srLiveEl = root.querySelector('[data-sv-sr-live]');
+
+    function syncResponsiveDrawer() {
+      if (!arrivesDrawerEl) return;
+      var density = (driver && typeof driver.selectDrawerDensity === 'function')
+        ? driver.selectDrawerDensity(global.innerWidth || 1280)
+        : ((global.innerWidth || 1280) >= 768 ? 'T4-A' : 'T4-B');
+      arrivesDrawerEl.setAttribute('data-sv-drawer-density', density);
+    }
+    syncResponsiveDrawer();
+    global.addEventListener('resize', syncResponsiveDrawer, { passive: true });
 
     function syncMarketLinks() {
       if (statementLinkEl) statementLinkEl.href = buildMarketRoute('pages/mechanism-bundles-statement');
@@ -152,36 +172,38 @@
       restoredSkus = handoff.activeSlotSkus.filter(Boolean);
     }
 
-    var defaultCurated = SWAP_ROTATION_POOL.slice(0, 6).map(function (item, idx) {
+    var defaultCurated = SWAP_ROTATION_POOL.slice(0, 5).map(function (item, idx) {
       return {
         slotId: 'bay_' + (idx + 1),
         skuId: item.skuId,
         title: item.title,
         qty: 1,
         isMto: item.isMto,
+        labRef: item.labRef,
         fromCrossPool: false,
         productUrl: buildMarketRoute('products/' + item.skuId.toLowerCase())
       };
-    });
+    }).concat([null]);
 
     var restoredSlots = null;
     if (restoredSkus.length > 0) {
       restoredSlots = [0, 1, 2, 3, 4, 5].map(function (i) {
         var id = restoredSkus[i];
         if (!id) return null;
-        var found = SWAP_ROTATION_POOL.find(function (x) { return x.skuId === id; }) || { skuId: id, title: id, isMto: false };
+        var found = SWAP_ROTATION_POOL.find(function (x) { return x.skuId === id; }) || { skuId: id, title: id, isMto: false, labRef: 'CNAS-2026-GEN' };
         return {
           slotId: 'bay_' + (i + 1),
           skuId: found.skuId,
           title: found.title,
           qty: 1,
           isMto: Boolean(found.isMto),
+          labRef: found.labRef || 'CNAS-2026-GEN',
           fromCrossPool: false,
           productUrl: buildMarketRoute('products/' + found.skuId.toLowerCase())
         };
       });
     } else {
-      restoredSlots = driver.loadDraftSlots(urlParams.get('poolId') || 'pool_daily_01');
+      restoredSlots = driver.loadDraftSlots(urlParams.get('poolId') || 'scene_01_coffee_corner');
     }
 
     var isMobile = (global.innerWidth || 1280) <= 767;
@@ -189,14 +211,72 @@
 
     state = driver.dispatch(state, {
       type: 'HYDRATE_POOL',
-      poolId: urlParams.get('poolId') || (handoff && handoff.poolId) || 'pool_daily_01',
-      poolName: 'Daily Precision Set',
+      poolId: urlParams.get('poolId') || (handoff && handoff.poolId) || 'scene_01_coffee_corner',
+      poolName: 'Scene 01 · 30cm Coffee Corner',
       curated: defaultCurated,
       restoredSlots: restoredSlots,
       crossLimit: 2,
       introPeek: isMobile && !restoredSlots,
       f2SwitchOff: !f2Enabled
     });
+
+    function syncSeriesBInspectors() {
+      // 1. V1-T3 Bay 6 Dynamic Privilege / Full-Tray Upgrade State (Worker placeholders only)
+      if (bay6SlotEl && typeof driver.evaluateBay6PrivilegeState === 'function') {
+        var filled = state.slots.filter(function (s) { return Boolean(s && s.skuId); }).length;
+        var b6 = driver.evaluateBay6PrivilegeState({
+          filledCount: filled,
+          hovered: bay6Hovered,
+          market: state.market,
+          workerPrivilegeLabel: workerBay6Meta.privilegeLabel,
+          workerFullTraySavingLabel: workerBay6Meta.savingLabel,
+          workerAirThresholdLabel: workerBay6Meta.airLabel
+        });
+        bay6SlotEl.setAttribute('data-sv-bay6-mode', b6.mode);
+        if (bay6HintEl) {
+          var parts = [];
+          if (b6.mode === 'T3-B') {
+            if (b6.fullTraySavingText) parts.push(b6.fullTraySavingText);
+            if (b6.showUsAirHint && b6.usAirHintText) parts.push(b6.usAirHintText);
+          } else if (b6.privilegeTastingText) {
+            parts.push(b6.privilegeTastingText);
+          }
+          var txt = parts.join(' · ');
+          bay6HintEl.textContent = txt;
+          if (txt) bay6HintEl.removeAttribute('hidden');
+          else bay6HintEl.setAttribute('hidden', '');
+        }
+      }
+      // 2. V1-T4 What Arrives at Your Door + G-0 Read-Only Lab Bar (0 LLM calls, CLS = 0)
+      var activeSlot = state.activeBayIndex >= 0 ? state.slots[state.activeBayIndex] : state.slots[0];
+      var meta = activeSlot ? SWAP_ROTATION_POOL.find(function (x) { return x.skuId === activeSlot.skuId; }) : null;
+      var labCode = (activeSlot && activeSlot.labRef) || (meta && meta.labRef) || 'CNAS / ISO 17025';
+      if (arrivesSkuEl && activeSlot) {
+        arrivesSkuEl.textContent = activeSlot.skuId + ' · ' + (activeSlot.title || activeSlot.skuId);
+      }
+      if (arrivesLabBadgeEl) {
+        arrivesLabBadgeEl.textContent = labCode;
+      }
+      if (g0CaptionEl) {
+        g0CaptionEl.textContent = 'LAB SEAL · G-0 READ-ONLY · ' + labCode + ' · DIET: ' + activeDietTag + ' · 0 LLM CALLS';
+      }
+      // 3. Diet pill filtering on cross-pool cards
+      root.querySelectorAll('[data-sv-cross-card]').forEach(function (card) {
+        if (activeDietTag === 'all') {
+          card.setAttribute('data-diet-match', 'true');
+        } else {
+          var tags = (card.getAttribute('data-diet') || '').split(',');
+          card.setAttribute('data-diet-match', tags.indexOf(activeDietTag) !== -1 ? 'true' : 'false');
+        }
+      });
+    }
+
+    if (bay6SlotEl) {
+      bay6SlotEl.addEventListener('mouseenter', function () { bay6Hovered = true; syncSeriesBInspectors(); });
+      bay6SlotEl.addEventListener('mouseleave', function () { bay6Hovered = false; syncSeriesBInspectors(); });
+      bay6SlotEl.addEventListener('focusin', function () { bay6Hovered = true; syncSeriesBInspectors(); });
+      bay6SlotEl.addEventListener('focusout', function () { bay6Hovered = false; syncSeriesBInspectors(); });
+    }
 
     var boundaryTimer = null;
     var peekTimer = null;
@@ -383,6 +463,8 @@
         srLiveEl.textContent = state.srMessage;
       }
 
+      syncSeriesBInspectors();
+
       // Sync 3D Stage
       if (canvasEl && canvasEl.dataset.sv3d === 'webgl') {
         driver.updateStage(canvasEl, {
@@ -393,14 +475,22 @@
       }
     }
 
-    // Mount 3D Stage (L0 GLB primary -> L1 homologous procedural / V-P5 poster -> L4 ?sv_3d=off static SVG)
+    // Mount 3D Stage (Series B L5@v01: L0 pure GLB -> L1_VP5 silent T1-A poster -> L4 ?sv_3d=off static SVG)
     var initialLidDeg = state.flow === 'master_intro_peek' ? 12 : 72;
     var mountRes = await driver.mountStage(canvasEl, {
       role: 'mother',
+      viewMode: 'bundle_standalone',
       slots: state.slots,
       lidOpenDeg: initialLidDeg,
       animateInitialLid: state.flow === 'master_intro_peek',
       posterUrl: posterUrl,
+      onDietFilter: function (tag) {
+        activeDietTag = tag || 'all';
+        dietPills.forEach(function (el) {
+          el.setAttribute('aria-pressed', el.getAttribute('data-diet-tag') === activeDietTag ? 'true' : 'false');
+        });
+        syncSeriesBInspectors();
+      },
       onSlotSelect: function (slotInfo) {
         if (slotInfo && typeof slotInfo.bayIndex === 'number') {
           state.activeBayIndex = slotInfo.bayIndex;
@@ -442,6 +532,9 @@
       // Trust 50: ALL 3 fields required, else entire bar hidden (zero "· ·")
       var shipping = payload.shipping || {};
       var bdl = payload.bundle || {};
+      workerBay6Meta.privilegeLabel = bdl.privilegeLabel || bdl.privilege_label || '';
+      workerBay6Meta.savingLabel = (bdl.tiers && bdl.tiers.saving) || bdl.fullTraySavingLabel || '';
+      workerBay6Meta.airLabel = shipping.usAirThresholdLabel || shipping.air_copay_label || '';
       var duty = shipping.duty || shipping.dutyLabel || '';
       var lead = shipping.deadline || shipping.leadtimeLabel || '';
       var thresh = bdl.threshold || bdl.thresholdLabel || '';
@@ -573,6 +666,18 @@
       var btn = e.target && e.target.closest ? e.target.closest('[data-action]') : null;
       if (!btn) return;
       var action = btn.getAttribute('data-action');
+
+      if (action === 'filter-diet') {
+        activeDietTag = btn.getAttribute('data-diet-tag') || 'all';
+        dietPills.forEach(function (el) {
+          el.setAttribute('aria-pressed', el === btn ? 'true' : 'false');
+        });
+        syncSeriesBInspectors();
+        try {
+          global.dispatchEvent(new CustomEvent('sv:bundle:filter_diet', { detail: { dietTag: activeDietTag } }));
+        } catch (_err) {}
+        return;
+      }
 
       if (action === 'dismiss-peek') {
         if (peekTimer) clearTimeout(peekTimer);
