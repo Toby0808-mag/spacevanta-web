@@ -93,7 +93,8 @@
           <div class="sv-cart-companion__grid">
             {{#for item in comp_pag.list}}
               {{#var c_vars = item | get_variants() /}}
-              {{#var c_first = item.selected_or_first_available_variant | default(c_vars | first()) /}}
+              {{#var c_first_fallback = c_vars | first() /}}
+              {{#var c_first = item.selected_or_first_available_variant | default(c_first_fallback) /}}
               <article class="sv-cart-pcard" data-sv-role="COLD">
                 <a class="sv-cart-pcard__media" href="{{ item.url }}">
                   {{#if item.featured_media}}

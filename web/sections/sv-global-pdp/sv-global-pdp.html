@@ -3,7 +3,8 @@
 
 {{#var pdp_variants = product | get_variants() /}}
 {{#var pdp_variants_count = pdp_variants | size() /}}
-{{#var current_variant = product.selected_or_first_available_variant | default(pdp_variants | first()) /}}
+{{#var pdp_first_fallback = pdp_variants | first() /}}
+{{#var current_variant = product.selected_or_first_available_variant | default(pdp_first_fallback) /}}
 {{#var pdp_media_count = product.media | size() /}}
 {{#var pdp_price = current_variant.price | default(product.price) /}}
 

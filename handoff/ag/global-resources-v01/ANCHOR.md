@@ -23,13 +23,12 @@ CONSTRAINTS:
 BRANCH_OR_PATH:
 - GitHub 分支：`ag/global-resources-v01`
 - 规范与学习：`contracts/GLOBAL_LAYER_CONTRACT.md`、`learning/antigravity/LEARNING_LOG.md`
-- 最新 Drive 主题包：`spacevanta-treat5-live-v14.zip`（File ID: `1tWczLawklrAveqfkqNhRUvib55FtoogJ`，Parent: `0AGu6DP2umvJSUk9PVA`）
-- MTO 独立方块 R2 替换包：`mto-blocks-r2-upload-v14.zip`（File ID: `1a24WwGZfCBrD9gpkcBCpQuVRxn4bjIM6`，Parent: `0AGu6DP2umvJSUk9PVA`，解压覆盖 R2 `assets/mto/`）
+- 最新 Drive 主题包：`spacevanta-treat5-live-v15.zip`（File ID: `16eP4BYsnMMlDrH__mpsGKSIxi6IuMpbO`，Parent: `0AGu6DP2umvJSUk9PVA`，已修复 `sv-global-cart/collection/pdp` 3 处 `default(x | first())` 嵌套管道报错）
+- R2 MTO 1+4 独立方块：用户已覆盖上传，实测 `assets/mto/MODEL_MANIFEST.json` 与 `SV_MP_MTO_STAGE_V1C_v01.glb`（18,020B / 5 锚点）200 OK
 - 锚点路径：`handoff/ag/global-resources-v01/ANCHOR.md`
 
 NEXT:
-1. 用户上传 `spacevanta-treat5-live-v14.zip` 至 Shopline OS 3.0 实机验收（Home Hero-Bridge 轮播 & 浮空 3D / Bundle 单层零穿模 & Don't want it / MTO 1+4 独立方块 / PDP & Collection & Cart 默认模板 / `/collections` 重定向至 `/collections/all`）。
-2. 用户按需将 `mto-blocks-r2-upload-v14.zip` 内 4 个文件覆盖上传至 R2 `assets/mto/`（未上传前代码保底也会立即呈现 1+4 独立方块）。
-3. 实机验收通过并获用户批准后合入 `main`。
+1. 用户上传 `spacevanta-treat5-live-v15.zip` 至 Shopline OS 3.0 实机编译与预览验收。
+2. 实机验收通过并获用户批准后合入 `main`。
 
-UPDATED: 2026-12-01 16:20
+UPDATED: 2026-12-01 16:28
