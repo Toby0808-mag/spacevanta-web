@@ -25,7 +25,7 @@
       </div>
     </header>
 
-    <div class="sv-cart-main" data-sv-cart-main {{#if cart.item_count}}{{#else /}}hidden{{/if}}>
+    <div class="sv-cart-main" data-sv-cart-main {{#if !(cart.item_count)}}hidden{{/if}}>
       <div>
         <div class="sv-cart-progress" data-sv-progress-wrap="page" hidden>
           <p class="sv-cart-progress__copy" data-sv-progress-copy="page"></p>
@@ -142,7 +142,7 @@
     {{/if}}
   </div>
 
-  <div class="sv-cart-mobile-bar" data-sv-mobile-bar {{#if cart.item_count}}{{#else /}}hidden{{/if}}>
+  <div class="sv-cart-mobile-bar" data-sv-mobile-bar {{#if !(cart.item_count)}}hidden{{/if}}>
     <div>
       <span style="font-size:0.75rem;display:block;">Subtotal</span>
       <strong data-sv-cart-subtotal>{{#if cart.total_price}}{{cart.total_price}}{{#else /}}HK$0.00{{/if}}</strong>

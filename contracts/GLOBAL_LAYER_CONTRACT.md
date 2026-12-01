@@ -43,3 +43,27 @@
 
 1. **Step 2（模版与全局层链接）**：每个 Section 只保留自身 Sline 结构 + `{{#schema}}`，所有跨区交互（抽屉、市场切换、加购、Toast、模型升维）必须通过上表唯一入口挂接。
 2. **Step 3（模版私有静态资源）**：每个 Section 的私有样式与脚本统一放 `web/public/sv-<模版名>/`，仅通过 `{{#stylesheet ... | asset_url() /}}` 与 `<script src="{{ ... | asset_url() }}" defer>` 加载；严禁裸 hex、严禁 `/public/...` 硬编码路径、严禁 `{{else}}` 与单引号 Sline 表达式。
+
+---
+
+## 四、Shopline OS 3.0 Sline 已实机验证合法语法与红线（v01–v12 实机跑测沉淀）
+
+1. **禁止空 `if` 分支（`is empty branch` 报错红线）**：
+   - 严禁 `{{#if cond}}{{#else /}}...{{/if}}`（Shopline Sline 编译器报 `InvalidSyntaxInSline: if tag ... is empty branch`）。
+   - **合法写法**：必须取反写为单分支 `{{#if !(cond)}}...{{/if}}`（例：`{{#if !(cart.item_count)}}hidden{{/if}}`）。
+2. **分支关键字**：
+   - 只用 `{{#if ...}}...{{#else /}}...{{/if}}` 或 `{{#else/}}`；**严禁** Liquid 风格的 `{{else}}` 或 `{% ... %}`。
+3. **字符串与 `default()` 传参**：
+   - 表达式内字符串**必须用双引号 `"..."`**，**严禁单引号 `'...'`** 与反斜杠转义。
+   - 默认值**必须用函数调用** `| default("...")`，**严禁** Liquid 过滤参数 `| default: "..."`。
+   - **严禁嵌套管道**：`| default("a" | asset_url())` 会报 `missing ',' separator`；必须先用 `{{#var def = "a" | asset_url() /}}` 赋值，再 `| default(def)`。
+4. **注释与打包路径**：
+   - **严禁** `{{!-- ... --}}` 或 `{{#comment}}` 模板注释。
+   - **严禁**在主题 `.zip` 根目录放置 `README.md` 或 `.DS_Store`（`InvalidFilePath`）。
+5. **CDN 脚本加载（Three.js / ES Module）**：
+   - Shopline `asset_url()` 会为文件名追加内容哈希，导致静态 `import './three.core.js'` 相对路径 404。
+   - 3D 渲染引擎必须使用单文件 `esbuild` bundle（`sv-glb-stage.bundle.js`），Draco 解码器 URL 通过 `sv-dna-body` 的 `asset_url()` 注入。
+6. **R2 模型路径对齐**：
+   - MTO 舞台：`assets/mto/SV_MP_MTO_STAGE_V1C_v01.glb`；MTO 子商品：`product/mto/SV_MTO_PROD_01..04_v01.glb`。
+   - Scene 商品：`product/prod_scene_tumbler_v01.glb`、`product/prod_scene_choco_v01.glb`。
+

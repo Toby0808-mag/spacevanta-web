@@ -71,7 +71,7 @@
     </div>
 
     <div class="sv-col-grid-wrap" id="sv-col-grid">
-      <div class="sv-col-grid" data-sv-col-grid {{#if paginate.list}}{{#else /}}hidden{{/if}}>
+      <div class="sv-col-grid" data-sv-col-grid {{#if !(paginate.list)}}hidden{{/if}}>
         {{#if paginate.list}}
           {{#for product in paginate.list}}
             <article
@@ -106,7 +106,7 @@
                     type="button"
                     class="sv-act sv-col-card__add"
                     data-sv-col-add
-                    {{#if product.available}}{{#else /}}aria-disabled="true"{{/if}}
+                    {{#if !(product.available)}}aria-disabled="true"{{/if}}
                     aria-label="Add {{product.title}} to bag"
                   >+</button>
                 </div>

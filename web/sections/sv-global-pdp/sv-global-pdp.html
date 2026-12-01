@@ -89,7 +89,7 @@
           {{ section.settings.subtitle | default("Anodized aluminum base with calibrated bay tolerances for daily workspace alignment.") }}
         </p>
 
-        <p class="sv-pdp-price" data-sv-pdp-price {{#if product.price}}{{#else /}}hidden{{/if}}>
+        <p class="sv-pdp-price" data-sv-pdp-price {{#if !(product.price)}}hidden{{/if}}>
           {{#if product.price}}{{ product.price | money() }}{{/if}}
         </p>
 

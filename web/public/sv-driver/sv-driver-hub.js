@@ -141,7 +141,7 @@
     /* ---- 1. MTO (Mother + Hot Child V1-C/BLOCK/PRISM + Cold 0-WebGL + Worker) ---- */
     mto: Object.freeze({
       r2AssetsBase: function () { return resolveR2('assets/mto'); },
-      r2ProductBase: function (sku) { return resolveR2('product/' + toKebabSku(sku)); },
+      r2ProductBase: function () { return resolveR2('product/mto'); },
       manifestUrl: function () { return resolveR2('assets/mto/MODEL_MANIFEST.json'); },
       motherUrl: function () { return resolveR2('assets/mto/SV_MOTHER_MTO_v01.glb'); },
       hotUrl: function (mode, lod) {

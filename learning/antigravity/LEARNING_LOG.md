@@ -10,6 +10,9 @@ BASE|B002|shopline-schema|区块必须在末尾 {{#schema}}…{{/schema}} 里声
 BASE|B003|shopline-comment|源码里没有 {{!-- --}} 注释写法：新文件不用模板注释|来源：官方源码全文检索未出现|种子
 BASE|B004|shopline-asset|public/ 是 asset_url() 的根；区块里 ./x.css 相对该文件所在目录|来源：官方源码|种子
 BASE|B005|sv-core|window.SpaceVanta：market/season/api/slots；失败静默回退；3 秒超时；仅 https|来源：SpaceVanta-Base 0.1.0，真实浏览器测过|种子
+BASE|B006|shopline-sline|Sline 严禁空 if 分支（{{#if cond}}{{#else /}}X{{/if}} 报 is empty branch），必须取反为 {{#if !(cond)}}X{{/if}}；分支用 {{#else /}} 非 {{else}}|来源：Shopline OS 3.0 v11-v12 实机编译|实测
+BASE|B007|shopline-sline|Sline 表达式禁用单引号与嵌套管道：用双引号 "..."、| default("...")，嵌套资产先 {{#var d = "a" | asset_url() /}} 再 | default(d)|来源：Shopline OS 3.0 实机编译|实测
+BASE|B008|shopline-cdn,threejs|Shopline asset_url() 带哈希改名导致 ES 相对 import 404；3D 舞台用 esbuild 单文件 sv-glb-stage.bundle.js + data-* 注入 Draco URL|来源：Shopline OS 3.0 实机编译|实测
 <!-- /BASELINE -->
 
 ## 2. 施工前已读 REVIEWS（REVIEW|时间|分支|标签|看到的失败条数）
@@ -39,9 +42,11 @@ TRY|T0003|2026-11-29 21:46|ag/home-core-showcase-L5v02|PASS|light-alignment,sv-d
 TRY|T0002|2026-11-29 13:20|ag/sv-dna-global-kit-L5v01|PASS|fallback,global-kit,portal,sline,sv-dna,trust-strip|Implement sv-dna-global-kit L5@v01 6 global primitives|Passed Playwright 1440x900 & 375x812 (0 overflow, 44px tap, 2.5s 3-click lock, 5-round Portal Esc focus return, CSS adjacent middot, V-P5 Zero-Reset, 6 kill switches) and STRICT_HEX=1 with rgb() tokens|-
 TRY|T0003|2026-11-29 21:44|ag/sv-dna-global-kit-L5v01|PASS|400px-drawer,ov-1a,sv-dna-global-kit|Align Desktop OV-1A to 400px right slide-out drawer per L5@v01|Playwright 1440x900 verified ovWidth=400, ovHeight=900, ovRight=1440, 375x812 bottom 82vh sheet, g0 90x90 empty, 0 console errors|-
 TRY|T0014|2026-11-30 14:53|ag/home-catalog-shelf-L5v01-v02|PASS|final-delivery,home-catalog-shelf,v1-v02-winner|Promote V02 winning E1 parameters (4:5, 20px gap, 44px pad, flex-start tabs, subtle [+], 160ms, 2px chamfer) and clean _trial/|All gates PASS (STRICT_HEX=1, paths, links, global-scan), 0 _trial/ remaining, 0 Sline errors, pure-code V02 zip packed|-
+TRY|T0015|2026-12-01 13:50|ag/global-resources-v01|PASS|r2-path,shopline-sline,sv-global-cart,sv-global-collection,sv-global-pdp|Fix 5 Shopline Sline empty if branches across sv-global-cart/collection/pdp and align MTO r2ProductBase to product/mto|Replaced {{#if cond}}{{#else /}}X{{/if}} with {{#if !(cond)}}X{{/if}} across 5 lines; verified R2 product/mto/SV_MTO_PROD_01..04_v01.glb=200 and flagged assets/bundle/Child_Tray.glb=404|Negated single-branch Sline condition instead of empty true branch
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）
 <!-- SUCCESS -->
 SUCC|T0002|2026-11-29 13:20|fallback,global-kit,portal,sline,sv-dna,trust-strip|Upload incremental package to Shopline OS 3.0 for compile check then submit L4 review
+SUCC|T0015|2026-12-01 13:50|r2-path,shopline-sline,sv-global-cart,sv-global-collection,sv-global-pdp|Re-pack spacevanta-treat5-live-v12.zip and upload to Shopline OS 3.0 for compile verification
 <!-- /SUCCESS -->
