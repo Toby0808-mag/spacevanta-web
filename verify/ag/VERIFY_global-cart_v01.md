@@ -29,3 +29,10 @@
 | **V-14（RED-1 复核）** | 真机态点击 `[data-sv-checkout-trigger]` 仅在 `triggerCheckout()` 返回 `false` 或 `?sv_mock=1` 时 `preventDefault()`；首次放行实测 `firstPrevented === false`（原生 `<form action="/cart">` 直交），`2500ms` 内二次点击 `secondPrevented === true` | **PASS** |
 | **V-15（AMBER-1/2 复核）** | `.sv-cart-drawer*` 与 `.sv-cart-c3-chip` 已迁至 `public/sv-cart/sv-cart.css` 并于 `components/sv-cart/sv-cart-drawer.html` 加载；独立页（不加载 `sv-global-cart.css`）实测 `width: "400px"`, `position: "fixed"`, `.sv-cart-c3-chip` `borderRadius: "999px"`, 旧类名 `.sv-pdp-c3-chip` / `.sv-cart-pool-chip` = `0` | **PASS** |
 
+---
+
+## 三、L4 复核与三端收口状态
+- **L4 工程复核：** **`L4_RESULT: PASS`**（2 项 RED 与 2 项 AMBER 已全部闭环修复并通过 Playwright 零回归复测）。
+- **清场核对：** 仓库与 Drive `sv-theme/global-cart/X/X/` 范围内 `_trial/`、`*.bak`、`*.old` = `0`（`L5@v01` 完整保留）。
+- **V-12 实机收口：** 待用户将 `global-cart-L5v01-theme.zip`（`SHA-256: 1db8fbfc9424d1313c009a25abca12d8807dc4adf7ff5209ac22362c8d12b457`）上传 Shopline OS 3.0 实机编译确认 0 报错后补记。
+
