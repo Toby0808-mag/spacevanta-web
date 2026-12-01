@@ -90,7 +90,7 @@
         </p>
 
         <p class="sv-pdp-price" data-sv-pdp-price {{#if product.price}}{{#else /}}hidden{{/if}}>
-          {{#if product.price}}{{product.price}}{{/if}}
+          {{#if product.price}}{{ product.price | money() }}{{/if}}
         </p>
 
         <div class="sv-pdp-ts3" data-sv-ts3>
@@ -283,7 +283,8 @@
       <h2 id="sv-pdp-related-heading" class="sv-pdp-section-h2">Companion Pieces</h2>
       {{#if section.settings.related_collection.products}}
         <div class="sv-pdp-related__grid">
-          {{#for rel in section.settings.related_collection.products limit:4}}
+          {{#for rel in section.settings.related_collection.products}}
+            {{#if forloop.index > 4}}{{#break /}}{{/if}}
             <article class="sv-pcard sv-pdp-pcard" data-sv-role="COLD">
               <div class="sv-pdp-pcard__media">
                 <span>{{rel.title}}</span>

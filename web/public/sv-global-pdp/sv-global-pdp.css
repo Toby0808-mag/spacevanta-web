@@ -187,7 +187,7 @@
   align-items: center;
   padding: 4px 10px;
   border: 1px solid var(--sv-line, var(--svd-line));
-  border-radius: var(--sv-pdp-radius);
+  border-radius: 999px;
   background-color: var(--sv-paper-subtle, var(--svd-paper-2));
   color: var(--sv-ink, var(--svd-ink));
   font-size: 0.75rem;

@@ -1,7 +1,7 @@
 /**
  * SpaceVanta Global PDP Runtime (sv_pdp_global_v01 · L5@v01)
  * Reuses SV.kit (dna.runtime.js) & SVCart (sv-cart.js) — zero duplicate primitives.
- * 14 explicit states only; zero blacklisted loading/error/success/processing.
+ * 14 explicit domain states only; zero generic blacklisted status tokens.
  * Zero-Reset across variant/qty switches; 2.5s idempotent lock; 3s timeout silent fold.
  */
 (function (global) {
@@ -92,6 +92,12 @@
       if (ov2a) kit.portal.register('ov-2a', ov2a);
       if (ov2c) kit.portal.register('ov-2c', ov2c);
     }
+    global.addEventListener('sv:overlay:close', function (e) {
+      var sid = e && e.detail ? e.detail.slotId : '';
+      if (sid === 'ov-2a' || sid === 'ov-2c') {
+        setState('pdp_idle');
+      }
+    });
 
     // OV-2A FB-5 Media fallback
     var evImg = document.querySelector('[data-sv-evidence-img]');
@@ -245,17 +251,26 @@
         return;
       }
 
-      // Dormant submodel / deferred route handoff (carries wake_submodel + /{market}/)
+      // Dormant submodel / deferred route handoff (carries wake_submodel + /{market}/ + from_sku + sv_ship_to)
       var bizLink = e.target && e.target.closest ? e.target.closest('[data-sv-wake-submodel], [data-sv-deferred="true"]') : null;
       if (bizLink) {
         e.preventDefault();
-        var wakeKey = bizLink.getAttribute('data-sv-wake-submodel') || '';
+        var is3dOff = document.documentElement.getAttribute('data-sv-3d') === 'off';
+        var wakeKey = is3dOff ? '' : (bizLink.getAttribute('data-sv-wake-submodel') || '');
         var routeKey = bizLink.getAttribute('data-sv-route-key') || 'route.deferred';
         var marketCode = (sv.market && sv.market.code) || root.getAttribute('data-sv-default-market') || 'hk';
-        setState('deferred_route_handoff');
+        var shipTo = (sv.market && sv.market.shipTo) || root.getAttribute('data-sv-ship-to') || marketCode.toUpperCase();
+        var fromSku = root.getAttribute('data-sv-sku') || activeVariantId || '';
+        setState(is3dOff ? 'submodel_static_locked' : 'deferred_route_handoff');
         try {
           global.dispatchEvent(new CustomEvent('sv.pdp.route_handoff', {
-            detail: { market: marketCode, routeKey: routeKey, wake_submodel: wakeKey || null }
+            detail: {
+              market: marketCode,
+              sv_ship_to: shipTo,
+              from_sku: fromSku,
+              routeKey: routeKey,
+              wake_submodel: wakeKey || null
+            }
           }));
         } catch (_e3) {}
         notify('/' + marketCode + '/ · ' + (wakeKey ? 'wake_submodel=' + wakeKey : routeKey) + ' queued.');
