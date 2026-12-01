@@ -3,38 +3,41 @@
     {
       "file": "prod_scene_tumbler_v01.glb",
       "id": "prod_scene_tumbler_v01",
+      "lod": "lod0",
       "r_tier": "r3",
       "store": "R2",
       "key": "m/scene-products/prod_scene_tumbler_v01.glb",
-      "sha256": "86a1053eb6bb8307db4cc18102525482261d0c4613baea15550668c9a8f176f0",
-      "bytes": 6594496,
+      "sha256": "168910b8197b3d68018d634e48078512e0169141bdfa20c154b78aabb819ceed",
+      "bytes": 2173676,
       "in_repo": true,
       "l5_budget_bytes": 8388608,
-      "note": ""
+      "note": "Full r3 hero; MISSWISS nameplate; outer wall scale removed; HS_TUMB_02 updated"
     },
     {
       "file": "prod_scene_tumbler_v01_lod1.glb",
       "id": "prod_scene_tumbler_v01_lod1",
-      "r_tier": "r3",
+      "lod": "lod1",
+      "r_tier": "r2",
       "store": "R2",
       "key": "m/scene-products/prod_scene_tumbler_v01_lod1.glb",
-      "sha256": "f816a7d9f1e236a671361390e1db0e7b1af47dbbc3e5b936eba3893d402936d5",
-      "bytes": 1009916,
+      "sha256": "3c803c33f90f3dcb4eb0118030680032d65ced9f5677f50f4d6c235e0c82bd24",
+      "bytes": 994516,
       "in_repo": true,
       "l5_budget_bytes": 2306867,
-      "note": ""
+      "note": "1K LOD1"
     },
     {
       "file": "prod_scene_tumbler_v01_lod2.glb",
       "id": "prod_scene_tumbler_v01_lod2",
-      "r_tier": "r3",
+      "lod": "lod2",
+      "r_tier": "r1",
       "store": "R2",
       "key": "m/scene-products/prod_scene_tumbler_v01_lod2.glb",
-      "sha256": "89a711cb742120e91dff35407e2357ac8ef3ddd8d8283c615cec31506de137bf",
-      "bytes": 264020,
+      "sha256": "1fe38529117291feca17f09a529367d92b439883f36fcf1d6ae267e6a8939ffd",
+      "bytes": 262540,
       "in_repo": true,
       "l5_budget_bytes": 358400,
-      "note": "r3StageAuraPresent: false"
+      "note": "r3StageAuraPresent: false; Child_Tray bay compatible"
     }
   ]
 }

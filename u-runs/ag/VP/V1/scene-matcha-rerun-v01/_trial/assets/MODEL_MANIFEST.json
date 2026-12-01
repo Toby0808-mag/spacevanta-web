@@ -3,38 +3,41 @@
     {
       "file": "prod_scene_matcha_v01.glb",
       "id": "prod_scene_matcha_v01",
+      "lod": "lod0",
       "r_tier": "r1",
       "store": "R2",
       "key": "m/scene-products/prod_scene_matcha_v01.glb",
-      "sha256": "1da241377bdb0af3d226d082907484bc7e0752006d6189ab74e5622a794a35fb",
-      "bytes": 1405808,
+      "sha256": "1261ef0d4e90575ff4a6d5764ab23fca2b2f210bf836ab092d8410f412a6b686",
+      "bytes": 450692,
       "in_repo": true,
       "l5_budget_bytes": 2097152,
-      "note": ""
+      "note": "Weak r1 LOD0 (<=18k / <=2MB); 1:1 factory mini pillow pouch + high-density organic nut cluster crisp"
     },
     {
       "file": "prod_scene_matcha_v01_lod1.glb",
       "id": "prod_scene_matcha_v01_lod1",
+      "lod": "lod1",
       "r_tier": "r1",
       "store": "R2",
       "key": "m/scene-products/prod_scene_matcha_v01_lod1.glb",
-      "sha256": "0e42c3480e25dd668c9d506a32c8fe7bae0820e8b46896a232550bf14efb8ea7",
-      "bytes": 261440,
+      "sha256": "8e5a52b2fef880e19712ebc5b8bdf2c574b670fc9420204f078b5d91ba631427",
+      "bytes": 139656,
       "in_repo": true,
       "l5_budget_bytes": 819200,
-      "note": ""
+      "note": "Weak r1 LOD1 (<=8k / <=800KB); 512px factory mini pouch + organic nut crisp"
     },
     {
       "file": "prod_scene_matcha_v01_lod2.glb",
       "id": "prod_scene_matcha_v01_lod2",
+      "lod": "lod2",
       "r_tier": "r1",
       "store": "R2",
       "key": "m/scene-products/prod_scene_matcha_v01_lod2.glb",
-      "sha256": "791e9ea51b3228976a7d8d59f4e0f392b499b1d67010eb58baaafb96a84cf05e",
-      "bytes": 51808,
+      "sha256": "a60e149eb9aecb80655be89cfc4cdf765333fcb2c468fe1955ca11e478e93e01",
+      "bytes": 44192,
       "in_repo": true,
       "l5_budget_bytes": 184320,
-      "note": "weak r1; pure 50g mini pouch only; crisp & crumbs stripped; bbox.min.y=0"
+      "note": "Weak r1 LOD2 (<=3.5k / <=180KB); pure flat-lying factory mini pouch only, crisp & crumbs stripped, bbox.min.y=0"
     }
   ]
 }
