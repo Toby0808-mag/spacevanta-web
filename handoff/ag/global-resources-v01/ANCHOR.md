@@ -1,34 +1,29 @@
-GOAL: 完成全局资源整合分支 `ag/global-resources-v01` 的 v14 三模块打回修复（1. 模型状态确认与优化：Bundle 单层零穿模 + Don't want it 移出区 + 候选优先 & MTO 1+4 独立方块；2. PDP/Collection/Cart Sline 重写 + 默认模板替换 + 旧骨架清理 + `/collections` 重定向至 `/collections/all`；3. Hero-Bridge Scene 轮播 + 屏幕正中无背景板浮空 3D 独立空间）。
+GOAL: 完成 Bundle `L3r2-A` 打回清理与 `L3r2-B` & `V1/P1/P2` 立项申请、修复全站软特效 `sv-seam-field` 实机挂载可见性、清理残留/未通过文件，并将除 `L3r2-A` Bundle 模型外的全部已验证模版纳入 `/pre-publish/` 且带 `NOTIFY`（非最终初始发布版本）标识同步合入 `main`。
 
 PROGRESS:
-- [已完成 · v11–v13] 协议 15/16 对齐、全局页与模型拉入、Sline 空 `if` 与 `{{#for limit:4}}` 编译修复、R2 路径对齐、SoftFX 1.0 `sv-seam-field` 全局挂载。
-- [已完成 · v14-1 模型状态与交互优化]
-  - **Bundle**：解剖 `Child_Tray.glb` 定位两层穿模根因为合批网格 `d8_bay*_item_mat_mproto_*` 未隐藏；在 `sv-glb-stage.js` 先测局部 `Box3` 再同时隐藏 `mproto_*` 与 `d8_bay*_item_mat_mproto_*`，实现单层零穿模；重构 `sv-home-core-showcase.js` 新增顶部 6 槽状态条 + 「Don't want it」拖拽/点击移除区，下方选择卡优先展示不在盒中的商品。
-  - **MTO（并行双保险）**：生成并导出 1 中心独立主方块 + 4 四周对齐独立小方块新 GLB（`assets/3d/ecosystem/mto/SV_MP_MTO_STAGE_V1C_v01[_lod1|_lod2].glb` + `MODEL_MANIFEST.json`，打包 `mto-blocks-r2-upload-v14.zip` 上传 Drive）；`sv-glb-stage.js` 同时内置同源 1+4 独立方块保底，点击四周小方块即切换中心主方块展示。
-  - 已重新 esbuild 打包 `sv-glb-stage.bundle.js` 并通过 Playwright WebGL 实图验证。
-- [已完成 · v14-2 PDP/Collection/Cart Sline 重写 + 默认模板 + All Collections 重定向]
-  - 重写 `sv-global-pdp.html` / `sv-global-pdp.js`：采用 `{{#component "image" data=product.featured_media /}}`、多图缩略图真实切换、`product | get_variants()`、`{{{ product.description }}}`，彻底清除所有硬编码铝加工/Kuroda/Matte Gunmetal 假文案。
-  - 重写 `sv-global-collection.html`：修复 `{{{ collection.description }}}` 转义、4:5 真实商品图渲染、空 `vendor` 隐藏、`get_variants()` 多规格判断。
-  - 提升 `sv-global-pdp` / `sv-global-collection` / `sv-global-cart` 为默认 `product.json` / `collection.json` / `cart.json`，删除 8 个旧骨架/冗余副模板。
-  - 新增 `sv-collections-redirect`，将 `collections_all.json`（`/collections`）重定向至 `/collections/all`（保留 All Products 正常可用）。
-- [已完成 · v14-3 Hero-Bridge 优化]
-  - Playwright 重新渲染 4100K 暖纸底 `tumbler-poster.png`（消除黑底割裂）；`sv-hero-bridge.js` / `.css` 改为单主视觉 Scene 轮播舞台；点击升维改为 `data-sv-overlay-kind="float-3d"` + `transparentBg: true` 的屏幕正中无背景板浮空 3D 空间（同步统一 `sv-driver-hub.js` `promoteModal`）。
+- [已完成 · Bundle `L3r2-A` 打回回滚与 `L3r2-B` 立项及 `V1/P1/P2` 申请]
+  - 回滚清理本地 `L3r2-A` 未通过资产（`Child_Tray/lod*/MODEL_MANIFEST.json`、`SV_CHILD_COLD_P2/*.webp`），移除首页 Bundle 沉睡区 `cold-p2-01.png` 注入（保持纯净建筑级 6 格 SVG 蓝图，`0 WebGL`），在 `links/LINKS.md` 与 `deferred/def-bundle-b-l3r2-01/PROPOSAL.md` 标明 `DEFERRED`（`NOTIFY`）。
+  - 提交并双端同步（GitHub + Drive `requests/`）：`requests/PROJECT/bundle-B-L3r2-v01.request.md`（附可视化估价单 `delivery/ag-global-resources-v01/bundle-B-L3r2-v01.estimate.html`）、`requests/V1/bundle-B-L3r2-v1.request.md`、`requests/P1/bundle-B-L3r2-p1.request.md`、`requests/P2/bundle-B-L3r2-p2.request.md`。
+- [已完成 · SoftFX 1.0 `sv-seam-field` 实机未见根因修复与验证]
+  - 根因：`web/sections/` 原先 0 个节点携带 `data-sv-seam` 属性，且部分宿主 `overflow: hidden` 裁切 `::after` 棱角。
+  - 修复：在全站 12 处结构边界（`global-header`、`hero-bridge` 根边界与 Band B/C、`home-core-showcase`、`sv-catalog-shelf`、`sv-seasonal-capsule`、`sv-privilege-faq`、`sv-global-footer`、`sv-global-pdp`、`sv-global-collection`、`sv-global-cart`、`bundle-mother`、`bundle-statement`）接入 `data-sv-seam`，修正 `sv-seam-field.css`（`bottom: 0`、`z-index: 3`、光学基线与滚动棘轮可见度）与 `sv-seam-field.js`（`MutationObserver` 兼容 Shopline 编辑器动态重绘）；Playwright 验证 `TIDAL_GLIDE` / `BEVEL_DWELL` / `WHEEL_DETENT` / `CHECKOUT_ZERO_INJECTION` 全部 PASS。
+- [已完成 · 协议级残留清理与 `/pre-publish/` + `main` 合入（`NOTIFY`）]
+  - 清理 `web/sections/` 9 处冗余重复 `.css/.js`、8 个旧骨架模板、全仓库 `0` 处 `{{!--` 注释、已作废申请（`bundle-child-u1-rerun-v01`、`scene-matcha-rerun-v01`）及 Drive 旧测试包。
+  - 更新 `pre-publish/STATUS_MATRIX.md`、`pre-publish/NOTIFY_PRE_INITIAL_RELEASE.md`、`pre-publish/NEXT_BATCH_RUNBOOK.md`，注明 `NOTIFY · STAGED_PRE_INITIAL_RELEASE`（非最终初始发布版本），打包 `spacevanta-treat5-live-v16-notify.zip` 上传 Drive 并合入 `main`。
 
 CONSTRAINTS:
-- 严格遵循 `AGENTS.md`、`docs/protocols/00_总协议_v3.0.md`、`contracts/GLOBAL_LAYER_CONTRACT.md` §一–四、`15_配额纪律协议_v5.0.md`、`16_上下文接力协议_v1.0.md`。
-- 不碰 Checkout 源码/布局；品牌词 `Space Vanta` / `SpaceVanta` 锁 `translate="no" class="notranslate"`；零裸 hex；zip 根目录不含 `README.md` / `.DS_Store` / `_trial/`。
-- `Matcha Nut Crisps`（`sku_matcha_nut_crisps`）已永久取消。
-- 仅在用户确认后合入 `main`，当前工作均在 `ag/global-resources-v01`。
+- 严格遵循 `AGENTS.md`、`docs/protocols/00_总协议_v3.0.md`、`contracts/GLOBAL_LAYER_CONTRACT.md`、`15_配额纪律协议_v5.0.md`、`16_上下文接力协议_v1.0.md`。
+- 未获用户签署「批准立项」及 Gemini 复核前，绝不偷跑 `Bundle L3r2-B` 或 `V1/P1/P2` 构建。
+- 不碰 Checkout 源码/布局；品牌词锁 `translate="no" class="notranslate"`；零裸 hex；`Matcha Nut Crisps` 永久取消。
 
 BRANCH_OR_PATH:
-- GitHub 分支：`ag/global-resources-v01`
-- 规范与学习：`contracts/GLOBAL_LAYER_CONTRACT.md`、`learning/antigravity/LEARNING_LOG.md`
-- 最新 Drive 主题包：`spacevanta-treat5-live-v15.zip`（File ID: `16eP4BYsnMMlDrH__mpsGKSIxi6IuMpbO`，Parent: `0AGu6DP2umvJSUk9PVA`，已修复 `sv-global-cart/collection/pdp` 3 处 `default(x | first())` 嵌套管道报错）
-- R2 MTO 1+4 独立方块：用户已覆盖上传，实测 `assets/mto/MODEL_MANIFEST.json` 与 `SV_MP_MTO_STAGE_V1C_v01.glb`（18,020B / 5 锚点）200 OK
+- 主线与分支：`main`（已带 `NOTIFY` 合入）& `ag/global-resources-v01`
+- 预发布中心：`pre-publish/STATUS_MATRIX.md`、`pre-publish/NOTIFY_PRE_INITIAL_RELEASE.md`
+- 立项与申请：`requests/PROJECT/bundle-B-L3r2-v01.request.md`、`requests/{V1,P1,P2}/bundle-B-L3r2-{v1,p1,p2}.request.md`
 - 锚点路径：`handoff/ag/global-resources-v01/ANCHOR.md`
 
 NEXT:
-1. 用户上传 `spacevanta-treat5-live-v15.zip` 至 Shopline OS 3.0 实机编译与预览验收。
-2. 实机验收通过并获用户批准后合入 `main`。
+1. 等待用户对 `bundle-B-L3r2-v01.request.md` 签署「批准立项」及 Gemini 对 `V1/P1/P2` 复核 + 用户批准。
+2. 获批后执行 `Bundle L3r2-B` 单层零穿模 GLB 与 4100K 正交 Cold P2 2D 映射构建，上传 R2 并收口剩余 `DEFERRED` 路由后解除 `NOTIFY` 转正式初始发布版。
 
-UPDATED: 2026-12-01 16:28
+UPDATED: 2026-12-01 17:22

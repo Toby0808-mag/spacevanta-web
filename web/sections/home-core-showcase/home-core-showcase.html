@@ -48,7 +48,7 @@
   data-sv-scene-3-copy="{{ section.settings.scene_3_copy | default("Return every piece to a single warm-paper tray before tomorrow.") }}"
 >
   <div class="sv-hcs__inner">
-    <div class="sv-hcs-fusion" data-sv-fusion data-active-pool="scene">
+    <div class="sv-hcs-fusion" data-sv-fusion data-active-pool="scene" data-sv-seam="primary">
       <div class="sv-hcs-scene-pane" data-sv-scene-pane>
         <div class="sv-hcs-scene-pane__copy">
           <p class="sv-hcs-eyebrow"><span translate="no" class="notranslate">SpaceVanta</span> · Scene Theater</p>
@@ -76,7 +76,7 @@
           </a>
         </div>
 
-        <div class="sv-hcs-scene-pane__visual">
+        <div class="sv-hcs-scene-pane__visual" data-sv-yield-hotspot="true">
           {{#if section.settings.scene_1_image}}
             <img
               src="{{ section.settings.scene_1_image | image_url() }}"
@@ -124,7 +124,7 @@
           </div>
         </div>
 
-        <div class="sv-hcs-stage-host" data-sv-stage-host="bundle"></div>
+        <div class="sv-hcs-stage-host" data-sv-stage-host="bundle" data-sv-yield-hotspot="true"></div>
 
         <div class="sv-hcs-tray-cards" data-sv-tray-cards>
           <button type="button" class="sv-hcs-tray-card" data-action="bundle-card" data-slot-index="0" data-sku="{{ b1_sku }}" aria-pressed="true">
@@ -164,7 +164,7 @@
       </div>
     </div>
 
-    <div class="sv-hcs-breath-spacer" aria-hidden="true"></div>
+    <div class="sv-hcs-breath-spacer" data-sv-seam="secondary" aria-hidden="true"></div>
 
     <div class="sv-hcs-mto" data-sv-mto>
       <div class="sv-hcs-mto-dormant" data-sv-mto-dormant>
@@ -196,7 +196,7 @@
           </div>
         </div>
 
-        <div class="sv-hcs-stage-host" data-sv-stage-host="mto"></div>
+        <div class="sv-hcs-stage-host" data-sv-stage-host="mto" data-sv-yield-hotspot="true"></div>
 
         <div class="sv-hcs-tray-cards" data-sv-mto-cards></div>
 

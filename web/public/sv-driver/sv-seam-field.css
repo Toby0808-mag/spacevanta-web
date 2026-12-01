@@ -66,6 +66,7 @@
   left: 0;
   right: 0;
   bottom: 0;
+  z-index: 3;
   pointer-events: none;
   box-sizing: border-box;
   will-change: transform, opacity;
@@ -73,16 +74,16 @@
 
 /* Layer A (7:3 Tidal Glide) + Layer B (Wheel Detent / Touch Proximity) optical hairline */
 [data-sv-seam]::before {
-  height: 1px;
+  height: 1.5px;
   background: linear-gradient(
     90deg,
     transparent 0%,
-    var(--sv-seam, var(--svd-seam)) 28%,
-    var(--sv-seam, var(--svd-seam)) 72%,
+    var(--sv-seam, var(--svd-seam)) 20%,
+    var(--sv-seam, var(--svd-seam)) 80%,
     transparent 100%
   );
   opacity: calc(
-    (var(--sv-sf-energy) * 0.72 + var(--sv-sf-detent) * 0.45) * var(--sv-sf-peak)
+    (0.18 + var(--sv-sf-energy) * 0.82 + var(--sv-sf-detent) * 0.62) * var(--sv-sf-peak)
   );
   transform: scaleX(calc(0.92 + var(--sv-sf-energy) * 0.08 + var(--sv-sf-detent) * 0.06));
   transform-origin: var(--sv-sf-focus-x) center;
@@ -97,11 +98,11 @@
 /* Layer A (5:5 Bevel Dwell >= 420ms): 160px gunmetal->silver bevel + mandatory var(--sv-seam-aura) (11.72:1 AAA)
  * Metal ramp honors PALETTE metalRampGuard: silver only in terminal <=18% adjacent to specular. */
 [data-sv-seam]::after {
-  height: 2px;
+  height: 2.5px;
   width: 160px;
   left: clamp(0px, calc(var(--sv-sf-focus-x) - 80px), calc(100% - 160px));
   right: auto;
-  bottom: -0.5px;
+  bottom: 0;
   background: linear-gradient(
     90deg,
     transparent 0%,

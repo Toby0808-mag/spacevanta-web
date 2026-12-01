@@ -1138,17 +1138,7 @@
   function hydrateInitialRealModels() {
     var models = window.SpaceVanta && window.SpaceVanta.models;
     if (!models) return;
-    // 1. Replace Bundle peek SVG placeholder with real R2 Cold P2 2D model (0 WebGL)
-    var peekSvg = root.querySelector(".sv-hcs-bundle-peek__map");
-    if (peekSvg && models.bundle && typeof models.bundle.coldUrl === "function") {
-      var coldImg = document.createElement("img");
-      coldImg.className = "sv-hcs-bundle-peek__map sv-hcs-bundle-peek__map-img";
-      coldImg.src = models.bundle.coldUrl(1, "png");
-      coldImg.alt = "SpaceVanta 6-Bay Curated Tray Cold Preview";
-      coldImg.loading = "lazy";
-      coldImg.decoding = "async";
-      peekSvg.parentNode.replaceChild(coldImg, peekSvg);
-    }
+    // Note: Bundle L3r2-A Cold P2 2D mapping rejected -> keep clean architectural 6-bay SVG until L3r2-B lands.
     // 2. Replace MTO dormant SVG placeholder with real 4100K Cold V1-C image (0 WebGL)
     var mtoSvg = root.querySelector(".sv-hcs-mto-01map__svg");
     var dnaDs = (document.querySelector("[data-sv-dna]") || {}).dataset || {};

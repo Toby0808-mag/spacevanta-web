@@ -3,7 +3,7 @@
   "category": "Ecosystem Hot Tray + Hinged Lid + Plinth-Free 78x72mm SV + bay_1..6",
   "owner": "Antigravity",
   "evaluationStandard": "dimension",
-  "l5Version": "L5@v03",
+  "l5Version": "L5@v02",
   "r_target": "r2",
   "promoteStates": [
     "S0_COLD_IDLE",
@@ -16,71 +16,44 @@
   "lods": {
     "lod0": {
       "file": "lod0/Child_Tray.glb",
-      "triangles": 1816,
+      "triangles": 1716,
       "maxTriangles": 120000,
-      "bytes": 126204,
+      "bytes": 154996,
       "maxBytes": 314572800,
-      "sha256": "45549b27840ba35e05fb6cb19ab4f208851a71739543971744b7da43c99dece3",
+      "sha256": "abd72e8e6cfe83accd27edf3fc7e137ab8c686ac6e4d26c15d7983a09455d9d1",
       "animations": [
         "clip_lid_toggle",
         "clip_slot_add",
         "clip_slot_swap",
         "clip_slot_remove"
-      ],
-      "l5MaxTriangles": 1920,
-      "materials": 12,
-      "sculptNodes": [
-        "sculpt_chamfer45_tray",
-        "sculpt_chamfer45_lid",
-        "sculpt_waist_seam_groove",
-        "sculpt_waist_seam_aura",
-        "sculpt_sv_fold_ridge_layer"
       ]
     },
     "lod1": {
       "file": "lod1/Child_Tray_lod1.glb",
-      "triangles": 1624,
+      "triangles": 1320,
       "maxTriangles": 45000,
-      "bytes": 119036,
+      "bytes": 140364,
       "maxBytes": 314572800,
-      "sha256": "bf742cddedc0945029c672535c4b8acc13f4d287121b40cc9644bc9fdeb738c8",
+      "sha256": "4f744408b02603e37b364cf6a5311a3b7b4599deeb66394d94c79795b37ab358",
       "animations": [
         "clip_lid_toggle",
         "clip_slot_add",
         "clip_slot_swap",
         "clip_slot_remove"
-      ],
-      "l5MaxTriangles": 1640,
-      "materials": 12,
-      "sculptNodes": [
-        "sculpt_chamfer45_tray",
-        "sculpt_chamfer45_lid",
-        "sculpt_waist_seam_groove",
-        "sculpt_waist_seam_aura",
-        "sculpt_sv_fold_ridge_layer"
       ]
     },
     "lod2": {
       "file": "lod2/Child_Tray_lod2.glb",
-      "triangles": 1624,
+      "triangles": 1200,
       "maxTriangles": 12000,
-      "bytes": 119036,
+      "bytes": 135356,
       "maxBytes": 314572800,
-      "sha256": "bf742cddedc0945029c672535c4b8acc13f4d287121b40cc9644bc9fdeb738c8",
+      "sha256": "f7f1d8263518fc03984bcaffd67aa4e4822ad8ca75131e6d6b55a8ef2bc8fa93",
       "animations": [
         "clip_lid_toggle",
         "clip_slot_add",
         "clip_slot_swap",
         "clip_slot_remove"
-      ],
-      "l5MaxTriangles": 1640,
-      "materials": 12,
-      "sculptNodes": [
-        "sculpt_chamfer45_tray",
-        "sculpt_chamfer45_lid",
-        "sculpt_waist_seam_groove",
-        "sculpt_waist_seam_aura",
-        "sculpt_sv_fold_ridge_layer"
       ]
     }
   },
@@ -105,14 +78,12 @@
         "bay_4",
         "bay_5",
         "bay_6"
-      ],
-      "p1": "web/public/sv-bundle/motherRig.js HOTSPOT_GROUPS[].p1 (L5@v03)"
+      ]
     },
     {
       "id": "HS_SV_CREST",
       "group": "brand_crest",
-      "subTargets": [],
-      "p1": "web/public/sv-bundle/motherRig.js HOTSPOT_GROUPS[].p1 (L5@v03)"
+      "subTargets": []
     }
   ],
   "c1AnimationClips": [
@@ -176,22 +147,5 @@
     "r2",
     "r1",
     "poster_child_tray_1600.png"
-  ],
-  "optionB": {
-    "approval": "requests/P1/bundle-child-u1-rerun-v01.approval.md (ADOPTION 2026-12-01)",
-    "method": "exact 45-deg shared-vertex mitre ring (one closed solid per chamfer group, +0 extra tris vs strip count: 32 tris/group)",
-    "nodes": [
-      "sculpt_chamfer45_tray",
-      "sculpt_chamfer45_lid"
-    ],
-    "material": "mat_metal_pewter",
-    "openOrNonManifoldEdges": 0,
-    "materialSlots": "12 <= 12"
-  },
-  "palette_v1": {
-    "tier": "bundle_mto",
-    "alpha": 0.16,
-    "beta": 0.42,
-    "delta": 0.0
-  }
+  ]
 }

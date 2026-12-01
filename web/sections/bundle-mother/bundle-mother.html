@@ -1,9 +1,5 @@
 {{#var sv_bundle_mother_css = "sv-bundle-pages/bundle-mother.css" | asset_url() /}}
 {{#stylesheet sv_bundle_mother_css unique_key=sv_bundle_mother_css rel="stylesheet" /}}
-{{!-- SpaceVanta Bundle Mother Section (L5@v02 · sv_flow_bundle_v01 · r2)
-     Strict D-09 Narrative Order: Trust -> Motivate -> Remember
-     Pure Shopline OS 3.0 Sline double-quote syntax · Zero Liquid default filters · Zero bare hex · Zero hardcoded prices
---}}
 {{#var sv_driver_url = "sv-bundle/BundleDriver.js" | asset_url() /}}
 {{#var sv_poster_url = "bundle-mother/poster-tray-1600.png" | asset_url() /}}
 {{#var sv_cold_01_url = "bundle-child-cold/cold-p2-01.png" | asset_url() /}}
@@ -26,9 +22,6 @@
   data-sv-f2-enabled="{{#if section.settings.enable_f2_mto_hint}}true{{#else/}}false{{/if}}"
   data-sv-season-allow="{{#if section.settings.allow_seasonal_accent}}true{{#else/}}false{{/if}}"
 >
-  {{!-- =====================================================================
-       1. D-09 TRUST FIRST: BundleHeroTrust (Single-line Trust 50; hidden if any field missing -> 0 "· ·")
-       ===================================================================== --}}
   <div
     class="sv-bm-trust"
     data-sv-slot="bundle-hero-trust"
@@ -56,7 +49,7 @@
     <span class="sv-seam-rail sv-seam-rail--active" aria-hidden="true"></span>
   </div>
 
-  <header class="sv-bm-header">
+  <header class="sv-bm-header" data-sv-seam="primary">
     <p class="sv-bm-eyebrow" data-i18n="bundle.mother.eyebrow"><span translate="no" class="notranslate">SpaceVanta</span> Modular Bundle</p>
     <h1 class="sv-bm-title" data-sv-pool-heading data-i18n="bundle.mother.title">
       {{#if section.settings.heading_override}}{{ section.settings.heading_override }}{{#else/}}Precision 6-Bay Curated Tray{{/if}}
@@ -66,13 +59,8 @@
     </p>
   </header>
 
-  {{!-- =====================================================================
-       2. D-09 MOTIVATE CORE: BundleHotZone (>=46vh, Single Persistent WebGL Canvas + Inline 6-Bay Workspace)
-       ===================================================================== --}}
   <div class="sv-bm-hotzone" data-sv-hotzone>
-    {{!-- Left: BundleMasterHotStage (3/4 Camera · Child_Tray + Plinth-Free 78x72mm SV + 2 Hotspots + 4 C1 Clips) --}}
     <div class="sv-bm-stage-col" data-sv-slot="bundle-master-hot-stage">
-      {{!-- Mobile M1 Capsule + S1 180-deg Flip Compare Trigger --}}
       <div class="sv-bm-mobile-bar">
         <span class="svd-chip" data-sv-mode-pill>Curated 6-Bay</span>
         <button
@@ -86,7 +74,6 @@
       </div>
 
       <div class="sv-bm-stage-card" data-sv-stage-card>
-        {{!-- Mobile First-Entry Peek 12-deg Bubble (2.8s or tap to dismiss) --}}
         <div class="sv-bm-peek-bubble" data-sv-peek-bubble hidden role="status">
           <span data-i18n="bundle.mother.peek_bubble">Tray lid gently ajar — inspect all 6 compartments or customize slots on the right.</span>
           <button type="button" class="sv-bm-peek-dismiss" data-action="dismiss-peek" aria-label="Dismiss tip">×</button>
@@ -99,7 +86,6 @@
             aria-label="Interactive 3D SpaceVanta 6-bay modular tray"
           ></canvas>
 
-          {{!-- 2 Core r2 Hotspot Pins on 3D Stage (HS_BAY_GRID + HS_SV_CREST, >=44x44px touch targets) --}}
           <div class="sv-bm-hotspots-layer" data-sv-hotspots-layer>
             <button
               type="button"
@@ -125,7 +111,6 @@
             </button>
           </div>
 
-          {{!-- L1 / V-P5 Local 2D Poster Fallback + View Full Poster (zero spinner, zero blank screen) --}}
           <div class="sv-bm-vp5-fallback" data-sv-vp5-fallback hidden>
             <img
               class="sv-bm-vp5-fallback__img"
@@ -145,7 +130,6 @@
             >View Full Poster</a>
           </div>
 
-          {{!-- L4 (?sv_3d=off / WebGL unavailable): Homologous Static Warm-Paper Planar SVG Tray (0 Active WebGL) --}}
           <div class="sv-bm-l4-static" data-sv-l4-static hidden>
             <svg class="sv-bm-l4-svg" viewBox="0 0 560 360" role="img" aria-label="SpaceVanta 6-bay warm-paper planar tray diagram">
               <rect width="560" height="360" rx="14" fill="var(--svd-paper, var(--sv-paper))"/>
@@ -165,7 +149,6 @@
           </div>
         </div>
 
-        {{!-- Stage Camera & C1 Lid Toolbar --}}
         <div class="sv-bm-stage-toolbar" role="toolbar" aria-label="3D camera and lid controls">
           <button type="button" class="sv-bm-tool-btn" data-action="camera-preset" data-preset="tray_view" aria-pressed="true" data-i18n="bundle.hotspot.view_tray">3/4 Tray View</button>
           <button type="button" class="sv-bm-tool-btn" data-action="focus-hotspot" data-hotspot-id="HS_BAY_GRID" aria-pressed="false">6-Bay Grid</button>
@@ -174,7 +157,6 @@
         </div>
       </div>
 
-      {{!-- L5 JS-Disabled Fallback (<noscript>): Bare HTML Curated List + True <a> Links --}}
       <noscript>
         <div class="sv-bm-noscript">
           <h2><span translate="no" class="notranslate">SpaceVanta</span> 6-Bay Curated Bundle</h2>
@@ -194,23 +176,19 @@
       </noscript>
     </div>
 
-    {{!-- Right: BundleRightWorkspace (6-Bay Inline Arrangement + Bidirectional Drag & Drop + Keyboard Hotspot List + Single Primary CTA) --}}
     <div class="sv-bm-workspace" data-sv-slot="bundle-right-workspace">
       <div class="sv-bm-workspace__head">
         <h2 class="sv-bm-workspace__title" data-i18n="bundle.mother.workspace_heading">6-Bay Tray Arrangement</h2>
         <button type="button" class="sv-bm-link-btn" data-action="reset-curated" data-i18n="bundle.mother.reset_curated">Reset Curated</button>
       </div>
 
-      {{!-- Tier Progress Strip (hidden unless bundle.tiers arrives) --}}
       <div class="sv-bm-tier-bar" data-sv-tier-bar hidden>
         <span class="sv-bm-tier-bar__text" data-sv-field="tiers-summary"></span>
         <strong class="sv-bm-tier-bar__saving" data-sv-field="set-saving"></strong>
       </div>
 
-      {{!-- Boundary Nudge Overlay State (Single-line warm guidance; 3.5s auto-dismiss; zero red border / modal) --}}
       <div class="sv-bm-nudge" data-sv-boundary-nudge role="status" aria-live="polite" hidden></div>
 
-      {{!-- 6-Bay Slot Cards (Synchronous SSR DOM Skeleton -> textContent updates only -> 100% click reliability) --}}
       <ol class="sv-bm-bays" data-sv-bay-list aria-label="6 tray compartments">
         <li class="sv-bm-bay-card" data-sv-bay-card data-bay-index="0" draggable="true">
           <div class="sv-bm-bay-card__info">
@@ -286,12 +264,10 @@
         </li>
       </ol>
 
-      {{!-- HTML5 Drag-Out Removal Drop Zone --}}
       <div class="sv-bm-drop-remove" data-sv-drop-remove aria-label="Drop slot item here to remove">
         <span data-i18n="bundle.mother.drop_remove_zone">Drag a bay card here to clear slot</span>
       </div>
 
-      {{!-- Keyboard Accessible Alternative Hotspot List (L3 r2 · V-07 + D-08a Crawlable Part Text) --}}
       <div class="sv-bm-hotspot-list" aria-label="3D model hotspot list">
         <p class="sv-bm-hotspot-list__heading" data-i18n="bundle.hotspot.inspector_heading">3D Stage &amp; Hotspot Inspector</p>
         <div class="sv-bm-hotspot-list__items">
@@ -318,13 +294,11 @@
         </div>
       </div>
 
-      {{!-- EcosystemSlot (Space Express single-box note; hidden if shipping./parcel_note absent or timed out) --}}
       <div class="sv-bm-ecoslot" data-sv-ecoslot hidden>
         <span class="sv-bm-ecoslot__dot" aria-hidden="true"></span>
         <span class="sv-bm-ecoslot__text" data-sv-field="one-parcel-note"></span>
       </div>
 
-      {{!-- MixedMtoHintF2 (Conditional: appears when >=1 MTO item is selected; guides to Cart page; 0 checkout touch) --}}
       <div class="sv-bm-mto-f2" data-sv-mto-f2 role="status" aria-live="polite" hidden>
         <p class="sv-bm-mto-f2__text" data-sv-field="mto-cart-hint">
           Includes a Made-to-Order piece. Choose combined or split dispatch on the Cart page.
@@ -332,10 +306,8 @@
         <span class="sv-bm-mto-f2__sla" data-sv-field="mto-reply-sla" hidden></span>
       </div>
 
-      {{!-- Non-Blocking Toast / Confirmation Bar (added_to_cart / timeout_fallback / duplicate lock) --}}
       <div class="sv-bm-toast" data-sv-toast role="status" aria-live="polite" hidden></div>
 
-      {{!-- Single Primary Action Bar (Mobile sticky bottom with safe-area-inset-bottom; deep metal submitting_cart stacks <Seam aura="true"/>) --}}
       <div class="sv-bm-cta-bar" data-sv-cta-bar>
         <span class="sv-seam-aura-bar sv-bm-cta-bar__aura" data-sv-seam-aura="true" hidden aria-hidden="true"></span>
         <div class="sv-bm-cta-bar__price" data-sv-price-box hidden>
@@ -372,14 +344,8 @@
     </div>
   </div>
 
-  {{!-- =====================================================================
-       3. BUDGET BOUNDARY LINE: 1px Dashed Divider Isolating Hot Zone & Cold Zone
-       ===================================================================== --}}
   <hr class="sv-bm-budget-line" aria-hidden="true">
 
-  {{!-- =====================================================================
-       4. D-09 REMEMBER & CROSS-POOL COLD: BundleCrossPoolColdGrid + BundleVitalInfoSeo + AgentSlotG0
-       ===================================================================== --}}
   <section
     class="sv-bm-crosspool"
     data-sv-slot="bundle-crosspool-cold-grid"
@@ -455,7 +421,6 @@
     </div>
   </section>
 
-  {{!-- D-09 Remember Closing: BundleVitalInfoSeo (Desktop 3-Section H2/H3 SEO; Mobile 375px Scheme D1 Target Button + JSON-LD) --}}
   <section class="sv-bm-vital" data-sv-slot="bundle-vital-info-seo" aria-labelledby="sv-bm-vital-heading">
     <h2 id="sv-bm-vital-heading" class="sv-bm-vital__heading" data-i18n="bundle.mother.vital_heading">Tray Architecture &amp; Bundle Mechanism</h2>
 
@@ -480,7 +445,6 @@
       </article>
     </div>
 
-    {{!-- Mobile 375px Scheme D1 Target Button + Desktop Mechanism Link (dynamic /{market}/pages/mechanism-bundles-statement) --}}
     <div class="sv-bm-vital__target">
       <a
         class="svd-btn svd-btn--ghost sv-bm-statement-btn"
@@ -491,7 +455,6 @@
     </div>
   </section>
 
-  {{!-- Bottom-Right Safe Zone G-0 Agent Slot (90px hollow dashed ring, 375px right safe padding, ?sv_agent=off collapse) --}}
   <aside
     class="sv-agent-slot-g0"
     data-sv-agent-slot="g0"
@@ -502,11 +465,9 @@
     <span class="sv-agent-slot-g0__caption">AGENT SLOT · G-0 · NOT IMPLEMENTED · ?sv_agent=off</span>
   </aside>
 
-  {{!-- Screen-Reader Polite Announcer --}}
   <div class="svd-visually-hidden" role="status" aria-live="polite" data-sv-sr-live></div>
 </section>
 
-{{!-- Placeholder-Safe Structured Data JSON-LD (Zero hardcoded prices; injected/maintained in document & <head>) --}}
 <script type="application/ld+json" data-sv-bundle-jsonld>
 {
   "@context": "https://schema.org",

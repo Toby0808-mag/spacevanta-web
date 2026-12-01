@@ -3,10 +3,6 @@
 {{#var sv_hdr_season_icon = "sv-header/sv-season-icon.svg" | asset_url() /}}
 {{#var sv_hdr_ui_icons = "sv-header/sv-ui-icons.svg" | asset_url() /}}
 {{#var sv_hdr_scene_thumb = "sv-header/sv-scene-card-thumb.webp" | asset_url() /}}
-{{!-- SpaceVanta Global Header Section (L5@v01 · sv_flow_global_header_v01)
-     Locked scheme: 1-D1 + 2-B + 3-A | Zero metal alpha=0% | Zero 3D Hot=0/4 | Zero AI entry
-     Token-only styling · Zero hardcoded prices/freight/leadtimes · Single SSR <nav> + JSON-LD
---}}
 <a class="sv-hdr-skip" href="#main-content" data-i18n="header.a11y.skip_to_main">Skip to main content</a>
 
 <header
@@ -21,7 +17,6 @@
   data-sv-market-default="{{market.code | default("en-us")}}"
   data-sv-currency-default="{{market.currency_symbol | default("$")}}"
 >
-  {{!-- Slot 1: header-announcement-bar (Desktop <=32px, Mobile 375px <=30px, 0px null on 3s timeout/missing) --}}
   <div
     class="sv-hdr-announce"
     data-sv-slot="announcement-bar"
@@ -47,10 +42,8 @@
     <span class="sv-seam-rail sv-hdr-announce__rail" data-sv-rail="R-01" aria-hidden="true"></span>
   </div>
 
-  {{!-- Slot 2: header-main-bar (Desktop <=64px, Mobile 375px <=56px; solid warm paper sticky, 0 glassmorphism, 0 shadow) --}}
-  <div class="sv-hdr-main" data-sv-slot="main-bar">
+  <div class="sv-hdr-main" data-sv-slot="main-bar" data-sv-seam="secondary">
     <div class="sv-hdr-main__inner">
-      {{!-- Mobile/Tablet Left Cluster: [≡] (A2) · [🔍] (A3) --}}
       <div class="sv-hdr-main__mobile-left">
         <button
           type="button"
@@ -82,7 +75,6 @@
         </button>
       </div>
 
-      {{!-- Brand Logo (Desktop left / Mobile center) --}}
       <div class="sv-hdr-main__brand">
         <a
           class="sv-hdr-logo"
@@ -106,7 +98,6 @@
         </a>
       </div>
 
-      {{!-- Desktop Center 4-Word Navigation (1-D1: Shop · Bundles · Made to Order · Menu) --}}
       <nav class="sv-hdr-nav-desktop" aria-label="Primary navigation" data-i18n-aria="header.a11y.primary_nav">
         <ul class="sv-hdr-nav-desktop__list">
           <li>
@@ -152,7 +143,6 @@
         </ul>
       </nav>
 
-      {{!-- Right Utility Cluster: Search (DT A3) · Market (A4, 3-A text only, 0 flag emoji) · Bag --}}
       <div class="sv-hdr-main__right">
         <button
           type="button"
@@ -202,12 +192,9 @@
     <span class="sv-seam-rail sv-hdr-main__rail" data-sv-rail="R-02" aria-hidden="true"></span>
   </div>
 
-  {{!-- Non-blocking route handoff / idempotent toast (aria-live polite) --}}
   <div class="sv-hdr-toast" data-sv-toast role="status" aria-live="polite" hidden></div>
 
-  {{!-- Overlays container: mounted into <body> RootModalPortal by JS; SSR-visible fallback when JS disabled (L5) --}}
   <div class="sv-hdr-overlays-source" data-sv-overlays-source hidden>
-    {{!-- Slot 3 (P1): header-shop-panel (Desktop 2-col: Categories + Cold Scene card) --}}
     <div
       id="sv-hdr-shop-panel"
       class="sv-hdr-panel sv-hdr-shop-panel"
@@ -259,7 +246,6 @@
       </div>
     </div>
 
-    {{!-- Slot 4 (P2): header-menu-drawer (Single SSR <nav> DOM shared by Desktop & Mobile for mobile-first SEO) --}}
     <div
       id="sv-hdr-menu-drawer"
       class="sv-hdr-drawer sv-hdr-menu-drawer"
@@ -326,7 +312,6 @@
       </div>
     </div>
 
-    {{!-- Slot 5 (P3): header-search-overlay (Native <form> survives JS-off & suggest timeout) --}}
     <div
       id="sv-hdr-search-overlay"
       class="sv-hdr-panel sv-hdr-search-overlay"
@@ -370,7 +355,6 @@
       <ul class="sv-hdr-suggest-list" data-sv-suggest-list hidden></ul>
     </div>
 
-    {{!-- Slot 6 (P4): header-market-drawer (Zero flag emojis; solid ink CTA button) --}}
     <div
       id="sv-hdr-market-drawer"
       class="sv-hdr-drawer sv-hdr-market-drawer"
@@ -426,7 +410,6 @@
   </div>
 </header>
 
-{{!-- Single SSR JSON-LD shared across Desktop & Mobile --}}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

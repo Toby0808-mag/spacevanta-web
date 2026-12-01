@@ -625,9 +625,24 @@
     }
   }), INIT_TIMEOUT_MS);
 
+  var mutTimer = 0;
   function boot() {
     clearTimeout(initGuardTimer);
     safe(init)();
+    global.addEventListener('load', safe(scanSeams), { once: true });
+    if (typeof global.MutationObserver === 'function' && document.body) {
+      var mo = new global.MutationObserver(safe(function (muts) {
+        if (destroyed) return;
+        for (var i = 0; i < muts.length; i++) {
+          if (muts[i].addedNodes && muts[i].addedNodes.length) {
+            clearTimeout(mutTimer);
+            mutTimer = setTimeout(safe(scanSeams), 180);
+            break;
+          }
+        }
+      }));
+      mo.observe(document.body, { childList: true, subtree: true });
+    }
   }
 
   var api = {
