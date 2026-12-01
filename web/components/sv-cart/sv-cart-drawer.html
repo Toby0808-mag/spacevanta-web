@@ -1,3 +1,6 @@
+{{#var sv_cart_drawer_css = "sv-cart/sv-cart.css" | asset_url() /}}
+{{#stylesheet sv_cart_drawer_css unique_key=sv_cart_drawer_css preload=true rel="stylesheet" /}}
+
 <div
   id="sv-cart-drawer"
   class="sv-cart-drawer sv-m01-drawer"
@@ -56,11 +59,14 @@
       <strong data-sv-drawer-subtotal>HK$0.00</strong>
     </div>
 
-    <button
-      type="button"
-      class="sv-act sv-act--a1 sv-m04-checkout sv-cart-drawer__checkout"
-      data-sv-checkout-trigger="drawer"
-    >Proceed to Checkout →</button>
+    <form action="/cart" method="post" novalidate>
+      <button
+        type="submit"
+        name="checkout"
+        class="sv-act sv-act--a1 sv-m04-checkout sv-cart-drawer__checkout"
+        data-sv-checkout-trigger="drawer"
+      >Proceed to Checkout →</button>
+    </form>
 
     <a
       class="sv-act sv-act--a3 sv-cart-drawer__full-link"

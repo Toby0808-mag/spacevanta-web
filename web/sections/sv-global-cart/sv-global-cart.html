@@ -1,5 +1,7 @@
 {{#var sv_motion_css = "sv-driver/sv-motion.css" | asset_url() /}}
 {{#stylesheet sv_motion_css unique_key=sv_motion_css preload=true rel="stylesheet" /}}
+{{#var sv_cart_base_css = "sv-cart/sv-cart.css" | asset_url() /}}
+{{#stylesheet sv_cart_base_css unique_key=sv_cart_base_css preload=true rel="stylesheet" /}}
 {{#var sv_cart_css = "sv-global-cart/sv-global-cart.css" | asset_url() /}}
 {{#stylesheet sv_cart_css unique_key=sv_cart_css preload=true rel="stylesheet" /}}
 
@@ -23,7 +25,7 @@
       </div>
     </header>
 
-    <div class="sv-cart-main" data-sv-cart-main hidden>
+    <div class="sv-cart-main" data-sv-cart-main {{#if cart.item_count}}{{#else /}}hidden{{/if}}>
       <div>
         <div class="sv-cart-progress" data-sv-progress-wrap="page" hidden>
           <p class="sv-cart-progress__copy" data-sv-progress-copy="page"></p>
@@ -140,16 +142,19 @@
     {{/if}}
   </div>
 
-  <div class="sv-cart-mobile-bar" data-sv-mobile-bar hidden>
+  <div class="sv-cart-mobile-bar" data-sv-mobile-bar {{#if cart.item_count}}{{#else /}}hidden{{/if}}>
     <div>
       <span style="font-size:0.75rem;display:block;">Subtotal</span>
-      <strong data-sv-cart-subtotal>HK$0.00</strong>
+      <strong data-sv-cart-subtotal>{{#if cart.total_price}}{{cart.total_price}}{{#else /}}HK$0.00{{/if}}</strong>
     </div>
-    <button
-      type="button"
-      class="sv-act sv-act--a1 sv-m04-checkout sv-cart-mobile-bar__btn"
-      data-sv-checkout-trigger="mobile"
-    >Proceed to Checkout →</button>
+    <form action="/cart" method="post" novalidate>
+      <button
+        type="submit"
+        name="checkout"
+        class="sv-act sv-act--a1 sv-m04-checkout sv-cart-mobile-bar__btn"
+        data-sv-checkout-trigger="mobile"
+      >Proceed to Checkout →</button>
+    </form>
   </div>
 </section>
 

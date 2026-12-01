@@ -6,6 +6,7 @@ REDELIVERY: no
 A|deferred/def-cart-wk-catalog-01/PROPOSAL.md
 A|verify/ag/VERIFY_global-cart_v01.md
 A|web/components/sv-cart/sv-cart-drawer.html
+A|web/public/sv-cart/sv-cart.css
 A|web/public/sv-driver/sv-motion.css
 A|web/public/sv-global-cart/sv-global-cart.css
 A|web/public/sv-global-cart/sv-global-cart.js

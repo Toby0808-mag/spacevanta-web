@@ -33,6 +33,10 @@
         subEls[s].textContent = st.subtotal_formatted || 'HK$0.00';
       }
 
+      if (noteInput && typeof st.note === 'string' && !noteInput.value && st.note) {
+        noteInput.value = st.note;
+      }
+
       if (count === 0 || !st.items || st.items.length === 0) {
         if (mainEl) mainEl.setAttribute('hidden', '');
         if (mobileBar) mobileBar.setAttribute('hidden', '');
@@ -196,8 +200,17 @@
       root.style.removeProperty('--sv-seam');
     });
 
-    // Initial render
-    renderPage(null);
+    // Initial render: wait for /cart.js hydration if not yet populated
+    var initSt = global.SVCart && global.SVCart.getState && global.SVCart.getState();
+    if (initSt && initSt.item_count > 0) {
+      renderPage(initSt);
+    } else if (global.SVCart && typeof global.SVCart.whenReady === 'function') {
+      global.SVCart.whenReady().then(function () {
+        renderPage(null);
+      });
+    } else {
+      renderPage(null);
+    }
   }
 
   function bootAll() {
