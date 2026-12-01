@@ -29,6 +29,9 @@
     var focusedIndex = 0;
     var hotActive = false;
     var dragIndex = -1;
+    var hotMountTimer = null;
+    var hotMounted = false;
+    var MOUNT_TIMEOUT_MS = 3000;
 
     function setState(nextState) {
       rootEl.setAttribute('data-sv-state', nextState);
@@ -39,20 +42,85 @@
       return flags.sv_3d === 'off' || document.documentElement.getAttribute('data-sv-3d') === 'off';
     }
 
-    function syncHotMode(wantHot) {
-      if (is3dOff()) {
-        hotActive = false;
-        if (stageEl) stageEl.setAttribute('data-sv-role', 'COLD');
-        if (canvasEl) canvasEl.hidden = true;
-        if (hotBadge) hotBadge.textContent = 'Cold 2D · Static Locked';
-        setState('stage_3d_static_locked');
+    function degradeToStaticLocked() {
+      if (hotMountTimer) { clearTimeout(hotMountTimer); hotMountTimer = null; }
+      hotActive = false;
+      hotMounted = false;
+      if (stageEl) stageEl.setAttribute('data-sv-role', 'COLD');
+      if (canvasEl) {
+        canvasEl.hidden = true;
+        canvasEl.style.pointerEvents = 'none';
+      }
+      if (hotBadge) hotBadge.textContent = 'Cold 2D · Static Locked';
+      setState('stage_3d_static_locked');
+    }
+
+    function mountL3r2bHost() {
+      if (!canvasEl) { degradeToStaticLocked(); return; }
+      canvasEl.style.pointerEvents = 'none';
+      if (hotMountTimer) clearTimeout(hotMountTimer);
+
+      var driver = global.BundleDriver || (global.SpaceVanta && global.SpaceVanta.models && global.SpaceVanta.models.bundle);
+      if (!driver || typeof driver.mountStage !== 'function') {
+        /* Host asset public/sv-model/bundle/ L3r2-B not yet live: stay interactive on 6-bay grid, auto-lock after 3000ms */
+        hotMountTimer = setTimeout(function () {
+          if (!hotMounted) degradeToStaticLocked();
+        }, MOUNT_TIMEOUT_MS);
         return;
       }
-      hotActive = !!wantHot;
-      if (stageEl) stageEl.setAttribute('data-sv-role', hotActive ? 'HOT' : 'COLD');
-      if (canvasEl) canvasEl.hidden = !hotActive;
-      if (hotBadge) hotBadge.textContent = hotActive ? 'Hot 1/4 · L3r2-B' : 'Cold 2D';
-      setState(hotActive ? 'fusion_hot_active' : 'fusion_cold_peek');
+
+      hotMountTimer = setTimeout(function () {
+        if (!hotMounted) degradeToStaticLocked();
+      }, MOUNT_TIMEOUT_MS);
+
+      try {
+        Promise.resolve(driver.mountStage(canvasEl, {
+          assetPath: 'public/sv-model/bundle/',
+          modelId: 'L3r2-B',
+          viewMode: rootEl.getAttribute('data-sv-view') || 'three_quarter'
+        })).then(function (ok) {
+          if (hotMountTimer) { clearTimeout(hotMountTimer); hotMountTimer = null; }
+          if (ok === false) {
+            degradeToStaticLocked();
+            return;
+          }
+          hotMounted = true;
+          canvasEl.style.pointerEvents = 'none';
+          setState('fusion_hot_active');
+        }).catch(function () {
+          degradeToStaticLocked();
+        });
+      } catch (e) {
+        degradeToStaticLocked();
+      }
+    }
+
+    function syncHotMode(wantHot) {
+      if (is3dOff()) {
+        degradeToStaticLocked();
+        return;
+      }
+      if (!wantHot) {
+        if (hotMountTimer) { clearTimeout(hotMountTimer); hotMountTimer = null; }
+        hotActive = false;
+        if (stageEl) stageEl.setAttribute('data-sv-role', 'COLD');
+        if (canvasEl) {
+          canvasEl.hidden = true;
+          canvasEl.style.pointerEvents = 'none';
+        }
+        if (hotBadge) hotBadge.textContent = 'Cold 2D';
+        setState('fusion_cold_peek');
+        return;
+      }
+      hotActive = true;
+      if (stageEl) stageEl.setAttribute('data-sv-role', 'HOT');
+      if (canvasEl) {
+        canvasEl.hidden = false;
+        canvasEl.style.pointerEvents = 'none';
+      }
+      if (hotBadge) hotBadge.textContent = 'Hot 1/4 · L3r2-B';
+      setState('fusion_hot_active');
+      mountL3r2bHost();
     }
 
     function updateFocusBar(draft, idx) {

@@ -63,7 +63,9 @@
         btn.addEventListener('click', function () {
           activePoolId = pool.id;
           renderPoolTabs();
-          renderSkuGrid(Draft.getDraft());
+          var curDraft = Draft.getDraft();
+          renderSkuGrid(curDraft);
+          renderCrossPool(curDraft);
         });
         poolRail.appendChild(btn);
       });
@@ -123,12 +125,27 @@
       });
     }
 
+    function appendNotranslate(parent, before, brandWord, after) {
+      parent.textContent = '';
+      if (before) parent.appendChild(document.createTextNode(before));
+      var span = document.createElement('span');
+      span.setAttribute('translate', 'no');
+      span.className = 'notranslate';
+      span.textContent = brandWord;
+      parent.appendChild(span);
+      if (after) parent.appendChild(document.createTextNode(after));
+    }
+
     function renderCrossPool(draft) {
       if (!crossGrid) return;
       var visiblePoolIds = Draft.getVisiblePools().map(function (p) { return p.id; });
-      var poolItems = Draft.CATALOG.filter(function (c) {
-        return visiblePoolIds.indexOf(c.pool) >= 0 && (c.pool === 'pool_4' || c.pool === 'pool_5');
-      }).slice(0, 4);
+      var otherPools = visiblePoolIds.filter(function (pid) { return pid !== activePoolId; });
+      var poolItems = [];
+      otherPools.forEach(function (pid) {
+        var picks = Draft.CATALOG.filter(function (c) { return c.pool === pid; }).slice(0, otherPools.length === 1 ? 4 : 1);
+        poolItems = poolItems.concat(picks);
+      });
+      poolItems = poolItems.slice(0, 4);
 
       if (crossCounter) {
         crossCounter.textContent = draft.crossPoolIds.length + ' / ' + Draft.CROSS_POOL_LIMIT + ' Selected';
@@ -141,6 +158,7 @@
         card.className = 'sv-bw-sku-card';
         card.setAttribute('role', 'listitem');
         card.setAttribute('data-sv-role', 'COLD');
+        card.setAttribute('data-sv-crosspool-origin', item.pool);
 
         var title = document.createElement('h3');
         title.className = 'sv-bw-sku-card__title';
@@ -185,7 +203,7 @@
       if (sourceEcho) {
         if (draft.sourceScene) {
           var sc = Draft.SCENES.filter(function (s) { return s.id === draft.sourceScene; })[0];
-          sourceEcho.textContent = 'Synced from Scene: ' + (sc ? sc.title : draft.sourceScene);
+          appendNotranslate(sourceEcho, 'Synced from ', 'Scene', ': ' + (sc ? sc.title : draft.sourceScene));
           sourceEcho.hidden = false;
         } else {
           sourceEcho.hidden = true;
@@ -196,7 +214,7 @@
       if (tierFill) tierFill.style.width = pct + '%';
       tierEls.forEach(function (el) {
         var t = parseInt(el.getAttribute('data-sv-tier'), 10);
-        var reached = (t === 1 && count >= 4) || (t === 2 && count >= 5) || (t === 3 && count >= 6) || (t === 4 && count >= 6 && crossCount > 0);
+        var reached = (t === 1 && count >= 3) || (t === 2 && count >= 4) || (t === 3 && count >= 5) || (t === 4 && count >= 6);
         el.setAttribute('data-sv-reached', reached ? 'true' : 'false');
       });
     }
@@ -216,7 +234,9 @@
           if (res && res.ok) {
             a1Stats.dispatched += 1;
             setState('bundle_idempotent_locked');
-            if (feedbackEl) feedbackEl.textContent = 'Added 6-Bay Bundle Box (' + res.totalQty + ' items) to your bag.';
+            if (feedbackEl) {
+              appendNotranslate(feedbackEl, 'Added 6-Bay ', 'Bundle', ' Box (' + res.totalQty + ' items) to your bag.');
+            }
           }
         });
       });

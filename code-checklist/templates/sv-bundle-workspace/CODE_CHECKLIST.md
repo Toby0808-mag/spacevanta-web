@@ -1,7 +1,7 @@
 # Antigravity 代码清单：模板「sv-bundle-workspace」内部代码
 
 PULLED_SHA: 2cf3d5e2a6783474fb10848013fc156a179dfddc
-UPDATED_AT: 2026-12-01 13:05
+UPDATED_AT: 2026-12-01 13:36
 UPDATED_BY: ag/scene-bundle-fusion-L5v01
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
@@ -14,14 +14,15 @@ LOCK|ag/scene-bundle-fusion-L5v01|web/public/sv-bundle-workspace|2cf3d5e2a6|2026
 
 ## 2. 文件台账
 <!-- FILES -->
-FILE|web/public/sv-bundle-workspace/sv-bundle-workspace.css|4b798bdb6794|-|L5@v01|ag
-FILE|web/public/sv-bundle-workspace/sv-bundle-workspace.js|fd97df31c7e9|-|L5@v01|ag
-FILE|web/sections/sv-bundle-workspace/sv-bundle-workspace.html|c75e9e20c3e1|-|L5@v01|ag
+FILE|web/public/sv-bundle-workspace/sv-bundle-workspace.css|4b798bdb6794|a621026|L5@v01|ag
+FILE|web/public/sv-bundle-workspace/sv-bundle-workspace.js|487d785a9eea|a621026|L5@v01|ag
+FILE|web/sections/sv-bundle-workspace/sv-bundle-workspace.html|8119e96aa6f3|a621026|L5@v01|ag
 <!-- /FILES -->
 
 ## 3. 变更记录
 <!-- CHANGES -->
 CHG|2026-12-01 13:05|ag/scene-bundle-fusion-L5v01|L5@v01|A:web/public/sv-bundle-workspace/sv-bundle-workspace.css A:web/public/sv-bundle-workspace/sv-bundle-workspace.js A:web/sections/sv-bundle-workspace/sv-bundle-workspace.html
+CHG|2026-12-01 13:36|ag/scene-bundle-fusion-L5v01|L5@v01|A:web/public/sv-bundle-workspace/sv-bundle-workspace.css A:web/public/sv-bundle-workspace/sv-bundle-workspace.js A:web/sections/sv-bundle-workspace/sv-bundle-workspace.html
 <!-- /CHANGES -->
 
 ## 4. 拉取记录

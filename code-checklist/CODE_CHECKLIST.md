@@ -1,7 +1,7 @@
 # Antigravity 代码清单：全局/驱动层共用代码
 
 PULLED_SHA: 2cf3d5e2a6783474fb10848013fc156a179dfddc
-UPDATED_AT: 2026-12-01 13:05
+UPDATED_AT: 2026-12-01 13:36
 UPDATED_BY: ag/scene-bundle-fusion-L5v01
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
@@ -442,10 +442,10 @@ FILE|web/components/sv-promote-portal/sv-promote-portal.css|110926c1c373|0f7ea8e
 FILE|web/components/sv-promote-portal/sv-promote-portal.js|8cd5f631d5ca|0f7ea8e|L5@v01|ag
 FILE|web/components/sv-root-portal/sv-root-portal.css|f10dd6dcef05|8e9c7b0|L5@v01|ag
 FILE|web/components/sv-root-portal/sv-root-portal.js|8a7d748afe60|8e9c7b0|L5@v01|ag
-FILE|web/components/sv-routine-fusion/sv-ddp-passport.html|b86a98829d74|-|L5@v01|ag
-FILE|web/components/sv-routine-fusion/sv-fusion-controls.html|2878526fe76e|-|L5@v01|ag
-FILE|web/components/sv-routine-fusion/sv-fusion-tray.html|31c038daef14|-|L5@v01|ag
-FILE|web/components/sv-routine-fusion/sv-what-arrives-drawer.html|bb28d701ef62|-|L5@v01|ag
+FILE|web/components/sv-routine-fusion/sv-ddp-passport.html|b86a98829d74|a621026|L5@v01|ag
+FILE|web/components/sv-routine-fusion/sv-fusion-controls.html|2878526fe76e|a621026|L5@v01|ag
+FILE|web/components/sv-routine-fusion/sv-fusion-tray.html|31c038daef14|a621026|L5@v01|ag
+FILE|web/components/sv-routine-fusion/sv-what-arrives-drawer.html|bb28d701ef62|a621026|L5@v01|ag
 FILE|web/components/sv-seam/sv-seam.css|b6d0ecf843f0|0f7ea8e|L5@v01|ag
 FILE|web/components/theme-css-var.html|457e356c88a2|98ab58e|L5@v01|ag
 FILE|web/components/tips-card/tips-card.css|baedf5921de1|98ab58e|L5@v01|ag
@@ -545,7 +545,7 @@ FILE|web/public/sv-bundle/bundle-geometry.js|33d4e40e2b2a|0f7ea8e|L5@v01|ag
 FILE|web/public/sv-bundle/glbMount.js|c9e9f98b651f|0f7ea8e|L5@v01|ag
 FILE|web/public/sv-bundle/motherRig.js|24cb949622db|0f7ea8e|L5@v01|ag
 FILE|web/public/sv-cart/sv-cart.css|e1775fb05945|98ab58e|L5@v01|ag
-FILE|web/public/sv-cart/sv-cart.js|4e01fe239f9f|3c320f7|L5@v01|ag
+FILE|web/public/sv-cart/sv-cart.js|d8e644437c6f|a621026|L5@v01|ag
 FILE|web/public/sv-dna/dna.css|8cb6933c49a4|0f7ea8e|L5@v01|ag
 FILE|web/public/sv-dna/dna.primitives.css|ed2a19fdce7d|3baf736|L5@v01|ag
 FILE|web/public/sv-dna/dna.runtime.js|8060ff73b625|9b58719|L5@v01|ag
@@ -578,12 +578,12 @@ FILE|web/public/sv-mto-showcase/SV_CHILD_COLD_MTO_V1C_02.webp|28a35475f4f5|98ab5
 FILE|web/public/sv-mto-showcase/SV_CHILD_COLD_MTO_V1C_03.webp|7fb76e465bce|98ab58e|L5@v01|ag
 FILE|web/public/sv-mto-showcase/SV_CHILD_COLD_MTO_V1C_04.webp|2f404ba79237|98ab58e|L5@v01|ag
 FILE|web/public/sv-mto-showcase/sv-mto-showcase.css|8a250929a2fd|98ab58e|L5@v01|ag
-FILE|web/public/sv-routine-fusion/sv-ddp-passport.js|51921f7edc48|-|L5@v01|ag
-FILE|web/public/sv-routine-fusion/sv-fusion-controls.js|096497a7262e|-|L5@v01|ag
-FILE|web/public/sv-routine-fusion/sv-fusion-tray.js|239e6f61222e|-|L5@v01|ag
-FILE|web/public/sv-routine-fusion/sv-routine-draft.js|cc41e825926b|-|L5@v01|ag
-FILE|web/public/sv-routine-fusion/sv-routine-fusion.css|9e5a7623dab2|-|L5@v01|ag
-FILE|web/public/sv-routine-fusion/sv-what-arrives.js|9dfa66ebfec4|-|L5@v01|ag
+FILE|web/public/sv-routine-fusion/sv-ddp-passport.js|51921f7edc48|a621026|L5@v01|ag
+FILE|web/public/sv-routine-fusion/sv-fusion-controls.js|096497a7262e|a621026|L5@v01|ag
+FILE|web/public/sv-routine-fusion/sv-fusion-tray.js|283f67fe5255|a621026|L5@v01|ag
+FILE|web/public/sv-routine-fusion/sv-routine-draft.js|cc41e825926b|a621026|L5@v01|ag
+FILE|web/public/sv-routine-fusion/sv-routine-fusion.css|828c00184254|a621026|L5@v01|ag
+FILE|web/public/sv-routine-fusion/sv-what-arrives.js|9dfa66ebfec4|a621026|L5@v01|ag
 FILE|web/public/sv-scene-posters/choco-poster.png|f04aee0b2105|882d04b|L5@v01|ag
 FILE|web/public/sv-scene-posters/tumbler-poster.png|d76a124019e9|3baf736|L5@v01|ag
 FILE|web/public/sv-vendor/three/build/three.core.js|613e370f7663|0f7ea8e|L5@v01|ag
@@ -617,11 +617,11 @@ FILE|workers/shipping-intelligence/src/index.js|a4cd4208bfde|feaccea|L5@v01|ag
 
 ## 3. 变更记录
 <!-- CHANGES -->
-CHG|2026-11-28 22:57|ag/hero-bridge-L5v03|L5@v03|无文件变动
 CHG|2026-11-29 13:20|ag/sv-dna-global-kit-L5v01|L5@v01|M:web/components/sv-dna-body.html
 CHG|2026-11-29 21:44|ag/sv-dna-global-kit-L5v01|L5@v01|M:web/components/sv-dna-body.html A:web/components/sv-dna-head.html A:web/public/sv-dna/dna.primitives.css A:web/public/sv-dna/dna.runtime.js A:web/public/sv-dna/dna.tokens.css
 CHG|2026-11-29 22:24|ag/home-catalog-shelf-L5v01|L5@v01|A:web/components/sv-cart/sv-cart-quick-select.html A:web/public/sv-cart/sv-cart.js
 CHG|2026-12-01 13:05|ag/scene-bundle-fusion-L5v01|L5@v01|A:web/components/sv-routine-fusion/sv-ddp-passport.html A:web/components/sv-routine-fusion/sv-fusion-controls.html A:web/components/sv-routine-fusion/sv-fusion-tray.html A:web/components/sv-routine-fusion/sv-what-arrives-drawer.html M:web/public/sv-cart/sv-cart.js A:web/public/sv-routine-fusion/sv-ddp-passport.js A:web/public/sv-routine-fusion/sv-fusion-controls.js A:web/public/sv-routine-fusion/sv-fusion-tray.js A:web/public/sv-routine-fusion/sv-routine-draft.js A:web/public/sv-routine-fusion/sv-routine-fusion.css A:web/public/sv-routine-fusion/sv-what-arrives.js
+CHG|2026-12-01 13:36|ag/scene-bundle-fusion-L5v01|L5@v01|A:web/components/sv-routine-fusion/sv-ddp-passport.html A:web/components/sv-routine-fusion/sv-fusion-controls.html A:web/components/sv-routine-fusion/sv-fusion-tray.html A:web/components/sv-routine-fusion/sv-what-arrives-drawer.html M:web/public/sv-cart/sv-cart.js A:web/public/sv-routine-fusion/sv-ddp-passport.js A:web/public/sv-routine-fusion/sv-fusion-controls.js A:web/public/sv-routine-fusion/sv-fusion-tray.js A:web/public/sv-routine-fusion/sv-routine-draft.js A:web/public/sv-routine-fusion/sv-routine-fusion.css A:web/public/sv-routine-fusion/sv-what-arrives.js
 <!-- /CHANGES -->
 
 ## 4. 拉取记录
@@ -638,9 +638,9 @@ PULL|ag/scene-bundle-fusion-L5v01|2cf3d5e2a6|2026-12-01 13:05|重叠1个文件
 
 ## 6. 已保留的源实现（SRC|批次|分支|路径|修改前基线SHA|KEPT/HOLD；仅全局/驱动层）
 <!-- SOURCES -->
-SRC|20261129-132006_ag-sv-dna-global-kit-L5v01|ag/sv-dna-global-kit-L5v01|web/components/sv-dna-body.html|feaccea420|KEPT
 SRC|20261129-214446_ag-sv-dna-global-kit-L5v01|ag/sv-dna-global-kit-L5v01|web/components/sv-dna-body.html|feaccea420|KEPT
 SRC|20261201-130534_ag-scene-bundle-fusion-L5v01|ag/scene-bundle-fusion-L5v01|web/public/sv-cart/sv-cart.js|2cf3d5e2a6|KEPT
+SRC|20261201-133621_ag-scene-bundle-fusion-L5v01|ag/scene-bundle-fusion-L5v01|web/public/sv-cart/sv-cart.js|2cf3d5e2a6|KEPT
 <!-- /SOURCES -->
 
 ## 7. 异常与人工备注
