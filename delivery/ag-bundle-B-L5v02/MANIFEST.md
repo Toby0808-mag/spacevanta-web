@@ -1,5 +1,5 @@
 BRANCH: ag/bundle-B-L5v02
-BASE_SHA: 46dcf10e01
+BASE_SHA: 577a506dcf
 REDELIVERY: no
 GEMINI_DRIVE_UPLOAD: TIMEOUT_FILES
 
@@ -66,14 +66,6 @@ M|links/LINKS.md
 M|web/components/sv-dna-body.html
 M|web/components/sv-routine-fusion/sv-fusion-controls.html
 M|web/components/sv-routine-fusion/sv-fusion-tray.html
-M|web/i18n/en.schema.json
-M|web/i18n/id.schema.json
-M|web/i18n/ja.schema.json
-M|web/i18n/ms.schema.json
-M|web/i18n/th.schema.json
-M|web/i18n/vi.schema.json
-M|web/i18n/zh-hans-cn.schema.json
-M|web/i18n/zh-hant-tw.schema.json
 M|web/public/sv-bundle-workspace/sv-bundle-workspace.css
 M|web/public/sv-bundle-workspace/sv-bundle-workspace.js
 M|web/public/sv-driver/SVDriver.js
@@ -88,5 +80,3 @@ M|web/public/sv-routine-fusion/sv-what-arrives.js
 M|web/public/sv-scene-routine/sv-scene-routine.js
 M|web/sections/sv-bundle-workspace/sv-bundle-workspace.html
 M|web/sections/sv-scene-routine/sv-scene-routine.html
-M|web/theme.config.json
-M|web/theme.schema.json
