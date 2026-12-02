@@ -397,6 +397,92 @@
         setState('season_e2_active');
       }
     });
+
+    /* B-gen L5@v02: Per-SKU QA gating, Pool 5 tag fallback, OV-1A drawer & 3-state mock sandbox */
+    var certBtn = root.querySelector('[data-sv-qa-cert-pill]');
+    var overBtn = root.querySelector('[data-sv-qa-oversticker-pill]');
+    var engraveBox = root.querySelector('[data-sv-pdp-engrave]');
+    var drawer = root.querySelector('[data-sv-pdp-ov1a]');
+    var drawerBody = root.querySelector('[data-sv-ov1a-body]');
+    var drawerTitle = root.querySelector('[data-sv-ov1a-title]');
+    var returnFocusEl = null;
+
+    if (engraveBox) {
+      var modeAttr = (engraveBox.getAttribute('data-sv-fulfillment-mode') || '').toLowerCase();
+      var tagsAttr = (engraveBox.getAttribute('data-sv-product-tags') || '').toLowerCase();
+      if (modeAttr === 'mto_express' || tagsAttr.indexOf('sv_pool:pool-5') >= 0) {
+        engraveBox.hidden = false;
+      }
+    }
+
+    function openOv1a(title, text, trigger) {
+      if (!drawer) return;
+      returnFocusEl = trigger || document.activeElement;
+      if (drawerTitle) drawerTitle.textContent = title;
+      if (drawerBody) drawerBody.textContent = text;
+      drawer.hidden = false;
+      var closeBtn = drawer.querySelector('[data-sv-ov1a-close]');
+      if (closeBtn && closeBtn.focus) closeBtn.focus();
+    }
+
+    function closeOv1a() {
+      if (!drawer || drawer.hidden) return;
+      drawer.hidden = true;
+      if (returnFocusEl && returnFocusEl.focus) returnFocusEl.focus();
+      returnFocusEl = null;
+    }
+
+    if (certBtn) {
+      certBtn.addEventListener('click', function () {
+        var cid = certBtn.getAttribute('data-sv-cert-id') || 'Verified';
+        var sum = certBtn.getAttribute('data-sv-cert-summary') || 'Per-SKU ISO 17025 / CNAS batch certificate.';
+        openOv1a('Verified Lab Report · ' + cid, sum, certBtn);
+      });
+    }
+    if (overBtn) {
+      overBtn.addEventListener('click', function () {
+        var note = overBtn.getAttribute('data-sv-oversticker-note') || 'Origin workshop inner pouch + Dongguan hub destination compliance over-label.';
+        openOv1a('Original Pack + Compliance Over-Sticker', note, overBtn);
+      });
+    }
+    if (drawer) {
+      var closeBtn = drawer.querySelector('[data-sv-ov1a-close]');
+      if (closeBtn) closeBtn.addEventListener('click', closeOv1a);
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && !drawer.hidden) closeOv1a();
+      });
+    }
+
+    var MOCKS = {
+      'P3-01': { title: 'Clean Sesame Seaweed Thins (P3-01)', mode: 'regular', air: false, certId: 'CNAS-2026-P301', overNote: 'Origin pouch + FDA English / CA EN-FR over-label.', engrave: false },
+      'P5-05': { title: '48h Laser Monogram Tea Caddy (P5-05)', mode: 'mto_express', air: true, certId: 'PONY-2026-P505', overNote: '', engrave: true },
+      'P4-06': { title: 'Compact Bamboo Filter Stand (P4-06)', mode: 'regular', air: false, certId: '', overNote: '', engrave: false }
+    };
+    var mockBtns = root.querySelectorAll('[data-sv-pdp-mock]');
+    for (var m = 0; m < mockBtns.length; m++) {
+      mockBtns[m].addEventListener('click', function (ev) {
+        var key = ev.currentTarget.getAttribute('data-sv-pdp-mock');
+        var spec = MOCKS[key];
+        if (!spec) return;
+        var h1 = root.querySelector('[data-sv-slot="product_title"]');
+        if (h1) h1.textContent = spec.title;
+        if (certBtn) {
+          certBtn.hidden = !spec.certId;
+          certBtn.setAttribute('data-sv-cert-id', spec.certId);
+          certBtn.textContent = '✓ Verified Report · ' + spec.certId + ' ▸';
+        }
+        if (overBtn) {
+          overBtn.hidden = !spec.overNote;
+          overBtn.setAttribute('data-sv-oversticker-note', spec.overNote);
+        }
+        if (engraveBox) engraveBox.hidden = !spec.engrave;
+        var tcSlot = root.querySelector('.sv-pdp-tagcard-slot');
+        if (tcSlot && global.SVDNA && typeof global.SVDNA.renderTagCard === 'function') {
+          tcSlot.textContent = '';
+          tcSlot.appendChild(global.SVDNA.renderTagCard({ mode: spec.mode, airEligible: spec.air, size: 'detail' }));
+        }
+      });
+    }
   }
 
   function bootAll() {

@@ -85,13 +85,14 @@
       </div>
 
       <div class="sv-pdp-buybox">
+        <div class="sv-pdp-tagcard-slot">
+          {{#component "sv-driver/sv-tagcard" mode=product.metafields.sv_fulfillment.mode tags=product.tags air_eligible=product.metafields.sv_fulfillment.air_eligible size="detail" /}}
+        </div>
+
         <div class="sv-pdp-eyebrow-row">
-          {{#if product.vendor}}
-            <p class="sv-pdp-maker" data-sv-slot="product_vendor">{{ product.vendor }}</p>
-          {{/if}}
-          <span class="sv-pdp-c3-chip">
-            Selected by&nbsp;<span translate="no" class="notranslate">Space Vanta</span>&nbsp;· {{#if current_variant.available}}Ready to Ship{{#else /}}Out of Stock{{/if}}
-          </span>
+          <p class="sv-pdp-maker" data-sv-slot="product_vendor">
+            Maker: {{ product.vendor | default("Partner Workshop") }} · Selected by <span translate="no" class="notranslate">Space Vanta</span>
+          </p>
         </div>
 
         <h1 class="sv-pdp-title" data-sv-slot="product_title">{{ product.title }}</h1>
@@ -99,6 +100,50 @@
         <p class="sv-pdp-price" data-sv-pdp-price {{#if !(pdp_price)}}hidden{{/if}}>
           {{#if pdp_price}}{{ pdp_price | money() }}{{/if}}
         </p>
+
+        <div class="sv-pdp-qa-pills" data-sv-qa-pills>
+          <button
+            type="button"
+            class="sv-pdp-qa-pill sv-pdp-qa-pill--cert"
+            data-sv-qa-cert-pill
+            data-sv-cert-id="{{ product.metafields.sv_qa.cert_id }}"
+            data-sv-cert-summary="{{ product.metafields.sv_qa.cert_summary }}"
+            data-sv-cert-pdf="{{ product.metafields.sv_qa.cert_pdf_url }}"
+            {{#if !(product.metafields.sv_qa.cert_id) && !(product.metafields.sv_qa.cert_pdf_url)}}hidden{{/if}}
+          >✓ Verified Report · {{ product.metafields.sv_qa.cert_id }} ▸</button>
+
+          <button
+            type="button"
+            class="sv-pdp-qa-pill"
+            data-sv-qa-oversticker-pill
+            data-sv-oversticker-img="{{ product.metafields.sv_qa.oversticker_img }}"
+            data-sv-oversticker-note="{{ product.metafields.sv_qa.oversticker_note }}"
+            {{#if !(product.metafields.sv_qa.oversticker_img) && !(product.metafields.sv_qa.oversticker_note)}}hidden{{/if}}
+          >View Original Pack + EN Over-Sticker ▸</button>
+        </div>
+
+        <div
+          class="sv-pdp-engrave"
+          data-sv-pdp-engrave
+          data-sv-fulfillment-mode="{{ product.metafields.sv_fulfillment.mode }}"
+          data-sv-product-tags="{{ product.tags | join(',') }}"
+          {{#if product.metafields.sv_fulfillment.mode != 'mto_express'}}hidden{{/if}}
+        >
+          <label class="sv-pdp-engrave__field">
+            <span class="sv-pdp-label">Laser Engraving (Optional · Max 16 chars)</span>
+            <input
+              type="text"
+              class="sv-pdp-engrave__input"
+              data-sv-pdp-engrave-input
+              maxlength="16"
+              autocomplete="off"
+              placeholder="e.g. A. CHEN"
+            />
+          </label>
+          <p class="sv-pdp-engrave__hint">
+            +48h Dongguan Studio Laser Engraving · Consolidated in One <span translate="no" class="notranslate">DDP</span> Parcel
+          </p>
+        </div>
 
         <div class="sv-pdp-ts3" data-sv-ts3>
           <div class="sv-pdp-ts3__line1" data-sv-ts3-line1 hidden>
@@ -108,7 +153,7 @@
           </div>
           <div class="sv-pdp-ts3__line2">
             <span data-sv-slot="currency_settle">
-              {{ section.settings.currency_settle_note | default("Displayed in local currency · Single Stripe gateway settles automatically in HKD") }}
+              ✓ Refund-First Resolution: Verified quality or transit damage is refunded directly — no costly international return shipping required.
             </span>
           </div>
         </div>
@@ -266,9 +311,48 @@
         </section>
       {{/if}}
     {{/if}}
+    <div class="sv-pdp-bundle-upsell">
+      <span>Save 5%–10% in a Consolidated Routine Box</span>
+      <a class="sv-link" href="/pages/bundles">Build Your 6-Bay <span translate="no" class="notranslate">Bundle</span> →</a>
+    </div>
+
+    {{#if !(product.id)}}
+      <div class="sv-pdp-mock-bar" data-sv-pdp-mock-bar>
+        <span class="sv-pdp-c3-chip">Preview Sandbox (Empty Handle)</span>
+        <button type="button" class="sv-act sv-act--a4" data-sv-pdp-mock="P3-01">P3-01 (Cert + Over-Sticker)</button>
+        <button type="button" class="sv-act sv-act--a4" data-sv-pdp-mock="P5-05">P5-05 (Cert + 48h Laser)</button>
+        <button type="button" class="sv-act sv-act--a4" data-sv-pdp-mock="P4-06">P4-06 (No Cert · Hidden)</button>
+      </div>
+    {{/if}}
+  </div>
+
+  <div
+    class="sv-pdp-ov1a"
+    id="sv-pdp-ov1a-drawer"
+    data-sv-pdp-ov1a
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="sv-pdp-ov1a-title"
+    hidden
+  >
+    <div class="sv-pdp-ov1a__head">
+      <h2 id="sv-pdp-ov1a-title" class="sv-pdp-section-h2" data-sv-ov1a-title>SKU Compliance &amp; Lab Verification</h2>
+      <button type="button" class="sv-act sv-act--a5" data-sv-ov1a-close aria-label="Close verification drawer">×</button>
+    </div>
+    <div class="sv-pdp-ov1a__body" data-sv-ov1a-body></div>
   </div>
 </section>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://spacevanta.com/" },
+    { "@type": "ListItem", "position": 2, "name": "{{ product.title | default('Product') }}" }
+  ]
+}
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -280,10 +364,10 @@
   },
   "offers": {
     "@type": "Offer",
-    "priceCurrency": "HKD",
+    "priceCurrency": "USD",
     "seller": {
       "@type": "Organization",
-      "name": "Space Vanta"
+      "name": "Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd."
     }
   }
 }
@@ -294,7 +378,7 @@
 
 {{#schema}}
 {
-  "name": "SpaceVanta Global PDP",
+  "name": "SpaceVanta Global PDP (L5@v02)",
   "icon": "productHighlightWithCover",
   "tag": "div",
   "class": "sv-global-pdp-section",
@@ -315,7 +399,7 @@
       "type": "text",
       "id": "currency_settle_note",
       "label": "Settlement Note",
-      "default": "Displayed in local currency · Single Stripe gateway settles automatically in HKD"
+      "default": "Displayed in local market currency · Single Stripe gateway settles automatically in HKD"
     },
     {
       "type": "collection",
@@ -325,7 +409,7 @@
   ],
   "presets": [
     {
-      "name": "SpaceVanta Global PDP",
+      "name": "SpaceVanta Global PDP (L5@v02)",
       "category": "Product"
     }
   ]
