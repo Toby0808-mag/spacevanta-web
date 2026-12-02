@@ -32,6 +32,7 @@ REVIEW|2026-11-29 13:14|ag/sv-dna-global-kit-L5v01|fallback,global-kit,portal,sl
 REVIEW|2026-11-30 14:53|ag/home-catalog-shelf-L5v01-v02|-|0
 REVIEW|2026-12-01 13:03|ag/bundle-B-L5v01|bundle-b,glb,manifold,r3f,shopline-sline,threejs|0
 REVIEW|2026-12-02 09:01|ag/bundle-B-L5v02-requests|bundle,l5v02,requests,sfx3|0
+REVIEW|2026-12-02 09:40|ag/mto-A-L5v02-requests|cfops,l5v02,mto,request,sfx3|0
 <!-- /REVIEWS -->
 
 ## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
@@ -59,6 +60,7 @@ TRY|T0020|2026-12-01 22:15|ag/global-resources-v01|PASS|bundle-b,scene-bundle-fu
 TRY|T0021|2026-12-01 22:45|ag/global-resources-v01|PASS|bundle-b,mto,interaction,3d-drag,notify,pre-publish|Rebuild Bundle 3D direct pull-out/swap/drag-in + 0ms sync bay diff + live Worker links + jitter-free static hitboxes, switch MTO center block click to Short Info Intro, and merge new templates to main under NOTIFY|Added static bayHitMeshes, lid-only toggle, 12px straight-line tap guard, 0 tilt hover, per-bay generation sync diff, floating 3D pull-out ghost pill, live /bundle/pool Worker hydration in SVRoutineDraft, and MTO Center Short Info Intro panel|Replaced sequential async 6-bay rebuild and shell-hijacked raycasts with synchronous bay diffing, static hitboxes, and direct 3D pull-out gestures
 TRY|T0022|2026-12-01 23:05|ag/global-resources-v01|PASS|theme-v1,foundation,swr-cache,draft-bus,live-routes,zero-eager-3d|Complete Theme V1 P0+P1 foundation: unified cross-page 6-bay draft bus, 55 global-header #tbd live routes + market prefix + SVCart drawer/badge sync, SV.api in-flight dedupe + sessionStorage SWR cache, and SV.models.stats() 0KB eager 3D telemetry|Playwright E2E PASS (0 console/page errors): 0 #tbd & 0 data-sv-deferred in global-header.html, 4 concurrent API calls -> 1 network fetch + 3 dedupeHits, cross-page navigation -> 0 fetches + swrFreshHits>=2, market switch /pages/bundles -> /en-ca/pages/bundles, SVCart badge=5 + drawer shortcut, 5-bay draft preserved Home -> /pages/bundles, models.stats() glbStageLoaded=false active3DCanvases=0|Eliminated split homepage/routine-page draft storage, unfroze all 55 header navigation routes, and added cross-page SWR caching on top of sv-core.js without touching backend Workers
 TRY|T0023|2026-12-02 09:01|ag/bundle-B-L5v02-requests|PASS|bundle,l5v02,requests,sfx3|对齐 v3.9 协议（03 v2.0 / 15 v5.0 / 17 v1.0）并提交序列 B L5@v02 五份施工申请（PROJECT/V1/P1/P2/CFOPS）|V1/P1/P2 申请补齐 KIND 与 TIER_SCOPE 必填字段；PROJECT 可视化估算 HTML 落 delivery/ 并双端同步 Drive；过全量门禁|-
+TRY|T0024|2026-12-02 09:40|ag/mto-A-L5v02-requests|PASS|cfops,l5v02,mto,request,sfx3|对齐 L5_mto_A_v02_手册.md 与全套 v3.0-v3.9 协议并提交施工申请|完成全局资源预扫、R2 实测（发现 assets/mto 当前 cf-cache-status 为 DYNAMIC 且 SV_MOTHER_MTO_v01 404），按 v3.9 KIND/TIER_SCOPE 拆解提交 PROJECT/V1/P1/P2(M-E+F)/CFOPS 共 6 份申请与配额可视化估算并双端同步 Drive|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）
@@ -73,4 +75,5 @@ SUCC|T0020|2026-12-01 22:15|bundle-b,scene-bundle-fusion,shopline-sline,softfx,t
 SUCC|T0021|2026-12-01 22:45|bundle-b,mto,interaction,3d-drag,notify,pre-publish|Pack spacevanta-treat5-live-v18-notify.zip to Drive and merge newly opened templates + rebuilt Bundle/MTO interactions into main under NOTIFY (V1 runner & template upgrades pending)
 SUCC|T0022|2026-12-01 23:05|theme-v1,foundation,swr-cache,draft-bus,live-routes,zero-eager-3d|Pack spacevanta-theme-v1-1-1.zip to Drive and push ag/global-resources-v01 as Theme V1 P0+P1 foundation for upcoming V1 template iterations
 SUCC|T0023|2026-12-02 09:01|bundle,l5v02,requests,sfx3|待 Gemini 复核 V1/P1/P2 并由用户在 gov/ 分支落 .approval.md 后启动 L5@v02 模块 0-5 施工
+SUCC|T0024|2026-12-02 09:40|cfops,l5v02,mto,request,sfx3|待 Gemini 复核 V1/P1/P2（.review.md）且用户在 gov/ 落 .approval.md 并下达批准施工口令后启动 L5@v02 六大模块施工
 <!-- /SUCCESS -->
