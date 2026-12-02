@@ -1,9 +1,9 @@
 {
-  "_说明": "序列 B L5@v01 唯一实体母模型 Child_Tray_B.glb（单层净空 6 格 80x86x28.5mm，0 烘焙假块，12 槽共享 PBR，45° 水密斜接）",
+  "_说明": "序列 B L5@v02 Child_Tray_B (LOD0 · V1 折纸微雕 + 五阶拉丝 0.38->0.24 + 暖纸 0.88/01-06 压印 + SVFX_seam_seal 挂点)",
   "protocol": "docs/protocols/12_模型资产与全局驱动层协议_v1.0.md §1",
   "models_base": "https://assets.spacevanta.com/",
   "series": "B",
-  "l5": "L5@v01",
+  "l5": "L5@v02",
   "models": [
     {
       "file": "Child_Tray_B.glb",
@@ -11,11 +11,16 @@
       "r_tier": "r2",
       "store": "R2",
       "key": "sv-model/assets/bundle/B/lod0/Child_Tray_B.glb",
-      "legacy_key": "m/bundle/child/lod0/Child_Tray.glb",
-      "sha256": "d02e0cd49372460c4469d3ebf1b61bf22b89d2492d049c55e7743178784e8b00",
-      "bytes": 106216,
-      "triangles": 1100,
+      "sha256": "502be34c54f68e50587c750d1edacc59a6d98d2f3ee36aa3b41fab07d7770aec",
+      "bytes": 146936,
+      "triangles": 1856,
       "materials": 12,
+      "bakedDummyMeshes": 0,
+      "sfxAnchors": [
+        "SVFX_seam_seal",
+        "HS_SV_CREST",
+        "HS_BAY_GRID"
+      ],
       "in_repo": true,
       "status": "IN_MAIN_REGISTERED"
     }

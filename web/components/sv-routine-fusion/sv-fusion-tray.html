@@ -2,11 +2,11 @@
   class="sv-rf-tray"
   data-sv-fusion-tray
   data-sv-module="sv_routine_fusion_v01"
-  data-sv-l5="L5@v01"
+  data-sv-l5="L5@v02"
   data-sv-variant-policy="NO_VARIANT"
   data-sv-state="fusion_idle"
   data-sv-view="{{ view_mode | default("three_quarter") }}"
-  data-sv-lid="closed"
+  data-sv-lid="open"
 >
   <div class="sv-rf-mini-strip" data-sv-mini-strip aria-label="6-Bay Mini Strip">
     <div class="sv-rf-mini-strip__bays" data-sv-mini-bays role="list">
@@ -22,22 +22,24 @@
       class="sv-act sv-rf-mini-strip__inspect"
       data-sv-inspect-3d
       aria-haspopup="dialog"
-    >Inspect 3D Box</button>
+    >Inspect 3D</button>
   </div>
 
   <div class="sv-rf-stage-wrap" data-sv-stage-wrap>
     <div class="sv-rf-stage-head">
       <div class="sv-rf-stage-meta">
-        <span class="sv-rf-c3-chip" data-sv-stage-badge>6-Bay Precision Tray · L3r2-B</span>
+        <span class="sv-rf-c3-chip" data-sv-stage-badge>6-Bay Precision Tray · L5@v02</span>
         <span class="sv-rf-c3-chip" data-sv-hot-badge>Cold 2D</span>
+        <span class="sv-rf-c3-chip sv-rf-bay6-cue" data-sv-bay6-cue>Select 4+ Bays for Privilege Bonus</span>
+        <span class="sv-rf-c3-chip sv-rf-laser-cue" data-sv-laser-cue hidden>48h Laser Anchor · Ship Together</span>
       </div>
       <div class="sv-rf-stage-actions">
         <button
           type="button"
           class="sv-act sv-rf-btn-ghost"
           data-sv-lid-toggle
-          aria-pressed="false"
-        >Open Lid 72°</button>
+          aria-pressed="true"
+        >Close Lid 0°</button>
       </div>
     </div>
 
@@ -48,8 +50,15 @@
       data-sv-3d-host="sv-model-l3r2b-host"
       aria-label="6-Bay Bundle Box Stage"
     >
+      <div class="sv-rf-atelier-glow" aria-hidden="true"></div>
+      <div class="sv-rf-atelier-ticks" data-sv-atelier-ticks aria-hidden="true">
+        <span class="sv-rf-atelier-ticks__spec">80.0 × 86.0 × 28.5 mm · BAY CLEARANCE</span>
+        <span class="sv-rf-atelier-ticks__spec">4000K WARM STUDIO · SERIES B</span>
+      </div>
+
       <div class="sv-rf-stage__preview" data-sv-bundle-preview data-sv-yield-hotspot="true" aria-label="SpaceVanta Series B 6-Bay Tray Preview"></div>
       <canvas class="sv-rf-stage__canvas" data-sv-3d-stage data-sv-bundle-canvas hidden></canvas>
+
       <div class="sv-rf-stage__cold" data-sv-cold-plane>
         <div class="sv-rf-bay-grid" data-sv-bay-grid role="list" aria-label="Six precision bays">
           <div class="sv-rf-bay" data-sv-bay-index="0" data-sv-bay-id="bay_1" role="listitem" tabindex="0">
@@ -92,9 +101,9 @@
               <button type="button" class="sv-act sv-rf-bay__btn" data-sv-bay-remove="4">Remove</button>
             </div>
           </div>
-          <div class="sv-rf-bay" data-sv-bay-index="5" data-sv-bay-id="bay_6" role="listitem" tabindex="0">
-            <span class="sv-rf-bay__num">06</span>
-            <span class="sv-rf-bay__name" data-sv-bay-name>Open Bay</span>
+          <div class="sv-rf-bay sv-rf-bay--bonus" data-sv-bay-index="5" data-sv-bay-id="bay_6" role="listitem" tabindex="0">
+            <span class="sv-rf-bay__num">06 · BONUS / 10%</span>
+            <span class="sv-rf-bay__name" data-sv-bay-name>Privilege Bonus Slot</span>
             <div class="sv-rf-bay__actions">
               <button type="button" class="sv-act sv-rf-bay__btn" data-sv-bay-swap="5">Swap</button>
               <button type="button" class="sv-act sv-rf-bay__btn" data-sv-bay-remove="5">Remove</button>
@@ -110,12 +119,12 @@
       role="region"
       aria-label="Remove item zone"
     >
-      <span class="sv-rf-dropzone__label">Don't want it — drag a bay item here or tap Remove</span>
+      <span class="sv-rf-dropzone__label">Tap any bay to focus · Tap any specimen to snap in · Drag here or tap Remove to clear</span>
     </div>
 
     <div class="sv-rf-nudge-slot" data-sv-boundary-nudge-slot aria-live="polite">
       <p class="sv-rf-nudge" data-sv-boundary-nudge hidden>
-        Keep at least 4 bays filled to unlock <span translate="no" class="notranslate">Bundle</span> tier calibration and Privilege Bonus Tasting.
+        Keep at least 4 bays filled to unlock <span translate="no" class="notranslate">Bundle</span> tier calibration and <span translate="no" class="notranslate">Privilege</span> Bonus Tasting.
       </p>
     </div>
 
@@ -127,6 +136,7 @@
     >
       <span class="sv-rf-focus-bar__tag">G-0 Read-Only</span>
       <span class="sv-rf-focus-bar__text" data-sv-focus-bay-text>Select any bay to inspect workshop origin and CNAS / PONY batch code.</span>
+      <button type="button" class="sv-act sv-rf-focus-bar__wa" data-sv-focus-wa-btn hidden>What Arrives</button>
     </div>
   </div>
 </div>

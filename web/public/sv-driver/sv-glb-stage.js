@@ -57,15 +57,35 @@ function getDracoLoader() {
 }
 
 const texturePending = new Map();
+const subGlbTemplateCache = new Map();
+const subGlbPending = new Map();
+const nameplateTextureCache = new Map();
+const AUTO_FORMS = ['pouch', 'stick_box', 'tin_jar', 'craft_box', 'flat_case'];
 
-function loadProductTexture(url) {
+function normalizeFormFactor(ff) {
+  const key = String(ff || 'craft_box').trim().toLowerCase().replace(/-/g, '_');
+  if (key === 'cup') return 'tin_jar';
+  return AUTO_FORMS.indexOf(key) >= 0 ? key : 'craft_box';
+}
+
+function loadProductTexture(url, timeoutMs) {
   if (!url) return Promise.resolve(null);
   if (textureCache.has(url)) return Promise.resolve(textureCache.get(url));
   if (texturePending.has(url)) return texturePending.get(url);
   const p = new Promise((resolve) => {
+    let settled = false;
     const img = new Image();
     img.crossOrigin = 'anonymous';
+    const timer = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      texturePending.delete(url);
+      resolve(null);
+    }, timeoutMs || 3000);
     img.onload = () => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
       const tex = new THREE.Texture(img);
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.needsUpdate = true;
@@ -74,6 +94,9 @@ function loadProductTexture(url) {
       resolve(tex);
     };
     img.onerror = () => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
       texturePending.delete(url);
       resolve(null);
     };
@@ -83,11 +106,129 @@ function loadProductTexture(url) {
   return p;
 }
 
+function buildWarmPaperNameplateTexture(item) {
+  const sku = String((item && (item.skuId || item.sku || item.id)) || 'SV').toUpperCase();
+  const title = String((item && item.title) || sku);
+  const cacheKey = sku + '|' + title;
+  if (nameplateTextureCache.has(cacheKey)) return nameplateTextureCache.get(cacheKey);
+  if (typeof document === 'undefined') return null;
+  const cvs = document.createElement('canvas');
+  cvs.width = 256;
+  cvs.height = 256;
+  const ctx = cvs.getContext('2d');
+  if (!ctx) return null;
+  // 4000-4200K uncoated warm cotton paper (#FBF7F0) — zero blue bleed, zero black block
+  ctx.fillStyle = 'rgb(251, 247, 240)';
+  ctx.fillRect(0, 0, 256, 256);
+  // Subtle debossed archival border
+  ctx.strokeStyle = 'rgba(74, 70, 66, 0.28)';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(14, 14, 228, 228);
+  ctx.strokeStyle = 'rgba(74, 70, 66, 0.14)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(22, 22, 212, 212);
+  // Monogram initials + SKU code
+  const initials = title
+    .replace(/[^A-Za-z0-9\s]/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0].toUpperCase())
+    .join('') || sku.slice(0, 2);
+  ctx.fillStyle = 'rgb(37, 35, 33)';
+  ctx.textAlign = 'center';
+  ctx.font = '600 54px Georgia, serif';
+  ctx.fillText(initials, 128, 118);
+  ctx.font = '600 18px system-ui, sans-serif';
+  ctx.fillStyle = 'rgb(92, 86, 78)';
+  ctx.fillText(sku.slice(0, 14), 128, 162);
+  ctx.font = '500 14px system-ui, sans-serif';
+  ctx.fillStyle = 'rgb(118, 110, 100)';
+  ctx.fillText(title.slice(0, 22), 128, 198);
+
+  const tex = new THREE.CanvasTexture(cvs);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  nameplateTextureCache.set(cacheKey, tex);
+  return tex;
+}
+
+function loadSubGlbTemplate(loader, url, timeoutMs) {
+  if (!url) return Promise.resolve(null);
+  if (subGlbTemplateCache.has(url)) return Promise.resolve(subGlbTemplateCache.get(url));
+  if (subGlbPending.has(url)) return subGlbPending.get(url);
+  const p = fetchGlbArrayBuffer(url, timeoutMs || 3000)
+    .then((buf) => new Promise((resolve, reject) => {
+      loader.parse(buf, url.replace(/[^/]+$/, ''), resolve, reject);
+    }))
+    .then((gltf) => {
+      const root = gltf.scene || (gltf.scenes && gltf.scenes[0]) || null;
+      if (root) subGlbTemplateCache.set(url, root);
+      subGlbPending.delete(url);
+      return root;
+    })
+    .catch(() => {
+      subGlbPending.delete(url);
+      return null;
+    });
+  subGlbPending.set(url, p);
+  return p;
+}
+
+function cloneAndFitSubGlb(templateRoot, dims) {
+  const wrapper = new THREE.Group();
+  wrapper.name = 'sv_mproto_slot_instance';
+  const clone = templateRoot.clone(true);
+  clone.traverse((n) => {
+    if (n.isMesh && n.material) {
+      n.material = Array.isArray(n.material)
+        ? n.material.map((m) => (m && typeof m.clone === 'function' ? m.clone() : m))
+        : (typeof n.material.clone === 'function' ? n.material.clone() : n.material);
+    }
+  });
+  const box = new THREE.Box3().setFromObject(clone);
+  const size = box.getSize(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
+  const maxW = Math.min(0.074, (dims && dims.w) ? dims.w * 1.06 : 0.072);
+  const maxD = Math.min(0.080, (dims && dims.d) ? dims.d * 1.06 : 0.078);
+  const maxH = 0.0255;
+  const sx = size.x > 0.0001 ? maxW / size.x : 1;
+  const sz = size.z > 0.0001 ? maxD / size.z : 1;
+  const sy = size.y > 0.0001 ? maxH / size.y : 1;
+  const scale = Math.min(1.0, sx, sz, sy);
+  clone.scale.setScalar(scale);
+  // Ground strictly at local y === 0.0000m (zero floor penetration)
+  clone.position.set(-center.x * scale, -box.min.y * scale, -center.z * scale);
+  wrapper.add(clone);
+  return wrapper;
+}
+
+function bindAutoLabelTexture(rootObj, tex) {
+  let bound = false;
+  if (!rootObj) return false;
+  rootObj.traverse((ch) => {
+    if (!ch.isMesh || !ch.material) return;
+    const mats = Array.isArray(ch.material) ? ch.material : [ch.material];
+    mats.forEach((m) => {
+      if (!m) return;
+      if (String(m.name || '') === 'MAT_AUTO_LABEL') {
+        m.map = tex || null;
+        m.color.setHex(0xffffff);
+        m.roughness = 0.85;
+        m.metalness = 0.0;
+        m.needsUpdate = true;
+        bound = true;
+      }
+    });
+  });
+  return bound;
+}
+
 function preloadTextureUrls(urls) {
   if (!Array.isArray(urls)) return;
   urls.forEach((u) => {
     if (u && !textureCache.has(u) && !texturePending.has(u)) {
-      loadProductTexture(u);
+      loadProductTexture(u, 3000);
     }
   });
 }
@@ -99,7 +240,7 @@ function createLiveProductCardMesh(tex, accentHex, dims) {
   const h = (dims && dims.h) || 0.014;
   const d = (dims && dims.d) || 0.066;
 
-  // Single-layer warm paper packaged box body (sized to fit inside bay with zero clipping)
+  // Used for MTO satellite live cards; Bundle slots exclusively use Hero 3D / Auto Base .glb!
   const bodyGeo = new THREE.BoxGeometry(w, h, d);
   const bodyMat = new THREE.MeshStandardMaterial({
     color: 0xfbf7f0,
@@ -110,7 +251,6 @@ function createLiveProductCardMesh(tex, accentHex, dims) {
   body.position.y = h * 0.5;
   group.add(body);
 
-  // Subtle brushed metal framing rim flush with top edge
   const rimH = Math.max(0.002, h * 0.16);
   const rimGeo = new THREE.BoxGeometry(w + 0.0025, rimH, d + 0.0025);
   const rimMat = new THREE.MeshStandardMaterial({
@@ -123,7 +263,6 @@ function createLiveProductCardMesh(tex, accentHex, dims) {
   rim.userData.isAccentRim = true;
   group.add(rim);
 
-  // Top face real Worker product image plate
   const topGeo = new THREE.PlaneGeometry(w * 0.92, d * 0.92);
   const topMat = new THREE.MeshBasicMaterial({
     color: 0xffffff,
@@ -217,6 +356,9 @@ function buildProceduralMtoBlocksRig() {
 
 function isReducedMotion() {
   try {
+    if (typeof document !== 'undefined' && document.documentElement && document.documentElement.getAttribute('data-sv-motion') === 'off') {
+      return true;
+    }
     const qs = new URLSearchParams(window.location.search || '');
     if (qs.get('sv_motion') === 'off') return true;
     return typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -269,10 +411,27 @@ async function fetchGlbArrayBuffer(url, timeoutMs) {
   }
 }
 
-async function loadNormalizedModel(loader, url, targetDim, timeoutMs, indexTag) {
-  const buf = await fetchGlbArrayBuffer(url, timeoutMs);
+async function loadNormalizedModel(loader, url, targetDim, timeoutMs, indexTag, fallbackUrls) {
+  const candidates = [url].concat(Array.isArray(fallbackUrls) ? fallbackUrls : []).filter(Boolean);
+  let buf = null;
+  let usedUrl = url;
+  let lastErr = null;
+  const totalBudget = timeoutMs || DEFAULT_TIMEOUT_MS;
+  const startAt = Date.now();
+  for (let i = 0; i < candidates.length; i++) {
+    const remaining = Math.max(400, totalBudget - (Date.now() - startAt));
+    try {
+      buf = await fetchGlbArrayBuffer(candidates[i], remaining);
+      usedUrl = candidates[i];
+      break;
+    } catch (err) {
+      lastErr = err;
+      if (Date.now() - startAt >= totalBudget) break;
+    }
+  }
+  if (!buf) throw lastErr || new Error('GLB_FETCH_ALL_FAILED');
   const gltf = await new Promise((resolve, reject) => {
-    loader.parse(buf, url.replace(/[^/]+$/, ''), resolve, reject);
+    loader.parse(buf, usedUrl.replace(/[^/]+$/, ''), resolve, reject);
   });
   const model = gltf.scene || (gltf.scenes && gltf.scenes[0]);
   const holder = new THREE.Group();
@@ -289,7 +448,7 @@ async function loadNormalizedModel(loader, url, targetDim, timeoutMs, indexTag) 
     model.position.set(-center.x * normScale, -center.y * normScale, -center.z * normScale);
     holder.add(model);
   }
-  return { holder, model, normScale, animations: gltf.animations || [] };
+  return { holder, model, normScale, usedUrl, animations: gltf.animations || [] };
 }
 
 function findAncestorMatch(obj, predicate) {
@@ -301,12 +460,21 @@ function findAncestorMatch(obj, predicate) {
   return null;
 }
 
+function criticalDampingFactor(tNorm, omega) {
+  const w = omega || 8.5;
+  if (tNorm <= 0) return 0;
+  if (tNorm >= 1) return 1;
+  const raw = 1 - (1 + w * tNorm) * Math.exp(-w * tNorm);
+  const end = 1 - (1 + w) * Math.exp(-w);
+  return Math.max(0, Math.min(1, raw / end));
+}
+
 export async function mountGlbStage(container, opts) {
   const cfg = opts || {};
   const kind = cfg.kind || 'generic'; // 'bundle' | 'mto' | 'scene' | 'generic'
   const itemList = Array.isArray(cfg.items) && cfg.items.length
     ? cfg.items
-    : (cfg.glbUrl ? [{ glbUrl: cfg.glbUrl, sku: cfg.sku || '', xOffset: 0, scaleBoost: 1 }] : []);
+    : (cfg.glbUrl ? [{ glbUrl: cfg.glbUrl, fallbackUrls: cfg.fallbackUrls || [], sku: cfg.sku || '', xOffset: 0, scaleBoost: 1 }] : []);
   if (!container || !itemList.length) return { ok: false, reason: 'missing_target_or_url' };
 
   if (container.__svGlbStage && typeof container.__svGlbStage.dispose === 'function') {
@@ -323,19 +491,26 @@ export async function mountGlbStage(container, opts) {
   const isMulti = itemList.length > 1;
   const targetDim = isMulti ? 1.2 : 1.85;
   const loaded = await Promise.all(
-    itemList.map((it, idx) => loadNormalizedModel(loader, it.glbUrl, targetDim * (it.scaleBoost || 1), cfg.timeoutMs, idx))
+    itemList.map((it, idx) => loadNormalizedModel(loader, it.glbUrl, targetDim * (it.scaleBoost || 1), cfg.timeoutMs || (kind === 'bundle' ? 3000 : DEFAULT_TIMEOUT_MS), idx, it.fallbackUrls))
   );
 
   const width = Math.max(container.clientWidth || 480, 260);
   const height = Math.max(container.clientHeight || 360, 240);
 
   const useTransparentBg = Boolean(cfg.transparentBg);
+  const shadowProfile = cfg.shadowProfile || ((typeof window !== 'undefined' && window.innerWidth < 768) ? 'T2-B' : 'T2-A');
+  const useShadowMap = kind === 'bundle' && shadowProfile === 'T2-A';
+
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: useTransparentBg, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(width, height, false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.1;
+  renderer.shadowMap.enabled = useShadowMap;
+  if (useShadowMap) {
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  }
   if (useTransparentBg) {
     renderer.setClearColor(0x000000, 0);
   }
@@ -349,7 +524,7 @@ export async function mountGlbStage(container, opts) {
   canvas.style.touchAction = 'pan-y';
   canvas.setAttribute('aria-label', cfg.ariaLabel || 'SpaceVanta interactive 3D stage');
 
-  container.innerHTML = '';
+  container.replaceChildren();
   if (getComputedStyle(container).position === 'static') {
     container.style.position = 'relative';
   }
@@ -358,17 +533,36 @@ export async function mountGlbStage(container, opts) {
   const scene = new THREE.Scene();
   scene.background = useTransparentBg ? null : readPaperColor();
 
-  // 4100K Warm Studio Lighting
+  // 4100K Warm Studio Lighting (zero blue bleed on food cavity)
   scene.add(new THREE.HemisphereLight(0xfff9f0, 0xd8cfc2, 1.45));
   const key = new THREE.DirectionalLight(0xfff4e4, 1.7);
   key.position.set(2.4, 3.8, 2.8);
+  if (useShadowMap) {
+    key.castShadow = true;
+    key.shadow.mapSize.set(512, 512);
+    key.shadow.bias = -0.0005;
+  }
   scene.add(key);
-  const fill = new THREE.DirectionalLight(0xeef4ff, 0.82);
+  const fill = new THREE.DirectionalLight(0xeef4ff, 0.72);
   fill.position.set(-2.5, 1.9, -1.8);
   scene.add(fill);
-  const rim = new THREE.DirectionalLight(0xffffff, 0.6);
+  const rim = new THREE.DirectionalLight(0xffffff, 0.56);
   rim.position.set(0, 2.4, -3.0);
   scene.add(rim);
+
+  // T2-B Mobile Baked Contact AO Plane (shadowMap=false) / T2-A Shadow Receiver
+  if (kind === 'bundle') {
+    const contactGeo = new THREE.PlaneGeometry(2.2, 1.7);
+    const contactMat = useShadowMap
+      ? new THREE.ShadowMaterial({ opacity: 0.16 })
+      : new THREE.MeshBasicMaterial({ color: 0x313540, transparent: true, opacity: 0.12, depthWrite: false });
+    const contactPlane = new THREE.Mesh(contactGeo, contactMat);
+    contactPlane.name = 'sv_bundle_contact_shadow';
+    contactPlane.rotation.x = -Math.PI / 2;
+    contactPlane.position.y = -0.22;
+    contactPlane.receiveShadow = useShadowMap;
+    scene.add(contactPlane);
+  }
 
   const pivot = new THREE.Group();
   const baseOffsets = [];
@@ -438,12 +632,18 @@ export async function mountGlbStage(container, opts) {
   }
 
   const bayHitMeshes = [];
+  const sfxAnchors = Object.create(null);
+  let sealSweepGroup = null;
+  let sealSweepMat = null;
+  let crestNodeRef = null;
+  let sfxState = { active: false, tier: 'r1', reason: 'not_attached', profile: null, handle: null };
+  let conflictBaySet = new Set();
   let mtoCenterGen = 0;
   let mtoCenterKey = '';
 
   function slotItemKey(item) {
     if (!item) return '';
-    return String(item.id || item.sku || item.title || '') + '|' + String(item.image || '');
+    return String(item.skuId || item.id || item.sku || item.title || '') + '|' + String(item.textureThumbUrl || item.image || '') + '|' + String(item.renderTier || '') + '|' + String(item.formFactor || '');
   }
 
   function applyCardTexture(cardMesh, tex) {
@@ -456,12 +656,68 @@ export async function mountGlbStage(container, opts) {
     });
   }
 
+  function resolveBundleAssetUrls(item) {
+    const svCat = typeof window !== 'undefined' && window.SpaceVanta && window.SpaceVanta.catalog;
+    const resolved = (svCat && typeof svCat.resolveRenderAsset === 'function') ? svCat.resolveRenderAsset(item) : null;
+    const formFactor = normalizeFormFactor((item && item.formFactor) || (resolved && resolved.formFactor) || 'craft_box');
+    const explicitGlb = (item && item.glbUrl) || (resolved && resolved.glbUrl) || null;
+    const renderTier = ((item && item.renderTier) === 'hero_3d' || (resolved && resolved.renderTier === 'hero_3d')) && (explicitGlb || cfg.heroGlbUrlResolver)
+      ? 'hero_3d'
+      : 'auto_mproto';
+    const heroGlbUrl = renderTier === 'hero_3d'
+      ? (explicitGlb || (typeof cfg.heroGlbUrlResolver === 'function' ? cfg.heroGlbUrlResolver(item.skuId || item.sku || item.id) : null))
+      : null;
+    const baseGlbUrl = (item && item.baseGlbUrl)
+      || (typeof cfg.autoBaseUrlResolver === 'function' ? cfg.autoBaseUrlResolver(formFactor) : null)
+      || (resolved && resolved.baseGlbUrl)
+      || ('https://assets.spacevanta.com/assets/bundle/B/mproto-base/SV_MPROTO_BASE_' + formFactor + '.glb');
+    const thumbUrl = (item && (item.textureThumbUrl || item.image)) || (resolved && resolved.textureThumbUrl) || null;
+    return { renderTier, formFactor, heroGlbUrl, baseGlbUrl, thumbUrl };
+  }
+
+  function triggerBayPulse(slot, isConflict) {
+    if (!slot || !slot.pulseRing) return;
+    slot.pulseUntil = performance.now() + 180;
+    slot.pulseRing.visible = true;
+    slot.pulseRing.material.color.setHex(isConflict ? 0xc0392b : 0x1d6bff);
+    slot.pulseRing.material.opacity = 0.85;
+    try {
+      const canVibrate = typeof navigator !== 'undefined'
+        && typeof navigator.vibrate === 'function'
+        && (!navigator.userActivation || navigator.userActivation.hasBeenActive)
+        && !isReducedMotion();
+      if (canVibrate) {
+        navigator.vibrate(8);
+      }
+    } catch (_) {}
+  }
+
+  function preloadAutoBases() {
+    if (kind !== 'bundle') return Promise.resolve();
+    return Promise.all(AUTO_FORMS.map((ff) => {
+      const url = typeof cfg.autoBaseUrlResolver === 'function'
+        ? cfg.autoBaseUrlResolver(ff)
+        : ('https://assets.spacevanta.com/assets/bundle/B/mproto-base/SV_MPROTO_BASE_' + ff + '.glb');
+      return loadSubGlbTemplate(loader, url, 3000);
+    }));
+  }
+
   if (loaded[0] && loaded[0].model) {
     const rootModel = loaded[0].model;
     rootModel.traverse((n) => {
       const nm = String(n.name || '');
+      if (useShadowMap && n.isMesh) {
+        n.castShadow = true;
+        n.receiveShadow = true;
+      }
       if ((nm === 'lid_hinge' || nm === 'lidPivot') && !lidNode) {
         lidNode = n;
+      }
+      if (nm === 'SVFX_seam_seal' || nm === 'HS_SV_CREST' || nm === 'HS_BAY_GRID') {
+        sfxAnchors[nm] = n;
+      }
+      if (nm === 'svLogoGroup' || nm === 'HS_SV_CREST') {
+        crestNodeRef = n;
       }
       const bayMatch = /^bay_([1-6])$/.exec(nm);
       if (bayMatch) {
@@ -470,49 +726,121 @@ export async function mountGlbStage(container, opts) {
         n.children.forEach((ch) => {
           if (/item_mount$/.test(ch.name || '')) mountNode = ch;
         });
-        // Series B Child_Tray_B has clean 80x86x28.5mm single-layer cavities (0 baked mproto).
         let dims = cfg.series === 'B'
-          ? { w: 0.068, h: 0.016, d: 0.072, minY: 0.001 }
-          : { w: 0.064, h: 0.014, d: 0.064, minY: 0 };
-        try {
-          const tmpBox = new THREE.Box3();
-          mountNode.traverse((ch) => {
-            const cn = String(ch.name || '');
-            if (ch.isMesh && ch.geometry && (/^mproto_/i.test(cn) || /^d8_bay\d+_item_mat_mproto/i.test(cn))) {
-              ch.geometry.computeBoundingBox();
-              if (ch.geometry.boundingBox) tmpBox.union(ch.geometry.boundingBox);
-            }
-          });
-          if (isFinite(tmpBox.max.x) && isFinite(tmpBox.min.x)) {
-            const sz = tmpBox.getSize(new THREE.Vector3());
-            if (sz.x > 0.01 && sz.z > 0.01) {
-              dims = {
-                w: Math.max(0.042, Math.min(0.074, sz.x * 0.96)),
-                h: Math.max(0.010, Math.min(0.016, sz.y * 0.85)),
-                d: Math.max(0.042, Math.min(0.074, sz.z * 0.96)),
-                minY: Math.max(0, tmpBox.min.y)
-              };
-            }
-          }
-        } catch (_) {}
+          ? { w: 0.072, h: 0.022, d: 0.078, minY: 0.0 }
+          : { w: 0.064, h: 0.014, d: 0.064, minY: 0.0 };
 
-        // Static invisible bay hitbox: prevents empty/edge clicks from slipping to shell/lid & eliminates hover tilt jitter
-        const hitGeo = new THREE.BoxGeometry(dims.w * 1.12, Math.max(0.024, dims.h * 1.5), dims.d * 1.12);
+        // Static invisible bay hitbox (>= 44x44px projected target on desktop & mobile)
+        const hitGeo = new THREE.BoxGeometry(0.080, 0.028, 0.086);
         const hitMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
         const hitMesh = new THREE.Mesh(hitGeo, hitMat);
         hitMesh.name = 'sv_bay_hitbox_' + (idx + 1);
-        hitMesh.position.set(0, (dims.minY || 0) + 0.012, 0);
+        hitMesh.position.set(0, 0.014, 0);
         hitMesh.userData.bayIdx = idx;
         hitMesh.userData.isBayHitBox = true;
         mountNode.add(hitMesh);
         bayHitMeshes.push(hitMesh);
 
-        bundleBayMounts[idx] = { bayNode: n, mountNode, hitMesh, liveCard: null, dims, idx, itemKey: '', gen: 0 };
+        // 180ms bay lock pulse & dietary conflict cue ring (strictly inside bay floor perimeter)
+        const pulseGeo = new THREE.RingGeometry(0.032, 0.037, 4);
+        const pulseMat = new THREE.MeshBasicMaterial({
+          color: 0x1d6bff,
+          transparent: true,
+          opacity: 0.0,
+          side: THREE.DoubleSide,
+          depthWrite: false
+        });
+        const pulseRing = new THREE.Mesh(pulseGeo, pulseMat);
+        pulseRing.rotation.x = -Math.PI / 2;
+        pulseRing.rotation.z = Math.PI / 4;
+        pulseRing.position.set(0, 0.0007, 0);
+        pulseRing.visible = false;
+        mountNode.add(pulseRing);
+
+        bundleBayMounts[idx] = {
+          bayNode: n,
+          mountNode,
+          hitMesh,
+          pulseRing,
+          pulseUntil: 0,
+          liveCard: null,
+          dims,
+          idx,
+          itemKey: '',
+          gen: 0,
+          snapStartAt: 0,
+          renderMeta: null
+        };
       }
       if (kind === 'bundle' && (/^mproto_/i.test(nm) || /^d8_bay\d+_item_mat_mproto/i.test(nm))) {
         n.visible = false;
       }
     });
+
+    // Build SFX-3 single-pass 45-deg mitered seal sweep overlay attached to SVFX_seam_seal anchor (never baked into .glb!)
+    if (kind === 'bundle' && sfxAnchors.SVFX_seam_seal) {
+      sealSweepGroup = new THREE.Group();
+      sealSweepGroup.name = 'svfx_seam_seal_runtime';
+      sealSweepMat = new THREE.MeshBasicMaterial({
+        color: 0x1d6bff,
+        transparent: true,
+        opacity: 0.0,
+        depthWrite: false
+      });
+      const auraSweepMat = new THREE.MeshBasicMaterial({
+        color: 0xe5ffff,
+        transparent: true,
+        opacity: 0.0,
+        depthWrite: false
+      });
+      const oW = 0.282, oD = 0.212, bar = 0.0022;
+      const bars = [
+        [0, 0.0005, oD / 2, oW, bar, bar],
+        [0, 0.0005, -oD / 2, oW, bar, bar],
+        [oW / 2, 0.0005, 0, bar, bar, oD],
+        [-oW / 2, 0.0005, 0, bar, bar, oD]
+      ];
+      bars.forEach(([bx, by, bz, sx, sy, sz]) => {
+        const m1 = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), sealSweepMat);
+        m1.position.set(bx, by, bz);
+        sealSweepGroup.add(m1);
+        const m2 = new THREE.Mesh(new THREE.BoxGeometry(sx * 0.99, sy * 0.45, sz * 0.99), auraSweepMat);
+        m2.position.set(bx, by + 0.0012, bz);
+        m2.userData.isAuraSweep = true;
+        sealSweepGroup.add(m2);
+      });
+      sealSweepGroup.userData.auraMat = auraSweepMat;
+      sealSweepGroup.visible = false;
+      sfxAnchors.SVFX_seam_seal.add(sealSweepGroup);
+    }
+
+    if (kind === 'bundle' && typeof window !== 'undefined' && window.SpaceVanta && window.SpaceVanta.fx && window.SpaceVanta.fx.model) {
+      window.SpaceVanta.fx.model.attach({
+        modelId: 'Child_Tray_B',
+        expectedSha256: cfg.expectedSha256,
+        anchors: sfxAnchors,
+        canvas: canvas,
+        profileUrl: cfg.fxProfileUrl,
+        profileObject: cfg.fxProfileObject,
+        allowReducedStatic: true,
+        onDegrade: (reason) => {
+          sfxState = { active: false, tier: 'r1', reason, profile: null, handle: null };
+          if (sealSweepGroup) sealSweepGroup.visible = false;
+        }
+      }).then((res) => {
+        if (disposed) {
+          if (res && typeof res.dispose === 'function') res.dispose();
+          return;
+        }
+        sfxState = {
+          active: Boolean(res && res.active),
+          tier: (res && res.tier) || 'r1',
+          reason: (res && res.reason) || 'ok',
+          profile: (res && res.profile) || null,
+          handle: res || null
+        };
+      });
+    }
 
     if (kind === 'mto') {
       discoverMtoNodes(rootModel);
@@ -564,7 +892,27 @@ export async function mountGlbStage(container, opts) {
     }
   }
 
-  // Zero-latency synchronous bay diffing (instant 0ms removal/swap + non-blocking cached texture hydration)
+  function mountBundleSubInstance(slot, myGen, item, instanceRoot, meta) {
+    if (disposed || slot.gen !== myGen) {
+      disposeObject(instanceRoot);
+      return;
+    }
+    if (slot.liveCard && slot.liveCard.parent) {
+      slot.liveCard.parent.remove(slot.liveCard);
+      disposeObject(slot.liveCard);
+      slot.liveCard = null;
+    }
+    instanceRoot.userData.bayIdx = slot.idx;
+    instanceRoot.userData.baseY = 0.0;
+    instanceRoot.position.y = reduced ? 0.0 : 0.012;
+    slot.mountNode.add(instanceRoot);
+    slot.liveCard = instanceRoot;
+    slot.snapStartAt = reduced ? 0 : performance.now();
+    slot.renderMeta = meta;
+    triggerBayPulse(slot, conflictBaySet.has(slot.idx));
+  }
+
+  // Zero-latency synchronous bay diffing + Dual-Track Hero 3D & Auto Minimal M-Proto parametric base GLB hydration
   function updateSlotItems(slotItems, centerIdxOverride) {
     const arr = Array.isArray(slotItems) ? slotItems : [];
     lastSlotItems = arr.slice();
@@ -579,25 +927,85 @@ export async function mountGlbStage(container, opts) {
         }
         const myGen = ++slot.gen;
         slot.itemKey = nextKey;
+        slot.renderMeta = null;
         if (slot.liveCard && slot.liveCard.parent) {
           slot.liveCard.parent.remove(slot.liveCard);
           disposeObject(slot.liveCard);
           slot.liveCard = null;
         }
-        if (item) {
-          const cachedTex = item.image ? (textureCache.get(item.image) || null) : null;
-          const cardMesh = createLiveProductCardMesh(cachedTex, i === selectedSlotIdx ? 0x1d6bff : 0x313540, slot.dims);
-          const baseY = (slot.dims && slot.dims.minY) || 0;
-          cardMesh.userData.bayIdx = i;
-          cardMesh.userData.baseY = baseY;
-          cardMesh.position.y = baseY + 0.016;
-          slot.mountNode.add(cardMesh);
-          slot.liveCard = cardMesh;
-          if (item.image && !cachedTex) {
-            loadProductTexture(item.image).then((tex) => {
+        if (!item) continue;
+
+        const assets = resolveBundleAssetUrls(item);
+        const hydrateAutoBase = (baseTemplate) => {
+          if (!baseTemplate || disposed || slot.gen !== myGen) return;
+          const inst = cloneAndFitSubGlb(baseTemplate, slot.dims);
+          // Apply warm-paper debossed nameplate synchronously first so zero black/blank frame ever flashes
+          const fallbackTex = buildWarmPaperNameplateTexture(item);
+          const hasMat = bindAutoLabelTexture(inst, fallbackTex);
+          const meta = {
+            bayIdx: i,
+            skuId: item.skuId || item.sku || item.id,
+            renderTier: 'auto_mproto',
+            formFactor: assets.formFactor,
+            sourceGlb: assets.baseGlbUrl,
+            hasAutoLabelMat: hasMat,
+            hasTexture: Boolean(fallbackTex),
+            isFallbackNameplate: true,
+            minY: 0.0
+          };
+          mountBundleSubInstance(slot, myGen, item, inst, meta);
+          if (assets.thumbUrl) {
+            loadProductTexture(assets.thumbUrl, 3000).then((tex) => {
               if (disposed || slot.gen !== myGen || !tex) return;
-              applyCardTexture(cardMesh, tex);
+              bindAutoLabelTexture(inst, tex);
+              meta.hasTexture = true;
+              meta.isFallbackNameplate = false;
             });
+          }
+        };
+
+        if (assets.renderTier === 'hero_3d' && assets.heroGlbUrl) {
+          const cachedHero = subGlbTemplateCache.get(assets.heroGlbUrl);
+          if (cachedHero) {
+            const inst = cloneAndFitSubGlb(cachedHero, slot.dims);
+            mountBundleSubInstance(slot, myGen, item, inst, {
+              bayIdx: i,
+              skuId: item.skuId || item.sku || item.id,
+              renderTier: 'hero_3d',
+              formFactor: assets.formFactor,
+              sourceGlb: assets.heroGlbUrl,
+              hasAutoLabelMat: false,
+              hasTexture: true,
+              isFallbackNameplate: false,
+              minY: 0.0
+            });
+          } else {
+            loadSubGlbTemplate(loader, assets.heroGlbUrl, 3000).then((tpl) => {
+              if (disposed || slot.gen !== myGen) return;
+              if (tpl) {
+                const inst = cloneAndFitSubGlb(tpl, slot.dims);
+                mountBundleSubInstance(slot, myGen, item, inst, {
+                  bayIdx: i,
+                  skuId: item.skuId || item.sku || item.id,
+                  renderTier: 'hero_3d',
+                  formFactor: assets.formFactor,
+                  sourceGlb: assets.heroGlbUrl,
+                  hasAutoLabelMat: false,
+                  hasTexture: true,
+                  isFallbackNameplate: false,
+                  minY: 0.0
+                });
+              } else {
+                loadSubGlbTemplate(loader, assets.baseGlbUrl, 3000).then(hydrateAutoBase);
+              }
+            });
+          }
+        } else {
+          const cachedBase = subGlbTemplateCache.get(assets.baseGlbUrl);
+          if (cachedBase) {
+            hydrateAutoBase(cachedBase);
+          } else {
+            loadSubGlbTemplate(loader, assets.baseGlbUrl, 3000).then(hydrateAutoBase);
           }
         }
       }
@@ -1024,6 +1432,79 @@ export async function mountGlbStage(container, opts) {
     }
   }
 
+  // L5@v02 P2 + SFX-3 Ceremony & C1 Welcome Timeline State
+  let sealAnim = null;     // { startAt, resolve, maxOvershootDeg }
+  let welcomeAnim = null;  // { startAt, fromRad, toRad, focusIdx }
+  const baseFov = 34;
+  let targetFov = baseFov;
+
+  function setConflictBays(indices) {
+    conflictBaySet = new Set(Array.isArray(indices) ? indices : []);
+    bundleBayMounts.forEach((slot, i) => {
+      if (!slot || !slot.pulseRing) return;
+      if (conflictBaySet.has(i)) {
+        slot.pulseRing.visible = true;
+        slot.pulseRing.material.color.setHex(0xc0392b);
+        slot.pulseRing.material.opacity = 0.72;
+      } else if (performance.now() >= slot.pulseUntil) {
+        slot.pulseRing.visible = false;
+        slot.pulseRing.material.opacity = 0;
+      }
+    });
+  }
+
+  function playWelcomeOpen(focusBayIdx) {
+    if (kind !== 'bundle' || !lidNode) return Promise.resolve({ ok: false });
+    const fIdx = typeof focusBayIdx === 'number' ? focusBayIdx : 5;
+    lidOpen = true;
+    targetLidRad = -72 * Math.PI / 180;
+    if (isReducedMotion() || (sfxState.handle && sfxState.handle.reducedMotion)) {
+      lidNode.rotation.x = targetLidRad;
+      highlightSlot(fIdx);
+      return Promise.resolve({ ok: true, durationMs: 0, focusBayIdx: fIdx });
+    }
+    const fromRad = -12 * Math.PI / 180;
+    lidNode.rotation.x = fromRad;
+    welcomeAnim = { startAt: performance.now(), fromRad, toRad: targetLidRad, focusIdx: fIdx };
+    highlightSlot(fIdx);
+    return new Promise((resolve) => {
+      setTimeout(() => resolve({ ok: true, durationMs: 240, focusBayIdx: fIdx }), 250);
+    });
+  }
+
+  function playSealCeremony() {
+    if (kind !== 'bundle') return Promise.resolve({ ok: false, durationMs: 0 });
+    lidOpen = false;
+    targetLidRad = 0;
+    selectedSlotIdx = -1;
+    targetFov = baseFov;
+
+    // 03 v2.0 C3/C9: reduced-motion / ?sv_motion=off / SFX-3 r1 degrade -> instant 0ms closed badge state
+    if (isReducedMotion() || !sfxState.active || sfxState.tier === 'r1') {
+      if (lidNode) lidNode.rotation.x = 0;
+      if (sealSweepGroup) sealSweepGroup.visible = false;
+      bundleBayMounts.forEach((s) => {
+        if (s && s.liveCard) s.liveCard.position.y = 0.0;
+      });
+      if (typeof cfg.onLidToggle === 'function') {
+        try { cfg.onLidToggle(0); } catch (_) {}
+      }
+      return Promise.resolve({ ok: true, durationMs: 0, mode: 'instant_r1', maxOvershootDeg: 0.0 });
+    }
+
+    return new Promise((resolve) => {
+      if (sealAnim && typeof sealAnim.resolve === 'function') {
+        sealAnim.resolve({ ok: true, durationMs: 0, superseded: true, maxOvershootDeg: 0.0 });
+      }
+      sealAnim = {
+        startAt: performance.now(),
+        startLidRad: lidNode ? lidNode.rotation.x : (-72 * Math.PI / 180),
+        maxOvershootDeg: 0.0,
+        resolve
+      };
+    });
+  }
+
   function onPointerDown(e) {
     if (typeof e.button === 'number' && e.button !== 0) return;
     pointerActive = true;
@@ -1058,7 +1539,14 @@ export async function mountGlbStage(container, opts) {
       lastX = e.clientX;
       lastY = e.clientY;
 
-      // 1. Occupied Bundle bay: drag > 10px pulls the 3D card directly out of the bay (NO accidental tray rotation!)
+      const isMobileTouch = (typeof window !== 'undefined' && window.innerWidth < 768) || e.pointerType === 'touch';
+
+      // 1. Mobile <768px P1: abolish cross-screen drag conflict; keep horizontal swipe inside bay for quick-swap
+      if (kind === 'bundle' && pressBayIdx >= 0 && isMobileTouch) {
+        return;
+      }
+
+      // 2. Desktop Occupied Bundle bay: drag > 10px pulls the 3D card directly out of the bay (NO accidental tray rotation!)
       if (kind === 'bundle' && pressBayIdx >= 0 && bundleBayMounts[pressBayIdx] && bundleBayMounts[pressBayIdx].liveCard) {
         if (pullingBayIdx === -1 && disp > 10) {
           pullingBayIdx = pressBayIdx;
@@ -1090,7 +1578,7 @@ export async function mountGlbStage(container, opts) {
         return;
       }
 
-      // 2. Shell / empty bay / other models: clean deadzone (8px, 12px on empty bay) before rotating model
+      // 3. Shell / empty bay / other models: clean 12px straight-line deadzone before rotating model
       const dragThreshold = (pressBayIdx >= 0 || kind === 'mto') ? 12 : 8;
       if (disp > dragThreshold) {
         orbitDragging = true;
@@ -1126,11 +1614,24 @@ export async function mountGlbStage(container, opts) {
     if (!pointerActive) return;
     pointerActive = false;
     const wasPulling = pullingBayIdx;
+    const wasPressBay = pressBayIdx;
     const wasOrbiting = orbitDragging;
     pullingBayIdx = -1;
     pressBayIdx = -1;
     orbitDragging = false;
     canvas.style.cursor = 'pointer';
+
+    // Mobile <768px P1 horizontal swipe inside bay -> quick swap without triggering scroll or rotation
+    const totalDx = e.clientX - downX;
+    const totalDy = e.clientY - downY;
+    const isMobileTouch = (typeof window !== 'undefined' && window.innerWidth < 768) || e.pointerType === 'touch';
+    if (kind === 'bundle' && isMobileTouch && wasPressBay >= 0 && Math.abs(totalDx) >= 28 && Math.abs(totalDx) > Math.abs(totalDy) * 1.4) {
+      const dir = totalDx > 0 ? 1 : -1;
+      if (typeof cfg.onBaySwipeSwap === 'function') {
+        try { cfg.onBaySwipeSwap(wasPressBay, dir); } catch (_) {}
+      }
+      return;
+    }
 
     if (wasPulling >= 0) {
       const rect = canvas.getBoundingClientRect();
@@ -1151,9 +1652,13 @@ export async function mountGlbStage(container, opts) {
       return;
     }
 
-    // Clean straight-line displacement tap guard (12px) prevents trackpad micro-jitter from swallowing clicks
+    // Clean straight-line displacement tap guard (12px) prevents trackpad/thumb micro-jitter from swallowing clicks
     if (!wasOrbiting && maxDisp <= 12) {
       handleStageTap(e.clientX, e.clientY);
+      // C2 4-deg camera micro-zoom breath on bay focus (CLS = 0)
+      if (kind === 'bundle') {
+        targetFov = (selectedSlotIdx >= 0 && lidOpen && !reduced) ? (baseFov - 4) : baseFov;
+      }
     }
   }
 
@@ -1186,25 +1691,117 @@ export async function mountGlbStage(container, opts) {
 
   function tick() {
     if (disposed) return;
+    const nowMs = performance.now();
     const dt = clock.getDelta();
     mixers.forEach((m) => m.mixer.update(dt));
 
-    if (lidNode) {
+    // 1. P2 + SFX-3 480ms 3-Stage Seal Ceremony (0-120ms settle -> 120-340ms zeta=1.0 close -> 340-480ms SVFX_seam_seal sweep)
+    if (sealAnim) {
+      const elapsed = nowMs - sealAnim.startAt;
+      if (elapsed <= 120) {
+        const u = Math.max(0, Math.min(1, elapsed / 120));
+        // Subtle 1.0mm settle-into-lock while keeping floor clamp y >= 0.0000m
+        const yOff = Math.max(0.0, 0.0010 * (1 - u));
+        bundleBayMounts.forEach((s) => {
+          if (s && s.liveCard) s.liveCard.position.y = yOff;
+        });
+      } else if (elapsed <= 340) {
+        const u = Math.max(0, Math.min(1, (elapsed - 120) / 220));
+        const f = criticalDampingFactor(u, 8.5);
+        const rad = sealAnim.startLidRad * (1 - f);
+        // Strictly clamp <= 0 rad (0.000 deg overshoot!)
+        const clamped = Math.min(0, rad);
+        if (rad > 0) {
+          sealAnim.maxOvershootDeg = Math.max(sealAnim.maxOvershootDeg, rad * 180 / Math.PI);
+        }
+        if (lidNode) lidNode.rotation.x = clamped;
+        bundleBayMounts.forEach((s) => {
+          if (s && s.liveCard) s.liveCard.position.y = 0.0;
+        });
+      } else if (elapsed <= 480) {
+        if (lidNode) lidNode.rotation.x = 0;
+        const u = Math.max(0, Math.min(1, (elapsed - 340) / 140));
+        const wave = Math.sin(u * Math.PI);
+        if (sealSweepGroup && sealSweepMat) {
+          sealSweepGroup.visible = true;
+          sealSweepMat.opacity = 0.88 * wave;
+          if (sealSweepGroup.userData.auraMat) {
+            sealSweepGroup.userData.auraMat.opacity = 0.92 * wave;
+          }
+        }
+        if (crestNodeRef) {
+          crestNodeRef.scale.setScalar(1 + 0.015 * wave);
+        }
+      } else {
+        if (lidNode) lidNode.rotation.x = 0;
+        if (sealSweepGroup) sealSweepGroup.visible = false;
+        if (crestNodeRef) crestNodeRef.scale.setScalar(1.0);
+        const done = sealAnim;
+        sealAnim = null;
+        if (typeof cfg.onLidToggle === 'function') {
+          try { cfg.onLidToggle(0); } catch (_) {}
+        }
+        if (typeof done.resolve === 'function') {
+          done.resolve({ ok: true, durationMs: Math.round(elapsed), mode: 'sfx3_480ms', maxOvershootDeg: done.maxOvershootDeg });
+        }
+      }
+    } else if (welcomeAnim) {
+      const elapsed = nowMs - welcomeAnim.startAt;
+      const u = Math.max(0, Math.min(1, elapsed / 240));
+      const f = criticalDampingFactor(u, 8.5);
+      if (lidNode) lidNode.rotation.x = welcomeAnim.fromRad + (welcomeAnim.toRad - welcomeAnim.fromRad) * f;
+      if (u >= 1) welcomeAnim = null;
+    } else if (lidNode) {
       lidNode.rotation.x += (targetLidRad - lidNode.rotation.x) * (reduced ? 1 : 0.16);
     }
-    // Calm, jitter-free Bundle card elevation (0 tilt on hover, clean lift on select / 3D pull-out)
-    bundleBayMounts.forEach((s, i) => {
-      if (!s || !s.liveCard) return;
-      const baseY = typeof s.liveCard.userData.baseY === 'number' ? s.liveCard.userData.baseY : 0;
-      const isPulling = i === pullingBayIdx;
-      const isSel = i === selectedSlotIdx && lidOpen;
-      const isHov = i === hoveredSlotIdx && lidOpen;
-      const wantY = baseY + (isPulling ? 0.030 : (isSel ? 0.015 : (isHov ? 0.004 : 0)));
-      const wantTiltX = isPulling ? 0.16 : (isSel ? 0.09 : 0);
-      const k = reduced ? 1 : 0.22;
-      s.liveCard.position.y += (wantY - s.liveCard.position.y) * k;
-      s.liveCard.rotation.x += (wantTiltX - s.liveCard.rotation.x) * k;
-    });
+
+    // 2. P1 Tap-to-Snap 280ms (1.4mm physical micro-rebound strictly y >= 0.0000m) + 180ms Bay Lock Pulse
+    if (!sealAnim) {
+      bundleBayMounts.forEach((s, i) => {
+        if (s && s.pulseRing) {
+          if (nowMs < s.pulseUntil) {
+            const rem = (s.pulseUntil - nowMs) / 180;
+            s.pulseRing.visible = true;
+            s.pulseRing.material.opacity = Math.max(0, Math.min(0.85, rem * 0.85));
+          } else if (!conflictBaySet.has(i)) {
+            s.pulseRing.visible = false;
+            s.pulseRing.material.opacity = 0;
+          }
+        }
+        if (!s || !s.liveCard) return;
+        const baseY = 0.0;
+        if (s.snapStartAt > 0) {
+          const el = nowMs - s.snapStartAt;
+          if (el < 280) {
+            // 0-140ms: +12mm -> 0mm; 140-210ms: 0 -> +1.4mm rebound; 210-280ms: +1.4mm -> 0mm (strictly y >= 0!)
+            let snapY = 0.0;
+            if (el < 140) {
+              const p = el / 140;
+              snapY = 0.012 * (1 - p * p);
+            } else if (el < 210) {
+              const p = (el - 140) / 70;
+              snapY = 0.0014 * Math.sin(p * Math.PI * 0.5);
+            } else {
+              const p = (el - 210) / 70;
+              snapY = 0.0014 * (1 - p);
+            }
+            s.liveCard.position.y = Math.max(0.0, snapY);
+            s.liveCard.rotation.x = 0;
+            return;
+          }
+          s.snapStartAt = 0;
+        }
+        const isPulling = i === pullingBayIdx;
+        const isSel = i === selectedSlotIdx && lidOpen;
+        const isHov = i === hoveredSlotIdx && lidOpen;
+        const wantY = Math.max(0.0, baseY + (isPulling ? 0.026 : (isSel ? 0.009 : (isHov ? 0.003 : 0))));
+        const wantTiltX = isPulling ? 0.14 : (isSel ? 0.05 : 0);
+        const k = reduced ? 1 : 0.22;
+        s.liveCard.position.y = Math.max(0.0, s.liveCard.position.y + (wantY - s.liveCard.position.y) * k);
+        s.liveCard.rotation.x += (wantTiltX - s.liveCard.rotation.x) * k;
+      });
+    }
+
     if (mtoCenterCard) {
       const cBaseY = typeof mtoCenterCard.userData.baseY === 'number' ? mtoCenterCard.userData.baseY : 0.002;
       const k = reduced ? 1 : 0.18;
@@ -1245,26 +1842,47 @@ export async function mountGlbStage(container, opts) {
     pivot.rotation.x += (targetRotX - pivot.rotation.x) * 0.16;
     camera.position.x += (targetCamX - camera.position.x) * 0.14;
     camera.position.z += (targetCamZ - camera.position.z) * 0.14;
+    if (Math.abs(camera.fov - targetFov) > 0.05) {
+      camera.fov += (targetFov - camera.fov) * (reduced ? 1 : 0.16);
+      camera.updateProjectionMatrix();
+    }
     camera.lookAt(camera.position.x * 0.85, 0, 0);
     renderer.render(scene, camera);
     raf = requestAnimationFrame(tick);
   }
   tick();
 
+  if (kind === 'bundle') {
+    preloadAutoBases();
+  }
+
   container.setAttribute('data-sv-model-state', 'hot');
 
   const handle = {
     ok: true,
     mode: 'hot',
+    shadowProfile,
+    shadowMapEnabled: useShadowMap,
     count: loadedHolders.length,
     toggleLid: toggleBundleLid,
     toggleMtoExpand,
     updateSlotItems,
     preloadTextures: preloadTextureUrls,
+    preloadAutoBases,
     highlightSlot,
+    setConflictBays,
+    playWelcomeOpen,
+    playSealCeremony,
     setMtoCenterIndex,
     getSelectedSlot: () => selectedSlotIdx,
     getBayCount: () => bundleBayMounts.filter((s) => s && s.liveCard).length,
+    getSlotRenderInfo: () => bundleBayMounts.map((s) => (s && s.renderMeta) ? Object.assign({}, s.renderMeta) : null),
+    getSfxStatus: () => ({
+      active: sfxState.active,
+      tier: sfxState.tier,
+      reason: sfxState.reason,
+      anchorsFound: Object.keys(sfxAnchors).sort()
+    }),
     focusIndex(idx) {
       if (!isMulti || idx < 0 || idx >= loadedHolders.length) {
         activeFocusIdx = -1;
@@ -1282,6 +1900,9 @@ export async function mountGlbStage(container, opts) {
       if (disposed) return;
       disposed = true;
       removePullGhost();
+      if (sfxState.handle && typeof sfxState.handle.dispose === 'function') {
+        sfxState.handle.dispose();
+      }
       if (raf) cancelAnimationFrame(raf);
       canvas.removeEventListener('pointerdown', onPointerDown);
       canvas.removeEventListener('pointerleave', onPointerLeave);

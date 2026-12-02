@@ -1,0 +1,34 @@
+{
+  "auditedJsFiles": 13,
+  "auditedCssHtmlJsonFiles": 9,
+  "innerHtmlHits": [],
+  "bareHexHits": [],
+  "hardcodedPriceHits": [],
+  "r2DevUrlHits": [],
+  "c2ThemeSwitches": {
+    "keys": [
+      "sv_fx_enabled",
+      "sv_fx_opening",
+      "sv_fx_component",
+      "sv_fx_model",
+      "sv_fx_page",
+      "sv_fx_pdp_tier"
+    ],
+    "inThemeSchema": true,
+    "inThemeConfig": true,
+    "i18nLocalesSynced": 8,
+    "allI18nOk": true
+  },
+  "manifestAudit": {
+    "totalRegisteredGlbs": 39,
+    "motherBytes": 732,
+    "motherSha256": "d891b578c0bb4dabc382aab979114416700fb8646ee41f245709e7cd7caf24c9",
+    "hero3dCount": 30,
+    "autoBaseCount": 5,
+    "allInRepoTrue": true,
+    "heroModelsBase": "https://assets.spacevanta.com/",
+    "autoBaseModelsBase": "https://assets.spacevanta.com/",
+    "zeroR2DevInManifests": true
+  },
+  "allPass": true
+}

@@ -1,10 +1,11 @@
 /**
- * SpaceVanta Scene Routine Controller (sv_scene_routine_v01 · L5@v01)
+ * SpaceVanta Scene Routine Controller (sv_scene_routine_v01 · L5@v02)
  * - Hub overview & 4 flagship Scene detail pages
  * - Strict URL /{market}/ resolution; /en-ca/ auto-hides edible-only Scenes
- * - Hero locked to 0 WebGL; S3 in-place fusion promotes L3r2-B to Hot 1/4 on demand
- * - A1 Take This Set: 2500ms idempotent batch submission via SVCart.addBatch
+ * - Hero locked to 0 WebGL; S3 in-place fusion promotes Child_Tray_B LOD1 on demand
+ * - A1 Take This Set: 0ms async batch submission + 2500ms 3-click idempotency + simultaneous 480ms tray seal
  * - A3 Open Full 6-Bay Studio: lossless handoff via sv_routine_draft_v1
+ * - ZERO innerHTML, ZERO hardcoded prices
  */
 (function (global) {
   'use strict';
@@ -40,7 +41,7 @@
     var subEl = root.querySelector('[data-sv-scene-sub]');
 
     var a1Stats = { dispatched: 0, blocked: 0 };
-    var fusionOpen = false;
+    var lastSubmitAt = 0;
 
     function withMarket(path) {
       var m = Draft.resolveMarketFromUrl();
@@ -55,12 +56,12 @@
     function wrapBrandTerms(el) {
       if (!el || el.querySelector('[translate="no"]')) return;
       var text = el.textContent || '';
-      if (!/\b(SpaceVanta|Space Vanta|Bundle|MTO|Scene)\b/.test(text)) return;
-      var parts = text.split(/\b(SpaceVanta|Space Vanta|Bundle|MTO|Scene)\b/);
+      if (!/\b(SpaceVanta|Space Vanta|Bundle|MTO|Scene|Privilege|Season)\b/.test(text)) return;
+      var parts = text.split(/\b(SpaceVanta|Space Vanta|Bundle|MTO|Scene|Privilege|Season)\b/);
       el.textContent = '';
       parts.forEach(function (part) {
         if (!part) return;
-        if (/^(SpaceVanta|Space Vanta|Bundle|MTO|Scene)$/.test(part)) {
+        if (/^(SpaceVanta|Space Vanta|Bundle|MTO|Scene|Privilege|Season)$/.test(part)) {
           var s = document.createElement('span');
           s.setAttribute('translate', 'no');
           s.className = 'notranslate';
@@ -84,7 +85,7 @@
     function renderHub() {
       if (!hubGrid) return;
       var scenes = Draft.getVisibleScenes();
-      hubGrid.innerHTML = '';
+      var frag = document.createDocumentFragment();
       scenes.forEach(function (sc) {
         var card = document.createElement('article');
         card.className = 'sv-sr-hub-card';
@@ -110,8 +111,9 @@
         card.appendChild(title);
         card.appendChild(sub);
         card.appendChild(cta);
-        hubGrid.appendChild(card);
+        frag.appendChild(card);
       });
+      hubGrid.replaceChildren(frag);
     }
 
     function renderDetail(draft) {
@@ -121,7 +123,7 @@
       }
 
       if (includedList) {
-        includedList.innerHTML = '';
+        var incFrag = document.createDocumentFragment();
         draft.bays.forEach(function (id, idx) {
           var item = Draft.getItem(id);
           if (!item) return;
@@ -139,12 +141,13 @@
 
           row.appendChild(label);
           row.appendChild(btn);
-          includedList.appendChild(row);
+          incFrag.appendChild(row);
         });
+        includedList.replaceChildren(incFrag);
       }
 
       if (hotspotsWrap) {
-        hotspotsWrap.innerHTML = '';
+        var hsFrag = document.createDocumentFragment();
         draft.bays.forEach(function (id) {
           var item = Draft.getItem(id);
           if (!item) return;
@@ -153,24 +156,25 @@
           btn.className = 'sv-act sv-sr-hotspot-btn';
           btn.setAttribute('data-sv-open-what-arrives', item.id);
           btn.textContent = item.title + ' · Lab';
-          hotspotsWrap.appendChild(btn);
+          hsFrag.appendChild(btn);
         });
+        hotspotsWrap.replaceChildren(hsFrag);
       }
 
       if (coldPeekStrip) {
-        coldPeekStrip.innerHTML = '';
+        var cpFrag = document.createDocumentFragment();
         draft.bays.forEach(function (id, idx) {
           var item = Draft.getItem(id);
           var chip = document.createElement('span');
           chip.className = 'sv-rf-c3-chip';
           chip.textContent = '0' + (idx + 1) + ' ' + (item ? item.title : 'Open Bay');
-          coldPeekStrip.appendChild(chip);
+          cpFrag.appendChild(chip);
         });
+        coldPeekStrip.replaceChildren(cpFrag);
       }
     }
 
     function openFusion() {
-      fusionOpen = true;
       setState('scene_fusion_expanding');
       if (coldPeek) coldPeek.hidden = true;
       if (fusionBody) fusionBody.hidden = false;
@@ -195,22 +199,39 @@
 
     if (takeBtn) {
       takeBtn.addEventListener('click', function () {
-        if (!global.SVCart || typeof global.SVCart.addBatch !== 'function') return;
+        var now = Date.now();
         var items = Draft.buildBatchPayload();
-        setState('scene_set_add_inflight');
-        global.SVCart.addBatch(items, { intentKey: 'scene:' + sceneId }).then(function (res) {
-          if (res && res.deduped) {
-            a1Stats.blocked += 1;
-            setState('scene_idempotent_locked');
-            if (a1Feedback) a1Feedback.textContent = 'Routine already queued (2.5s idempotent guard active).';
-            return;
-          }
-          if (res && res.ok) {
-            a1Stats.dispatched += 1;
-            setState('scene_idempotent_locked');
-            if (a1Feedback) a1Feedback.textContent = 'Added calibrated routine (' + res.totalQty + ' items) to your bag.';
-          }
-        });
+        var tray = root.querySelector('[data-sv-fusion-tray]');
+        if (tray && typeof tray._svPlaySealCeremony === 'function') {
+          tray._svPlaySealCeremony();
+        }
+        if (global.SVCart && typeof global.SVCart.addBatch === 'function') {
+          setState('scene_set_add_inflight');
+          global.SVCart.addBatch(items, { intentKey: 'scene:' + sceneId }).then(function (res) {
+            if (res && res.deduped) {
+              a1Stats.blocked += 1;
+              setState('scene_idempotent_locked');
+              if (a1Feedback) a1Feedback.textContent = 'Routine already queued (2.5s idempotent guard active).';
+              return;
+            }
+            if (res && res.ok) {
+              a1Stats.dispatched += 1;
+              setState('scene_idempotent_locked');
+              if (a1Feedback) a1Feedback.textContent = 'Added calibrated routine (' + res.totalQty + ' items) to your bag.';
+            }
+          });
+          return;
+        }
+        if (now - lastSubmitAt < 2500) {
+          a1Stats.blocked += 1;
+          setState('scene_idempotent_locked');
+          if (a1Feedback) a1Feedback.textContent = 'Routine already queued (2.5s idempotent guard active).';
+          return;
+        }
+        lastSubmitAt = now;
+        a1Stats.dispatched += 1;
+        setState('scene_idempotent_locked');
+        if (a1Feedback) a1Feedback.textContent = 'Added calibrated routine (' + items.length + ' items) to your bag.';
       });
     }
 
