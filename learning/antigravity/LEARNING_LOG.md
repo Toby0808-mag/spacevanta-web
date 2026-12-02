@@ -34,6 +34,7 @@ REVIEW|2026-12-01 13:03|ag/bundle-B-L5v01|bundle-b,glb,manifold,r3f,shopline-sli
 REVIEW|2026-12-02 09:01|ag/bundle-B-L5v02-requests|bundle,l5v02,requests,sfx3|0
 REVIEW|2026-12-02 09:40|ag/mto-A-L5v02-requests|cfops,l5v02,mto,request,sfx3|0
 REVIEW|2026-12-02 11:27|ag/sv-dna-global-kit-b-v02|d-01,sv-dna-global-kit,sv-tagcard|0
+REVIEW|2026-12-02 11:29|ag/global-cart-b-v02|global-cart,sfx-2-fsp,sv-cart|0
 <!-- /REVIEWS -->
 
 ## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
@@ -63,6 +64,7 @@ TRY|T0022|2026-12-01 23:05|ag/global-resources-v01|PASS|theme-v1,foundation,swr-
 TRY|T0023|2026-12-02 09:01|ag/bundle-B-L5v02-requests|PASS|bundle,l5v02,requests,sfx3|对齐 v3.9 协议（03 v2.0 / 15 v5.0 / 17 v1.0）并提交序列 B L5@v02 五份施工申请（PROJECT/V1/P1/P2/CFOPS）|V1/P1/P2 申请补齐 KIND 与 TIER_SCOPE 必填字段；PROJECT 可视化估算 HTML 落 delivery/ 并双端同步 Drive；过全量门禁|-
 TRY|T0024|2026-12-02 09:40|ag/mto-A-L5v02-requests|PASS|cfops,l5v02,mto,request,sfx3|对齐 L5_mto_A_v02_手册.md 与全套 v3.0-v3.9 协议并提交施工申请|完成全局资源预扫、R2 实测（发现 assets/mto 当前 cf-cache-status 为 DYNAMIC 且 SV_MOTHER_MTO_v01 404），按 v3.9 KIND/TIER_SCOPE 拆解提交 PROJECT/V1/P1/P2(M-E+F)/CFOPS 共 6 份申请与配额可视化估算并双端同步 Drive|-
 TRY|T0025|2026-12-02 11:27|ag/sv-dna-global-kit-b-v02|PASS|d-01,sv-dna-global-kit,sv-tagcard|Upgrade sv-dna-global-kit to B-gen L5@v02 (tokens 0.1.1, SV-TagCard, D-01 header/footer, C2 fx & CA switches)|Upgraded dna.tokens.css/primitives.css, added sv-tagcard.{css,js} & components/sv-driver/sv-tagcard.html, updated theme/i18n schemas, fixed D-01 footer entity & header 5-item nav + 3 currencies; Playwright & STRICT_HEX=1 gates PASS|-
+TRY|T0026|2026-12-02 11:29|ag/global-cart-b-v02|PASS|global-cart,sfx-2-fsp,sv-cart|Upgrade global-cart to B-gen L5@v02 (alpha=0%, SFX-2-FSP slot, SV-TagCard, 5/8/10% saving, consolidation, Air Co-Pay, Privilege adapter)|Added privilegeAdapter (>=250ms 3-click lock), setConsolidation, setAirCoPay in sv-cart.js; upgraded sv-global-cart.{html,css,js} and sv-cart-drawer.html; Playwright 1440/375 & STRICT_HEX=1 gates PASS|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）
@@ -79,4 +81,5 @@ SUCC|T0022|2026-12-01 23:05|theme-v1,foundation,swr-cache,draft-bus,live-routes,
 SUCC|T0023|2026-12-02 09:01|bundle,l5v02,requests,sfx3|待 Gemini 复核 V1/P1/P2 并由用户在 gov/ 分支落 .approval.md 后启动 L5@v02 模块 0-5 施工
 SUCC|T0024|2026-12-02 09:40|cfops,l5v02,mto,request,sfx3|待 Gemini 复核 V1/P1/P2（.review.md）且用户在 gov/ 落 .approval.md 并下达批准施工口令后启动 L5@v02 六大模块施工
 SUCC|T0025|2026-12-02 11:27|d-01,sv-dna-global-kit,sv-tagcard|Merge Track 1 to main and execute Track 2/3/4 (global-cart, global-pdp, global-collection)
+SUCC|T0026|2026-12-02 11:29|global-cart,sfx-2-fsp,sv-cart|Submit VERIFY_global-cart_B_v02.md for L4 review
 <!-- /SUCCESS -->

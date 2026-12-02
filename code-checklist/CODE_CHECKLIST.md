@@ -1,8 +1,8 @@
 # Antigravity 代码清单：全局/驱动层共用代码
 
-PULLED_SHA: 6b163d2cd1c37c48e6f210a4c16eafd09293d74d
-UPDATED_AT: 2026-12-02 11:27
-UPDATED_BY: ag/sv-dna-global-kit-b-v02
+PULLED_SHA: c8d5a806bfc6b4ee363f53f34a073fbe3b20dc1d
+UPDATED_AT: 2026-12-02 11:29
+UPDATED_BY: ag/global-cart-b-v02
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
 
@@ -24,6 +24,8 @@ LOCK|ag/sv-dna-global-kit-b-v02|web/components/sv-dna-head.html|6b163d2cd1|2026-
 LOCK|ag/sv-dna-global-kit-b-v02|web/components/sv-dna-body.html|6b163d2cd1|2026-12-02 11:27|DONE
 LOCK|ag/sv-dna-global-kit-b-v02|web/theme.schema.json|6b163d2cd1|2026-12-02 11:27|DONE
 LOCK|ag/sv-dna-global-kit-b-v02|web/theme.config.json|6b163d2cd1|2026-12-02 11:27|DONE
+LOCK|ag/global-cart-b-v02|web/public/sv-cart|c8d5a806bf|2026-12-02 11:29|DONE
+LOCK|ag/global-cart-b-v02|web/components/sv-cart/sv-cart-drawer.html|c8d5a806bf|2026-12-02 11:29|DONE
 <!-- /LOCKS -->
 
 ## 2. 文件台账
@@ -439,14 +441,14 @@ FILE|web/components/social-medias.html|19668a418b41|98ab58e|L5@v02|ag
 FILE|web/components/stylesheet.html|ed94dedb6aac|98ab58e|L5@v02|ag
 FILE|web/components/sv-agent-slot-g0/sv-agent-slot-g0.css|458a4006b52c|0f7ea8e|L5@v02|ag
 FILE|web/components/sv-agent-slot-g0/sv-agent-slot-g0.html|f10cce62545d|673c834|L5@v02|ag
-FILE|web/components/sv-cart/sv-cart-drawer.html|b0869d0333a7|98ab58e|L5@v02|ag
+FILE|web/components/sv-cart/sv-cart-drawer.html|36b55d426910|98ab58e|L5@v02|ag
 FILE|web/components/sv-cart/sv-cart-quick-select.html|dba3904c55e0|3c320f7|L5@v02|ag
-FILE|web/components/sv-dna-body.html|4ebd96217802|cd1da11|L5@v02|ag
-FILE|web/components/sv-dna-head.html|3b4118545b3f|ff92068|L5@v02|ag
+FILE|web/components/sv-dna-body.html|4ebd96217802|564761f|L5@v02|ag
+FILE|web/components/sv-dna-head.html|3b4118545b3f|564761f|L5@v02|ag
 FILE|web/components/sv-driver/sv-driver-mto.css|06ea67fbc2df|9b58719|L5@v02|ag
 FILE|web/components/sv-driver/sv-driver-mto.html|2d4e33f0ae4c|9b58719|L5@v02|ag
 FILE|web/components/sv-driver/sv-seam-field-mount.html|cd1842135386|ff92068|L5@v02|ag
-FILE|web/components/sv-driver/sv-tagcard.html|f14a92485d54|-|L5@v02|ag
+FILE|web/components/sv-driver/sv-tagcard.html|f14a92485d54|564761f|L5@v02|ag
 FILE|web/components/sv-promote-portal/sv-promote-portal.css|110926c1c373|0f7ea8e|L5@v02|ag
 FILE|web/components/sv-promote-portal/sv-promote-portal.js|8cd5f631d5ca|0f7ea8e|L5@v02|ag
 FILE|web/components/sv-root-portal/sv-root-portal.css|f10dd6dcef05|8e9c7b0|L5@v02|ag
@@ -468,7 +470,7 @@ FILE|web/i18n/da.json|c2cdb7d95e66|98ab58e|L5@v02|ag
 FILE|web/i18n/de.json|1fbfa36b429a|98ab58e|L5@v02|ag
 FILE|web/i18n/el.json|b655584c0688|98ab58e|L5@v02|ag
 FILE|web/i18n/en.json|e9f22b34b057|98ab58e|L5@v02|ag
-FILE|web/i18n/en.schema.json|228087efff7b|d61b1fc|L5@v02|ag
+FILE|web/i18n/en.schema.json|228087efff7b|564761f|L5@v02|ag
 FILE|web/i18n/es.json|7c661dee91a6|98ab58e|L5@v02|ag
 FILE|web/i18n/et.json|201bc287a10c|98ab58e|L5@v02|ag
 FILE|web/i18n/fi.json|1472e912d52e|98ab58e|L5@v02|ag
@@ -477,15 +479,15 @@ FILE|web/i18n/hi.json|67c87ab93304|98ab58e|L5@v02|ag
 FILE|web/i18n/hr.json|36e444dc4621|98ab58e|L5@v02|ag
 FILE|web/i18n/hu.json|6885b3f9a771|98ab58e|L5@v02|ag
 FILE|web/i18n/id.json|90124c3a8586|98ab58e|L5@v02|ag
-FILE|web/i18n/id.schema.json|c253e407af60|d61b1fc|L5@v02|ag
+FILE|web/i18n/id.schema.json|c253e407af60|564761f|L5@v02|ag
 FILE|web/i18n/it.json|644485f744ee|98ab58e|L5@v02|ag
 FILE|web/i18n/ja.json|a8ddcb9ba4f8|98ab58e|L5@v02|ag
-FILE|web/i18n/ja.schema.json|693ed467c7af|d61b1fc|L5@v02|ag
+FILE|web/i18n/ja.schema.json|693ed467c7af|564761f|L5@v02|ag
 FILE|web/i18n/ko.json|cf6b253fd302|98ab58e|L5@v02|ag
 FILE|web/i18n/lt.json|b0885df15da3|98ab58e|L5@v02|ag
 FILE|web/i18n/lv.json|0e399956ea59|98ab58e|L5@v02|ag
 FILE|web/i18n/ms.json|d7df648ca1c3|98ab58e|L5@v02|ag
-FILE|web/i18n/ms.schema.json|06bebb8af489|d61b1fc|L5@v02|ag
+FILE|web/i18n/ms.schema.json|06bebb8af489|564761f|L5@v02|ag
 FILE|web/i18n/nb.json|552eb811a74d|98ab58e|L5@v02|ag
 FILE|web/i18n/nl.json|5c1ea3c3cd2b|98ab58e|L5@v02|ag
 FILE|web/i18n/pl.json|61dceb495227|98ab58e|L5@v02|ag
@@ -497,14 +499,14 @@ FILE|web/i18n/sk.json|ae7b5f5dd4bd|98ab58e|L5@v02|ag
 FILE|web/i18n/sl.json|c621198d7a4c|98ab58e|L5@v02|ag
 FILE|web/i18n/sv.json|ccaae6ac5c41|98ab58e|L5@v02|ag
 FILE|web/i18n/th.json|f870faf085e9|98ab58e|L5@v02|ag
-FILE|web/i18n/th.schema.json|3a78366d6dec|d61b1fc|L5@v02|ag
+FILE|web/i18n/th.schema.json|3a78366d6dec|564761f|L5@v02|ag
 FILE|web/i18n/tr.json|1e014279cf2f|98ab58e|L5@v02|ag
 FILE|web/i18n/vi.json|29c707ccfb06|98ab58e|L5@v02|ag
-FILE|web/i18n/vi.schema.json|5f225bae712a|d61b1fc|L5@v02|ag
+FILE|web/i18n/vi.schema.json|5f225bae712a|564761f|L5@v02|ag
 FILE|web/i18n/zh-hans-cn.json|e8853c92f138|98ab58e|L5@v02|ag
-FILE|web/i18n/zh-hans-cn.schema.json|06bd05f9be53|d61b1fc|L5@v02|ag
+FILE|web/i18n/zh-hans-cn.schema.json|06bd05f9be53|564761f|L5@v02|ag
 FILE|web/i18n/zh-hant-tw.json|d9ef11d275b7|98ab58e|L5@v02|ag
-FILE|web/i18n/zh-hant-tw.schema.json|ddc6fa7bbbbd|d61b1fc|L5@v02|ag
+FILE|web/i18n/zh-hant-tw.schema.json|ddc6fa7bbbbd|564761f|L5@v02|ag
 FILE|web/i18n/zh.json|66391bae333f|0f7ea8e|L5@v02|ag
 FILE|web/layout/gift_card.html|65aff3993ba5|98ab58e|L5@v02|ag
 FILE|web/layout/password.html|424f64a1cc79|98ab58e|L5@v02|ag
@@ -556,14 +558,14 @@ FILE|web/public/sv-bundle/bayAutoMountAdapter.js|581dff3b0d0c|cd1da11|L5@v02|ag
 FILE|web/public/sv-bundle/glbMount.js|91dbdc70da7e|cd1da11|L5@v02|ag
 FILE|web/public/sv-bundle/motherRig.js|4552e7237e8d|cd1da11|L5@v02|ag
 FILE|web/public/sv-cart/sv-cart.css|e1775fb05945|98ab58e|L5@v02|ag
-FILE|web/public/sv-cart/sv-cart.js|d8e644437c6f|ce70ebd|L5@v02|ag
+FILE|web/public/sv-cart/sv-cart.js|e5f448c9fb1e|ce70ebd|L5@v02|ag
 FILE|web/public/sv-dna/dna.css|8cb6933c49a4|0f7ea8e|L5@v02|ag
-FILE|web/public/sv-dna/dna.primitives.css|af8d98a5020e|3baf736|L5@v02|ag
+FILE|web/public/sv-dna/dna.primitives.css|af8d98a5020e|564761f|L5@v02|ag
 FILE|web/public/sv-dna/dna.runtime.js|8060ff73b625|9b58719|L5@v02|ag
-FILE|web/public/sv-dna/dna.tokens.css|848de8ab0538|d2bee31|L5@v02|ag
-FILE|web/public/sv-dna/sv-core.js|056f81582aed|30ac649|L5@v02|ag
-FILE|web/public/sv-dna/sv-tagcard.css|9a349c8cbade|-|L5@v02|ag
-FILE|web/public/sv-dna/sv-tagcard.js|232291264177|-|L5@v02|ag
+FILE|web/public/sv-dna/dna.tokens.css|848de8ab0538|564761f|L5@v02|ag
+FILE|web/public/sv-dna/sv-core.js|056f81582aed|564761f|L5@v02|ag
+FILE|web/public/sv-dna/sv-tagcard.css|9a349c8cbade|564761f|L5@v02|ag
+FILE|web/public/sv-dna/sv-tagcard.js|232291264177|564761f|L5@v02|ag
 FILE|web/public/sv-driver/MtoGlobalDriver.js|4e99108a4754|ff92068|L5@v02|ag
 FILE|web/public/sv-driver/SVDriver.js|d08c74ce07c7|98ab58e|L5@v02|ag
 FILE|web/public/sv-driver/sv-driver-hub.js|c4b45cb9b875|30ac649|L5@v02|ag
@@ -616,8 +618,8 @@ FILE|web/sections/header-group.json|31018bad0f2b|98ab58e|L5@v02|ag
 FILE|web/templates/gift_card.html|c7eac6086503|98ab58e|L5@v02|ag
 FILE|web/templates/policy.html|ba08d9b77d19|98ab58e|L5@v02|ag
 FILE|web/templates/proofing.html|2f2271dc9276|98ab58e|L5@v02|ag
-FILE|web/theme.config.json|5b487697600b|9b58719|L5@v02|ag
-FILE|web/theme.schema.json|6b1fc678390b|d61b1fc|L5@v02|ag
+FILE|web/theme.config.json|5b487697600b|564761f|L5@v02|ag
+FILE|web/theme.schema.json|6b1fc678390b|564761f|L5@v02|ag
 FILE|workers/README.md|bf0b4b12515e|feaccea|L5@v02|ag
 FILE|workers/REGISTRY.md|57ab5428a8c2|a5d4643|L5@v02|ag
 FILE|workers/bundle/src/index.js|c3bbc5cf6f56|feaccea|L5@v02|ag
@@ -632,20 +634,20 @@ FILE|workers/shipping-intelligence/src/index.js|a4cd4208bfde|feaccea|L5@v02|ag
 
 ## 3. 变更记录
 <!-- CHANGES -->
-CHG|2026-11-29 13:20|ag/sv-dna-global-kit-L5v01|L5@v01|M:web/components/sv-dna-body.html
 CHG|2026-11-29 21:44|ag/sv-dna-global-kit-L5v01|L5@v01|M:web/components/sv-dna-body.html A:web/components/sv-dna-head.html A:web/public/sv-dna/dna.primitives.css A:web/public/sv-dna/dna.runtime.js A:web/public/sv-dna/dna.tokens.css
 CHG|2026-11-29 22:24|ag/home-catalog-shelf-L5v01|L5@v01|A:web/components/sv-cart/sv-cart-quick-select.html A:web/public/sv-cart/sv-cart.js
 CHG|2026-12-01 13:37|ag/bundle-B-L5v01|L5@v01|M:web/components/sv-dna-body.html M:web/public/sv-bundle-pages/bundle-child-cold.js M:web/public/sv-bundle-pages/bundle-child-hot.js M:web/public/sv-bundle-pages/bundle-mother.css M:web/public/sv-bundle-pages/bundle-mother.js M:web/public/sv-bundle/BundleDriver.js M:web/public/sv-bundle/BundleScene3D.js D:web/public/sv-bundle/bundle-geometry.js M:web/public/sv-bundle/glbMount.js M:web/public/sv-bundle/motherRig.js M:web/public/sv-driver/sv-driver-hub.js M:web/public/sv-home-core-showcase/sv-home-core-showcase.css M:web/public/sv-home-core-showcase/sv-home-core-showcase.js
 CHG|2026-12-02 11:27|ag/sv-dna-global-kit-b-v02|L5@v02|M:web/components/sv-dna-body.html M:web/components/sv-dna-head.html A:web/components/sv-driver/sv-tagcard.html M:web/i18n/en.schema.json M:web/i18n/id.schema.json M:web/i18n/ja.schema.json M:web/i18n/ms.schema.json M:web/i18n/th.schema.json M:web/i18n/vi.schema.json M:web/i18n/zh-hans-cn.schema.json M:web/i18n/zh-hant-tw.schema.json M:web/public/sv-dna/dna.primitives.css M:web/public/sv-dna/dna.tokens.css M:web/public/sv-dna/sv-core.js A:web/public/sv-dna/sv-tagcard.css A:web/public/sv-dna/sv-tagcard.js M:web/theme.config.json M:web/theme.schema.json
+CHG|2026-12-02 11:29|ag/global-cart-b-v02|L5@v02|M:web/components/sv-cart/sv-cart-drawer.html M:web/public/sv-cart/sv-cart.js
 <!-- /CHANGES -->
 
 ## 4. 拉取记录
 <!-- PULLS -->
-PULL|ag/hero-bridge-L5v03|8b15969b7f|2026-11-28 22:53|无重叠
 PULL|ag/sv-dna-global-kit-L5v01|feaccea420|2026-11-29 13:14|重叠2个文件
 PULL|ag/home-catalog-shelf-L5v01|da6632c158|2026-11-29 22:24|无重叠
 PULL|ag/bundle-B-L5v01|2cf3d5e2a6|2026-12-01 13:08|重叠11个文件
 PULL|ag/sv-dna-global-kit-b-v02|6b163d2cd1|2026-12-02 11:27|重叠2个文件
+PULL|ag/global-cart-b-v02|c8d5a806bf|2026-12-02 11:29|无重叠
 <!-- /PULLS -->
 
 ## 5. 依赖其他模板内部组件（DEP|被依赖模板|路径|被依赖方基线SHA|时间）
@@ -654,7 +656,6 @@ PULL|ag/sv-dna-global-kit-b-v02|6b163d2cd1|2026-12-02 11:27|重叠2个文件
 
 ## 6. 已保留的源实现（SRC|批次|分支|路径|修改前基线SHA|KEPT/HOLD；仅全局/驱动层）
 <!-- SOURCES -->
-SRC|20261129-214446_ag-sv-dna-global-kit-L5v01|ag/sv-dna-global-kit-L5v01|web/components/sv-dna-body.html|feaccea420|KEPT
 SRC|20261201-133709_ag-bundle-B-L5v01|ag/bundle-B-L5v01|web/components/sv-dna-body.html|2cf3d5e2a6|KEPT
 SRC|20261201-133709_ag-bundle-B-L5v01|ag/bundle-B-L5v01|web/public/sv-bundle-pages/bundle-child-cold.js|2cf3d5e2a6|KEPT
 SRC|20261201-133709_ag-bundle-B-L5v01|ag/bundle-B-L5v01|web/public/sv-bundle-pages/bundle-child-hot.js|2cf3d5e2a6|KEPT
@@ -683,6 +684,8 @@ SRC|20261202-112739_ag-sv-dna-global-kit-b-v02|ag/sv-dna-global-kit-b-v02|web/pu
 SRC|20261202-112739_ag-sv-dna-global-kit-b-v02|ag/sv-dna-global-kit-b-v02|web/public/sv-dna/sv-core.js|6b163d2cd1|KEPT
 SRC|20261202-112739_ag-sv-dna-global-kit-b-v02|ag/sv-dna-global-kit-b-v02|web/theme.config.json|6b163d2cd1|KEPT
 SRC|20261202-112739_ag-sv-dna-global-kit-b-v02|ag/sv-dna-global-kit-b-v02|web/theme.schema.json|6b163d2cd1|KEPT
+SRC|20261202-112945_ag-global-cart-b-v02|ag/global-cart-b-v02|web/components/sv-cart/sv-cart-drawer.html|c8d5a806bf|KEPT
+SRC|20261202-112945_ag-global-cart-b-v02|ag/global-cart-b-v02|web/public/sv-cart/sv-cart.js|c8d5a806bf|KEPT
 <!-- /SOURCES -->
 
 ## 7. 异常与人工备注

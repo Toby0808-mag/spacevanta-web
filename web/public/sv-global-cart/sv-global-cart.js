@@ -69,12 +69,14 @@
         var meta = document.createElement('p');
         meta.className = 'sv-cart-row__meta';
         meta.textContent = 'Maker: ' + (it.vendor || 'Partner Workshop') + ' · ' + (it.variantTitle || 'Standard');
-        var chip = document.createElement('span');
-        chip.className = 'sv-cart-c3-chip';
-        chip.textContent = it.pool || 'In-Stock';
-        if (/^(Bundle|MTO|Scene)$/i.test(chip.textContent)) {
-          chip.setAttribute('translate', 'no');
-          chip.classList.add('notranslate');
+        var chip = null;
+        if (global.SVDNA && typeof global.SVDNA.renderTagCard === 'function') {
+          var modeHint = /mto|pool-5|48h/i.test(String(it.pool || '')) ? 'mto_express' : 'regular';
+          chip = global.SVDNA.renderTagCard({ mode: modeHint, size: 'card' });
+        } else {
+          chip = document.createElement('span');
+          chip.className = 'sv-cart-c3-chip';
+          chip.textContent = it.pool || 'Regular';
         }
         info.appendChild(title);
         info.appendChild(meta);
@@ -200,16 +202,82 @@
       root.style.removeProperty('--sv-seam');
     });
 
+    var savingStatus = root.querySelector('[data-sv-saving-status]');
+    var consolBox = root.querySelector('[data-sv-consolidation-box]');
+    var consolToggle = root.querySelector('[data-sv-consolidation-toggle]');
+    var privSlot = root.querySelector('[data-sv-privilege-slot]');
+    var privBtn = root.querySelector('[data-sv-claim-privilege]');
+    var airBox = root.querySelector('[data-sv-air-copay]');
+    var railOpts = root.querySelectorAll('[data-sv-rail-opt]');
+
+    function syncB02Modules(st) {
+      var cur = st || (global.SVCart && global.SVCart.getState && global.SVCart.getState()) || { item_count: 0, items: [] };
+      var count = cur.item_count || 0;
+      if (savingStatus) {
+        savingStatus.textContent = count >= 6 ? '10% Routine Saving Active' : (count >= 4 ? '8% Routine Saving Active' : (count >= 3 ? '5% Routine Saving Active' : 'Add ' + Math.max(0, 3 - count) + ' more for 5% off'));
+      }
+      var hasReg = false, hasMto = false;
+      (cur.items || []).forEach(function (it) {
+        if (/mto|pool-5|48h/i.test(String(it.pool || ''))) hasMto = true;
+        else hasReg = true;
+      });
+      if (consolBox) consolBox.hidden = !(hasReg && hasMto);
+      if (privSlot) {
+        var minItems = parseInt(privSlot.getAttribute('data-sv-min-items') || '4', 10) || 4;
+        var sampleVid = (privSlot.getAttribute('data-sv-sample-variant') || '').trim();
+        var caOnly = global.SVMarket && global.SVMarket.caNonFoodOnly;
+        privSlot.hidden = !sampleVid || !!caOnly || count < minItems;
+      }
+      if (airBox) {
+        var path = String((global.location && global.location.pathname) || '').toLowerCase();
+        var isUSorCA = /^\/[a-z]{2}-(us|ca)(?=\/|$)/.test(path);
+        airBox.hidden = !isUSorCA || count === 0;
+      }
+    }
+
+    if (consolToggle) {
+      consolToggle.addEventListener('change', function () {
+        if (global.SVCart && typeof global.SVCart.setConsolidation === 'function') {
+          global.SVCart.setConsolidation(consolToggle.checked ? 'ship_together' : 'split');
+        }
+      });
+    }
+
+    for (var r = 0; r < railOpts.length; r++) {
+      railOpts[r].addEventListener('change', function (ev) {
+        if (global.SVCart && typeof global.SVCart.setAirCoPay === 'function') {
+          global.SVCart.setAirCoPay(ev.target.value);
+        }
+      });
+    }
+
+    if (privBtn && privSlot) {
+      privBtn.addEventListener('click', function () {
+        var vid = (privSlot.getAttribute('data-sv-sample-variant') || '').trim();
+        var minItems = parseInt(privSlot.getAttribute('data-sv-min-items') || '4', 10) || 4;
+        if (global.SVCart && global.SVCart.privilegeAdapter) {
+          global.SVCart.privilegeAdapter.claimSample(vid, minItems);
+        }
+      });
+    }
+
+    global.addEventListener('sv:cart:updated', function (e) {
+      syncB02Modules(e && e.detail ? e.detail : null);
+    });
+
     // Initial render: wait for /cart.js hydration if not yet populated
     var initSt = global.SVCart && global.SVCart.getState && global.SVCart.getState();
     if (initSt && initSt.item_count > 0) {
       renderPage(initSt);
+      syncB02Modules(initSt);
     } else if (global.SVCart && typeof global.SVCart.whenReady === 'function') {
       global.SVCart.whenReady().then(function () {
         renderPage(null);
+        syncB02Modules(null);
       });
     } else {
       renderPage(null);
+      syncB02Modules(null);
     }
   }
 
