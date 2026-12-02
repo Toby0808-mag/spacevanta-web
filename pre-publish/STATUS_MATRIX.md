@@ -4,11 +4,11 @@
 
 | Module / Asset | L5 Version | Template / Global Binding | Delivery & Cleanliness (`_trial/`=0, `{{!--`=0) | `links/LINKS.md` Status | Pre-Publish Status |
 | :--- | :---: | :--- | :---: | :---: | :--- |
-| **`sv-dna-global-kit`** | `L5@v01` (`NO_VARIANT`) | `web/components/sv-dna-{head,body}.html` + `web/public/sv-dna/*` | PASS | `2 DEFERRED` (`catalog`, `site-routes`) | **`NOTIFY` · 已合入 `main`（含后续 V1/升级变动）** |
+| **`sv-dna-global-kit`** | `L5@v01` (`NO_VARIANT`) | `web/components/sv-dna-{head,body}.html` + `web/public/sv-dna/*`（`SV.api` 并发去重 + SWR 缓存）+ `sv-driver-hub.js`（`models.stats()`） | PASS (Playwright `dedupeHits=3`, `swrFreshHits>=2`, `glbStageLoaded=false`) | `2 DEFERRED` (`catalog`, `site-routes`) | **`NOTIFY` · Theme V1 P0+P1 地基就绪（`ag/global-resources-v01`）** |
 | **`sv-seam-field` (SoftFX 1.0)** | `L5@v01` | `sv-dna-head.html` + 全站 16 处 `[data-sv-seam]` 绑定（含 Trust/Policy/Fusion 路由档位） | PASS (Playwright `TIDAL_GLIDE`/`BEVEL_DWELL`/`WHEEL_DETENT`/`CHECKOUT_ZERO_INJECTION`) | `LINKED` (`0 DEFERRED`) | **`NOTIFY` · 已合入 `main`（含后续 V1/升级变动）** |
-| **`global-header`** | `L5@v01` | `web/sections/header-group.json` -> `global-header` | PASS | `DEFERRED` (`site-routes`) | **`NOTIFY` · 已合入 `main`（含后续 V1/升级变动）** |
+| **`global-header`** | `L5@v01` | `web/sections/header-group.json` -> `global-header`（55 处 `#tbd` 全解冻 + 市场前缀 + `SVCart` 抽屉/徽章联动） | PASS (Playwright `0 #tbd`, `/en-ca/pages/bundles`, `badge=5`) | `LINKED` (`0 #tbd`) | **`NOTIFY` · Theme V1 P0+P1 地基就绪（`ag/global-resources-v01`）** |
 | **`hero-bridge`** | `L5@v04` | `web/templates/index.json` (Scene 轮播 + 正中浮空 `float-3d`) | PASS | `DEFERRED` (`site-routes`) | **`NOTIFY` · 已合入 `main`（含后续 V1/升级变动）** |
-| **`home-core-showcase`** | `L5@v02` | `web/templates/index.json`（Scene + Bundle B 直拖拉出/拉入 0ms + MTO 中心 Short Info Intro） | PASS (Playwright WebGL 实测 PASS) | `LINKED`（路由/Worker 部分 `DEFERRED`） | **`NOTIFY` · 已合入 `main`（含后续 V1/升级变动）** |
+| **`home-core-showcase`** | `L5@v02` | `web/templates/index.json`（Scene + Bundle B 直拖 0ms + 跨页 6-bay 统一草稿总线 + MTO 中心 Short Info Intro） | PASS (Playwright WebGL & 跨页草稿实测 PASS) | `LINKED`（路由/Worker 部分 `DEFERRED`） | **`NOTIFY` · Theme V1 P0+P1 地基就绪（`ag/global-resources-v01`）** |
 | **`home-catalog-shelf`** | `L5@v01` (`V02`) | `web/templates/index.json` (`sv-catalog-shelf`) | PASS | `2 DEFERRED` (`catalog`, `site-routes`) | **`NOTIFY` · 已合入 `main`（含后续 V1/升级变动）** |
 | **`home-seasonal-capsule`** | `L5@v01` | `web/templates/index.json` (`sv-seasonal-capsule`) | PASS | `LINKED` (`market-festival`) | **`NOTIFY` · 已合入 `main`（含后续 V1/升级变动）** |
 | **`home-privilege-faq`** | `L5@v01` | `web/templates/index.json` (`sv-privilege-faq`) | PASS | `LINKED` (`shipping-intelligence`) | **`NOTIFY` · 已合入 `main`（含后续 V1/升级变动）** |

@@ -1,24 +1,25 @@
-GOAL: 重构 Bundle 3D 交互机制（真实 Worker 链接、3D 内直接拉出/互换/拖入、0ms 零延迟同步、消除防误触与抖动）、优化 MTO 中心块点击弹出 Short Info Intro，并将新开模版（`trust-system` + `scene-bundle-fusion`）与全部改动带 `NOTIFY`（V1 跑动与全部模版后续升级变动）批准合入 `main`。
+GOAL: 完成主题 V1 地基升级（P0+P1：全站跨页 6-bay 统一草稿总线、Header 55 处 `#tbd` 真实路由解冻与市场前缀/购物车徽章抽屉联动、`SV.api` 并发去重 + 跨页 `sessionStorage` SWR 缓存、`SV.models.stats()` 0KB 预载遥测），打包 `spacevanta-theme-v1-1-1.zip` 并推送 `ag/global-resources-v01`（模型端 V1/P1/P2 暂保留）。
 
 PROGRESS:
-- [已完成 · Bundle 交互重构]
-  - `sv-glb-stage.js` -> `sv-glb-stage.bundle.js`：为 `bay_1..bay_6` 挂载静态不可见 `bayHitMeshes`（消除边缘/空槽穿透与误合盒盖）；仅点击 `lid_panel/lidPivot/lid_hinge/HS_SV_CREST/svLogoGroup` 才开关盒盖；改用起止点 `12px` 直线位移死区且悬停倾角归零（消除抖动与选中变成旋转模型）；按槽位同步 diff + `gen` 防竞态 + 纹理缓存预热实现 **0ms 瞬时删除/替换**；支持直接按住 3D 盒内商品卡拉出托盘外/拖至 `Don't want it` 移除或拖向另一槽位互换，并支持从页面卡片直接拖入任意 3D 槽位。
-  - `sv-home-core-showcase.js` + `sv-routine-draft.js` + `sv-fusion-tray.js` + `sv-bundle-workspace.js`：首页与新开的 Bundle/Scene 独立页均接入 `/bundle/pool` 真实 Worker 数据，3D 盒中点击与页面商品卡均直连真实 `/products/...` 链接与实图。
-- [已完成 · MTO 中心块 Short Info Intro]
-  - 四周 4 块独立小方块负责切换中心主方块商品；点击中心主方块不再切换下一件，改为触发 `onMtoCenterInfo` 展开当前商品 **Short Info Intro** 精简简介卡（真实商品图、规格标签、`/products/...` 详情入口与定制参数直达）。
-- [已完成 · 新开模版批准合入 `main`（`NOTIFY`）]
-  - 更新 `pre-publish/STATUS_MATRIX.md`、`pre-publish/NOTIFY_PRE_INITIAL_RELEASE.md`，明确标注 **`NOTIFY`：V1 跑动与全部模版后续升级变动仍在进行中**，并合入 `main` 且打包上传 `spacevanta-treat5-live-v18-notify.zip`。
+- [已完成 · P0-1 跨页 6-bay 统一草稿总线]
+  - `sv-home-core-showcase.js` ↔ `sv-routine-draft.js` 双向打通 `localStorage['sv_routine_draft_v1']` + `sessionStorage['sv_hcs_bundle_draft']` 桥接，新增 `syncFromExternalBays()` 与 `hydrateBundleSlotsFromUnifiedDraft()`；首页 ↔ `/pages/routines` ↔ `/pages/bundles` 切换零重置保留 6 槽选品。
+- [已完成 · P0-2 Global Header 55 处 `#tbd` 真实路由解冻]
+  - `global-header.html` 清零全部 55 处 `#tbd` 与 `data-sv-deferred="true"`；`sv-header.js` 接入 `LIVE_ROUTE_MAP` + `syncLiveRoutes()`（`sv:market` 切换自动重写 `/{market}/...` 前缀）、`sv:cart:updated` 徽章同步、`ROUTE_CART` 直呼 `SVCart.openDrawer()`（无抽屉回退 `/cart`）及 `/search` 真实提交。
+- [已完成 · P1-1 `SV.api` 并发去重 + 跨页 SWR 缓存]
+  - `sv-core.js` 新增 `inflight` Promise 并发去重、`sessionStorage` SWR 缓存（`sv_api_swr_v1:*`，新鲜期零请求，过期窗口后台静默刷新）与 `SV.api.stats()`；Playwright 实测 4 并发 -> `networkFetches=1, dedupeHits=3`，跨页导航 -> `networkFetches=0, swrFreshHits=2`。
+- [已完成 · P1-2 `SV.models.stats()` 0KB 预载遥测]
+  - `sv-driver-hub.js`（`v1.3.1`）暴露 `SpaceVanta.models.stats()`，Playwright 实测首屏 `glbStageLoaded: false, active3DCanvases: 0`。
 
 CONSTRAINTS:
 - 严格遵循 `AGENTS.md`、`docs/protocols/00_总协议_v3.0.md`、`contracts/GLOBAL_LAYER_CONTRACT.md`。
-- 不碰 Checkout；品牌词锁 `translate="no" class="notranslate"`；零裸 hex；R2 `Child_Tray_B.glb`（lod0/1/2）已实测 `200 OK`。
+- 不碰 `workers/`（后端改动需走 `BACKEND` 审批）与 Checkout；模型端 V1/P1/P2 暂保留；零裸 hex；零 Sline 单引号与 `{{!--` 注释。
 
 BRANCH_OR_PATH:
-- 主线与分支：`main`（已带 `NOTIFY` 合入）& `ag/global-resources-v01`
-- 最新 Drive 主题包：`spacevanta-treat5-live-v18-notify.zip`（Parent: `0AGu6DP2umvJSUk9PVA`）
+- 分支：`ag/global-resources-v01`（待用户批准后合入 `main`）
+- 最新 Drive 主题包：`spacevanta-theme-v1-1-1.zip`（ID: `1web83H9sgpGEePHOl8mfX5ZpRTe70iKe`，Parent: `0AGu6DP2umvJSUk9PVA`）
 
 NEXT:
-1. 用户上传 `spacevanta-treat5-live-v18-notify.zip` 至 Shopline OS 3.0 实机验收 Bundle 3D 直接拉出/拖入 0ms 响应与 MTO 中心块 Short Info Intro。
-2. 推进各模版 V1 跑动与后续升级变动。
+1. 确认是否将本次 Theme V1 P0+P1 地基分支 `ag/global-resources-v01` 合入 `main`。
+2. 基于 `v1-1-1` 地基启动下一轮模版 V1 迭代跑测与扩容（或同步发起 Worker 边缘缓存 `BACKEND` 申请）。
 
-UPDATED: 2026-12-01 22:45
+UPDATED: 2026-12-01 23:05

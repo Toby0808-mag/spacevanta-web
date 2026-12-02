@@ -600,6 +600,55 @@
     });
   }
 
+  function syncUnifiedRoutineDraft() {
+    var bayIds = bundleSlots.map(function (s) { return s && s.id ? String(s.id) : null; });
+    try {
+      sessionStorage.setItem("sv_hcs_bundle_draft", JSON.stringify({
+        version: 1,
+        source: "home-core-showcase",
+        bays: bayIds,
+        ts: Date.now()
+      }));
+    } catch (_) {}
+    if (window.SVRoutineDraft && typeof window.SVRoutineDraft.syncFromExternalBays === "function") {
+      try { window.SVRoutineDraft.syncFromExternalBays(bayIds, "home-core-showcase"); } catch (_) {}
+      return;
+    }
+    try {
+      var prevRaw = localStorage.getItem("sv_routine_draft_v1");
+      var prev = prevRaw ? JSON.parse(prevRaw) : {};
+      var next = {
+        version: 1,
+        market: (prev && prev.market) || currentMarket(),
+        sourceScene: "home-core-showcase",
+        bays: bayIds,
+        engravingText: (prev && prev.engravingText) || "",
+        engravingPlain: Boolean(prev && prev.engravingPlain),
+        dietary: Array.isArray(prev && prev.dietary) ? prev.dietary : [],
+        crossPoolIds: Array.isArray(prev && prev.crossPoolIds) ? prev.crossPoolIds : []
+      };
+      localStorage.setItem("sv_routine_draft_v1", JSON.stringify(next));
+    } catch (_) {}
+  }
+
+  function hydrateBundleSlotsFromUnifiedDraft(candidates) {
+    if (!Array.isArray(candidates) || !candidates.length) return false;
+    var byId = Object.create(null);
+    candidates.forEach(function (c) { if (c && c.id) byId[String(c.id)] = c; });
+    try {
+      var raw = localStorage.getItem("sv_routine_draft_v1");
+      if (!raw) return false;
+      var parsed = JSON.parse(raw);
+      if (!parsed || !Array.isArray(parsed.bays)) return false;
+      var matched = parsed.bays.slice(0, 6).map(function (id) { return (id && byId[String(id)]) || null; });
+      if (!matched.some(Boolean)) return false;
+      for (var i = 0; i < 6; i++) bundleSlots[i] = matched[i] || null;
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
   function refreshBundleDeck(toastMsg) {
     var trayCardsEl = root.querySelector("[data-sv-tray-cards]");
     renderSlotDeck({
@@ -613,6 +662,7 @@
       }
     });
     syncBundle3DSlots();
+    syncUnifiedRoutineDraft();
     if (toastMsg) showToast(toastMsg);
   }
 
@@ -650,8 +700,10 @@
         var s0 = sets[0] || { items: [] };
         if (!bundlePoolCandidates.length && Array.isArray(s0.items) && s0.items.length) {
           bundlePoolCandidates = s0.items.slice();
-          for (var i = 0; i < 6; i++) {
-            bundleSlots[i] = bundlePoolCandidates[i] || null;
+          if (!hydrateBundleSlotsFromUnifiedDraft(bundlePoolCandidates)) {
+            for (var i = 0; i < 6; i++) {
+              bundleSlots[i] = bundlePoolCandidates[i] || null;
+            }
           }
           var poolLine = root.querySelector('[data-sv-slot="hcs-bundle-pool"]');
           if (poolLine) {

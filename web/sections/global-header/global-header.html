@@ -78,9 +78,8 @@
       <div class="sv-hdr-main__brand">
         <a
           class="sv-hdr-logo"
-          href="#tbd"
+          href="/"
           data-sv-route-key="ROUTE_HOME"
-          data-sv-deferred="true"
           aria-label="SpaceVanta"
         >
           {{#if section.settings.logo_desktop}}
@@ -114,18 +113,16 @@
           <li>
             <a
               class="sv-hdr-nav-link"
-              href="#tbd"
+              href="/pages/bundles"
               data-sv-route-key="ROUTE_BUNDLE_MASTER"
-              data-sv-deferred="true"
               data-i18n="header.nav.bundles"
             >Bundles</a>
           </li>
           <li>
             <a
               class="sv-hdr-nav-link"
-              href="#tbd"
+              href="/pages/mto"
               data-sv-route-key="ROUTE_MTO_ENTRY"
-              data-sv-deferred="true"
               data-i18n="header.nav.mto"
             >Made to Order</a>
           </li>
@@ -176,9 +173,8 @@
 
         <a
           class="sv-hdr-icon-btn sv-hdr-bag-btn"
-          href="#tbd"
+          href="/cart"
           data-sv-route-key="ROUTE_CART"
-          data-sv-deferred="true"
           aria-label="Shopping bag"
           data-i18n-aria="header.a11y.open_cart"
         >
@@ -217,15 +213,15 @@
         <div class="sv-hdr-shop-panel__col" data-sv-shop-categories>
           <p class="sv-hdr-eyebrow" data-i18n="header.shop.categories_heading">Categories</p>
           <ul class="sv-hdr-list" data-sv-cat-list>
-            <li><a class="sv-hdr-link" href="#tbd" data-sv-route-key="ROUTE_CAT_01" data-sv-deferred="true" data-i18n="header.shop.cat_01">Desk Architecture</a></li>
-            <li><a class="sv-hdr-link" href="#tbd" data-sv-route-key="ROUTE_CAT_02" data-sv-deferred="true" data-i18n="header.shop.cat_02">Modular Trays</a></li>
-            <li><a class="sv-hdr-link" href="#tbd" data-sv-route-key="ROUTE_CAT_03" data-sv-deferred="true" data-i18n="header.shop.cat_03">Precision Tools</a></li>
-            <li><a class="sv-hdr-link sv-hdr-link--strong" href="#tbd" data-sv-route-key="ROUTE_CAT_ALL" data-sv-deferred="true" data-i18n="header.nav.all_products">All Products</a></li>
+            <li><a class="sv-hdr-link" href="/collections/all" data-sv-route-key="ROUTE_CAT_01" data-i18n="header.shop.cat_01">Desk Architecture</a></li>
+            <li><a class="sv-hdr-link" href="/collections/all" data-sv-route-key="ROUTE_CAT_02" data-i18n="header.shop.cat_02">Modular Trays</a></li>
+            <li><a class="sv-hdr-link" href="/collections/all" data-sv-route-key="ROUTE_CAT_03" data-i18n="header.shop.cat_03">Precision Tools</a></li>
+            <li><a class="sv-hdr-link sv-hdr-link--strong" href="/collections/all" data-sv-route-key="ROUTE_CAT_ALL" data-i18n="header.nav.all_products">All Products</a></li>
           </ul>
         </div>
         <div class="sv-hdr-shop-panel__col">
           <p class="sv-hdr-eyebrow" data-i18n="header.shop.scene_heading">Featured Scene</p>
-          <a class="sv-hdr-scene-card" href="#tbd" data-sv-route-key="ROUTE_SCENE_SHOWCASE" data-sv-deferred="true" data-sv-role="COLD">
+          <a class="sv-hdr-scene-card" href="/pages/routines" data-sv-route-key="ROUTE_SCENE_SHOWCASE" data-sv-role="COLD">
             <div class="sv-hdr-scene-card__media" data-sv-scene-media>
               <img
                 class="sv-hdr-scene-card__img"
@@ -268,30 +264,30 @@
         <section class="sv-hdr-drawer__group" data-sv-nav-group="categories">
           <p class="sv-hdr-eyebrow" data-i18n="header.shop.categories_heading">Categories</p>
           <ul class="sv-hdr-list">
-            <li><a class="sv-hdr-link" href="#tbd" data-sv-route-key="ROUTE_CAT_01" data-sv-deferred="true" data-i18n="header.shop.cat_01">Desk Architecture</a></li>
-            <li><a class="sv-hdr-link" href="#tbd" data-sv-route-key="ROUTE_CAT_02" data-sv-deferred="true" data-i18n="header.shop.cat_02">Modular Trays</a></li>
-            <li><a class="sv-hdr-link" href="#tbd" data-sv-route-key="ROUTE_CAT_03" data-sv-deferred="true" data-i18n="header.shop.cat_03">Precision Tools</a></li>
-            <li><a class="sv-hdr-link sv-hdr-link--strong" href="#tbd" data-sv-route-key="ROUTE_CAT_ALL" data-sv-deferred="true" data-i18n="header.nav.all_products">All Products</a></li>
+            <li><a class="sv-hdr-link" href="/collections/all" data-sv-route-key="ROUTE_CAT_01" data-i18n="header.shop.cat_01">Desk Architecture</a></li>
+            <li><a class="sv-hdr-link" href="/collections/all" data-sv-route-key="ROUTE_CAT_02" data-i18n="header.shop.cat_02">Modular Trays</a></li>
+            <li><a class="sv-hdr-link" href="/collections/all" data-sv-route-key="ROUTE_CAT_03" data-i18n="header.shop.cat_03">Precision Tools</a></li>
+            <li><a class="sv-hdr-link sv-hdr-link--strong" href="/collections/all" data-sv-route-key="ROUTE_CAT_ALL" data-i18n="header.nav.all_products">All Products</a></li>
           </ul>
         </section>
 
         <section class="sv-hdr-drawer__group" data-sv-nav-group="ways">
           <p class="sv-hdr-eyebrow" data-i18n="header.drawer.ways_heading">Ways to Buy</p>
           <ul class="sv-hdr-list">
-            <li><a class="sv-hdr-link" href="#tbd" data-sv-route-key="ROUTE_SCENE_SHOWCASE" data-sv-deferred="true" data-i18n="header.nav.scenes">Scenes</a></li>
-            <li><a class="sv-hdr-link" href="#tbd" data-sv-route-key="ROUTE_BUNDLE_MASTER" data-sv-deferred="true" data-i18n="header.nav.bundles">Bundles</a></li>
-            <li><a class="sv-hdr-link" href="#tbd" data-sv-route-key="ROUTE_MTO_ENTRY" data-sv-deferred="true" data-i18n="header.nav.mto">Made to Order</a></li>
+            <li><a class="sv-hdr-link" href="/pages/routines" data-sv-route-key="ROUTE_SCENE_SHOWCASE" data-i18n="header.nav.scenes">Scenes</a></li>
+            <li><a class="sv-hdr-link" href="/pages/bundles" data-sv-route-key="ROUTE_BUNDLE_MASTER" data-i18n="header.nav.bundles">Bundles</a></li>
+            <li><a class="sv-hdr-link" href="/pages/mto" data-sv-route-key="ROUTE_MTO_ENTRY" data-i18n="header.nav.mto">Made to Order</a></li>
           </ul>
         </section>
 
         <section class="sv-hdr-drawer__group" data-sv-nav-group="guide">
           <p class="sv-hdr-eyebrow" data-i18n="header.drawer.guide_heading">Guide &amp; Policies</p>
           <ul class="sv-hdr-list">
-            <li><a class="sv-hdr-link" href="#tbd" data-sv-route-key="ROUTE_POLICY_SHIPPING" data-sv-deferred="true" data-i18n="header.drawer.policy_shipping">Shipping &amp; Duties</a></li>
-            <li><a class="sv-hdr-link" href="#tbd" data-sv-route-key="ROUTE_HOW_IT_WORKS" data-sv-deferred="true" data-i18n="header.drawer.how_it_works">How It Works</a></li>
-            <li><a class="sv-hdr-link" href="#tbd" data-sv-route-key="ROUTE_ABOUT" data-sv-deferred="true" data-i18n="header.drawer.about">About SpaceVanta</a></li>
-            <li><a class="sv-hdr-link" href="#tbd" data-sv-route-key="ROUTE_PRIVILEGE" data-sv-deferred="true" data-i18n="header.drawer.privilege">Member Privilege</a></li>
-            <li><a class="sv-hdr-link" href="#tbd" data-sv-route-key="ROUTE_CONTACT" data-sv-deferred="true" data-i18n="header.drawer.contact">Contact</a></li>
+            <li><a class="sv-hdr-link" href="/pages/policy-doc" data-sv-route-key="ROUTE_POLICY_SHIPPING" data-i18n="header.drawer.policy_shipping">Shipping &amp; Duties</a></li>
+            <li><a class="sv-hdr-link" href="/pages/trust" data-sv-route-key="ROUTE_HOW_IT_WORKS" data-i18n="header.drawer.how_it_works">How It Works</a></li>
+            <li><a class="sv-hdr-link" href="/pages/trust" data-sv-route-key="ROUTE_ABOUT" data-i18n="header.drawer.about">About SpaceVanta</a></li>
+            <li><a class="sv-hdr-link" href="/pages/MemberSystem" data-sv-route-key="ROUTE_PRIVILEGE" data-i18n="header.drawer.privilege">Member Privilege</a></li>
+            <li><a class="sv-hdr-link" href="/pages/customer-care" data-sv-route-key="ROUTE_CONTACT" data-i18n="header.drawer.contact">Contact</a></li>
           </ul>
         </section>
       </nav>
@@ -308,7 +304,7 @@
             data-i18n="header.drawer.change_market"
           >Change →</button>
         </div>
-        <a class="sv-hdr-link sv-hdr-drawer__account" href="#tbd" data-sv-route-key="ROUTE_ACCOUNT" data-sv-deferred="true" data-i18n="header.drawer.account">Account</a>
+        <a class="sv-hdr-link sv-hdr-drawer__account" href="/account" data-sv-route-key="ROUTE_ACCOUNT" data-i18n="header.drawer.account">Account</a>
       </div>
     </div>
 
@@ -330,7 +326,7 @@
           </svg>
         </button>
       </div>
-      <form class="sv-hdr-search-form" action="#tbd" method="get" data-sv-search-form data-sv-route-key="ROUTE_SEARCH" novalidate>
+      <form class="sv-hdr-search-form" action="/search" method="get" data-sv-search-form data-sv-route-key="ROUTE_SEARCH" novalidate>
         <input
           type="search"
           name="q"
@@ -346,10 +342,10 @@
       <div class="sv-hdr-search-quick">
         <p class="sv-hdr-eyebrow" data-i18n="header.search.quick_heading">Quick Categories</p>
         <div class="sv-hdr-pills">
-          <a class="sv-hdr-pill" href="#tbd" data-sv-route-key="ROUTE_CAT_01" data-sv-deferred="true" data-i18n="header.shop.cat_01">Desk Architecture</a>
-          <a class="sv-hdr-pill" href="#tbd" data-sv-route-key="ROUTE_CAT_02" data-sv-deferred="true" data-i18n="header.shop.cat_02">Modular Trays</a>
-          <a class="sv-hdr-pill" href="#tbd" data-sv-route-key="ROUTE_CAT_03" data-sv-deferred="true" data-i18n="header.shop.cat_03">Precision Tools</a>
-          <a class="sv-hdr-pill" href="#tbd" data-sv-route-key="ROUTE_BUNDLE_MASTER" data-sv-deferred="true" data-i18n="header.nav.bundles">Bundles</a>
+          <a class="sv-hdr-pill" href="/collections/all" data-sv-route-key="ROUTE_CAT_01" data-i18n="header.shop.cat_01">Desk Architecture</a>
+          <a class="sv-hdr-pill" href="/collections/all" data-sv-route-key="ROUTE_CAT_02" data-i18n="header.shop.cat_02">Modular Trays</a>
+          <a class="sv-hdr-pill" href="/collections/all" data-sv-route-key="ROUTE_CAT_03" data-i18n="header.shop.cat_03">Precision Tools</a>
+          <a class="sv-hdr-pill" href="/pages/bundles" data-sv-route-key="ROUTE_BUNDLE_MASTER" data-i18n="header.nav.bundles">Bundles</a>
         </div>
       </div>
       <ul class="sv-hdr-suggest-list" data-sv-suggest-list hidden></ul>
@@ -402,7 +398,7 @@
             <p class="sv-hdr-eyebrow" data-i18n="header.drawer.current_market">Market</p>
             <p class="sv-hdr-degraded-card__val" data-sv-market-readonly>US · $</p>
             <p class="sv-hdr-muted" data-i18n="header.market.degraded_msg">Live market directory is temporarily unavailable. Your active market remains selected.</p>
-            <a class="sv-hdr-link" href="#tbd" data-sv-route-key="ROUTE_POLICY_SHIPPING" data-sv-deferred="true" data-i18n="header.market.policy_link">View Shipping &amp; Duties Policy</a>
+            <a class="sv-hdr-link" href="/pages/policy-doc" data-sv-route-key="ROUTE_POLICY_SHIPPING" data-i18n="header.market.policy_link">View Shipping &amp; Duties Policy</a>
           </div>
         </div>
       </div>
