@@ -8123,6 +8123,18 @@
           "info": "Optional idle poster (0 GLB); defaults to architectural tray outline."
         }
       }
+    },
+    "sv_bundle_desk": {
+      "name": "SV Bundle Atelier Desk",
+      "category": "SpaceVanta",
+      "heading_label": "Heading",
+      "subtitle_label": "Subtitle",
+      "mto_route_label": "MTO studio route",
+      "lab_route_label": "Lab reports route",
+      "routines_route_label": "Scene routines route",
+      "view_variant_label": "Default tray view",
+      "view_three_quarter": "Three-quarter studio view",
+      "view_half_open": "Half-open cold view"
     }
   },
   "blocks": {

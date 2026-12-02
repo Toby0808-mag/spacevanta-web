@@ -1,9 +1,13 @@
 {
   "sections": {
-    "sv-bundle-workspace": {
-      "type": "sv-bundle-workspace",
+    "sv-bundle-atelier-desk": {
+      "type": "sv-bundle-atelier-desk",
       "settings": {
-        "heading": "Build Your 6-Bay",
+        "heading": "Build Your Everyday Box in Under Two Minutes.",
+        "subtitle": "Pick 3 to 6 calibrated coffee, pantry, clean-snack, or compact vessel pieces. Save 5%, 8%, or 10% in one DDP consolidated parcel.",
+        "mto_route": "/pages/mto",
+        "lab_route": "/pages/quality-lab-reports",
+        "routines_route": "/pages/routines",
         "view_variant": "three_quarter"
       },
       "disabled": false,
@@ -12,6 +16,6 @@
     }
   },
   "order": [
-    "sv-bundle-workspace"
+    "sv-bundle-atelier-desk"
   ]
 }

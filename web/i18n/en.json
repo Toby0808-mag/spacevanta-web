@@ -873,5 +873,9 @@
     "brand_lock_note": "SpaceVanta, Space Vanta, Bundle, MTO, Scene must keep translate='no' class='notranslate'",
     "default_market": "hk",
     "settlement_currency": "HKD"
+  },
+  "sv_bundle_desk": {
+    "heading": "Build Your Everyday Box in Under Two Minutes.",
+    "add_bundle": "Add This Bundle"
   }
 }
