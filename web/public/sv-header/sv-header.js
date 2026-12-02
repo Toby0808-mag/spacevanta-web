@@ -422,15 +422,63 @@
         }
       }
 
+      var LIVE_ROUTE_MAP = {
+        ROUTE_HOME: '/',
+        ROUTE_CAT_01: '/collections/all',
+        ROUTE_CAT_02: '/collections/all',
+        ROUTE_CAT_03: '/collections/all',
+        ROUTE_CAT_ALL: '/collections/all',
+        ROUTE_SCENE_SHOWCASE: '/pages/routines',
+        ROUTE_BUNDLE_MASTER: '/pages/bundles',
+        ROUTE_MTO_ENTRY: '/pages/mto',
+        ROUTE_CART: '/cart',
+        ROUTE_POLICY_SHIPPING: '/pages/policy-doc',
+        ROUTE_HOW_IT_WORKS: '/pages/trust',
+        ROUTE_ABOUT: '/pages/trust',
+        ROUTE_PRIVILEGE: '/pages/MemberSystem',
+        ROUTE_CONTACT: '/pages/customer-care',
+        ROUTE_ACCOUNT: '/account',
+        ROUTE_SEARCH: '/search'
+      };
+
+      function resolveLiveHref(routeKey) {
+        var basePath = LIVE_ROUTE_MAP[routeKey];
+        if (!basePath) return '';
+        var isRootMarket = !activeMarket || activeMarket === 'en-hk' || activeMarket === 'hk';
+        if (isRootMarket) return basePath;
+        return '/' + activeMarket + (basePath === '/' ? '/' : basePath);
+      }
+
+      function syncLiveRoutes() {
+        var nodes = document.querySelectorAll('[data-sv-route-key]');
+        for (var i = 0; i < nodes.length; i++) {
+          var el = nodes[i];
+          var rk = el.getAttribute('data-sv-route-key');
+          var href = resolveLiveHref(rk);
+          if (!href) continue;
+          if (el.tagName === 'FORM') el.setAttribute('action', href);
+          else if (el.tagName === 'A') el.setAttribute('href', href);
+          el.removeAttribute('data-sv-deferred');
+        }
+      }
+      syncLiveRoutes();
+
+      // Keep header bag badge synced with single-source SVCart
+      global.addEventListener('sv:cart:updated', function (ev) {
+        if (!cartCountEl || !ev || !ev.detail) return;
+        if (typeof ev.detail.item_count === 'number') {
+          cartCountEl.textContent = String(ev.detail.item_count);
+        }
+      });
+
       // L4 Empty menu / group graceful degradation
       var catList = document.querySelector('[data-sv-cat-list]');
       if (catList && catList.children.length === 0) {
         var fallbackLi = document.createElement('li');
         var fallbackA = document.createElement('a');
         fallbackA.className = 'sv-hdr-link sv-hdr-link--strong';
-        fallbackA.href = '#tbd';
+        fallbackA.href = resolveLiveHref('ROUTE_CAT_ALL') || '/collections/all';
         fallbackA.setAttribute('data-sv-route-key', 'ROUTE_CAT_ALL');
-        fallbackA.setAttribute('data-sv-deferred', 'true');
         fallbackA.textContent = 'All Products';
         fallbackLi.appendChild(fallbackA);
         catList.appendChild(fallbackLi);
@@ -453,8 +501,14 @@
         });
       }
 
-      // Overlay triggers (A1..A4)
+      // Overlay triggers (A1..A4) & Cart Bag Drawer shortcut
       headerEl.addEventListener('click', function (e) {
+        var bagLink = e.target && e.target.closest ? e.target.closest('[data-sv-route-key="ROUTE_CART"]') : null;
+        if (bagLink && global.SVCart && typeof global.SVCart.openDrawer === 'function' && document.querySelector('[data-sv-cart-drawer]')) {
+          e.preventDefault();
+          global.SVCart.openDrawer(bagLink);
+          return;
+        }
         var trigger = e.target && e.target.closest ? e.target.closest('[data-sv-trigger]') : null;
         if (!trigger || !portal) return;
         e.preventDefault();
@@ -475,7 +529,7 @@
           return;
         }
 
-        // DEFERRED external routes: 2.5s idempotent lock + /{market}/ context pass-through
+        // Any remaining unmapped DEFERRED route: 2.5s idempotent lock + /{market}/ context pass-through
         var routeLink = e.target && e.target.closest ? e.target.closest('[data-sv-deferred="true"]') : null;
         if (!routeLink) return;
         e.preventDefault();
@@ -502,7 +556,7 @@
         );
       });
 
-      // Market form submit: dispatch sv:market non-blocking
+      // Market form submit: dispatch sv:market non-blocking & re-sync market-prefixed routes
       var marketForm = document.querySelector('[data-sv-market-form]');
       if (marketForm) {
         marketForm.addEventListener('submit', function (e) {
@@ -516,6 +570,7 @@
 
           setState('market_switching');
           renderMarket(nextMarket, meta.currencySymbol, nextLang);
+          syncLiveRoutes();
 
           global.dispatchEvent(new CustomEvent('sv:market', {
             detail: {
@@ -535,7 +590,7 @@
         });
       }
 
-      // Search form submit: empty keyword inline hint (no navigation), non-empty dispatches intent
+      // Search form submit: empty keyword inline hint (no navigation), non-empty navigates to /search?keyword=...
       var searchForm = document.querySelector('[data-sv-search-form]');
       if (searchForm) {
         searchForm.addEventListener('submit', function (e) {
@@ -551,15 +606,14 @@
             if (input) input.focus();
             return;
           }
-          // In L5@v01 ROUTE_SEARCH is DEFERRED
-          e.preventDefault();
-          setState('deferred_route_handoff');
+          var searchAction = resolveLiveHref('ROUTE_SEARCH') || '/search';
+          searchForm.setAttribute('action', searchAction);
           emitTelemetry('sv.header.nav_intent', {
             market: activeMarket,
             routeKey: 'ROUTE_SEARCH',
+            keyword: q,
             idempotentBlocked: false
           });
-          showToast('/' + activeMarket + '/ · ROUTE_SEARCH queued.');
         });
       }
 

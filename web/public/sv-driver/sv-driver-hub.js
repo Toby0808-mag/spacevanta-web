@@ -410,10 +410,17 @@
   });
 
   SV.models = Object.freeze({
-    __version: '1.3.0',
+    __version: '1.3.1',
     r2Root: getR2Root,
     resolveR2: resolveR2,
     flags: getFlags,
+    stats: function () {
+      return {
+        glbStageLoaded: Boolean(global.SVGlbStage && typeof global.SVGlbStage.mountGlbStage === 'function'),
+        cachedDrivers: Object.keys(loaderCache),
+        active3DCanvases: typeof document !== 'undefined' ? document.querySelectorAll('canvas.sv-glb-canvas').length : 0
+      };
+    },
     mto: registry.mto,
     bundle: registry.bundle,
     scene: registry.scene

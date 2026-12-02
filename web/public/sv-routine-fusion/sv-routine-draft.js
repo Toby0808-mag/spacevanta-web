@@ -222,6 +222,20 @@
         }
       }
     } catch (e) {}
+    try {
+      var hcsRaw = global.sessionStorage.getItem('sv_hcs_bundle_draft');
+      if (hcsRaw) {
+        var hcs = JSON.parse(hcsRaw);
+        if (hcs && Array.isArray(hcs.bays)) {
+          return sanitizeForMarket({
+            version: 1,
+            market: m.code,
+            sourceScene: hcs.source || 'home-core-showcase',
+            bays: hcs.bays
+          }, m);
+        }
+      }
+    } catch (e) {}
     return createEmptyDraft(m.code);
   }
 
@@ -509,6 +523,19 @@
     setTimeout(hydrateFromWorker, 0);
   }
 
+  function syncFromExternalBays(baysArray, sourceName) {
+    if (!Array.isArray(baysArray)) return getDraft();
+    var normalized = [];
+    for (var i = 0; i < MAX_BAYS; i++) {
+      var v = baysArray[i];
+      normalized.push(v ? String(typeof v === 'object' ? (v.id || '') : v) : null);
+    }
+    return updateDraft({
+      bays: normalized,
+      sourceScene: sourceName || state.sourceScene || 'home-core-showcase'
+    }, 'external-sync');
+  }
+
   global.SVRoutineDraft = {
     version: 1,
     STORAGE_KEY: STORAGE_KEY,
@@ -525,6 +552,7 @@
     seedFromScene: seedFromScene,
     setBay: setBay,
     swapBays: swapBays,
+    syncFromExternalBays: syncFromExternalBays,
     addItemToFirstOpenBay: addItemToFirstOpenBay,
     toggleCrossPool: toggleCrossPool,
     hasPool5InDraft: hasPool5InDraft,

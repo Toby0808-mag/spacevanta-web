@@ -84,7 +84,25 @@
   };
 
   /* ---- api: SV.api.get('market', '/market/active', {market, country}) -> Promise<data|null> (never rejects) ---- */
-  var cache = {};
+  var cache = Object.create(null);
+  var inflight = Object.create(null);
+  var SWR_PREFIX = 'sv_api_swr_v1:';
+  var apiStats = { networkFetches: 0, dedupeHits: 0, memoryHits: 0, swrFreshHits: 0, swrStaleHits: 0 };
+
+  function readSwr(url) {
+    try {
+      var raw = window.sessionStorage.getItem(SWR_PREFIX + url);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      return (parsed && typeof parsed.t === 'number' && parsed.d) ? parsed : null;
+    } catch (e) { return null; }
+  }
+  function writeSwr(url, data) {
+    try {
+      window.sessionStorage.setItem(SWR_PREFIX + url, JSON.stringify({ t: Date.now(), d: data }));
+    } catch (e) {}
+  }
+
   function qs(params) {
     var out = [];
     Object.keys(params || {}).forEach(function (k) {
@@ -92,6 +110,35 @@
     });
     return out.length ? '?' + out.join('&') : '';
   }
+
+  function fetchNetwork(url, timeoutMs) {
+    if (inflight[url]) {
+      apiStats.dedupeHits += 1;
+      return inflight[url];
+    }
+    apiStats.networkFetches += 1;
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, timeoutMs || cfg.timeout);
+    var p = fetch(url, { method: 'GET', credentials: 'omit', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        clearTimeout(timer);
+        delete inflight[url];
+        if (d) {
+          cache[url] = { t: Date.now(), d: d };
+          writeSwr(url, d);
+        }
+        return d || null;
+      })
+      .catch(function () {
+        clearTimeout(timer);
+        delete inflight[url];
+        return null;
+      });
+    inflight[url] = p;
+    return p;
+  }
+
   SV.api = {
     url: function (key, path, params) {
       var base = (cfg.endpoints[key] || '').replace(/\/+$/, '');
@@ -102,14 +149,35 @@
       opts = opts || {};
       var url = SV.api.url(key, path, params);
       if (!url || typeof fetch !== 'function') return Promise.resolve(null);
-      var ttl = opts.ttl === undefined ? 60000 : opts.ttl, hit = cache[url];
-      if (hit && Date.now() - hit.t < ttl) return Promise.resolve(hit.d);
-      var ctl = typeof AbortController === 'function' ? new AbortController() : null;
-      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, opts.timeout || cfg.timeout);
-      return fetch(url, { method: 'GET', credentials: 'omit', signal: ctl ? ctl.signal : undefined })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (d) { clearTimeout(timer); if (d) cache[url] = { t: Date.now(), d: d }; return d || null; })
-        .catch(function () { clearTimeout(timer); return null; });
+      var ttl = opts.ttl === undefined ? 60000 : opts.ttl;
+      var swrWindow = opts.swrWindow === undefined ? Math.max(ttl * 5, 300000) : opts.swrWindow;
+      var now = Date.now();
+      var hit = cache[url];
+      if (hit && now - hit.t < ttl) {
+        apiStats.memoryHits += 1;
+        return Promise.resolve(hit.d);
+      }
+      if (!opts.noSwr) {
+        var swr = readSwr(url);
+        if (swr) {
+          var age = now - swr.t;
+          if (age < ttl) {
+            cache[url] = swr;
+            apiStats.swrFreshHits += 1;
+            return Promise.resolve(swr.d);
+          }
+          if (age < swrWindow) {
+            cache[url] = swr;
+            apiStats.swrStaleHits += 1;
+            fetchNetwork(url, opts.timeout || cfg.timeout);
+            return Promise.resolve(swr.d);
+          }
+        }
+      }
+      return fetchNetwork(url, opts.timeout || cfg.timeout);
+    },
+    stats: function () {
+      return Object.assign({}, apiStats);
     }
   };
 
