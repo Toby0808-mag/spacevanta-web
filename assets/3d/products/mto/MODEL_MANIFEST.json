@@ -1,8 +1,10 @@
 {
-  "l5Version": "L5@v02",
+  "protocol": "12_v1.0 + 17_v1.0",
+  "l5Version": "L5@v02.1",
   "promotedVariant": "V1-C",
+  "models_base": "https://assets.spacevanta.com/",
   "r2Base": "https://assets.spacevanta.com/",
-  "totalModels": 12,
+  "totalModels": 28,
   "models": [
     {
       "file": "SV_MTO_PROD_01_v01.glb",
@@ -171,6 +173,439 @@
       "materials": 4,
       "anchors": [],
       "mtoExclusive": true
+    },
+    {
+      "file": "SV_MTO_PROD_P505_v02.glb",
+      "id": "SV_MTO_PROD_P505_v02",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/product/mto/SV_MTO_PROD_P505_v02.glb",
+      "compat_key": "product/mto/SV_MTO_PROD_P505_v02.glb",
+      "sha256": "485add8e173c41e1d843cfc69491869f7ec9fdf1886155f16c738da9f5699335",
+      "bytes": 64968,
+      "in_repo": true,
+      "triangles": 1024,
+      "materials": 4,
+      "bbox_min_y": 0.0,
+      "anchors": [
+        "HS_ENGRAVE_ZONE",
+        "HS_FOOTPRINT_DIM",
+        "HS_MATERIAL_PROOF"
+      ],
+      "manifold": {
+        "nonManifoldHalfEdges": 0,
+        "boundaryHalfEdges": 0
+      },
+      "mtoExclusive": true,
+      "sku": "P5-05",
+      "track": "mto_express",
+      "legacyAlias": "SV_MTO_PROD_01_v02"
+    },
+    {
+      "file": "SV_MTO_PROD_P505_v02_lod1.glb",
+      "id": "SV_MTO_PROD_P505_v02_lod1",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/product/mto/SV_MTO_PROD_P505_v02_lod1.glb",
+      "compat_key": "product/mto/SV_MTO_PROD_P505_v02_lod1.glb",
+      "sha256": "f0f2775589c1fb8b8dd374b859ba07dde0305d9472a093448b601e9a07e25c26",
+      "bytes": 41948,
+      "in_repo": true,
+      "triangles": 640,
+      "materials": 4,
+      "bbox_min_y": 0.0,
+      "anchors": [
+        "HS_ENGRAVE_ZONE",
+        "HS_FOOTPRINT_DIM",
+        "HS_MATERIAL_PROOF"
+      ],
+      "manifold": {
+        "nonManifoldHalfEdges": 0,
+        "boundaryHalfEdges": 0
+      },
+      "mtoExclusive": true,
+      "sku": "P5-05",
+      "track": "mto_express",
+      "legacyAlias": "SV_MTO_PROD_01_v02"
+    },
+    {
+      "file": "SV_MTO_PROD_P505_v02_lod2.glb",
+      "id": "SV_MTO_PROD_P505_v02_lod2",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "sv-model/product/mto/SV_MTO_PROD_P505_v02_lod2.glb",
+      "compat_key": "product/mto/SV_MTO_PROD_P505_v02_lod2.glb",
+      "sha256": "c4b2e19e2226c426a9e68a41d2a8d29e1786eac67dc7671e23bd7018d4602264",
+      "bytes": 30428,
+      "in_repo": true,
+      "triangles": 448,
+      "materials": 4,
+      "bbox_min_y": 0.0,
+      "anchors": [
+        "HS_ENGRAVE_ZONE",
+        "HS_FOOTPRINT_DIM",
+        "HS_MATERIAL_PROOF"
+      ],
+      "manifold": {
+        "nonManifoldHalfEdges": 0,
+        "boundaryHalfEdges": 0
+      },
+      "mtoExclusive": true,
+      "sku": "P5-05",
+      "track": "mto_express",
+      "legacyAlias": "SV_MTO_PROD_01_v02"
+    },
+    {
+      "file": "SV_MTO_PROD_P508_v02.glb",
+      "id": "SV_MTO_PROD_P508_v02",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/product/mto/SV_MTO_PROD_P508_v02.glb",
+      "compat_key": "product/mto/SV_MTO_PROD_P508_v02.glb",
+      "sha256": "2930fad0258eab7341c9e9f5f6c0d1a66e4a4f09169433cf51e2dfe4c019c75b",
+      "bytes": 46752,
+      "in_repo": true,
+      "triangles": 744,
+      "materials": 4,
+      "bbox_min_y": 0.0,
+      "anchors": [
+        "HS_ENGRAVE_ZONE",
+        "HS_FOOTPRINT_DIM",
+        "HS_MATERIAL_PROOF"
+      ],
+      "manifold": {
+        "nonManifoldHalfEdges": 0,
+        "boundaryHalfEdges": 0
+      },
+      "mtoExclusive": true,
+      "sku": "P5-08",
+      "track": "mto_express",
+      "legacyAlias": "SV_MTO_PROD_02_v02"
+    },
+    {
+      "file": "SV_MTO_PROD_P508_v02_lod1.glb",
+      "id": "SV_MTO_PROD_P508_v02_lod1",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/product/mto/SV_MTO_PROD_P508_v02_lod1.glb",
+      "compat_key": "product/mto/SV_MTO_PROD_P508_v02_lod1.glb",
+      "sha256": "1d4cf5c69b6f9a91d515e27b47633b2fd3fb554334cfa7d888c4a820f76b11c3",
+      "bytes": 31360,
+      "in_repo": true,
+      "triangles": 480,
+      "materials": 4,
+      "bbox_min_y": 0.0,
+      "anchors": [
+        "HS_ENGRAVE_ZONE",
+        "HS_FOOTPRINT_DIM",
+        "HS_MATERIAL_PROOF"
+      ],
+      "manifold": {
+        "nonManifoldHalfEdges": 0,
+        "boundaryHalfEdges": 0
+      },
+      "mtoExclusive": true,
+      "sku": "P5-08",
+      "track": "mto_express",
+      "legacyAlias": "SV_MTO_PROD_02_v02"
+    },
+    {
+      "file": "SV_MTO_PROD_P508_v02_lod2.glb",
+      "id": "SV_MTO_PROD_P508_v02_lod2",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "sv-model/product/mto/SV_MTO_PROD_P508_v02_lod2.glb",
+      "compat_key": "product/mto/SV_MTO_PROD_P508_v02_lod2.glb",
+      "sha256": "f9ada688c549c86c5a60fd60e37369f2dfa491334cddfe5bc2f102f103ad909c",
+      "bytes": 22788,
+      "in_repo": true,
+      "triangles": 332,
+      "materials": 4,
+      "bbox_min_y": 0.0,
+      "anchors": [
+        "HS_ENGRAVE_ZONE",
+        "HS_FOOTPRINT_DIM",
+        "HS_MATERIAL_PROOF"
+      ],
+      "manifold": {
+        "nonManifoldHalfEdges": 0,
+        "boundaryHalfEdges": 0
+      },
+      "mtoExclusive": true,
+      "sku": "P5-08",
+      "track": "mto_express",
+      "legacyAlias": "SV_MTO_PROD_02_v02"
+    },
+    {
+      "file": "SV_MTO_PROD_P504_v02.glb",
+      "id": "SV_MTO_PROD_P504_v02",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/product/mto/SV_MTO_PROD_P504_v02.glb",
+      "compat_key": "product/mto/SV_MTO_PROD_P504_v02.glb",
+      "sha256": "1d42c49cb2bce02f343bc511d440fd8677079034999cab806a9367bf62bde848",
+      "bytes": 10420,
+      "in_repo": true,
+      "triangles": 128,
+      "materials": 4,
+      "bbox_min_y": 0.0,
+      "anchors": [
+        "HS_ENGRAVE_ZONE",
+        "HS_FOOTPRINT_DIM",
+        "HS_MATERIAL_PROOF"
+      ],
+      "manifold": {
+        "nonManifoldHalfEdges": 0,
+        "boundaryHalfEdges": 0
+      },
+      "mtoExclusive": true,
+      "sku": "P5-04",
+      "track": "mto_express",
+      "legacyAlias": "SV_MTO_PROD_02B_v02"
+    },
+    {
+      "file": "SV_MTO_PROD_P504_v02_lod1.glb",
+      "id": "SV_MTO_PROD_P504_v02_lod1",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/product/mto/SV_MTO_PROD_P504_v02_lod1.glb",
+      "compat_key": "product/mto/SV_MTO_PROD_P504_v02_lod1.glb",
+      "sha256": "7959030317ad20bdae291302390466b7cc0a1f638ad9229384ceb227349371f2",
+      "bytes": 8276,
+      "in_repo": true,
+      "triangles": 88,
+      "materials": 4,
+      "bbox_min_y": 0.0,
+      "anchors": [
+        "HS_ENGRAVE_ZONE",
+        "HS_FOOTPRINT_DIM",
+        "HS_MATERIAL_PROOF"
+      ],
+      "manifold": {
+        "nonManifoldHalfEdges": 0,
+        "boundaryHalfEdges": 0
+      },
+      "mtoExclusive": true,
+      "sku": "P5-04",
+      "track": "mto_express",
+      "legacyAlias": "SV_MTO_PROD_02B_v02"
+    },
+    {
+      "file": "SV_MTO_PROD_P504_v02_lod2.glb",
+      "id": "SV_MTO_PROD_P504_v02_lod2",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "sv-model/product/mto/SV_MTO_PROD_P504_v02_lod2.glb",
+      "compat_key": "product/mto/SV_MTO_PROD_P504_v02_lod2.glb",
+      "sha256": "89d9acad46ee1768193c74da2915b81c4c219fb6d43424749e1c704577924f61",
+      "bytes": 6112,
+      "in_repo": true,
+      "triangles": 48,
+      "materials": 4,
+      "bbox_min_y": 0.0,
+      "anchors": [
+        "HS_ENGRAVE_ZONE",
+        "HS_FOOTPRINT_DIM",
+        "HS_MATERIAL_PROOF"
+      ],
+      "manifold": {
+        "nonManifoldHalfEdges": 0,
+        "boundaryHalfEdges": 0
+      },
+      "mtoExclusive": true,
+      "sku": "P5-04",
+      "track": "mto_express",
+      "legacyAlias": "SV_MTO_PROD_02B_v02"
+    },
+    {
+      "file": "SV_MTO_PROD_CABINET_v02.glb",
+      "id": "SV_MTO_PROD_CABINET_v02",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/product/mto/SV_MTO_PROD_CABINET_v02.glb",
+      "compat_key": "product/mto/SV_MTO_PROD_CABINET_v02.glb",
+      "sha256": "849a0fab8a4de1432d89e65a1e45df208b13393009d2711bc1b1dcf44c0cca2d",
+      "bytes": 16648,
+      "in_repo": true,
+      "triangles": 216,
+      "materials": 6,
+      "bbox_min_y": 0.0,
+      "anchors": [
+        "HS_ENGRAVE_ZONE",
+        "HS_FOOTPRINT_DIM",
+        "HS_MATERIAL_PROOF"
+      ],
+      "manifold": {
+        "nonManifoldHalfEdges": 0,
+        "boundaryHalfEdges": 0
+      },
+      "mtoExclusive": true,
+      "sku": "MTO-CAB-01",
+      "track": "mto_bespoke",
+      "legacyAlias": "SV_MTO_PROD_03_v02"
+    },
+    {
+      "file": "SV_MTO_PROD_CABINET_v02_lod1.glb",
+      "id": "SV_MTO_PROD_CABINET_v02_lod1",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/product/mto/SV_MTO_PROD_CABINET_v02_lod1.glb",
+      "compat_key": "product/mto/SV_MTO_PROD_CABINET_v02_lod1.glb",
+      "sha256": "67276e105cbd00e531df78517da5a51e72810d71d732e6e4a2e468054093215e",
+      "bytes": 15800,
+      "in_repo": true,
+      "triangles": 200,
+      "materials": 6,
+      "bbox_min_y": 0.0,
+      "anchors": [
+        "HS_ENGRAVE_ZONE",
+        "HS_FOOTPRINT_DIM",
+        "HS_MATERIAL_PROOF"
+      ],
+      "manifold": {
+        "nonManifoldHalfEdges": 0,
+        "boundaryHalfEdges": 0
+      },
+      "mtoExclusive": true,
+      "sku": "MTO-CAB-01",
+      "track": "mto_bespoke",
+      "legacyAlias": "SV_MTO_PROD_03_v02"
+    },
+    {
+      "file": "SV_MTO_PROD_CABINET_v02_lod2.glb",
+      "id": "SV_MTO_PROD_CABINET_v02_lod2",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "sv-model/product/mto/SV_MTO_PROD_CABINET_v02_lod2.glb",
+      "compat_key": "product/mto/SV_MTO_PROD_CABINET_v02_lod2.glb",
+      "sha256": "7ab970a8fb34c08e2ce428ca14834b232659983fe6440f92949702990fa2e0dd",
+      "bytes": 14068,
+      "in_repo": true,
+      "triangles": 168,
+      "materials": 6,
+      "bbox_min_y": 0.0,
+      "anchors": [
+        "HS_ENGRAVE_ZONE",
+        "HS_FOOTPRINT_DIM",
+        "HS_MATERIAL_PROOF"
+      ],
+      "manifold": {
+        "nonManifoldHalfEdges": 0,
+        "boundaryHalfEdges": 0
+      },
+      "mtoExclusive": true,
+      "sku": "MTO-CAB-01",
+      "track": "mto_bespoke",
+      "legacyAlias": "SV_MTO_PROD_03_v02"
+    },
+    {
+      "file": "SV_MTO_PROD_CONSOLE_v02.glb",
+      "id": "SV_MTO_PROD_CONSOLE_v02",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/product/mto/SV_MTO_PROD_CONSOLE_v02.glb",
+      "compat_key": "product/mto/SV_MTO_PROD_CONSOLE_v02.glb",
+      "sha256": "7e06c695e81191a801744d1c49385f3006765bdfbdb0f56f63c1e0fd1c930076",
+      "bytes": 13204,
+      "in_repo": true,
+      "triangles": 152,
+      "materials": 6,
+      "bbox_min_y": 0.0,
+      "anchors": [
+        "HS_ENGRAVE_ZONE",
+        "HS_FOOTPRINT_DIM",
+        "HS_MATERIAL_PROOF"
+      ],
+      "manifold": {
+        "nonManifoldHalfEdges": 0,
+        "boundaryHalfEdges": 0
+      },
+      "mtoExclusive": true,
+      "sku": "MTO-CON-01",
+      "track": "mto_bespoke",
+      "legacyAlias": "SV_MTO_PROD_04_v02"
+    },
+    {
+      "file": "SV_MTO_PROD_CONSOLE_v02_lod1.glb",
+      "id": "SV_MTO_PROD_CONSOLE_v02_lod1",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/product/mto/SV_MTO_PROD_CONSOLE_v02_lod1.glb",
+      "compat_key": "product/mto/SV_MTO_PROD_CONSOLE_v02_lod1.glb",
+      "sha256": "35e2a5f030e37476ec50334848fb4f7fdfe1fb37ad4787fe2cae8bf9d6b33a48",
+      "bytes": 12360,
+      "in_repo": true,
+      "triangles": 136,
+      "materials": 6,
+      "bbox_min_y": 0.0,
+      "anchors": [
+        "HS_ENGRAVE_ZONE",
+        "HS_FOOTPRINT_DIM",
+        "HS_MATERIAL_PROOF"
+      ],
+      "manifold": {
+        "nonManifoldHalfEdges": 0,
+        "boundaryHalfEdges": 0
+      },
+      "mtoExclusive": true,
+      "sku": "MTO-CON-01",
+      "track": "mto_bespoke",
+      "legacyAlias": "SV_MTO_PROD_04_v02"
+    },
+    {
+      "file": "SV_MTO_PROD_CONSOLE_v02_lod2.glb",
+      "id": "SV_MTO_PROD_CONSOLE_v02_lod2",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "sv-model/product/mto/SV_MTO_PROD_CONSOLE_v02_lod2.glb",
+      "compat_key": "product/mto/SV_MTO_PROD_CONSOLE_v02_lod2.glb",
+      "sha256": "0985e0afba646c2a9da578e70e6af69e50b939b6ca73ab7c1c09a83dd591bdb2",
+      "bytes": 11492,
+      "in_repo": true,
+      "triangles": 120,
+      "materials": 6,
+      "bbox_min_y": 0.0,
+      "anchors": [
+        "HS_ENGRAVE_ZONE",
+        "HS_FOOTPRINT_DIM",
+        "HS_MATERIAL_PROOF"
+      ],
+      "manifold": {
+        "nonManifoldHalfEdges": 0,
+        "boundaryHalfEdges": 0
+      },
+      "mtoExclusive": true,
+      "sku": "MTO-CON-01",
+      "track": "mto_bespoke",
+      "legacyAlias": "SV_MTO_PROD_04_v02"
+    },
+    {
+      "file": "SV_MTO_PROXY_PEDESTAL.glb",
+      "id": "SV_MTO_PROXY_PEDESTAL",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "sv-model/product/mto/SV_MTO_PROXY_PEDESTAL.glb",
+      "compat_key": "product/mto/SV_MTO_PROXY_PEDESTAL.glb",
+      "sha256": "4e351cb0a38715f3ecc114473cbab4f699fe55c21c8c109c80561416898df81d",
+      "bytes": 7456,
+      "in_repo": true,
+      "triangles": 48,
+      "materials": 4,
+      "bbox_min_y": 0.0,
+      "anchors": [
+        "HS_ENGRAVE_ZONE",
+        "HS_FOOTPRINT_DIM",
+        "HS_MATERIAL_PROOF"
+      ],
+      "manifold": {
+        "nonManifoldHalfEdges": 0,
+        "boundaryHalfEdges": 0
+      },
+      "mtoExclusive": true,
+      "sku": "PROXY",
+      "track": "universal_fallback",
+      "l5_budget_bytes": 10240
     }
-  ]
+  ],
+  "baselineDesignation": "L3r2-A"
 }

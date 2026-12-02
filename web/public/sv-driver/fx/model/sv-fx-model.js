@@ -217,13 +217,179 @@
     }
   }
 
+  function fetchProfileWithTimeout(url, timeoutMs) {
+    var limit = typeof timeoutMs === 'number' ? timeoutMs : DEFAULT_TIMEOUT_MS;
+    if (!url || typeof fetch !== 'function') {
+      return Promise.resolve({ ok: false, fault: 'missing_profile_url', fallback: 'r1' });
+    }
+    return fetchProfile(url, limit)
+      .then(function (parsed) {
+        return { ok: true, profile: parsed };
+      })
+      .catch(function (err) {
+        var msg = String(err && err.message || '');
+        if (err && err.name === 'AbortError') return { ok: false, fault: 'timeout_3000ms', fallback: 'r1' };
+        if (/CORRUPT_PROFILE_JSON/i.test(msg)) return { ok: false, fault: 'corrupt_profile', fallback: 'r1' };
+        if (/PROFILE_HTTP_(\d+)/i.test(msg)) return { ok: false, fault: 'http_' + msg.replace(/\D+/g, ''), fallback: 'r1' };
+        return { ok: false, fault: 'network_error', fallback: 'r1' };
+      });
+  }
+
+  function validateMtoProfile(profile, expectedModelSha256, availableMountNodes) {
+    try {
+      if (!profile || typeof profile !== 'object') {
+        return { ok: false, fault: 'corrupt_profile', fallback: 'r1' };
+      }
+      var sv = String(profile.schema_version || '');
+      if (!sv || sv.indexOf('1.') !== 0) {
+        return { ok: false, fault: 'corrupt_profile', fallback: 'r1' };
+      }
+      var allowedHashes = [];
+      if (profile.model_sha256) allowedHashes.push(String(profile.model_sha256).toLowerCase());
+      var compat = profile.compat_lod_sha256 || profile.lod_sha256;
+      if (compat && typeof compat === 'object') {
+        Object.keys(compat).forEach(function (k) {
+          if (compat[k]) allowedHashes.push(String(compat[k]).toLowerCase());
+        });
+      }
+      if (!allowedHashes.length) {
+        return { ok: false, fault: 'corrupt_profile', fallback: 'r1' };
+      }
+      if (expectedModelSha256) {
+        var exp = String(expectedModelSha256).toLowerCase();
+        if (allowedHashes.indexOf(exp) < 0) {
+          return { ok: false, fault: 'sha256_mismatch', fallback: 'r1' };
+        }
+      }
+      var requiredMount = profile.blueprint_ack_pulse && profile.blueprint_ack_pulse.mount_node;
+      if (requiredMount && Array.isArray(availableMountNodes)) {
+        if (availableMountNodes.indexOf(requiredMount) < 0) {
+          return { ok: false, fault: 'missing_mount', fallback: 'r1' };
+        }
+      }
+      return { ok: true, tier: detectCapabilityTier(), profile: profile };
+    } catch (_) {
+      return { ok: false, fault: 'corrupt_profile', fallback: 'r1' };
+    }
+  }
+
+  function bindStage(opts) {
+    var cfg = opts || {};
+    var modelId = cfg.modelId || 'SV_MP_MTO_STAGE_V1C_v02';
+    var state = {
+      active: false,
+      fallback: 'r1',
+      fault: '',
+      tier: detectCapabilityTier(),
+      profile: null,
+      webglLost: false
+    };
+
+    function degrade(faultCode, fallbackMode) {
+      state.active = false;
+      state.fault = faultCode;
+      state.fallback = fallbackMode || 'r1';
+      recordDegrade(modelId, faultCode);
+      try {
+        if (cfg.hostEl) {
+          cfg.hostEl.setAttribute('data-sv-sfx3-state', 'degraded_' + state.fallback);
+          cfg.hostEl.setAttribute('data-sv-sfx3-fault', faultCode);
+        }
+        if (typeof cfg.onFallback === 'function') {
+          cfg.onFallback({ fault: faultCode, fallback: state.fallback });
+        }
+      } catch (_) {}
+      return { ok: false, active: false, fault: faultCode, fallback: state.fallback };
+    }
+
+    function activateWithProfile(profile) {
+      if (!isSwitchEnabled()) return degrade('disabled_by_switch', 'r1');
+      if (cfg.webglLost || (cfg.stageHandle && typeof cfg.stageHandle.isWebglLost === 'function' && cfg.stageHandle.isWebglLost())) {
+        state.webglLost = true;
+        return degrade('webgl_context_lost', 'cold_2d');
+      }
+      var v = validateMtoProfile(profile, cfg.expectedModelSha256, cfg.availableMountNodes);
+      if (!v.ok) return degrade(v.fault, v.fallback);
+      state.profile = v.profile;
+      state.tier = v.tier;
+      state.active = true;
+      state.fault = '';
+      state.fallback = 'none';
+      telemetry.activations += 1;
+      telemetry.lastTier = 'r2';
+      try {
+        if (cfg.hostEl) {
+          cfg.hostEl.setAttribute('data-sv-sfx3-state', state.tier === 'P-C' ? 'r1_reduced' : 'active');
+          cfg.hostEl.removeAttribute('data-sv-sfx3-fault');
+        }
+      } catch (_) {}
+      return { ok: true, active: true, tier: state.tier, fallback: 'none', profile: state.profile };
+    }
+
+    var readyPromise;
+    if (cfg.inlineProfile) {
+      readyPromise = Promise.resolve(activateWithProfile(cfg.inlineProfile));
+    } else {
+      var profileUrl = cfg.profileUrl || getHostDataset().sfx3MtoProfile || '';
+      readyPromise = fetchProfileWithTimeout(profileUrl, cfg.timeoutMs).then(function (res) {
+        if (!res.ok) return degrade(res.fault, res.fallback);
+        return activateWithProfile(res.profile);
+      });
+    }
+
+    return {
+      ready: readyPromise,
+      getState: function () { return Object.assign({}, state); },
+      notifyWebglContextLost: function () {
+        state.webglLost = true;
+        return degrade('webgl_context_lost', 'cold_2d');
+      },
+      triggerBlueprintAck: function (targets) {
+        try {
+          var t = targets || {};
+          var reduced = isReducedMotion() || state.tier === 'P-C' || !state.active;
+          var dur = reduced ? 0 : Math.min(420, Number((state.profile && state.profile.blueprint_ack_pulse && state.profile.blueprint_ack_pulse.duration_ms) || 420));
+          if (t.spineEl) {
+            t.spineEl.classList.remove('is-ack-pulse');
+            if (dur > 0) {
+              void t.spineEl.offsetWidth;
+              t.spineEl.classList.add('is-ack-pulse');
+              setTimeout(function () {
+                try { t.spineEl.classList.remove('is-ack-pulse'); } catch (_) {}
+              }, dur + 20);
+            }
+          }
+          if (t.stageHandle && typeof t.stageHandle.triggerPedestalAck === 'function' && dur > 0 && !state.webglLost) {
+            t.stageHandle.triggerPedestalAck({ durationMs: dur, mountNode: 'SVFX_pedestal_ack' });
+          }
+          return { ok: true, durationMs: dur, reduced: reduced, mode: dur === 0 ? 'static_receipt_badge' : 'sfx3_pulse' };
+        } catch (_) {
+          return { ok: false, durationMs: 0, reduced: true, mode: 'static_receipt_badge' };
+        }
+      }
+    };
+  }
+
+  var sfx3Api = Object.freeze({
+    __version: '1.1.0',
+    __masterDriver: 'sv-fx-model.js',
+    detectCapabilityTier: detectCapabilityTier,
+    isMotionReduced: isReducedMotion,
+    isEnabled: isSwitchEnabled,
+    validateProfile: validateMtoProfile,
+    fetchProfileWithTimeout: fetchProfileWithTimeout,
+    bindStage: bindStage
+  });
+
   SV.fx.model = Object.freeze({
-    __version: '1.0.0',
+    __version: '1.1.0',
     isSwitchEnabled: isSwitchEnabled,
     isReducedMotion: isReducedMotion,
     detectCapabilityTier: detectCapabilityTier,
     validateProfile: validateProfile,
     attach: attach,
+    bindStage: bindStage,
+    sfx3: sfx3Api,
     getTelemetry: function () {
       return {
         activations: telemetry.activations,
@@ -235,4 +401,6 @@
       profileCache = Object.create(null);
     }
   });
+
+  SV.sfx3 = sfx3Api;
 })(window);

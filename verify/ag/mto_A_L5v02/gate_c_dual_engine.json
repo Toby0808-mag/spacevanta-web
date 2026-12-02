@@ -1,0 +1,654 @@
+{
+  "total": 20,
+  "passed": 20,
+  "results": [
+    {
+      "url": "http://127.0.0.1:42667/assets/3d/ecosystem/mto/SV_MOTHER_MTO_v01.glb",
+      "gltfLoader": {
+        "ok": true,
+        "loadMs": 15.1,
+        "meshes": 0,
+        "tris": 0,
+        "minY": null,
+        "anchors": []
+      },
+      "r3fUseGLTF": {
+        "ok": true,
+        "meshes": 0,
+        "tris": 0,
+        "minY": null,
+        "nodesCount": 11,
+        "materialsCount": 0,
+        "anchors": [],
+        "loadMs": 83.3
+      },
+      "pass": true
+    },
+    {
+      "url": "http://127.0.0.1:42667/assets/3d/ecosystem/mto/SV_MP_MTO_STAGE_V1C_v02.glb",
+      "gltfLoader": {
+        "ok": true,
+        "loadMs": 16.5,
+        "meshes": 25,
+        "tris": 460,
+        "minY": 0,
+        "anchors": [
+          "hero_mto_mount",
+          "SVFX_pedestal_ack",
+          "SVFX_seam_spine_out",
+          "HS_MTO_01_SAT_01",
+          "HS_MTO_01_SAT_02",
+          "HS_MTO_01_SAT_03",
+          "HS_MTO_01_SAT_04"
+        ]
+      },
+      "r3fUseGLTF": {
+        "ok": true,
+        "meshes": 25,
+        "tris": 460,
+        "minY": 0,
+        "nodesCount": 24,
+        "materialsCount": 5,
+        "anchors": [
+          "hero_mto_mount",
+          "SVFX_pedestal_ack",
+          "SVFX_seam_spine_out",
+          "HS_MTO_01_SAT_01",
+          "HS_MTO_01_SAT_02",
+          "HS_MTO_01_SAT_03",
+          "HS_MTO_01_SAT_04"
+        ],
+        "loadMs": 44.5
+      },
+      "pass": true
+    },
+    {
+      "url": "http://127.0.0.1:42667/assets/3d/ecosystem/mto/SV_MP_MTO_STAGE_V1C_v02_lod1.glb",
+      "gltfLoader": {
+        "ok": true,
+        "loadMs": 10.2,
+        "meshes": 21,
+        "tris": 284,
+        "minY": 0,
+        "anchors": [
+          "hero_mto_mount",
+          "SVFX_pedestal_ack",
+          "SVFX_seam_spine_out",
+          "HS_MTO_01_SAT_01",
+          "HS_MTO_01_SAT_02",
+          "HS_MTO_01_SAT_03",
+          "HS_MTO_01_SAT_04"
+        ]
+      },
+      "r3fUseGLTF": {
+        "ok": true,
+        "meshes": 21,
+        "tris": 284,
+        "minY": 0,
+        "nodesCount": 23,
+        "materialsCount": 5,
+        "anchors": [
+          "hero_mto_mount",
+          "SVFX_pedestal_ack",
+          "SVFX_seam_spine_out",
+          "HS_MTO_01_SAT_01",
+          "HS_MTO_01_SAT_02",
+          "HS_MTO_01_SAT_03",
+          "HS_MTO_01_SAT_04"
+        ],
+        "loadMs": 41.3
+      },
+      "pass": true
+    },
+    {
+      "url": "http://127.0.0.1:42667/assets/3d/ecosystem/mto/SV_MP_MTO_STAGE_V1C_v02_lod2.glb",
+      "gltfLoader": {
+        "ok": true,
+        "loadMs": 8.6,
+        "meshes": 20,
+        "tris": 240,
+        "minY": 0,
+        "anchors": [
+          "hero_mto_mount",
+          "SVFX_pedestal_ack",
+          "SVFX_seam_spine_out",
+          "HS_MTO_01_SAT_01",
+          "HS_MTO_01_SAT_02",
+          "HS_MTO_01_SAT_03",
+          "HS_MTO_01_SAT_04"
+        ]
+      },
+      "r3fUseGLTF": {
+        "ok": true,
+        "meshes": 20,
+        "tris": 240,
+        "minY": 0,
+        "nodesCount": 22,
+        "materialsCount": 4,
+        "anchors": [
+          "hero_mto_mount",
+          "SVFX_pedestal_ack",
+          "SVFX_seam_spine_out",
+          "HS_MTO_01_SAT_01",
+          "HS_MTO_01_SAT_02",
+          "HS_MTO_01_SAT_03",
+          "HS_MTO_01_SAT_04"
+        ],
+        "loadMs": 41.1
+      },
+      "pass": true
+    },
+    {
+      "url": "http://127.0.0.1:42667/assets/3d/products/mto/SV_MTO_PROD_P505_v02.glb",
+      "gltfLoader": {
+        "ok": true,
+        "loadMs": 6.2,
+        "meshes": 4,
+        "tris": 1024,
+        "minY": 0,
+        "anchors": [
+          "HS_ENGRAVE_ZONE",
+          "HS_FOOTPRINT_DIM",
+          "HS_MATERIAL_PROOF"
+        ]
+      },
+      "r3fUseGLTF": {
+        "ok": true,
+        "meshes": 4,
+        "tris": 1024,
+        "minY": 0,
+        "nodesCount": 10,
+        "materialsCount": 4,
+        "anchors": [
+          "HS_ENGRAVE_ZONE",
+          "HS_FOOTPRINT_DIM",
+          "HS_MATERIAL_PROOF"
+        ],
+        "loadMs": 41.1
+      },
+      "pass": true
+    },
+    {
+      "url": "http://127.0.0.1:42667/assets/3d/products/mto/SV_MTO_PROD_P505_v02_lod1.glb",
+      "gltfLoader": {
+        "ok": true,
+        "loadMs": 4.5,
+        "meshes": 4,
+        "tris": 640,
+        "minY": 0,
+        "anchors": [
+          "HS_ENGRAVE_ZONE",
+          "HS_FOOTPRINT_DIM",
+          "HS_MATERIAL_PROOF"
+        ]
+      },
+      "r3fUseGLTF": {
+        "ok": true,
+        "meshes": 4,
+        "tris": 640,
+        "minY": 0,
+        "nodesCount": 10,
+        "materialsCount": 4,
+        "anchors": [
+          "HS_ENGRAVE_ZONE",
+          "HS_FOOTPRINT_DIM",
+          "HS_MATERIAL_PROOF"
+        ],
+        "loadMs": 28.4
+      },
+      "pass": true
+    },
+    {
+      "url": "http://127.0.0.1:42667/assets/3d/products/mto/SV_MTO_PROD_P505_v02_lod2.glb",
+      "gltfLoader": {
+        "ok": true,
+        "loadMs": 4.8,
+        "meshes": 4,
+        "tris": 448,
+        "minY": 0,
+        "anchors": [
+          "HS_ENGRAVE_ZONE",
+          "HS_FOOTPRINT_DIM",
+          "HS_MATERIAL_PROOF"
+        ]
+      },
+      "r3fUseGLTF": {
+        "ok": true,
+        "meshes": 4,
+        "tris": 448,
+        "minY": 0,
+        "nodesCount": 10,
+        "materialsCount": 4,
+        "anchors": [
+          "HS_ENGRAVE_ZONE",
+          "HS_FOOTPRINT_DIM",
+          "HS_MATERIAL_PROOF"
+        ],
+        "loadMs": 23
+      },
+      "pass": true
+    },
+    {
+      "url": "http://127.0.0.1:42667/assets/3d/products/mto/SV_MTO_PROD_P508_v02.glb",
+      "gltfLoader": {
+        "ok": true,
+        "loadMs": 6.7,
+        "meshes": 4,
+        "tris": 744,
+        "minY": 0,
+        "anchors": [
+          "HS_ENGRAVE_ZONE",
+          "HS_FOOTPRINT_DIM",
+          "HS_MATERIAL_PROOF"
+        ]
+      },
+      "r3fUseGLTF": {
+        "ok": true,
+        "meshes": 4,
+        "tris": 744,
+        "minY": 0,
+        "nodesCount": 10,
+        "materialsCount": 4,
+        "anchors": [
+          "HS_ENGRAVE_ZONE",
+          "HS_FOOTPRINT_DIM",
+          "HS_MATERIAL_PROOF"
+        ],
+        "loadMs": 28.3
+      },
+      "pass": true
+    },
+    {
+      "url": "http://127.0.0.1:42667/assets/3d/products/mto/SV_MTO_PROD_P508_v02_lod1.glb",
+      "gltfLoader": {
+        "ok": true,
+        "loadMs": 7.1,
+        "meshes": 4,
+        "tris": 480,
+        "minY": 0,
+        "anchors": [
+          "HS_ENGRAVE_ZONE",
+          "HS_FOOTPRINT_DIM",
+          "HS_MATERIAL_PROOF"
+        ]
+      },
+      "r3fUseGLTF": {
+        "ok": true,
+        "meshes": 4,
+        "tris": 480,
+        "minY": 0,
+        "nodesCount": 10,
+        "materialsCount": 4,
+        "anchors": [
+          "HS_ENGRAVE_ZONE",
+          "HS_FOOTPRINT_DIM",
+          "HS_MATERIAL_PROOF"
+        ],
+        "loadMs": 23.8
+      },
+      "pass": true
+    },
+    {
+      "url": "http://127.0.0.1:42667/assets/3d/products/mto/SV_MTO_PROD_P508_v02_lod2.glb",
+      "gltfLoader": {
+        "ok": true,
+        "loadMs": 5.5,
+        "meshes": 4,
+        "tris": 332,
+        "minY": 0,
+        "anchors": [
+          "HS_ENGRAVE_ZONE",
+          "HS_FOOTPRINT_DIM",
+          "HS_MATERIAL_PROOF"
+        ]
+      },
+      "r3fUseGLTF": {
+        "ok": true,
+        "meshes": 4,
+        "tris": 332,
+        "minY": 0,
+        "nodesCount": 10,
+        "materialsCount": 4,
+        "anchors": [
+          "HS_ENGRAVE_ZONE",
+          "HS_FOOTPRINT_DIM",
+          "HS_MATERIAL_PROOF"
+        ],
+        "loadMs": 37.3
+      },
+      "pass": true
+    },
+    {
+      "url": "http://127.0.0.1:42667/assets/3d/products/mto/SV_MTO_PROD_P504_v02.glb",
+      "gltfLoader": {
+        "ok": true,
+        "loadMs": 8.3,
+        "meshes": 4,
+        "tris": 128,
+        "minY": 0,
+        "anchors": [
+          "HS_ENGRAVE_ZONE",
+          "HS_FOOTPRINT_DIM",
+          "HS_MATERIAL_PROOF"
+        ]
+      },
+      "r3fUseGLTF": {
+        "ok": true,
+        "meshes": 4,
+        "tris": 128,
+        "minY": 0,
+        "nodesCount": 10,
+        "materialsCount": 4,
+        "anchors": [
+          "HS_ENGRAVE_ZONE",
+          "HS_FOOTPRINT_DIM",
+          "HS_MATERIAL_PROOF"
+        ],
+        "loadMs": 49.3
+      },
+      "pass": true
+    },
+    {
+      "url": "http://127.0.0.1:42667/assets/3d/products/mto/SV_MTO_PROD_P504_v02_lod1.glb",
+      "gltfLoader": {
+        "ok": true,
+        "loadMs": 8.5,
+        "meshes": 4,
+        "tris": 88,
+        "minY": 0,
+        "anchors": [
+          "HS_ENGRAVE_ZONE",
+          "HS_FOOTPRINT_DIM",
+          "HS_MATERIAL_PROOF"
+        ]
+      },
+      "r3fUseGLTF": {
+        "ok": true,
+        "meshes": 4,
+        "tris": 88,
+        "minY": 0,
+        "nodesCount": 10,
+        "materialsCount": 4,
+        "anchors": [
+          "HS_ENGRAVE_ZONE",
+          "HS_FOOTPRINT_DIM",
+          "HS_MATERIAL_PROOF"
+        ],
+        "loadMs": 38.1
+      },
+      "pass": true
+    },
+    {
+      "url": "http://127.0.0.1:42667/assets/3d/products/mto/SV_MTO_PROD_P504_v02_lod2.glb",
+      "gltfLoader": {
+        "ok": true,
+        "loadMs": 5.7,
+        "meshes": 4,
+        "tris": 48,
+        "minY": 0,
+        "anchors": [
+          "HS_ENGRAVE_ZONE",
+          "HS_FOOTPRINT_DIM",
+          "HS_MATERIAL_PROOF"
+        ]
+      },
+      "r3fUseGLTF": {
+        "ok": true,
+        "meshes": 4,
+        "tris": 48,
+        "minY": 0,
+        "nodesCount": 10,
+        "materialsCount": 4,
+        "anchors": [
+          "HS_ENGRAVE_ZONE",
+          "HS_FOOTPRINT_DIM",
+          "HS_MATERIAL_PROOF"
+        ],
+        "loadMs": 37.8
+      },
+      "pass": true
+    },
+    {
+      "url": "http://127.0.0.1:42667/assets/3d/products/mto/SV_MTO_PROD_CABINET_v02.glb",
+      "gltfLoader": {
+        "ok": true,
+        "loadMs": 4.3,
+        "meshes": 6,
+        "tris": 216,
+        "minY": 0,
+        "anchors": [
+          "HS_ENGRAVE_ZONE",
+          "HS_FOOTPRINT_DIM",
+          "HS_MATERIAL_PROOF"
+        ]
+      },
+      "r3fUseGLTF": {
+        "ok": true,
+        "meshes": 6,
+        "tris": 216,
+        "minY": 0,
+        "nodesCount": 12,
+        "materialsCount": 6,
+        "anchors": [
+          "HS_ENGRAVE_ZONE",
+          "HS_FOOTPRINT_DIM",
+          "HS_MATERIAL_PROOF"
+        ],
+        "loadMs": 43.5
+      },
+      "pass": true
+    },
+    {
+      "url": "http://127.0.0.1:42667/assets/3d/products/mto/SV_MTO_PROD_CABINET_v02_lod1.glb",
+      "gltfLoader": {
+        "ok": true,
+        "loadMs": 6,
+        "meshes": 6,
+        "tris": 200,
+        "minY": 0,
+        "anchors": [
+          "HS_ENGRAVE_ZONE",
+          "HS_FOOTPRINT_DIM",
+          "HS_MATERIAL_PROOF"
+        ]
+      },
+      "r3fUseGLTF": {
+        "ok": true,
+        "meshes": 6,
+        "tris": 200,
+        "minY": 0,
+        "nodesCount": 12,
+        "materialsCount": 6,
+        "anchors": [
+          "HS_ENGRAVE_ZONE",
+          "HS_FOOTPRINT_DIM",
+          "HS_MATERIAL_PROOF"
+        ],
+        "loadMs": 48.1
+      },
+      "pass": true
+    },
+    {
+      "url": "http://127.0.0.1:42667/assets/3d/products/mto/SV_MTO_PROD_CABINET_v02_lod2.glb",
+      "gltfLoader": {
+        "ok": true,
+        "loadMs": 10.9,
+        "meshes": 6,
+        "tris": 168,
+        "minY": 0,
+        "anchors": [
+          "HS_ENGRAVE_ZONE",
+          "HS_FOOTPRINT_DIM",
+          "HS_MATERIAL_PROOF"
+        ]
+      },
+      "r3fUseGLTF": {
+        "ok": true,
+        "meshes": 6,
+        "tris": 168,
+        "minY": 0,
+        "nodesCount": 12,
+        "materialsCount": 6,
+        "anchors": [
+          "HS_ENGRAVE_ZONE",
+          "HS_FOOTPRINT_DIM",
+          "HS_MATERIAL_PROOF"
+        ],
+        "loadMs": 52
+      },
+      "pass": true
+    },
+    {
+      "url": "http://127.0.0.1:42667/assets/3d/products/mto/SV_MTO_PROD_CONSOLE_v02.glb",
+      "gltfLoader": {
+        "ok": true,
+        "loadMs": 8.6,
+        "meshes": 6,
+        "tris": 152,
+        "minY": 0,
+        "anchors": [
+          "HS_ENGRAVE_ZONE",
+          "HS_FOOTPRINT_DIM",
+          "HS_MATERIAL_PROOF"
+        ]
+      },
+      "r3fUseGLTF": {
+        "ok": true,
+        "meshes": 6,
+        "tris": 152,
+        "minY": 0,
+        "nodesCount": 12,
+        "materialsCount": 6,
+        "anchors": [
+          "HS_ENGRAVE_ZONE",
+          "HS_FOOTPRINT_DIM",
+          "HS_MATERIAL_PROOF"
+        ],
+        "loadMs": 46.9
+      },
+      "pass": true
+    },
+    {
+      "url": "http://127.0.0.1:42667/assets/3d/products/mto/SV_MTO_PROD_CONSOLE_v02_lod1.glb",
+      "gltfLoader": {
+        "ok": true,
+        "loadMs": 9,
+        "meshes": 6,
+        "tris": 136,
+        "minY": 0,
+        "anchors": [
+          "HS_ENGRAVE_ZONE",
+          "HS_FOOTPRINT_DIM",
+          "HS_MATERIAL_PROOF"
+        ]
+      },
+      "r3fUseGLTF": {
+        "ok": true,
+        "meshes": 6,
+        "tris": 136,
+        "minY": 0,
+        "nodesCount": 12,
+        "materialsCount": 6,
+        "anchors": [
+          "HS_ENGRAVE_ZONE",
+          "HS_FOOTPRINT_DIM",
+          "HS_MATERIAL_PROOF"
+        ],
+        "loadMs": 32.1
+      },
+      "pass": true
+    },
+    {
+      "url": "http://127.0.0.1:42667/assets/3d/products/mto/SV_MTO_PROD_CONSOLE_v02_lod2.glb",
+      "gltfLoader": {
+        "ok": true,
+        "loadMs": 6.7,
+        "meshes": 6,
+        "tris": 120,
+        "minY": 0,
+        "anchors": [
+          "HS_ENGRAVE_ZONE",
+          "HS_FOOTPRINT_DIM",
+          "HS_MATERIAL_PROOF"
+        ]
+      },
+      "r3fUseGLTF": {
+        "ok": true,
+        "meshes": 6,
+        "tris": 120,
+        "minY": 0,
+        "nodesCount": 12,
+        "materialsCount": 6,
+        "anchors": [
+          "HS_ENGRAVE_ZONE",
+          "HS_FOOTPRINT_DIM",
+          "HS_MATERIAL_PROOF"
+        ],
+        "loadMs": 29.3
+      },
+      "pass": true
+    },
+    {
+      "url": "http://127.0.0.1:42667/assets/3d/products/mto/SV_MTO_PROXY_PEDESTAL.glb",
+      "gltfLoader": {
+        "ok": true,
+        "loadMs": 6.3,
+        "meshes": 4,
+        "tris": 48,
+        "minY": 0,
+        "anchors": [
+          "HS_ENGRAVE_ZONE",
+          "HS_FOOTPRINT_DIM",
+          "HS_MATERIAL_PROOF"
+        ]
+      },
+      "r3fUseGLTF": {
+        "ok": true,
+        "meshes": 4,
+        "tris": 48,
+        "minY": 0,
+        "nodesCount": 10,
+        "materialsCount": 4,
+        "anchors": [
+          "HS_ENGRAVE_ZONE",
+          "HS_FOOTPRINT_DIM",
+          "HS_MATERIAL_PROOF"
+        ],
+        "loadMs": 36.9
+      },
+      "pass": true
+    }
+  ],
+  "faults": [
+    {
+      "case": "http_404",
+      "url": "http://127.0.0.1:42667/fault/404.glb",
+      "caughtSilently": true,
+      "error": "HTTP_404",
+      "elapsedMs": 4.6
+    },
+    {
+      "case": "http_503",
+      "url": "http://127.0.0.1:42667/fault/503.glb",
+      "caughtSilently": true,
+      "error": "HTTP_503",
+      "elapsedMs": 2.7
+    },
+    {
+      "case": "corrupt_glb",
+      "url": "http://127.0.0.1:42667/fault/corrupt.glb",
+      "caughtSilently": true,
+      "error": "Unexpected token 'N', \"NOT_A_VALI\"... is not valid JSON",
+      "elapsedMs": 6.2
+    },
+    {
+      "case": "timeout_3000ms",
+      "url": "http://127.0.0.1:42667/fault/slow.glb",
+      "caughtSilently": true,
+      "error": "timeout_3000ms",
+      "elapsedMs": 3000.8
+    }
+  ],
+  "uncaughtPageErrors": [],
+  "allPassed": true
+}

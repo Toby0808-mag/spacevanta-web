@@ -294,14 +294,30 @@
 /* S4 Lab & S5 Heavy-MTO (alpha = 0%) */
 .sv-sr-s4,
 .sv-sr-s5 {
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
   padding: 18px 20px;
   border: 1px solid var(--sv-line, var(--svd-line));
   border-radius: var(--svd-chamfer, 2px);
   background: var(--sv-paper, var(--svd-paper));
+}
+
+.sv-sr-s4 {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.sv-sr-s5__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.sv-sr-s5__corner {
+  width: 100%;
 }
 
 @media (max-width: 900px) {

@@ -255,7 +255,27 @@
       Draft.seedFromScene(sceneId);
     }
 
+    function mountMtoCorner() {
+      var cornerSlot = root.querySelector('[data-sv-mto-corner-slot]');
+      if (!cornerSlot || mode === 'hub') return;
+      var SV = global.SpaceVanta;
+      if (!SV || !SV.models || !SV.models.mto || typeof SV.models.mto.mountCornerCard !== 'function') return;
+      var m = Draft.resolveMarketFromUrl();
+      var isCoffeeCorner = sceneId === 'coffee-corner-30cm';
+      SV.models.mto.mountCornerCard(cornerSlot, {
+        productIndex: isCoffeeCorner ? 4 : 3,
+        sku: isCoffeeCorner ? 'MTO-CON-01' : 'MTO-CAB-01',
+        sceneContext: {
+          id: sceneId,
+          slug: sceneId,
+          depthCm: isCoffeeCorner ? 30 : 28
+        },
+        market: (m && m.code) ? String(m.code).toLowerCase() : 'hk'
+      });
+    }
+
     applyLinks();
+    mountMtoCorner();
     renderHub();
     renderDetail(Draft.getDraft());
 
@@ -263,6 +283,11 @@
       applyLinks();
       renderHub();
       renderDetail(draft);
+    });
+
+    global.addEventListener('sv:market', function () {
+      applyLinks();
+      mountMtoCorner();
     });
 
     root._svGetA1Stats = function () { return { dispatched: a1Stats.dispatched, blocked: a1Stats.blocked }; };

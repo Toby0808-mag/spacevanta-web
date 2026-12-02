@@ -196,6 +196,32 @@
       }
       return fetchNetwork(url, opts.timeout || cfg.timeout);
     },
+    post: function (key, path, body, opts) {
+      opts = opts || {};
+      var url = SV.api.url(key, path);
+      if (!url || typeof fetch !== 'function') return Promise.resolve({ ok: false, degraded: true, error: 'endpoint_unconfigured' });
+      var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, opts.timeout || cfg.timeout);
+      return fetch(url, {
+        method: 'POST',
+        credentials: 'omit',
+        headers: { 'content-type': 'application/json; charset=utf-8' },
+        body: JSON.stringify(body || {}),
+        signal: ctl ? ctl.signal : undefined
+      })
+        .then(function (r) {
+          clearTimeout(timer);
+          return r.json().then(function (j) {
+            return Object.assign({ httpStatus: r.status }, j || {});
+          }).catch(function () {
+            return { ok: r.ok, httpStatus: r.status };
+          });
+        })
+        .catch(function (err) {
+          clearTimeout(timer);
+          return { ok: false, degraded: true, error: (err && err.name === 'AbortError') ? 'timeout_3000ms' : 'network_offline' };
+        });
+    },
     stats: function () {
       return Object.assign({}, apiStats);
     }

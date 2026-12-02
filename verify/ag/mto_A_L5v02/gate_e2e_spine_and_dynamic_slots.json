@@ -1,0 +1,288 @@
+{
+  "desktop": {
+    "s0AndD01": {
+      "stats": {
+        "glbStageLoaded": false,
+        "cachedDrivers": [],
+        "active3DCanvases": 0
+      },
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "hasZeroCharged": true,
+      "has72hReview": true,
+      "hasDDP": true,
+      "footerHasGuangdong": true,
+      "footerHasSolelyStripe": true,
+      "footerHasSoldBy": false,
+      "bodyHasBareMustache": false,
+      "bodyHasHkdSymbol": false
+    },
+    "satelliteSwitches": [
+      {
+        "slotIdx": 1,
+        "syncMs": 1.1,
+        "s1Sku": "P5-08",
+        "s2Title": "Dehua Kiln Matcha Bowl & Engraved Chasen Box",
+        "s3Sku": "P5-08",
+        "s3Title": "Dehua Kiln Matcha Bowl & Engraved Chasen Box",
+        "trackAHidden": false,
+        "synced": true
+      },
+      {
+        "slotIdx": 2,
+        "syncMs": 0.9,
+        "s1Sku": "MTO-CAB-01",
+        "s2Title": "Custom Narrow Alcove Storage Cabinet",
+        "s3Sku": "MTO-CAB-01",
+        "s3Title": "Custom Narrow Alcove Storage Cabinet",
+        "trackAHidden": true,
+        "synced": true
+      },
+      {
+        "slotIdx": 3,
+        "syncMs": 1,
+        "s1Sku": "MTO-CON-01",
+        "s2Title": "Sintered Stone Micro Coffee Console",
+        "s3Sku": "MTO-CON-01",
+        "s3Title": "Sintered Stone Micro Coffee Console",
+        "trackAHidden": true,
+        "synced": true
+      },
+      {
+        "slotIdx": 0,
+        "syncMs": 3.4,
+        "s1Sku": "P5-05",
+        "s2Title": "Yongkang Lead-Free Ceramic-Lined Tumbler",
+        "s3Sku": "P5-05",
+        "s3Title": "Yongkang Lead-Free Ceramic-Lined Tumbler",
+        "trackAHidden": false,
+        "synced": true
+      }
+    ],
+    "hot3DAndBidirectionalSync": {
+      "stats": {
+        "glbStageLoaded": true,
+        "cachedDrivers": [
+          "glbStage"
+        ],
+        "active3DCanvases": 1
+      },
+      "pins": [
+        {
+          "anchor": "HS_ENGRAVE_ZONE",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "anchor": "HS_FOOTPRINT_DIM",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "anchor": "HS_MATERIAL_PROOF",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "allPinsMin44px": true,
+      "s2CardActive": true,
+      "s3DimsInch": "3.2 × 3.2 × 6.1 in",
+      "s3DimsCm": "8.2 × 8.2 × 15.6 cm",
+      "unitToggleWorked": true
+    },
+    "uncaughtErrors": []
+  },
+  "mobile": {
+    "innerWidth": 375,
+    "scrollWidth": 375,
+    "zeroHorizontalScroll": true,
+    "s0Webgl": 0,
+    "syncMs": 1,
+    "s3Sku": "MTO-CAB-01",
+    "cls": 0,
+    "uncaughtErrors": []
+  },
+  "dynamicSlotTests": [
+    {
+      "syncMs": 1.4,
+      "resolvedSku": "P5-08",
+      "isProxy": false,
+      "glbUrl": "http://127.0.0.1:42667/r2-mock/product/mto/SV_MTO_PROD_P508_v02.glb",
+      "reroutedFromSku": null,
+      "resolvedSource": "level1_admin_override",
+      "s1Sku": "P5-08",
+      "s2Title": "Dehua Kiln Matcha Bowl & Engraved Chasen Box",
+      "s3Sku": "P5-08",
+      "s3Title": "Dehua Kiln Matcha Bowl & Engraved Chasen Box",
+      "spineSynced": true,
+      "case": "slot2_P508",
+      "expectedSku": "P5-08",
+      "pass": true
+    },
+    {
+      "syncMs": 1.5,
+      "resolvedSku": "P5-04",
+      "isProxy": false,
+      "glbUrl": "http://127.0.0.1:42667/r2-mock/product/mto/SV_MTO_PROD_P504_v02.glb",
+      "reroutedFromSku": null,
+      "resolvedSource": "level1_admin_override",
+      "s1Sku": "P5-04",
+      "s2Title": "Zero-Asbestos Diatomite Nameplate Mat",
+      "s3Sku": "P5-04",
+      "s3Title": "Zero-Asbestos Diatomite Nameplate Mat",
+      "spineSynced": true,
+      "case": "slot2_P504",
+      "expectedSku": "P5-04",
+      "pass": true
+    },
+    {
+      "syncMs": 1.2,
+      "resolvedSku": "P5-08",
+      "isProxy": false,
+      "glbUrl": "http://127.0.0.1:42667/r2-mock/product/mto/SV_MTO_PROD_P508_v02.glb",
+      "reroutedFromSku": null,
+      "resolvedSource": "level2_catalog_default",
+      "s1Sku": "P5-08",
+      "s2Title": "Dehua Kiln Matcha Bowl & Engraved Chasen Box",
+      "s3Sku": "P5-08",
+      "s3Title": "Dehua Kiln Matcha Bowl & Engraved Chasen Box",
+      "spineSynced": true,
+      "case": "slot2_empty_default",
+      "expectedSku": "P5-08",
+      "pass": true
+    },
+    {
+      "syncMs": 1.3,
+      "resolvedSku": "MTO-NEW-TEST-99",
+      "isProxy": true,
+      "glbUrl": "http://127.0.0.1:42667/r2-mock/product/mto/SV_MTO_PROXY_PEDESTAL.glb",
+      "reroutedFromSku": null,
+      "resolvedSource": "level3_proxy_pedestal",
+      "s1Sku": "MTO-NEW-TEST-99 · SV_MTO_PROXY_PEDESTAL",
+      "s2Title": "Custom Specimen · MTO-NEW-TEST-99",
+      "s3Sku": "MTO-NEW-TEST-99",
+      "s3Title": "Custom Specimen · MTO-NEW-TEST-99",
+      "spineSynced": true,
+      "case": "slot2_custom_proxy",
+      "expectedSku": "MTO-NEW-TEST-99",
+      "pass": true
+    },
+    {
+      "syncMs": 1,
+      "resolvedSku": "MTO-PANT-01",
+      "isProxy": false,
+      "glbUrl": "http://127.0.0.1:42667/r2-mock/product/mto/SV_MTO_PROD_CABINET_v02.glb",
+      "reroutedFromSku": "MTO-CAB-01",
+      "resolvedSource": "level1_admin_market_reroute",
+      "s1Sku": "MTO-PANT-01",
+      "s2Title": "Architectural Kitchen & Pantry Side Rack (US Compliant)",
+      "s3Sku": "MTO-PANT-01",
+      "s3Title": "Architectural Kitchen & Pantry Side Rack (US Compliant)",
+      "spineSynced": true,
+      "case": "market_us_anti_dumping_reroute",
+      "expectedSku": "MTO-PANT-01",
+      "pass": true
+    }
+  ],
+  "trackA": {
+    "draftSaved": true,
+    "draft": {
+      "version": 1,
+      "market": "hk",
+      "sourceScene": "",
+      "bays": [
+        "p5-05",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "engravingText": "TOBY-01",
+      "engravingPlain": false,
+      "dietary": [],
+      "crossPoolIds": [],
+      "mtoExpressSku": "P5-05",
+      "updatedAt": 1796215698138
+    },
+    "feedbackVisible": true
+  },
+  "trackB": {
+    "bannedAppliancePreScreen": {
+      "blocked": true,
+      "postsDispatched": 0,
+      "message": "Pre-screen compliance block: Powered Dishwashers (100% Cleared · High-Voltage / Compliance Risk). No request was submitted and $0 was charged."
+    },
+    "z1ZeroBlockAndIdempotency": {
+      "clickDispatchMs": 1.4,
+      "rapid3ClicksPostsDispatched": 1,
+      "idempotencyPassed": true,
+      "receiptCode": "SV-8824-MTO2",
+      "receiptMsg": "Request logged as Pending Feasibility Review ($0 charged). Our Dongguan engineers will review tolerances & customs compliance within 72 hours and email your ruling.",
+      "payloadMarket": "HK"
+    },
+    "desktopCLS": 0
+  },
+  "statusTracker": {
+    "checks": {
+      "feasibleWithHold32h": {
+        "code": "SV-HOLD-32H",
+        "badge": "Feasible & Quoted",
+        "holdHidden": false,
+        "holdText": "Quote Hold Window: 32 hours (up to 1 free specification revision available).",
+        "reasonHidden": true,
+        "actionsHidden": false
+      },
+      "feasibleWithoutHoldHidden": {
+        "code": "SV-HOLD-NONE",
+        "badge": "Feasible & Quoted",
+        "holdHidden": true,
+        "holdText": "",
+        "reasonHidden": true,
+        "actionsHidden": false
+      },
+      "adjustmentNeeded": {
+        "code": "SV-ADJ-0001",
+        "badge": "Adjustment Needed",
+        "holdHidden": true,
+        "holdText": "",
+        "reasonHidden": false,
+        "actionsHidden": true
+      },
+      "declinedZeroCharged": {
+        "code": "SV-DEC-0001",
+        "badge": "Declined · $0 Charged",
+        "holdHidden": true,
+        "holdText": "",
+        "reasonHidden": false,
+        "actionsHidden": true
+      }
+    },
+    "holdDynamicPass": true,
+    "threeWayRulingsPass": true
+  },
+  "reducedMotion": {
+    "ackResult": {
+      "ok": true,
+      "durationMs": 0,
+      "reduced": true,
+      "mode": "static_receipt_badge"
+    },
+    "zeroMsPass": true
+  },
+  "scene01CornerCard": {
+    "card": {
+      "sku": "MTO-CON-01",
+      "cardWebgl": "0",
+      "globalWebgl": 0,
+      "href": "/pages/mto?slot=MTO-CON-01&scene=coffee-corner-30cm&dim_d=30"
+    },
+    "handoff": {
+      "activeSku": "MTO-CON-01",
+      "activeDepthCm": 30,
+      "s3Dims": "60 × 30 × 84 cm"
+    },
+    "uncaughtErrors": [],
+    "pass": true
+  }
+}

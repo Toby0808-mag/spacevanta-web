@@ -233,17 +233,175 @@
   min-height: 280px;
 }
 
+/* MTO L5@v02.1 3D Projected Hotspot Overlay (>= 44x44px, zero bare hex) */
+.sv-mto-hotspot-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+}
+
+.sv-mto-hotspot-pin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sv-mto-hotspot-pin__dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: var(--sv-gunmetal, var(--svd-gunmetal));
+  color: var(--sv-paper, var(--svd-paper));
+  border: 2px solid var(--sv-seam, var(--svd-seam));
+  box-shadow: 0 0 0 1px var(--sv-seam-aura, var(--svd-seam-aura));
+  transition: transform var(--svd-dur, 200ms) var(--svd-ease, ease),
+              background var(--svd-dur, 200ms) var(--svd-ease, ease);
+}
+
+.sv-mto-hotspot-pin[aria-pressed="true"] .sv-mto-hotspot-pin__dot {
+  background: var(--sv-sage-tint, var(--svd-sage-tint));
+  color: var(--sv-ink, var(--svd-ink));
+  transform: scale(1.12);
+}
+
+.sv-mto-hotspot-pin:focus-visible {
+  outline: none;
+}
+
+.sv-mto-hotspot-pin:focus-visible .sv-mto-hotspot-pin__dot {
+  box-shadow: var(--svd-focus);
+}
+
+/* Scene 01 Complete the Corner S0 Cold 2D Card (0 WebGL · 0 GLB) */
+.sv-mto-corner-card {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: var(--svd-s4, 16px);
+  align-items: center;
+  padding: var(--svd-s4, 16px);
+  background: var(--sv-paper, var(--svd-paper));
+  border: 1.5px solid var(--sv-gunmetal, var(--svd-gunmetal));
+  border-top: 2px solid var(--sv-seam, var(--svd-seam));
+  box-shadow: inset 0 1px 0 var(--sv-seam-aura, var(--svd-seam-aura));
+  border-radius: var(--svd-r-md, 10px);
+  color: var(--sv-ink, var(--svd-ink));
+}
+
+.sv-mto-corner-card__media {
+  width: 112px;
+  height: 112px;
+  background: var(--sv-paper-subtle, var(--svd-paper-2));
+  border: 1px solid var(--sv-line, var(--svd-line));
+  border-radius: var(--svd-r-sm, 6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.sv-mto-corner-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.sv-mto-corner-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sv-mto-corner-card__badge {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--sv-sage-tint, var(--svd-sage-tint));
+  color: var(--sv-ink, var(--svd-ink));
+}
+
+.sv-mto-corner-card__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--sv-ink, var(--svd-ink));
+}
+
+.sv-mto-corner-card__desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--sv-ink-soft, var(--svd-ink-soft));
+}
+
+.sv-mto-corner-card__cta {
+  align-self: flex-start;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 14px;
+  margin-top: 4px;
+  border-radius: var(--svd-r-sm, 6px);
+  background: var(--sv-gunmetal, var(--svd-gunmetal));
+  color: var(--sv-paper, var(--svd-paper));
+  border-top: 2px solid var(--sv-seam, var(--svd-seam));
+  box-shadow: inset 0 1px 0 var(--sv-seam-aura, var(--svd-seam-aura));
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sv-mto-corner-card__cta:focus-visible {
+  outline: none;
+  box-shadow: var(--svd-focus);
+}
+
+@media (max-width: 600px) {
+  .sv-mto-corner-card {
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px;
+  }
+  .sv-mto-corner-card__media {
+    width: 84px;
+    height: 84px;
+  }
+}
+
 /* Reduced Motion / ?sv_motion=off: 0ms instant state transitions */
 [data-sv-motion="off"] .sv-drv-btn,
 [data-sv-motion="off"] .sv-drv-hs-btn,
-[data-sv-motion="off"] .sv-drv-promote-backdrop {
+[data-sv-motion="off"] .sv-drv-promote-backdrop,
+[data-sv-motion="off"] .sv-mto-hotspot-pin__dot {
   transition-duration: 0ms !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .sv-drv-btn,
   .sv-drv-hs-btn,
-  .sv-drv-promote-backdrop {
+  .sv-drv-promote-backdrop,
+  .sv-mto-hotspot-pin__dot {
     transition-duration: 0ms !important;
   }
 }
