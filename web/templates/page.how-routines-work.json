@@ -1,0 +1,24 @@
+{
+  "sections": {
+    "sv-mechanism-rules-hub": {
+      "type": "sv-mechanism-rules-hub",
+      "settings": {
+        "heading": "How Routines, Bundle Boxes & Custom Studio Work.",
+        "lead_copy": "One clear reference for our dynamic 6-bay routine tiers, Dongguan single-parcel DDP consolidation, and 72-hour Custom Studio feasibility evaluations.",
+        "routines_route": "/pages/routines",
+        "bundles_route": "/pages/bundles",
+        "mto_route": "/pages/mto",
+        "ddp_route": "/pages/shipping-ddp-guarantee",
+        "lab_route": "/pages/quality-lab-reports",
+        "legal_route": "/pages/policies-business-information-legal-documents",
+        "contact_route": "/pages/contact"
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    }
+  },
+  "order": [
+    "sv-mechanism-rules-hub"
+  ]
+}

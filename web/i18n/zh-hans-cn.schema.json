@@ -8153,6 +8153,19 @@
           "label": "Bundle Studio handoff route"
         }
       }
+    },
+    "sv_mechanism_hub": {
+      "name": "SV Mechanism Rules Hub (L5@v01)",
+      "category": "Space Vanta",
+      "heading_label": "Page Heading (H1)",
+      "lead_label": "Introductory Summary",
+      "routines_route_label": "Scene Routines Route",
+      "bundles_route_label": "Bundle Studio Route",
+      "mto_route_label": "Custom Studio (MTO) Route",
+      "ddp_route_label": "DDP Delivery Guarantee Route",
+      "lab_route_label": "Lab Reports Archive Route",
+      "legal_route_label": "Legal Entity Disclosure Route",
+      "contact_route_label": "Contact Support Route"
     }
   },
   "blocks": {
