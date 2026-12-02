@@ -8153,6 +8153,24 @@
           "label": "Bundle Studio handoff route"
         }
       }
+    },
+    "sv_guide_article": {
+      "main_name": "SV Guide Article Main (L5@v01)",
+      "embed_name": "SV Guide Routine Embed (L5@v01)",
+      "category": "Space Vanta",
+      "preset_label": "Fallback Guide Preset (Empty Article Preview)",
+      "preset_coffee": "01 · 30cm Narrow Coffee Bar Guide",
+      "preset_matcha": "02 · 30s Cold-Soluble Matcha Guide",
+      "preset_oats": "03 · Low-GI Savory Oats Guide",
+      "scene_id_label": "Linked Scene Context ID",
+      "readtime_label": "Reading Time Label",
+      "embed_heading_label": "Routine Embed Heading",
+      "mto_note_label": "Show Optional Custom Alcove (MTO) Feasibility Note",
+      "lab_route_label": "Lab Reports Archive Route",
+      "bundles_route_label": "Bundle Studio Route",
+      "routines_route_label": "Scene Routines Route",
+      "mto_route_label": "Custom Studio (MTO) Route",
+      "legal_route_label": "Legal Entity Disclosure Route"
     }
   },
   "blocks": {
