@@ -31,11 +31,25 @@
     locale: ds.locale || '',
     pageType: ds.pageType || '',
     seasonEnabled: ds.seasonEnabled !== 'false',
+    caPhase1NonFoodOnly: ds.caPhase1NonfoodOnly !== 'false',
+    fx: {
+      enabled: ds.fxEnabled !== 'false',
+      opening: ds.fxOpening !== 'false',
+      component: ds.fxComponent !== 'false',
+      model: ds.fxModel !== 'false',
+      page: ds.fxPage !== 'false',
+      pdpTier: ds.fxPdpTier || 'off'
+    },
     timeout: 3000
   };
 
   /* ---- market: path key (hk root, /en-us/ ...) + delivery country (sv_ship_to > store country > market default) ---- */
   var MARKETS = { hk: 'HK', ca: 'CA', gb: 'GB', us: 'US', au: 'AU', sg: 'SG' };
+  var STOREFRONT_CURRENCIES = [
+    { key: 'us', label: 'United States (USD)', currency: 'USD' },
+    { key: 'gb', label: 'United Kingdom (GBP)', currency: 'GBP' },
+    { key: 'ca', label: 'Canada (CAD)', currency: 'CAD' }
+  ];
   function pathKey() {
     var m = /^\/[a-z]{2,3}-(hk|us|ca|gb|au|sg)(?=\/|$)/i.exec(location.pathname);
     return m ? m[1].toLowerCase() : '';
@@ -50,17 +64,23 @@
   }
   var marketState = null;
   function computeMarket() {
-    var key = pathKey() || (MARKETS[cfg.defaultMarket] ? cfg.defaultMarket : 'hk');
+    var pk = pathKey();
+    var key = pk || (MARKETS[cfg.defaultMarket] ? cfg.defaultMarket : 'hk');
     var saved = savedCountry();
     var country = saved || cfg.storeCountry || MARKETS[key];
-    return { key: key, country: country, source: saved ? 'saved' : (cfg.storeCountry ? 'store' : 'market') };
+    var caNonFoodOnly = pk === 'ca' && cfg.caPhase1NonFoodOnly;
+    window.SVMarket = window.SVMarket || {};
+    window.SVMarket.caNonFoodOnly = caNonFoodOnly;
+    window.SVMarket.currencies = STOREFRONT_CURRENCIES;
+    return { key: key, country: country, caNonFoodOnly: caNonFoodOnly, source: saved ? 'saved' : (cfg.storeCountry ? 'store' : 'market') };
   }
   SV.market = {
     list: function () { return Object.keys(MARKETS); },
-    get: function () { if (!marketState) marketState = computeMarket(); return { key: marketState.key, country: marketState.country, source: marketState.source }; },
+    currencies: function () { return STOREFRONT_CURRENCIES.slice(); },
+    get: function () { if (!marketState) marketState = computeMarket(); return { key: marketState.key, country: marketState.country, caNonFoodOnly: marketState.caNonFoodOnly, source: marketState.source }; },
     refresh: function () {
       var next = computeMarket();
-      if (!marketState || next.key !== marketState.key || next.country !== marketState.country) { marketState = next; emit('sv:market', SV.market.get()); }
+      if (!marketState || next.key !== marketState.key || next.country !== marketState.country || next.caNonFoodOnly !== marketState.caNonFoodOnly) { marketState = next; emit('sv:market', SV.market.get()); }
       return SV.market.get();
     }
   };

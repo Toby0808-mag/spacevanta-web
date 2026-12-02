@@ -2231,6 +2231,58 @@
           "id": "sv_season_enabled",
           "label": "t:settings_schema.sv_dna.settings.sv_season_enabled.label",
           "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "sv_ca_phase1_nonfood_only",
+          "label": "t:settings_schema.sv_dna.settings.sv_ca_phase1_nonfood_only.label",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "sv_fx_enabled",
+          "label": "t:settings_schema.sv_dna.settings.sv_fx_enabled.label",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "sv_fx_opening",
+          "label": "t:settings_schema.sv_dna.settings.sv_fx_opening.label",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "sv_fx_component",
+          "label": "t:settings_schema.sv_dna.settings.sv_fx_component.label",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "sv_fx_model",
+          "label": "t:settings_schema.sv_dna.settings.sv_fx_model.label",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "sv_fx_page",
+          "label": "t:settings_schema.sv_dna.settings.sv_fx_page.label",
+          "default": true
+        },
+        {
+          "type": "select",
+          "id": "sv_fx_pdp_tier",
+          "label": "t:settings_schema.sv_dna.settings.sv_fx_pdp_tier.label",
+          "default": "off",
+          "options": [
+            {
+              "value": "off",
+              "label": "t:settings_schema.sv_dna.settings.sv_fx_pdp_tier.options_0.label"
+            },
+            {
+              "value": "r2",
+              "label": "t:settings_schema.sv_dna.settings.sv_fx_pdp_tier.options_1.label"
+            }
+          ]
         }
       ]
     }

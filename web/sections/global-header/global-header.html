@@ -100,15 +100,12 @@
       <nav class="sv-hdr-nav-desktop" aria-label="Primary navigation" data-i18n-aria="header.a11y.primary_nav">
         <ul class="sv-hdr-nav-desktop__list">
           <li>
-            <button
-              type="button"
-              class="sv-hdr-nav-link sv-hdr-nav-btn"
-              data-sv-anchor="A1"
-              data-sv-trigger="shop"
-              aria-expanded="false"
-              aria-controls="sv-hdr-shop-panel"
-              data-i18n="header.nav.shop"
-            >Shop</button>
+            <a
+              class="sv-hdr-nav-link"
+              href="/pages/routines"
+              data-sv-route-key="ROUTE_ROUTINE_HUB"
+              data-i18n="header.nav.routines"
+            >Shop by Routine</a>
           </li>
           <li>
             <a
@@ -116,7 +113,15 @@
               href="/pages/bundles"
               data-sv-route-key="ROUTE_BUNDLE_MASTER"
               data-i18n="header.nav.bundles"
-            >Bundles</a>
+            >Build Your Box</a>
+          </li>
+          <li>
+            <a
+              class="sv-hdr-nav-link"
+              href="/collections/all"
+              data-sv-route-key="ROUTE_COLLECTION_ALL"
+              data-i18n="header.nav.shop"
+            >Everyday Pantry &amp; Home</a>
           </li>
           <li>
             <a
@@ -124,23 +129,22 @@
               href="/pages/mto"
               data-sv-route-key="ROUTE_MTO_ENTRY"
               data-i18n="header.nav.mto"
-            >Made to Order</a>
+            >Custom Studio</a>
           </li>
           <li>
-            <button
-              type="button"
-              class="sv-hdr-nav-link sv-hdr-nav-btn"
-              data-sv-anchor="A2"
-              data-sv-trigger="menu"
-              aria-expanded="false"
-              aria-controls="sv-hdr-menu-drawer"
-              data-i18n="header.nav.menu"
-            >Menu</button>
+            <a
+              class="sv-hdr-nav-link"
+              href="/pages/trust"
+              data-sv-route-key="ROUTE_TRUST_HUB"
+              data-i18n="header.nav.trust"
+            >Lab Reports &amp; Quality</a>
           </li>
         </ul>
       </nav>
 
       <div class="sv-hdr-main__right">
+        <div hidden data-sv-future-slot="privilege"></div>
+        <div hidden data-sv-future-slot="order-tracking"></div>
         <button
           type="button"
           class="sv-hdr-icon-btn sv-hdr-desktop-only"
@@ -376,10 +380,7 @@
             <select class="sv-hdr-select" name="market" data-sv-market-select>
               <option value="en-us">United States (USD · $)</option>
               <option value="en-gb">United Kingdom (GBP · £)</option>
-              <option value="en-au">Australia (AUD · A$)</option>
               <option value="en-ca">Canada (CAD · C$)</option>
-              <option value="en-sg">Singapore (SGD · S$)</option>
-              <option value="en-hk">Hong Kong (HKD · HK$)</option>
             </select>
           </label>
           <label class="sv-hdr-field">
