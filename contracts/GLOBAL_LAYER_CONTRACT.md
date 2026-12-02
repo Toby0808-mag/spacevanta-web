@@ -6,18 +6,24 @@
 
 ## 一、全局加载顺序（`web/layout/theme.html` 强制冻结）
 
-1. **`<head>` 唯一全局入口**：`{{#component "sv-dna-head" /}}`
+1. **`<head>` 唯一全局入口**：`{{#component "sv-dna-head" /}}`（全站唯一公共资源与驱动层入口，**严禁任何 Section 重复加载下述公共 CSS/JS**）
    - **共有静态样式（CSS）**：
      1. `public/sv-dna/dna.tokens.css`（全站唯一色板 `--svd-*` / `--sv-*`、间距、字号、层级、动效时长、6 大总闸）
      2. `public/sv-dna/dna.primitives.css`（全站唯一 `[hidden]` / `[data-sv-open="false"]` 防炸开硬规则、Portal 浮层、Toast、SR 播报、按钮、信任带、V-P5 降级壳、G-0 安全区、Seam Aura）
-     3. `public/sv-driver/sv-driver.css`（3D 舞台容器与 V-P5 静帧通用样式）
+     3. `public/sv-dna/sv-tagcard.css`（B 代统一 SV-TagCard 样式）
+     4. `public/sv-driver/sv-driver.css` + `public/sv-driver/sv-motion.css`（3D 舞台容器、V-P5 静帧与全站统一动效样式）
    - **公共第三方依赖**：`public/sv-vendor/three/` 通过 `<script type="importmap">` 统一映射（`three`、`GLTFLoader.js`、`BufferGeometryUtils.js`、`SkeletonUtils.js`）。
    - **全局驱动层脚本（`<head>` 内严格按序 `defer`，确保早于所有模版脚本执行）**：
-     1. `public/sv-dna/sv-core.js` → 挂载 `window.SpaceVanta`（`config` / `market` / `season` / `api` / `slots`）
-     2. `public/sv-dna/dna.runtime.js` → 挂载 `window.SpaceVanta.kit` + 统一桥接 `window.SVRootPortal`（浮层互斥、Esc、焦点归还、inert、Toast、SR、2.5s 防重锁、G-0 守卫、6 大总闸）
-     3. `public/sv-cart/sv-cart.js` → 挂载 `window.SVCart`（2.5s 幂等加购 + 顶栏角标同步，绝不触碰 Checkout）
-      4. `public/sv-driver/sv-driver-hub.js` → 挂载 `window.SpaceVanta.models`（统一收拢 MTO / Bundle / Scene 三条模型与 Worker 链路，0-WebGL 页零加载）
-      5. `components/sv-driver/sv-seam-field-mount.html`（`public/sv-driver/sv-seam-field.{css,js}`）→ 挂载 SoftFX 1.0 `window.SV.seamField`（全局潮汐微隙软特效，模板层 + 运行时双重 Checkout 零注入）
+     1. `public/sv-dna/sv-core.js` → 挂载 `window.SpaceVanta`（`config` / `market` / `season` / `api` 含并发去重 + 跨页 `sessionStorage` SWR 缓存 / `slots`）
+     2. `public/sv-dna/sv-tagcard.js` → 挂载统一 SV-TagCard 渲染器
+     3. `public/sv-dna/dna.runtime.js` → 挂载 `window.SpaceVanta.kit` + 统一桥接 `window.SVRootPortal`（浮层互斥、Esc、焦点归还、inert、Toast、SR、2.5s 防重锁、G-0 守卫、6 大总闸）
+     4. `public/sv-cart/sv-cart.js` → 挂载 `window.SVCart`（2.5s 幂等加购 + `addBatch` + 顶栏角标/抽屉同步，绝不触碰 Checkout）
+     5. `public/sv-driver/catalog-adapter/CatalogFeedAdapter.js` → 挂载统一商品目录适配器 `window.SpaceVanta.catalog`（45 SKU + MTO 双轨 + 盲插新 SKU 适配）
+     6. `public/sv-driver/fx/model/sv-fx-model.js` + `sv-sfx3-runtime.js` → 挂载统一模型软特效驱动 SFX-3
+     7. `public/sv-driver/sv-driver-hub.js`（`v1.5.0`）→ 挂载 `window.SpaceVanta.models`（统一收拢 MTO `L5@v02.1` / Bundle `L5@v02` / Scene 三条模型与 Worker 链路，0-WebGL 页零加载 + `models.stats()`）
+     8. `public/sv-routine-fusion/sv-routine-draft.js` → 挂载全站跨页 6-bay 统一草稿总线 `window.SVRoutineDraft`（`localStorage['sv_routine_draft_v1']`）
+     9. `public/sv-routine-fusion/sv-ddp-passport.js` → 挂载全站 DDP 通关护照控制器 `window.SVDDPPassport`
+     10. `components/sv-driver/sv-seam-field-mount.html`（`public/sv-driver/sv-seam-field.{css,js}`）→ 挂载 SoftFX 1.0 `window.SV.seamField`（全局潮汐微隙软特效，模板层 + 运行时双重 Checkout 零注入）
 2. **`<body>` 顶部唯一 DOM 锚点**：`{{#component "sv-dna-body" /}}`（位于 `header-group` 之前）
    - `[data-sv-dna]`：全站唯一配置节点（Theme Settings 注入的 Worker 端点、R2 根路径、驱动模块 `asset_url()`）
    - `#sv-root-portal`：全站唯一浮层/抽屉根容器（`data-open="false"`）

@@ -1,5 +1,3 @@
-{{#var sv_motion_css = "sv-driver/sv-motion.css" | asset_url() /}}
-{{#stylesheet sv_motion_css unique_key=sv_motion_css preload=true rel="stylesheet" /}}
 {{#var sv_rf_css = "sv-routine-fusion/sv-routine-fusion.css" | asset_url() /}}
 {{#stylesheet sv_rf_css unique_key=sv_rf_css preload=true rel="stylesheet" /}}
 {{#var sv_bd_css = "sv-bundle-desk/sv-bundle-workspace.css" | asset_url() /}}
@@ -238,14 +236,8 @@
   </script>
 </section>
 
-{{#var sv_cat_js = "sv-driver/catalog-adapter/CatalogFeedAdapter.js" | asset_url() /}}
-{{#var sv_draft_js = "sv-routine-fusion/sv-routine-draft.js" | asset_url() /}}
-{{#var sv_ddp_js = "sv-routine-fusion/sv-ddp-passport.js" | asset_url() /}}
 {{#var sv_tray_js = "sv-routine-fusion/sv-fusion-tray.js" | asset_url() /}}
 {{#var sv_bd_js = "sv-bundle-desk/sv-bundle-workspace.js" | asset_url() /}}
-<script src="{{ sv_cat_js }}" defer></script>
-<script src="{{ sv_draft_js }}" defer></script>
-<script src="{{ sv_ddp_js }}" defer></script>
 <script src="{{ sv_tray_js }}" defer></script>
 <script src="{{ sv_bd_js }}" defer></script>
 

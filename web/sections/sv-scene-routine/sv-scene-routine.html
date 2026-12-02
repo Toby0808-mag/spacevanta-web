@@ -1,5 +1,3 @@
-{{#var sv_motion_css = "sv-driver/sv-motion.css" | asset_url() /}}
-{{#stylesheet sv_motion_css unique_key=sv_motion_css preload=true rel="stylesheet" /}}
 {{#var sv_rf_css = "sv-routine-fusion/sv-routine-fusion.css" | asset_url() /}}
 {{#stylesheet sv_rf_css unique_key=sv_rf_css preload=true rel="stylesheet" /}}
 {{#var sv_sr_css = "sv-scene-routine/sv-scene-routine.css" | asset_url() /}}
@@ -134,13 +132,9 @@
   {{#component "sv-routine-fusion/sv-what-arrives-drawer" /}}
 </section>
 
-<script src="{{ "sv-driver/catalog-adapter/CatalogFeedAdapter.js" | asset_url() }}" defer></script>
-<script src="{{ "sv-driver/fx/model/sv-fx-model.js" | asset_url() }}" defer></script>
-<script src="{{ "sv-routine-fusion/sv-routine-draft.js" | asset_url() }}" defer></script>
 <script src="{{ "sv-routine-fusion/sv-fusion-tray.js" | asset_url() }}" defer></script>
 <script src="{{ "sv-routine-fusion/sv-fusion-controls.js" | asset_url() }}" defer></script>
 <script src="{{ "sv-routine-fusion/sv-what-arrives.js" | asset_url() }}" defer></script>
-<script src="{{ "sv-routine-fusion/sv-ddp-passport.js" | asset_url() }}" defer></script>
 <script src="{{ "sv-scene-routine/sv-scene-routine.js" | asset_url() }}" defer></script>
 
 {{#schema}}

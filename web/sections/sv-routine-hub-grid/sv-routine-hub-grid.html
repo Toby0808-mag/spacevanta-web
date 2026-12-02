@@ -98,13 +98,7 @@
   </template>
 </section>
 
-{{#var sv_cat_js = "sv-driver/catalog-adapter/CatalogFeedAdapter.js" | asset_url() /}}
-{{#var sv_draft_js = "sv-routine-fusion/sv-routine-draft.js" | asset_url() /}}
-{{#var sv_ddp_js = "sv-routine-fusion/sv-ddp-passport.js" | asset_url() /}}
 {{#var sv_sh_js = "sv-scene-hub/sv-scene-hub.js" | asset_url() /}}
-<script src="{{ sv_cat_js }}" defer></script>
-<script src="{{ sv_draft_js }}" defer></script>
-<script src="{{ sv_ddp_js }}" defer></script>
 <script src="{{ sv_sh_js }}" defer></script>
 
 {{#schema}}

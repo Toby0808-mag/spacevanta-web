@@ -19,11 +19,11 @@
           <svg class="sv-ftr-col__chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </summary>
         <ul class="sv-ftr-col__list">
-          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_cat_01 | default("#sv-global-footer") }}" data-route-key="route.cat_01">Breakfast &amp; Drinks</a></li>
-          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_cat_02 | default("#sv-global-footer") }}" data-route-key="route.cat_02">Snacks &amp; Treats</a></li>
-          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_cat_03 | default("#sv-global-footer") }}" data-route-key="route.cat_03">Home Essentials</a></li>
-          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_scene_showcase | default("#home-core-showcase") }}" data-route-key="route.scene_showcase">Shop by Scene</a></li>
-          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_collection_all | default("#home-catalog-shelf") }}" data-route-key="route.collection_all">Shop All</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_cat_01 | default("/collections/all") }}" data-route-key="route.cat_01">Breakfast &amp; Drinks</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_cat_02 | default("/collections/all") }}" data-route-key="route.cat_02">Snacks &amp; Treats</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_cat_03 | default("/collections/all") }}" data-route-key="route.cat_03">Home Essentials</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_scene_showcase | default("/pages/routines") }}" data-route-key="route.scene_showcase">Shop by Scene</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_collection_all | default("/collections/all") }}" data-route-key="route.collection_all">Shop All</a></li>
         </ul>
       </details>
 
@@ -33,11 +33,11 @@
           <svg class="sv-ftr-col__chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </summary>
         <ul class="sv-ftr-col__list">
-          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_policy_shipping | default("#sv-global-footer") }}" data-route-key="route.policy_shipping">Shipping &amp; Duties Policy</a></li>
-          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_market_details | default("#sv-global-footer") }}" data-route-key="route.market_details">Market Shipping Details</a></li>
-          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_order_tracking | default("#sv-global-footer") }}" data-route-key="route.order_tracking">Order Tracking</a></li>
-          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_policy_returns | default("#sv-global-footer") }}" data-route-key="route.policy_returns">Returns &amp; Refunds</a></li>
-          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_faq | default("#sv-global-footer") }}" data-route-key="route.faq">FAQ</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_policy_shipping | default("/pages/shipping-ddp-guarantee") }}" data-route-key="route.policy_shipping">Shipping &amp; Duties Policy</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_market_details | default("/pages/shipping-ddp-guarantee") }}" data-route-key="route.market_details">Market Shipping Details</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_order_tracking | default("/pages/contact") }}" data-route-key="route.order_tracking">Order Tracking</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_policy_returns | default("/pages/shipping-ddp-guarantee#refund-first") }}" data-route-key="route.policy_returns">Returns &amp; Refunds</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_faq | default("/pages/contact#faq") }}" data-route-key="route.faq">FAQ</a></li>
         </ul>
       </details>
 
@@ -47,11 +47,11 @@
           <svg class="sv-ftr-col__chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </summary>
         <ul class="sv-ftr-col__list">
-          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_bundle_master | default("#home-core-showcase") }}" data-route-key="route.bundle_master">Build a Bundle</a></li>
-          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_mto_statement | default("#home-core-showcase") }}" data-route-key="route.mto_statement">Made to Order Statement</a></li>
-          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_mto_status | default("#sv-global-footer") }}" data-route-key="route.mto_status">MTO Request Status</a></li>
-          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_privilege_policy | default("#sv-global-footer") }}" data-route-key="route.privilege_policy">Privilege Program</a></li>
-          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_how_it_works | default("#sv-global-footer") }}" data-route-key="route.how_it_works">How It Works</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_bundle_master | default("/pages/bundles") }}" data-route-key="route.bundle_master">Build a Bundle</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_mto_statement | default("/pages/mto") }}" data-route-key="route.mto_statement">Made to Order Statement</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_mto_status | default("/pages/contact") }}" data-route-key="route.mto_status">MTO Request Status</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_privilege_policy | default("/pages/MemberSystem") }}" data-route-key="route.privilege_policy">Privilege Program</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_how_it_works | default("/pages/how-routines-work") }}" data-route-key="route.how_it_works">How It Works</a></li>
         </ul>
       </details>
 
@@ -61,11 +61,11 @@
           <svg class="sv-ftr-col__chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </summary>
         <ul class="sv-ftr-col__list">
-          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_about | default("#sv-global-footer") }}" data-route-key="route.about">About <span translate="no" class="notranslate">Space Vanta</span></a></li>
-          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_legal_docs | default("#sv-global-footer") }}" data-route-key="route.legal_docs">Business Info &amp; Legal Docs</a></li>
-          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_policy_privacy | default("#sv-global-footer") }}" data-route-key="route.policy_privacy">Privacy Policy</a></li>
-          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_policy_terms | default("#sv-global-footer") }}" data-route-key="route.policy_terms">Terms of Service</a></li>
-          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_customer_care | default("#sv-global-footer") }}" data-route-key="route.customer_care">Customer Care</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_about | default("/pages/about") }}" data-route-key="route.about">About <span translate="no" class="notranslate">Space Vanta</span></a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_legal_docs | default("/pages/legal-entity-disclosure") }}" data-route-key="route.legal_docs">Business Info &amp; Legal Docs</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_policy_privacy | default("/pages/quality-lab-reports") }}" data-route-key="route.policy_privacy">Quality Lab Reports</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_policy_terms | default("/pages/policy-doc") }}" data-route-key="route.policy_terms">Privacy &amp; Terms</a></li>
+          <li><a class="sv-ftr-col__link" href="{{ section.settings.route_customer_care | default("/pages/contact") }}" data-route-key="route.customer_care">Customer Care</a></li>
         </ul>
       </details>
     </nav>
