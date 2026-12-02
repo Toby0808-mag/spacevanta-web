@@ -8153,6 +8153,17 @@
           "label": "Bundle Studio handoff route"
         }
       }
+    },
+    "sv_lab_archive": {
+      "hero_name": "SV Lab Archive Hero",
+      "ledger_name": "SV Lab Archive Ledger",
+      "category": "SpaceVanta",
+      "heading_label": "Heading",
+      "subtitle_label": "Subtitle",
+      "routines_route_label": "Scene routines route",
+      "bundles_route_label": "Bundles workspace route",
+      "legal_route_label": "Legal entity disclosure route",
+      "contact_route_label": "Contact support route"
     }
   },
   "blocks": {

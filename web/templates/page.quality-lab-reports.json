@@ -1,0 +1,30 @@
+{
+  "sections": {
+    "sv-lab-archive-hero": {
+      "type": "sv-lab-archive-hero",
+      "settings": {
+        "heading": "Quality Archive & Supplier Lab Reports.",
+        "subtitle": "We select from vetted partner makers who provide accredited third-party lab reports (CNAS / ISO 17025 / SGS / PONY) for their production batches. Before sealing your parcel at our Dongguan hub, Space Vanta reviews batch documentation on file and applies destination-compliant English or bilingual EN/FR over-labeling."
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    },
+    "sv-lab-archive-ledger": {
+      "type": "sv-lab-archive-ledger",
+      "settings": {
+        "routines_route": "/pages/routines",
+        "bundles_route": "/pages/bundles",
+        "legal_route": "/pages/policies-business-information-legal-documents",
+        "contact_route": "/pages/contact"
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    }
+  },
+  "order": [
+    "sv-lab-archive-hero",
+    "sv-lab-archive-ledger"
+  ]
+}
