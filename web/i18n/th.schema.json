@@ -8037,6 +8037,18 @@
           "label": "Bundle Studio handoff route"
         }
       }
+    },
+    "sv_mto_spine": {
+      "name": "SV MTO Spine Studio",
+      "category": "SpaceVanta",
+      "heading_label": "Heading",
+      "subtitle_label": "Subtitle",
+      "slot_1_label": "Slot 1 SKU override (Track A)",
+      "slot_2_label": "Slot 2 SKU override (Track A)",
+      "slot_3_label": "Slot 3 SKU override (Track B)",
+      "slot_4_label": "Slot 4 SKU override (Track B)",
+      "bundles_route_label": "Bundle workspace route",
+      "lab_route_label": "Lab reports route"
     }
   },
   "blocks": {

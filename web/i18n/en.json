@@ -873,5 +873,9 @@
     "brand_lock_note": "SpaceVanta, Space Vanta, Bundle, MTO, Scene must keep translate='no' class='notranslate'",
     "default_market": "hk",
     "settlement_currency": "HKD"
+  },
+  "sv_mto_spine": {
+    "heading": "Custom Studio. Feasibility-Reviewed Within Verified Tolerances.",
+    "submit_cta": "Request Feasibility Review (/bin/bash Charged Today)"
   }
 }
