@@ -29,6 +29,10 @@
       {{/if}}
     </header>
 
+    <div class="sv-col-ca-banner" data-sv-ca-banner hidden>
+      Canada Phase-1 Compact Home &amp; 48h Studio Edition
+    </div>
+
     <div class="sv-col-bar" id="sv-col-bar" data-sv-seam="edge">
       <nav class="sv-col-a5-rail" aria-label="Top collections">
         <a
@@ -36,25 +40,27 @@
           href="{{ section.settings.tab_01_url | default("/collections/all") }}"
           data-sv-col-tab="all"
           {{#if collection.handle == "all" || !(collection.handle)}}aria-current="page"{{/if}}
-        >{{ section.settings.tab_01_label | default("All Products") }}</a>
+        >{{ section.settings.tab_01_label | default("All Curated") }}</a>
         <a
           class="sv-col-a5-tab"
           href="{{ section.settings.tab_02_url | default("/collections/breakfast-drinks") }}"
           data-sv-col-tab="breakfast-drinks"
+          data-sv-edible-tab="true"
           {{#if collection.handle == "breakfast-drinks"}}aria-current="page"{{/if}}
-        >{{ section.settings.tab_02_label | default("Breakfast & Drinks") }}</a>
+        >{{ section.settings.tab_02_label | default("Coffee, Tea & Breakfast") }}</a>
         <a
           class="sv-col-a5-tab"
           href="{{ section.settings.tab_03_url | default("/collections/snacks-treats") }}"
           data-sv-col-tab="snacks-treats"
+          data-sv-edible-tab="true"
           {{#if collection.handle == "snacks-treats"}}aria-current="page"{{/if}}
-        >{{ section.settings.tab_03_label | default("Snacks & Treats") }}</a>
+        >{{ section.settings.tab_03_label | default("Clean Snacks") }}</a>
         <a
           class="sv-col-a5-tab"
           href="{{ section.settings.tab_04_url | default("/collections/home-essentials") }}"
           data-sv-col-tab="home-essentials"
           {{#if collection.handle == "home-essentials"}}aria-current="page"{{/if}}
-        >{{ section.settings.tab_04_label | default("Home Essentials") }}</a>
+        >{{ section.settings.tab_04_label | default("Compact Home & Custom") }}</a>
       </nav>
 
       <div class="sv-col-controls">
@@ -70,6 +76,17 @@
           <option value="newest">Newest</option>
         </select>
       </div>
+    </div>
+
+    <div class="sv-col-pill-rail" data-sv-col-pills role="group" aria-label="Clean-label and fulfillment filters">
+      <button type="button" class="sv-col-pill" data-sv-filter-pill="all" aria-pressed="true">All</button>
+      <button type="button" class="sv-col-pill" data-sv-filter-pill="regular" aria-pressed="false">Regular Stock</button>
+      <button type="button" class="sv-col-pill" data-sv-filter-pill="mto_48h" aria-pressed="false"><span translate="no" class="notranslate">MTO</span> · 48h Laser/Cut</button>
+      <button type="button" class="sv-col-pill" data-sv-filter-pill="nut-free" data-sv-edible-pill="true" aria-pressed="false">Nut-Free</button>
+      <button type="button" class="sv-col-pill" data-sv-filter-pill="caffeine-free" data-sv-edible-pill="true" aria-pressed="false">Caffeine-Free</button>
+      <button type="button" class="sv-col-pill" data-sv-filter-pill="zero-added-sugar" data-sv-edible-pill="true" aria-pressed="false">0g Added Sugar</button>
+      <button type="button" class="sv-col-pill" data-sv-filter-pill="plant-based" data-sv-edible-pill="true" aria-pressed="false">100% Plant-Based</button>
+      <button type="button" class="sv-col-pill" data-sv-filter-pill="fits-30cm" aria-pressed="false">Fits 30cm Counter</button>
     </div>
 
     <div class="sv-col-grid-wrap" id="sv-col-grid">
@@ -93,6 +110,9 @@
               data-sv-price-num="{{ p_price }}"
               data-sv-in-stock="{{#if product.available}}true{{#else /}}false{{/if}}"
               data-sv-multi="{{#if p_var_count > 1}}true{{#else /}}false{{/if}}"
+              data-sv-tags="{{ product.tags | join(',') }}"
+              data-sv-fulfillment-mode="{{ product.metafields.sv_fulfillment.mode }}"
+              data-sv-cert-id="{{ product.metafields.sv_qa.cert_id }}"
               data-sv-is-food="{{#if collection.handle == "breakfast-drinks" || collection.handle == "snacks-treats"}}true{{#else /}}false{{/if}}"
               data-sv-season-eligible="{{#if collection.handle == "home-essentials"}}true{{#else /}}false{{/if}}"
               data-sv-order-feat="{{ forloop.index }}"
@@ -116,19 +136,26 @@
                 {{/if}}
               </a>
               <div class="sv-col-card__body">
+                <div class="sv-col-card__tagcard">
+                  {{#component "sv-driver/sv-tagcard" mode=product.metafields.sv_fulfillment.mode tags=product.tags air_eligible=product.metafields.sv_fulfillment.air_eligible size="card" /}}
+                </div>
                 <h2 class="sv-col-card__title"><a href="{{ product.url }}">{{ product.title }}</a></h2>
-                {{#if product.vendor}}
-                  <p class="sv-col-card__maker">{{ product.vendor }}</p>
-                {{/if}}
+                <p class="sv-col-card__maker">
+                  {{ product.vendor | default("Partner Workshop") }}{{#if product.metafields.sv_qa.cert_id}} · Lab Report{{/if}}
+                </p>
                 <div class="sv-col-card__foot">
                   <span class="sv-col-card__price" data-sv-col-price-row>{{ p_price | money() }}</span>
-                  <button
-                    type="button"
-                    class="sv-act sv-col-card__add"
-                    data-sv-col-add
-                    {{#if !(product.available)}}aria-disabled="true"{{/if}}
-                    aria-label="Add {{ product.title }} to bag"
-                  >+</button>
+                  {{#if product.metafields.sv_fulfillment.mode == 'mto_express'}}
+                    <a class="sv-act sv-col-card__customize" href="{{ product.url }}">Customize · 48h →</a>
+                  {{#else /}}
+                    <button
+                      type="button"
+                      class="sv-act sv-col-card__add"
+                      data-sv-col-add
+                      {{#if !(product.available)}}aria-disabled="true"{{/if}}
+                      aria-label="Add {{ product.title }} to bag"
+                    >+ Quick Add</button>
+                  {{/if}}
                 </div>
               </div>
             </article>
@@ -143,6 +170,11 @@
         </p>
         <button type="button" class="sv-act sv-act--a2 sv-col-a2-btn" data-sv-col-reset>Reset Filters</button>
       </div>
+    </div>
+
+    <div class="sv-col-box-nudge">
+      <span>Build a 3+ item Consolidated Box at <span translate="no" class="notranslate">/bundles</span> to unlock 5%–10% Routine Saving.</span>
+      <a class="sv-link" href="/pages/bundles">Open <span translate="no" class="notranslate">Bundle</span> Studio →</a>
     </div>
 
     {{#if paginate.parts}}
@@ -162,7 +194,7 @@
         <p class="sv-col-biz-strip__label">Looking for modular kits or custom-calibrated pieces?</p>
         <div class="sv-col-biz-strip__links">
           <a class="sv-col-a3-link" href="/pages/bundles"><span translate="no" class="notranslate">Bundle</span> Kits →</a>
-          <a class="sv-col-a3-link" href="/pages/scene"><span translate="no" class="notranslate">Scene</span> Systems →</a>
+          <a class="sv-col-a3-link" href="/pages/routines"><span translate="no" class="notranslate">Scene</span> Routines →</a>
           <a class="sv-col-a3-link" href="/pages/mto"><span translate="no" class="notranslate">MTO</span> Studio →</a>
         </div>
       </aside>
