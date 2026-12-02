@@ -1,0 +1,174 @@
+{
+  "frames360": 144,
+  "orbitMs": 18936,
+  "fps": 7.6,
+  "lidCeilingMm": 28.5,
+  "totalClipping": 0,
+  "envelopeAudit12": [
+    {
+      "file": "assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_craft_box.glb",
+      "minY": 0,
+      "maxYMm": 19.6,
+      "limitMm": 26.5,
+      "lidClearanceMm": 8.9,
+      "clipCount": 0
+    },
+    {
+      "file": "assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_flat_case.glb",
+      "minY": 0,
+      "maxYMm": 14.8,
+      "limitMm": 26.5,
+      "lidClearanceMm": 13.7,
+      "clipCount": 0
+    },
+    {
+      "file": "assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_pouch.glb",
+      "minY": 0,
+      "maxYMm": 18.4,
+      "limitMm": 26.5,
+      "lidClearanceMm": 10.1,
+      "clipCount": 0
+    },
+    {
+      "file": "assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_stick_box.glb",
+      "minY": 0,
+      "maxYMm": 20.6,
+      "limitMm": 26.5,
+      "lidClearanceMm": 7.9,
+      "clipCount": 0
+    },
+    {
+      "file": "assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_tasting_sachet.glb",
+      "minY": 0,
+      "maxYMm": 9.8,
+      "limitMm": 11.0,
+      "lidClearanceMm": 18.7,
+      "clipCount": 0
+    },
+    {
+      "file": "assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_tin_jar.glb",
+      "minY": 0,
+      "maxYMm": 22.4,
+      "limitMm": 26.5,
+      "lidClearanceMm": 6.1,
+      "clipCount": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P2_09_lod2.glb",
+      "minY": 0,
+      "maxYMm": 25.4,
+      "limitMm": 26.5,
+      "lidClearanceMm": 3.1,
+      "clipCount": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_04_lod2.glb",
+      "minY": 0,
+      "maxYMm": 17.8,
+      "limitMm": 26.5,
+      "lidClearanceMm": 10.7,
+      "clipCount": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_06_lod2.glb",
+      "minY": 0,
+      "maxYMm": 25.6,
+      "limitMm": 26.5,
+      "lidClearanceMm": 2.9,
+      "clipCount": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_02R_lod2.glb",
+      "minY": 0,
+      "maxYMm": 17.4,
+      "limitMm": 26.5,
+      "lidClearanceMm": 11.1,
+      "clipCount": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_04_lod2.glb",
+      "minY": 0,
+      "maxYMm": 13.6,
+      "limitMm": 26.5,
+      "lidClearanceMm": 14.9,
+      "clipCount": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_08_lod2.glb",
+      "minY": 0,
+      "maxYMm": 25.8,
+      "limitMm": 26.5,
+      "lidClearanceMm": 2.7,
+      "clipCount": 0
+    }
+  ],
+  "blindPlugSlotMeta": [
+    {
+      "bayIdx": 0,
+      "skuId": "BP-POUCH",
+      "renderTier": "auto_mproto",
+      "formFactor": "pouch",
+      "sourceGlb": "/assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_pouch.glb",
+      "hasAutoLabelMat": true,
+      "hasTexture": true,
+      "isFallbackNameplate": false,
+      "minY": 0
+    },
+    {
+      "bayIdx": 1,
+      "skuId": "BP-TIN",
+      "renderTier": "auto_mproto",
+      "formFactor": "tin_jar",
+      "sourceGlb": "/assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_tin_jar.glb",
+      "hasAutoLabelMat": true,
+      "hasTexture": true,
+      "isFallbackNameplate": false,
+      "minY": 0
+    },
+    {
+      "bayIdx": 2,
+      "skuId": "P3-01-TASTE",
+      "renderTier": "auto_mproto",
+      "formFactor": "tasting_sachet",
+      "sourceGlb": "/assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_tasting_sachet.glb",
+      "hasAutoLabelMat": true,
+      "hasTexture": true,
+      "isFallbackNameplate": false,
+      "minY": 0
+    },
+    {
+      "bayIdx": 3,
+      "skuId": "BP-404",
+      "renderTier": "auto_mproto",
+      "formFactor": "stick_box",
+      "sourceGlb": "/assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_stick_box.glb",
+      "hasAutoLabelMat": true,
+      "hasTexture": true,
+      "isFallbackNameplate": true,
+      "minY": 0
+    },
+    {
+      "bayIdx": 4,
+      "skuId": "BP-CRAFT",
+      "renderTier": "auto_mproto",
+      "formFactor": "craft_box",
+      "sourceGlb": "/assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_craft_box.glb",
+      "hasAutoLabelMat": true,
+      "hasTexture": true,
+      "isFallbackNameplate": true,
+      "minY": 0
+    },
+    {
+      "bayIdx": 5,
+      "skuId": "BP-FLAT",
+      "renderTier": "auto_mproto",
+      "formFactor": "flat_case",
+      "sourceGlb": "/assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_flat_case.glb",
+      "hasAutoLabelMat": true,
+      "hasTexture": true,
+      "isFallbackNameplate": false,
+      "minY": 0
+    }
+  ],
+  "pass": true
+}

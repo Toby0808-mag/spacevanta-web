@@ -1,0 +1,14 @@
+{
+  "squeezeHoneyHits": 0,
+  "r2DevProdHits": 0,
+  "soldByHits": 0,
+  "modifiedFilesInnerHtmlHits": 0,
+  "bareMustacheHits": 0,
+  "details": {
+    "squeeze": [],
+    "r2dev": [],
+    "soldBy": [],
+    "innerHTML": []
+  },
+  "pass": true
+}

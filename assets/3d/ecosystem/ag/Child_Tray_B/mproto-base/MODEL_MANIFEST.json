@@ -1,53 +1,38 @@
 {
-  "_说明": "序列 B L5@v02 + PATCH-v02.1 5 套动态 Auto Minimal M-Proto 参数化基底 .glb（单件 <= 8KB / <= 120 tris / 水密闭合 / MAT_AUTO_LABEL 独立 UV 牌面）",
+  "_说明": "空间 1 Wave 1A (L5@v01) 5+1 套动态 Auto Minimal M-Proto 参数化基底 .glb（5 套 v1.1 + 新增第 6 格试吃基底 tasting_sachet；单件 <= 8,192 B / 48–120 tris / 水密二流形 / MAT_AUTO_LABEL 防畸变腰封）",
   "protocol": "docs/protocols/12_模型资产与全局驱动层协议_v1.0.md §1",
   "models_base": "https://assets.spacevanta.com/",
   "series": "B",
-  "l5": "L5@v02",
-  "patch": "PATCH-v02.1",
-  "count": 5,
+  "l5": "L5@v01",
+  "wave": "Wave1A",
+  "count": 6,
   "models": [
     {
       "file": "SV_MPROTO_BASE_pouch.glb",
       "id": "SV_MPROTO_BASE_pouch",
       "formFactor": "pouch",
-      "description": "Stand-up flexible pouch parametric base",
+      "description": "Stand-up gusseted flexible pouch parametric base (v1.1 · heat-seal + V-notch + centered 48x48mm MAT_AUTO_LABEL)",
       "labelMaterial": "MAT_AUTO_LABEL",
       "r_tier": "r1",
       "store": "R2",
       "key": "sv-model/assets/bundle/B/mproto-base/SV_MPROTO_BASE_pouch.glb",
-      "sha256": "1c861cb6600f2f80060e27be16900cfae6632877a1e56a1a55b101022fa3fdf4",
-      "bytes": 4704,
-      "triangles": 44,
-      "materials": 2,
+      "sha256": "dbcb803c697655ff07d000ae9301496aacbe66a77a3c01efb13531e139ed3c22",
+      "bytes": 7084,
+      "l5_budget_bytes": 8192,
+      "triangles": 84,
+      "materials": 3,
       "bboxMinY": 0.0,
+      "dimsMm": [
+        65.0,
+        72.0,
+        18.4
+      ],
       "maxEnvelopeMm": [
         76.0,
         82.0,
         26.5
       ],
-      "in_repo": true,
-      "status": "IN_MAIN_REGISTERED"
-    },
-    {
-      "file": "SV_MPROTO_BASE_stick_box.glb",
-      "id": "SV_MPROTO_BASE_stick_box",
-      "formFactor": "stick_box",
-      "description": "Vertical stick carton parametric base",
-      "labelMaterial": "MAT_AUTO_LABEL",
-      "r_tier": "r1",
-      "store": "R2",
-      "key": "sv-model/assets/bundle/B/mproto-base/SV_MPROTO_BASE_stick_box.glb",
-      "sha256": "707753d0dbd07164aaa27163b8058bf1ffb9402366964849a076882ed2aacb02",
-      "bytes": 4064,
-      "triangles": 32,
-      "materials": 2,
-      "bboxMinY": 0.0,
-      "maxEnvelopeMm": [
-        76.0,
-        82.0,
-        26.5
-      ],
+      "warmPct": 100.0,
       "in_repo": true,
       "status": "IN_MAIN_REGISTERED"
     },
@@ -55,21 +40,57 @@
       "file": "SV_MPROTO_BASE_tin_jar.glb",
       "id": "SV_MPROTO_BASE_tin_jar",
       "formFactor": "tin_jar",
-      "description": "Cylindrical tin/jar parametric base",
+      "description": "Cylindrical tin/jar parametric base (v1.1 · rolled gunmetal lid ring + 42mm circular MAT_AUTO_LABEL)",
       "labelMaterial": "MAT_AUTO_LABEL",
       "r_tier": "r1",
       "store": "R2",
       "key": "sv-model/assets/bundle/B/mproto-base/SV_MPROTO_BASE_tin_jar.glb",
-      "sha256": "0d14eb58ea95c753d7eb2fc0bf88381b70f94f4cfbfb58aa0dcb10ce429fa663",
-      "bytes": 6156,
-      "triangles": 60,
-      "materials": 2,
+      "sha256": "6b15246e9d528bc03d73875b71780cb70e697794522b3e8332db38e27c15a902",
+      "bytes": 7460,
+      "l5_budget_bytes": 8192,
+      "triangles": 96,
+      "materials": 3,
       "bboxMinY": 0.0,
+      "dimsMm": [
+        54.0,
+        54.0,
+        22.4
+      ],
       "maxEnvelopeMm": [
         76.0,
         82.0,
         26.5
       ],
+      "warmPct": 88.93,
+      "in_repo": true,
+      "status": "IN_MAIN_REGISTERED"
+    },
+    {
+      "file": "SV_MPROTO_BASE_stick_box.glb",
+      "id": "SV_MPROTO_BASE_stick_box",
+      "formFactor": "stick_box",
+      "description": "Vertical stick carton parametric base (v1.1 · R1.5 bevel + lid crease + 56x44mm cotton obi MAT_AUTO_LABEL)",
+      "labelMaterial": "MAT_AUTO_LABEL",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "sv-model/assets/bundle/B/mproto-base/SV_MPROTO_BASE_stick_box.glb",
+      "sha256": "b56ffac14fb2a77b6348d63fc8c5ed08f750c26467fdb32c7450dc7086a2ed8c",
+      "bytes": 5576,
+      "l5_budget_bytes": 8192,
+      "triangles": 56,
+      "materials": 3,
+      "bboxMinY": 0.0,
+      "dimsMm": [
+        56.0,
+        74.0,
+        20.6
+      ],
+      "maxEnvelopeMm": [
+        76.0,
+        82.0,
+        26.5
+      ],
+      "warmPct": 100.0,
       "in_repo": true,
       "status": "IN_MAIN_REGISTERED"
     },
@@ -77,21 +98,28 @@
       "file": "SV_MPROTO_BASE_craft_box.glb",
       "id": "SV_MPROTO_BASE_craft_box",
       "formFactor": "craft_box",
-      "description": "Kraft vessel box parametric base",
+      "description": "Raw kraft vessel box parametric base (v1.1 · front thumb-cut notch + 50x50mm archival MAT_AUTO_LABEL)",
       "labelMaterial": "MAT_AUTO_LABEL",
       "r_tier": "r1",
       "store": "R2",
       "key": "sv-model/assets/bundle/B/mproto-base/SV_MPROTO_BASE_craft_box.glb",
-      "sha256": "3c30c3c2641c5cb3ac0bba327d77be445603e5d6a55fbe20698a39c9cae9d2cc",
-      "bytes": 4064,
-      "triangles": 32,
-      "materials": 2,
+      "sha256": "c8de5dd458a7b79075f244f97e30401631806b4292331ca65a5d8af7a56bcfee",
+      "bytes": 6228,
+      "l5_budget_bytes": 8192,
+      "triangles": 72,
+      "materials": 3,
       "bboxMinY": 0.0,
+      "dimsMm": [
+        66.0,
+        74.0,
+        19.6
+      ],
       "maxEnvelopeMm": [
         76.0,
         82.0,
         26.5
       ],
+      "warmPct": 100.0,
       "in_repo": true,
       "status": "IN_MAIN_REGISTERED"
     },
@@ -99,23 +127,60 @@
       "file": "SV_MPROTO_BASE_flat_case.glb",
       "id": "SV_MPROTO_BASE_flat_case",
       "formFactor": "flat_case",
-      "description": "Flat gift case parametric base",
+      "description": "Telescoping flat gift case parametric base (v1.1 · 1.2mm step seam + 46x76mm longitudinal MAT_AUTO_LABEL)",
       "labelMaterial": "MAT_AUTO_LABEL",
       "r_tier": "r1",
       "store": "R2",
       "key": "sv-model/assets/bundle/B/mproto-base/SV_MPROTO_BASE_flat_case.glb",
-      "sha256": "f5ca5254426f81ff036e475adbeb2a9d1e41ecfb677cb842dd2ac4b72b0dcbd4",
-      "bytes": 4064,
-      "triangles": 32,
-      "materials": 2,
+      "sha256": "3ac0490132bcec2c3e139e0dae9c50a7fae12e2b6d426523ee3035ba541e5427",
+      "bytes": 6320,
+      "l5_budget_bytes": 8192,
+      "triangles": 76,
+      "materials": 3,
       "bboxMinY": 0.0,
+      "dimsMm": [
+        70.0,
+        76.0,
+        14.8
+      ],
       "maxEnvelopeMm": [
         76.0,
         82.0,
         26.5
       ],
+      "warmPct": 100.0,
       "in_repo": true,
       "status": "IN_MAIN_REGISTERED"
+    },
+    {
+      "file": "SV_MPROTO_BASE_tasting_sachet.glb",
+      "id": "SV_MPROTO_BASE_tasting_sachet",
+      "formFactor": "tasting_sachet",
+      "description": "Bay 6 T3-A complimentary Privilege tasting mini pillow sachet base (v1.0 · serrated wings + 30x30mm MAT_AUTO_LABEL)",
+      "labelMaterial": "MAT_AUTO_LABEL",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "sv-model/assets/bundle/B/mproto-base/SV_MPROTO_BASE_tasting_sachet.glb",
+      "sha256": "e86630cbce6c40eb05a09cd6efb322a8151f230c3f8753412461c12b6082bddf",
+      "bytes": 7112,
+      "l5_budget_bytes": 8192,
+      "triangles": 84,
+      "materials": 3,
+      "bboxMinY": 0.0,
+      "dimsMm": [
+        42.0,
+        48.0,
+        9.8
+      ],
+      "maxEnvelopeMm": [
+        44.0,
+        50.0,
+        11.0
+      ],
+      "warmPct": 100.0,
+      "in_repo": true,
+      "status": "IN_MAIN_REGISTERED",
+      "coldPosterKey": "sv-model/assets/bundle/B/mproto-base/SV_MPROTO_TASTE_SACHET_cold_p2.webp"
     }
   ]
 }

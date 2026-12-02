@@ -467,6 +467,7 @@
   }
 
   function getBay6PrivilegeState(draft) {
+    var mInfo = resolveMarketFromUrl();
     var count = filledCount(draft || state);
     if (count >= 6) {
       return {
@@ -474,7 +475,9 @@
         mode: 'T3-B',
         savingPercent: 10,
         badgeText: 'T3-B · 10% Routine Saving Unlocked',
-        hintText: 'All 6 bays calibrated — 10% Routine Saving active plus Privilege Bonus Tasting.'
+        hintText: mInfo.isCA
+          ? 'All 6 non-food bays calibrated — 10% Routine Saving active.'
+          : 'All 6 bays calibrated — 10% Routine Saving active plus Privilege Bonus Tasting.'
       };
     }
     if (count >= 4) {
@@ -482,16 +485,20 @@
         filledCount: count,
         mode: 'T3-A',
         savingPercent: 8,
-        badgeText: 'T3-A · Complimentary Privilege Bonus Bay',
-        hintText: 'Bay 6 holds your complimentary Privilege Tasting — fill Bay 6 to unlock 10% Routine Saving.'
+        badgeText: mInfo.isCA ? 'T3-A · Non-Food Vessel Slot Ready' : 'T3-A · Complimentary Privilege Bonus Bay',
+        hintText: mInfo.isCA
+          ? 'Fill Bay 6 with any non-food vessel to unlock 10% Routine Saving.'
+          : 'Bay 6 holds your complimentary Privilege Tasting — fill Bay 6 to unlock 10% Routine Saving.'
       };
     }
     return {
       filledCount: count,
       mode: 'locked',
       savingPercent: count >= 3 ? 5 : 0,
-      badgeText: count >= 3 ? 'T1 · 5% Routine Saving Active' : 'Select 4+ Bays for Privilege Bonus',
-      hintText: 'Fill 4 bays to unlock 8% Routine Saving & Privilege Bonus; 6 bays unlock 10%.'
+      badgeText: count >= 3 ? 'T1 · 5% Routine Saving Active' : (mInfo.isCA ? 'Select 4+ Vessels for 8% Saving' : 'Select 4+ Bays for Privilege Bonus'),
+      hintText: mInfo.isCA
+        ? 'Fill 4 non-food bays to unlock 8% Routine Saving; 6 bays unlock 10%.'
+        : 'Fill 4 bays to unlock 8% Routine Saving & Privilege Bonus; 6 bays unlock 10%.'
     };
   }
 
@@ -519,11 +526,15 @@
       });
     }
     var seen = Object.create(null);
+    var caEdiblePool5 = { 'P5-02R': true, 'P5-06': true };
     return CATALOG.map(function (raw) {
       return getItem(raw.id, { season: warm ? 'warm' : 'cool' });
     }).filter(function (item) {
       if (!item || seen[item.id]) return false;
-      if (m.isCA && CA_ISOLATED_POOLS[item.pool]) return false;
+      var itemEdible = typeof item.edible === 'boolean'
+        ? item.edible
+        : Boolean(CA_ISOLATED_POOLS[item.pool] || caEdiblePool5[String(item.skuId || '').toUpperCase()]);
+      if (m.isCA && (itemEdible || (item.pool !== 'pool_4' && item.pool !== 'pool_5'))) return false;
       if (o.pool && item.pool !== o.pool) return false;
       if (Array.isArray(o.dietary) && o.dietary.length) {
         var tags = item.dietTags || item.diet || [];

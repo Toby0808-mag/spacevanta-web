@@ -77,5 +77,8 @@ LINK|mto-A-wk-catalog|worker|catalog|DEFERRED|catalog|L3r2-A 过渡由统一 web
 LINK|mto-A-wk-mto-model|worker|mto-model|DEFERRED|mto-model|保持 deferred/mto-model/PROPOSAL.md 冻结原状，未经用户 DEFERRED_APPROVAL.md 严禁调用或施工
 LINK|mto-A-tpl-studio|page|web/templates/page.mto.json|LINKED|-|L3r2-A 一核三段主轴模版（sv-mto-studio：板块 1->2->3 强关联、三级动态槽位、Z1 零阻断提单）
 LINK|mto-A-scene01-corner|page|web/sections/sv-scene-routine/sv-scene-routine.html|LINKED|-|L3r2-A Scene 01 底部 Complete the Corner 冷态 2D 嵌入卡（SpaceVanta.models.mto.mountCornerCard，0 WebGL 直达 /pages/mto）
+LINK|mproto-wave1A-bases|model|https://assets.spacevanta.com/sv-model/assets/bundle/B/mproto-base/SV_MPROTO_BASE_tasting_sachet.glb|LINKED|-|空间 1 Wave 1A (L5@v01) 5+1 套动态 Auto M-Proto 基底（pouch/tin_jar/stick_box/craft_box/flat_case v1.1 + 新增第 6 格 tasting_sachet，r1，<=8KB，水密二流形，MAT_AUTO_LABEL 防畸变腰封）
+LINK|mproto-wave1A-heroes|model|https://assets.spacevanta.com/sv-model/product/p4-06/SV_MPROTO_P4_06_lod2.glb|LINKED|-|空间 1 Wave 1A (L5@v01) 6 款主力核心器物 C-02 真立体标本（P4-06/P4-04/P5-08/P5-04/P2-09/P5-02R，r1，180–480 tris / <=32KB / maxY<=26.5mm + 7 张同源 4000–4200K Cold P2 RGBA WebP）
+
 
 

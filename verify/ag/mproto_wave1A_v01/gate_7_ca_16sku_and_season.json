@@ -1,0 +1,31 @@
+{
+  "caCount": 16,
+  "caSkus": [
+    "P4-01",
+    "P4-02",
+    "P4-03",
+    "P4-04",
+    "P4-05",
+    "P4-06",
+    "P4-07",
+    "P4-08",
+    "P4-09",
+    "P5-01",
+    "P5-03R",
+    "P5-04",
+    "P5-05",
+    "P5-07",
+    "P5-08",
+    "P5-09"
+  ],
+  "p502rBlocked": true,
+  "p506Blocked": true,
+  "allCaNonEdible": true,
+  "caTastingSuppressed": true,
+  "caBay6Hint": "Fill Bay 6 with any non-food vessel to unlock 10% Routine Saving.",
+  "usCoolCount": 45,
+  "usWarmP303SwappedTo": "P3-06",
+  "usTastingFormFactor": "tasting_sachet",
+  "usTastingSku": "P3-01-TASTE",
+  "pool2Subtitle": "Savory plant-protein oats, overnight chia mixes, oat bran, and low-GI coconut sugar."
+}
