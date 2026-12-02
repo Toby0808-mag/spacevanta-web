@@ -6,7 +6,7 @@
 | 事 | 谁 |
 |---|---|
 | 写代码、测试、部署清单 | Antigravity |
-| 复核申请（利益、风险、是否破坏现有契约） | Gemini |
+| ~~复核申请~~（v3.9 起不再经 Gemini：施工方**直接向用户提交**，用户批准开启） | 用户 |
 | 批准、实际部署到 Cloudflare、绑定/变量/密钥的设置 | **用户**（与现有做法一致：部署由你执行，施工方只交代码与清单）|
 
 ## 2. 目录与文件约定
@@ -43,8 +43,10 @@ workers/<name>/
 | minor | 向后兼容的新增 | 新增字段/路由/表 | 同上；更新 CONTRACT.md |
 | major | 破坏性：删改字段/路由、改表结构、改绑定 | 改名字段、废除 worker | 同上，且必须写迁移与回滚、给前台留兼容期 |
 | new / abolish | 新增 / 废除 worker | NEW_WORKER / ABOLISH_WORKER | 同上；废除前确认无调用方 |
-共同要求：
-1. **申请**：`requests/BACKEND/<id>.request.md`（KIND、TARGET、REASON、BENEFITS、RISKS、ROLLBACK）；Gemini 复核；用户批准；施工分支写 `delivery/<分支>/BACKEND_APPROVAL.txt`（`REQUEST: <id>`）。
+共同要求（v3.9 补：**每一轮一次沙盒**）：
+0. **沙盒（每轮必做）**：每轮提交 `verify/ag/WORKER_SANDBOX_R<n>.md`（`verify/cu/` 同）。字段：`ROUND`、`WORKER`、`SANDBOX: PASS|PARTIAL|FAIL`；逐项 `TEST|<名称>|PASS` 或 `TEST|<名称>|FAIL`；**每个 FAIL 必须有一行 `UNRESOLVED: <名称>: <原因与处理建议>`**。沙盒只用本地工具与本地数据（17 的 T07，不连生产库）。没有该文件，CI 拒绝该轮 worker 改动合入。
+
+1. **申请**：`requests/BACKEND/<id>.request.md`（KIND、TARGET、REASON、BENEFITS、RISKS、ROLLBACK）；**无需 Gemini 复核**；用户批准（`.approval.md`，含 `APPROVED_BY: user`）；施工分支写 `delivery/<分支>/BACKEND_APPROVAL.txt`（`REQUEST: <id>`）。
 2. **版本**：每个 worker 一条递增版本号 `<name>-rNNN`，写进 CHANGELOG 与 `/version`。
 3. **测试**：全部既有测试 + 新增；worker 之间用契约测试（如节日 worker ↔ shipping 的端到端）。
 4. **影响收款/运费**的改动：**先真实下单测一单**（US 先行）再放开；先"只读/试运行"，再开放。

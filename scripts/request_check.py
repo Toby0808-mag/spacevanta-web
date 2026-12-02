@@ -8,18 +8,18 @@
 类型：V1 V2 P1 P2 POSS BACKEND CFOPS PROJECT
   PROJECT（立项，配额纪律 15）：PROJECT、GOAL、CLASS(STYLE|INTERACT|VARIANT|PRECISION|NEW)、ASSET(Bundle|MTO|B-*|F-*)、BREAKDOWN 各步之和=QUOTA_PCT、QUOTA_PCT、QUOTA_TOKENS、QUOTA_USD、STEPS、OVER_STANDARD、BREAKDOWN、STOP；无需 Gemini 复核，用户批准即可；完工回写 <id>.actual.md（ACTUAL_PCT、ACTUAL_TOKENS、ESTIMATED_PCT，批准后才可回写）
 必填字段（缺一不予提交）：
-  V1/V2/P1/P2：BASE_ASSET（已落地资产 id）、HYPOTHESIS、BENEFIT、CAP（token 上限）、WHY_WORTH
+  V1/V2/P1/P2：BASE_ASSET（已落地资产 id）、KIND（M-E|M-P|M-S|W|F）、TIER_SCOPE（r1|r2|r3|ALL）、HYPOTHESIS、BENEFIT、CAP（token 上限）、WHY_WORTH
   POSS：BENEFITS（利益）、RISKS（风险）、DIRECTION（探索方向）、APPROACH（思路）、STATEMENT（声明：不改变 L5、不作为变体偷跑）
-  BACKEND：KIND（MECHANISM/ABOLISH_WORKER/NEW_WORKER）、TARGET、REASON、BENEFITS、RISKS、ROLLBACK
+  BACKEND：KIND（MECHANISM/ABOLISH_WORKER/NEW_WORKER）、TARGET、REASON、BENEFITS、RISKS、ROLLBACK；v3.9 起无需 Gemini 复核，用户批准即可；改 workers/ 的每一轮须有 WORKER_SANDBOX_R<n>.md
   CFOPS（Cloudflare 额外配置操作明细：KV、CORS、生命周期、Access、绑定等）：TARGET、OPERATIONS（逐步操作）、WHY、RISKS、ROLLBACK；无需 Gemini 复核，用户批准即可
 并且：同步声明 DRIVE_SYNCED: yes（Drive 与 GitHub 双端一致，附 SHA256）"""
 import re, sys, subprocess, os, json, fnmatch
 
 REQ = {
-    'V1': ['BASE_ASSET', 'HYPOTHESIS', 'BENEFIT', 'CAP', 'WHY_WORTH'],
-    'V2': ['BASE_ASSET', 'HYPOTHESIS', 'BENEFIT', 'CAP', 'WHY_WORTH'],
-    'P1': ['BASE_ASSET', 'HYPOTHESIS', 'BENEFIT', 'CAP', 'WHY_WORTH'],
-    'P2': ['BASE_ASSET', 'HYPOTHESIS', 'BENEFIT', 'CAP', 'WHY_WORTH'],
+    'V1': ['BASE_ASSET', 'KIND', 'TIER_SCOPE', 'HYPOTHESIS', 'BENEFIT', 'CAP', 'WHY_WORTH'],
+    'V2': ['BASE_ASSET', 'KIND', 'TIER_SCOPE', 'HYPOTHESIS', 'BENEFIT', 'CAP', 'WHY_WORTH'],
+    'P1': ['BASE_ASSET', 'KIND', 'TIER_SCOPE', 'HYPOTHESIS', 'BENEFIT', 'CAP', 'WHY_WORTH'],
+    'P2': ['BASE_ASSET', 'KIND', 'TIER_SCOPE', 'HYPOTHESIS', 'BENEFIT', 'CAP', 'WHY_WORTH'],
     'POSS': ['BENEFITS', 'RISKS', 'DIRECTION', 'APPROACH', 'STATEMENT'],
     'BACKEND': ['KIND', 'TARGET', 'REASON', 'BENEFITS', 'RISKS', 'ROLLBACK'],
     'CFOPS': ['TARGET', 'OPERATIONS', 'WHY', 'RISKS', 'ROLLBACK'],
@@ -67,6 +67,11 @@ def check_request(path, typ, text):
         s = F.get('STATEMENT', '')
         if not ('不改变' in s and 'L5' in s and ('变体' in s)):
             err.append('%s 的 STATEMENT 必须声明：提交不改变 L5；不会作为变体偷跑' % path)
+    if typ in ('V1', 'V2', 'P1', 'P2'):
+        if F.get('KIND') not in ('M-E', 'M-P', 'M-S', 'W', 'F'):
+            err.append('%s 的 KIND 必须是 M-E / M-P / M-S / W / F（17 §1）' % path)
+        if F.get('TIER_SCOPE') not in ('r1', 'r2', 'r3', 'ALL'):
+            err.append('%s 的 TIER_SCOPE 必须是 r1 / r2 / r3 / ALL（17 §3）' % path)
     if typ == 'PROJECT':
         cls = F.get('CLASS', '')
         if not ASSET_OK.match(F.get('ASSET', '')):
@@ -145,7 +150,7 @@ def main(base, head, branch):
                 err.append('%s：批准只能由用户（gov 分支）写' % f)
             elif 'APPROVED_BY: user' not in git('show', '%s:%s' % (head, f), ok=True):
                 err.append('%s：批准文件缺少 APPROVED_BY: user' % f)
-            if typ not in ('CFOPS', 'PROJECT') and not git('show', '%s:requests/%s/%s.review.md' % (head, typ, rid), ok=True):
+            if typ not in ('CFOPS', 'PROJECT', 'BACKEND') and not git('show', '%s:requests/%s/%s.review.md' % (head, typ, rid), ok=True):
                 err.append('%s：没有 Gemini 复核（%s.review.md）不得批准' % (f, rid))
     # 跑之前必须有批准：V/P 的沙箱运行
     for c in changed:
@@ -162,6 +167,27 @@ def main(base, head, branch):
             err.append('改动了 workers/ 或 contracts/（%s…）：必须在 delivery/%s/BACKEND_APPROVAL.txt 写 REQUEST: <BACKEND 申请 id>' % (touched[0], branch.replace('/', '-')))
         elif not git('show', '%s:requests/BACKEND/%s.approval.md' % (base, m.group(1)), ok=True):
             err.append('后端改动没有用户批准（base 中缺 requests/BACKEND/%s.approval.md）' % m.group(1))
+    # worker 每轮沙盒：改 workers/ 的施工分支，本次必须新增/更新 verify/<ag|cu>/WORKER_SANDBOX_R<n>.md，未通过项须说明（14 §4-0）
+    if [c for c in changed if c[-1].startswith('workers/')] and role in ('ag', 'cu'):
+        sb = [c[-1] for c in changed if re.match(r'^verify/(ag|cu)/WORKER_SANDBOX_R\d+\.md$', c[-1]) and c[0][0] != 'D']
+        if not sb:
+            err.append('改动了 workers/：本轮必须提交 verify/%s/WORKER_SANDBOX_R<n>.md（每一轮一次沙盒，14 §4-0）' % role)
+        for f in sb:
+            t = git('show', '%s:%s' % (head, f), ok=True)
+            F2 = fields(t)
+            if F2.get('SANDBOX') not in ('PASS', 'PARTIAL', 'FAIL'):
+                err.append('%s：SANDBOX 必须是 PASS / PARTIAL / FAIL' % f)
+            for k in ('ROUND', 'WORKER'):
+                if not F2.get(k):
+                    err.append('%s 缺少 %s' % (f, k))
+            fails = re.findall(r'^TEST\|([^|]+)\|FAIL', t, re.M)
+            unres = re.findall(r'^UNRESOLVED:\s*([^:]+):\s*(\S.*)$', t, re.M)
+            named = {u[0].strip() for u in unres}
+            for n in fails:
+                if n.strip() not in named:
+                    err.append('%s：未通过项「%s」缺少 UNRESOLVED: %s: <原因> 说明' % (f, n.strip(), n.strip()))
+            if F2.get('SANDBOX') == 'PASS' and fails:
+                err.append('%s：标了 PASS 但存在 FAIL 项' % f)
     # 受保护的源数据：任何施工方都不得改
     pd = 'protected-data.json'
     cfg = json.loads(git('show', '%s:%s' % (head, pd), ok=True) or '{"globs": []}')

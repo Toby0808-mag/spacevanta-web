@@ -27,7 +27,8 @@ V1/V2/P1/P2 变体与精细度，不必等每代结尾：提交申请 → Gemini
 ## 6. Cloudflare / Workers / 后端
 - **现有源数据不可改**（如 shipping details），范围见 `protected-data.json`（用户逐步填充，当前为空；填充前施工方仍须自觉不改任何现有真实数据，改前先 BACKEND 申请）。
 - **机制可改；worker 可废除、可新增**。
-- 一律先提交 BACKEND 申请（KIND：MECHANISM / ABOLISH_WORKER / NEW_WORKER；TARGET、REASON、BENEFITS、RISKS、ROLLBACK 必填）→ Gemini 复核 → 用户批准。
+- 一律先提交 BACKEND 申请（KIND：MECHANISM / ABOLISH_WORKER / NEW_WORKER；TARGET、REASON、BENEFITS、RISKS、ROLLBACK 必填）→ **用户直接批准开启**（v3.9 起不经 Gemini 复核）。
+- **每一轮一次沙盒**，未通过事项必须说明（14 §4-0）。
 - 施工分支在 `delivery/<分支>/BACKEND_APPROVAL.txt` 写 `REQUEST: <id>`，CI 校验 base 上已有批准。
 - 回滚方案必须可执行。
 - **Cloudflare 默认之外的配置**（KV、CORS、生命周期、Access、绑定、新域名等）先提交 CFOPS 操作明细，用户批准后执行（12 §3）。
@@ -37,6 +38,8 @@ V1/V2/P1/P2 变体与精细度，不必等每代结尾：提交申请 → Gemini
 - 模型资产按 12（.glb、技术闸、Cloudflare、全局驱动层）。
 - 默认一并配置 worker 链接与模型调用链接（`links/LINKS.md`）；未开放者标 DEFERRED，经用户批准后在 `deferred/<id>/` 专项区域做。
 
+- 链路分类 L-A（免申请、必须完成）/ L-B（先 DEFERRED，worker 专项完成后用户批准再链接）见 12 §5。
+- 资源与工具只用 17 登记的编号；改动 `web/`、`assets/3d/`、`workers/` 时写 `delivery/<分支>/TOOLS.md`（`TOOLS_USED: …`）。
 - Worker 的开发、维护、更改按 14；登记在 `workers/REGISTRY.md`，端点契约在 `contracts/ENDPOINTS.md`。
 
 ## 7. 记录义务

@@ -112,6 +112,7 @@ if { [ "$ROLE" = ag ] || [ "$ROLE" = cu ]; } && [ "$UMODE" = 0 ]; then
     python3 "$D/chain_check.py" check "$BASE" "$HEAD" "$BRANCH" || fail=1
   fi
   python3 "$D/global_scan.py" check "$BASE" "$HEAD" "$BRANCH" || fail=1
+  python3 "$D/tools_check.py" check "$BASE" "$HEAD" "$BRANCH" || fail=1
   python3 "$D/code_checklist.py" check "$BASE" "$HEAD" "$BRANCH" || fail=1
   python3 "$D/delivery_final.py" check "$BASE" "$HEAD" "$BRANCH" || fail=1
 fi
