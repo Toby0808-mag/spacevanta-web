@@ -2,8 +2,24 @@
 {{#stylesheet sv_dna_tokens_css unique_key=sv_dna_tokens_css preload=true rel="stylesheet" /}}
 {{#var sv_dna_primitives_css = "sv-dna/dna.primitives.css" | asset_url() /}}
 {{#stylesheet sv_dna_primitives_css unique_key=sv_dna_primitives_css preload=true rel="stylesheet" /}}
+{{#var sv_tagcard_css = "sv-dna/sv-tagcard.css" | asset_url() /}}
+{{#stylesheet sv_tagcard_css unique_key=sv_tagcard_css preload=true rel="stylesheet" /}}
 {{#var sv_driver_css = "sv-driver/sv-driver.css" | asset_url() /}}
 {{#stylesheet sv_driver_css unique_key=sv_driver_css rel="stylesheet" /}}
+<link rel="canonical" href="{{ canonical_url }}" />
+<link rel="alternate" hreflang="en-US" href="https://spacevanta.com/en-us{{ request.path }}" />
+<link rel="alternate" hreflang="en-GB" href="https://spacevanta.com/en-gb{{ request.path }}" />
+<link rel="alternate" hreflang="en-CA" href="https://spacevanta.com/en-ca{{ request.path }}" />
+<link rel="alternate" hreflang="x-default" href="https://spacevanta.com{{ request.path }}" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Space Vanta",
+  "legalName": "Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd.",
+  "url": "https://spacevanta.com"
+}
+</script>
 <style>
   :root {
     --svd-paper: rgb({{ settings.sv_dna_paper.red }}, {{ settings.sv_dna_paper.green }}, {{ settings.sv_dna_paper.blue }});
@@ -26,6 +42,7 @@
 }
 </script>
 <script src="{{ "sv-dna/sv-core.js" | asset_url() }}" defer></script>
+<script src="{{ "sv-dna/sv-tagcard.js" | asset_url() }}" defer></script>
 <script src="{{ "sv-dna/dna.runtime.js" | asset_url() }}" defer></script>
 <script src="{{ "sv-cart/sv-cart.js" | asset_url() }}" defer></script>
 <script src="{{ "sv-driver/sv-driver-hub.js" | asset_url() }}" defer></script>

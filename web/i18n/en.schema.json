@@ -13512,6 +13512,33 @@
         "sv_models_base": {
           "label": "Bundle models R2 base URL",
           "info": "https only (e.g. https://assets.spacevanta.com/m/bundle). Read by global BundleDriver."
+        },
+        "sv_ca_phase1_nonfood_only": {
+          "label": "Canada Phase-1 non-food only isolation (/en-ca/)"
+        },
+        "sv_fx_enabled": {
+          "label": "Enable SoftFX global master switch"
+        },
+        "sv_fx_opening": {
+          "label": "Enable SoftFX opening transitions"
+        },
+        "sv_fx_component": {
+          "label": "Enable SoftFX component micro-motion"
+        },
+        "sv_fx_model": {
+          "label": "Enable SoftFX 3D model stage sync"
+        },
+        "sv_fx_page": {
+          "label": "Enable SoftFX page seam-field"
+        },
+        "sv_fx_pdp_tier": {
+          "label": "PDP SoftFX tier",
+          "options_0": {
+            "label": "Off (Default)"
+          },
+          "options_1": {
+            "label": "r2 (OV-1A drawer transition)"
+          }
         }
       }
     }

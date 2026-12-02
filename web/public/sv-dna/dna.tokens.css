@@ -9,14 +9,17 @@
   --svd-paper-2: rgb(243, 239, 232);
   --svd-ink: rgb(37, 35, 33);
   --svd-ink-soft: rgb(107, 101, 92);
+  --svd-ink-muted: rgb(110, 105, 100);
   --svd-line: rgb(228, 221, 208);
   --svd-white: rgb(255, 255, 255);
   --svd-seam-aura: rgb(229, 255, 255);
+  --svd-sage-tint: rgb(237, 243, 236);
 
   /* E1 5-Step Brushed Metal Ramp (hueBand 216-225 deg + terminal 18% metalRampGuard) */
   --svd-metal-recess: rgb(31, 34, 42);
   --svd-deep-metal: rgb(35, 40, 51);
   --svd-gunmetal: rgb(49, 53, 64);
+  --svd-gunmetal-mid: rgb(75, 79, 90);
   --svd-slate: rgb(90, 96, 110);
   --svd-steel: rgb(139, 146, 158);
   --svd-pewter: rgb(183, 188, 196);
@@ -37,11 +40,14 @@
   --sv-paper-subtle: var(--svd-paper-2);
   --sv-ink: var(--svd-ink);
   --sv-ink-soft: var(--svd-ink-soft);
+  --sv-ink-muted: var(--svd-ink-muted);
   --sv-line: var(--svd-line);
   --sv-paper-line: var(--svd-line);
+  --sv-sage-tint: var(--svd-sage-tint);
   --sv-metal-recess: var(--svd-metal-recess);
   --sv-deep-metal: var(--svd-deep-metal);
   --sv-gunmetal: var(--svd-gunmetal);
+  --sv-gunmetal-mid: var(--svd-gunmetal-mid);
   --sv-slate: var(--svd-slate);
   --sv-steel: var(--svd-steel);
   --sv-pewter: var(--svd-pewter);

@@ -1,0 +1,22 @@
+<span
+  class="sv-tagcard {{#if size == 'detail'}}sv-tagcard--detail{{/if}}"
+  data-sv-tagcard
+  data-sv-mode="{{ mode | default('') }}"
+  data-sv-tags="{{ tags | default('') }}"
+  data-sv-air="{{ air_eligible | default('false') }}"
+  data-sv-size="{{ size | default('card') }}"
+>
+  {{#if mode == 'mto_express'}}
+    <span class="sv-tagcard__seg sv-tagcard__seg--mto">
+      {{#if size == 'detail'}}Studio {{/if}}<span translate="no" class="notranslate">MTO</span>{{#if size == 'detail'}} · +48h Laser/Cut{{#else /}} · 48h–7d{{/if}}
+    </span>
+  {{#else /}}
+    <span class="sv-tagcard__seg sv-tagcard__seg--regular">
+      <span class="sv-tagcard__dot" aria-hidden="true"></span>
+      <span>{{#if size == 'detail'}}Regular Stock · 24–48h{{#else /}}Regular · Ready{{/if}}</span>
+    </span>
+  {{/if}}
+  {{#if air_eligible == 'true'}}
+    <span class="sv-tagcard__seg sv-tagcard__seg--air">{{#if size == 'detail'}}Air Express DDP · 6–12d{{#else /}}Air DDP{{/if}}</span>
+  {{/if}}
+</span>
