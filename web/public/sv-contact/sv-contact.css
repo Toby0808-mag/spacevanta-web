@@ -1,0 +1,369 @@
+/* SpaceVanta Contact & Human Support Desk (sv_contact_support_v01 · L5@v01 · NO_VARIANT)
+ * Token-only CSS: ZERO bare hex literals, ZERO glow.
+ * Low-intensity readability calibration: alpha <= 8%, glow = 0%, W/C >= 4.60.
+ * Submit CTA: I0 ZERO transitions / ZERO animation.
+ */
+
+.sv-ct-section {
+  background: var(--sv-paper);
+  color: var(--sv-ink);
+  font-family: var(--svd-font-sans);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.sv-ct-section * {
+  box-sizing: border-box;
+}
+
+.sv-ct-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: var(--svd-s5) var(--svd-s4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--svd-s5);
+}
+
+.sv-ct-section--sub .sv-ct-inner {
+  padding-top: 0;
+}
+
+.sv-ct-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.sv-ct-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--svd-s2);
+  font-size: 0.8125rem;
+  color: var(--sv-ink-muted);
+}
+
+.sv-ct-link {
+  color: var(--sv-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+}
+
+.sv-ct-link:focus-visible {
+  outline: none;
+  box-shadow: var(--svd-focus);
+  border-radius: var(--svd-chamfer);
+}
+
+.sv-ct-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--svd-s2);
+}
+
+.sv-ct-badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 24px;
+  padding: 2px 10px;
+  border-radius: var(--svd-chamfer);
+  border: 1px solid var(--sv-line);
+  background: var(--sv-paper-subtle);
+  color: var(--sv-ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.sv-ct-badge--sage {
+  background: var(--sv-sage-tint);
+}
+
+.sv-ct-h1 {
+  margin: 0;
+  font-size: clamp(1.625rem, 2.5vw, 2.125rem);
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.sv-ct-h2 {
+  margin: 0 0 var(--svd-s3);
+  font-size: 1.125rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.sv-ct-sub {
+  margin: 0;
+  max-width: 74ch;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--sv-ink-muted);
+}
+
+.sv-ct-grid,
+.sv-ct-self-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--svd-s5);
+  align-items: start;
+}
+
+.sv-ct-card {
+  background: var(--sv-paper);
+  border: 1px solid var(--sv-line);
+  border-radius: var(--svd-r-md);
+  padding: var(--svd-s5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--svd-s3);
+}
+
+.sv-ct-direct-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--svd-s2);
+}
+
+.sv-ct-direct-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 var(--svd-s4);
+  border-radius: var(--svd-r-sm);
+  border: 1px solid var(--sv-ink);
+  background: var(--sv-paper-subtle);
+  color: var(--sv-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.sv-ct-dl {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--svd-s3);
+}
+
+.sv-ct-row {
+  padding-top: var(--svd-s3);
+  border-top: 1px dashed var(--sv-line);
+}
+
+.sv-ct-row dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--sv-ink-muted);
+  margin-bottom: var(--svd-s1);
+}
+
+.sv-ct-row dd {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--sv-ink);
+  overflow-wrap: anywhere;
+}
+
+.sv-ct-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--svd-s1);
+}
+
+.sv-ct-field label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--sv-ink);
+}
+
+.sv-ct-input,
+.sv-ct-textarea {
+  width: 100%;
+  padding: var(--svd-s2) var(--svd-s3);
+  border-radius: var(--svd-r-sm);
+  border: 1px solid var(--sv-ink-muted);
+  background: var(--sv-paper);
+  color: var(--sv-ink);
+  font-family: inherit;
+  font-size: var(--svd-input-font);
+}
+
+.sv-ct-input {
+  min-height: var(--svd-tap-min);
+}
+
+.sv-ct-input:focus-visible,
+.sv-ct-textarea:focus-visible {
+  outline: none;
+  box-shadow: var(--svd-focus);
+}
+
+/* I0 zero-motion submit CTA */
+.sv-ct-submit,
+.sv-ct-lookup-btn {
+  min-height: 48px;
+  padding: 0 var(--svd-s4);
+  border-radius: var(--svd-r-sm);
+  border: 1px solid var(--sv-gunmetal);
+  background: var(--sv-gunmetal);
+  color: var(--sv-paper);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: none;
+  animation: none;
+}
+
+.sv-ct-submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.sv-ct-status {
+  margin: 0;
+  min-height: 20px;
+  font-size: 0.8125rem;
+  color: var(--sv-ink);
+}
+
+/* M2 Self-Service Dual Cards */
+.sv-ct-subcard {
+  background: var(--sv-paper-subtle);
+  border: 1px solid var(--sv-line);
+  border-left: 3px solid var(--sv-seam);
+  border-radius: var(--svd-r-md);
+  padding: var(--svd-s5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--svd-s3);
+}
+
+.sv-ct-subcard p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.sv-ct-mto-notice {
+  font-size: 0.8125rem;
+  color: var(--sv-ink-muted);
+}
+
+.sv-ct-lookup-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--svd-s2);
+}
+
+.sv-ct-mto-result {
+  background: var(--sv-paper);
+  border: 1px solid var(--sv-line);
+  border-radius: var(--svd-r-sm);
+  padding: var(--svd-s3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--svd-s2);
+}
+
+.sv-ct-mto-result[hidden] {
+  display: none;
+}
+
+.sv-ct-mto-result__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--svd-s2);
+}
+
+.sv-ct-mto-line {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--sv-ink);
+}
+
+.sv-ct-mto-line[hidden] {
+  display: none;
+}
+
+/* M3 6-Question FAQ Accordion (>=48px tap targets) */
+.sv-ct-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--svd-s2);
+}
+
+.sv-ct-faq-item {
+  background: var(--sv-paper);
+  border: 1px solid var(--sv-line);
+  border-radius: var(--svd-r-sm);
+}
+
+.sv-ct-faq-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--svd-s3) var(--svd-s4);
+  border: 0;
+  background: transparent;
+  color: var(--sv-ink);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sv-ct-faq-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--svd-focus);
+}
+
+.sv-ct-faq-panel {
+  padding: 0 var(--svd-s4) var(--svd-s4);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--sv-ink-muted);
+}
+
+.sv-ct-faq-panel p {
+  margin: 0;
+}
+
+.sv-ct-faq-panel[hidden] {
+  display: none;
+}
+
+@media (max-width: 880px) {
+  .sv-ct-grid,
+  .sv-ct-self-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .sv-ct-inner {
+    padding: var(--svd-s4) var(--svd-s3);
+  }
+  .sv-ct-card,
+  .sv-ct-subcard {
+    padding: var(--svd-s4) var(--svd-s3);
+  }
+  .sv-ct-lookup-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

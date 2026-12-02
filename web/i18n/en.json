@@ -873,5 +873,9 @@
     "brand_lock_note": "SpaceVanta, Space Vanta, Bundle, MTO, Scene must keep translate='no' class='notranslate'",
     "default_market": "hk",
     "settlement_currency": "HKD"
+  },
+  "sv_contact_support": {
+    "breadcrumb_home": "Home",
+    "breadcrumb_current": "Human Support & Contact"
   }
 }

@@ -8037,6 +8037,20 @@
           "label": "Bundle Studio handoff route"
         }
       }
+    },
+    "sv_contact_support": {
+      "desk_name": "SV Contact Human Desk",
+      "faq_name": "SV Contact Self-Service & FAQ",
+      "category": "SpaceVanta",
+      "heading_label": "Heading",
+      "subtitle_label": "Subtitle",
+      "email_label": "Support email",
+      "whatsapp_label": "WhatsApp URL",
+      "address_label": "Operating entity address (English)",
+      "ddp_route_label": "DDP guarantee route",
+      "lab_route_label": "Lab archive route",
+      "legal_route_label": "Legal disclosure route",
+      "mto_route_label": "MTO studio route"
     }
   },
   "blocks": {
