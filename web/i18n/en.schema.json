@@ -8123,6 +8123,17 @@
           "info": "Optional idle poster (0 GLB); defaults to architectural tray outline."
         }
       }
+    },
+    "sv_scene_hub": {
+      "hero_name": "SV Scene Hub Hero",
+      "grid_name": "SV Scene Hub Grid",
+      "category": "SpaceVanta",
+      "heading_label": "Heading",
+      "subtitle_label": "Subtitle",
+      "bundles_route_label": "Bundles workspace route",
+      "detail_route_label": "Routine detail route prefix",
+      "mto_route_label": "MTO studio route",
+      "lab_route_label": "Lab reports route"
     }
   },
   "blocks": {

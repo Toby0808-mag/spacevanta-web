@@ -1,0 +1,146 @@
+{{#var sv_sh_poster_01 = "bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_01.webp" | asset_url() /}}
+{{#var sv_sh_poster_02 = "bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_02.webp" | asset_url() /}}
+{{#var sv_sh_poster_03 = "bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_03.webp" | asset_url() /}}
+{{#var sv_sh_poster_04 = "bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_04.webp" | asset_url() /}}
+{{#var sv_sh_poster_warm = "bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_seasonal_warm.webp" | asset_url() /}}
+
+<section
+  id="sv-routine-hub-grid-{{ section.id }}"
+  class="sv-sh-grid-section"
+  data-sv-module="sv_scene_hub_grid_v01"
+  data-sv-l5="L5@v01"
+  data-sv-webgl="0"
+  data-sv-seam="secondary"
+  data-sv-bundles-route="{{ section.settings.bundles_route | default("/pages/bundles") }}"
+  data-sv-detail-prefix="{{ section.settings.detail_route_prefix | default("/pages/routines") }}"
+  data-sv-mto-route="{{ section.settings.mto_route | default("/pages/mto") }}"
+  data-sv-lab-route="{{ section.settings.lab_route | default("/pages/quality-lab-reports") }}"
+  data-sv-poster-01="{{ sv_sh_poster_01 }}"
+  data-sv-poster-02="{{ sv_sh_poster_02 }}"
+  data-sv-poster-03="{{ sv_sh_poster_03 }}"
+  data-sv-poster-04="{{ sv_sh_poster_04 }}"
+  data-sv-poster-warm="{{ sv_sh_poster_warm }}"
+>
+  <div class="sv-sh-inner">
+    <div class="sv-sh-filter-sticky" data-sv-sh-filter-bar>
+      <div class="sv-sh-pills" role="group" aria-label="Filter Scene Routines">
+        <button type="button" class="sv-sh-pill" data-sv-sh-filter="all" aria-pressed="true">All Routines</button>
+        <button type="button" class="sv-sh-pill" data-sv-sh-filter="coffee" aria-pressed="false">Morning Coffee</button>
+        <button type="button" class="sv-sh-pill" data-sv-sh-filter="compact" aria-pressed="false">30cm Desk &amp; Compact</button>
+        <button type="button" class="sv-sh-pill" data-sv-sh-filter="snacks" data-sv-sh-edible-pill="true" aria-pressed="false">Clean Snacks &amp; Pantry</button>
+        <button type="button" class="sv-sh-pill" data-sv-sh-filter="light-mto" aria-pressed="false">48h Light-<span translate="no" class="notranslate">MTO</span></button>
+        <button type="button" class="sv-sh-pill" data-sv-sh-filter="non-food" aria-pressed="false">Non-Food Vessels</button>
+      </div>
+      <span class="sv-sh-count" data-sv-sh-count aria-live="polite">4 routines</span>
+    </div>
+
+    <div class="sv-sh-matrix" data-sv-sh-matrix role="list" aria-label="Curated Scene Routine Matrix"></div>
+
+    <div class="sv-sh-empty" data-sv-sh-empty hidden role="status">
+      <p>No routines match this filter for the current market.</p>
+      <button type="button" class="sv-sh-btn sv-sh-btn--secondary" data-sv-sh-reset>Show All Eligible Routines</button>
+    </div>
+
+    <div class="sv-sh-m4" data-sv-seam="edge">
+      <article class="sv-sh-m4-card">
+        <span class="sv-sh-badge sv-sh-badge--sage">Flexible 6-Bay <span translate="no" class="notranslate">Bundle</span></span>
+        <h2 class="sv-sh-m4-title">Prefer to curate every bay from scratch?</h2>
+        <p class="sv-sh-m4-copy">
+          Combine 3 to 6 items across verified pools in our Spatial Atelier Desk for 5% / 8% / 10% Routine Savings and single DDP parcel dispatch.
+        </p>
+        <div class="sv-sh-m4-actions">
+          <a class="sv-sh-btn sv-sh-btn--primary" data-sv-sh-bundles-cta href="/pages/bundles">
+            Open <span translate="no" class="notranslate">Bundle</span> Workspace →
+          </a>
+        </div>
+      </article>
+
+      <article class="sv-sh-m4-card sv-sh-m4-card--mto">
+        <span class="sv-sh-badge sv-sh-badge--gunmetal"><span translate="no" class="notranslate">MTO</span> Feasibility Studio</span>
+        <h2 class="sv-sh-m4-title">Need custom alcove or stone console sizing?</h2>
+        <p class="sv-sh-m4-copy">
+          Need custom alcove or stone console sizing? Submit dimensions for a 72h Engineering Feasibility Review ($0 charged today · approval subject to structural, craft &amp; destination tariff limits—requests outside safe boundaries may be adjusted or declined).
+        </p>
+        <div class="sv-sh-m4-actions">
+          <a class="sv-sh-btn sv-sh-btn--secondary" data-sv-sh-mto-cta href="/pages/mto">
+            Request Feasibility Review ($0) →
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <template data-sv-sh-card-tpl>
+    <article class="sv-sh-card" role="listitem">
+      <div class="sv-sh-card__media">
+        <img class="sv-sh-card__img" src="" alt="" width="640" height="400" decoding="async" />
+        <span class="sv-sh-card__tag" data-slot="tag"></span>
+      </div>
+      <div class="sv-sh-card__body">
+        <div class="sv-sh-card__meta">
+          <span class="sv-sh-badge sv-sh-badge--sage" data-slot="bay-count"></span>
+          <span class="sv-sh-badge" data-slot="market-badge"></span>
+          <span class="sv-sh-badge sv-sh-badge--gunmetal" data-slot="mto-badge" hidden>48h Craft</span>
+        </div>
+        <h2 class="sv-sh-card__title" data-slot="title"></h2>
+        <p class="sv-sh-card__sub" data-slot="subtitle"></p>
+        <p class="sv-sh-card__skus" data-slot="sku-summary"></p>
+        <p class="sv-sh-card__price" data-slot="price-row" hidden></p>
+        <div class="sv-sh-card__links">
+          <a class="sv-sh-link" data-slot="lab-link" href="/pages/quality-lab-reports">View CNAS / ISO 17025 Summary</a>
+        </div>
+        <div class="sv-sh-card__actions">
+          <a class="sv-sh-btn sv-sh-btn--primary" data-slot="explore-btn" href="/pages/routines">Explore Setup →</a>
+          <button type="button" class="sv-sh-btn sv-sh-btn--secondary" data-slot="customize-btn">Customize in Box</button>
+        </div>
+      </div>
+    </article>
+  </template>
+</section>
+
+{{#var sv_cat_js = "sv-driver/catalog-adapter/CatalogFeedAdapter.js" | asset_url() /}}
+{{#var sv_draft_js = "sv-routine-fusion/sv-routine-draft.js" | asset_url() /}}
+{{#var sv_ddp_js = "sv-routine-fusion/sv-ddp-passport.js" | asset_url() /}}
+{{#var sv_sh_js = "sv-scene-hub/sv-scene-hub.js" | asset_url() /}}
+<script src="{{ sv_cat_js }}" defer></script>
+<script src="{{ sv_draft_js }}" defer></script>
+<script src="{{ sv_ddp_js }}" defer></script>
+<script src="{{ sv_sh_js }}" defer></script>
+
+{{#schema}}
+{
+  "name": "t:sections.sv_scene_hub.grid_name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "bundles_route",
+      "label": "t:sections.sv_scene_hub.bundles_route_label",
+      "default": "/pages/bundles"
+    },
+    {
+      "type": "text",
+      "id": "detail_route_prefix",
+      "label": "t:sections.sv_scene_hub.detail_route_label",
+      "default": "/pages/routines"
+    },
+    {
+      "type": "text",
+      "id": "mto_route",
+      "label": "t:sections.sv_scene_hub.mto_route_label",
+      "default": "/pages/mto"
+    },
+    {
+      "type": "text",
+      "id": "lab_route",
+      "label": "t:sections.sv_scene_hub.lab_route_label",
+      "default": "/pages/quality-lab-reports"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.sv_scene_hub.grid_name",
+      "category": "t:sections.sv_scene_hub.category"
+    }
+  ]
+}
+{{/schema}}

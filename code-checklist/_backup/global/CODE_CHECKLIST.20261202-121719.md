@@ -1,7 +1,7 @@
 # Antigravity 代码清单：全局/驱动层共用代码
 
-PULLED_SHA: 577a506dcf7605a8ee7a946506c29485d1ca1115
-UPDATED_AT: 2026-12-02 11:38
+PULLED_SHA: f42e910c46dcdd0d1602d3576f908cf018257eb2
+UPDATED_AT: 2026-12-02 12:13
 UPDATED_BY: ag/bundle-B-L5v02
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
@@ -24,11 +24,12 @@ LOCK|ag/sv-dna-global-kit-b-v02|web/components/sv-dna-head.html|6b163d2cd1|2026-
 LOCK|ag/sv-dna-global-kit-b-v02|web/components/sv-dna-body.html|6b163d2cd1|2026-12-02 11:27|DONE
 LOCK|ag/sv-dna-global-kit-b-v02|web/theme.schema.json|6b163d2cd1|2026-12-02 11:27|DONE
 LOCK|ag/sv-dna-global-kit-b-v02|web/theme.config.json|6b163d2cd1|2026-12-02 11:27|DONE
-LOCK|ag/bundle-B-L5v02|web/components/sv-dna-body.html|577a506dcf|2026-12-02 11:38|DONE
-LOCK|ag/bundle-B-L5v02|web/components/sv-routine-fusion/|577a506dcf|2026-12-02 11:38|DONE
-LOCK|ag/bundle-B-L5v02|web/public/sv-driver/|577a506dcf|2026-12-02 11:38|DONE
-LOCK|ag/bundle-B-L5v02|web/public/sv-routine-fusion/|577a506dcf|2026-12-02 11:38|DONE
-LOCK|ag/bundle-B-L5v02|web/public/bundle-mproto-cold/|577a506dcf|2026-12-02 11:38|DONE
+LOCK|ag/bundle-B-L5v02|web/components/sv-dna-body.html|577a506dcf|2026-12-02 11:39|DONE
+LOCK|ag/bundle-B-L5v02|web/components/sv-routine-fusion/|577a506dcf|2026-12-02 11:39|DONE
+LOCK|ag/bundle-B-L5v02|web/public/sv-driver/|577a506dcf|2026-12-02 11:39|DONE
+LOCK|ag/bundle-B-L5v02|web/public/sv-routine-fusion/|577a506dcf|2026-12-02 11:39|DONE
+LOCK|ag/bundle-B-L5v02|web/public/bundle-mproto-cold/|577a506dcf|2026-12-02 11:39|DONE
+LOCK|ag/theme-scene-hub-v01|web/public/sv-scene-hub/|f42e910c46|2026-12-02 12:13|ACTIVE
 <!-- /LOCKS -->
 
 ## 2. 文件台账
@@ -650,20 +651,20 @@ FILE|workers/shipping-intelligence/src/index.js|a4cd4208bfde|feaccea|L5@v02|ag
 
 ## 3. 变更记录
 <!-- CHANGES -->
-CHG|2026-11-29 21:44|ag/sv-dna-global-kit-L5v01|L5@v01|M:web/components/sv-dna-body.html A:web/components/sv-dna-head.html A:web/public/sv-dna/dna.primitives.css A:web/public/sv-dna/dna.runtime.js A:web/public/sv-dna/dna.tokens.css
 CHG|2026-11-29 22:24|ag/home-catalog-shelf-L5v01|L5@v01|A:web/components/sv-cart/sv-cart-quick-select.html A:web/public/sv-cart/sv-cart.js
 CHG|2026-12-01 13:37|ag/bundle-B-L5v01|L5@v01|M:web/components/sv-dna-body.html M:web/public/sv-bundle-pages/bundle-child-cold.js M:web/public/sv-bundle-pages/bundle-child-hot.js M:web/public/sv-bundle-pages/bundle-mother.css M:web/public/sv-bundle-pages/bundle-mother.js M:web/public/sv-bundle/BundleDriver.js M:web/public/sv-bundle/BundleScene3D.js D:web/public/sv-bundle/bundle-geometry.js M:web/public/sv-bundle/glbMount.js M:web/public/sv-bundle/motherRig.js M:web/public/sv-driver/sv-driver-hub.js M:web/public/sv-home-core-showcase/sv-home-core-showcase.css M:web/public/sv-home-core-showcase/sv-home-core-showcase.js
 CHG|2026-12-02 11:27|ag/sv-dna-global-kit-b-v02|L5@v02|M:web/components/sv-dna-body.html M:web/components/sv-dna-head.html A:web/components/sv-driver/sv-tagcard.html M:web/i18n/en.schema.json M:web/i18n/id.schema.json M:web/i18n/ja.schema.json M:web/i18n/ms.schema.json M:web/i18n/th.schema.json M:web/i18n/vi.schema.json M:web/i18n/zh-hans-cn.schema.json M:web/i18n/zh-hant-tw.schema.json M:web/public/sv-dna/dna.primitives.css M:web/public/sv-dna/dna.tokens.css M:web/public/sv-dna/sv-core.js A:web/public/sv-dna/sv-tagcard.css A:web/public/sv-dna/sv-tagcard.js M:web/theme.config.json M:web/theme.schema.json
 CHG|2026-12-02 11:38|ag/bundle-B-L5v02|L5@v02|M:web/components/sv-dna-body.html M:web/components/sv-routine-fusion/sv-fusion-controls.html M:web/components/sv-routine-fusion/sv-fusion-tray.html A:web/public/bundle-mproto-cold/SV_MPROTO_P1_05R_cold_p2.webp A:web/public/bundle-mproto-cold/SV_MPROTO_P2_04R_cold_p2.webp A:web/public/bundle-mproto-cold/SV_MPROTO_P2_08R_cold_p2.webp A:web/public/bundle-mproto-cold/SV_MPROTO_P3_09R_cold_p2.webp A:web/public/bundle-mproto-cold/SV_MPROTO_P4_01_cold_p2.webp A:web/public/bundle-mproto-cold/SV_MPROTO_P5_02R_cold_p2.webp A:web/public/bundle-mproto-cold/SV_MPROTO_P5_03R_cold_p2.webp M:web/public/sv-driver/SVDriver.js A:web/public/sv-driver/catalog-adapter/CatalogFeedAdapter.js A:web/public/sv-driver/catalog-adapter/catalog-bundle-seed.v1.json A:web/public/sv-driver/catalog-adapter/schema.v1.json A:web/public/sv-driver/fx/REGISTRY.json A:web/public/sv-driver/fx/model/profiles/bundle-tray-b.json A:web/public/sv-driver/fx/model/sv-fx-model.js M:web/public/sv-driver/sv-driver-hub.js M:web/public/sv-driver/sv-glb-stage.bundle.js M:web/public/sv-driver/sv-glb-stage.js M:web/public/sv-routine-fusion/sv-fusion-controls.js M:web/public/sv-routine-fusion/sv-fusion-tray.js M:web/public/sv-routine-fusion/sv-routine-draft.js M:web/public/sv-routine-fusion/sv-routine-fusion.css M:web/public/sv-routine-fusion/sv-what-arrives.js
+CHG|2026-12-02 11:39|ag/bundle-B-L5v02|L5@v02|M:web/components/sv-dna-body.html M:web/components/sv-routine-fusion/sv-fusion-controls.html M:web/components/sv-routine-fusion/sv-fusion-tray.html A:web/public/bundle-mproto-cold/SV_MPROTO_P1_05R_cold_p2.webp A:web/public/bundle-mproto-cold/SV_MPROTO_P2_04R_cold_p2.webp A:web/public/bundle-mproto-cold/SV_MPROTO_P2_08R_cold_p2.webp A:web/public/bundle-mproto-cold/SV_MPROTO_P3_09R_cold_p2.webp A:web/public/bundle-mproto-cold/SV_MPROTO_P4_01_cold_p2.webp A:web/public/bundle-mproto-cold/SV_MPROTO_P5_02R_cold_p2.webp A:web/public/bundle-mproto-cold/SV_MPROTO_P5_03R_cold_p2.webp M:web/public/sv-driver/SVDriver.js A:web/public/sv-driver/catalog-adapter/CatalogFeedAdapter.js A:web/public/sv-driver/catalog-adapter/catalog-bundle-seed.v1.json A:web/public/sv-driver/catalog-adapter/schema.v1.json A:web/public/sv-driver/fx/REGISTRY.json A:web/public/sv-driver/fx/model/profiles/bundle-tray-b.json A:web/public/sv-driver/fx/model/sv-fx-model.js M:web/public/sv-driver/sv-driver-hub.js M:web/public/sv-driver/sv-glb-stage.bundle.js M:web/public/sv-driver/sv-glb-stage.js M:web/public/sv-routine-fusion/sv-fusion-controls.js M:web/public/sv-routine-fusion/sv-fusion-tray.js M:web/public/sv-routine-fusion/sv-routine-draft.js M:web/public/sv-routine-fusion/sv-routine-fusion.css M:web/public/sv-routine-fusion/sv-what-arrives.js
 <!-- /CHANGES -->
 
 ## 4. 拉取记录
 <!-- PULLS -->
-PULL|ag/sv-dna-global-kit-L5v01|feaccea420|2026-11-29 13:14|重叠2个文件
-PULL|ag/home-catalog-shelf-L5v01|da6632c158|2026-11-29 22:24|无重叠
 PULL|ag/bundle-B-L5v01|2cf3d5e2a6|2026-12-01 13:08|重叠11个文件
 PULL|ag/sv-dna-global-kit-b-v02|6b163d2cd1|2026-12-02 11:27|重叠2个文件
 PULL|ag/bundle-B-L5v02|577a506dcf|2026-12-02 11:38|重叠1个文件
+PULL|ag/bundle-B-L5v02|577a506dcf|2026-12-02 11:39|重叠1个文件
+PULL|ag/theme-scene-hub-v01|f42e910c46|2026-12-02 12:13|无重叠
 <!-- /PULLS -->
 
 ## 5. 依赖其他模板内部组件（DEP|被依赖模板|路径|被依赖方基线SHA|时间）
@@ -672,19 +673,6 @@ PULL|ag/bundle-B-L5v02|577a506dcf|2026-12-02 11:38|重叠1个文件
 
 ## 6. 已保留的源实现（SRC|批次|分支|路径|修改前基线SHA|KEPT/HOLD；仅全局/驱动层）
 <!-- SOURCES -->
-SRC|20261201-133709_ag-bundle-B-L5v01|ag/bundle-B-L5v01|web/components/sv-dna-body.html|2cf3d5e2a6|KEPT
-SRC|20261201-133709_ag-bundle-B-L5v01|ag/bundle-B-L5v01|web/public/sv-bundle-pages/bundle-child-cold.js|2cf3d5e2a6|KEPT
-SRC|20261201-133709_ag-bundle-B-L5v01|ag/bundle-B-L5v01|web/public/sv-bundle-pages/bundle-child-hot.js|2cf3d5e2a6|KEPT
-SRC|20261201-133709_ag-bundle-B-L5v01|ag/bundle-B-L5v01|web/public/sv-bundle-pages/bundle-mother.css|2cf3d5e2a6|KEPT
-SRC|20261201-133709_ag-bundle-B-L5v01|ag/bundle-B-L5v01|web/public/sv-bundle-pages/bundle-mother.js|2cf3d5e2a6|KEPT
-SRC|20261201-133709_ag-bundle-B-L5v01|ag/bundle-B-L5v01|web/public/sv-bundle/BundleDriver.js|2cf3d5e2a6|KEPT
-SRC|20261201-133709_ag-bundle-B-L5v01|ag/bundle-B-L5v01|web/public/sv-bundle/BundleScene3D.js|2cf3d5e2a6|KEPT
-SRC|20261201-133709_ag-bundle-B-L5v01|ag/bundle-B-L5v01|web/public/sv-bundle/bundle-geometry.js|2cf3d5e2a6|KEPT
-SRC|20261201-133709_ag-bundle-B-L5v01|ag/bundle-B-L5v01|web/public/sv-bundle/glbMount.js|2cf3d5e2a6|KEPT
-SRC|20261201-133709_ag-bundle-B-L5v01|ag/bundle-B-L5v01|web/public/sv-bundle/motherRig.js|2cf3d5e2a6|KEPT
-SRC|20261201-133709_ag-bundle-B-L5v01|ag/bundle-B-L5v01|web/public/sv-driver/sv-driver-hub.js|2cf3d5e2a6|KEPT
-SRC|20261201-133709_ag-bundle-B-L5v01|ag/bundle-B-L5v01|web/public/sv-home-core-showcase/sv-home-core-showcase.css|2cf3d5e2a6|KEPT
-SRC|20261201-133709_ag-bundle-B-L5v01|ag/bundle-B-L5v01|web/public/sv-home-core-showcase/sv-home-core-showcase.js|2cf3d5e2a6|KEPT
 SRC|20261202-112739_ag-sv-dna-global-kit-b-v02|ag/sv-dna-global-kit-b-v02|web/components/sv-dna-body.html|6b163d2cd1|KEPT
 SRC|20261202-112739_ag-sv-dna-global-kit-b-v02|ag/sv-dna-global-kit-b-v02|web/components/sv-dna-head.html|6b163d2cd1|KEPT
 SRC|20261202-112739_ag-sv-dna-global-kit-b-v02|ag/sv-dna-global-kit-b-v02|web/i18n/en.schema.json|6b163d2cd1|KEPT
@@ -712,6 +700,18 @@ SRC|20261202-113836_ag-bundle-B-L5v02|ag/bundle-B-L5v02|web/public/sv-routine-fu
 SRC|20261202-113836_ag-bundle-B-L5v02|ag/bundle-B-L5v02|web/public/sv-routine-fusion/sv-routine-draft.js|577a506dcf|KEPT
 SRC|20261202-113836_ag-bundle-B-L5v02|ag/bundle-B-L5v02|web/public/sv-routine-fusion/sv-routine-fusion.css|577a506dcf|KEPT
 SRC|20261202-113836_ag-bundle-B-L5v02|ag/bundle-B-L5v02|web/public/sv-routine-fusion/sv-what-arrives.js|577a506dcf|KEPT
+SRC|20261202-113904_ag-bundle-B-L5v02|ag/bundle-B-L5v02|web/components/sv-dna-body.html|577a506dcf|KEPT
+SRC|20261202-113904_ag-bundle-B-L5v02|ag/bundle-B-L5v02|web/components/sv-routine-fusion/sv-fusion-controls.html|577a506dcf|KEPT
+SRC|20261202-113904_ag-bundle-B-L5v02|ag/bundle-B-L5v02|web/components/sv-routine-fusion/sv-fusion-tray.html|577a506dcf|KEPT
+SRC|20261202-113904_ag-bundle-B-L5v02|ag/bundle-B-L5v02|web/public/sv-driver/SVDriver.js|577a506dcf|KEPT
+SRC|20261202-113904_ag-bundle-B-L5v02|ag/bundle-B-L5v02|web/public/sv-driver/sv-driver-hub.js|577a506dcf|KEPT
+SRC|20261202-113904_ag-bundle-B-L5v02|ag/bundle-B-L5v02|web/public/sv-driver/sv-glb-stage.bundle.js|577a506dcf|KEPT
+SRC|20261202-113904_ag-bundle-B-L5v02|ag/bundle-B-L5v02|web/public/sv-driver/sv-glb-stage.js|577a506dcf|KEPT
+SRC|20261202-113904_ag-bundle-B-L5v02|ag/bundle-B-L5v02|web/public/sv-routine-fusion/sv-fusion-controls.js|577a506dcf|KEPT
+SRC|20261202-113904_ag-bundle-B-L5v02|ag/bundle-B-L5v02|web/public/sv-routine-fusion/sv-fusion-tray.js|577a506dcf|KEPT
+SRC|20261202-113904_ag-bundle-B-L5v02|ag/bundle-B-L5v02|web/public/sv-routine-fusion/sv-routine-draft.js|577a506dcf|KEPT
+SRC|20261202-113904_ag-bundle-B-L5v02|ag/bundle-B-L5v02|web/public/sv-routine-fusion/sv-routine-fusion.css|577a506dcf|KEPT
+SRC|20261202-113904_ag-bundle-B-L5v02|ag/bundle-B-L5v02|web/public/sv-routine-fusion/sv-what-arrives.js|577a506dcf|KEPT
 <!-- /SOURCES -->
 
 ## 7. 异常与人工备注

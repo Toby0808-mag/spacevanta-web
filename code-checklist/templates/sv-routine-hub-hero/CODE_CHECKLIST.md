@@ -1,28 +1,29 @@
-# Antigravity 代码清单：模板「page」内部代码
+# Antigravity 代码清单：模板「sv-routine-hub-hero」内部代码
 
-PULLED_SHA: 892cacf021247b51f50512022a0e6e13ad1b7625
-UPDATED_AT: 2026-11-28 02:44
-UPDATED_BY:
+PULLED_SHA: f42e910c46dcdd0d1602d3576f908cf018257eb2
+UPDATED_AT: 2026-12-02 12:17
+UPDATED_BY: ag/theme-scene-hub-v01
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
 
 ## 1. 在途施工锁
 <!-- LOCKS -->
-LOCK|ag/bundle-L5v02|web/templates/page.bundles.json|892cacf021|2026-11-28 02:44|ACTIVE
-LOCK|ag/bundle-L5v02|web/templates/page.mechanism-bundles-statement.json|892cacf021|2026-11-28 02:44|ACTIVE
+LOCK|ag/theme-scene-hub-v01|web/sections/sv-routine-hub-hero/|f42e910c46|2026-12-02 12:13|DONE
 <!-- /LOCKS -->
 
 ## 2. 文件台账
 <!-- FILES -->
+FILE|web/sections/sv-routine-hub-hero/sv-routine-hub-hero.html|ed1415381f27|-|L5@v01|ag
 <!-- /FILES -->
 
 ## 3. 变更记录
 <!-- CHANGES -->
+CHG|2026-12-02 12:17|ag/theme-scene-hub-v01|L5@v01|无文件变动
 <!-- /CHANGES -->
 
 ## 4. 拉取记录
 <!-- PULLS -->
-PULL|ag/bundle-L5v02|892cacf021|2026-11-28 02:44|无重叠
+PULL|ag/theme-scene-hub-v01|f42e910c46|2026-12-02 12:13|无重叠
 <!-- /PULLS -->
 
 ## 5. 依赖其他模板内部组件（DEP|被依赖模板|路径|被依赖方基线SHA|时间）
