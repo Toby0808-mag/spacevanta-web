@@ -1,0 +1,41 @@
+{
+  "sections": {
+    "sv-about-curation-hero": {
+      "type": "sv-about-curation-hero",
+      "settings": {
+        "heading": "Curated at the Origin. Verified & Sealed in Dongguan.",
+        "lead_copy": "Every daily routine item begins in small-batch partner workshops, passes documented supplier third-party lab verification, and is over-labeled and sealed inside our Dongguan fulfillment hub into one duties-paid parcel.",
+        "stage_caption": "Handcrafted Craft Box Specimen (4000K Warm Studio · S0 Poster Default)",
+        "enable_weak_r3": true,
+        "routines_route": "/pages/routines",
+        "lab_route": "/pages/quality-lab-reports"
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    },
+    "sv-about-seam-flow": {
+      "type": "sv-about-seam-flow",
+      "settings": {
+        "flow_heading": "Origin-to-Door Verification & Consolidation Seam.",
+        "fx_seam_flow_enabled": false,
+        "fx_seam_flow_config_url": "/public/sv-driver/fx/page/profiles/about-seam-flow.v1.json",
+        "fx_seam_flow_fallback_poster": "",
+        "operator_address_en": "Room 5318, No. 38 Daxin Road, Hadi, Nancheng Subdistrict, Dongguan, Guangdong, China",
+        "routines_route": "/pages/routines",
+        "bundles_route": "/pages/bundles",
+        "lab_route": "/pages/quality-lab-reports",
+        "ddp_route": "/pages/shipping-ddp-guarantee",
+        "legal_route": "/pages/policies-business-information-legal-documents",
+        "contact_route": "/pages/contact"
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    }
+  },
+  "order": [
+    "sv-about-curation-hero",
+    "sv-about-seam-flow"
+  ]
+}

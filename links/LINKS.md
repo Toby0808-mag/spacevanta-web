@@ -77,5 +77,6 @@ LINK|mto-A-wk-catalog|worker|catalog|DEFERRED|catalog|L3r2-A 过渡由统一 web
 LINK|mto-A-wk-mto-model|worker|mto-model|DEFERRED|mto-model|保持 deferred/mto-model/PROPOSAL.md 冻结原状，未经用户 DEFERRED_APPROVAL.md 严禁调用或施工
 LINK|mto-A-tpl-studio|page|web/templates/page.mto.json|LINKED|-|L3r2-A 一核三段主轴模版（sv-mto-studio：板块 1->2->3 强关联、三级动态槽位、Z1 零阻断提单）
 LINK|mto-A-scene01-corner|page|web/sections/sv-scene-routine/sv-scene-routine.html|LINKED|-|L3r2-A Scene 01 底部 Complete the Corner 冷态 2D 嵌入卡（SpaceVanta.models.mto.mountCornerCard，0 WebGL 直达 /pages/mto）
+LINK|about-seam-flow|page|public/sv-driver/fx/page/profiles/about-seam-flow.v1.json|DEFERRED|sfx-about-flow|About 页接缝流向 SFX-4 动效配置预留
 
 

@@ -1,0 +1,161 @@
+{{#var sv_about_css = "sv-about/sv-about.css" | asset_url() /}}
+{{#stylesheet sv_about_css unique_key=sv_about_css preload=true rel="stylesheet" /}}
+{{#var sv_choco_poster = "sv-scene-posters/choco-poster.png" | asset_url() /}}
+
+<section
+  id="sv-about-curation-hero-{{ section.id }}"
+  class="sv-ab-hero"
+  data-sv-module="sv_about_ecosystem_v01"
+  data-sv-l5="L5@v01"
+  data-sv-variant-policy="NO_VARIANT"
+  data-sv-tier="r1-r2-weak-r3"
+  data-sv-seam="primary"
+  data-enable-weak-r3="{{ section.settings.enable_weak_r3 | default(true) }}"
+>
+  <div class="sv-ab-inner">
+    <nav class="sv-ab-crumb" aria-label="Breadcrumb">
+      <a class="sv-ab-link" href="/">{{ "sv_about_eco.breadcrumb_home" | t() | default("Home") }}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ "sv_about_eco.breadcrumb_current" | t() | default("About Space Vanta") }}</span>
+    </nav>
+
+    <div class="sv-ab-hero-grid">
+      <div class="sv-ab-manifesto">
+        <div class="sv-ab-kicker-row">
+          <span class="sv-ab-badge sv-ab-badge--sage">Origin-Direct (1=A)</span>
+          <span class="sv-ab-badge sv-ab-badge--sage">Supplier Lab Dossiers on File</span>
+        </div>
+
+        <h1 class="sv-ab-h1">
+          {{ section.settings.heading | default("Curated at the Origin. Verified & Sealed in Dongguan.") }}
+        </h1>
+
+        <p class="sv-ab-lead">
+          {{ section.settings.lead_copy | default("Every daily routine item begins in small-batch partner workshops, passes documented supplier third-party lab verification, and is over-labeled and sealed inside our Dongguan fulfillment hub into one duties-paid parcel.") }}
+        </p>
+
+        <dl class="sv-ab-trust-quad" aria-label="Operational Trust Facts">
+          <div class="sv-ab-trust-item">
+            <dt>Sole Direct Operator</dt>
+            <dd>Guangdong Kongjian Cross-Border E-Commerce Logistics Co., Ltd. (USCC 91441900MAD1567G0A)</dd>
+          </div>
+          <div class="sv-ab-trust-item">
+            <dt>Third-Party Documentation</dt>
+            <dd>Origin makers provide accredited CNAS / ISO 17025 / SGS / PONY lab dossiers reviewed &amp; archived on file by <span translate="no" class="notranslate">Space Vanta</span></dd>
+          </div>
+          <div class="sv-ab-trust-item">
+            <dt>DDP &amp; Native Currency</dt>
+            <dd>Duties-paid single-parcel delivery in USD, GBP, or CAD with zero surprise import bills</dd>
+          </div>
+          <div class="sv-ab-trust-item">
+            <dt>24h Human Support</dt>
+            <dd>Direct Dongguan fulfillment desk (<a class="sv-ab-link" href="mailto:support@spacevanta.com">support@spacevanta.com</a>) with 24-hour response SLA</dd>
+          </div>
+        </dl>
+
+        <div class="sv-ab-hero-links">
+          <a class="sv-ab-link" data-sv-market-href="{{ section.settings.lab_route | default("/pages/quality-lab-reports") }}" href="{{ section.settings.lab_route | default("/pages/quality-lab-reports") }}">
+            Inspect Supplier Lab Dossier Archive
+          </a>
+          <span class="sv-ab-sep" aria-hidden="true">·</span>
+          <a class="sv-ab-link" data-sv-market-href="{{ section.settings.routines_route | default("/pages/routines") }}" href="{{ section.settings.routines_route | default("/pages/routines") }}">
+            Browse Curated <span translate="no" class="notranslate">Scene</span> Routines
+          </a>
+        </div>
+      </div>
+
+      <figure class="sv-ab-stage-card" aria-label="Weak r3 Craft Box Stage">
+        <div
+          class="sv-ab-stage-frame"
+          data-sv-about-stage
+          data-sv-model-state="cold"
+          data-sv-model-id="prod_scene_choco_v01"
+          data-sv-poster-src="{{ sv_choco_poster }}"
+        >
+          <img
+            class="sv-ab-stage-poster"
+            src="{{ sv_choco_poster }}"
+            alt="Space Vanta handcrafted craft box specimen photographed under 4000K warm studio lighting"
+            width="800"
+            height="600"
+            fetchpriority="high"
+            decoding="async"
+            data-sv-about-poster
+          />
+          <div class="sv-ab-stage-3d" data-sv-about-3d-host hidden></div>
+        </div>
+
+        <figcaption class="sv-ab-stage-bar">
+          <div class="sv-ab-stage-meta">
+            <span class="sv-ab-stage-pill" data-sv-about-showcase-pill>
+              {{ section.settings.stage_caption | default("Handcrafted Craft Box Specimen (4000K Warm Studio · S0 Poster Default)") }}
+            </span>
+            <span class="sv-ab-stage-note" data-sv-about-stage-status aria-live="polite">
+              S0 2D Poster Ready · 0 WebGL until requested
+            </span>
+          </div>
+          <div class="sv-ab-stage-actions">
+            <button
+              type="button"
+              class="sv-ab-btn sv-ab-btn--secondary"
+              data-sv-about-elevate
+              aria-pressed="false"
+            >
+              Inspect Craft Box (Weak 3D)
+            </button>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+{{#schema}}
+{
+  "name": "t:sections.sv_about_eco.hero_name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.sv_about_eco.heading_label",
+      "default": "Curated at the Origin. Verified & Sealed in Dongguan."
+    },
+    {
+      "type": "textarea",
+      "id": "lead_copy",
+      "label": "t:sections.sv_about_eco.lead_label",
+      "default": "Every daily routine item begins in small-batch partner workshops, passes documented supplier third-party lab verification, and is over-labeled and sealed inside our Dongguan fulfillment hub into one duties-paid parcel."
+    },
+    {
+      "type": "text",
+      "id": "stage_caption",
+      "label": "t:sections.sv_about_eco.stage_caption_label",
+      "default": "Handcrafted Craft Box Specimen (4000K Warm Studio · S0 Poster Default)"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_weak_r3",
+      "label": "t:sections.sv_about_eco.enable_r3_label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "routines_route",
+      "label": "t:sections.sv_about_eco.routines_route_label",
+      "default": "/pages/routines"
+    },
+    {
+      "type": "text",
+      "id": "lab_route",
+      "label": "t:sections.sv_about_eco.lab_route_label",
+      "default": "/pages/quality-lab-reports"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.sv_about_eco.hero_name",
+      "category": "t:sections.sv_about_eco.category"
+    }
+  ]
+}
+{{/schema}}
