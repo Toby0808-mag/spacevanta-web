@@ -8123,6 +8123,36 @@
           "info": "Optional idle poster (0 GLB); defaults to architectural tray outline."
         }
       }
+    },
+    "sv_mto_studio": {
+      "name": "SV MTO Studio (L3r2-A · L5@v02.1)",
+      "settings": {
+        "heading": {
+          "label": "Studio headline"
+        },
+        "subtitle": {
+          "label": "Studio subtitle"
+        },
+        "mto_slot_1_sku": {
+          "label": "Satellite slot 1 SKU (Track A Light Custom)",
+          "info": "Optional SKU override (e.g. P5-05). Leave blank to use CatalogFeedAdapter default weight and market compliance."
+        },
+        "mto_slot_2_sku": {
+          "label": "Satellite slot 2 SKU (Track A Light Custom)",
+          "info": "Optional SKU override (e.g. P5-08 or P5-04). Any unlisted SKU mounts universal SV_MTO_PROXY_PEDESTAL.glb."
+        },
+        "mto_slot_3_sku": {
+          "label": "Satellite slot 3 SKU (Track B Bespoke DDP)",
+          "info": "Optional SKU override (e.g. MTO-CAB-01). US market automatically reroutes anti-dumping wood bedroom cabinets to compliant pantry rack."
+        },
+        "mto_slot_4_sku": {
+          "label": "Satellite slot 4 SKU (Track B Bespoke DDP)",
+          "info": "Optional SKU override (e.g. MTO-CON-01). Leave blank to use CatalogFeedAdapter default weight."
+        },
+        "bundles_route": {
+          "label": "Bundle Studio handoff route"
+        }
+      }
     }
   },
   "blocks": {

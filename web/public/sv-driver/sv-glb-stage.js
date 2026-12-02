@@ -530,12 +530,54 @@ export async function mountGlbStage(container, opts) {
   }
   container.appendChild(canvas);
 
+  let webglLost = false;
+  function onContextLost(e) {
+    if (e && typeof e.preventDefault === 'function') e.preventDefault();
+    webglLost = true;
+    container.setAttribute('data-sv-model-state', 'degraded_cold');
+    if (typeof cfg.onWebglLost === 'function') {
+      try { cfg.onWebglLost(); } catch (_) {}
+    }
+  }
+  canvas.addEventListener('webglcontextlost', onContextLost, false);
+
   const scene = new THREE.Scene();
   scene.background = useTransparentBg ? null : readPaperColor();
 
-  // 4100K Warm Studio Lighting (zero blue bleed on food cavity)
-  scene.add(new THREE.HemisphereLight(0xfff9f0, 0xd8cfc2, 1.45));
-  const key = new THREE.DirectionalLight(0xfff4e4, 1.7);
+  let key;
+  if (kind === 'mto') {
+    // 4100K Warm Studio Five-Side Softbox PMREM IBL (matches MTO Cold 2D WebP lighting identically; 0% pure black)
+    try {
+      const pmremGen = new THREE.PMREMGenerator(renderer);
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0xeae3d8);
+      const panels = [
+        { pos: [0, 6, 0],  rot: [Math.PI / 2, 0, 0],  color: 0xfff8ee, sz: [12, 12] },
+        { pos: [6, 2, 3],  rot: [0, -Math.PI / 2, 0], color: 0xfff2df, sz: [10, 8] },
+        { pos: [-6, 2, 3], rot: [0, Math.PI / 2, 0],  color: 0xf7f1e6, sz: [10, 8] },
+        { pos: [0, 2, 6],  rot: [0, Math.PI, 0],      color: 0xfbf7f0, sz: [12, 8] },
+        { pos: [0, -5, 0], rot: [-Math.PI / 2, 0, 0], color: 0xd8cfc2, sz: [14, 14] }
+      ];
+      panels.forEach((sp) => {
+        const pm = new THREE.Mesh(
+          new THREE.PlaneGeometry(sp.sz[0], sp.sz[1]),
+          new THREE.MeshBasicMaterial({ color: sp.color })
+        );
+        pm.position.set(sp.pos[0], sp.pos[1], sp.pos[2]);
+        pm.rotation.set(sp.rot[0], sp.rot[1], sp.rot[2]);
+        envScene.add(pm);
+      });
+      scene.environment = pmremGen.fromScene(envScene, 0.04).texture;
+      pmremGen.dispose();
+    } catch (_) {}
+    scene.add(new THREE.AmbientLight(0xfbf7f0, 0.42));
+    scene.add(new THREE.HemisphereLight(0xfff8ee, 0xe8dfd1, 1.35));
+    key = new THREE.DirectionalLight(0xfff2df, 1.55);
+  } else {
+    // 4100K Warm Studio Lighting (Bundle L3r2-B zero blue bleed on food cavity)
+    scene.add(new THREE.HemisphereLight(0xfff9f0, 0xd8cfc2, 1.45));
+    key = new THREE.DirectionalLight(0xfff4e4, 1.7);
+  }
   key.position.set(2.4, 3.8, 2.8);
   if (useShadowMap) {
     key.castShadow = true;
@@ -543,12 +585,21 @@ export async function mountGlbStage(container, opts) {
     key.shadow.bias = -0.0005;
   }
   scene.add(key);
-  const fill = new THREE.DirectionalLight(0xeef4ff, 0.72);
-  fill.position.set(-2.5, 1.9, -1.8);
-  scene.add(fill);
-  const rim = new THREE.DirectionalLight(0xffffff, 0.56);
-  rim.position.set(0, 2.4, -3.0);
-  scene.add(rim);
+  if (kind === 'mto') {
+    const fill = new THREE.DirectionalLight(0xfff5e8, 0.78);
+    fill.position.set(-2.5, 2.0, 1.6);
+    scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xf6f2ea, 0.50);
+    rim.position.set(0, 2.2, -3.0);
+    scene.add(rim);
+  } else {
+    const fill = new THREE.DirectionalLight(0xeef4ff, 0.72);
+    fill.position.set(-2.5, 1.9, -1.8);
+    scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xffffff, 0.56);
+    rim.position.set(0, 2.4, -3.0);
+    scene.add(rim);
+  }
 
   // T2-B Mobile Baked Contact AO Plane (shadowMap=false) / T2-A Shadow Receiver
   if (kind === 'bundle') {
@@ -599,8 +650,16 @@ export async function mountGlbStage(container, opts) {
   let mtoExpandedToggle = false;
   let selectedSlotIdx = -1;
 
+  const mtoSfxNodes = new Map();
+  const mtoGlbCache = new Map();
+  let mtoActiveAnchors = [];
+  let mtoC2Anim = null;
+  let mtoAckAnim = null;
+  let mtoFocusedAnchor = '';
+
   function discoverMtoNodes(targetRoot) {
     mtoSlotMounts.length = 0;
+    mtoSfxNodes.clear();
     mtoCenterNode = null;
     mtoCenterMount = null;
     targetRoot.traverse((n) => {
@@ -613,6 +672,9 @@ export async function mountGlbStage(container, opts) {
       }
       if (nm === 'hero_mto_mount' && !mtoCenterMount) {
         mtoCenterMount = n;
+      }
+      if (/^SVFX_/.test(nm)) {
+        mtoSfxNodes.set(nm, n);
       }
       const satMatch = /^HS_MTO_01_SAT_0([1-4])$/.exec(nm);
       if (satMatch) {
@@ -643,15 +705,19 @@ export async function mountGlbStage(container, opts) {
 
   function slotItemKey(item) {
     if (!item) return '';
-    return String(item.skuId || item.id || item.sku || item.title || '') + '|' + String(item.textureThumbUrl || item.image || '') + '|' + String(item.renderTier || '') + '|' + String(item.formFactor || '');
+    return String(item.skuId || item.id || item.sku || item.title || '') + '|' + String(item.glbUrl || '') + '|' + String(item.textureThumbUrl || item.image || item.specimenImage || '') + '|' + String(item.renderTier || '') + '|' + String(item.formFactor || '');
   }
 
   function applyCardTexture(cardMesh, tex) {
     if (!cardMesh || !tex) return;
     cardMesh.traverse((ch) => {
-      if (ch.isMesh && ch.material && ch.geometry && ch.geometry.type === 'PlaneGeometry') {
-        ch.material.map = tex;
-        ch.material.needsUpdate = true;
+      if (ch.isMesh && ch.material) {
+        const isSpecimen = ch.material.name === 'MAT_MTO_SPECIMEN';
+        const isPlane = ch.geometry && ch.geometry.type === 'PlaneGeometry';
+        if (isSpecimen || isPlane) {
+          ch.material.map = tex;
+          ch.material.needsUpdate = true;
+        }
       }
     });
   }
@@ -863,27 +929,141 @@ export async function mountGlbStage(container, opts) {
   }
   if (lidNode) lidNode.rotation.x = targetLidRad;
 
-  function renderMtoCenterCard(item) {
+  function collectProductAnchors(obj) {
+    const found = [];
+    if (!obj) return found;
+    obj.traverse((n) => {
+      if (/^HS_(ENGRAVE_ZONE|FOOTPRINT_DIM|MATERIAL_PROOF)$/.test(n.name || '')) {
+        found.push({ name: n.name, node: n });
+      }
+    });
+    return found;
+  }
+
+  function mountCenterObjectWithC2(host, nextObj, isInstant) {
+    const baseY = mtoCenterMount ? 0.0 : 0.056;
+    nextObj.userData.baseY = baseY;
+    nextObj.userData.isMtoCenter = true;
+    const oldObj = mtoCenterCard;
+    mtoCenterCard = nextObj;
+    mtoActiveAnchors = collectProductAnchors(nextObj);
+
+    const noAnim = isInstant || isReducedMotion();
+    if (noAnim || !oldObj) {
+      if (oldObj && oldObj.parent) {
+        oldObj.parent.remove(oldObj);
+        disposeObject(oldObj);
+      }
+      nextObj.position.set(0, baseY, 0);
+      host.add(nextObj);
+      mtoC2Anim = null;
+      return;
+    }
+
+    // C2 transition (ZONE: Z3, INTENSITY: I2): 140ms old settle-fade -> 220ms critically-damped (zeta=1.0) zero-clip lift-in
+    nextObj.visible = false;
+    nextObj.position.set(0, baseY + 0.022, 0);
+    host.add(nextObj);
+    mtoC2Anim = {
+      phase: 'out',
+      startMs: performance.now(),
+      outDurMs: 140,
+      inDurMs: 220,
+      omega: 9.2,
+      baseY,
+      oldObj,
+      nextObj
+    };
+  }
+
+  const mtoGlbInflight = new Map();
+  let mtoCenterLoadingKey = '';
+
+  function loadMtoProductGlb(url) {
+    if (mtoGlbCache.has(url)) return Promise.resolve(mtoGlbCache.get(url));
+    if (mtoGlbInflight.has(url)) return mtoGlbInflight.get(url);
+    const p = fetchGlbArrayBuffer(url, cfg.timeoutMs || 3000).then((buf) => {
+      const prodLoader = new GLTFLoader();
+      if (draco) prodLoader.setDRACOLoader(draco);
+      return new Promise((resolve, reject) => {
+        prodLoader.parse(buf, url.replace(/[^/]+$/, ''), resolve, reject);
+      });
+    }).then((gltf) => {
+      mtoGlbInflight.delete(url);
+      mtoGlbCache.set(url, gltf);
+      return gltf;
+    }).catch((err) => {
+      mtoGlbInflight.delete(url);
+      throw err;
+    });
+    mtoGlbInflight.set(url, p);
+    return p;
+  }
+
+  function renderMtoCenterCard(item, instant) {
     const host = mtoCenterMount || mtoCenterNode;
     if (!host) return;
     const nextKey = slotItemKey(item);
-    if (mtoCenterKey === nextKey && ((item && mtoCenterCard) || (!item && !mtoCenterCard))) return;
+    if (mtoCenterKey === nextKey && ((item && (mtoCenterCard || mtoCenterLoadingKey === nextKey)) || (!item && !mtoCenterCard))) return;
     const myGen = ++mtoCenterGen;
     mtoCenterKey = nextKey;
-    if (mtoCenterCard && mtoCenterCard.parent) {
-      mtoCenterCard.parent.remove(mtoCenterCard);
-      disposeObject(mtoCenterCard);
-      mtoCenterCard = null;
+
+    if (!item) {
+      mtoCenterLoadingKey = '';
+      if (mtoCenterCard && mtoCenterCard.parent) {
+        mtoCenterCard.parent.remove(mtoCenterCard);
+        disposeObject(mtoCenterCard);
+        mtoCenterCard = null;
+      }
+      mtoActiveAnchors = [];
+      return;
     }
-    if (!item) return;
+
+    const glbUrl = item.glbUrl || item.productGlbUrl || '';
+    if (glbUrl) {
+      mtoCenterLoadingKey = nextKey;
+      loadMtoProductGlb(glbUrl).then((gltf) => {
+        if (disposed || mtoCenterGen !== myGen) return;
+        mtoCenterLoadingKey = '';
+        const clone = gltf.scene.clone(true);
+        clone.traverse((n) => {
+          n.userData.isMtoCenter = true;
+          if (n.isMesh) {
+            n.geometry = n.geometry.clone();
+            n.material = Array.isArray(n.material) ? n.material.map((m) => m.clone()) : n.material.clone();
+          }
+        });
+        // Guarantee exact bbox.min.y === 0.0000m flush seating onto hero_mto_mount
+        clone.updateMatrixWorld(true);
+        const box = new THREE.Box3().setFromObject(clone);
+        if (isFinite(box.min.y) && Math.abs(box.min.y) > 1e-6) {
+          clone.position.y -= box.min.y;
+        }
+        const wrapper = new THREE.Group();
+        wrapper.name = 'sv_mto_center_glb_wrap';
+        wrapper.add(clone);
+        mountCenterObjectWithC2(host, wrapper, Boolean(instant));
+
+        const texUrl = item.specimenImage || item.image || '';
+        if (item.isProxy && texUrl) {
+          loadProductTexture(texUrl).then((tex) => {
+            if (disposed || mtoCenterGen !== myGen || !tex) return;
+            applyCardTexture(wrapper, tex);
+          });
+        }
+      }).catch(() => {
+        if (disposed || mtoCenterGen !== myGen) return;
+        mtoCenterLoadingKey = '';
+        const cachedTex = item.image ? (textureCache.get(item.image) || null) : null;
+        const fallbackMesh = createLiveProductCardMesh(cachedTex, 0x1d6bff, { w: 0.165, h: 0.032, d: 0.165 });
+        mountCenterObjectWithC2(host, fallbackMesh, Boolean(instant));
+      });
+      return;
+    }
+
     const cachedTex = item.image ? (textureCache.get(item.image) || null) : null;
     const cardMesh = createLiveProductCardMesh(cachedTex, 0x1d6bff, { w: 0.165, h: 0.032, d: 0.165 });
-    const baseY = mtoCenterMount ? 0.002 : 0.058;
-    cardMesh.position.set(0, baseY + 0.018, 0);
-    cardMesh.userData.baseY = baseY;
-    cardMesh.userData.isMtoCenter = true;
-    host.add(cardMesh);
-    mtoCenterCard = cardMesh;
+    mountCenterObjectWithC2(host, cardMesh, Boolean(instant));
     if (item.image && !cachedTex) {
       loadProductTexture(item.image).then((tex) => {
         if (disposed || mtoCenterGen !== myGen || !tex) return;
@@ -1689,6 +1869,117 @@ export async function mountGlbStage(container, opts) {
     resizeObs.observe(container);
   }
 
+  // Accessible >= 44x44px 3D Projected Hotspot Overlay for MTO (HS_ENGRAVE_ZONE / HS_FOOTPRINT_DIM / HS_MATERIAL_PROOF)
+  let hotspotLayer = null;
+  const hotspotBtns = new Map();
+  const ANCHOR_META = {
+    HS_ENGRAVE_ZONE: { short: '01', label: 'Engraving Safe Zone', yaw: 0.24 },
+    HS_FOOTPRINT_DIM: { short: '02', label: 'Approved Dimensions', yaw: -0.56 },
+    HS_MATERIAL_PROOF: { short: '03', label: 'Lab & Material Proof', yaw: 0.86 }
+  };
+  if (kind === 'mto' && cfg.showHotspots !== false) {
+    hotspotLayer = document.createElement('div');
+    hotspotLayer.className = 'sv-mto-hotspot-layer';
+    hotspotLayer.setAttribute('role', 'group');
+    hotspotLayer.setAttribute('aria-label', '3D Engineering Calibration Anchors');
+    Object.keys(ANCHOR_META).forEach((anchorKey) => {
+      const meta = ANCHOR_META[anchorKey];
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sv-mto-hotspot-pin';
+      btn.setAttribute('data-sv-hotspot', anchorKey);
+      btn.setAttribute('aria-label', meta.label);
+      btn.setAttribute('aria-pressed', 'false');
+      btn.hidden = true;
+      const dot = document.createElement('span');
+      dot.className = 'sv-mto-hotspot-pin__dot';
+      dot.textContent = meta.short;
+      btn.appendChild(dot);
+      btn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        focusAnchor(anchorKey);
+        if (typeof cfg.onMtoHotspotSelect === 'function') {
+          try { cfg.onMtoHotspotSelect(anchorKey, mtoActiveCenterIdx); } catch (_) {}
+        }
+      });
+      btn.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape') {
+          mtoFocusedAnchor = '';
+          hotspotBtns.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+          if (typeof cfg.onMtoHotspotBlur === 'function') {
+            try { cfg.onMtoHotspotBlur(); } catch (_) {}
+          }
+        }
+      });
+      hotspotLayer.appendChild(btn);
+      hotspotBtns.set(anchorKey, btn);
+    });
+    container.appendChild(hotspotLayer);
+  }
+
+  const projVec = new THREE.Vector3();
+  function syncHotspotProjections() {
+    if (!hotspotLayer || !mtoActiveAnchors.length) {
+      hotspotBtns.forEach((b) => { b.hidden = true; });
+      return;
+    }
+    const w = canvas.clientWidth || width;
+    const h = canvas.clientHeight || height;
+    const seen = new Set();
+    mtoActiveAnchors.forEach((entry) => {
+      const btn = hotspotBtns.get(entry.name);
+      if (!btn || !entry.node) return;
+      seen.add(entry.name);
+      entry.node.getWorldPosition(projVec);
+      projVec.project(camera);
+      const visible = projVec.z > -1 && projVec.z < 1;
+      btn.hidden = !visible;
+      if (visible) {
+        const sx = Math.max(26, Math.min(w - 26, (projVec.x * 0.5 + 0.5) * w));
+        const sy = Math.max(26, Math.min(h - 26, (-projVec.y * 0.5 + 0.5) * h));
+        btn.style.transform = 'translate3d(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px,0) translate(-50%,-50%)';
+        btn.setAttribute('aria-pressed', mtoFocusedAnchor === entry.name ? 'true' : 'false');
+      }
+    });
+    hotspotBtns.forEach((b, k) => {
+      if (!seen.has(k)) b.hidden = true;
+    });
+  }
+
+  function focusAnchor(anchorName) {
+    mtoFocusedAnchor = String(anchorName || '');
+    const meta = ANCHOR_META[mtoFocusedAnchor];
+    if (meta) {
+      targetRotY = meta.yaw;
+      targetRotX = 0.42;
+      velRotY = 0;
+      velRotX = 0;
+    }
+    hotspotBtns.forEach((b, k) => {
+      b.setAttribute('aria-pressed', k === mtoFocusedAnchor ? 'true' : 'false');
+    });
+  }
+
+  function triggerPedestalAck(opts) {
+    const o = opts || {};
+    const mountKey = o.mountNode || 'SVFX_pedestal_ack';
+    if (!mtoSfxNodes.has(mountKey)) {
+      return { ok: false, fault: 'missing_mount', fallback: 'r1' };
+    }
+    const dur = reduced ? 0 : Math.min(420, Number(o.durationMs || 420));
+    if (dur <= 0) return { ok: true, durationMs: 0, mode: 'static' };
+    const seamMeshes = [];
+    if (mtoCenterNode) {
+      mtoCenterNode.traverse((ch) => {
+        if (ch.isMesh && ch.material && (ch.material.name === 'MAT_MTO_SEAM_BLUE' || ch.material.name === 'MAT_MTO_SEAM_AURA' || ch.userData.isAccentRim)) {
+          seamMeshes.push({ mat: ch.material, baseColor: ch.material.color.clone() });
+        }
+      });
+    }
+    mtoAckAnim = { startMs: performance.now(), durationMs: dur, seamMeshes };
+    return { ok: true, durationMs: dur, mode: 'pulse', mountNode: mountKey };
+  }
+
   function tick() {
     if (disposed) return;
     const nowMs = performance.now();
@@ -1754,7 +2045,6 @@ export async function mountGlbStage(container, opts) {
     } else if (lidNode) {
       lidNode.rotation.x += (targetLidRad - lidNode.rotation.x) * (reduced ? 1 : 0.16);
     }
-
     // 2. P1 Tap-to-Snap 280ms (1.4mm physical micro-rebound strictly y >= 0.0000m) + 180ms Bay Lock Pulse
     if (!sealAnim) {
       bundleBayMounts.forEach((s, i) => {
@@ -1802,11 +2092,57 @@ export async function mountGlbStage(container, opts) {
       });
     }
 
-    if (mtoCenterCard) {
-      const cBaseY = typeof mtoCenterCard.userData.baseY === 'number' ? mtoCenterCard.userData.baseY : 0.002;
+    // MTO C2 Satellite Switch Curve (140ms old settle-out -> 220ms critically-damped zeta=1.0 zero-clip lift-in)
+    if (mtoC2Anim) {
+      const elapsed = nowMs - mtoC2Anim.startMs;
+      if (mtoC2Anim.phase === 'out') {
+        const u = Math.min(1, elapsed / mtoC2Anim.outDurMs);
+        if (mtoC2Anim.oldObj) {
+          mtoC2Anim.oldObj.scale.setScalar(Math.max(0.86, 1 - 0.14 * u));
+          mtoC2Anim.oldObj.position.y = mtoC2Anim.baseY; // never dips below 0.0000m
+        }
+        if (u >= 1) {
+          if (mtoC2Anim.oldObj && mtoC2Anim.oldObj.parent) {
+            mtoC2Anim.oldObj.parent.remove(mtoC2Anim.oldObj);
+            disposeObject(mtoC2Anim.oldObj);
+          }
+          mtoC2Anim.oldObj = null;
+          mtoC2Anim.phase = 'in';
+          mtoC2Anim.startMs = nowMs;
+          if (mtoC2Anim.nextObj) mtoC2Anim.nextObj.visible = true;
+        }
+      } else {
+        const u = Math.min(1, elapsed / mtoC2Anim.inDurMs);
+        const x = mtoC2Anim.omega * u;
+        const crit = 1 - (1 + x) * Math.exp(-x); // zeta=1.0 strictly monotonic [0..1], zero overshoot
+        if (mtoC2Anim.nextObj) {
+          mtoC2Anim.nextObj.position.y = mtoC2Anim.baseY + Math.max(0, 0.020 * (1 - crit));
+        }
+        if (u >= 1) {
+          if (mtoC2Anim.nextObj) mtoC2Anim.nextObj.position.y = mtoC2Anim.baseY;
+          mtoC2Anim = null;
+        }
+      }
+    } else if (mtoCenterCard) {
+      const cBaseY = typeof mtoCenterCard.userData.baseY === 'number' ? mtoCenterCard.userData.baseY : 0;
       const k = reduced ? 1 : 0.18;
-      mtoCenterCard.position.y += (cBaseY - mtoCenterCard.position.y) * k;
+      mtoCenterCard.position.y = Math.max(cBaseY, mtoCenterCard.position.y + (cBaseY - mtoCenterCard.position.y) * k);
     }
+
+    // SFX-3 Pedestal Ack Pulse (<= 420ms sage-tint & seam weave, then exact restore)
+    if (mtoAckAnim) {
+      const u = Math.min(1, (nowMs - mtoAckAnim.startMs) / mtoAckAnim.durationMs);
+      const env = Math.sin(u * Math.PI);
+      const sageTarget = new THREE.Color(0x9fc4a2);
+      mtoAckAnim.seamMeshes.forEach((entry) => {
+        entry.mat.color.copy(entry.baseColor).lerp(sageTarget, env * 0.65);
+      });
+      if (u >= 1) {
+        mtoAckAnim.seamMeshes.forEach((entry) => entry.mat.color.copy(entry.baseColor));
+        mtoAckAnim = null;
+      }
+    }
+
     mtoSlotMounts.forEach((s, i) => {
       if (s && s.satNode && s.satNode.userData.targetPos) {
         s.satNode.position.lerp(s.satNode.userData.targetPos, reduced ? 1 : 0.15);
@@ -1847,7 +2183,12 @@ export async function mountGlbStage(container, opts) {
       camera.updateProjectionMatrix();
     }
     camera.lookAt(camera.position.x * 0.85, 0, 0);
-    renderer.render(scene, camera);
+    if (!webglLost) {
+      renderer.render(scene, camera);
+    }
+    if (kind === 'mto') {
+      syncHotspotProjections();
+    }
     raf = requestAnimationFrame(tick);
   }
   tick();
@@ -1874,6 +2215,11 @@ export async function mountGlbStage(container, opts) {
     playWelcomeOpen,
     playSealCeremony,
     setMtoCenterIndex,
+    focusAnchor,
+    triggerPedestalAck,
+    getMountNodes: () => Array.from(mtoSfxNodes.keys()),
+    getActiveAnchors: () => mtoActiveAnchors.map((a) => a.name),
+    isWebglLost: () => webglLost,
     getSelectedSlot: () => selectedSlotIdx,
     getBayCount: () => bundleBayMounts.filter((s) => s && s.liveCard).length,
     getSlotRenderInfo: () => bundleBayMounts.map((s) => (s && s.renderMeta) ? Object.assign({}, s.renderMeta) : null),
@@ -1904,6 +2250,7 @@ export async function mountGlbStage(container, opts) {
         sfxState.handle.dispose();
       }
       if (raf) cancelAnimationFrame(raf);
+      canvas.removeEventListener('webglcontextlost', onContextLost);
       canvas.removeEventListener('pointerdown', onPointerDown);
       canvas.removeEventListener('pointerleave', onPointerLeave);
       canvas.removeEventListener('dragover', onDragOver);
@@ -1912,6 +2259,9 @@ export async function mountGlbStage(container, opts) {
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
       if (resizeObs) resizeObs.disconnect();
+      if (hotspotLayer && hotspotLayer.parentElement === container) {
+        container.removeChild(hotspotLayer);
+      }
       disposeObject(scene);
       renderer.dispose();
       if (canvas.parentElement === container) container.removeChild(canvas);

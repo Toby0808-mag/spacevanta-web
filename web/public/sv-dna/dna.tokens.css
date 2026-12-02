@@ -43,6 +43,7 @@
   --sv-ink-muted: var(--svd-ink-muted);
   --sv-line: var(--svd-line);
   --sv-paper-line: var(--svd-line);
+  --sv-border-warm: var(--svd-line);
   --sv-sage-tint: var(--svd-sage-tint);
   --sv-metal-recess: var(--svd-metal-recess);
   --sv-deep-metal: var(--svd-deep-metal);

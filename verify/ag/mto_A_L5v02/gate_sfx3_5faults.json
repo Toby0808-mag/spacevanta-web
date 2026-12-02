@@ -1,0 +1,79 @@
+{
+  "faults": [
+    {
+      "fault": "missing_mount",
+      "state": {
+        "ok": false,
+        "active": false,
+        "fault": "missing_mount",
+        "fallback": "r1"
+      },
+      "fallback": {
+        "fault": "missing_mount",
+        "fallback": "r1"
+      },
+      "silentPass": true
+    },
+    {
+      "fault": "sha256_mismatch",
+      "state": {
+        "ok": false,
+        "active": false,
+        "fault": "sha256_mismatch",
+        "fallback": "r1"
+      },
+      "fallback": {
+        "fault": "sha256_mismatch",
+        "fallback": "r1"
+      },
+      "silentPass": true
+    },
+    {
+      "fault": "corrupt_profile",
+      "state": {
+        "ok": false,
+        "active": false,
+        "fault": "corrupt_profile",
+        "fallback": "r1"
+      },
+      "fallback": {
+        "fault": "corrupt_profile",
+        "fallback": "r1"
+      },
+      "silentPass": true
+    },
+    {
+      "fault": "timeout_3000ms",
+      "elapsedMs": 3001.8,
+      "state": {
+        "ok": false,
+        "active": false,
+        "fault": "timeout_3000ms",
+        "fallback": "r1"
+      },
+      "fallback": {
+        "fault": "timeout_3000ms",
+        "fallback": "r1"
+      },
+      "silentPass": true
+    },
+    {
+      "fault": "webgl_context_lost",
+      "state": {
+        "ok": false,
+        "active": false,
+        "fault": "webgl_context_lost",
+        "fallback": "cold_2d"
+      },
+      "fallback": {
+        "fault": "webgl_context_lost",
+        "fallback": "cold_2d"
+      },
+      "silentPass": true
+    }
+  ],
+  "passed": 5,
+  "total": 5,
+  "uncaughtErrors": [],
+  "allPassed": true
+}

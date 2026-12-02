@@ -121,11 +121,17 @@
 
     <div class="sv-ftr-band3">
       <div class="sv-ftr-legal">
-        <p class="sv-ftr-entity">
-          &copy; <span translate="no" class="notranslate">Space Vanta</span> &middot; Operated by {{ section.settings.legal_entity_name | default("Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (Dongguan, China)") }} &middot; {{ section.settings.hk_registered_address | default("CHINA SHIPPING GROUPS LIMITED acts solely for Stripe payment processing.") }}
+        {{#var op_entity = section.settings.legal_entity_name | default("广东空间跨境电商物流有限公司 (Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd., Dongguan, China)") /}}
+        {{#var hk_stripe_entity = section.settings.hk_registered_address | default("CHINA SHIPPING GROUPS LIMITED acts solely for Stripe payment processing.") /}}
+        {{#var settle_note = section.settings.settlement_note | default("Local market currency checkout via Stripe with automatic HKD settlement. Refund-First Resolution (No International Return Required on Verified QA).") /}}
+        <p class="sv-ftr-entity"{{#if op_entity == ""}} hidden{{/if}}>
+          &copy; <span translate="no" class="notranslate">Space Vanta</span> &middot; Operated by {{ op_entity }}
         </p>
-        <p class="sv-ftr-settlement">
-          {{ section.settings.settlement_note | default("Local market currency checkout via Stripe with automatic HKD settlement. Refund-First Resolution (No International Return Required on Verified QA).") }}
+        <p class="sv-ftr-settlement"{{#if hk_stripe_entity == ""}} hidden{{/if}}>
+          {{ hk_stripe_entity }}
+        </p>
+        <p class="sv-ftr-settlement"{{#if settle_note == ""}} hidden{{/if}}>
+          {{ settle_note }}
         </p>
         <div hidden data-sv-future-slot="privilege"></div>
         <div hidden data-sv-future-slot="order-tracking"></div>
@@ -149,7 +155,7 @@
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "Space Vanta",
-    "legalName": "Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd.",
+    "legalName": "{{ op_entity }}",
     "url": "https://spacevanta.com",
     "contactPoint": {
       "@type": "ContactPoint",
@@ -174,7 +180,7 @@
     { "type": "text", "id": "tagline", "label": "Brand tagline", "default": "Curated everyday goods shipped with transparent duties and direct human support." },
     { "type": "text", "id": "support_email", "label": "Support email", "default": "support@spacevanta.com" },
     { "type": "url", "id": "support_whatsapp_url", "label": "WhatsApp support URL" },
-    { "type": "text", "id": "legal_entity_name", "label": "Operating entity name", "default": "Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (Dongguan, China)" },
+    { "type": "text", "id": "legal_entity_name", "label": "Operating entity name", "default": "广东空间跨境电商物流有限公司 (Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd., Dongguan, China)" },
     { "type": "text", "id": "hk_registered_address", "label": "Payment processing entity note", "default": "CHINA SHIPPING GROUPS LIMITED acts solely for Stripe payment processing." },
     { "type": "text", "id": "settlement_note", "label": "Settlement & Refund-First disclosure", "default": "Local market currency checkout via Stripe with automatic HKD settlement. Refund-First Resolution (No International Return Required on Verified QA)." },
     { "type": "checkbox", "id": "allow_season_override", "label": "Allow optional 1px seasonal top border (E2)", "default": true },

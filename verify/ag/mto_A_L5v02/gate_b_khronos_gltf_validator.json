@@ -1,0 +1,149 @@
+{
+  "validator": "KhronosGroup/glTF-Validator",
+  "total": 20,
+  "totalErrors": 0,
+  "totalWarnings": 0,
+  "totalHints": 0,
+  "results": [
+    {
+      "file": "assets/3d/ecosystem/mto/SV_MOTHER_MTO_v01.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 6
+    },
+    {
+      "file": "assets/3d/ecosystem/mto/SV_MP_MTO_STAGE_V1C_v02.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 7
+    },
+    {
+      "file": "assets/3d/ecosystem/mto/SV_MP_MTO_STAGE_V1C_v02_lod1.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 7
+    },
+    {
+      "file": "assets/3d/ecosystem/mto/SV_MP_MTO_STAGE_V1C_v02_lod2.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 7
+    },
+    {
+      "file": "assets/3d/products/mto/SV_MTO_PROD_CABINET_v02.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 3
+    },
+    {
+      "file": "assets/3d/products/mto/SV_MTO_PROD_CABINET_v02_lod1.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 3
+    },
+    {
+      "file": "assets/3d/products/mto/SV_MTO_PROD_CABINET_v02_lod2.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 3
+    },
+    {
+      "file": "assets/3d/products/mto/SV_MTO_PROD_CONSOLE_v02.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 3
+    },
+    {
+      "file": "assets/3d/products/mto/SV_MTO_PROD_CONSOLE_v02_lod1.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 3
+    },
+    {
+      "file": "assets/3d/products/mto/SV_MTO_PROD_CONSOLE_v02_lod2.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 3
+    },
+    {
+      "file": "assets/3d/products/mto/SV_MTO_PROD_P504_v02.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 3
+    },
+    {
+      "file": "assets/3d/products/mto/SV_MTO_PROD_P504_v02_lod1.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 3
+    },
+    {
+      "file": "assets/3d/products/mto/SV_MTO_PROD_P504_v02_lod2.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 3
+    },
+    {
+      "file": "assets/3d/products/mto/SV_MTO_PROD_P505_v02.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 3
+    },
+    {
+      "file": "assets/3d/products/mto/SV_MTO_PROD_P505_v02_lod1.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 3
+    },
+    {
+      "file": "assets/3d/products/mto/SV_MTO_PROD_P505_v02_lod2.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 3
+    },
+    {
+      "file": "assets/3d/products/mto/SV_MTO_PROD_P508_v02.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 3
+    },
+    {
+      "file": "assets/3d/products/mto/SV_MTO_PROD_P508_v02_lod1.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 3
+    },
+    {
+      "file": "assets/3d/products/mto/SV_MTO_PROD_P508_v02_lod2.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 3
+    },
+    {
+      "file": "assets/3d/products/mto/SV_MTO_PROXY_PEDESTAL.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 7
+    }
+  ]
+}

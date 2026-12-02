@@ -1,20 +1,15 @@
 {
   "sections": {
-    "main-page": {
-      "type": "main-page",
+    "sv-mto-studio": {
+      "type": "sv-mto-studio",
       "settings": {
-        "spacing": {
-          "@media (--mobile)": {
-            "padding-bottom": "40px",
-            "padding-left": "0",
-            "padding-right": "0",
-            "padding-top": "40px"
-          },
-          "padding-bottom": "80px",
-          "padding-left": "210px",
-          "padding-right": "210px",
-          "padding-top": "80px"
-        }
+        "heading": "Request a Calibrated Custom Build — $0 Until Engineer Approval",
+        "subtitle": "Submit a feasibility and spec request. Our Dongguan engineering and customs compliance team reviews every dimension within 72 hours before issuing a local-currency DDP quote.",
+        "mto_slot_1_sku": "",
+        "mto_slot_2_sku": "",
+        "mto_slot_3_sku": "",
+        "mto_slot_4_sku": "",
+        "bundles_route": "/pages/bundles"
       },
       "disabled": false,
       "blocks": {},
@@ -22,6 +17,6 @@
     }
   },
   "order": [
-    "main-page"
+    "sv-mto-studio"
   ]
 }

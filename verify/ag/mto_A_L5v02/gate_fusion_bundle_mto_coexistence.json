@@ -1,0 +1,41 @@
+{
+  "catalogVersion": "1.1.0",
+  "bundleSeedCount": 45,
+  "bundleCaNonFoodOnly": true,
+  "bundleWarmSwapToP306": true,
+  "bundleDynamicAutoMproto": true,
+  "mtoExpressCount": 3,
+  "mtoUsNoBlockedCabinet": true,
+  "sfx3SingleMasterDriver": true,
+  "bundleFxActive": true,
+  "bundleFxDebug": {
+    "active": true,
+    "tier": "r2",
+    "reason": null,
+    "capTier": "P-A",
+    "hw": 8,
+    "mem": 8
+  },
+  "mtoFxActive": true,
+  "bundleStageMountedWithDynamicAutoMproto": true,
+  "mtoStageMountedWith3x44pxHotspots": true,
+  "mPins": [
+    {
+      "hs": "HS_ENGRAVE_ZONE",
+      "w": 44,
+      "h": 44
+    },
+    {
+      "hs": "HS_FOOTPRINT_DIM",
+      "w": 44,
+      "h": 44
+    },
+    {
+      "hs": "HS_MATERIAL_PROOF",
+      "w": 44,
+      "h": 44
+    }
+  ],
+  "uncaughtErrors": [],
+  "allPassed": true
+}
