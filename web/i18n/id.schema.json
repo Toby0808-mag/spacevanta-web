@@ -8037,6 +8037,18 @@
           "label": "Bundle Studio handoff route"
         }
       }
+    },
+    "sv_ddp_guarantee": {
+      "matrix_name": "SV DDP Policy Matrix",
+      "guarantee_name": "SV Hassle-Free Guarantee",
+      "category": "SpaceVanta",
+      "heading_label": "Heading",
+      "subtitle_label": "Subtitle",
+      "lab_route_label": "Lab archive route",
+      "legal_route_label": "Legal entity disclosure route",
+      "mto_route_label": "MTO studio route",
+      "contact_route_label": "Contact support route",
+      "manual_clauses_label": "Formal shipping & refund clauses (no machine translation)"
     }
   },
   "blocks": {

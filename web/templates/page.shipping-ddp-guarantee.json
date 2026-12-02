@@ -1,0 +1,31 @@
+{
+  "sections": {
+    "sv-ddp-policy-matrix": {
+      "type": "sv-ddp-policy-matrix",
+      "settings": {
+        "heading": "Duties-Paid Delivery & Hassle-Free Guarantee.",
+        "subtitle": "Every Space Vanta parcel ships Delivered Duty Paid (DDP) in local storefront currency — no surprise customs bills at your door.",
+        "lab_route": "/pages/quality-lab-reports",
+        "legal_route": "/pages/policies-business-information-legal-documents",
+        "mto_route": "/pages/mto"
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    },
+    "sv-hasslefree-guarantee": {
+      "type": "sv-hasslefree-guarantee",
+      "settings": {
+        "contact_route": "/pages/contact",
+        "manual_shipping_refund_clauses": ""
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    }
+  },
+  "order": [
+    "sv-ddp-policy-matrix",
+    "sv-hasslefree-guarantee"
+  ]
+}

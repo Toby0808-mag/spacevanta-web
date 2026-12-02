@@ -1,0 +1,311 @@
+/* SpaceVanta DDP Shipping & Hassle-Free Guarantee (sv_ddp_guarantee_v01 · L5@v01 · NO_VARIANT)
+ * Token-only CSS: ZERO bare hex literals, ZERO glow.
+ * Low-intensity readability calibration: alpha <= 5%, glow = 0%, W/C >= 4.80.
+ */
+
+.sv-dg-section,
+.sv-dg-guarantee-section {
+  background: var(--sv-paper);
+  color: var(--sv-ink);
+  font-family: var(--svd-font-sans);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.sv-dg-section *,
+.sv-dg-guarantee-section * {
+  box-sizing: border-box;
+}
+
+.sv-dg-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: var(--svd-s5) var(--svd-s4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--svd-s5);
+}
+
+.sv-dg-guarantee-section .sv-dg-inner {
+  padding-top: 0;
+}
+
+.sv-dg-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--svd-s2);
+  font-size: 0.8125rem;
+  color: var(--sv-ink-muted);
+}
+
+.sv-dg-link {
+  color: var(--sv-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+}
+
+.sv-dg-link:focus-visible {
+  outline: none;
+  box-shadow: var(--svd-focus);
+  border-radius: var(--svd-chamfer);
+}
+
+.sv-dg-hero {
+  background: var(--sv-paper);
+  border: 1px solid var(--sv-line);
+  border-radius: var(--svd-r-md);
+  padding: var(--svd-s5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--svd-s3);
+}
+
+.sv-dg-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--svd-s2);
+}
+
+.sv-dg-badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 24px;
+  padding: 2px 10px;
+  border-radius: var(--svd-chamfer);
+  border: 1px solid var(--sv-line);
+  background: var(--sv-paper-subtle);
+  color: var(--sv-ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.sv-dg-badge--sage {
+  background: var(--sv-sage-tint);
+}
+
+.sv-dg-badge--paper {
+  background: var(--sv-paper);
+}
+
+.sv-dg-h1 {
+  margin: 0;
+  font-size: clamp(1.625rem, 2.5vw, 2.125rem);
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.sv-dg-h2 {
+  margin: 0 0 var(--svd-s3);
+  font-size: 1.1875rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.sv-dg-sub {
+  margin: 0;
+  max-width: 74ch;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--sv-ink-muted);
+}
+
+.sv-dg-operator {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--sv-ink-muted);
+}
+
+/* M2 Destination Tabs & Read-Only Matrix */
+.sv-dg-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--svd-s2);
+  margin-bottom: var(--svd-s3);
+}
+
+.sv-dg-tab {
+  min-height: var(--svd-tap-min);
+  padding: 0 var(--svd-s4);
+  border-radius: var(--svd-r-pill);
+  border: 1px solid var(--sv-line);
+  background: var(--sv-paper);
+  color: var(--sv-ink);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sv-dg-tab[aria-selected="true"] {
+  background: var(--sv-gunmetal);
+  color: var(--sv-paper);
+  border-color: var(--sv-gunmetal);
+}
+
+.sv-dg-tab:focus-visible {
+  outline: none;
+  box-shadow: var(--svd-focus);
+}
+
+.sv-dg-panel {
+  background: var(--sv-paper-subtle);
+  border: 1px solid var(--sv-line);
+  border-left: 3px solid var(--sv-seam);
+  border-radius: var(--svd-r-md);
+  padding: var(--svd-s5);
+  min-height: 240px;
+}
+
+.sv-dg-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--svd-s2);
+  margin-bottom: var(--svd-s3);
+}
+
+.sv-dg-panel-head .sv-dg-h2 {
+  margin: 0;
+}
+
+.sv-dg-dl {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--svd-s3);
+}
+
+.sv-dg-row {
+  padding-bottom: var(--svd-s3);
+  border-bottom: 1px dashed var(--sv-line);
+}
+
+.sv-dg-row[hidden] {
+  display: none;
+}
+
+.sv-dg-row dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--sv-ink-muted);
+  margin-bottom: var(--svd-s1);
+}
+
+.sv-dg-row dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--sv-ink);
+}
+
+.sv-dg-note {
+  margin: var(--svd-s3) 0 0;
+  font-size: 0.8125rem;
+  color: var(--sv-ink-muted);
+}
+
+/* M3 Three-Track Fulfillment */
+.sv-dg-track-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--svd-s4);
+}
+
+.sv-dg-track-card {
+  background: var(--sv-paper-subtle);
+  border: 1px solid var(--sv-line);
+  border-radius: var(--svd-r-md);
+  padding: var(--svd-s4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--svd-s2);
+}
+
+.sv-dg-track-card--mto {
+  border-color: var(--sv-ink-muted);
+}
+
+.sv-dg-track-card h3 {
+  margin: var(--svd-s1) 0 0;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.sv-dg-track-card p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--sv-ink);
+}
+
+/* M4 Three-Step Hassle-Free Guarantee (Sage Tint) */
+.sv-dg-guarantee-box {
+  background: var(--sv-sage-tint);
+  border: 1px solid var(--sv-line);
+  border-radius: var(--svd-r-md);
+  padding: var(--svd-s5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--svd-s3);
+}
+
+.sv-dg-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--svd-s4);
+}
+
+.sv-dg-step-card {
+  background: var(--sv-paper);
+  border: 1px solid var(--sv-line);
+  border-radius: var(--svd-r-sm);
+  padding: var(--svd-s4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--svd-s2);
+}
+
+.sv-dg-step-card p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--sv-ink);
+}
+
+.sv-dg-manual {
+  background: var(--sv-paper-subtle);
+  border: 1px solid var(--sv-line);
+  border-radius: var(--svd-r-md);
+  padding: var(--svd-s5);
+}
+
+.sv-dg-manual__body {
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 900px) {
+  .sv-dg-track-grid,
+  .sv-dg-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .sv-dg-inner {
+    padding: var(--svd-s4) var(--svd-s3);
+  }
+  .sv-dg-hero,
+  .sv-dg-panel,
+  .sv-dg-guarantee-box {
+    padding: var(--svd-s4) var(--svd-s3);
+  }
+}
