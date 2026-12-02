@@ -60,9 +60,9 @@ LINK|fusion-wk-shipping|worker|shipping-intelligence|LINKED|-|只读注入 Edge 
 LINK|fusion-wk-bundle|worker|bundle|LINKED|-|只读校验 5 Pool 45 SKU、T1..T4 阶梯与 crossPoolLimit=2
 LINK|fusion-wk-catalog|worker|catalog|DEFERRED|def-fusion-wk-catalog-01|动态价格与库存开放前由 Shopline Storefront 原生对象与 public/sv-cart/ 承接
 LINK|fusion-pg-routes|page|route.routines / route.bundles / route.quality_lab_reports / route.mto / route.cart|DEFERRED|def-site-routes-01|全站路由表统一绑定前保持参数化透传 /{market}/
-LINK|catalog-feed-adapter|worker|catalog|DEFERRED|catalog-feed|L5@v02 + PATCH-v02.1 过渡货盘隔离区 web/public/sv-driver/catalog-adapter/（45 SKU + 动态盲插），提案见 deferred/catalog-feed/PROPOSAL.md
-LINK|bundle-B-v02-tray|model|https://assets.spacevanta.com/assets/bundle/B/lod0/Child_Tray_B.glb|LINKED|-|序列 B L5@v02 精修唯一母模型（LOD0/1/2 五阶拉丝+折纸徽标+01-06压印+SVFX_seam_seal 挂点，39/39 Khronos 0 Errors）
-LINK|bundle-B-v02-mproto-30|model|https://assets.spacevanta.com/product/p1-05r/SV_MPROTO_P1_05R_lod2.glb|LINKED|-|序列 B L5@v02 Tier-1 主推精雕轨 30 款 Hero 3D M-Proto（含 6 款合规汰换/引流主推款）
-LINK|bundle-B-v02-auto-base-5|model|https://assets.spacevanta.com/assets/bundle/B/mproto-base/SV_MPROTO_BASE_pouch.glb|LINKED|-|序列 B L5@v02 Tier-2 自动生成轨 5 款参数化基底 .glb（pouch/stick_box/tin_jar/craft_box/flat_case，<=8KB/<=120tris/MAT_AUTO_LABEL）
-LINK|bundle-B-v02-sfx3-profile|model|web/public/sv-driver/fx/model/profiles/bundle-tray-b.json|LINKED|-|序列 B L5@v02 SFX-3 外置特效配置与总注册表 web/public/sv-driver/fx/REGISTRY.json（绑 LOD0/1/2 SHA256 与 C2 六开关）
+LINK|catalog-feed-adapter|worker|catalog|DEFERRED|catalog-feed|L3r2-B (L5@v02 + PATCH-v02.1) 过渡货盘隔离区 web/public/sv-driver/catalog-adapter/（45 SKU + 动态盲插），提案见 deferred/catalog-feed/PROPOSAL.md
+LINK|bundle-B-v02-tray|model|https://assets.spacevanta.com/assets/bundle/B/lod0/Child_Tray_B.glb|LINKED|-|定型基准 L3r2-B (L5@v02) 唯一母模型（LOD0/1 r2 + LOD2 r1，五阶拉丝+折纸徽标+01-06压印+SVFX_seam_seal，39/39 Khronos 0 Errors）
+LINK|bundle-B-v02-mproto-30|model|https://assets.spacevanta.com/product/p1-05r/SV_MPROTO_P1_05R_lod2.glb|LINKED|-|定型基准 L3r2-B (L5@v02) Tier-1 主推精雕轨 30 款 Hero 3D M-Proto（r1，含 6 款合规汰换/引流主推款）
+LINK|bundle-B-v02-auto-base-5|model|https://assets.spacevanta.com/assets/bundle/B/mproto-base/SV_MPROTO_BASE_pouch.glb|LINKED|-|定型基准 L3r2-B (L5@v02) Tier-2 自动生成轨 5 款参数化基底 .glb（r1，pouch/stick_box/tin_jar/craft_box/flat_case，<=8KB/<=120tris/MAT_AUTO_LABEL）
+LINK|bundle-B-v02-sfx3-profile|model|web/public/sv-driver/fx/model/profiles/bundle-tray-b.json|LINKED|-|定型基准 L3r2-B (L5@v02) SFX-3 外置特效配置与总注册表 web/public/sv-driver/fx/REGISTRY.json（r2，绑 LOD0/1/2 SHA256 与 C2 六开关）
 

@@ -42,6 +42,13 @@
   pointer-events: none;
 }
 
+a,
+.sv-link {
+  color: var(--sv-ink, var(--svd-ink));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ==========================================================================
    #1 sv-dna-action (A1..A5, 2px Industrial Chamfer, 44x44px Tap Target)
    ========================================================================== */

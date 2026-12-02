@@ -13397,30 +13397,31 @@
           "label": "Bundle 模型 R2 位址",
           "info": "僅限 https（例如 https://assets.spacevanta.com/m/bundle），由全域驅動層 BundleDriver 讀取。"
         },
+        "sv_ca_phase1_nonfood_only": {
+          "label": "Canada Phase-1 non-food only isolation (/en-ca/)"
+        },
         "sv_fx_enabled": {
-          "label": "啟用軟特效（總開關）",
-          "info": "關閉後不載入任何軟特效模組，全站回退 r1 基線態。"
+          "label": "Enable SoftFX global master switch"
         },
         "sv_fx_opening": {
-          "label": "啟用全域開屏特效（SFX-1）"
+          "label": "Enable SoftFX opening transitions"
         },
         "sv_fx_component": {
-          "label": "啟用全域元件特效（SFX-2）"
+          "label": "Enable SoftFX component micro-motion"
         },
         "sv_fx_model": {
-          "label": "啟用全域模型特效（SFX-3）"
+          "label": "Enable SoftFX 3D model stage sync"
         },
         "sv_fx_page": {
-          "label": "啟用頁面級特效（SFX-4）"
+          "label": "Enable SoftFX page seam-field"
         },
         "sv_fx_pdp_tier": {
-          "label": "PDP 價值區特效檔位（Z2）",
-          "info": "預設關閉（I0）；僅活動商品或標記高價值模版可開啟弱檔（I1）。",
+          "label": "PDP SoftFX tier",
           "options_0": {
-            "label": "關閉（I0 · 預設）"
+            "label": "Off (Default)"
           },
           "options_1": {
-            "label": "弱檔（I1 · 標記高價值 PDP）"
+            "label": "r2 (OV-1A drawer transition)"
           }
         }
       }

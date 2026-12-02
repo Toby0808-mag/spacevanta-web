@@ -2234,9 +2234,14 @@
         },
         {
           "type": "checkbox",
+          "id": "sv_ca_phase1_nonfood_only",
+          "label": "t:settings_schema.sv_dna.settings.sv_ca_phase1_nonfood_only.label",
+          "default": true
+        },
+        {
+          "type": "checkbox",
           "id": "sv_fx_enabled",
           "label": "t:settings_schema.sv_dna.settings.sv_fx_enabled.label",
-          "info": "t:settings_schema.sv_dna.settings.sv_fx_enabled.info",
           "default": true
         },
         {
@@ -2267,7 +2272,6 @@
           "type": "select",
           "id": "sv_fx_pdp_tier",
           "label": "t:settings_schema.sv_dna.settings.sv_fx_pdp_tier.label",
-          "info": "t:settings_schema.sv_dna.settings.sv_fx_pdp_tier.info",
           "default": "off",
           "options": [
             {
@@ -2275,7 +2279,7 @@
               "label": "t:settings_schema.sv_dna.settings.sv_fx_pdp_tier.options_0.label"
             },
             {
-              "value": "weak",
+              "value": "r2",
               "label": "t:settings_schema.sv_dna.settings.sv_fx_pdp_tier.options_1.label"
             }
           ]

@@ -1,5 +1,7 @@
 {
   "id": "Child_Tray_B",
+  "baselineDesignation": "L3r2-B",
+  "activeTier": "r2",
   "series": "B",
   "l5Version": "L5@v02",
   "owner": "Antigravity",

@@ -268,6 +268,7 @@
         "sv_default_market": "hk",
         "sv_season_enabled": true,
         "sv_models_base": "https://assets.spacevanta.com/assets/bundle",
+        "sv_ca_phase1_nonfood_only": true,
         "sv_fx_enabled": true,
         "sv_fx_opening": true,
         "sv_fx_component": true,
