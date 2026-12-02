@@ -8153,6 +8153,18 @@
           "label": "Bundle Studio handoff route"
         }
       }
+    },
+    "sv_legal_entity": {
+      "name": "SV Legal Entity Dossier",
+      "category": "SpaceVanta",
+      "heading_label": "Heading",
+      "address_label": "Operating entity address (English)",
+      "direct_payments_label": "Additional direct payment methods enabled",
+      "manual_clauses_label": "Statutory manual legal clauses (no machine translation)",
+      "license_url_label": "Business registration PDF URL (optional)",
+      "lab_route_label": "Lab archive route",
+      "ddp_route_label": "DDP guarantee route",
+      "contact_route_label": "Contact support route"
     }
   },
   "blocks": {

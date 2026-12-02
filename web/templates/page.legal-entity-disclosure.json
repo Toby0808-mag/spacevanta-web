@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "sv-legal-entity-dossier": {
+      "type": "sv-legal-entity-dossier",
+      "settings": {
+        "heading": "Corporate & Legal Entity Disclosure.",
+        "operator_address_en": "Room 5318, No. 38 Daxin Road, Hadi, Nancheng Subdistrict, Dongguan, Guangdong, China",
+        "additional_direct_payments_enabled": false,
+        "manual_legal_clauses": "",
+        "license_doc_url": "",
+        "lab_route": "/pages/quality-lab-reports",
+        "ddp_route": "/pages/shipping-ddp-guarantee",
+        "contact_route": "/pages/contact"
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    }
+  },
+  "order": [
+    "sv-legal-entity-dossier"
+  ]
+}
