@@ -1,0 +1,204 @@
+{{#var sv_le_css = "sv-legal-entity/sv-legal-entity.css" | asset_url() /}}
+{{#stylesheet sv_le_css unique_key=sv_le_css preload=true rel="stylesheet" /}}
+
+<section
+  id="sv-legal-entity-dossier-{{ section.id }}"
+  class="sv-le-page"
+  data-sv-module="sv_legal_entity_v01"
+  data-sv-l5="L5@v01"
+  data-sv-variant-policy="NO_VARIANT"
+  data-sv-tier="r1"
+  data-sv-webgl="0"
+  data-sv-seam="primary"
+>
+  <div class="sv-le-inner">
+    <nav class="sv-le-crumb" aria-label="Breadcrumb">
+      <a class="sv-le-link" href="/">{{ "sv_legal_entity.breadcrumb_home" | t() | default("Home") }}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ "sv_legal_entity.breadcrumb_current" | t() | default("Corporate & Legal Entity Disclosure") }}</span>
+    </nav>
+
+    <header class="sv-le-head">
+      <span class="sv-le-badge sv-le-badge--sage">Verified Corporate &amp; Fulfillment Entity Record</span>
+      <h1 class="sv-le-h1">
+        {{ section.settings.heading | default("Corporate & Legal Entity Disclosure.") }}
+      </h1>
+      <p class="sv-le-sub">
+        Transparent business registration, direct fulfillment accountability, and payment settlement disclosure for <span translate="no" class="notranslate">Space Vanta</span> across USD, GBP, and CAD markets (zero cross-currency fallback to HK$).
+      </p>
+    </header>
+
+    <div class="sv-le-grid">
+      <article class="sv-le-card sv-le-card--primary" aria-label="Sole Direct Operating and Fulfillment Entity">
+        <h2 class="sv-le-h2">Sole Direct Operating &amp; Fulfillment Entity</h2>
+        <dl class="sv-le-dl">
+          <div class="sv-le-row">
+            <dt>Entity Name (English / Legal)</dt>
+            <dd>
+              <strong>Guangdong Kongjian Cross-Border E-Commerce Logistics Co., Ltd.</strong>
+              <span class="sv-le-cn">（广东空间跨境电商物流有限公司 · operating the brand <span translate="no" class="notranslate">Space Vanta</span>）</span>
+            </dd>
+          </div>
+          <div class="sv-le-row">
+            <dt>Unified Social Credit Code (USCC)</dt>
+            <dd class="sv-le-code-row">
+              <code class="sv-le-code" data-sv-le-uscc>91441900MAD1567G0A</code>
+              <button type="button" class="sv-le-copy-btn" data-sv-le-copy-uscc>Copy Code</button>
+            </dd>
+          </div>
+          <div class="sv-le-row">
+            <dt>Registered &amp; Dongguan Hub Address</dt>
+            <dd>{{ section.settings.operator_address_en | default("Room 5318, No. 38 Daxin Road, Hadi, Nancheng Subdistrict, Dongguan, Guangdong, China") }}</dd>
+          </div>
+          <div class="sv-le-row">
+            <dt>Direct Operational Scope</dt>
+            <dd>
+              Solely responsible for product curation, reviewing supplier-provided third-party lab documentation, Dongguan hub compliant over-labeling, DDP customs coordination, after-sales guarantee, and customer support.
+            </dd>
+          </div>
+          <div class="sv-le-row">
+            <dt>Official Compliance &amp; Support Email</dt>
+            <dd><a class="sv-le-link" href="mailto:support@spacevanta.com">support@spacevanta.com</a></dd>
+          </div>
+        </dl>
+        {{#if section.settings.license_doc_url}}
+          <div class="sv-le-doc-action">
+            <a class="sv-le-link" href="{{ section.settings.license_doc_url }}" target="_blank" rel="noopener">View Business Registration Record PDF</a>
+          </div>
+        {{/if}}
+      </article>
+
+      <article class="sv-le-card sv-le-card--settlement" aria-label="Payment Settlement and Payee Arrangement">
+        <h2 class="sv-le-h2">Payment Settlement &amp; Payee Arrangement</h2>
+        <dl class="sv-le-dl">
+          <div class="sv-le-row">
+            <dt>Current Credit / Debit Card Channel (via Stripe)</dt>
+            <dd>
+              Credit and debit card payments (processed via Stripe) are currently collected and settled through <strong>CHINA SHIPPING GROUPS LIMITED</strong> (Hong Kong SAR, BRN: <code>71506605</code>). CHINA SHIPPING GROUPS LIMITED acts strictly as a non-operating payment settlement channel and does not participate in store operations, product sourcing, fulfillment, or customer service.
+            </dd>
+          </div>
+          <div class="sv-le-row">
+            <dt>Additional Payment Methods (Direct Operating Entity Payee)</dt>
+            <dd>
+              {{#if section.settings.additional_direct_payments_enabled}}
+                Additional enabled payment methods on <span translate="no" class="notranslate">Space Vanta</span> are collected and settled directly by our sole operating entity, <span translate="no" class="notranslate">Space Vanta</span> — Guangdong Kongjian Cross-Border E-Commerce Logistics Co., Ltd.
+              {{#else /}}
+                As additional payment methods are enabled on <span translate="no" class="notranslate">Space Vanta</span>, payment collection for those channels will be processed directly by our sole operating entity, <span translate="no" class="notranslate">Space Vanta</span> — Guangdong Kongjian Cross-Border E-Commerce Logistics Co., Ltd.
+              {{/if}}
+            </dd>
+          </div>
+          <div class="sv-le-row">
+            <dt>Local Currency Settlement Lock</dt>
+            <dd>US Storefront: USD ($) · UK Storefront: GBP (£) · Canada Storefront: CAD (C$). Checkout currency matches storefront currency.</dd>
+          </div>
+        </dl>
+      </article>
+    </div>
+
+    {{#if section.settings.manual_legal_clauses}}
+      <section class="sv-le-manual notranslate" translate="no" aria-label="Formal Legal Clauses">
+        <h2 class="sv-le-h2">Statutory Legal Clauses</h2>
+        <div class="sv-le-manual__body">{{{ section.settings.manual_legal_clauses }}}</div>
+      </section>
+    {{/if}}
+
+    <section class="sv-le-crosslinks" aria-label="Related Compliance and Policy References">
+      <h2 class="sv-le-h2">Cross-Verification &amp; Policy Directory</h2>
+      <ul class="sv-le-link-list">
+        <li><a class="sv-le-link" href="{{ section.settings.lab_route | default("/pages/quality-lab-reports") }}">Quality Archive &amp; Supplier Lab Reports (CNAS / ISO 17025 / SGS / PONY on File)</a></li>
+        <li><a class="sv-le-link" href="{{ section.settings.ddp_route | default("/pages/shipping-ddp-guarantee") }}">Duties-Paid Delivery (DDP) &amp; Hassle-Free Guarantee</a></li>
+        <li><a class="sv-le-link" href="{{ section.settings.contact_route | default("/pages/contact") }}">Human Support Desk &amp; Dongguan Hub Contact (24h SLA)</a></li>
+      </ul>
+      <p class="sv-le-footer-std">
+        <span translate="no" class="notranslate">Space Vanta</span> is operated exclusively by Guangdong Kongjian Cross-Border E-Commerce Logistics Co., Ltd. (Dongguan, China · USCC 91441900MAD1567G0A). Credit/Debit card payments via Stripe are currently settled through CHINA SHIPPING GROUPS LIMITED (Hong Kong, non-operating payment channel only); additional payment methods, as enabled, are collected directly by Guangdong Kongjian Cross-Border E-Commerce Logistics Co., Ltd.
+      </p>
+    </section>
+  </div>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "name": "Corporate & Legal Entity Disclosure.",
+    "url": "https://spacevanta.com/pages/policies-business-information-legal-documents",
+    "mainEntity": {
+      "@type": "Organization",
+      "name": "Space Vanta",
+      "legalName": "Guangdong Kongjian Cross-Border E-Commerce Logistics Co., Ltd.",
+      "identifier": "91441900MAD1567G0A",
+      "email": "support@spacevanta.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Room 5318, No. 38 Daxin Road, Hadi, Nancheng Subdistrict",
+        "addressLocality": "Dongguan",
+        "addressRegion": "Guangdong",
+        "addressCountry": "CN"
+      }
+    }
+  }
+  </script>
+</section>
+
+{{#var sv_le_js = "sv-legal-entity/sv-legal-entity.js" | asset_url() /}}
+<script src="{{ sv_le_js }}" defer></script>
+
+{{#schema}}
+{
+  "name": "t:sections.sv_legal_entity.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.sv_legal_entity.heading_label",
+      "default": "Corporate & Legal Entity Disclosure."
+    },
+    {
+      "type": "textarea",
+      "id": "operator_address_en",
+      "label": "t:sections.sv_legal_entity.address_label",
+      "default": "Room 5318, No. 38 Daxin Road, Hadi, Nancheng Subdistrict, Dongguan, Guangdong, China"
+    },
+    {
+      "type": "checkbox",
+      "id": "additional_direct_payments_enabled",
+      "label": "t:sections.sv_legal_entity.direct_payments_label",
+      "default": false
+    },
+    {
+      "type": "richtext",
+      "id": "manual_legal_clauses",
+      "label": "t:sections.sv_legal_entity.manual_clauses_label",
+      "default": ""
+    },
+    {
+      "type": "url",
+      "id": "license_doc_url",
+      "label": "t:sections.sv_legal_entity.license_url_label"
+    },
+    {
+      "type": "text",
+      "id": "lab_route",
+      "label": "t:sections.sv_legal_entity.lab_route_label",
+      "default": "/pages/quality-lab-reports"
+    },
+    {
+      "type": "text",
+      "id": "ddp_route",
+      "label": "t:sections.sv_legal_entity.ddp_route_label",
+      "default": "/pages/shipping-ddp-guarantee"
+    },
+    {
+      "type": "text",
+      "id": "contact_route",
+      "label": "t:sections.sv_legal_entity.contact_route_label",
+      "default": "/pages/contact"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.sv_legal_entity.name",
+      "category": "t:sections.sv_legal_entity.category"
+    }
+  ]
+}
+{{/schema}}

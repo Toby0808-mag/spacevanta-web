@@ -1,0 +1,66 @@
+<section
+  id="sv-hasslefree-guarantee-{{ section.id }}"
+  class="sv-dg-guarantee-section"
+  data-sv-module="sv_hasslefree_guarantee_v01"
+  data-sv-l5="L5@v01"
+  data-sv-webgl="0"
+  data-sv-seam="edge"
+  data-sv-contact-route="{{ section.settings.contact_route | default("/pages/contact") }}"
+>
+  <div class="sv-dg-inner">
+    <div class="sv-dg-guarantee-box">
+      <span class="sv-dg-badge sv-dg-badge--paper">Three-Step Hassle-Free Food Quality Resolution</span>
+      <h2 class="sv-dg-h2">Zero Cross-Border Return Shipping for Food Quality or Transit Damage</h2>
+      <ol class="sv-dg-steps">
+        <li class="sv-dg-step-card">
+          <strong>Step 01 · Send Photo Proof</strong>
+          <p>Email your order number and clear batch/package photos to <a class="sv-dg-link" href="mailto:support@spacevanta.com">support@spacevanta.com</a> or reach our <a class="sv-dg-link" data-sv-dg-contact-link href="/pages/contact">Dongguan Human Support Desk</a>.</p>
+        </li>
+        <li class="sv-dg-step-card">
+          <strong>Step 02 · 24h Record Verification</strong>
+          <p>Verified within 24h against our Dongguan hub packing records and supplier batch documentation on file.</p>
+        </li>
+        <li class="sv-dg-step-card">
+          <strong>Step 03 · 100% Original-Channel Refund or Free Reshipment</strong>
+          <p>100% refund to your original payment method (Credit/Debit card refunds processed via our Stripe settlement channel; additional payment methods refunded directly via <span translate="no" class="notranslate">Space Vanta</span> — Guangdong Kongjian Cross-Border E-Commerce Logistics Co., Ltd.) or free reshipment—zero cross-border return shipping required for food quality issues.</p>
+        </li>
+      </ol>
+    </div>
+
+    {{#if section.settings.manual_shipping_refund_clauses}}
+      <section class="sv-dg-manual notranslate" translate="no" aria-label="Formal Shipping and Refund Policy Clauses">
+        <h2 class="sv-dg-h2">Formal Shipping &amp; Refund Clauses</h2>
+        <div class="sv-dg-manual__body">{{{ section.settings.manual_shipping_refund_clauses }}}</div>
+      </section>
+    {{/if}}
+  </div>
+</section>
+
+{{#var sv_ddp_js = "sv-ddp-guarantee/sv-ddp-guarantee.js" | asset_url() /}}
+<script src="{{ sv_ddp_js }}" defer></script>
+
+{{#schema}}
+{
+  "name": "t:sections.sv_ddp_guarantee.guarantee_name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "contact_route",
+      "label": "t:sections.sv_ddp_guarantee.contact_route_label",
+      "default": "/pages/contact"
+    },
+    {
+      "type": "richtext",
+      "id": "manual_shipping_refund_clauses",
+      "label": "t:sections.sv_ddp_guarantee.manual_clauses_label",
+      "default": ""
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.sv_ddp_guarantee.guarantee_name",
+      "category": "t:sections.sv_ddp_guarantee.category"
+    }
+  ]
+}
+{{/schema}}

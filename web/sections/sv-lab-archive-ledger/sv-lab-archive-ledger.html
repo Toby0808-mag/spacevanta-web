@@ -1,0 +1,151 @@
+<section
+  id="sv-lab-archive-ledger-{{ section.id }}"
+  class="sv-la-ledger-section"
+  data-sv-module="sv_lab_archive_ledger_v01"
+  data-sv-l5="L5@v01"
+  data-sv-webgl="0"
+  data-sv-seam="secondary"
+  data-sv-routines-route="{{ section.settings.routines_route | default("/pages/routines") }}"
+  data-sv-bundles-route="{{ section.settings.bundles_route | default("/pages/bundles") }}"
+  data-sv-legal-route="{{ section.settings.legal_route | default("/pages/policies-business-information-legal-documents") }}"
+  data-sv-contact-route="{{ section.settings.contact_route | default("/pages/contact") }}"
+>
+  <div class="sv-la-inner">
+    <div class="sv-la-controls" data-sv-la-controls>
+      <div class="sv-la-search-wrap">
+        <label class="sv-la-sr-only" for="sv-la-search-{{ section.id }}">Search by SKU, product name, maker, or report ID</label>
+        <input
+          id="sv-la-search-{{ section.id }}"
+          type="search"
+          class="sv-la-search"
+          data-sv-la-search
+          placeholder="Search SKU (e.g. P5-05, P2-04R), maker, or report ID..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="sv-la-pills" role="group" aria-label="Filter supplier lab records by standard or category">
+        <button type="button" class="sv-la-pill" data-sv-la-filter="all" aria-pressed="true">All Records</button>
+        <button type="button" class="sv-la-pill" data-sv-la-filter="cnas" aria-pressed="false">CNAS</button>
+        <button type="button" class="sv-la-pill" data-sv-la-filter="iso17025" aria-pressed="false">ISO 17025</button>
+        <button type="button" class="sv-la-pill" data-sv-la-filter="pony" aria-pressed="false">PONY / SGS</button>
+        <button type="button" class="sv-la-pill" data-sv-la-filter="vessels" aria-pressed="false">Pool 4+5 Vessels</button>
+        <button type="button" class="sv-la-pill" data-sv-la-filter="edible" aria-pressed="false">Food &amp; Pantry</button>
+      </div>
+
+      <span class="sv-la-count" data-sv-la-count aria-live="polite">0 records</span>
+    </div>
+
+    <div class="sv-la-ledger" data-sv-la-ledger role="list" aria-label="Supplier Accredited Lab Report Archive"></div>
+
+    <div class="sv-la-empty" data-sv-la-empty hidden role="status">
+      <p>No archived supplier reports match your current filter.</p>
+      <button type="button" class="sv-la-btn sv-la-btn--secondary" data-sv-la-reset>Reset Filters</button>
+    </div>
+
+    <div class="sv-la-m4" data-sv-seam="edge">
+      <div class="sv-la-m4-copy">
+        <h2 class="sv-la-m4-title">Ready to curate with verified batches on file?</h2>
+        <p class="sv-la-m4-sub">Explore calibrated <span translate="no" class="notranslate">Scene</span> routines or build a custom 6-bay <span translate="no" class="notranslate">Bundle</span> box. Need an archived original PDF copy? <a class="sv-la-link" data-sv-la-contact-link href="/pages/contact">Contact our Dongguan team</a> or review our <a class="sv-la-link" data-sv-la-legal-link href="/pages/policies-business-information-legal-documents">Corporate &amp; Legal Disclosure</a>.</p>
+      </div>
+      <div class="sv-la-m4-actions">
+        <a class="sv-la-btn sv-la-btn--primary" data-sv-la-bundles-cta href="/pages/bundles">Build Your <span translate="no" class="notranslate">Bundle</span> Box →</a>
+        <a class="sv-la-btn sv-la-btn--secondary" data-sv-la-routines-cta href="/pages/routines">Browse <span translate="no" class="notranslate">Scene</span> Routines</a>
+      </div>
+    </div>
+  </div>
+
+  <template data-sv-la-row-tpl>
+    <article class="sv-la-card" role="listitem">
+      <div class="sv-la-card__summary">
+        <div class="sv-la-card__main">
+          <div class="sv-la-card__badges">
+            <span class="sv-la-badge" data-slot="sku"></span>
+            <span class="sv-la-badge sv-la-badge--sage" data-slot="report-ref"></span>
+            <span class="sv-la-badge" data-slot="ca-status" hidden></span>
+          </div>
+          <h2 class="sv-la-card__title" data-slot="title"></h2>
+          <p class="sv-la-card__maker" data-slot="maker"></p>
+        </div>
+        <div class="sv-la-card__toggle-wrap">
+          <button type="button" class="sv-la-btn sv-la-btn--secondary" data-slot="expand-btn" aria-expanded="false">
+            Inspect Limits &amp; Over-Label
+          </button>
+        </div>
+      </div>
+
+      <div class="sv-la-card__detail" data-slot="detail" hidden>
+        <div class="sv-la-detail-grid">
+          <div class="sv-la-detail-box">
+            <h3>Quantitative Detection Abstract (Supplier Report on File)</h3>
+            <dl class="sv-la-kv" data-slot="metrics-dl"></dl>
+          </div>
+          <div class="sv-la-detail-box">
+            <h3>Dual-State Packaging &amp; Legal Over-Label</h3>
+            <div class="sv-la-pack-compare">
+              <div class="sv-la-pack-col">
+                <strong>1. Origin Workshop Inner Pack (1=A)</strong>
+                <p data-slot="origin-pack"></p>
+              </div>
+              <div class="sv-la-pack-col">
+                <strong>2. Dongguan Hub Legal Over-Label</strong>
+                <p data-slot="over-label"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="sv-la-card__foot">
+          <a class="sv-la-link" data-slot="pdf-link" href="/pages/contact">Request Archived PDF Copy via Dongguan Desk</a>
+          <a class="sv-la-link" data-slot="product-link" href="/collections/all" hidden>View Product Specification</a>
+        </div>
+      </div>
+    </article>
+  </template>
+</section>
+
+{{#var sv_cat_js = "sv-driver/catalog-adapter/CatalogFeedAdapter.js" | asset_url() /}}
+{{#var sv_draft_js = "sv-routine-fusion/sv-routine-draft.js" | asset_url() /}}
+{{#var sv_ddp_js = "sv-routine-fusion/sv-ddp-passport.js" | asset_url() /}}
+{{#var sv_la_js = "sv-lab-archive/sv-lab-archive.js" | asset_url() /}}
+<script src="{{ sv_cat_js }}" defer></script>
+<script src="{{ sv_draft_js }}" defer></script>
+<script src="{{ sv_ddp_js }}" defer></script>
+<script src="{{ sv_la_js }}" defer></script>
+
+{{#schema}}
+{
+  "name": "t:sections.sv_lab_archive.ledger_name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "routines_route",
+      "label": "t:sections.sv_lab_archive.routines_route_label",
+      "default": "/pages/routines"
+    },
+    {
+      "type": "text",
+      "id": "bundles_route",
+      "label": "t:sections.sv_lab_archive.bundles_route_label",
+      "default": "/pages/bundles"
+    },
+    {
+      "type": "text",
+      "id": "legal_route",
+      "label": "t:sections.sv_lab_archive.legal_route_label",
+      "default": "/pages/policies-business-information-legal-documents"
+    },
+    {
+      "type": "text",
+      "id": "contact_route",
+      "label": "t:sections.sv_lab_archive.contact_route_label",
+      "default": "/pages/contact"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.sv_lab_archive.ledger_name",
+      "category": "t:sections.sv_lab_archive.category"
+    }
+  ]
+}
+{{/schema}}

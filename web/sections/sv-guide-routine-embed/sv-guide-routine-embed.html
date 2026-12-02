@@ -1,0 +1,193 @@
+<section
+  id="sv-guide-routine-embed-{{ section.id }}"
+  class="sv-ga-embed-section"
+  data-sv-module="sv_guide_routine_embed_v01"
+  data-sv-l5="L5@v01"
+  data-sv-variant-policy="NO_VARIANT"
+  data-sv-tier="r1-r2"
+  data-sv-webgl="0"
+  data-sv-seam="secondary"
+  data-linked-scene="{{ article.metafields.custom.linked_scene_id | default(section.settings.linked_scene_id) | default("coffee-corner-30cm") }}"
+  data-show-mto-note="{{ section.settings.show_mto_alcove_note | default(true) }}"
+  data-bundles-route="{{ section.settings.bundles_route | default("/pages/bundles") }}"
+  data-lab-route="{{ section.settings.lab_route | default("/pages/quality-lab-reports") }}"
+>
+  <div class="sv-ga-inner">
+    <div class="sv-ga-embed-box">
+      <header class="sv-ga-embed-head">
+        <div>
+          <span class="sv-ga-badge sv-ga-badge--sage" data-sv-ga-embed-badge>CatalogFeedAdapter · Market &amp; Season Guarded</span>
+          <h2 class="sv-ga-h2">
+            {{ section.settings.embed_heading | default("Load This Guide’s Verified Routine Into Your 6-Bay Bundle Box.") }}
+          </h2>
+          <p class="sv-ga-muted" data-sv-ga-embed-sub>
+            Dynamic SKU list filtered for your current market route and seasonal thermal guard, with supplier lab dossier references on file.
+          </p>
+        </div>
+        <div class="sv-ga-embed-actions">
+          <button type="button" class="sv-ga-btn sv-ga-btn--primary" data-sv-ga-embed-cta>
+            Customize in <span translate="no" class="notranslate">Bundle</span> Box
+          </button>
+          <a
+            class="sv-ga-btn sv-ga-btn--secondary"
+            data-sv-market-href="{{ section.settings.routines_route | default("/pages/routines") }}"
+            href="{{ section.settings.routines_route | default("/pages/routines") }}"
+          >
+            Explore All <span translate="no" class="notranslate">Scene</span> Sets
+          </a>
+        </div>
+      </header>
+
+      <div class="sv-ga-sku-grid" data-sv-ga-sku-grid aria-live="polite"></div>
+
+      <p class="sv-ga-draft-feedback" data-sv-ga-embed-feedback aria-live="polite"></p>
+
+      <aside class="sv-ga-mto-note" data-sv-ga-mto-note aria-label="Optional Custom Alcove Feasibility Note">
+        <h3 class="sv-ga-h3">Need Custom Alcove or Sintered Stone Sizing?</h3>
+        <p class="sv-ga-copy">
+          For irregular apartment alcoves or custom-cut trays, submit dimensions through our
+          <a class="sv-ga-link" data-sv-market-href="{{ section.settings.mto_route | default("/pages/mto") }}" href="{{ section.settings.mto_route | default("/pages/mto") }}">Custom Studio (<span translate="no" class="notranslate">MTO</span>)</a>.
+          Submitting dimensions is a <strong>$0, 72-hour engineering and customs feasibility evaluation inquiry only</strong> — never an automatic order or manufacturing commitment.
+        </p>
+      </aside>
+
+      <footer class="sv-ga-compliance-foot">
+        <p class="sv-ga-muted">
+          <span translate="no" class="notranslate">Space Vanta</span> is operated exclusively by Guangdong Kongjian Cross-Border E-Commerce Logistics Co., Ltd. (Dongguan, China · USCC 91441900MAD1567G0A). Origin partner makers provide accredited third-party lab reports (CNAS / ISO 17025 / SGS / PONY) reviewed and archived on file. Credit/Debit card payments via Stripe are currently settled through CHINA SHIPPING GROUPS LIMITED (Hong Kong, BRN 71506605, non-operating payment channel only); additional payment methods, as enabled, are collected directly by Guangdong Kongjian Cross-Border E-Commerce Logistics Co., Ltd.
+          <a class="sv-ga-link" data-sv-market-href="{{ section.settings.legal_route | default("/pages/policies-business-information-legal-documents") }}" href="{{ section.settings.legal_route | default("/pages/policies-business-information-legal-documents") }}">Corporate &amp; Legal Disclosure</a>.
+        </p>
+      </footer>
+    </div>
+  </div>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to Build a 30cm Narrow Apartment Coffee Bar Without Counter Clutter.",
+        "author": {
+          "@type": "Organization",
+          "name": "Space Vanta"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Space Vanta",
+          "legalName": "Guangdong Kongjian Cross-Border E-Commerce Logistics Co., Ltd."
+        },
+        "mainEntityOfPage": "https://spacevanta.com/blogs/guides/30cm-narrow-coffee-bar"
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Set Up a 30cm Narrow Apartment Coffee Bar",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "Measure 30cm counter depth",
+            "text": "Confirm 30.0 cm counter depth and 34.0 cm upper cabinet clearance for non-corded manual brewing vessels."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Verify supplier lab dossiers",
+            "text": "Match each food-contact vessel and origin beverage SKU against archived third-party CNAS / ISO 17025 / SGS / PONY reports."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Consolidate into one 6-Bay Bundle Box",
+            "text": "Load the resolved market-compliant SKU draft into the 6-Bay Bundle workspace for single-parcel DDP shipping."
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://spacevanta.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Practical Guides",
+            "item": "https://spacevanta.com/blogs/guides"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "30cm Narrow Apartment Coffee Bar Guide",
+            "item": "https://spacevanta.com/blogs/guides/30cm-narrow-coffee-bar"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</section>
+
+{{#var sv_ga_js = "sv-guide-article/sv-guide-article.js" | asset_url() /}}
+<script src="{{ sv_ga_js }}" defer></script>
+
+{{#schema}}
+{
+  "name": "t:sections.sv_guide_article.embed_name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "linked_scene_id",
+      "label": "t:sections.sv_guide_article.scene_id_label",
+      "default": "coffee-corner-30cm"
+    },
+    {
+      "type": "text",
+      "id": "embed_heading",
+      "label": "t:sections.sv_guide_article.embed_heading_label",
+      "default": "Load This Guide’s Verified Routine Into Your 6-Bay Bundle Box."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_mto_alcove_note",
+      "label": "t:sections.sv_guide_article.mto_note_label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "bundles_route",
+      "label": "t:sections.sv_guide_article.bundles_route_label",
+      "default": "/pages/bundles"
+    },
+    {
+      "type": "text",
+      "id": "routines_route",
+      "label": "t:sections.sv_guide_article.routines_route_label",
+      "default": "/pages/routines"
+    },
+    {
+      "type": "text",
+      "id": "mto_route",
+      "label": "t:sections.sv_guide_article.mto_route_label",
+      "default": "/pages/mto"
+    },
+    {
+      "type": "text",
+      "id": "lab_route",
+      "label": "t:sections.sv_guide_article.lab_route_label",
+      "default": "/pages/quality-lab-reports"
+    },
+    {
+      "type": "text",
+      "id": "legal_route",
+      "label": "t:sections.sv_guide_article.legal_route_label",
+      "default": "/pages/policies-business-information-legal-documents"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.sv_guide_article.embed_name",
+      "category": "t:sections.sv_guide_article.category"
+    }
+  ]
+}
+{{/schema}}

@@ -25,10 +25,10 @@
     >×</button>
   </div>
 
-  <div class="sv-cart-drawer__progress" data-sv-progress-wrap="drawer" hidden>
+  <div class="sv-fsp-host sv-cart-drawer__progress" data-sv-fx="sfx-2-fsp" data-sv-zone="Z4" data-sv-progress-wrap="drawer" aria-live="polite" hidden>
     <p class="sv-cart-drawer__progress-copy" data-sv-progress-copy="drawer"></p>
-    <div class="sv-m02-track" aria-hidden="true">
-      <span class="sv-m02-fill" data-sv-progress-fill="drawer"></span>
+    <div class="sv-m02-track sv-fsp-track" aria-hidden="true">
+      <span class="sv-m02-fill sv-fsp-track__fill" data-sv-progress-fill="drawer"></span>
     </div>
   </div>
 
@@ -38,7 +38,7 @@
     <div class="sv-cart-drawer__empty" data-sv-drawer-empty hidden>
       <p class="sv-cart-drawer__empty-title">Your bag is currently empty.</p>
       <p class="sv-cart-drawer__empty-sub">Explore calibrated objects, modular <span translate="no" class="notranslate">Bundle</span> kits, or <span translate="no" class="notranslate">MTO</span> pieces.</p>
-      <a class="sv-act sv-act--a2 sv-cart-drawer__empty-cta" href="#tbd" data-sv-route-key="route.collection_all" data-sv-deferred="true">Explore Core Shelf →</a>
+      <a class="sv-act sv-act--a2 sv-cart-drawer__empty-cta" href="/collections/all" data-sv-route-key="route.collection_all">Explore Core Shelf →</a>
     </div>
   </div>
 
@@ -50,13 +50,13 @@
         <span class="sv-cart-ts3__seg" data-sv-slot="threshold" hidden></span>
       </div>
       <p class="sv-cart-drawer__ts3-line2" data-sv-slot="currency_settle">
-        Displayed in local currency · Single Stripe gateway settles automatically in HKD
+        Local market currency · Single Stripe gateway settles automatically in HKD
       </p>
     </div>
 
     <div class="sv-cart-drawer__subtotal">
       <span>Subtotal</span>
-      <strong data-sv-drawer-subtotal>HK$0.00</strong>
+      <strong data-sv-drawer-subtotal>0.00</strong>
     </div>
 
     <form action="/cart" method="post" novalidate>
@@ -64,14 +64,19 @@
         type="submit"
         name="checkout"
         class="sv-act sv-act--a1 sv-m04-checkout sv-cart-drawer__checkout"
+        data-sv-zone="Z1"
         data-sv-checkout-trigger="drawer"
       >Proceed to Checkout →</button>
     </form>
+
+    <p class="sv-cart-degraded-note" style="font-size:0.75rem;margin:6px 0 4px;">
+      Refund-First Guarantee (Direct refund on verified quality/damage — no international return shipping required). Operated by Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (Dongguan, China).
+    </p>
 
     <a
       class="sv-act sv-act--a3 sv-cart-drawer__full-link"
       href="/cart"
       data-sv-route-key="route.cart"
-    >View Full Bag ↗</a>
+    >Open Full Cart (Air Co-Pay &amp; $0 Sample) ↗</a>
   </div>
 </div>

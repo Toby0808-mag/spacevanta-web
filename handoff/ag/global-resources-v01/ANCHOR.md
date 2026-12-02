@@ -1,25 +1,28 @@
-GOAL: 完成主题 V1 地基升级（P0+P1：全站跨页 6-bay 统一草稿总线、Header 55 处 `#tbd` 真实路由解冻与市场前缀/购物车徽章抽屉联动、`SV.api` 并发去重 + 跨页 `sessionStorage` SWR 缓存、`SV.models.stats()` 0KB 预载遥测），打包 `spacevanta-theme-v1-1-1.zip` 并推送 `ag/global-resources-v01`（模型端 V1/P1/P2 暂保留）。
+GOAL: 全量拉取并整合最新跑测更新的 **P0（Track 1–4 B-gen `L5@v02`）**、**Batch 1/2/3（11 个独立页面模版）** 以及 **模型 Bundle（`L3r2-B L5@v02`）& MTO（`L3r2-A L5@v02.1`）** 至统一 `web/` 主题包，修复全部 Shopline OS 3.0 Sline 语法红线并打包 `spacevanta-theme-v1-2-1.zip` 同步 Drive 与 GitHub。
 
 PROGRESS:
-- [已完成 · P0-1 跨页 6-bay 统一草稿总线]
-  - `sv-home-core-showcase.js` ↔ `sv-routine-draft.js` 双向打通 `localStorage['sv_routine_draft_v1']` + `sessionStorage['sv_hcs_bundle_draft']` 桥接，新增 `syncFromExternalBays()` 与 `hydrateBundleSlotsFromUnifiedDraft()`；首页 ↔ `/pages/routines` ↔ `/pages/bundles` 切换零重置保留 6 槽选品。
-- [已完成 · P0-2 Global Header 55 处 `#tbd` 真实路由解冻]
-  - `global-header.html` 清零全部 55 处 `#tbd` 与 `data-sv-deferred="true"`；`sv-header.js` 接入 `LIVE_ROUTE_MAP` + `syncLiveRoutes()`（`sv:market` 切换自动重写 `/{market}/...` 前缀）、`sv:cart:updated` 徽章同步、`ROUTE_CART` 直呼 `SVCart.openDrawer()`（无抽屉回退 `/cart`）及 `/search` 真实提交。
-- [已完成 · P1-1 `SV.api` 并发去重 + 跨页 SWR 缓存]
-  - `sv-core.js` 新增 `inflight` Promise 并发去重、`sessionStorage` SWR 缓存（`sv_api_swr_v1:*`，新鲜期零请求，过期窗口后台静默刷新）与 `SV.api.stats()`；Playwright 实测 4 并发 -> `networkFetches=1, dedupeHits=3`，跨页导航 -> `networkFetches=0, swrFreshHits=2`。
-- [已完成 · P1-2 `SV.models.stats()` 0KB 预载遥测]
-  - `sv-driver-hub.js`（`v1.3.1`）暴露 `SpaceVanta.models.stats()`，Playwright 实测首屏 `glbStageLoaded: false, active3DCanvases: 0`。
+- [已完成 · 同步 `origin/main`（`ad0c26b`）内置交付]
+  - **Bundle `L3r2-B L5@v02 + PATCH-v02.1`**（PR #61 + #64 `L4_RESULT: PASS`）：39 GLB、`CatalogFeedAdapter`、`SFX-3`、`Spatial Atelier`、`bundle-mproto-cold`。
+  - **MTO `L3r2-A L5@v02.1`**（PR #60 + #65 `L4_RESULT: PASS`）：`sv-mto-studio`、`sv-model/mto.js`、7 张 `SV_MTO_COLD_*_v02.webp`、与 Bundle 共享驱动层 100% 并流。
+  - **P0 Track 1**（PR #63）：`sv-dna-global-kit` B-gen `L5@v02`（`tokens 0.1.1`、`SV-TagCard`、D-01 header/footer、C2 switches）。
+- [已完成 · 拉取并整合 14 条未合入 `ag/` 分支（63 个非 i18n 文件 + 9 个 i18n JSON 无损深度合并）]
+  - **P0 Track 2–4**：`ag/global-cart-b-v02`、`ag/global-collection-b-v02`、`ag/global-pdp-b-v02`。
+  - **Batch 1（4 模版）**：`ag/theme-scene-hub-v01`（`page.routines.json`）、`ag/theme-scene-detail-v01`（`page.routine-detail.json`）、`ag/theme-bundle-workspace-v01`（`page.bundles.json`）、`ag/theme-mto-v01`（`page.mto.json`）。
+  - **Batch 2（4 模版）**：`ag/theme-lab-reports-v01`、`ag/theme-legal-disclosure-v01`、`ag/theme-ddp-guarantee-v01`、`ag/theme-contact-support-v01`。
+  - **Batch 3（3 模版）**：`ag/theme-about-ecosystem-v01`、`ag/theme-mechanism-hub-v01`、`ag/theme-guide-article-v01`（`article.guide.json`）。
+- [已完成 · 全站 Shopline OS 3.0 静态门禁排雷]
+  - 自动捕获并修复 18 处 Sline 实机编译红线（`sv-tagcard.html` 11 处单引号、`sv-global-cart/collection/pdp.html` 6 处单引号、`sv-guide-article-main.html` 1 处 `{{else}}`、`sv-guide-routine-embed.html` 1 处单引号）。
+  - 全仓 51 个 SpaceVanta HTML `0` Sline 错误、32 个模版 `0` 缺失区块、65 个 JS `0` 语法错误、`0` 裸 hex。
 
 CONSTRAINTS:
 - 严格遵循 `AGENTS.md`、`docs/protocols/00_总协议_v3.0.md`、`contracts/GLOBAL_LAYER_CONTRACT.md`。
-- 不碰 `workers/`（后端改动需走 `BACKEND` 审批）与 Checkout；模型端 V1/P1/P2 暂保留；零裸 hex；零 Sline 单引号与 `{{!--` 注释。
+- 不碰 `workers/`（PR #68/#69/#70 另行审批）与 Checkout；不擅自合入 `main`。
 
 BRANCH_OR_PATH:
-- 分支：`ag/global-resources-v01`（待用户批准后合入 `main`）
-- 最新 Drive 主题包：`spacevanta-theme-v1-1-1.zip`（ID: `1web83H9sgpGEePHOl8mfX5ZpRTe70iKe`，Parent: `0AGu6DP2umvJSUk9PVA`）
+- 分支：`ag/global-resources-v01`（基于 `origin/main` `ad0c26b` 整合 14 条分支，待用户指令）
+- 最新 Drive 主题包：`spacevanta-theme-v1-2-1.zip`（ID: `1web83H9sgpGEePHOl8mfX5ZpRTe70iKe`，Parent: `0AGu6DP2umvJSUk9PVA`）
 
 NEXT:
-1. 确认是否将本次 Theme V1 P0+P1 地基分支 `ag/global-resources-v01` 合入 `main`。
-2. 基于 `v1-1-1` 地基启动下一轮模版 V1 迭代跑测与扩容（或同步发起 Worker 边缘缓存 `BACKEND` 申请）。
+1. 等待用户对整合后的 `spacevanta-theme-v1-2-1.zip` 做实机验收或下一步跑测/合入指令。
 
-UPDATED: 2026-12-01 23:05
+UPDATED: 2026-12-02 14:56

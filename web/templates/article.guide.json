@@ -1,0 +1,38 @@
+{
+  "sections": {
+    "sv-guide-article-main": {
+      "type": "sv-guide-article-main",
+      "settings": {
+        "default_guide_preset": "coffee-30cm",
+        "linked_scene_id": "coffee-corner-30cm",
+        "reading_time_label": "6 min practical guide",
+        "lab_route": "/pages/quality-lab-reports",
+        "bundles_route": "/pages/bundles",
+        "routines_route": "/pages/routines"
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    },
+    "sv-guide-routine-embed": {
+      "type": "sv-guide-routine-embed",
+      "settings": {
+        "linked_scene_id": "coffee-corner-30cm",
+        "embed_heading": "Load This Guide's Verified Routine Into Your 6-Bay Bundle Box.",
+        "show_mto_alcove_note": true,
+        "bundles_route": "/pages/bundles",
+        "routines_route": "/pages/routines",
+        "mto_route": "/pages/mto",
+        "lab_route": "/pages/quality-lab-reports",
+        "legal_route": "/pages/policies-business-information-legal-documents"
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    }
+  },
+  "order": [
+    "sv-guide-article-main",
+    "sv-guide-routine-embed"
+  ]
+}

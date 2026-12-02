@@ -1,0 +1,128 @@
+{{#var sv_motion_css = "sv-driver/sv-motion.css" | asset_url() /}}
+{{#stylesheet sv_motion_css unique_key=sv_motion_css preload=true rel="stylesheet" /}}
+{{#var sv_rf_css = "sv-routine-fusion/sv-routine-fusion.css" | asset_url() /}}
+{{#stylesheet sv_rf_css unique_key=sv_rf_css preload=true rel="stylesheet" /}}
+{{#var sv_sh_css = "sv-scene-hub/sv-scene-hub.css" | asset_url() /}}
+{{#stylesheet sv_sh_css unique_key=sv_sh_css preload=true rel="stylesheet" /}}
+
+<section
+  id="sv-routine-hub-hero-{{ section.id }}"
+  class="sv-sh-hero"
+  data-sv-module="sv_scene_hub_v01"
+  data-sv-l5="L5@v01"
+  data-sv-variant-policy="NO_VARIANT"
+  data-sv-webgl="0"
+  data-sv-seam="primary"
+>
+  <div class="sv-sh-inner">
+    <nav class="sv-sh-crumb" aria-label="Breadcrumb">
+      <a class="sv-sh-link" href="/">{{ "sv_scene_hub.breadcrumb_home" | t() | default("Home") }}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page"><span translate="no" class="notranslate">Scene</span> {{ "sv_scene_hub.breadcrumb_current" | t() | default("Routines") }}</span>
+    </nav>
+
+    <div class="sv-sh-masthead">
+      <div class="sv-sh-masthead__copy">
+        <p class="sv-sh-kicker">
+          <span translate="no" class="notranslate">SpaceVanta</span> · <span translate="no" class="notranslate">Scene</span> Routine Hub
+        </p>
+        <h1 class="sv-sh-h1">
+          {{ section.settings.heading | default("Shop by Routine. Picked Once, Ready for Real Life.") }}
+        </h1>
+        <p class="sv-sh-sub">
+          {{ section.settings.subtitle | default("Calibrated daily coffee, pantry, and compact vessel setups — origin-sealed, lab-verified, and ready to customize into your 6-bay box.") }}
+        </p>
+      </div>
+
+      <ul class="sv-sh-trust-bar" aria-label="Five-point store trust guarantees">
+        <li class="sv-sh-trust-item">
+          <span class="sv-sh-badge sv-sh-badge--sage">CNAS / ISO 17025</span>
+          <span class="sv-sh-trust-label">Lab-Verified Batches</span>
+        </li>
+        <li class="sv-sh-trust-item">
+          <span class="sv-sh-badge">DDP Tax-Included</span>
+          <span class="sv-sh-trust-label">No Surprise Customs Fees</span>
+        </li>
+        <li class="sv-sh-trust-item">
+          <span class="sv-sh-badge" data-sv-sh-currency-badge>USD $</span>
+          <span class="sv-sh-trust-label">Local Currency Checkout</span>
+        </li>
+        <li class="sv-sh-trust-item">
+          <span class="sv-sh-badge sv-sh-badge--sage" data-sv-sh-label-badge>US 21 CFR Over-Label</span>
+          <span class="sv-sh-trust-label">English / Bilingual Compliance</span>
+        </li>
+        <li class="sv-sh-trust-item">
+          <span class="sv-sh-badge">Dongguan Care</span>
+          <span class="sv-sh-trust-label">Direct Human Specialist Support</span>
+        </li>
+      </ul>
+
+      <div class="sv-sh-market-notice" data-sv-sh-ca-notice hidden role="status">
+        <strong>Canada Phase-1 Non-Food Filter Active:</strong>
+        <span>Only Pool 4 compact vessels and Pool 5 48h light-custom setups are shown on <code>/en-ca/</code>.</span>
+      </div>
+
+      <div class="sv-sh-season-notice" data-sv-sh-season-notice hidden role="status">
+        <strong>Warm-<span translate="no" class="notranslate">Season</span> Thermal Guard (May–Sep):</strong>
+        <span>Dark cacao bites (P3-03) automatically map to slow-roasted spiced cashews (P3-06) with warm-season calibrated stills.</span>
+      </div>
+    </div>
+
+    <div class="sv-sh-passport-wrap" data-sv-sh-passport-wrap>
+      {{#component "sv-routine-fusion/sv-ddp-passport" /}}
+    </div>
+
+    <p class="sv-sh-operator-note">
+      Operated directly by Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (Dongguan, China). Hong Kong entity acts solely for Stripe payment processing.
+      <a class="sv-sh-link" href="/pages/trust">View Compliance &amp; Lab Hub</a>
+    </p>
+  </div>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Shop by Routine. Picked Once, Ready for Real Life.",
+    "description": "Calibrated SpaceVanta Scene routines across coffee corners, morning boxes, clean pantry sets, and compact desk vessels.",
+    "url": "https://spacevanta.com/pages/routines",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "SpaceVanta",
+      "url": "https://spacevanta.com"
+    },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://spacevanta.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Scene Routines", "item": "https://spacevanta.com/pages/routines" }
+      ]
+    }
+  }
+  </script>
+</section>
+
+{{#schema}}
+{
+  "name": "t:sections.sv_scene_hub.hero_name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.sv_scene_hub.heading_label",
+      "default": "Shop by Routine. Picked Once, Ready for Real Life."
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "t:sections.sv_scene_hub.subtitle_label",
+      "default": "Calibrated daily coffee, pantry, and compact vessel setups — origin-sealed, lab-verified, and ready to customize into your 6-bay box."
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.sv_scene_hub.hero_name",
+      "category": "t:sections.sv_scene_hub.category"
+    }
+  ]
+}
+{{/schema}}

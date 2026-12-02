@@ -1,0 +1,184 @@
+<section
+  id="sv-contact-selfservice-faq-{{ section.id }}"
+  class="sv-ct-section sv-ct-section--sub"
+  data-sv-module="sv_contact_selfservice_v01"
+  data-sv-l5="L5@v01"
+  data-sv-webgl="0"
+  data-sv-ddp-route="{{ section.settings.ddp_route | default("/pages/shipping-ddp-guarantee") }}"
+  data-sv-lab-route="{{ section.settings.lab_route | default("/pages/quality-lab-reports") }}"
+  data-sv-legal-route="{{ section.settings.legal_route | default("/pages/policies-business-information-legal-documents") }}"
+  data-sv-mto-route="{{ section.settings.mto_route | default("/pages/mto") }}"
+  data-sv-seam="secondary"
+>
+  <div class="sv-ct-inner">
+    <div class="sv-ct-self-grid">
+      <article class="sv-ct-subcard" aria-label="DDP Door-Fee Reimbursement Guarantee">
+        <span class="sv-ct-badge sv-ct-badge--sage">DDP 100% Customs Protection</span>
+        <h2 class="sv-ct-h2">Billed a Customs Fee by Error?</h2>
+        <p>
+          Every US, UK, and Canada order ships Delivered Duty Paid (DDP). If a local courier mistakenly requests import duties or brokerage fees upon delivery, email a photo of the receipt to <a class="sv-ct-link" href="mailto:support@spacevanta.com">support@spacevanta.com</a> for <strong>100% reimbursement within 24 hours</strong>.
+        </p>
+        <p>
+          <a class="sv-ct-link" data-sv-ct-ddp-link href="/pages/shipping-ddp-guarantee">Read Full DDP &amp; Hassle-Free Guarantee →</a>
+        </p>
+      </article>
+
+      <article class="sv-ct-subcard" aria-label="Live MTO Feasibility Request Lookup">
+        <span class="sv-ct-badge">Live <span translate="no" class="notranslate">MTO</span> Feasibility Lookup</span>
+        <h2 class="sv-ct-h2">Check <span translate="no" class="notranslate">MTO</span> Request Status</h2>
+        <p class="sv-ct-mto-notice">
+          Submitting a Custom Studio (<span translate="no" class="notranslate">MTO</span>) request is a 72h engineering &amp; tariff feasibility inquiry—not an automatic order guarantee.
+        </p>
+
+        <div class="sv-ct-lookup-row">
+          <label class="sv-ct-sr-only" for="sv-ct-mto-code-{{ section.id }}">Request Code SV-XXXX-XXXX</label>
+          <input
+            id="sv-ct-mto-code-{{ section.id }}"
+            type="text"
+            class="sv-ct-input"
+            data-sv-ct-mto-input
+            placeholder="SV-XXXX-XXXX"
+            autocomplete="off"
+          />
+          <button type="button" class="sv-ct-lookup-btn" data-sv-ct-mto-btn>Check Status</button>
+        </div>
+
+        <div class="sv-ct-mto-result" data-sv-ct-mto-result hidden role="status" aria-live="polite">
+          <div class="sv-ct-mto-result__head">
+            <strong data-sv-ct-mto-code></strong>
+            <span class="sv-ct-badge sv-ct-badge--sage" data-sv-ct-mto-badge></span>
+          </div>
+          <p class="sv-ct-mto-line" data-sv-ct-mto-summary></p>
+          <p class="sv-ct-mto-line" data-sv-ct-mto-hold hidden></p>
+          <p class="sv-ct-mto-line" data-sv-ct-mto-reason hidden></p>
+        </div>
+      </article>
+    </div>
+
+    <section class="sv-ct-faq" data-sv-seam="edge" aria-label="Frequently Asked Questions">
+      <h2 class="sv-ct-h2">Frequently Asked Questions (Customs, Over-Labeling, Reports &amp; Billing)</h2>
+
+      <div class="sv-ct-faq-list">
+        <article class="sv-ct-faq-item">
+          <button type="button" class="sv-ct-faq-btn" data-sv-ct-faq-btn aria-expanded="false">
+            1. Are import duties and taxes included in my checkout price?
+          </button>
+          <div class="sv-ct-faq-panel" data-sv-ct-faq-panel hidden>
+            <p>Yes. All US, UK, and Canada parcels ship Delivered Duty Paid (DDP). If a carrier ever charges an import fee at delivery in error, send us the receipt and we reimburse 100% within 24 hours. <a class="sv-ct-link" data-sv-ct-faq-ddp href="/pages/shipping-ddp-guarantee">View DDP Shipping Policy</a>.</p>
+          </div>
+        </article>
+
+        <article class="sv-ct-faq-item">
+          <button type="button" class="sv-ct-faq-btn" data-sv-ct-faq-btn aria-expanded="false">
+            2. Why do items retain origin workshop inner packs with a Dongguan hub over-label?
+          </button>
+          <div class="sv-ct-faq-panel" data-sv-ct-faq-panel hidden>
+            <p>Retaining factory-sealed origin small-batch inner packs (1=A) preserves freshness and honest pricing without wasteful re-bagging. At our Dongguan consolidation hub, Space Vanta checks batch documentation and applies compliant English (US 21 CFR 101 / UK FSA) or bilingual English/French (CA CFIA) nutrition and allergen over-labels. <a class="sv-ct-link" data-sv-ct-faq-lab1 href="/pages/quality-lab-reports">Inspect Over-Labeling Archive</a>.</p>
+          </div>
+        </article>
+
+        <article class="sv-ct-faq-item">
+          <button type="button" class="sv-ct-faq-btn" data-sv-ct-faq-btn aria-expanded="false">
+            3. How are third-party lab reports verified and where can I view them?
+          </button>
+          <div class="sv-ct-faq-panel" data-sv-ct-faq-panel hidden>
+            <p>Our origin partner makers provide accredited third-party lab reports (such as CNAS, ISO 17025, SGS, or PONY) for their products. Space Vanta reviews and archives these supplier reports on file prior to curation, and publishes batch numbers and limit abstracts openly in our <a class="sv-ct-link" data-sv-ct-faq-lab2 href="/pages/quality-lab-reports">Quality Archive</a>.</p>
+          </div>
+        </article>
+
+        <article class="sv-ct-faq-item">
+          <button type="button" class="sv-ct-faq-btn" data-sv-ct-faq-btn aria-expanded="false">
+            4. Who appears as the payee on my payment statement?
+          </button>
+          <div class="sv-ct-faq-panel" data-sv-ct-faq-panel hidden>
+            <p><span translate="no" class="notranslate">Space Vanta</span> is operated solely by Guangdong Kongjian Cross-Border E-Commerce Logistics Co., Ltd. Currently, Credit/Debit card transactions via Stripe are processed through CHINA SHIPPING GROUPS LIMITED (Hong Kong, non-operating settlement channel only). As additional payment methods are enabled, payments on those channels are collected directly by <span translate="no" class="notranslate">Space Vanta</span> (Guangdong Kongjian Cross-Border E-Commerce Logistics Co., Ltd.). <a class="sv-ct-link" data-sv-ct-faq-legal href="/pages/policies-business-information-legal-documents">View Corporate &amp; Legal Disclosure</a>.</p>
+          </div>
+        </article>
+
+        <article class="sv-ct-faq-item">
+          <button type="button" class="sv-ct-faq-btn" data-sv-ct-faq-btn aria-expanded="false">
+            5. What happens if a food item arrives damaged or has a quality concern?
+          </button>
+          <div class="sv-ct-faq-panel" data-sv-ct-faq-panel hidden>
+            <p>You never have to ship food back internationally. Email photos with your order number to <a class="sv-ct-link" href="mailto:support@spacevanta.com">support@spacevanta.com</a>; after 24h verification against our Dongguan hub packing records and supplier batch documentation on file, we issue a 100% original-method refund or free reshipment.</p>
+          </div>
+        </article>
+
+        <article class="sv-ct-faq-item">
+          <button type="button" class="sv-ct-faq-btn" data-sv-ct-faq-btn aria-expanded="false">
+            6. How does 48h Express Craft differ from bespoke MTO furniture requests?
+          </button>
+          <div class="sv-ct-faq-panel" data-sv-ct-faq-panel hidden>
+            <p>Pool 5 48h Express Craft items follow verified laser safe zones and consolidate into your 6-bay <span translate="no" class="notranslate">Bundle</span> parcel. Bespoke <span translate="no" class="notranslate">MTO</span> furniture requests are $0 72h engineering &amp; tariff feasibility inquiries (not automatic order commitments) and result in one of three rulings: Feasible &amp; Quoted, Adjustment Needed, or Declined at $0. <a class="sv-ct-link" data-sv-ct-faq-mto href="/pages/mto">Open <span translate="no" class="notranslate">MTO</span> Studio</a>.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How are third-party lab reports verified and where can I view them?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Our origin partner makers provide accredited third-party lab reports (such as CNAS, ISO 17025, SGS, or PONY) for their products. Space Vanta reviews and archives these supplier reports on file prior to curation, and publishes batch numbers and limit abstracts openly in our Quality Archive."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Who appears as the payee on my payment statement?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Space Vanta is operated solely by Guangdong Kongjian Cross-Border E-Commerce Logistics Co., Ltd. Currently, Credit/Debit card transactions via Stripe are processed through CHINA SHIPPING GROUPS LIMITED (Hong Kong, non-operating settlement channel only). As additional payment methods are enabled, payments on those channels are collected directly by Space Vanta (Guangdong Kongjian Cross-Border E-Commerce Logistics Co., Ltd.)."
+        }
+      }
+    ]
+  }
+  </script>
+</section>
+
+{{#var sv_ct_js = "sv-contact/sv-contact.js" | asset_url() /}}
+<script src="{{ sv_ct_js }}" defer></script>
+
+{{#schema}}
+{
+  "name": "t:sections.sv_contact_support.faq_name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "ddp_route",
+      "label": "t:sections.sv_contact_support.ddp_route_label",
+      "default": "/pages/shipping-ddp-guarantee"
+    },
+    {
+      "type": "text",
+      "id": "lab_route",
+      "label": "t:sections.sv_contact_support.lab_route_label",
+      "default": "/pages/quality-lab-reports"
+    },
+    {
+      "type": "text",
+      "id": "legal_route",
+      "label": "t:sections.sv_contact_support.legal_route_label",
+      "default": "/pages/policies-business-information-legal-documents"
+    },
+    {
+      "type": "text",
+      "id": "mto_route",
+      "label": "t:sections.sv_contact_support.mto_route_label",
+      "default": "/pages/mto"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.sv_contact_support.faq_name",
+      "category": "t:sections.sv_contact_support.category"
+    }
+  ]
+}
+{{/schema}}

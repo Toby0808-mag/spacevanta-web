@@ -1,0 +1,200 @@
+{{#var sv_ga_css = "sv-guide-article/sv-guide-article.css" | asset_url() /}}
+{{#stylesheet sv_ga_css unique_key=sv_ga_css preload=true rel="stylesheet" /}}
+{{#var sv_ga_default_hero = "bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_01.webp" | asset_url() /}}
+
+<article
+  id="sv-guide-article-main-{{ section.id }}"
+  class="sv-ga-page"
+  data-sv-module="sv_guide_article_main_v01"
+  data-sv-l5="L5@v01"
+  data-sv-variant-policy="NO_VARIANT"
+  data-sv-tier="r1-r2"
+  data-sv-webgl="0"
+  data-sv-seam="primary"
+  data-default-preset="{{ section.settings.default_guide_preset | default("coffee-30cm") }}"
+  data-linked-scene="{{ article.metafields.custom.linked_scene_id | default(section.settings.linked_scene_id) | default("coffee-corner-30cm") }}"
+  data-has-native-article="{{#if article.title}}true{{#else /}}false{{/if}}"
+  data-bundles-route="{{ section.settings.bundles_route | default("/pages/bundles") }}"
+  data-lab-route="{{ section.settings.lab_route | default("/pages/quality-lab-reports") }}"
+>
+  <div class="sv-ga-inner">
+    <nav class="sv-ga-crumb" aria-label="Breadcrumb">
+      <a class="sv-ga-link" href="/">{{ "sv_guide_article.breadcrumb_home" | t() | default("Home") }}</a>
+      <span aria-hidden="true">/</span>
+      <a class="sv-ga-link" data-sv-market-href="/blogs/guides" href="/blogs/guides">{{ "sv_guide_article.breadcrumb_guides" | t() | default("Practical Guides") }}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page" data-sv-ga-crumb-title>{{ article.title | default("How to Build a 30cm Narrow Apartment Coffee Bar") }}</span>
+    </nav>
+
+    <header class="sv-ga-header">
+      <div class="sv-ga-trust-bar">
+        <span class="sv-ga-badge sv-ga-badge--sage">Reviewed Against Supplier Lab Dossiers on File</span>
+        <span class="sv-ga-badge">DDP Native Currency · Dongguan Hub Sealed</span>
+        <span class="sv-ga-meta-time" data-sv-ga-readtime>{{ section.settings.reading_time_label | default("6 min practical guide") }}</span>
+      </div>
+
+      <h1 class="sv-ga-h1" data-sv-ga-h1>
+        {{ article.title | default("How to Build a 30cm Narrow Apartment Coffee Bar Without Counter Clutter.") }}
+      </h1>
+
+      <p class="sv-ga-dek" data-sv-ga-dek>
+        Calibrated footprint measurements, zero-cord manual brewing essentials, and supplier-documented vessel materials verified for single-parcel DDP delivery by <span translate="no" class="notranslate">Space Vanta</span> (operated exclusively by Guangdong Kongjian Cross-Border E-Commerce Logistics Co., Ltd.).
+      </p>
+
+      {{#unless article.title}}
+        <div class="sv-ga-preset-bar" role="group" aria-label="Preview Baseline Guide Presets" data-sv-ga-preset-bar>
+          <span class="sv-ga-preset-label">Preview Guide:</span>
+          <button type="button" class="sv-ga-preset-btn" data-sv-ga-preset="coffee-30cm" aria-pressed="true">01 · 30cm Narrow Coffee Bar</button>
+          <button type="button" class="sv-ga-preset-btn" data-sv-ga-preset="matcha-30s" aria-pressed="false">02 · 30s Cold-Soluble Matcha</button>
+          <button type="button" class="sv-ga-preset-btn" data-sv-ga-preset="savory-oats" aria-pressed="false">03 · Low-GI Savory Oats</button>
+        </div>
+      {{/unless}}
+
+      <figure class="sv-ga-hero-media">
+        <div class="sv-ga-hero-frame">
+          <img
+            class="sv-ga-hero-img"
+            src="{{#if article.image}}{{ article.image | img_url("1280x720") }}{{#else /}}{{ sv_ga_default_hero }}{{/if}}"
+            alt="{{ article.title | default("Space Vanta 4000K warm studio compact daily routine specimen") }}"
+            width="1280"
+            height="720"
+            fetchpriority="high"
+            decoding="async"
+            data-sv-ga-hero-img
+          />
+        </div>
+        <figcaption class="sv-ga-figcaption" data-sv-ga-figcaption>
+          4000K warm-studio layout specimen · Intact origin inner packs (1=A) paired with compact vessels sealed at Dongguan hub.
+        </figcaption>
+      </figure>
+    </header>
+
+    <div class="sv-ga-layout">
+      <div class="sv-ga-body-col">
+        {{#if article.content}}
+          <div class="sv-ga-prose" data-sv-ga-prose>
+            {{ article.content }}
+          </div>
+        {{#else /}}
+          <div class="sv-ga-prose" data-sv-ga-prose>
+            <section id="step-1-footprint" class="sv-ga-chapter" data-sv-ga-chapter>
+              <h2 class="sv-ga-h2">1. Lock Your 30cm × 45cm Footprint First</h2>
+              <p>
+                Narrow apartment counters rarely allow oversized espresso machines. By dedicating a single 30cm depth strip to a tiered bamboo rack (<code>P4-06</code>), a ceramic-burr manual grinder (<code>P4-02</code>), and a slim AAA digital pour-over scale (<code>P4-04</code>), you reclaim over half of your workspace while keeping zero power cords on the counter.
+              </p>
+              <div class="sv-ga-spec-box">
+                <h3 class="sv-ga-h3">Verified 30cm Counter Clearance Spec</h3>
+                <ul class="sv-ga-spec-list">
+                  <li><strong>Counter depth required:</strong> 30.0 cm maximum (fits standard narrow window ledges and galley counters).</li>
+                  <li><strong>Vertical cabinet clearance:</strong> 34.0 cm minimum for effortless manual grinding and pour-over clearance.</li>
+                  <li><strong>Compliance &amp; safety:</strong> 100% non-corded vessels &amp; tools; zero uncertified lithium batteries.</li>
+                </ul>
+              </div>
+            </section>
+
+            <section id="step-2-materials" class="sv-ga-chapter" data-sv-ga-chapter>
+              <h2 class="sv-ga-h2">2. Verify Food-Contact Vessels &amp; Supplier Lab Dossiers</h2>
+              <p>
+                Every vessel and origin beverage component is backed by accredited third-party test reports (CNAS / ISO 17025 / SGS / PONY) provided by origin partner makers and reviewed &amp; archived on file by <span translate="no" class="notranslate">Space Vanta</span>. At our Dongguan hub, batches are matched against archived dossiers and over-labeled in destination-compliant English or bilingual EN-FR before DDP sealing.
+              </p>
+              <p>
+                Review dossier references directly in our
+                <a class="sv-ga-link" data-sv-market-href="{{ section.settings.lab_route | default("/pages/quality-lab-reports") }}" href="{{ section.settings.lab_route | default("/pages/quality-lab-reports") }}">Supplier Lab Dossier Archive</a>
+                or compare full-set options in
+                <a class="sv-ga-link" data-sv-market-href="{{ section.settings.routines_route | default("/pages/routines") }}" href="{{ section.settings.routines_route | default("/pages/routines") }}">Curated <span translate="no" class="notranslate">Scene</span> Routines</a>.
+              </p>
+            </section>
+
+            <section id="step-3-routine" class="sv-ga-chapter" data-sv-ga-chapter>
+              <h2 class="sv-ga-h2">3. Pair Vessels With Zero-Decision Morning Fuel</h2>
+              <p>
+                For US and UK markets, pair the 30cm hardware spine with single-serve ambient espresso strips (<code>P1-01</code>) and high-fiber oat bran pouches (<code>P2-01</code>) inside one 6-bay <span translate="no" class="notranslate">Bundle</span> box. For Canadian routes (<code>/en-ca/</code>), our catalog automatically loads the dedicated Phase 1 vessels &amp; 48h laser-engraved hardware edition (Pool 4 + Pool 5).
+              </p>
+            </section>
+          </div>
+        {{/if}}
+      </div>
+
+      <aside class="sv-ga-side-col" aria-label="Article Table of Contents and Linked Routine Companion">
+        <div class="sv-ga-sticky-stack">
+          <nav class="sv-ga-toc" aria-label="On This Page">
+            <h2 class="sv-ga-side-title">Contents</h2>
+            <ol class="sv-ga-toc-list" data-sv-ga-toc-list>
+              <li><a class="sv-ga-toc-link is-active" href="#step-1-footprint">1. Lock Your 30cm × 45cm Footprint First</a></li>
+              <li><a class="sv-ga-toc-link" href="#step-2-materials">2. Verify Food-Contact Vessels &amp; Supplier Lab Dossiers</a></li>
+              <li><a class="sv-ga-toc-link" href="#step-3-routine">3. Pair Vessels With Zero-Decision Morning Fuel</a></li>
+            </ol>
+          </nav>
+
+          <section class="sv-ga-companion" aria-label="Linked Routine Preview Card" data-sv-ga-companion>
+            <div class="sv-ga-companion-head">
+              <span class="sv-ga-badge sv-ga-badge--sage" data-sv-ga-market-badge>Dynamic Pool Synced</span>
+              <h2 class="sv-ga-h3" data-sv-ga-comp-title>30cm Compact Coffee Corner</h2>
+              <p class="sv-ga-muted" data-sv-ga-comp-sub>Resolved live via CatalogFeedAdapter for your market &amp; season.</p>
+            </div>
+            <ul class="sv-ga-comp-list" data-sv-ga-comp-list></ul>
+            <button type="button" class="sv-ga-btn sv-ga-btn--primary" data-sv-ga-load-draft>
+              Load Draft into 6-Bay <span translate="no" class="notranslate">Bundle</span>
+            </button>
+            <p class="sv-ga-draft-feedback" data-sv-ga-draft-feedback aria-live="polite"></p>
+          </section>
+        </div>
+      </aside>
+    </div>
+  </div>
+</article>
+
+{{#schema}}
+{
+  "name": "t:sections.sv_guide_article.main_name",
+  "settings": [
+    {
+      "type": "select",
+      "id": "default_guide_preset",
+      "label": "t:sections.sv_guide_article.preset_label",
+      "default": "coffee-30cm",
+      "options": [
+        { "value": "coffee-30cm", "label": "t:sections.sv_guide_article.preset_coffee" },
+        { "value": "matcha-30s", "label": "t:sections.sv_guide_article.preset_matcha" },
+        { "value": "savory-oats", "label": "t:sections.sv_guide_article.preset_oats" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "linked_scene_id",
+      "label": "t:sections.sv_guide_article.scene_id_label",
+      "default": "coffee-corner-30cm"
+    },
+    {
+      "type": "text",
+      "id": "reading_time_label",
+      "label": "t:sections.sv_guide_article.readtime_label",
+      "default": "6 min practical guide"
+    },
+    {
+      "type": "text",
+      "id": "lab_route",
+      "label": "t:sections.sv_guide_article.lab_route_label",
+      "default": "/pages/quality-lab-reports"
+    },
+    {
+      "type": "text",
+      "id": "bundles_route",
+      "label": "t:sections.sv_guide_article.bundles_route_label",
+      "default": "/pages/bundles"
+    },
+    {
+      "type": "text",
+      "id": "routines_route",
+      "label": "t:sections.sv_guide_article.routines_route_label",
+      "default": "/pages/routines"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.sv_guide_article.main_name",
+      "category": "t:sections.sv_guide_article.category"
+    }
+  ]
+}
+{{/schema}}

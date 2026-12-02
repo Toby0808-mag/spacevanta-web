@@ -873,5 +873,49 @@
     "brand_lock_note": "SpaceVanta, Space Vanta, Bundle, MTO, Scene must keep translate='no' class='notranslate'",
     "default_market": "hk",
     "settlement_currency": "HKD"
+  },
+  "sv_scene_hub": {
+    "breadcrumb_home": "Home",
+    "breadcrumb_current": "Routines"
+  },
+  "sv_scene_detail": {
+    "breadcrumb_home": "Home",
+    "take_set": "Take This Set"
+  },
+  "sv_bundle_desk": {
+    "heading": "Build Your Everyday Box in Under Two Minutes.",
+    "add_bundle": "Add This Bundle"
+  },
+  "sv_mto_spine": {
+    "heading": "Custom Studio. Feasibility-Reviewed Within Verified Tolerances.",
+    "submit_cta": "Request Feasibility Review (/bin/bash Charged Today)"
+  },
+  "sv_lab_archive": {
+    "breadcrumb_home": "Home",
+    "breadcrumb_current": "Quality Archive & Supplier Lab Reports"
+  },
+  "sv_legal_entity": {
+    "breadcrumb_home": "Home",
+    "breadcrumb_current": "Corporate & Legal Entity Disclosure"
+  },
+  "sv_ddp_guarantee": {
+    "breadcrumb_home": "Home",
+    "breadcrumb_current": "Duties-Paid Delivery & Hassle-Free Guarantee"
+  },
+  "sv_contact_support": {
+    "breadcrumb_home": "Home",
+    "breadcrumb_current": "Human Support & Contact"
+  },
+  "sv_about_eco": {
+    "breadcrumb_home": "Home",
+    "breadcrumb_current": "About Space Vanta"
+  },
+  "sv_mechanism_hub": {
+    "breadcrumb_home": "Home",
+    "breadcrumb_current": "How Routines, Bundles & Custom Studio Work"
+  },
+  "sv_guide_article": {
+    "breadcrumb_home": "Home",
+    "breadcrumb_guides": "Practical Guides"
   }
 }

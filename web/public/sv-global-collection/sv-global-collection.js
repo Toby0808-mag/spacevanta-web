@@ -383,8 +383,77 @@
       enforceFoodSeasonIsolation();
     });
 
+    /* B-gen L5@v02: /en-ca/ non-food isolation, dirty-tag guard & second-rail quick-filters */
+    var dirtyTagRe = /\b(honey|meat|dairy-short-life|uncertified-lithium)\b/i;
+    var ediblePoolRe = /(?:^|[,\s])(pool-1|pool-2|pool-3|food|edible)(?=$|[,\s])/i;
+    var caBanner = root.querySelector('[data-sv-ca-banner]');
+    var pillBtns = root.querySelectorAll('[data-sv-filter-pill]');
+    var activeQuickFilter = 'all';
+
+    try {
+      var qp = new URLSearchParams(global.location.search || '');
+      if (qp.get('filter')) activeQuickFilter = qp.get('filter');
+    } catch (e) {}
+
+    function isCaNonFood() {
+      var path = String((global.location && global.location.pathname) || '').toLowerCase();
+      var flag = global.SVMarket ? global.SVMarket.caNonFoodOnly !== false : true;
+      return /^\/[a-z]{2}-ca(?=\/|$)/.test(path) && flag;
+    }
+
+    function applyB02Guards() {
+      var caOnly = isCaNonFood();
+      if (caBanner) caBanner.hidden = !caOnly;
+      var edibleTabs = root.querySelectorAll('[data-sv-edible-tab="true"]');
+      for (var t = 0; t < edibleTabs.length; t++) edibleTabs[t].hidden = caOnly;
+      var ediblePills = root.querySelectorAll('[data-sv-edible-pill="true"]');
+      for (var p = 0; p < ediblePills.length; p++) ediblePills[p].hidden = caOnly;
+
+      var cards = root.querySelectorAll('[data-sv-col-card]');
+      var visibleCount = 0;
+      for (var c = 0; c < cards.length; c++) {
+        var card = cards[c];
+        var tags = (card.getAttribute('data-sv-tags') || '').toLowerCase();
+        var mode = (card.getAttribute('data-sv-fulfillment-mode') || '').toLowerCase();
+        var isFood = card.getAttribute('data-sv-is-food') === 'true' || ediblePoolRe.test(tags);
+
+        var blocked = dirtyTagRe.test(tags) || (caOnly && isFood);
+        var matchPill = true;
+        if (activeQuickFilter === 'regular') matchPill = mode !== 'mto_express' && tags.indexOf('sv_pool:pool-5') < 0;
+        else if (activeQuickFilter === 'mto_48h') matchPill = mode === 'mto_express' || tags.indexOf('sv_pool:pool-5') >= 0;
+        else if (activeQuickFilter !== 'all') matchPill = tags.indexOf(activeQuickFilter) >= 0;
+
+        if (blocked || !matchPill) {
+          card.hidden = true;
+        } else {
+          card.hidden = false;
+          visibleCount += 1;
+        }
+      }
+      var countEl = root.querySelector('[data-sv-col-count]');
+      if (countEl) countEl.textContent = visibleCount + ' items';
+    }
+
+    for (var pb = 0; pb < pillBtns.length; pb++) {
+      pillBtns[pb].setAttribute('aria-pressed', pillBtns[pb].getAttribute('data-sv-filter-pill') === activeQuickFilter ? 'true' : 'false');
+      pillBtns[pb].addEventListener('click', function (ev) {
+        activeQuickFilter = ev.currentTarget.getAttribute('data-sv-filter-pill') || 'all';
+        for (var j = 0; j < pillBtns.length; j++) {
+          pillBtns[j].setAttribute('aria-pressed', pillBtns[j] === ev.currentTarget ? 'true' : 'false');
+        }
+        try {
+          var u = new URL(global.location.href);
+          if (activeQuickFilter === 'all') u.searchParams.delete('filter');
+          else u.searchParams.set('filter', activeQuickFilter);
+          global.history.replaceState({}, '', u.toString());
+        } catch (e) {}
+        applyB02Guards();
+      });
+    }
+
     enforceFoodSeasonIsolation();
     applyFilterAndSort();
+    applyB02Guards();
   }
 
   function bootAll() {

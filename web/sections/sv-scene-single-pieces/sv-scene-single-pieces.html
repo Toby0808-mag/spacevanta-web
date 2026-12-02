@@ -1,0 +1,72 @@
+<section
+  id="sv-scene-single-pieces-anchor"
+  class="sv-sd-pieces"
+  data-sv-module="sv_scene_single_pieces_v01"
+  data-sv-l5="L5@v01"
+  data-sv-seam="secondary"
+>
+  <div class="sv-sd-inner">
+    <div class="sv-sd-prep-strip">
+      <h2 class="sv-sd-prep-title">{{ section.settings.prep_title | default("30-Second Daily Ritual") }}</h2>
+      <ol class="sv-sd-prep-steps">
+        <li><strong>0–10s · Measure:</strong> Position compact 30cm vessel anchor &amp; peel origin-sealed single-serve pack.</li>
+        <li><strong>10–25s · Steep / Pour:</strong> Add 180ml cold or 92°C water directly into calibrated double-wall vessel.</li>
+        <li><strong>25–30s · Ready:</strong> Zero counter clutter, verified nutrition, single-parcel replenishment.</li>
+      </ol>
+    </div>
+
+    <header class="sv-sd-section-head">
+      <h2 class="sv-sd-h2">{{ section.settings.heading | default("Shop Individual Pieces") }}</h2>
+      <p class="sv-sd-sub">{{ section.settings.subtitle | default("Not ready for a full 6-bay box? Pick any calibrated piece individually with the same CNAS verification and DDP compliance.") }}</p>
+    </header>
+
+    <div class="sv-sd-pieces-grid" data-sv-sd-pieces-grid role="list" aria-label="Individual pieces included in this routine"></div>
+  </div>
+
+  <template data-sv-sd-piece-tpl>
+    <article class="sv-sd-piece-card" role="listitem">
+      <div class="sv-sd-piece-card__head">
+        <span class="sv-sd-piece-sku" data-slot="sku"></span>
+        <span class="sv-sd-chip sv-sd-chip--sage" data-slot="lab"></span>
+      </div>
+      <h3 class="sv-sd-piece-title" data-slot="title"></h3>
+      <p class="sv-sd-piece-maker" data-slot="maker"></p>
+      <div class="sv-sd-piece-actions">
+        <button type="button" class="sv-sd-btn sv-sd-btn--primary" data-slot="add-one">Add Single Piece</button>
+        <a class="sv-sd-link" data-slot="pdp-link" href="/collections/all">View Piece Details</a>
+      </div>
+    </article>
+  </template>
+</section>
+
+{{#schema}}
+{
+  "name": "t:sections.sv_scene_detail.pieces_name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.sv_scene_detail.pieces_heading_label",
+      "default": "Shop Individual Pieces"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "t:sections.sv_scene_detail.pieces_subtitle_label",
+      "default": "Not ready for a full 6-bay box? Pick any calibrated piece individually with the same CNAS verification and DDP compliance."
+    },
+    {
+      "type": "text",
+      "id": "prep_title",
+      "label": "t:sections.sv_scene_detail.prep_title_label",
+      "default": "30-Second Daily Ritual"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.sv_scene_detail.pieces_name",
+      "category": "t:sections.sv_scene_detail.category"
+    }
+  ]
+}
+{{/schema}}

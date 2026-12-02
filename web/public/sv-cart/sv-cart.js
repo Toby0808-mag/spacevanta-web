@@ -692,12 +692,70 @@
       });
   }
 
+  var privilegeLockTs = 0;
+
+  function setConsolidation(mode) {
+    var val = mode === 'split' ? 'split' : 'ship_together';
+    state.consolidation = val;
+    if (isLiveStore()) {
+      fetch('/cart/update.js', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ attributes: { sv_consolidation: val } })
+      }).catch(function () {});
+    }
+    emitCartUpdated();
+    return Promise.resolve({ ok: true, sv_consolidation: val });
+  }
+
+  function setAirCoPay(mode) {
+    var val = mode === 'air_copay' ? 'air_copay' : 'sea_ddp';
+    state.shipping_mode = val;
+    if (isLiveStore()) {
+      fetch('/cart/update.js', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ attributes: { sv_shipping_mode: val } })
+      }).catch(function () {});
+    }
+    emitCartUpdated();
+    return Promise.resolve({ ok: true, sv_shipping_mode: val });
+  }
+
+  var privilegeAdapter = {
+    claimSample: function (variantId, minItems) {
+      var min = Math.max(1, parseInt(minItems, 10) || 4);
+      var caOnly = global.SVMarket && global.SVMarket.caNonFoodOnly;
+      if (!variantId || caOnly || state.item_count < min) {
+        return Promise.resolve({ ok: false, skipped: true });
+      }
+      var now = Date.now();
+      if (now - privilegeLockTs < 250) {
+        return Promise.resolve({ ok: false, deduped: true });
+      }
+      privilegeLockTs = now;
+      return add({
+        skuId: variantId,
+        variantId: variantId,
+        qty: 1,
+        title: 'Privilege Tasting Sample ($0)',
+        pool: 'Privilege',
+        properties: { _sv_privilege_sample: 'true', _sv_pool: 'Privilege' }
+      });
+    }
+  };
+
   global.SVCart = {
     add: add,
     addBatch: addBatch,
     change: change,
     updateNote: updateNote,
     setShippingProgress: setShippingProgress,
+    setConsolidation: setConsolidation,
+    setAirCoPay: setAirCoPay,
+    privilegeAdapter: privilegeAdapter,
     triggerCheckout: triggerCheckout,
     openDrawer: openDrawer,
     closeDrawer: closeDrawer,

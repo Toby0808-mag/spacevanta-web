@@ -1,0 +1,113 @@
+/* SpaceVanta MTO Spine Studio Host Layer (web/public/sv-model/mto/sv-mto-spine-studio.css · L5@v01)
+ * Token-only CSS: ZERO bare hex literals.
+ * Intensity calibration: bundle_mto medium (alpha <= 14.5%, beta = 0.40, glow <= 1.6%, W/C = 2.58).
+ * Enforces D-02 AAA link contrast (var(--sv-ink) + underline), Z1 zero motion, mobile 375px sticky specimen bar & 2x2 satellites.
+ */
+
+.sv-mto-spine__link {
+  color: var(--sv-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+}
+
+.sv-mto-spine__link:focus-visible {
+  outline: none;
+  box-shadow: var(--svd-focus);
+  border-radius: var(--svd-chamfer);
+}
+
+.sv-mto-spine__operator-note {
+  margin: var(--svd-s3) 0 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--sv-ink-muted);
+}
+
+.sv-mto-spine__redline-note {
+  margin: var(--svd-s3) 0 0;
+  padding-top: var(--svd-s2);
+  border-top: 1px solid var(--sv-line);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--sv-ink);
+}
+
+.sv-mto-spine__non-commit {
+  margin: var(--svd-s2) 0;
+  padding: var(--svd-s3);
+  background: var(--sv-paper-subtle);
+  border: 1px solid var(--sv-ink-muted);
+  border-radius: var(--svd-r-sm);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--sv-ink);
+  font-weight: 500;
+}
+
+/* Z1 Submit CTA: ZERO transition / ZERO animation */
+.sv-mto-spine [data-sv-ms-submit] {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* Mobile sticky active specimen indicator (<768px) */
+.sv-mto-spine__mobile-bar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .sv-mto-spine__mobile-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--svd-s2);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--sv-paper-subtle);
+    border-bottom: 1px solid var(--sv-line);
+    border-left: 3px solid var(--sv-seam);
+    padding: var(--svd-s2) var(--svd-s3);
+    font-size: 0.8125rem;
+    color: var(--sv-ink);
+  }
+
+  .sv-mto-spine__mobile-kicker {
+    color: var(--sv-ink-muted);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .sv-mto-spine__mobile-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Center stage on top, 2x2 satellites cleanly below on 375x812 */
+  .sv-mto-spine__stage-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--svd-s3);
+  }
+
+  .sv-mto-spine__center-col {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+
+  .sv-mto-spine__sat-left {
+    order: 2;
+  }
+
+  .sv-mto-spine__sat-right {
+    order: 3;
+  }
+
+  .sv-mto-spine .sv-ms__sat-block,
+  .sv-mto-spine .sv-ms__btn-primary,
+  .sv-mto-spine .sv-ms__btn-ghost,
+  .sv-mto-spine .sv-ms__unit-btn {
+    min-height: var(--svd-tap-min);
+  }
+}

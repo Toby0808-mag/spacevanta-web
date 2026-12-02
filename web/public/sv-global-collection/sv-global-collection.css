@@ -491,3 +491,88 @@ html[data-sv-motion="off"] .sv-qs-sheet * {
     gap: 12px;
   }
 }
+
+/* B-gen L5@v02 Collection Additions (alpha <= 8%, PC-1 food lock, zero bare hex) */
+.sv-col-ca-banner {
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  border: 1px solid var(--sv-line, var(--svd-line));
+  border-left: 2px solid var(--sv-seam, var(--svd-seam));
+  border-radius: 2px;
+  background: var(--sv-paper-subtle, var(--svd-paper-2));
+  color: var(--sv-ink, var(--svd-ink));
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.sv-col-pill-rail {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  overflow-x: auto;
+  max-width: 100%;
+  padding: 8px 0 12px;
+}
+
+.sv-col-pill {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--sv-line, var(--svd-line));
+  border-radius: 2px;
+  background: var(--sv-paper, var(--svd-paper));
+  color: var(--sv-ink, var(--svd-ink));
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sv-col-pill[aria-pressed="true"] {
+  background: var(--sv-gunmetal, var(--svd-gunmetal));
+  color: var(--sv-paper, var(--svd-paper));
+  border-color: var(--sv-gunmetal, var(--svd-gunmetal));
+}
+
+.sv-col-card__media {
+  aspect-ratio: 1 / 1;
+}
+
+.sv-col-card__tagcard {
+  margin-bottom: 6px;
+}
+
+.sv-col-card__customize {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--sv-gunmetal, var(--svd-gunmetal));
+  border-radius: 2px;
+  background: var(--sv-paper, var(--svd-paper));
+  color: var(--sv-ink, var(--svd-ink));
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sv-col-box-nudge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 12px 16px;
+  border: 1px solid var(--sv-line, var(--svd-line));
+  border-radius: 2px;
+  background: var(--sv-paper-subtle, var(--svd-paper-2));
+  color: var(--sv-ink, var(--svd-ink));
+  font-size: 0.875rem;
+}
+
+.sv-col-card[data-sv-is-food="true"] {
+  background: var(--sv-paper, var(--svd-paper));
+  border-color: var(--sv-line, var(--svd-line));
+}
+

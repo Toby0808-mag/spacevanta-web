@@ -1,16 +1,22 @@
 {
   "sections": {
-    "sv-scene-routine-hub": {
-      "type": "sv-scene-routine",
+    "sv-routine-hub-hero": {
+      "type": "sv-routine-hub-hero",
       "settings": {
-        "page_mode": "hub",
-        "scene_id": "coffee-corner-30cm",
-        "fusion_variant": "half_open_cold",
-        "heading": "Curated Scene Routines",
-        "subtitle": "Select a calibrated desk or pantry routine, then fine-tune any bay in place or expand into the full 6-bay Bundle studio.",
+        "heading": "Shop by Routine. Picked Once, Ready for Real Life.",
+        "subtitle": "Calibrated daily coffee, pantry, and compact vessel setups — origin-sealed, lab-verified, and ready to customize into your 6-bay box."
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    },
+    "sv-routine-hub-grid": {
+      "type": "sv-routine-hub-grid",
+      "settings": {
         "bundles_route": "/pages/bundles",
-        "lab_route": "/pages/quality-lab-reports",
-        "mto_route": "/pages/mto"
+        "detail_route_prefix": "/pages/routines",
+        "mto_route": "/pages/mto",
+        "lab_route": "/pages/quality-lab-reports"
       },
       "disabled": false,
       "blocks": {},
@@ -18,6 +24,7 @@
     }
   },
   "order": [
-    "sv-scene-routine-hub"
+    "sv-routine-hub-hero",
+    "sv-routine-hub-grid"
   ]
 }

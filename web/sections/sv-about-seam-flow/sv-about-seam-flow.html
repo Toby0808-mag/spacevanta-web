@@ -1,0 +1,272 @@
+<section
+  id="sv-about-seam-flow-{{ section.id }}"
+  class="sv-ab-flow-section"
+  data-sv-module="sv_about_seam_flow_v01"
+  data-sv-l5="L5@v01"
+  data-sv-variant-policy="NO_VARIANT"
+  data-sv-seam="secondary"
+>
+  <div class="sv-ab-inner">
+    <header class="sv-ab-sec-head">
+      <p class="sv-ab-sec-eyebrow">Origin-to-Door Seam Flow · Three Verifiable Fulfillment Seals</p>
+      <h2 class="sv-ab-h2">
+        {{ section.settings.flow_heading | default("Origin-to-Door Verification & Consolidation Seam.") }}
+      </h2>
+      <p class="sv-ab-sec-sub">
+        Instead of broad corporate promises, <span translate="no" class="notranslate">Space Vanta</span> focuses strictly on three operational controls you can verify on every parcel arriving at your door.
+      </p>
+    </header>
+
+    <div
+      class="sv-seam-flow-stage"
+      data-sv-fx="sfx-4-seam-flow"
+      data-sv-fx-enabled="{{ section.settings.fx_seam_flow_enabled | default(false) }}"
+      data-sv-fx-config="{{ section.settings.fx_seam_flow_config_url | default("/public/sv-driver/fx/page/profiles/about-seam-flow.v1.json") }}"
+      data-sv-fx-state="r1-static"
+      aria-label="Origin-to-Door Three-Node Verification Diagram"
+    >
+      {{#if section.settings.fx_seam_flow_fallback_poster}}
+        <div class="sv-ab-poster-override">
+          <img
+            src="{{ section.settings.fx_seam_flow_fallback_poster }}"
+            alt="Origin-to-Door Seam Flow verification diagram"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      {{/if}}
+
+      <div class="sv-seam-flow-rail" aria-hidden="true">
+        <span class="sv-seam-flow-line"></span>
+      </div>
+
+      <ol class="sv-seam-nodes">
+        <li class="sv-seam-node" data-sv-node="01">
+          <div class="sv-seam-node__head">
+            <span class="sv-seam-node__index">Node 01</span>
+            <span class="sv-ab-badge sv-ab-badge--sage">Origin-Direct (1=A)</span>
+          </div>
+          <h3 class="sv-seam-node__title">Node 01 · Origin Small-Batch (1=A Inner Pack)</h3>
+          <p class="sv-seam-node__body">
+            Sourced directly from audited small-batch workshops in intact origin inner packaging (<span translate="no" class="notranslate">1=A</span>). Each origin partner maker supplies accredited third-party test reports (CNAS / ISO 17025 / SGS / PONY) which <span translate="no" class="notranslate">Space Vanta</span> reviews and archives on file prior to batch intake.
+          </p>
+        </li>
+
+        <li class="sv-seam-node" data-sv-node="02">
+          <div class="sv-seam-node__head">
+            <span class="sv-seam-node__index">Node 02</span>
+            <span class="sv-ab-badge sv-ab-badge--sage">Dongguan Hub</span>
+          </div>
+          <h3 class="sv-seam-node__title">Node 02 · Dongguan Hub Batch Check &amp; English/EN-FR Over-Sticker</h3>
+          <p class="sv-seam-node__body">
+            At our self-operated Dongguan consolidation warehouse, staff match every incoming lot against the archived supplier lab dossier, inspect inner seal integrity, and apply destination-compliant English (US/UK) or bilingual EN-FR (Canada) over-labels without opening factory inner packs.
+          </p>
+        </li>
+
+        <li class="sv-seam-node" data-sv-node="03">
+          <div class="sv-seam-node__head">
+            <span class="sv-seam-node__index">Node 03</span>
+            <span class="sv-ab-badge sv-ab-badge--sage">DDP Sealed</span>
+          </div>
+          <h3 class="sv-seam-node__title">Node 03 · One-Box DDP Consolidated Parcel</h3>
+          <p class="sv-seam-node__body">
+            Multi-item <span translate="no" class="notranslate">Scene</span> routines and 6-bay <span translate="no" class="notranslate">Bundle</span> boxes are consolidated into a single protective duties-paid (DDP) parcel with customs duties and taxes pre-cleared in your native checkout currency (USD, GBP, or CAD).
+          </p>
+        </li>
+      </ol>
+
+      <div class="sv-seam-flow-foot">
+        <span class="sv-ab-muted" data-sv-fx-status>
+          Static r1 Archival Diagram Active · SFX-4 Seam-Flow Slot Reserved (DEFERRED)
+        </span>
+      </div>
+    </div>
+
+    <aside class="sv-ab-legal-box" aria-label="Sole Operating Entity and Payment Channel Disclosure">
+      <div class="sv-ab-legal-grid">
+        <div class="sv-ab-legal-col">
+          <h2 class="sv-ab-h3">Sole Direct Operating &amp; Fulfillment Entity</h2>
+          <p class="sv-ab-copy">
+            <span translate="no" class="notranslate">Space Vanta</span> is operated exclusively by <strong>Guangdong Kongjian Cross-Border E-Commerce Logistics Co., Ltd.</strong> (广东空间跨境电商物流有限公司 · USCC <code>91441900MAD1567G0A</code>), located at {{ section.settings.operator_address_en | default("Room 5318, No. 38 Daxin Road, Hadi, Nancheng Subdistrict, Dongguan, Guangdong, China") }}.
+          </p>
+          <p class="sv-ab-copy">
+            We directly manage origin curation, review and archival of supplier-provided third-party lab reports, Dongguan warehouse batch inspection, compliant over-labeling, DDP shipping coordination, and 24-hour human after-sales support.
+          </p>
+        </div>
+
+        <div class="sv-ab-legal-col">
+          <h2 class="sv-ab-h3">Payment Settlement Disclosure</h2>
+          <p class="sv-ab-copy">
+            Credit and Debit card payments processed via Stripe are currently settled through <strong>CHINA SHIPPING GROUPS LIMITED</strong> (Hong Kong, BRN <code>71506605</code>), acting solely as a non-operating card payment settlement channel.
+          </p>
+          <p class="sv-ab-copy">
+            Additional payment methods, as enabled on this storefront, are collected directly by <strong>Guangdong Kongjian Cross-Border E-Commerce Logistics Co., Ltd.</strong>
+          </p>
+          <p class="sv-ab-cross-links">
+            <a class="sv-ab-link" data-sv-market-href="{{ section.settings.legal_route | default("/pages/policies-business-information-legal-documents") }}" href="{{ section.settings.legal_route | default("/pages/policies-business-information-legal-documents") }}">Corporate &amp; Legal Disclosure</a>
+            <span class="sv-ab-sep" aria-hidden="true">·</span>
+            <a class="sv-ab-link" data-sv-market-href="{{ section.settings.ddp_route | default("/pages/shipping-ddp-guarantee") }}" href="{{ section.settings.ddp_route | default("/pages/shipping-ddp-guarantee") }}">DDP Delivery &amp; Guarantee</a>
+            <span class="sv-ab-sep" aria-hidden="true">·</span>
+            <a class="sv-ab-link" data-sv-market-href="{{ section.settings.contact_route | default("/pages/contact") }}" href="{{ section.settings.contact_route | default("/pages/contact") }}">Contact Dongguan Support Desk</a>
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sv-ab-bridge" aria-label="Dual-Track Routine Conversion Bridge">
+      <div class="sv-ab-bridge-copy">
+        <h2 class="sv-ab-h3">Ready to Build Your First Duties-Paid Box?</h2>
+        <p class="sv-ab-muted">
+          Start with a curated ready-made <span translate="no" class="notranslate">Scene</span> or mix up to 6 bays in the <span translate="no" class="notranslate">Bundle</span> studio.
+        </p>
+      </div>
+      <div class="sv-ab-bridge-actions">
+        <a
+          class="sv-ab-btn sv-ab-btn--primary"
+          data-sv-market-href="{{ section.settings.routines_route | default("/pages/routines") }}"
+          href="{{ section.settings.routines_route | default("/pages/routines") }}"
+        >
+          Explore Ready-Made Routines
+        </a>
+        <a
+          class="sv-ab-btn sv-ab-btn--secondary"
+          data-sv-market-href="{{ section.settings.bundles_route | default("/pages/bundles") }}"
+          href="{{ section.settings.bundles_route | default("/pages/bundles") }}"
+        >
+          Customize 6-Bay <span translate="no" class="notranslate">Bundle</span> Box
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "name": "Curated at the Origin. Verified & Sealed in Dongguan.",
+        "url": "https://spacevanta.com/pages/about",
+        "mainEntity": {
+          "@id": "https://spacevanta.com/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://spacevanta.com/#organization",
+        "name": "Space Vanta",
+        "legalName": "Guangdong Kongjian Cross-Border E-Commerce Logistics Co., Ltd.",
+        "identifier": "91441900MAD1567G0A",
+        "url": "https://spacevanta.com",
+        "email": "support@spacevanta.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Room 5318, No. 38 Daxin Road, Hadi, Nancheng Subdistrict",
+          "addressLocality": "Dongguan",
+          "addressRegion": "Guangdong",
+          "addressCountry": "CN"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://spacevanta.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "About Space Vanta",
+            "item": "https://spacevanta.com/pages/about"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</section>
+
+{{#var sv_about_js = "sv-about/sv-about.js" | asset_url() /}}
+<script src="{{ sv_about_js }}" defer></script>
+
+{{#schema}}
+{
+  "name": "t:sections.sv_about_eco.flow_name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "flow_heading",
+      "label": "t:sections.sv_about_eco.flow_heading_label",
+      "default": "Origin-to-Door Verification & Consolidation Seam."
+    },
+    {
+      "type": "checkbox",
+      "id": "fx_seam_flow_enabled",
+      "label": "t:sections.sv_about_eco.fx_enabled_label",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "fx_seam_flow_config_url",
+      "label": "t:sections.sv_about_eco.fx_config_url_label",
+      "default": "/public/sv-driver/fx/page/profiles/about-seam-flow.v1.json"
+    },
+    {
+      "type": "image_picker",
+      "id": "fx_seam_flow_fallback_poster",
+      "label": "t:sections.sv_about_eco.fx_poster_label"
+    },
+    {
+      "type": "textarea",
+      "id": "operator_address_en",
+      "label": "t:sections.sv_about_eco.address_label",
+      "default": "Room 5318, No. 38 Daxin Road, Hadi, Nancheng Subdistrict, Dongguan, Guangdong, China"
+    },
+    {
+      "type": "text",
+      "id": "routines_route",
+      "label": "t:sections.sv_about_eco.routines_route_label",
+      "default": "/pages/routines"
+    },
+    {
+      "type": "text",
+      "id": "bundles_route",
+      "label": "t:sections.sv_about_eco.bundles_route_label",
+      "default": "/pages/bundles"
+    },
+    {
+      "type": "text",
+      "id": "lab_route",
+      "label": "t:sections.sv_about_eco.lab_route_label",
+      "default": "/pages/quality-lab-reports"
+    },
+    {
+      "type": "text",
+      "id": "ddp_route",
+      "label": "t:sections.sv_about_eco.ddp_route_label",
+      "default": "/pages/shipping-ddp-guarantee"
+    },
+    {
+      "type": "text",
+      "id": "legal_route",
+      "label": "t:sections.sv_about_eco.legal_route_label",
+      "default": "/pages/policies-business-information-legal-documents"
+    },
+    {
+      "type": "text",
+      "id": "contact_route",
+      "label": "t:sections.sv_about_eco.contact_route_label",
+      "default": "/pages/contact"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.sv_about_eco.flow_name",
+      "category": "t:sections.sv_about_eco.category"
+    }
+  ]
+}
+{{/schema}}

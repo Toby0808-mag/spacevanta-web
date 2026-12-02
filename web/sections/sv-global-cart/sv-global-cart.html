@@ -27,14 +27,43 @@
 
     <div class="sv-cart-main" data-sv-cart-main {{#if !(cart.item_count)}}hidden{{/if}}>
       <div>
-        <div class="sv-cart-progress" data-sv-progress-wrap="page" hidden>
+        <div
+          class="sv-fsp-host sv-cart-progress"
+          data-sv-fx="sfx-2-fsp"
+          data-sv-zone="Z4"
+          data-sv-progress-wrap="page"
+          aria-live="polite"
+          hidden
+        >
           <p class="sv-cart-progress__copy" data-sv-progress-copy="page"></p>
-          <div class="sv-m02-track" aria-hidden="true">
-            <span class="sv-m02-fill" data-sv-progress-fill="page"></span>
+          <div class="sv-m02-track sv-fsp-track" aria-hidden="true">
+            <span class="sv-m02-fill sv-fsp-track__fill" data-sv-progress-fill="page"></span>
           </div>
         </div>
 
+        <div class="sv-cart-saving-bar" data-sv-saving-bar>
+          <span class="sv-cart-c3-chip">Routine Saving: 3 items 5% · 4–5 items 8% · 6+ items 10%</span>
+          <strong class="sv-cart-saving-bar__status" data-sv-saving-status>0% active</strong>
+        </div>
+
         <div class="sv-cart-items" data-sv-cart-items></div>
+
+        <div class="sv-cart-consolidation" data-sv-consolidation-box hidden>
+          <label class="sv-cart-consolidation__label">
+            <input type="checkbox" checked data-sv-consolidation-toggle />
+            <span>
+              <strong>Consolidated One-Parcel <span translate="no" class="notranslate">DDP</span></strong> — Ship Together in One Consolidated DDP Parcel (Dongguan hub holds 48h–5d for <span translate="no" class="notranslate">MTO</span> &amp; saves split-customs fees)
+            </span>
+          </label>
+        </div>
+
+        <div class="sv-cart-privilege-slot" data-sv-privilege-slot data-sv-min-items="{{ section.settings.sv_privilege_sample_min_items | default(4) }}" data-sv-sample-variant="{{ section.settings.privilege_sample_variant_id | default("") }}" hidden>
+          <div class="sv-cart-privilege-slot__info">
+            <span class="sv-cart-c3-chip"><span translate="no" class="notranslate">Privilege</span> · $0 Tasting Sample</span>
+            <p class="sv-cart-degraded-note" style="margin:4px 0 0;">Unlocked at {{ section.settings.sv_privilege_sample_min_items | default(4) }}+ items in one consolidated parcel.</p>
+          </div>
+          <button type="button" class="sv-act sv-act--a2 sv-cart-a2-btn" data-sv-claim-privilege>Add $0 Sample</button>
+        </div>
 
         <details class="sv-cart-note">
           <summary class="sv-cart-note__sum">Order Note (Optional)</summary>
@@ -47,6 +76,18 @@
       </div>
 
       <aside class="sv-cart-summary" aria-label="Order Summary">
+        <div class="sv-cart-air-copay" data-sv-air-copay hidden>
+          <p class="sv-cart-air-copay__title">Consolidated Shipping Rail</p>
+          <label class="sv-cart-air-copay__opt">
+            <input type="radio" name="sv_shipping_rail" value="sea_ddp" checked data-sv-rail-opt="sea_ddp" />
+            <span>Standard Consolidated Sea DDP (FREE)</span>
+          </label>
+          <label class="sv-cart-air-copay__opt">
+            <input type="radio" name="sv_shipping_rail" value="air_copay" data-sv-rail-opt="air_copay" />
+            <span data-sv-air-copay-label>Express Air DDP Co-Pay</span>
+          </label>
+        </div>
+
         <div class="sv-cart-ts3" data-sv-ts3>
           <div class="sv-cart-ts3__line1" data-sv-ts3-line1 hidden>
             <span class="sv-cart-ts3__seg" data-sv-slot="duty" hidden></span>
@@ -54,13 +95,13 @@
             <span class="sv-cart-ts3__seg" data-sv-slot="threshold" hidden></span>
           </div>
           <p class="sv-cart-ts3__line2" data-sv-slot="currency_settle">
-            {{ section.settings.currency_settle_note | default("Displayed in local currency · Single Stripe gateway settles automatically in HKD") }}
+            {{ section.settings.currency_settle_note | default("Displayed in local market currency · Single Stripe gateway settles automatically in HKD") }}
           </p>
         </div>
 
         <div class="sv-cart-summary__row">
           <span>Subtotal</span>
-          <strong data-sv-cart-subtotal>{{#if cart.total_price}}{{ cart.total_price | money() }}{{#else /}}HK$0.00{{/if}}</strong>
+          <strong data-sv-cart-subtotal>{{#if cart.total_price}}{{ cart.total_price | money() }}{{#else /}}0.00{{/if}}</strong>
         </div>
 
         <form action="/cart" method="post" novalidate>
@@ -68,10 +109,13 @@
             type="submit"
             name="checkout"
             class="sv-act sv-act--a1 sv-m04-checkout sv-cart-checkout-btn"
+            data-sv-zone="Z1"
             data-sv-checkout-trigger="page"
           >Proceed to Checkout →</button>
         </form>
-        <p class="sv-cart-degraded-note">Taxes and final shipping are confirmed at native checkout.</p>
+        <p class="sv-cart-degraded-note">
+          Refund-First Guarantee (Direct refund on verified quality/damage — no international return shipping required). Operated by Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (Dongguan, China).
+        </p>
       </aside>
     </div>
 

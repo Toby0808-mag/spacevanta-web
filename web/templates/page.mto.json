@@ -1,15 +1,16 @@
 {
   "sections": {
-    "sv-mto-studio": {
-      "type": "sv-mto-studio",
+    "sv-mto-spine-studio": {
+      "type": "sv-mto-spine-studio",
       "settings": {
-        "heading": "Request a Calibrated Custom Build — $0 Until Engineer Approval",
-        "subtitle": "Submit a feasibility and spec request. Our Dongguan engineering and customs compliance team reviews every dimension within 72 hours before issuing a local-currency DDP quote.",
+        "heading": "Custom Studio. Feasibility-Reviewed Within Verified Tolerances.",
+        "subtitle": "Submit a technical & customs feasibility inquiry at $0 charged today. Our Dongguan engineering team reviews every dimension and engraving spec within 72 hours.",
         "mto_slot_1_sku": "",
         "mto_slot_2_sku": "",
         "mto_slot_3_sku": "",
         "mto_slot_4_sku": "",
-        "bundles_route": "/pages/bundles"
+        "bundles_route": "/pages/bundles",
+        "lab_route": "/pages/quality-lab-reports"
       },
       "disabled": false,
       "blocks": {},
@@ -17,6 +18,6 @@
     }
   },
   "order": [
-    "sv-mto-studio"
+    "sv-mto-spine-studio"
   ]
 }

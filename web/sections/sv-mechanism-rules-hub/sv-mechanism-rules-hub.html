@@ -1,0 +1,363 @@
+{{#var sv_mh_css = "sv-mechanism-hub/sv-mechanism-hub.css" | asset_url() /}}
+{{#stylesheet sv_mh_css unique_key=sv_mh_css preload=true rel="stylesheet" /}}
+
+<div
+  id="sv-mechanism-rules-hub-{{ section.id }}"
+  class="sv-mh-page"
+  data-sv-module="sv_mechanism_rules_hub_v01"
+  data-sv-l5="L5@v01"
+  data-sv-variant-policy="NO_VARIANT"
+  data-sv-tier="r1-r2"
+  data-sv-webgl="0"
+  data-sv-seam="primary"
+>
+  <div class="sv-mh-inner">
+    <nav class="sv-mh-crumb" aria-label="Breadcrumb">
+      <a class="sv-mh-link" href="/">{{ "sv_mechanism_hub.breadcrumb_home" | t() | default("Home") }}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ "sv_mechanism_hub.breadcrumb_current" | t() | default("How Routines, Bundles & Custom Studio Work") }}</span>
+    </nav>
+
+    <header class="sv-mh-head">
+      <div class="sv-mh-badge-row">
+        <span class="sv-mh-badge sv-mh-badge--sage">5% / 8% / 10% Routine Saving</span>
+        <span class="sv-mh-badge sv-mh-badge--sage">Ship Together · One DDP Parcel</span>
+        <span class="sv-mh-badge">0 WebGL · Reference Hub</span>
+      </div>
+      <h1 class="sv-mh-h1">
+        {{ section.settings.heading | default("How Routines, Bundle Boxes & Custom Studio Work.") }}
+      </h1>
+      <p class="sv-mh-lead">
+        {{ section.settings.lead_copy | default("One clear reference for our dynamic 6-bay routine tiers, Dongguan single-parcel DDP consolidation, and 72-hour Custom Studio feasibility evaluations.") }}
+      </p>
+      <dl class="sv-mh-summary-strip" aria-label="Quick Rule Highlights">
+        <div class="sv-mh-summary-cell">
+          <dt>Pre-Discount Free Shipping</dt>
+          <dd>Market shipping thresholds are evaluated on your pre-discount original item subtotal.</dd>
+        </div>
+        <div class="sv-mh-summary-cell">
+          <dt>Bay 6 Privilege Unlock</dt>
+          <dd>Fill 5 bays to unlock a +$0 <span translate="no" class="notranslate">Privilege</span> tasting sample in Bay 6, or fill all 6 bays for 10% Routine Saving.</dd>
+        </div>
+        <div class="sv-mh-summary-cell">
+          <dt>72h Non-Commitment Studio</dt>
+          <dd>Submitting a $0 <span translate="no" class="notranslate">MTO</span> request triggers a 72-hour feasibility &amp; tariff review — never an automatic order.</dd>
+        </div>
+      </dl>
+    </header>
+
+    <nav class="sv-mh-sticky-nav" aria-label="Rule Pillars" data-sv-mh-nav>
+      <a class="sv-mh-pill" href="#bundle-rules" data-sv-mh-pill="bundle-rules" aria-current="true">
+        01 · <span translate="no" class="notranslate">Bundle</span> &amp; <span translate="no" class="notranslate">Scene</span> Tiers
+      </a>
+      <a class="sv-mh-pill" href="#consolidation-rules" data-sv-mh-pill="consolidation-rules">
+        02 · Ship Together &amp; DDP Consolidation
+      </a>
+      <a class="sv-mh-pill" href="#mto-rules" data-sv-mh-pill="mto-rules">
+        03 · Custom Studio (<span translate="no" class="notranslate">MTO</span>) Feasibility
+      </a>
+    </nav>
+
+    <div class="sv-mh-pillars">
+      <section
+        id="bundle-rules"
+        class="sv-mh-pillar is-active"
+        data-sv-mh-pillar="bundle-rules"
+        aria-labelledby="sv-mh-h-bundle"
+      >
+        <header class="sv-mh-pillar-head">
+          <span class="sv-mh-pillar-tag">Pillar 01 · #bundle-rules</span>
+          <h2 id="sv-mh-h-bundle" class="sv-mh-h2">
+            Dynamic <span translate="no" class="notranslate">Scene</span> &amp; 6-Bay <span translate="no" class="notranslate">Bundle</span> Rules
+          </h2>
+          <p class="sv-mh-copy">
+            Shop curated <span translate="no" class="notranslate">Scene</span> routines as a complete set, pick individual pieces on their own, or mix up to 6 bays freely inside the <span translate="no" class="notranslate">Bundle</span> studio (with a dynamic cross-pool allowance of up to 2 cross-pool picks, <code>crossPoolLimit &lt;= 2</code>).
+          </p>
+        </header>
+
+        <div class="sv-mh-tier-grid" role="list" aria-label="Routine Saving Tiers">
+          <article class="sv-mh-tier-card sv-mh-tier-card--sage" role="listitem">
+            <span class="sv-mh-tier-step">Tier 1 · 3 Pieces</span>
+            <strong class="sv-mh-tier-val">5% Routine Saving</strong>
+            <p class="sv-mh-tier-desc">Starter 3-bay box across eligible catalog pools. Ideal for a compact morning drink + vessel pairing.</p>
+          </article>
+          <article class="sv-mh-tier-card sv-mh-tier-card--sage" role="listitem">
+            <span class="sv-mh-tier-step">Tier 2–3 · 4–5 Pieces</span>
+            <strong class="sv-mh-tier-val">8% Routine Saving</strong>
+            <p class="sv-mh-tier-desc">Reach 5 bays to unlock a Bay 6 <strong>+$0 <span translate="no" class="notranslate">Privilege</span></strong> in-box tasting sample automatically.</p>
+          </article>
+          <article class="sv-mh-tier-card sv-mh-tier-card--sage" role="listitem">
+            <span class="sv-mh-tier-step">Tier 4 · 6 Full Bays</span>
+            <strong class="sv-mh-tier-val">10% Routine Saving</strong>
+            <p class="sv-mh-tier-desc">Full 6-bay duties-paid consolidation with maximum 10% Routine Saving applied at checkout.</p>
+          </article>
+        </div>
+
+        <div class="sv-mh-dual-cards">
+          <div class="sv-mh-subcard sv-mh-subcard--sage">
+            <h3 class="sv-mh-h3">Pre-Discount Free Shipping Evaluation</h3>
+            <p class="sv-mh-copy">
+              Your Routine Saving (5%, 8%, or 10%) never penalizes your shipping threshold. Free-shipping eligibility is always evaluated against your <strong>pre-discount original subtotal</strong> in your destination market currency (USD, GBP, or CAD).
+            </p>
+          </div>
+          <div class="sv-mh-subcard">
+            <h3 class="sv-mh-h3">Three Flexible Buying Modes</h3>
+            <p class="sv-mh-copy">
+              Switch seamlessly between a ready-made <span translate="no" class="notranslate">Scene</span> routine, standalone single items, or a customized 6-bay <span translate="no" class="notranslate">Bundle</span> draft. Draft edits carry across pages without losing bay assignments or dietary swap selections.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="consolidation-rules"
+        class="sv-mh-pillar"
+        data-sv-mh-pillar="consolidation-rules"
+        aria-labelledby="sv-mh-h-consolidation"
+      >
+        <header class="sv-mh-pillar-head">
+          <span class="sv-mh-pillar-tag">Pillar 02 · #consolidation-rules</span>
+          <h2 id="sv-mh-h-consolidation" class="sv-mh-h2">
+            Ship Together Single-Parcel DDP Consolidation &amp; Regional Guards
+          </h2>
+          <p class="sv-mh-copy">
+            Regular catalog pools and Pool 5 light-customization items (48h–7d laser engraving or cut-to-measure finishes) default to <strong>Ship Together</strong> inside one protective duties-paid (DDP) parcel sealed at our Dongguan hub.
+          </p>
+        </header>
+
+        <div class="sv-mh-worker-strip" data-sv-mh-shipping-strip hidden>
+          <span class="sv-mh-worker-label">Live Market DDP &amp; Shipping Parameter</span>
+          <p class="sv-mh-worker-text" data-sv-mh-shipping-text></p>
+        </div>
+
+        <div class="sv-mh-dual-cards">
+          <div class="sv-mh-subcard">
+            <h3 class="sv-mh-h3">Warm <span translate="no" class="notranslate">Season</span> (May–Sep) &amp; Zero-Restricted Catalog</h3>
+            <p class="sv-mh-copy">
+              During the May–September warm <span translate="no" class="notranslate">Season</span>, heat-sensitive dark cacao nut bites (<code>P3-03</code>) automatically substitute with heat-stable slow-roasted spiced cashews (<code>P3-06</code>). Our storefront maintains zero bee products, zero meat/egg/dairy foods, and zero uncertified lithium-battery devices.
+            </p>
+          </div>
+          <div class="sv-mh-subcard">
+            <h3 class="sv-mh-h3">Canada (<code>/en-ca/</code>) Phase 1 Vessels &amp; Hardware Gate</h3>
+            <p class="sv-mh-copy">
+              For Canadian storefront routes (<code>/en-ca/</code>), Phase 1 opens exclusively to non-food vessels, tools, and 48h laser-engraved anchors (Pool 4 &amp; Pool 5) with bilingual EN-FR over-labeling applied at Dongguan hub.
+            </p>
+          </div>
+        </div>
+
+        <div class="sv-mh-dual-cards">
+          <div class="sv-mh-subcard">
+            <h3 class="sv-mh-h3">Supplier Lab Dossiers &amp; Dongguan Over-Labeling</h3>
+            <p class="sv-mh-copy">
+              Origin partner makers provide accredited third-party test reports (CNAS / ISO 17025 / SGS / PONY) which <span translate="no" class="notranslate">Space Vanta</span> reviews and archives on file. Dongguan hub verifies batch codes against archived dossiers, preserves intact origin inner packaging (<code>1=A</code>), and applies compliant English or EN-FR outer labels.
+              <a class="sv-mh-link" data-sv-market-href="{{ section.settings.lab_route | default("/pages/quality-lab-reports") }}" href="{{ section.settings.lab_route | default("/pages/quality-lab-reports") }}">View Supplier Lab Archive</a>.
+            </p>
+          </div>
+          <div class="sv-mh-subcard">
+            <h3 class="sv-mh-h3">Operating Entity &amp; Payment Settlement</h3>
+            <p class="sv-mh-copy">
+              <span translate="no" class="notranslate">Space Vanta</span> is operated exclusively by <strong>Guangdong Kongjian Cross-Border E-Commerce Logistics Co., Ltd.</strong> (USCC <code>91441900MAD1567G0A</code>). Credit/Debit card payments via Stripe are currently settled through <strong>CHINA SHIPPING GROUPS LIMITED</strong> (Hong Kong, BRN <code>71506605</code>, non-operating payment channel only); additional payment methods, as enabled, are collected directly by Guangdong Kongjian Cross-Border E-Commerce Logistics Co., Ltd.
+              <a class="sv-mh-link" data-sv-market-href="{{ section.settings.legal_route | default("/pages/policies-business-information-legal-documents") }}" href="{{ section.settings.legal_route | default("/pages/policies-business-information-legal-documents") }}">Read Legal Disclosure</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="mto-rules"
+        class="sv-mh-pillar"
+        data-sv-mh-pillar="mto-rules"
+        aria-labelledby="sv-mh-h-mto"
+      >
+        <header class="sv-mh-pillar-head">
+          <span class="sv-mh-pillar-tag">Pillar 03 · #mto-rules</span>
+          <h2 id="sv-mh-h-mto" class="sv-mh-h2">
+            Custom Studio (<span translate="no" class="notranslate">MTO</span>) Non-Commitment 72-Hour Feasibility Review
+          </h2>
+          <p class="sv-mh-copy">
+            Submitting a <strong>$0 Custom Studio (<span translate="no" class="notranslate">MTO</span>) request</strong> initiates a <strong>72-hour engineering, workshop capacity, and DDP customs feasibility assessment only</strong>. It is not an automatic order, not a payment charge, and never an obligation to manufacture.
+          </p>
+        </header>
+
+        <div class="sv-mh-outcomes" role="list" aria-label="Three Equal MTO Evaluation Outcomes">
+          <article class="sv-mh-outcome sv-mh-outcome--sage" role="listitem">
+            <span class="sv-mh-outcome-kicker">Outcome 01</span>
+            <h3 class="sv-mh-h3">Feasible &amp; Quoted</h3>
+            <p class="sv-mh-copy">
+              You receive an itemized all-inclusive DDP quote with <strong>1 complimentary minor adjustment</strong> before you decide whether to approve and pay.
+            </p>
+            <p class="sv-mh-hold-note" data-sv-mh-hold-note>
+              Approved quotes carry a market-specific quote hold window confirmed upon engineering review.
+            </p>
+          </article>
+
+          <article class="sv-mh-outcome" role="listitem">
+            <span class="sv-mh-outcome-kicker">Outcome 02</span>
+            <h3 class="sv-mh-h3">Adjustment Needed</h3>
+            <p class="sv-mh-copy">
+              Dimensions, weight limits, or material tolerances need a tweak for safe international crating or DDP customs clearance. Our Dongguan desk proposes safe alternatives before any quote is locked.
+            </p>
+          </article>
+
+          <article class="sv-mh-outcome sv-mh-outcome--declined" role="listitem">
+            <span class="sv-mh-outcome-kicker">Outcome 03</span>
+            <h3 class="sv-mh-h3">Declined — Cannot Produce ($0)</h3>
+            <p class="sv-mh-copy">
+              If structural safety, workshop tolerances, or import compliance cannot be met, the request is cleanly declined at <strong>$0 cost</strong> with a clear written reason.
+            </p>
+          </article>
+        </div>
+
+        <div class="sv-mh-prohibited">
+          <h3 class="sv-mh-h3">Strictly Excluded Categories (100% Declined at Feasibility Gate)</h3>
+          <p class="sv-mh-copy">
+            Custom Studio never accepts powered or corded small electrical appliances, uncertified lithium-battery electronics, or US/Canada anti-dumping restricted wooden bedroom and heavy regulated furniture categories.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <footer class="sv-mh-footer-cta" aria-label="Explore Templates and Related Policies">
+      <div class="sv-mh-cta-links">
+        <a class="sv-mh-link" data-sv-market-href="{{ section.settings.ddp_route | default("/pages/shipping-ddp-guarantee") }}" href="{{ section.settings.ddp_route | default("/pages/shipping-ddp-guarantee") }}">DDP Delivery &amp; Guarantee</a>
+        <span aria-hidden="true">·</span>
+        <a class="sv-mh-link" data-sv-market-href="{{ section.settings.mto_route | default("/pages/mto") }}" href="{{ section.settings.mto_route | default("/pages/mto") }}">Custom Studio (<span translate="no" class="notranslate">MTO</span>)</a>
+        <span aria-hidden="true">·</span>
+        <a class="sv-mh-link" data-sv-market-href="{{ section.settings.contact_route | default("/pages/contact") }}" href="{{ section.settings.contact_route | default("/pages/contact") }}">24h Human Support Desk</a>
+      </div>
+      <div class="sv-mh-cta-btns">
+        <a class="sv-mh-btn sv-mh-btn--primary" data-sv-market-href="{{ section.settings.bundles_route | default("/pages/bundles") }}" href="{{ section.settings.bundles_route | default("/pages/bundles") }}">
+          Open 6-Bay <span translate="no" class="notranslate">Bundle</span> Studio
+        </a>
+        <a class="sv-mh-btn sv-mh-btn--secondary" data-sv-market-href="{{ section.settings.routines_route | default("/pages/routines") }}" href="{{ section.settings.routines_route | default("/pages/routines") }}">
+          Browse <span translate="no" class="notranslate">Scene</span> Routines
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do Routine Saving tiers and Bay 6 Privilege work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pick 3 items for 5% Routine Saving, 4 to 5 items for 8% Routine Saving (5 items unlock a +$0 Privilege tasting sample in Bay 6), or 6 items for 10% Routine Saving. Free shipping thresholds are evaluated on your pre-discount original subtotal."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Ship Together DDP consolidation work with Pool 5 light customization?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Regular catalog items and Pool 5 48h-7d light-MTO items default to Ship Together inside one duties-paid (DDP) parcel sealed at our Dongguan hub."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does submitting a $0 Custom Studio (MTO) request guarantee production?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A $0 Custom Studio request initiates a 72-hour engineering and customs feasibility evaluation only, resulting in Feasible & Quoted, Adjustment Needed, or Declined — Cannot Produce ($0)."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://spacevanta.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "How Routines, Bundle Boxes & Custom Studio Work",
+            "item": "https://spacevanta.com/pages/how-routines-work"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</div>
+
+{{#var sv_mh_js = "sv-mechanism-hub/sv-mechanism-hub.js" | asset_url() /}}
+<script src="{{ sv_mh_js }}" defer></script>
+
+{{#schema}}
+{
+  "name": "t:sections.sv_mechanism_hub.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.sv_mechanism_hub.heading_label",
+      "default": "How Routines, Bundle Boxes & Custom Studio Work."
+    },
+    {
+      "type": "textarea",
+      "id": "lead_copy",
+      "label": "t:sections.sv_mechanism_hub.lead_label",
+      "default": "One clear reference for our dynamic 6-bay routine tiers, Dongguan single-parcel DDP consolidation, and 72-hour Custom Studio feasibility evaluations."
+    },
+    {
+      "type": "text",
+      "id": "routines_route",
+      "label": "t:sections.sv_mechanism_hub.routines_route_label",
+      "default": "/pages/routines"
+    },
+    {
+      "type": "text",
+      "id": "bundles_route",
+      "label": "t:sections.sv_mechanism_hub.bundles_route_label",
+      "default": "/pages/bundles"
+    },
+    {
+      "type": "text",
+      "id": "mto_route",
+      "label": "t:sections.sv_mechanism_hub.mto_route_label",
+      "default": "/pages/mto"
+    },
+    {
+      "type": "text",
+      "id": "ddp_route",
+      "label": "t:sections.sv_mechanism_hub.ddp_route_label",
+      "default": "/pages/shipping-ddp-guarantee"
+    },
+    {
+      "type": "text",
+      "id": "lab_route",
+      "label": "t:sections.sv_mechanism_hub.lab_route_label",
+      "default": "/pages/quality-lab-reports"
+    },
+    {
+      "type": "text",
+      "id": "legal_route",
+      "label": "t:sections.sv_mechanism_hub.legal_route_label",
+      "default": "/pages/policies-business-information-legal-documents"
+    },
+    {
+      "type": "text",
+      "id": "contact_route",
+      "label": "t:sections.sv_mechanism_hub.contact_route_label",
+      "default": "/pages/contact"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.sv_mechanism_hub.name",
+      "category": "t:sections.sv_mechanism_hub.category"
+    }
+  ]
+}
+{{/schema}}

@@ -1,0 +1,235 @@
+{{#var sv_motion_css = "sv-driver/sv-motion.css" | asset_url() /}}
+{{#stylesheet sv_motion_css unique_key=sv_motion_css preload=true rel="stylesheet" /}}
+{{#var sv_rf_css = "sv-routine-fusion/sv-routine-fusion.css" | asset_url() /}}
+{{#stylesheet sv_rf_css unique_key=sv_rf_css preload=true rel="stylesheet" /}}
+{{#var sv_sd_css = "sv-scene-detail/sv-scene-detail.css" | asset_url() /}}
+{{#stylesheet sv_sd_css unique_key=sv_sd_css preload=true rel="stylesheet" /}}
+{{#var sv_sd_p01 = "bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_01.webp" | asset_url() /}}
+{{#var sv_sd_p02 = "bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_02.webp" | asset_url() /}}
+{{#var sv_sd_p03 = "bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_03.webp" | asset_url() /}}
+{{#var sv_sd_p04 = "bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_04.webp" | asset_url() /}}
+{{#var sv_sd_pwarm = "bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_seasonal_warm.webp" | asset_url() /}}
+
+<section
+  id="sv-scene-hybrid-stage-{{ section.id }}"
+  class="sv-sd-hero"
+  data-sv-module="sv_scene_detail_v01"
+  data-sv-l5="L5@v01"
+  data-sv-variant-policy="NO_VARIANT"
+  data-sv-view-mode="scene_hybrid"
+  data-sv-stage-tier="S0"
+  data-sv-scene-id="{{ section.settings.scene_id | default("coffee-corner-30cm") }}"
+  data-sv-hub-route="{{ section.settings.hub_route | default("/pages/routines") }}"
+  data-sv-bundles-route="{{ section.settings.bundles_route | default("/pages/bundles") }}"
+  data-sv-lab-route="{{ section.settings.lab_route | default("/pages/quality-lab-reports") }}"
+  data-sv-poster-01="{{ sv_sd_p01 }}"
+  data-sv-poster-02="{{ sv_sd_p02 }}"
+  data-sv-poster-03="{{ sv_sd_p03 }}"
+  data-sv-poster-04="{{ sv_sd_p04 }}"
+  data-sv-poster-warm="{{ sv_sd_pwarm }}"
+  data-sv-seam="primary"
+>
+  <div class="sv-sd-inner">
+    <nav class="sv-sd-crumb" aria-label="Breadcrumb">
+      <a class="sv-sd-link" href="/">{{ "sv_scene_detail.breadcrumb_home" | t() | default("Home") }}</a>
+      <span aria-hidden="true">/</span>
+      <a class="sv-sd-link" data-sv-sd-hub-link href="/pages/routines"><span translate="no" class="notranslate">Scene</span> Routines</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page" data-sv-sd-crumb-title>{{ section.settings.heading | default("30cm Compact Coffee Corner") }}</span>
+    </nav>
+
+    <div class="sv-sd-grid">
+      <div class="sv-sd-left">
+        <div class="sv-sd-stage-card" data-sv-sd-stage-card>
+          <div class="sv-sd-stage-bar">
+            <span class="sv-sd-chip sv-sd-chip--sage" data-sv-sd-tier-chip>S0 · 4000K Calibrated T1-A Still (0 WebGL)</span>
+            <button type="button" class="sv-sd-btn sv-sd-btn--secondary sv-sd-elevate-btn" data-sv-sd-elevate-btn>
+              Elevate S0 Poster → S3 Interactive Tray
+            </button>
+          </div>
+
+          <div class="sv-sd-stage-viewport" data-sv-sd-viewport data-sv-webgl="0">
+            <img
+              class="sv-sd-stage-poster"
+              data-sv-sd-poster
+              src="{{ sv_sd_p01 }}"
+              alt="Calibrated 4000K warm studio routine preview"
+              width="800"
+              height="600"
+              fetchpriority="high"
+              decoding="async"
+            />
+            <div class="sv-sd-stage-hot" data-sv-sd-hot-host hidden></div>
+          </div>
+
+          <div class="sv-sd-bay-strip" data-sv-sd-bay-strip role="tablist" aria-label="Inspect 6 calibrated bays">
+            <button type="button" class="sv-sd-bay-btn" role="tab" data-sv-sd-bay="0" aria-selected="true">BAY 01</button>
+            <button type="button" class="sv-sd-bay-btn" role="tab" data-sv-sd-bay="1" aria-selected="false">BAY 02</button>
+            <button type="button" class="sv-sd-bay-btn" role="tab" data-sv-sd-bay="2" aria-selected="false">BAY 03</button>
+            <button type="button" class="sv-sd-bay-btn" role="tab" data-sv-sd-bay="3" aria-selected="false">BAY 04</button>
+            <button type="button" class="sv-sd-bay-btn" role="tab" data-sv-sd-bay="4" aria-selected="false">BAY 05</button>
+            <button type="button" class="sv-sd-bay-btn sv-sd-bay-btn--bonus" role="tab" data-sv-sd-bay="5" aria-selected="false">BAY 06 · BONUS</button>
+          </div>
+
+          <div class="sv-sd-bay6-cue" data-sv-sd-bay6-cue role="status">
+            <strong>Bay 06 · <span translate="no" class="notranslate">Privilege</span> Bonus (T3-A):</strong>
+            <span data-sv-sd-bay6-text>+$0 complimentary tasting unit included on 5-item preset — hover or upgrade to 6th full bay for 10% Routine Saving.</span>
+          </div>
+        </div>
+
+        <section class="sv-sd-drawer" data-sv-sd-drawer aria-label="What Arrives at Your Door">
+          <div class="sv-sd-drawer__head">
+            <h2 class="sv-sd-drawer__title">What Arrives at Your Door · <span data-sv-sd-drawer-sku>BAY 01</span></h2>
+            <span class="sv-sd-chip sv-sd-chip--sage" data-sv-sd-g0-badge>G-0 Read-Only · CNAS Verified</span>
+          </div>
+          <div class="sv-sd-drawer__cols">
+            <div class="sv-sd-drawer__col">
+              <h3>1. Origin Workshop Inner Pack</h3>
+              <p data-sv-sd-origin-copy>Factory-sealed inner barrier pack direct from audited origin workshop.</p>
+            </div>
+            <div class="sv-sd-drawer__col">
+              <h3>2. Destination Legal Over-Label</h3>
+              <p data-sv-sd-overlabel-copy>US 21 CFR compliant English nutrition &amp; ingredient sleeve applied at Dongguan hub.</p>
+            </div>
+          </div>
+          <div class="sv-sd-mto-bay-note" data-sv-sd-mto-bay-note hidden role="note">
+            <strong>Pool 5 · 48h Express Craft Boundary:</strong>
+            <span>In-box light engraving is restricted to preset safe zones and standard charset/length limits. Third-party trademarks, prohibited text, or out-of-bounds layouts are intercepted and declined during pre-check/review.</span>
+          </div>
+          <div class="sv-sd-drawer__foot">
+            <span class="sv-sd-meta" data-sv-sd-g0-meta>G-0 LLM Calls: 0 · CLS = 0.000</span>
+            <a class="sv-sd-link" data-sv-sd-lab-link href="/pages/quality-lab-reports">View CNAS / PONY Lab Report Summary</a>
+          </div>
+        </section>
+      </div>
+
+      <aside class="sv-sd-right" aria-label="Routine Decision Cabin">
+        <div class="sv-sd-z1-cabin">
+          <div class="sv-sd-z1-badges">
+            <span class="sv-sd-chip sv-sd-chip--sage">CNAS / ISO 17025</span>
+            <span class="sv-sd-chip" data-sv-sd-currency-chip>USD $ · DDP</span>
+            <span class="sv-sd-chip" data-sv-sd-ca-chip hidden>CA Pool 4+5 Compliant</span>
+          </div>
+
+          <h1 class="sv-sd-h1" data-sv-sd-h1>
+            {{ section.settings.heading | default("30cm Compact Coffee Corner") }}
+          </h1>
+          <p class="sv-sd-sub" data-sv-sd-sub>
+            {{ section.settings.subtitle | default("Calibrated pour-over vessels, thermal anchor, and origin-sealed morning fuel engineered for narrow counters.") }}
+          </p>
+
+          <div class="sv-sd-passport-wrap" data-sv-sd-passport-wrap>
+            {{#component "sv-routine-fusion/sv-ddp-passport" /}}
+          </div>
+
+          <div class="sv-sd-mixed-hint" data-sv-sd-mixed-hint hidden role="status">
+            <strong>MixedMtoHintF2:</strong>
+            <span>Contains 48h Express Craft piece — consolidated into one DDP parcel with zero split shipping fees.</span>
+          </div>
+
+          <div class="sv-sd-z1-actions">
+            <button type="button" class="sv-sd-z1-cta" data-sv-sd-take-set>
+              Take This Set
+            </button>
+            <button type="button" class="sv-sd-btn sv-sd-btn--secondary sv-sd-full-btn" data-sv-sd-customize-btn>
+              Customize This Routine (<span translate="no" class="notranslate">Bundle</span> Box)
+            </button>
+            <a class="sv-sd-link sv-sd-pieces-jump" href="#sv-scene-single-pieces-anchor">
+              Shop Individual Pieces ↓
+            </a>
+          </div>
+
+          <p class="sv-sd-z1-status" data-sv-sd-z1-status role="status" aria-live="polite"></p>
+
+          <p class="sv-sd-operator-note">
+            Direct human specialist support from Dongguan. Operated directly by Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (Dongguan, China); Hong Kong entity acts solely for Stripe payment processing.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "30cm Compact Coffee Corner Routine",
+    "description": "Calibrated SpaceVanta 6-bay daily coffee and vessel routine with CNAS/ISO 17025 lab verification and DDP compliance.",
+    "brand": { "@type": "Brand", "name": "SpaceVanta" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can I customize individual items inside this Scene routine?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Select Customize This Routine to carry all calibrated bays losslessly into the 6-Bay Bundle Workspace."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is submitting a Complete the Corner sizing request a guaranteed order?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Submitting dimensions requests a 72h engineering and destination tariff feasibility review at $0 charged upfront. Specs outside safe structural or customs boundaries may be adjusted or declined."
+        }
+      }
+    ]
+  }
+  </script>
+</section>
+
+{{#schema}}
+{
+  "name": "t:sections.sv_scene_detail.stage_name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "scene_id",
+      "label": "t:sections.sv_scene_detail.scene_id_label",
+      "default": "coffee-corner-30cm"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.sv_scene_detail.heading_label",
+      "default": "30cm Compact Coffee Corner"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "t:sections.sv_scene_detail.subtitle_label",
+      "default": "Calibrated pour-over vessels, thermal anchor, and origin-sealed morning fuel engineered for narrow counters."
+    },
+    {
+      "type": "text",
+      "id": "hub_route",
+      "label": "t:sections.sv_scene_detail.hub_route_label",
+      "default": "/pages/routines"
+    },
+    {
+      "type": "text",
+      "id": "bundles_route",
+      "label": "t:sections.sv_scene_detail.bundles_route_label",
+      "default": "/pages/bundles"
+    },
+    {
+      "type": "text",
+      "id": "lab_route",
+      "label": "t:sections.sv_scene_detail.lab_route_label",
+      "default": "/pages/quality-lab-reports"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.sv_scene_detail.stage_name",
+      "category": "t:sections.sv_scene_detail.category"
+    }
+  ]
+}
+{{/schema}}

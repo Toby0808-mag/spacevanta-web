@@ -1,0 +1,113 @@
+{{#var sv_motion_css = "sv-driver/sv-motion.css" | asset_url() /}}
+{{#stylesheet sv_motion_css unique_key=sv_motion_css preload=true rel="stylesheet" /}}
+{{#var sv_rf_css = "sv-routine-fusion/sv-routine-fusion.css" | asset_url() /}}
+{{#stylesheet sv_rf_css unique_key=sv_rf_css preload=true rel="stylesheet" /}}
+{{#var sv_la_css = "sv-lab-archive/sv-lab-archive.css" | asset_url() /}}
+{{#stylesheet sv_la_css unique_key=sv_la_css preload=true rel="stylesheet" /}}
+
+<section
+  id="sv-lab-archive-hero-{{ section.id }}"
+  class="sv-la-hero"
+  data-sv-module="sv_lab_archive_v01"
+  data-sv-l5="L5@v01"
+  data-sv-variant-policy="NO_VARIANT"
+  data-sv-webgl="0"
+  data-sv-seam="primary"
+>
+  <div class="sv-la-inner">
+    <nav class="sv-la-crumb" aria-label="Breadcrumb">
+      <a class="sv-la-link" href="/">{{ "sv_lab_archive.breadcrumb_home" | t() | default("Home") }}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ "sv_lab_archive.breadcrumb_current" | t() | default("Quality Archive & Supplier Lab Reports") }}</span>
+    </nav>
+
+    <div class="sv-la-masthead">
+      <p class="sv-la-kicker">
+        <span translate="no" class="notranslate">Space Vanta</span> · Compliance &amp; Supplier Documentation Archive
+      </p>
+      <h1 class="sv-la-h1">
+        {{ section.settings.heading | default("Quality Archive & Supplier Lab Reports.") }}
+      </h1>
+      <p class="sv-la-sub">
+        {{ section.settings.subtitle | default("We select from vetted partner makers who provide accredited third-party lab reports (CNAS / ISO 17025 / SGS / PONY) for their production batches. Before sealing your parcel at our Dongguan hub, Space Vanta reviews batch documentation on file and applies destination-compliant English or bilingual EN/FR over-labeling.") }}
+      </p>
+
+      <ol class="sv-la-steps" aria-label="Three-step documentation review and over-labeling process">
+        <li class="sv-la-step">
+          <span class="sv-la-badge sv-la-badge--sage">01 Maker-Provided Lab Reports Reviewed on File</span>
+          <span class="sv-la-step-note">Accredited third-party reports supplied by origin makers (CNAS / ISO 17025 / SGS / PONY) reviewed &amp; archived prior to curation.</span>
+        </li>
+        <li class="sv-la-step">
+          <span class="sv-la-badge">02 Batch Code &amp; Inner Pack Check</span>
+          <span class="sv-la-step-note">Dongguan hub verifies incoming batch documentation against factory-sealed origin inner packs (1=A).</span>
+        </li>
+        <li class="sv-la-step">
+          <span class="sv-la-badge sv-la-badge--sage" data-sv-la-step3-badge>03 Compliant English / EN-FR Over-Label &amp; DDP Seal</span>
+          <span class="sv-la-step-note" data-sv-la-step3-note>Destination legal over-labeling (US 21 CFR 101 / UK FSA / CA Bilingual EN-FR) &amp; single-parcel DDP sealing.</span>
+        </li>
+      </ol>
+
+      <div class="sv-la-market-bar">
+        <span class="sv-la-badge" data-sv-la-currency-badge>USD $ · DDP</span>
+        <span class="sv-la-badge sv-la-badge--sage" data-sv-la-reg-badge>US 21 CFR 101 Over-Label</span>
+        <span class="sv-la-badge">Direct Dongguan Human Support</span>
+      </div>
+
+      <div class="sv-la-ca-notice" data-sv-la-ca-notice hidden role="status">
+        <strong>Canada Phase-1 Priority View (/en-ca/):</strong>
+        <span>Pool 4 compact vessels and Pool 5 48h craft archives are prioritized first. Edible records remain viewable for reference and are marked <em>US/UK Active · CA Opening Next</em>.</span>
+      </div>
+    </div>
+
+    <div class="sv-la-passport-wrap" data-sv-la-passport-wrap>
+      {{#component "sv-routine-fusion/sv-ddp-passport" /}}
+    </div>
+
+    <p class="sv-la-operator-note">
+      <span translate="no" class="notranslate">Space Vanta</span> is operated exclusively by Guangdong Kongjian Cross-Border E-Commerce Logistics Co., Ltd. (Dongguan, China · USCC 91441900MAD1567G0A). Credit/Debit card payments via Stripe are currently settled through CHINA SHIPPING GROUPS LIMITED (Hong Kong, non-operating payment channel only); additional payment methods, as enabled, are collected directly by Guangdong Kongjian Cross-Border E-Commerce Logistics Co., Ltd.
+    </p>
+  </div>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Quality Archive & Supplier Lab Reports.",
+    "description": "Public batch documentation archive of supplier-provided accredited third-party lab reports reviewed on file by Space Vanta.",
+    "url": "https://spacevanta.com/pages/quality-lab-reports",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://spacevanta.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Quality Archive & Supplier Lab Reports", "item": "https://spacevanta.com/pages/quality-lab-reports" }
+      ]
+    }
+  }
+  </script>
+</section>
+
+{{#schema}}
+{
+  "name": "t:sections.sv_lab_archive.hero_name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.sv_lab_archive.heading_label",
+      "default": "Quality Archive & Supplier Lab Reports."
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "t:sections.sv_lab_archive.subtitle_label",
+      "default": "We select from vetted partner makers who provide accredited third-party lab reports (CNAS / ISO 17025 / SGS / PONY) for their production batches. Before sealing your parcel at our Dongguan hub, Space Vanta reviews batch documentation on file and applies destination-compliant English or bilingual EN/FR over-labeling."
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.sv_lab_archive.hero_name",
+      "category": "t:sections.sv_lab_archive.category"
+    }
+  ]
+}
+{{/schema}}
