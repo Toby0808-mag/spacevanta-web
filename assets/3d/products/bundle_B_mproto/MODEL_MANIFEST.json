@@ -1,5 +1,5 @@
 {
-  "_说明": "序列 B L5@v02 + PATCH-v02.1 30 款 Hero 3D 轻量 M-Proto（既有 24 款含精修 P2-04R + 新增 P1-05R/P2-08R/P3-09R/P4-01/P5-02R/P5-03R；LOD2 <= 12k tris，bbox.min.y === 0.0000m，配合 5 套 Auto 基底实现无限动态池）",
+  "_说明": "序列 B L5@v02 + 空间 1 Wave 1A (L5@v01) 30 款 Hero 3D 轻量 M-Proto（6 款主力核心器物 P4-06/P4-04/P5-08/P5-04/P2-09/P5-02R 已升级 C-02 真立体标本 160–480 tris / <=32,768 B，其余 24 款既有 Hero 字节级保留）",
   "protocol": "docs/protocols/12_模型资产与全局驱动层协议_v1.0.md §1",
   "models_base": "https://assets.spacevanta.com/",
   "series": "B",
@@ -251,10 +251,10 @@
       "store": "R2",
       "key": "sv-model/product/p2-09/SV_MPROTO_P2_09_lod2.glb",
       "compat_key": "sv-model/assets/bundle/B/mproto/SV_MPROTO_P2_09_lod2.glb",
-      "sha256": "c009c3022a1c1dac1a71f4ce2d33220e707686311d7a0aa211596109e60d6cd3",
-      "bytes": 5220,
-      "triangles": 44,
-      "materials": 3,
+      "sha256": "4f63175f9cc59c14bffd4864b3fb4624626a4a9a5520b00742733a4ba0432d1f",
+      "bytes": 17276,
+      "triangles": 288,
+      "materials": 4,
       "dietTags": [
         "Nut-Free",
         "Caffeine-Free",
@@ -265,7 +265,22 @@
       "labReportRef": "CNAS-2026-P209",
       "in_repo": true,
       "status": "IN_MAIN_REGISTERED",
-      "renderTier": "hero_3d"
+      "renderTier": "hero_3d",
+      "l5_budget_bytes": 32768,
+      "bboxMinY": 0.0,
+      "dimsMm": [
+        56.0,
+        68.0,
+        25.4
+      ],
+      "maxEnvelopeMm": [
+        76.0,
+        82.0,
+        26.5
+      ],
+      "warmPct": 95.79,
+      "coldPosterKey": "sv-model/product/p2-09/SV_MPROTO_P2_09_cold_p2.webp",
+      "wave": "Wave1A-L5@v01"
     },
     {
       "file": "SV_MPROTO_P3_01_lod2.glb",
@@ -511,10 +526,10 @@
       "store": "R2",
       "key": "sv-model/product/p4-04/SV_MPROTO_P4_04_lod2.glb",
       "compat_key": "sv-model/assets/bundle/B/mproto/SV_MPROTO_P4_04_lod2.glb",
-      "sha256": "f6c8b1a99dde5438cac9271a275bcaaf6321640ec0a12c01949aa685b197ba6c",
-      "bytes": 5220,
-      "triangles": 44,
-      "materials": 3,
+      "sha256": "777cfe06d64bc8dbea4d092fe2c105c082f0f33d00451416cdbf4878669d6e5c",
+      "bytes": 18016,
+      "triangles": 308,
+      "materials": 4,
       "dietTags": [
         "Nut-Free",
         "Caffeine-Free",
@@ -525,7 +540,22 @@
       "labReportRef": "ISO17025-2026-P404",
       "in_repo": true,
       "status": "IN_MAIN_REGISTERED",
-      "renderTier": "hero_3d"
+      "renderTier": "hero_3d",
+      "l5_budget_bytes": 32768,
+      "bboxMinY": 0.0,
+      "dimsMm": [
+        64.0,
+        70.0,
+        17.8
+      ],
+      "maxEnvelopeMm": [
+        76.0,
+        82.0,
+        26.5
+      ],
+      "warmPct": 95.17,
+      "coldPosterKey": "sv-model/product/p4-04/SV_MPROTO_P4_04_cold_p2.webp",
+      "wave": "Wave1A-L5@v01"
     },
     {
       "file": "SV_MPROTO_P4_05_lod2.glb",
@@ -563,10 +593,10 @@
       "store": "R2",
       "key": "sv-model/product/p4-06/SV_MPROTO_P4_06_lod2.glb",
       "compat_key": "sv-model/assets/bundle/B/mproto/SV_MPROTO_P4_06_lod2.glb",
-      "sha256": "0afc12efa2d4e25ff4142427f15502a4b3c7bb79ce38aba1644e4835379069c1",
-      "bytes": 5220,
-      "triangles": 44,
-      "materials": 3,
+      "sha256": "40724fa6baedc884fce2f04f56a6fe45b77e716a1d650b0ddee7622b925f7754",
+      "bytes": 17564,
+      "triangles": 264,
+      "materials": 4,
       "dietTags": [
         "Nut-Free",
         "Caffeine-Free",
@@ -577,7 +607,22 @@
       "labReportRef": "ISO17025-2026-P406",
       "in_repo": true,
       "status": "IN_MAIN_REGISTERED",
-      "renderTier": "hero_3d"
+      "renderTier": "hero_3d",
+      "l5_budget_bytes": 32768,
+      "bboxMinY": 0.0,
+      "dimsMm": [
+        72.0,
+        54.0,
+        25.6
+      ],
+      "maxEnvelopeMm": [
+        76.0,
+        82.0,
+        26.5
+      ],
+      "warmPct": 90.43,
+      "coldPosterKey": "sv-model/product/p4-06/SV_MPROTO_P4_06_cold_p2.webp",
+      "wave": "Wave1A-L5@v01"
     },
     {
       "file": "SV_MPROTO_P4_07_lod2.glb",
@@ -670,10 +715,10 @@
       "key": "sv-model/product/p5-02r/SV_MPROTO_P5_02R_lod2.glb",
       "compat_key": "sv-model/assets/bundle/B/mproto/SV_MPROTO_P5_02R_lod2.glb",
       "coldPosterKey": "sv-model/product/p5-02r/SV_MPROTO_P5_02R_cold_p2.webp",
-      "sha256": "7d7a29665add3b4fbd9dbf48c79b734b3311794238109b5b059ded176853f762",
-      "bytes": 5056,
-      "triangles": 44,
-      "materials": 3,
+      "sha256": "cbb136ae447b04ae03c545a3acfbae33e39ed8068dd14096f0ad4d057605255f",
+      "bytes": 16916,
+      "triangles": 252,
+      "materials": 4,
       "dietTags": [
         "Nut-Free",
         "0g Added Sugar",
@@ -682,7 +727,21 @@
       "engraveEligible": true,
       "labReportRef": "CNAS-2026-P502R",
       "in_repo": true,
-      "status": "IN_MAIN_REGISTERED"
+      "status": "IN_MAIN_REGISTERED",
+      "l5_budget_bytes": 32768,
+      "bboxMinY": 0.0,
+      "dimsMm": [
+        68.0,
+        74.0,
+        17.4
+      ],
+      "maxEnvelopeMm": [
+        76.0,
+        82.0,
+        26.5
+      ],
+      "warmPct": 100.0,
+      "wave": "Wave1A-L5@v01"
     },
     {
       "file": "SV_MPROTO_P5_03R_lod2.glb",
@@ -722,10 +781,10 @@
       "store": "R2",
       "key": "sv-model/product/p5-04/SV_MPROTO_P5_04_lod2.glb",
       "compat_key": "sv-model/assets/bundle/B/mproto/SV_MPROTO_P5_04_lod2.glb",
-      "sha256": "5c69cf0487d3eef35dae6c99a15f5a13a3ea652c33c5161a53621a045a7edbcc",
-      "bytes": 5220,
-      "triangles": 44,
-      "materials": 3,
+      "sha256": "eb5d7397726c0a8ff13a83dfdb5c6c24526e01337aaf17a407613b632dc7e467",
+      "bytes": 14432,
+      "triangles": 216,
+      "materials": 4,
       "dietTags": [
         "Nut-Free",
         "Caffeine-Free",
@@ -736,7 +795,22 @@
       "labReportRef": "ISO17025-2026-P504",
       "in_repo": true,
       "status": "IN_MAIN_REGISTERED",
-      "renderTier": "hero_3d"
+      "renderTier": "hero_3d",
+      "l5_budget_bytes": 32768,
+      "bboxMinY": 0.0,
+      "dimsMm": [
+        68.0,
+        76.0,
+        13.6
+      ],
+      "maxEnvelopeMm": [
+        76.0,
+        82.0,
+        26.5
+      ],
+      "warmPct": 98.87,
+      "coldPosterKey": "sv-model/product/p5-04/SV_MPROTO_P5_04_cold_p2.webp",
+      "wave": "Wave1A-L5@v01"
     },
     {
       "file": "SV_MPROTO_P5_05_lod2.glb",
@@ -774,10 +848,10 @@
       "store": "R2",
       "key": "sv-model/product/p5-08/SV_MPROTO_P5_08_lod2.glb",
       "compat_key": "sv-model/assets/bundle/B/mproto/SV_MPROTO_P5_08_lod2.glb",
-      "sha256": "c36a68fe1b64c24fa3e5df945a32af898a8605c88f86f6e56523ca9b25e71b9f",
-      "bytes": 5220,
-      "triangles": 44,
-      "materials": 3,
+      "sha256": "60e2ce20fee96cef70547aee647ed2b1970d55fdffaa513021fbd00d1c7c45d8",
+      "bytes": 28908,
+      "triangles": 452,
+      "materials": 4,
       "dietTags": [
         "Nut-Free",
         "Caffeine-Free",
@@ -788,9 +862,25 @@
       "labReportRef": "ISO17025-2026-P508",
       "in_repo": true,
       "status": "IN_MAIN_REGISTERED",
-      "renderTier": "hero_3d"
+      "renderTier": "hero_3d",
+      "l5_budget_bytes": 32768,
+      "bboxMinY": 0.0,
+      "dimsMm": [
+        70.0,
+        76.0,
+        25.8
+      ],
+      "maxEnvelopeMm": [
+        76.0,
+        82.0,
+        26.5
+      ],
+      "warmPct": 100.0,
+      "coldPosterKey": "sv-model/product/p5-08/SV_MPROTO_P5_08_cold_p2.webp",
+      "wave": "Wave1A-L5@v01"
     }
   ],
   "titleSpecRef": "SV-SPEC-04-v2.1",
-  "patch": "PATCH-v02.1"
+  "patch": "PATCH-v02.1",
+  "wave1a_l5": "L5@v01"
 }

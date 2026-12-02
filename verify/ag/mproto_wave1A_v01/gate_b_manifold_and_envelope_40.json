@@ -1,0 +1,648 @@
+{
+  "totalGlbs": 40,
+  "wave1aCount": 12,
+  "wave1aWatertight": 12,
+  "all40Watertight": 33,
+  "results": [
+    {
+      "file": "assets/3d/ecosystem/ag/Bundle_MOTHER/Bundle_MOTHER.glb",
+      "bytes": 732,
+      "triangles": 0,
+      "materials": 0,
+      "watertight2Manifold": true,
+      "nonManifoldHalfEdges": 0,
+      "boundaryHalfEdges": 0,
+      "bboxMinY": 0.0,
+      "maxYMm": 0.0,
+      "dimsMm": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/3d/ecosystem/ag/Child_Tray_B/lod0/Child_Tray_B.glb",
+      "bytes": 146936,
+      "triangles": 1856,
+      "materials": 12,
+      "watertight2Manifold": false,
+      "nonManifoldHalfEdges": 716,
+      "boundaryHalfEdges": 716,
+      "bboxMinY": 0.0,
+      "maxYMm": 38.4,
+      "dimsMm": [
+        281.2,
+        213.62,
+        38.4
+      ]
+    },
+    {
+      "file": "assets/3d/ecosystem/ag/Child_Tray_B/lod1/Child_Tray_B_lod1.glb",
+      "bytes": 98216,
+      "triangles": 1036,
+      "materials": 12,
+      "watertight2Manifold": false,
+      "nonManifoldHalfEdges": 248,
+      "boundaryHalfEdges": 248,
+      "bboxMinY": 0.0,
+      "maxYMm": 38.4,
+      "dimsMm": [
+        281.2,
+        213.62,
+        38.4
+      ]
+    },
+    {
+      "file": "assets/3d/ecosystem/ag/Child_Tray_B/lod2/Child_Tray_B_lod2.glb",
+      "bytes": 91596,
+      "triangles": 932,
+      "materials": 12,
+      "watertight2Manifold": false,
+      "nonManifoldHalfEdges": 240,
+      "boundaryHalfEdges": 240,
+      "bboxMinY": 0.0,
+      "maxYMm": 38.4,
+      "dimsMm": [
+        281.2,
+        213.62,
+        38.4
+      ]
+    },
+    {
+      "file": "assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_craft_box.glb",
+      "bytes": 6228,
+      "triangles": 72,
+      "materials": 3,
+      "watertight2Manifold": true,
+      "nonManifoldHalfEdges": 0,
+      "boundaryHalfEdges": 0,
+      "bboxMinY": 0.0,
+      "maxYMm": 19.6,
+      "dimsMm": [
+        66.0,
+        74.0,
+        19.6
+      ]
+    },
+    {
+      "file": "assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_flat_case.glb",
+      "bytes": 6320,
+      "triangles": 76,
+      "materials": 3,
+      "watertight2Manifold": true,
+      "nonManifoldHalfEdges": 0,
+      "boundaryHalfEdges": 0,
+      "bboxMinY": 0.0,
+      "maxYMm": 14.8,
+      "dimsMm": [
+        70.0,
+        76.0,
+        14.8
+      ]
+    },
+    {
+      "file": "assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_pouch.glb",
+      "bytes": 7084,
+      "triangles": 84,
+      "materials": 3,
+      "watertight2Manifold": true,
+      "nonManifoldHalfEdges": 0,
+      "boundaryHalfEdges": 0,
+      "bboxMinY": 0.0,
+      "maxYMm": 18.4,
+      "dimsMm": [
+        65.0,
+        72.0,
+        18.4
+      ]
+    },
+    {
+      "file": "assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_stick_box.glb",
+      "bytes": 5576,
+      "triangles": 56,
+      "materials": 3,
+      "watertight2Manifold": true,
+      "nonManifoldHalfEdges": 0,
+      "boundaryHalfEdges": 0,
+      "bboxMinY": 0.0,
+      "maxYMm": 20.6,
+      "dimsMm": [
+        56.0,
+        74.0,
+        20.6
+      ]
+    },
+    {
+      "file": "assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_tasting_sachet.glb",
+      "bytes": 7112,
+      "triangles": 84,
+      "materials": 3,
+      "watertight2Manifold": true,
+      "nonManifoldHalfEdges": 0,
+      "boundaryHalfEdges": 0,
+      "bboxMinY": 0.0,
+      "maxYMm": 9.8,
+      "dimsMm": [
+        42.0,
+        48.0,
+        9.8
+      ]
+    },
+    {
+      "file": "assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_tin_jar.glb",
+      "bytes": 7460,
+      "triangles": 96,
+      "materials": 3,
+      "watertight2Manifold": true,
+      "nonManifoldHalfEdges": 0,
+      "boundaryHalfEdges": 0,
+      "bboxMinY": 0.0,
+      "maxYMm": 22.4,
+      "dimsMm": [
+        54.0,
+        54.0,
+        22.4
+      ]
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P1_01_lod2.glb",
+      "bytes": 5220,
+      "triangles": 44,
+      "materials": 3,
+      "watertight2Manifold": true,
+      "nonManifoldHalfEdges": 0,
+      "boundaryHalfEdges": 0,
+      "bboxMinY": 0.0,
+      "maxYMm": 18.9,
+      "dimsMm": [
+        65.0,
+        72.0,
+        18.9
+      ]
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P1_02_lod2.glb",
+      "bytes": 5212,
+      "triangles": 44,
+      "materials": 3,
+      "watertight2Manifold": true,
+      "nonManifoldHalfEdges": 0,
+      "boundaryHalfEdges": 0,
+      "bboxMinY": 0.0,
+      "maxYMm": 16.8,
+      "dimsMm": [
+        63.0,
+        71.0,
+        16.8
+      ]
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P1_05R_lod2.glb",
+      "bytes": 5052,
+      "triangles": 44,
+      "materials": 3,
+      "watertight2Manifold": true,
+      "nonManifoldHalfEdges": 0,
+      "boundaryHalfEdges": 0,
+      "bboxMinY": 0.0,
+      "maxYMm": 20.8,
+      "dimsMm": [
+        57.2,
+        72.0,
+        20.8
+      ]
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P1_06_lod2.glb",
+      "bytes": 5212,
+      "triangles": 44,
+      "materials": 3,
+      "watertight2Manifold": true,
+      "nonManifoldHalfEdges": 0,
+      "boundaryHalfEdges": 0,
+      "bboxMinY": 0.0,
+      "maxYMm": 16.8,
+      "dimsMm": [
+        63.0,
+        71.0,
+        16.8
+      ]
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P1_08_lod2.glb",
+      "bytes": 5220,
+      "triangles": 44,
+      "materials": 3,
+      "watertight2Manifold": true,
+      "nonManifoldHalfEdges": 0,
+      "boundaryHalfEdges": 0,
+      "bboxMinY": 0.0,
+      "maxYMm": 18.9,
+      "dimsMm": [
+        65.0,
+        72.0,
+        18.9
+      ]
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P2_01_lod2.glb",
+      "bytes": 5212,
+      "triangles": 44,
+      "materials": 3,
+      "watertight2Manifold": true,
+      "nonManifoldHalfEdges": 0,
+      "boundaryHalfEdges": 0,
+      "bboxMinY": 0.0,
+      "maxYMm": 16.8,
+      "dimsMm": [
+        63.0,
+        71.0,
+        16.8
+      ]
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P2_02_lod2.glb",
+      "bytes": 5220,
+      "triangles": 44,
+      "materials": 3,
+      "watertight2Manifold": true,
+      "nonManifoldHalfEdges": 0,
+      "boundaryHalfEdges": 0,
+      "bboxMinY": 0.0,
+      "maxYMm": 18.9,
+      "dimsMm": [
+        65.0,
+        72.0,
+        18.9
+      ]
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P2_04R_lod2.glb",
+      "bytes": 5052,
+      "triangles": 44,
+      "materials": 3,
+      "watertight2Manifold": true,
+      "nonManifoldHalfEdges": 0,
+      "boundaryHalfEdges": 0,
+      "bboxMinY": 0.0,
+      "maxYMm": 19.8,
+      "dimsMm": [
+        65.2,
+        72.0,
+        19.8
+      ]
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P2_08R_lod2.glb",
+      "bytes": 5048,
+      "triangles": 44,
+      "materials": 3,
+      "watertight2Manifold": true,
+      "nonManifoldHalfEdges": 0,
+      "boundaryHalfEdges": 0,
+      "bboxMinY": 0.0,
+      "maxYMm": 16.8,
+      "dimsMm": [
+        63.0,
+        71.0,
+        16.8
+      ]
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P2_09_lod2.glb",
+      "bytes": 17276,
+      "triangles": 288,
+      "materials": 4,
+      "watertight2Manifold": true,
+      "nonManifoldHalfEdges": 0,
+      "boundaryHalfEdges": 0,
+      "bboxMinY": 0.0,
+      "maxYMm": 25.4,
+      "dimsMm": [
+        56.0,
+        68.0,
+        25.4
+      ]
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_01_lod2.glb",
+      "bytes": 5212,
+      "triangles": 44,
+      "materials": 3,
+      "watertight2Manifold": true,
+      "nonManifoldHalfEdges": 0,
+      "boundaryHalfEdges": 0,
+      "bboxMinY": 0.0,
+      "maxYMm": 16.8,
+      "dimsMm": [
+        63.0,
+        71.0,
+        16.8
+      ]
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_02_lod2.glb",
+      "bytes": 5212,
+      "triangles": 44,
+      "materials": 3,
+      "watertight2Manifold": true,
+      "nonManifoldHalfEdges": 0,
+      "boundaryHalfEdges": 0,
+      "bboxMinY": 0.0,
+      "maxYMm": 16.8,
+      "dimsMm": [
+        63.0,
+        71.0,
+        16.8
+      ]
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_03_lod2.glb",
+      "bytes": 5220,
+      "triangles": 44,
+      "materials": 3,
+      "watertight2Manifold": true,
+      "nonManifoldHalfEdges": 0,
+      "boundaryHalfEdges": 0,
+      "bboxMinY": 0.0,
+      "maxYMm": 20.2,
+      "dimsMm": [
+        63.2,
+        68.0,
+        20.2
+      ]
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_05_lod2.glb",
+      "bytes": 5220,
+      "triangles": 44,
+      "materials": 3,
+      "watertight2Manifold": true,
+      "nonManifoldHalfEdges": 0,
+      "boundaryHalfEdges": 0,
+      "bboxMinY": 0.0,
+      "maxYMm": 18.9,
+      "dimsMm": [
+        65.0,
+        72.0,
+        18.9
+      ]
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_06_lod2.glb",
+      "bytes": 5212,
+      "triangles": 44,
+      "materials": 3,
+      "watertight2Manifold": true,
+      "nonManifoldHalfEdges": 0,
+      "boundaryHalfEdges": 0,
+      "bboxMinY": 0.0,
+      "maxYMm": 16.8,
+      "dimsMm": [
+        63.0,
+        71.0,
+        16.8
+      ]
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_08_lod2.glb",
+      "bytes": 5212,
+      "triangles": 44,
+      "materials": 3,
+      "watertight2Manifold": true,
+      "nonManifoldHalfEdges": 0,
+      "boundaryHalfEdges": 0,
+      "bboxMinY": 0.0,
+      "maxYMm": 16.8,
+      "dimsMm": [
+        63.0,
+        71.0,
+        16.8
+      ]
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_09R_lod2.glb",
+      "bytes": 5056,
+      "triangles": 44,
+      "materials": 3,
+      "watertight2Manifold": true,
+      "nonManifoldHalfEdges": 0,
+      "boundaryHalfEdges": 0,
+      "bboxMinY": 0.0,
+      "maxYMm": 15.8,
+      "dimsMm": [
+        69.2,
+        74.0,
+        15.8
+      ]
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_01_lod2.glb",
+      "bytes": 15368,
+      "triangles": 192,
+      "materials": 3,
+      "watertight2Manifold": false,
+      "nonManifoldHalfEdges": 64,
+      "boundaryHalfEdges": 64,
+      "bboxMinY": 0.0,
+      "maxYMm": 23.2,
+      "dimsMm": [
+        52.0,
+        52.0,
+        23.2
+      ]
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_02_lod2.glb",
+      "bytes": 12080,
+      "triangles": 140,
+      "materials": 3,
+      "watertight2Manifold": true,
+      "nonManifoldHalfEdges": 0,
+      "boundaryHalfEdges": 0,
+      "bboxMinY": 0.0,
+      "maxYMm": 23.0,
+      "dimsMm": [
+        47.6,
+        47.6,
+        23.0
+      ]
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_04_lod2.glb",
+      "bytes": 18016,
+      "triangles": 308,
+      "materials": 4,
+      "watertight2Manifold": true,
+      "nonManifoldHalfEdges": 0,
+      "boundaryHalfEdges": 0,
+      "bboxMinY": 0.0,
+      "maxYMm": 17.8,
+      "dimsMm": [
+        64.0,
+        70.0,
+        17.8
+      ]
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_05_lod2.glb",
+      "bytes": 12080,
+      "triangles": 140,
+      "materials": 3,
+      "watertight2Manifold": true,
+      "nonManifoldHalfEdges": 0,
+      "boundaryHalfEdges": 0,
+      "bboxMinY": 0.0,
+      "maxYMm": 23.0,
+      "dimsMm": [
+        47.6,
+        47.6,
+        23.0
+      ]
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_06_lod2.glb",
+      "bytes": 17564,
+      "triangles": 264,
+      "materials": 4,
+      "watertight2Manifold": true,
+      "nonManifoldHalfEdges": 0,
+      "boundaryHalfEdges": 0,
+      "bboxMinY": 0.0,
+      "maxYMm": 25.6,
+      "dimsMm": [
+        72.0,
+        54.0,
+        25.6
+      ]
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_07_lod2.glb",
+      "bytes": 15724,
+      "triangles": 192,
+      "materials": 3,
+      "watertight2Manifold": false,
+      "nonManifoldHalfEdges": 64,
+      "boundaryHalfEdges": 64,
+      "bboxMinY": 0.0,
+      "maxYMm": 23.2,
+      "dimsMm": [
+        52.0,
+        52.0,
+        23.2
+      ]
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_08_lod2.glb",
+      "bytes": 15724,
+      "triangles": 192,
+      "materials": 3,
+      "watertight2Manifold": false,
+      "nonManifoldHalfEdges": 64,
+      "boundaryHalfEdges": 64,
+      "bboxMinY": 0.0,
+      "maxYMm": 23.2,
+      "dimsMm": [
+        52.0,
+        52.0,
+        23.2
+      ]
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_01_lod2.glb",
+      "bytes": 12076,
+      "triangles": 140,
+      "materials": 3,
+      "watertight2Manifold": true,
+      "nonManifoldHalfEdges": 0,
+      "boundaryHalfEdges": 0,
+      "bboxMinY": 0.0,
+      "maxYMm": 23.0,
+      "dimsMm": [
+        47.6,
+        47.6,
+        23.0
+      ]
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_02R_lod2.glb",
+      "bytes": 16916,
+      "triangles": 252,
+      "materials": 4,
+      "watertight2Manifold": true,
+      "nonManifoldHalfEdges": 0,
+      "boundaryHalfEdges": 0,
+      "bboxMinY": 0.0,
+      "maxYMm": 17.4,
+      "dimsMm": [
+        68.0,
+        74.0,
+        17.4
+      ]
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_03R_lod2.glb",
+      "bytes": 11788,
+      "triangles": 140,
+      "materials": 3,
+      "watertight2Manifold": true,
+      "nonManifoldHalfEdges": 0,
+      "boundaryHalfEdges": 0,
+      "bboxMinY": 0.0,
+      "maxYMm": 22.2,
+      "dimsMm": [
+        52.0,
+        52.0,
+        22.2
+      ]
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_04_lod2.glb",
+      "bytes": 14432,
+      "triangles": 216,
+      "materials": 4,
+      "watertight2Manifold": true,
+      "nonManifoldHalfEdges": 0,
+      "boundaryHalfEdges": 0,
+      "bboxMinY": 0.0,
+      "maxYMm": 13.6,
+      "dimsMm": [
+        68.0,
+        76.0,
+        13.6
+      ]
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_05_lod2.glb",
+      "bytes": 15724,
+      "triangles": 192,
+      "materials": 3,
+      "watertight2Manifold": false,
+      "nonManifoldHalfEdges": 64,
+      "boundaryHalfEdges": 64,
+      "bboxMinY": 0.0,
+      "maxYMm": 23.2,
+      "dimsMm": [
+        52.0,
+        52.0,
+        23.2
+      ]
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_08_lod2.glb",
+      "bytes": 28908,
+      "triangles": 452,
+      "materials": 4,
+      "watertight2Manifold": true,
+      "nonManifoldHalfEdges": 0,
+      "boundaryHalfEdges": 0,
+      "bboxMinY": 0.0,
+      "maxYMm": 25.8,
+      "dimsMm": [
+        70.0,
+        76.0,
+        25.8
+      ]
+    }
+  ]
+}

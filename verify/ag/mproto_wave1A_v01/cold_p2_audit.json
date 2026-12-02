@@ -1,0 +1,91 @@
+{
+  "total": 7,
+  "passed": 7,
+  "lightingK": "4000-4200K",
+  "results": [
+    {
+      "sku": "P4-06",
+      "file": "SV_MPROTO_P4_06_cold_p2.webp",
+      "bytes": 6338,
+      "resolution": "320x320",
+      "borderAlphaMax": 0,
+      "edgeNearWhitePct": 0.0,
+      "pureBlackPct": 0.0,
+      "deltaE2000": 0.1346,
+      "opaquePixels": 35908,
+      "pass": true
+    },
+    {
+      "sku": "P4-04",
+      "file": "SV_MPROTO_P4_04_cold_p2.webp",
+      "bytes": 10202,
+      "resolution": "320x320",
+      "borderAlphaMax": 0,
+      "edgeNearWhitePct": 0.0,
+      "pureBlackPct": 0.0,
+      "deltaE2000": 0.1765,
+      "opaquePixels": 40905,
+      "pass": true
+    },
+    {
+      "sku": "P5-08",
+      "file": "SV_MPROTO_P5_08_cold_p2.webp",
+      "bytes": 7036,
+      "resolution": "320x320",
+      "borderAlphaMax": 0,
+      "edgeNearWhitePct": 0.0,
+      "pureBlackPct": 0.0,
+      "deltaE2000": 0.2598,
+      "opaquePixels": 38370,
+      "pass": true
+    },
+    {
+      "sku": "P5-04",
+      "file": "SV_MPROTO_P5_04_cold_p2.webp",
+      "bytes": 6038,
+      "resolution": "320x320",
+      "borderAlphaMax": 0,
+      "edgeNearWhitePct": 0.0,
+      "pureBlackPct": 0.0,
+      "deltaE2000": 0.3,
+      "opaquePixels": 38142,
+      "pass": true
+    },
+    {
+      "sku": "P2-09",
+      "file": "SV_MPROTO_P2_09_cold_p2.webp",
+      "bytes": 7794,
+      "resolution": "320x320",
+      "borderAlphaMax": 0,
+      "edgeNearWhitePct": 0.0,
+      "pureBlackPct": 0.0,
+      "deltaE2000": 0.068,
+      "opaquePixels": 39501,
+      "pass": true
+    },
+    {
+      "sku": "P5-02R",
+      "file": "SV_MPROTO_P5_02R_cold_p2.webp",
+      "bytes": 7638,
+      "resolution": "320x320",
+      "borderAlphaMax": 0,
+      "edgeNearWhitePct": 0.0,
+      "pureBlackPct": 0.0,
+      "deltaE2000": 0.0954,
+      "opaquePixels": 39483,
+      "pass": true
+    },
+    {
+      "sku": "P3-01-TASTE",
+      "file": "SV_MPROTO_TASTE_SACHET_cold_p2.webp",
+      "bytes": 5980,
+      "resolution": "320x320",
+      "borderAlphaMax": 0,
+      "edgeNearWhitePct": 0.0,
+      "pureBlackPct": 0.0,
+      "deltaE2000": 0.6023,
+      "opaquePixels": 34306,
+      "pass": true
+    }
+  ]
+}

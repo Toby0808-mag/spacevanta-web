@@ -31,19 +31,40 @@
     tin_jar: 'tin_jar',
     craft_box: 'craft_box',
     flat_case: 'flat_case',
+    tasting_sachet: 'tasting_sachet',
     cup: 'tin_jar'
   };
 
   var CA_ISOLATED_POOLS = { pool_1: true, pool_2: true, pool_3: true };
+  var CA_EDIBLE_POOL5_SKUS = { 'P5-02R': true, 'P5-06': true };
   var WARM_MONTHS = [5, 6, 7, 8, 9];
 
   var DEFAULT_POOLS = [
-    { id: 'pool_1', code: 'Pool 1', label: 'Specialty Coffee & Botanicals', edible: true },
-    { id: 'pool_2', code: 'Pool 2', label: 'High-Fiber Morning & Pantry', edible: true },
-    { id: 'pool_3', code: 'Pool 3', label: 'Clean Low-GI Snacks & Bites', edible: true },
-    { id: 'pool_4', code: 'Pool 4', label: 'Compact Desk & Ritual Vessels', edible: false },
-    { id: 'pool_5', code: 'Pool 5', label: '48h Laser Light-MTO Anchors', edible: false, laser48h: true }
+    { id: 'pool_1', code: 'Pool 1', label: 'Coffee & Tea Rituals', subtitle: 'Specialty espresso sticks, 3-second cold-brew crystals, zero-sugar matcha, and evening herbal teas.', edible: true },
+    { id: 'pool_2', code: 'Pool 2', label: 'Smart High-Fibre Breakfast', subtitle: 'Savory plant-protein oats, overnight chia mixes, oat bran, and low-GI coconut sugar.', edible: true },
+    { id: 'pool_3', code: 'Pool 3', label: 'Clean-Label Desk & Pantry Snacks', subtitle: 'Portion-controlled nut crisps, single-ingredient freeze-dried fruit, and nut-free roasted bites.', edible: true },
+    { id: 'pool_4', code: 'Pool 4', label: 'Compact Bar & Tabletop Tools', subtitle: 'No-drip syrup cruets, 0.1g timer scales, ceramic-lined tumblers, and 30cm bamboo organizers.', edible: false },
+    { id: 'pool_5', code: 'Pool 5', label: 'Custom & Gift Studio', subtitle: 'Laser-engraved tumblers, 48-hour fresh-roasted beans, custom-cut diatomite mats, and seasonal artisan gifts.', edible: false, laser48h: true }
   ];
+
+  var DEFAULT_TASTING_SLOT = {
+    id: 'p3-01-taste',
+    skuId: 'P3-01-TASTE',
+    pool: 'pool_3',
+    edible: true,
+    title: 'Privilege Complimentary Tasting — Matcha Nut Crisp (1 PC · 5.5g)',
+    maker: 'SpaceVanta Privilege Bay',
+    eligible: false,
+    renderTier: 'auto_mproto',
+    glbKey: null,
+    formFactor: 'tasting_sachet',
+    coldPosterKey: 'sv-model/assets/bundle/B/mproto-base/SV_MPROTO_TASTE_SACHET_cold_p2.webp',
+    dietTags: ['zero-added-sugar', 'plant-based'],
+    labReportRef: 'CNAS-2026-P301',
+    engraveEligible: false,
+    markets: ['us', 'gb', 'hk', 'au', 'sg']
+  };
+  var tastingSlotItem = null;
 
   // Compact SV-SPEC-04-v2.1 45-SKU baseline seed (hydrated/replaced seamlessly from catalog-bundle-seed.v1.json or live worker)
   var seedPools = DEFAULT_POOLS.slice();
@@ -113,10 +134,16 @@
     var diet = Array.isArray(raw.dietTags || raw.diet) ? (raw.dietTags || raw.diet).map(function (t) {
       return String(t).trim().toLowerCase().replace(/\s+/g, '-');
     }) : [];
+    var poolCode = String(raw.pool || 'pool_4');
+    var resolvedSku = skuId || id.toUpperCase();
+    var isEdible = typeof raw.edible === 'boolean'
+      ? raw.edible
+      : Boolean(CA_ISOLATED_POOLS[poolCode] || CA_EDIBLE_POOL5_SKUS[resolvedSku]);
     return {
       id: id,
-      skuId: skuId || id.toUpperCase(),
-      pool: String(raw.pool || 'pool_4'),
+      skuId: resolvedSku,
+      pool: poolCode,
+      edible: isEdible,
       title: String(raw.title || skuId || id),
       maker: String(raw.maker || 'SpaceVanta Verified Workshop'),
       eligible: raw.eligible !== false,
@@ -169,6 +196,9 @@
     if (!payload || !Array.isArray(payload.items)) return false;
     if (Array.isArray(payload.pools) && payload.pools.length) {
       seedPools = payload.pools.slice();
+    }
+    if (payload.tastingSlotDefault) {
+      tastingSlotItem = normalizeItem(payload.tastingSlotDefault);
     }
     seedItems = payload.items.map(normalizeItem).filter(Boolean);
     seedLoaded = true;
@@ -254,8 +284,12 @@
       if (seen[item.skuId]) return;
       // 2. Eligibility gate
       if (onlyEligible && !item.eligible) return;
-      // 3. Market gate (/en-ca/ isolates Pool 1-3 edible items, outputs Pool 4 + Pool 5 only)
-      if (mInfo.isCA && CA_ISOLATED_POOLS[item.pool]) return;
+      // 3. Market gate (/en-ca/ Phase 1 enforces strict item-level !item.edible && (pool_4 || pool_5) -> exact 16 non-food SKUs)
+      if (mInfo.isCA && isCaPhase1NonFoodOnly()) {
+        if (item.edible !== false || (item.pool !== 'pool_4' && item.pool !== 'pool_5')) return;
+      } else if (mInfo.isCA && CA_ISOLATED_POOLS[item.pool]) {
+        return;
+      }
       if (Array.isArray(item.markets) && item.markets.length && item.markets.indexOf(mInfo.code) === -1 && mInfo.code !== 'hk') {
         return;
       }
@@ -272,6 +306,18 @@
       out.push(item);
     });
     return out;
+  }
+
+  function isCaPhase1NonFoodOnly() {
+    var ds = getHostDataset();
+    if (ds.caPhase1NonfoodOnly === 'false' || global.SV_CA_PHASE1_NONFOOD_ONLY === false) return false;
+    return true;
+  }
+
+  function getTastingSachetItem(marketOverride) {
+    var mInfo = resolveMarket(marketOverride);
+    if (mInfo.isCA && isCaPhase1NonFoodOnly()) return null;
+    return tastingSlotItem || normalizeItem(DEFAULT_TASTING_SLOT);
   }
 
   function getVisiblePools(marketOverride) {
@@ -877,6 +923,8 @@
     query: query,
     getById: getById,
     getVisiblePools: getVisiblePools,
+    getTastingSachetItem: getTastingSachetItem,
+    isCaPhase1NonFoodOnly: isCaPhase1NonFoodOnly,
     resolveMarket: resolveMarket,
     resolveSeason: resolveSeason,
     resolveRenderAsset: resolveRenderAsset,

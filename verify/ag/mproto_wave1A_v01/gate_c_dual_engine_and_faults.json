@@ -1,0 +1,510 @@
+{
+  "threeJsGltfLoader": {
+    "total": 40,
+    "passed": 40,
+    "results": [
+      {
+        "file": "assets/3d/ecosystem/ag/Bundle_MOTHER/Bundle_MOTHER.glb",
+        "ok": true,
+        "ms": 10.5,
+        "minY": Infinity,
+        "maxYMm": -Infinity,
+        "wMm": 0,
+        "dMm": 0,
+        "hMm": 0
+      },
+      {
+        "file": "assets/3d/ecosystem/ag/Child_Tray_B/lod0/Child_Tray_B.glb",
+        "ok": true,
+        "ms": 21.8,
+        "minY": 0,
+        "maxYMm": 46.2,
+        "wMm": 281.2,
+        "dMm": 213.62,
+        "hMm": 46.2
+      },
+      {
+        "file": "assets/3d/ecosystem/ag/Child_Tray_B/lod1/Child_Tray_B_lod1.glb",
+        "ok": true,
+        "ms": 12.6,
+        "minY": 0,
+        "maxYMm": 46.2,
+        "wMm": 281.2,
+        "dMm": 213.62,
+        "hMm": 46.2
+      },
+      {
+        "file": "assets/3d/ecosystem/ag/Child_Tray_B/lod2/Child_Tray_B_lod2.glb",
+        "ok": true,
+        "ms": 11.6,
+        "minY": 0,
+        "maxYMm": 46.2,
+        "wMm": 281.2,
+        "dMm": 213.62,
+        "hMm": 46.2
+      },
+      {
+        "file": "assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_craft_box.glb",
+        "ok": true,
+        "ms": 5.2,
+        "minY": 0,
+        "maxYMm": 19.6,
+        "wMm": 66,
+        "dMm": 74,
+        "hMm": 19.6
+      },
+      {
+        "file": "assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_flat_case.glb",
+        "ok": true,
+        "ms": 5.4,
+        "minY": 0,
+        "maxYMm": 14.8,
+        "wMm": 70,
+        "dMm": 76,
+        "hMm": 14.8
+      },
+      {
+        "file": "assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_pouch.glb",
+        "ok": true,
+        "ms": 5.8,
+        "minY": 0,
+        "maxYMm": 18.4,
+        "wMm": 65,
+        "dMm": 72,
+        "hMm": 18.4
+      },
+      {
+        "file": "assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_stick_box.glb",
+        "ok": true,
+        "ms": 5.3,
+        "minY": 0,
+        "maxYMm": 20.6,
+        "wMm": 56,
+        "dMm": 74,
+        "hMm": 20.6
+      },
+      {
+        "file": "assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_tasting_sachet.glb",
+        "ok": true,
+        "ms": 5.8,
+        "minY": 0,
+        "maxYMm": 9.8,
+        "wMm": 42,
+        "dMm": 48,
+        "hMm": 9.8
+      },
+      {
+        "file": "assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_tin_jar.glb",
+        "ok": true,
+        "ms": 6.1,
+        "minY": 0,
+        "maxYMm": 22.4,
+        "wMm": 54,
+        "dMm": 54,
+        "hMm": 22.4
+      },
+      {
+        "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P1_01_lod2.glb",
+        "ok": true,
+        "ms": 5.4,
+        "minY": 0,
+        "maxYMm": 18.9,
+        "wMm": 65,
+        "dMm": 72,
+        "hMm": 18.9
+      },
+      {
+        "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P1_02_lod2.glb",
+        "ok": true,
+        "ms": 5.6,
+        "minY": 0,
+        "maxYMm": 16.8,
+        "wMm": 63,
+        "dMm": 71,
+        "hMm": 16.8
+      },
+      {
+        "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P1_05R_lod2.glb",
+        "ok": true,
+        "ms": 4.8,
+        "minY": 0,
+        "maxYMm": 20.8,
+        "wMm": 57.2,
+        "dMm": 72,
+        "hMm": 20.8
+      },
+      {
+        "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P1_06_lod2.glb",
+        "ok": true,
+        "ms": 4.4,
+        "minY": 0,
+        "maxYMm": 16.8,
+        "wMm": 63,
+        "dMm": 71,
+        "hMm": 16.8
+      },
+      {
+        "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P1_08_lod2.glb",
+        "ok": true,
+        "ms": 5.6,
+        "minY": 0,
+        "maxYMm": 18.9,
+        "wMm": 65,
+        "dMm": 72,
+        "hMm": 18.9
+      },
+      {
+        "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P2_01_lod2.glb",
+        "ok": true,
+        "ms": 5,
+        "minY": 0,
+        "maxYMm": 16.8,
+        "wMm": 63,
+        "dMm": 71,
+        "hMm": 16.8
+      },
+      {
+        "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P2_02_lod2.glb",
+        "ok": true,
+        "ms": 5,
+        "minY": 0,
+        "maxYMm": 18.9,
+        "wMm": 65,
+        "dMm": 72,
+        "hMm": 18.9
+      },
+      {
+        "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P2_04R_lod2.glb",
+        "ok": true,
+        "ms": 4.7,
+        "minY": 0,
+        "maxYMm": 19.8,
+        "wMm": 65.2,
+        "dMm": 72,
+        "hMm": 19.8
+      },
+      {
+        "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P2_08R_lod2.glb",
+        "ok": true,
+        "ms": 5,
+        "minY": 0,
+        "maxYMm": 16.8,
+        "wMm": 63,
+        "dMm": 71,
+        "hMm": 16.8
+      },
+      {
+        "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P2_09_lod2.glb",
+        "ok": true,
+        "ms": 5.4,
+        "minY": 0,
+        "maxYMm": 25.4,
+        "wMm": 56,
+        "dMm": 68,
+        "hMm": 25.4
+      },
+      {
+        "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_01_lod2.glb",
+        "ok": true,
+        "ms": 4.6,
+        "minY": 0,
+        "maxYMm": 16.8,
+        "wMm": 63,
+        "dMm": 71,
+        "hMm": 16.8
+      },
+      {
+        "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_02_lod2.glb",
+        "ok": true,
+        "ms": 6.4,
+        "minY": 0,
+        "maxYMm": 16.8,
+        "wMm": 63,
+        "dMm": 71,
+        "hMm": 16.8
+      },
+      {
+        "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_03_lod2.glb",
+        "ok": true,
+        "ms": 5.1,
+        "minY": 0,
+        "maxYMm": 20.2,
+        "wMm": 63.2,
+        "dMm": 68,
+        "hMm": 20.2
+      },
+      {
+        "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_05_lod2.glb",
+        "ok": true,
+        "ms": 6.7,
+        "minY": 0,
+        "maxYMm": 18.9,
+        "wMm": 65,
+        "dMm": 72,
+        "hMm": 18.9
+      },
+      {
+        "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_06_lod2.glb",
+        "ok": true,
+        "ms": 5,
+        "minY": 0,
+        "maxYMm": 16.8,
+        "wMm": 63,
+        "dMm": 71,
+        "hMm": 16.8
+      },
+      {
+        "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_08_lod2.glb",
+        "ok": true,
+        "ms": 5.1,
+        "minY": 0,
+        "maxYMm": 16.8,
+        "wMm": 63,
+        "dMm": 71,
+        "hMm": 16.8
+      },
+      {
+        "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_09R_lod2.glb",
+        "ok": true,
+        "ms": 4.8,
+        "minY": 0,
+        "maxYMm": 15.8,
+        "wMm": 69.2,
+        "dMm": 74,
+        "hMm": 15.8
+      },
+      {
+        "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_01_lod2.glb",
+        "ok": true,
+        "ms": 5.6,
+        "minY": 0,
+        "maxYMm": 23.2,
+        "wMm": 52,
+        "dMm": 52,
+        "hMm": 23.2
+      },
+      {
+        "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_02_lod2.glb",
+        "ok": true,
+        "ms": 5.3,
+        "minY": 0,
+        "maxYMm": 23,
+        "wMm": 47.6,
+        "dMm": 47.6,
+        "hMm": 23
+      },
+      {
+        "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_04_lod2.glb",
+        "ok": true,
+        "ms": 5.2,
+        "minY": 0,
+        "maxYMm": 17.8,
+        "wMm": 64,
+        "dMm": 70,
+        "hMm": 17.8
+      },
+      {
+        "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_05_lod2.glb",
+        "ok": true,
+        "ms": 4.7,
+        "minY": 0,
+        "maxYMm": 23,
+        "wMm": 47.6,
+        "dMm": 47.6,
+        "hMm": 23
+      },
+      {
+        "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_06_lod2.glb",
+        "ok": true,
+        "ms": 4.5,
+        "minY": 0,
+        "maxYMm": 25.6,
+        "wMm": 72,
+        "dMm": 54,
+        "hMm": 25.6
+      },
+      {
+        "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_07_lod2.glb",
+        "ok": true,
+        "ms": 6.6,
+        "minY": 0,
+        "maxYMm": 23.2,
+        "wMm": 52,
+        "dMm": 52,
+        "hMm": 23.2
+      },
+      {
+        "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_08_lod2.glb",
+        "ok": true,
+        "ms": 4.3,
+        "minY": 0,
+        "maxYMm": 23.2,
+        "wMm": 52,
+        "dMm": 52,
+        "hMm": 23.2
+      },
+      {
+        "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_01_lod2.glb",
+        "ok": true,
+        "ms": 4.9,
+        "minY": 0,
+        "maxYMm": 23,
+        "wMm": 47.6,
+        "dMm": 47.6,
+        "hMm": 23
+      },
+      {
+        "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_02R_lod2.glb",
+        "ok": true,
+        "ms": 5.5,
+        "minY": 0,
+        "maxYMm": 17.4,
+        "wMm": 68,
+        "dMm": 74,
+        "hMm": 17.4
+      },
+      {
+        "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_03R_lod2.glb",
+        "ok": true,
+        "ms": 4.6,
+        "minY": 0,
+        "maxYMm": 22.2,
+        "wMm": 52,
+        "dMm": 52,
+        "hMm": 22.2
+      },
+      {
+        "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_04_lod2.glb",
+        "ok": true,
+        "ms": 4.9,
+        "minY": 0,
+        "maxYMm": 13.6,
+        "wMm": 68,
+        "dMm": 76,
+        "hMm": 13.6
+      },
+      {
+        "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_05_lod2.glb",
+        "ok": true,
+        "ms": 4,
+        "minY": 0,
+        "maxYMm": 23.2,
+        "wMm": 52,
+        "dMm": 52,
+        "hMm": 23.2
+      },
+      {
+        "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_08_lod2.glb",
+        "ok": true,
+        "ms": 5.1,
+        "minY": 0,
+        "maxYMm": 25.8,
+        "wMm": 70,
+        "dMm": 76,
+        "hMm": 25.8
+      }
+    ]
+  },
+  "reactThreeFiberUseGltf": {
+    "total": 12,
+    "passed": 12,
+    "results": [
+      {
+        "url": "/assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_pouch.glb",
+        "ok": true,
+        "meshes": 3,
+        "ms": 165
+      },
+      {
+        "url": "/assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_tin_jar.glb",
+        "ok": true,
+        "meshes": 3,
+        "ms": 71.7
+      },
+      {
+        "url": "/assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_stick_box.glb",
+        "ok": true,
+        "meshes": 3,
+        "ms": 8.6
+      },
+      {
+        "url": "/assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_craft_box.glb",
+        "ok": true,
+        "meshes": 3,
+        "ms": 6.6
+      },
+      {
+        "url": "/assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_flat_case.glb",
+        "ok": true,
+        "meshes": 3,
+        "ms": 6.2
+      },
+      {
+        "url": "/assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_tasting_sachet.glb",
+        "ok": true,
+        "meshes": 3,
+        "ms": 5.7
+      },
+      {
+        "url": "/assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_06_lod2.glb",
+        "ok": true,
+        "meshes": 4,
+        "ms": 5.9
+      },
+      {
+        "url": "/assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_04_lod2.glb",
+        "ok": true,
+        "meshes": 4,
+        "ms": 6.1
+      },
+      {
+        "url": "/assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_08_lod2.glb",
+        "ok": true,
+        "meshes": 4,
+        "ms": 5.7
+      },
+      {
+        "url": "/assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_04_lod2.glb",
+        "ok": true,
+        "meshes": 4,
+        "ms": 4.6
+      },
+      {
+        "url": "/assets/3d/products/bundle_B_mproto/SV_MPROTO_P2_09_lod2.glb",
+        "ok": true,
+        "meshes": 4,
+        "ms": 4.2
+      },
+      {
+        "url": "/assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_02R_lod2.glb",
+        "ok": true,
+        "meshes": 4,
+        "ms": 5.6
+      }
+    ]
+  },
+  "faultInjections4": [
+    {
+      "fault": "404_not_found",
+      "fallbackToColdPoster": true,
+      "elapsedMs": 11
+    },
+    {
+      "fault": "503_unavailable",
+      "fallbackToColdPoster": true,
+      "elapsedMs": 4
+    },
+    {
+      "fault": "corrupt_bytes",
+      "fallbackToColdPoster": true,
+      "elapsedMs": 5
+    },
+    {
+      "fault": "timeout_gt_3000ms",
+      "fallbackToColdPoster": true,
+      "elapsedMs": 3001
+    }
+  ],
+  "uncaughtPageErrors": 0,
+  "pass": true
+}

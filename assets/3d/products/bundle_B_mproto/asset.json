@@ -16,6 +16,7 @@
   "interpenetration360Frames": 144,
   "interpenetrationCount": 0,
   "patch": "PATCH-v02.1",
-  "autoBaseCount": 5,
+  "wave1aL5": "L5@v01",
+  "autoBaseCount": 6,
   "autoBaseManifest": "assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/MODEL_MANIFEST.json"
 }

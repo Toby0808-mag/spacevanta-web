@@ -56,6 +56,9 @@
           "label": {
             "type": "string"
           },
+          "subtitle": {
+            "type": "string"
+          },
           "edible": {
             "type": "boolean"
           },
@@ -99,6 +102,9 @@
               "pool_5"
             ]
           },
+          "edible": {
+            "type": "boolean"
+          },
           "title": {
             "type": "string"
           },
@@ -129,6 +135,7 @@
               "tin_jar",
               "craft_box",
               "flat_case",
+              "tasting_sachet",
               "cup"
             ]
           },

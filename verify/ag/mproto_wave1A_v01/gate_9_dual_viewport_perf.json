@@ -1,0 +1,22 @@
+{
+  "desktop_1440": {
+    "viewportW": 1440,
+    "scrollWidth": 1440,
+    "overflowX": false,
+    "cls": 0,
+    "tapToSnapInpMs": 0.7,
+    "bayMinTouchPx": 48,
+    "z1AnimationName": "none",
+    "z1TransitionDuration": "0s"
+  },
+  "mobile_375": {
+    "viewportW": 375,
+    "scrollWidth": 375,
+    "overflowX": false,
+    "cls": 0,
+    "tapToSnapInpMs": 0.5,
+    "bayMinTouchPx": 48,
+    "z1AnimationName": "none",
+    "z1TransitionDuration": "0s"
+  }
+}
