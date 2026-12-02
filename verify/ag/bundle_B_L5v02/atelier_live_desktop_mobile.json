@@ -1,0 +1,197 @@
+{
+  "desktop1280": {
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "scrollWidth": 1280,
+    "cls": 0.0001,
+    "fullSessionCls": 0.0336,
+    "shadowProfile": "T2-A",
+    "shadowMapEnabled": true,
+    "catalogStats": {
+      "seedLoaded": true,
+      "seedCount": 45,
+      "dynamicCount": 0,
+      "totalCount": 45,
+      "sourceMode": "adapter_seed_v1"
+    },
+    "initialSfx": {
+      "active": true,
+      "tier": "r2",
+      "reason": "ok",
+      "anchorsFound": [
+        "HS_BAY_GRID",
+        "HS_SV_CREST",
+        "SVFX_seam_seal"
+      ]
+    },
+    "welcomeCrossPage": {
+      "initialFocusedBay": 5,
+      "sourceEchoVisible": true,
+      "bay6CueBefore": "T3-A · Complimentary Privilege Bonus Bay",
+      "bay6CueFull": "T3-B · 10% Routine Saving Unlocked",
+      "laserCueVisible": true
+    },
+    "dietaryCheck": {
+      "pillCount": 4,
+      "conflictsBeforeCount": 1,
+      "conflictBarVisible": true,
+      "conflictsAfterCount": 0
+    },
+    "blindPlugDynamicSku": {
+      "injectedCount": 2,
+      "syncReplaceMs": 22.7,
+      "bay0Meta": {
+        "bayIdx": 0,
+        "skuId": "DYN-01",
+        "renderTier": "auto_mproto",
+        "formFactor": "pouch",
+        "sourceGlb": "http://127.0.0.1:42701/r2/assets/bundle/B/mproto-base/SV_MPROTO_BASE_pouch.glb",
+        "hasAutoLabelMat": true,
+        "hasTexture": true,
+        "isFallbackNameplate": false,
+        "minY": 0
+      },
+      "bay5Meta": {
+        "bayIdx": 5,
+        "skuId": "DYN-02",
+        "renderTier": "auto_mproto",
+        "formFactor": "tin_jar",
+        "sourceGlb": "http://127.0.0.1:42701/r2/assets/bundle/B/mproto-base/SV_MPROTO_BASE_tin_jar.glb",
+        "hasAutoLabelMat": true,
+        "hasTexture": true,
+        "isFallbackNameplate": false,
+        "minY": 0
+      },
+      "whatArrivesSynced": true,
+      "waDensity": "T4-A"
+    },
+    "emptyHandleAndNameplateFallback": {
+      "bay1Meta": {
+        "bayIdx": 1,
+        "skuId": "DYN-03",
+        "renderTier": "auto_mproto",
+        "formFactor": "craft_box",
+        "sourceGlb": "http://127.0.0.1:42701/r2/assets/bundle/B/mproto-base/SV_MPROTO_BASE_craft_box.glb",
+        "hasAutoLabelMat": true,
+        "hasTexture": true,
+        "isFallbackNameplate": true,
+        "minY": 0
+      },
+      "unmappedCheckoutDimmed": true,
+      "unmappedDrawerOk": true,
+      "unmappedDrawerTitle": "What Arrives · Unmapped Preview Oat Tin (Empty Handle)"
+    },
+    "z1AndSealCeremony": {
+      "btnTransitionDuration": "0s",
+      "btnAnimationName": "none",
+      "savingTransitionDuration": "0s",
+      "cartDispatchLatencyMs": 1,
+      "cartCallsDispatched": 1,
+      "a1Stats": {
+        "dispatched": 1,
+        "blocked": 2
+      },
+      "sealRes": {
+        "ok": true,
+        "durationMs": 537,
+        "mode": "sfx3_480ms",
+        "maxOvershootDeg": 0
+      },
+      "reducedSeal": {
+        "ok": true,
+        "durationMs": 0,
+        "mode": "instant_r1",
+        "maxOvershootDeg": 0
+      }
+    },
+    "llmCallsCount": 0,
+    "sfx3Faults": {
+      "missing_anchor": {
+        "ok": null,
+        "tier": "r1",
+        "reason": "missing_anchor:SVFX_seam_seal"
+      },
+      "sha256_mismatch": {
+        "ok": null,
+        "tier": "r1",
+        "reason": "sha256_mismatch"
+      },
+      "corrupt_profile": {
+        "ok": null,
+        "tier": "r1",
+        "reason": "corrupt_profile"
+      },
+      "timeout_3000ms": {
+        "ok": null,
+        "tier": "r1",
+        "reason": "resource_timeout",
+        "elapsedMs": 3004
+      },
+      "webglcontextlost": {
+        "degraded": true,
+        "reason": "webgl_context_lost"
+      }
+    },
+    "hubVp5": [
+      {
+        "kind": "404_not_found",
+        "elapsedMs": 7,
+        "mode": "cold",
+        "hasColdImg": true,
+        "within3300ms": true
+      },
+      {
+        "kind": "corrupt_binary",
+        "elapsedMs": 8,
+        "mode": "cold",
+        "hasColdImg": true,
+        "within3300ms": true
+      },
+      {
+        "kind": "503_unavailable",
+        "elapsedMs": 4,
+        "mode": "cold",
+        "hasColdImg": true,
+        "within3300ms": true
+      },
+      {
+        "kind": "timeout_gt_3000ms",
+        "elapsedMs": 3001,
+        "mode": "cold",
+        "hasColdImg": true,
+        "within3300ms": true
+      }
+    ]
+  },
+  "mobile375": {
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "scrollWidth": 375,
+    "zeroOverflow": true,
+    "stageHeightPx": 309,
+    "stageVhPct": 38,
+    "sheetMinHeightPx": 503,
+    "sheetVhPct": 62,
+    "shadowProfile": "T2-B",
+    "shadowMapEnabled": false,
+    "tapToSnapInpMs": 23.5,
+    "checkedButtonsCount": 26,
+    "minInteractiveHeightPx": 44,
+    "waDensityMobile": "T4-B",
+    "cls": 0
+  },
+  "sceneS0Cold": {
+    "heroWebglAttr": "0",
+    "visibleCanvases": 0,
+    "glbStageLoaded": false,
+    "fusionBodyHidden": true,
+    "glbNetworkRequestsAtS0": 0
+  },
+  "pageErrors": [],
+  "unexpectedConsoleErrors": [],
+  "allPass": true
+}

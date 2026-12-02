@@ -420,7 +420,7 @@ function createStageDom(containerEl, sku, posterUrl, posterAlt) {
 
   root.appendChild(stage);
   root.appendChild(a11yPanel);
-  containerEl.innerHTML = '';
+  containerEl.replaceChildren();
   containerEl.appendChild(root);
 
   return {
@@ -521,7 +521,7 @@ function renderFrameOnce(inst) {
 
 function renderHotspotA11yList(inst) {
   if (!inst.dom || !inst.dom.a11yList) return;
-  inst.dom.a11yList.innerHTML = '';
+  inst.dom.a11yList.replaceChildren();
   if (!inst.hotspots.length) {
     inst.dom.a11yPanel.hidden = true;
     return;

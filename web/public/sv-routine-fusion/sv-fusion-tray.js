@@ -1,10 +1,12 @@
 /**
- * SpaceVanta Fusion Tray Controller (F-01 · sv_routine_fusion_v01 · L5@v01)
- * - Hosts unique B-gen L3r2-B (Cold 2D default / Hot 1/4 when promoted & ?sv_3d!=off)
- * - Dual-mode remove: Desktop drag to [data-sv-dropzone="dont-want-it"] + Mobile/Keyboard [Swap]/[Remove]
- * - Zero-CLS boundary_nudge when filledCount < 4
- * - Read-only G-0 focus_bay readout (llmCallsCount === 0)
- * - Mobile 1A sticky 6-Bay Mini Strip + Inspect 3D Box sheet
+ * SpaceVanta Fusion Tray Controller (F-01 · sv_routine_fusion_v01 · L5@v02 + PATCH-v02.1)
+ * - Hosts unique Series B Child_Tray_B (Cold T1-A default / Hot LOD0|LOD1 when promoted & ?sv_3d!=off)
+ * - Dual-Track 3D slot mounting: Hero 3D (30 SKUs) + Auto Minimal M-Proto (5 parametric base GLBs + MAT_AUTO_LABEL)
+ * - Tap-to-Snap 280ms focus targeting + mobile horizontal bay swipe quick-swap + 4deg camera breath (CLS=0)
+ * - Cross-page 240ms 12->72deg welcome opening focusing Bay 6 (T3-A / T3-B)
+ * - P2 + SFX-3 <=480ms 3-stage tray seal ceremony (0ms under reduced-motion / ?sv_motion=off)
+ * - Dietary conflict 3D bay highlight + Pool 5 48h laser badge + G-0 read-only lab readout (llmCallsCount === 0)
+ * - ZERO innerHTML, ZERO bare hex, ZERO hardcoded prices
  */
 (function (global) {
   'use strict';
@@ -19,10 +21,13 @@
     var previewEl = rootEl.querySelector('[data-sv-bundle-preview]');
     var canvasEl = rootEl.querySelector('[data-sv-bundle-canvas]');
     var hotBadge = rootEl.querySelector('[data-sv-hot-badge]');
+    var bay6Cue = rootEl.querySelector('[data-sv-bay6-cue]');
+    var laserCue = rootEl.querySelector('[data-sv-laser-cue]');
     var lidBtn = rootEl.querySelector('[data-sv-lid-toggle]');
     var dropzone = rootEl.querySelector('[data-sv-dropzone="dont-want-it"]');
     var nudgeEl = rootEl.querySelector('[data-sv-boundary-nudge]');
     var focusText = rootEl.querySelector('[data-sv-focus-bay-text]');
+    var focusWaBtn = rootEl.querySelector('[data-sv-focus-wa-btn]');
     var inspectBtn = rootEl.querySelector('[data-sv-inspect-3d]');
     var bayEls = Array.prototype.slice.call(rootEl.querySelectorAll('[data-sv-bay-index]'));
     var miniBays = Array.prototype.slice.call(rootEl.querySelectorAll('[data-sv-bay-trigger]'));
@@ -33,6 +38,9 @@
     var hotMountTimer = null;
     var hotMounted = false;
     var hotHandle = null;
+    var pendingWelcome = false;
+    var pendingConflicts = [];
+    var bay6Hovered = false;
     var MOUNT_TIMEOUT_MS = 3000;
 
     function getBundleHub() {
@@ -44,7 +52,25 @@
       var out = [];
       for (var i = 0; i < 6; i++) {
         var it = Draft.getItem(list[i]);
-        out.push(it ? { id: it.id, sku: it.id, title: it.title, image: it.image || '', url: it.url || '', options: it.options || [] } : null);
+        if (!it) {
+          out.push(null);
+        } else {
+          out.push({
+            id: it.id,
+            skuId: it.skuId || it.id,
+            sku: it.skuId || it.id,
+            title: it.title,
+            renderTier: it.renderTier || 'auto_mproto',
+            formFactor: it.formFactor || 'craft_box',
+            glbKey: it.glbKey || null,
+            glbUrl: it.glbUrl || null,
+            baseGlbUrl: it.baseGlbUrl || null,
+            textureThumbUrl: it.textureThumbUrl || it.image || '',
+            image: it.textureThumbUrl || it.image || '',
+            url: it.url || '',
+            options: it.options || []
+          });
+        }
       }
       return out;
     }
@@ -55,15 +81,23 @@
         try { hotHandle.dispose(); } catch (e) {}
         hotHandle = null;
       }
+      var warmIdx = (typeof Draft.isWarmSeason === 'function' && Draft.isWarmSeason()) ? 5 : 1;
       var hub = getBundleHub();
       if (hub && typeof hub.mountCold === 'function') {
-        hub.mountCold(previewEl, 1, 'SpaceVanta Series B 6-Bay Curated Tray (T1-A Cold 2D)');
+        hub.mountCold(previewEl, warmIdx, 'SpaceVanta Series B 6-Bay Curated Tray (T1-A Cold 2D)');
         return;
       }
       var dnaDs = (document.querySelector('[data-sv-dna]') || {}).dataset || {};
-      if (dnaDs.bundleColdPoster) {
+      var poster = warmIdx === 5 ? (dnaDs.bundleColdPosterWarm || dnaDs.bundleColdPoster) : dnaDs.bundleColdPoster;
+      if (poster) {
         previewEl.setAttribute('data-sv-model-state', 'cold');
-        previewEl.innerHTML = '<img data-sv-cold-img="true" decoding="async" loading="lazy" alt="SpaceVanta Series B 6-Bay Curated Tray" src="' + dnaDs.bundleColdPoster + '" />';
+        var img = document.createElement('img');
+        img.setAttribute('data-sv-cold-img', 'true');
+        img.decoding = 'async';
+        img.loading = 'lazy';
+        img.alt = 'SpaceVanta Series B 6-Bay Curated Tray';
+        img.src = poster;
+        previewEl.replaceChildren(img);
       }
     }
 
@@ -90,6 +124,18 @@
       setState('stage_3d_static_locked');
     }
 
+    function syncConflictsToStage(draft) {
+      var conflicts = (typeof Draft.getDietaryConflicts === 'function') ? Draft.getDietaryConflicts(draft) : [];
+      var indices = conflicts.map(function (c) { return c.bayIndex; });
+      pendingConflicts = indices;
+      bayEls.forEach(function (el, idx) {
+        el.setAttribute('data-sv-conflict', indices.indexOf(idx) >= 0 ? 'true' : 'false');
+      });
+      if (hotHandle && typeof hotHandle.setConflictBays === 'function') {
+        try { hotHandle.setConflictBays(indices); } catch (e) {}
+      }
+    }
+
     function mountL3r2bHost() {
       var host = previewEl || canvasEl;
       if (!host) { degradeToStaticLocked(); return; }
@@ -105,16 +151,19 @@
         if (!hotMounted) degradeToStaticLocked();
       }, MOUNT_TIMEOUT_MS);
 
-      var viewMode = rootEl.getAttribute('data-sv-view') === 'top_ortho' ? 'bundle_standalone' : 'scene_hybrid';
-      var lod = viewMode === 'bundle_standalone' ? 'lod0' : 'lod1';
-      var lidIsOpen = rootEl.getAttribute('data-sv-lid') === 'open';
+      var isStandalone = Boolean(rootEl.closest('[data-sv-module="sv_bundle_workspace_v01"]')) || rootEl.getAttribute('data-sv-view') === 'top_ortho';
+      var viewMode = isStandalone ? 'bundle_standalone' : 'scene_hybrid';
+      var lod = isStandalone ? 'lod0' : 'lod1';
+      var lidIsOpen = rootEl.getAttribute('data-sv-lid') !== 'closed';
       var slotItems = mapDraftSlotItems(Draft.getDraft());
+      var dnaDs = (document.querySelector('[data-sv-dna]') || {}).dataset || {};
 
       try {
         Promise.resolve(hub.mountHot(host, {
           lod: lod,
           viewMode: viewMode,
           initialLidOpen: lidIsOpen,
+          fxProfileUrl: dnaDs.fxBundleProfile || '',
           slotItems: slotItems,
           onLidToggle: function (deg) {
             var opened = deg > 0;
@@ -126,8 +175,7 @@
           },
           onBaySelect: function (bayIdx) {
             if (typeof bayIdx === 'number' && bayIdx >= 0 && bayIdx < 6) {
-              focusedIndex = bayIdx;
-              render(Draft.getDraft());
+              setFocusedBay(bayIdx, true);
             }
           },
           onBayRemove: function (bayIdx) {
@@ -139,6 +187,11 @@
             if (typeof Draft.swapBays === 'function') {
               focusedIndex = toIdx;
               Draft.swapBays(fromIdx, toIdx);
+            }
+          },
+          onBaySwipeSwap: function (bayIdx, dir) {
+            if (typeof bayIdx === 'number' && bayIdx >= 0 && bayIdx < 6) {
+              swapBay(bayIdx, dir || 1);
             }
           },
           onSlotDrop: function (bayIdx, rawJson) {
@@ -162,9 +215,18 @@
           hotMounted = true;
           hotHandle = res;
           if (typeof res.preloadTextures === 'function' && Array.isArray(Draft.CATALOG)) {
-            res.preloadTextures(Draft.CATALOG.map(function (c) { return c && c.image; }).filter(Boolean));
+            res.preloadTextures(Draft.CATALOG.map(function (c) { return c && (c.textureThumbUrl || c.image); }).filter(Boolean));
           }
-          if (hotBadge) hotBadge.textContent = 'Hot 3D · Child_Tray_B';
+          if (pendingConflicts.length && typeof res.setConflictBays === 'function') {
+            try { res.setConflictBays(pendingConflicts); } catch (e) {}
+          }
+          if (pendingWelcome && typeof res.playWelcomeOpen === 'function') {
+            pendingWelcome = false;
+            focusedIndex = 5;
+            try { res.playWelcomeOpen(5); } catch (e) {}
+            render(Draft.getDraft());
+          }
+          if (hotBadge) hotBadge.textContent = 'Hot 3D · Child_Tray_B (' + (res.shadowProfile || 'T2-A') + ')';
           setState('fusion_hot_active');
         }).catch(function () {
           degradeToStaticLocked();
@@ -193,11 +255,27 @@
         setState('fusion_cold_peek');
         return;
       }
+      if (hotActive && hotMounted) return;
       hotActive = true;
       if (stageEl) stageEl.setAttribute('data-sv-role', 'HOT');
       if (hotBadge) hotBadge.textContent = 'Hot 3D · Child_Tray_B';
       setState('fusion_hot_active');
       mountL3r2bHost();
+    }
+
+    function setFocusedBay(idx, fromStage) {
+      if (idx < 0 || idx >= 6) return;
+      focusedIndex = idx;
+      if (!fromStage && hotHandle && typeof hotHandle.highlightSlot === 'function') {
+        try { hotHandle.highlightSlot(idx); } catch (e) {}
+      }
+      render(Draft.getDraft());
+      try {
+        rootEl.dispatchEvent(new CustomEvent('sv:bay-focus', {
+          bubbles: true,
+          detail: { bayIndex: idx }
+        }));
+      } catch (e) {}
     }
 
     function updateFocusBar(draft, idx) {
@@ -206,23 +284,44 @@
       var item = Draft.getItem(id);
       focusText.textContent = '';
       if (!item) {
-        focusText.textContent = 'Bay 0' + (idx + 1) + ' is open — drag any product card into this bay or tap + Bay.';
+        focusText.textContent = 'Bay 0' + (idx + 1) + ' is open — tap any Specimen Card below to snap into this bay.';
+        if (focusWaBtn) focusWaBtn.hidden = true;
         return;
       }
+      var tierLabel = item.renderTier === 'hero_3d' ? 'Hero 3D' : ('Auto M-Proto · ' + (item.formFactor || 'craft_box'));
       focusText.appendChild(document.createTextNode('Bay 0' + (idx + 1) + ' · '));
       if (item.url) {
         var link = document.createElement('a');
         link.href = item.url;
+        link.className = 'sv-rf-focus-bar__link';
         link.textContent = item.title;
-        link.style.color = 'inherit';
-        link.style.fontWeight = '600';
-        link.style.textDecoration = 'underline';
         focusText.appendChild(link);
       } else {
         focusText.appendChild(document.createTextNode(item.title));
       }
-      var extra = ' · ' + (item.maker || 'SpaceVanta') + (item.url ? ' · Open Product ↗' : (' · Lab: ' + item.lab));
+      var labCode = item.labReportRef || item.lab || 'CNAS-VERIFIED';
+      var extra = ' · ' + (item.maker || 'SpaceVanta') + ' · Lab: ' + labCode + ' · ' + tierLabel;
       focusText.appendChild(document.createTextNode(extra));
+      if (focusWaBtn) {
+        focusWaBtn.hidden = false;
+        focusWaBtn.setAttribute('data-sv-open-what-arrives', item.id);
+      }
+    }
+
+    function renderBay6AndLaser(draft) {
+      if (bay6Cue && typeof Draft.getBay6PrivilegeState === 'function') {
+        var b6 = Draft.getBay6PrivilegeState(draft);
+        if (b6.mode === 'T3-A' && bay6Hovered) {
+          bay6Cue.textContent = 'T3-B · Fill Bay 6 for 10% Routine Saving';
+          bay6Cue.setAttribute('data-sv-bay6-mode', 'T3-B');
+        } else {
+          bay6Cue.textContent = b6.badgeText;
+          bay6Cue.setAttribute('data-sv-bay6-mode', b6.mode);
+        }
+      }
+      if (laserCue) {
+        laserCue.hidden = !Draft.hasPool5InDraft(draft);
+      }
     }
 
     function render(draft) {
@@ -234,7 +333,15 @@
         el.setAttribute('data-sv-filled', item ? 'true' : 'false');
         el.setAttribute('data-sv-focused', idx === focusedIndex ? 'true' : 'false');
         el.setAttribute('draggable', item ? 'true' : 'false');
-        if (nameEl) nameEl.textContent = item ? item.title : 'Open Bay';
+        if (item && (item.pool === 'pool_5' || item.laser48h)) {
+          el.setAttribute('data-sv-laser-48h', 'true');
+        } else {
+          el.removeAttribute('data-sv-laser-48h');
+        }
+        if (nameEl) {
+          if (item) nameEl.textContent = item.title;
+          else nameEl.textContent = idx === 5 && count >= 4 ? 'Privilege Bonus / 10% Slot' : 'Open Bay';
+        }
       });
 
       miniBays.forEach(function (btn, idx) {
@@ -255,6 +362,8 @@
         syncHotMode(false);
       }
 
+      renderBay6AndLaser(draft);
+      syncConflictsToStage(draft);
       updateFocusBar(draft, focusedIndex);
     }
 
@@ -266,24 +375,70 @@
       }
     }
 
-    function swapBay(idx) {
+    function swapBay(idx, dir) {
       focusedIndex = idx;
       setState('fusion_bay_swapping');
       var draft = Draft.getDraft();
       var current = Draft.getItem(draft.bays[idx]);
       var visiblePools = Draft.getVisiblePools().map(function (p) { return p.id; });
       var poolId = current && visiblePools.indexOf(current.pool) >= 0 ? current.pool : visiblePools[0];
-      var candidates = Draft.CATALOG.filter(function (c) {
-        return c.pool === poolId && c.id !== (current && current.id);
+      var candidates = (typeof Draft.getCatalogItems === 'function'
+        ? Draft.getCatalogItems({ pool: poolId, dietary: draft.dietary })
+        : Draft.CATALOG.filter(function (c) { return c.pool === poolId; })
+      ).filter(function (c) {
+        return !current || c.id !== current.id;
       });
       if (candidates.length) {
-        var pick = candidates[idx % candidates.length];
+        var step = (dir && dir < 0) ? (candidates.length - 1) : (idx % candidates.length);
+        var pick = candidates[step % candidates.length];
         Draft.setBay(idx, pick.id);
       }
       render(Draft.getDraft());
     }
 
+    function playWelcomeOpen() {
+      focusedIndex = 5;
+      if (hotHandle && typeof hotHandle.playWelcomeOpen === 'function') {
+        try { hotHandle.playWelcomeOpen(5); } catch (e) {}
+      } else {
+        pendingWelcome = true;
+      }
+      render(Draft.getDraft());
+    }
+
+    var lastSealPromise = null;
+
+    function playSealCeremony() {
+      rootEl.setAttribute('data-sv-seal-state', 'sealing');
+      if (hotHandle && typeof hotHandle.playSealCeremony === 'function') {
+        lastSealPromise = Promise.resolve(hotHandle.playSealCeremony()).then(function (res) {
+          rootEl.setAttribute('data-sv-seal-state', 'sealed');
+          rootEl.setAttribute('data-sv-lid', 'closed');
+          if (lidBtn) {
+            lidBtn.setAttribute('aria-pressed', 'false');
+            lidBtn.textContent = 'Open Lid 72°';
+          }
+          return res;
+        });
+        return lastSealPromise;
+      }
+      rootEl.setAttribute('data-sv-seal-state', 'sealed');
+      rootEl.setAttribute('data-sv-lid', 'closed');
+      lastSealPromise = Promise.resolve({ ok: true, durationMs: 0, mode: 'cold_cut', maxOvershootDeg: 0 });
+      return lastSealPromise;
+    }
+
     bayEls.forEach(function (el, idx) {
+      if (idx === 5) {
+        el.addEventListener('mouseenter', function () {
+          bay6Hovered = true;
+          renderBay6AndLaser(Draft.getDraft());
+        });
+        el.addEventListener('mouseleave', function () {
+          bay6Hovered = false;
+          renderBay6AndLaser(Draft.getDraft());
+        });
+      }
       el.addEventListener('click', function (ev) {
         var target = ev.target;
         if (target && target.closest('[data-sv-bay-remove]')) {
@@ -291,19 +446,17 @@
           return;
         }
         if (target && target.closest('[data-sv-bay-swap]')) {
-          swapBay(idx);
+          swapBay(idx, 1);
           return;
         }
-        focusedIndex = idx;
-        render(Draft.getDraft());
+        setFocusedBay(idx, false);
       });
 
       el.addEventListener('keydown', function (ev) {
         if (ev.key === 'Enter' || ev.key === ' ') {
           if (ev.target === el) {
             ev.preventDefault();
-            focusedIndex = idx;
-            render(Draft.getDraft());
+            setFocusedBay(idx, false);
           }
         }
       });
@@ -324,8 +477,7 @@
 
     miniBays.forEach(function (btn, idx) {
       btn.addEventListener('click', function () {
-        focusedIndex = idx;
-        render(Draft.getDraft());
+        setFocusedBay(idx, false);
       });
     });
 
@@ -372,6 +524,19 @@
     }
 
     rootEl._svSyncHotMode = syncHotMode;
+    rootEl._svGetFocusedBay = function () { return focusedIndex; };
+    rootEl._svSetFocusedBay = function (idx) { setFocusedBay(idx, false); };
+    rootEl._svPlayWelcomeOpen = playWelcomeOpen;
+    rootEl._svPlaySealCeremony = playSealCeremony;
+    rootEl._svGetLastSealPromise = function () { return lastSealPromise; };
+    rootEl._svSetConflictBays = function (indices) {
+      pendingConflicts = Array.isArray(indices) ? indices.slice() : [];
+      if (hotHandle && typeof hotHandle.setConflictBays === 'function') {
+        try { hotHandle.setConflictBays(pendingConflicts); } catch (e) {}
+      }
+    };
+    rootEl._svGetHotHandle = function () { return hotHandle; };
+
     Draft.subscribe(function (draft, reason) {
       if (reason === 'hashchange' || reason === 'env-refresh') {
         if (is3dOff()) syncHotMode(false);

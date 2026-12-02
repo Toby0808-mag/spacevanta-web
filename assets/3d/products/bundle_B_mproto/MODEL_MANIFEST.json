@@ -1,10 +1,10 @@
 {
-  "_说明": "序列 B L5@v01 24 款 1:1 轻量 M-Proto（LOD2 <= 12k tris，bbox.min.y === 0.0000m，自动适配 80x86x28.5mm 净空槽）；补齐 protocol / models_base / in_repo:true 与正式 R2 键（禁 r2.dev / 禁 _trial/）",
+  "_说明": "序列 B L5@v02 + PATCH-v02.1 30 款 Hero 3D 轻量 M-Proto（既有 24 款含精修 P2-04R + 新增 P1-05R/P2-08R/P3-09R/P4-01/P5-02R/P5-03R；LOD2 <= 12k tris，bbox.min.y === 0.0000m，配合 5 套 Auto 基底实现无限动态池）",
   "protocol": "docs/protocols/12_模型资产与全局驱动层协议_v1.0.md §1",
   "models_base": "https://assets.spacevanta.com/",
   "series": "B",
-  "l5": "L5@v01",
-  "count": 24,
+  "l5": "L5@v02",
+  "count": 30,
   "models": [
     {
       "file": "SV_MPROTO_P1_01_lod2.glb",
@@ -28,7 +28,8 @@
       "engraveEligible": false,
       "labReportRef": "CNAS-2026-P101",
       "in_repo": true,
-      "status": "IN_MAIN_REGISTERED"
+      "status": "IN_MAIN_REGISTERED",
+      "renderTier": "hero_3d"
     },
     {
       "file": "SV_MPROTO_P1_02_lod2.glb",
@@ -51,6 +52,35 @@
       ],
       "engraveEligible": false,
       "labReportRef": "CNAS-2026-P102",
+      "in_repo": true,
+      "status": "IN_MAIN_REGISTERED",
+      "renderTier": "hero_3d"
+    },
+    {
+      "file": "SV_MPROTO_P1_05R_lod2.glb",
+      "id": "SV_MPROTO_P1_05R_lod2",
+      "skuId": "P1-05R",
+      "pool": "Pool 1",
+      "title": "Pure Grain Black Sesame & Hojicha Caffeine-Free Latte Sticks",
+      "renderTier": "hero_3d",
+      "formFactor": "stick_box",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "sv-model/product/p1-05r/SV_MPROTO_P1_05R_lod2.glb",
+      "compat_key": "sv-model/assets/bundle/B/mproto/SV_MPROTO_P1_05R_lod2.glb",
+      "coldPosterKey": "sv-model/product/p1-05r/SV_MPROTO_P1_05R_cold_p2.webp",
+      "sha256": "0ec229b438b35d02d7c5b867bfd0d5854401db77735b5fc80edfda0c1d360d72",
+      "bytes": 5052,
+      "triangles": 44,
+      "materials": 3,
+      "dietTags": [
+        "Nut-Free",
+        "Caffeine-Free",
+        "0g Added Sugar",
+        "100% Vegan"
+      ],
+      "engraveEligible": false,
+      "labReportRef": "CNAS-2026-P105R",
       "in_repo": true,
       "status": "IN_MAIN_REGISTERED"
     },
@@ -76,7 +106,8 @@
       "engraveEligible": false,
       "labReportRef": "CNAS-2026-P106",
       "in_repo": true,
-      "status": "IN_MAIN_REGISTERED"
+      "status": "IN_MAIN_REGISTERED",
+      "renderTier": "hero_3d"
     },
     {
       "file": "SV_MPROTO_P1_08_lod2.glb",
@@ -100,7 +131,8 @@
       "engraveEligible": false,
       "labReportRef": "CNAS-2026-P108",
       "in_repo": true,
-      "status": "IN_MAIN_REGISTERED"
+      "status": "IN_MAIN_REGISTERED",
+      "renderTier": "hero_3d"
     },
     {
       "file": "SV_MPROTO_P2_01_lod2.glb",
@@ -125,7 +157,8 @@
       "engraveEligible": false,
       "labReportRef": "CNAS-2026-P201",
       "in_repo": true,
-      "status": "IN_MAIN_REGISTERED"
+      "status": "IN_MAIN_REGISTERED",
+      "renderTier": "hero_3d"
     },
     {
       "file": "SV_MPROTO_P2_02_lod2.glb",
@@ -150,7 +183,8 @@
       "engraveEligible": false,
       "labReportRef": "CNAS-2026-P202",
       "in_repo": true,
-      "status": "IN_MAIN_REGISTERED"
+      "status": "IN_MAIN_REGISTERED",
+      "renderTier": "hero_3d"
     },
     {
       "file": "SV_MPROTO_P2_04R_lod2.glb",
@@ -158,12 +192,15 @@
       "skuId": "P2-04R",
       "pool": "Pool 2",
       "title": "Vegan Mushroom & Kombu Savory Oat Bowl Set",
+      "renderTier": "hero_3d",
+      "formFactor": "craft_box",
       "r_tier": "r1",
       "store": "R2",
       "key": "sv-model/product/p2-04r/SV_MPROTO_P2_04R_lod2.glb",
       "compat_key": "sv-model/assets/bundle/B/mproto/SV_MPROTO_P2_04R_lod2.glb",
-      "sha256": "511ca4db347f422d0134eb9eb7528ede5c290645f157dcc3f7281f38c56db9eb",
-      "bytes": 5224,
+      "coldPosterKey": "sv-model/product/p2-04r/SV_MPROTO_P2_04R_cold_p2.webp",
+      "sha256": "2c64a4c17098d2ba671af8c699ac5e76cb0a6951d33d92b530e6536730545e1e",
+      "bytes": 5052,
       "triangles": 44,
       "materials": 3,
       "dietTags": [
@@ -174,6 +211,33 @@
       ],
       "engraveEligible": false,
       "labReportRef": "CNAS-2026-P204R",
+      "in_repo": true,
+      "status": "IN_MAIN_REGISTERED"
+    },
+    {
+      "file": "SV_MPROTO_P2_08R_lod2.glb",
+      "id": "SV_MPROTO_P2_08R_lod2",
+      "skuId": "P2-08R",
+      "pool": "Pool 2",
+      "title": "Organic Low-GI Coconut Sugar Light Pouch (200g)",
+      "renderTier": "hero_3d",
+      "formFactor": "pouch",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "sv-model/product/p2-08r/SV_MPROTO_P2_08R_lod2.glb",
+      "compat_key": "sv-model/assets/bundle/B/mproto/SV_MPROTO_P2_08R_lod2.glb",
+      "coldPosterKey": "sv-model/product/p2-08r/SV_MPROTO_P2_08R_cold_p2.webp",
+      "sha256": "615a601552ca2fef10c0251c85b6eb4bbde7ea725a6c68049e3c84bc8de76ab8",
+      "bytes": 5048,
+      "triangles": 44,
+      "materials": 3,
+      "dietTags": [
+        "Nut-Free",
+        "Caffeine-Free",
+        "100% Vegan"
+      ],
+      "engraveEligible": false,
+      "labReportRef": "CNAS-2026-P208R",
       "in_repo": true,
       "status": "IN_MAIN_REGISTERED"
     },
@@ -200,7 +264,8 @@
       "engraveEligible": false,
       "labReportRef": "CNAS-2026-P209",
       "in_repo": true,
-      "status": "IN_MAIN_REGISTERED"
+      "status": "IN_MAIN_REGISTERED",
+      "renderTier": "hero_3d"
     },
     {
       "file": "SV_MPROTO_P3_01_lod2.glb",
@@ -223,7 +288,8 @@
       "engraveEligible": false,
       "labReportRef": "CNAS-2026-P301",
       "in_repo": true,
-      "status": "IN_MAIN_REGISTERED"
+      "status": "IN_MAIN_REGISTERED",
+      "renderTier": "hero_3d"
     },
     {
       "file": "SV_MPROTO_P3_02_lod2.glb",
@@ -248,7 +314,8 @@
       "engraveEligible": false,
       "labReportRef": "CNAS-2026-P302",
       "in_repo": true,
-      "status": "IN_MAIN_REGISTERED"
+      "status": "IN_MAIN_REGISTERED",
+      "renderTier": "hero_3d"
     },
     {
       "file": "SV_MPROTO_P3_03_lod2.glb",
@@ -272,7 +339,8 @@
       "engraveEligible": false,
       "labReportRef": "CNAS-2026-P303",
       "in_repo": true,
-      "status": "IN_MAIN_REGISTERED"
+      "status": "IN_MAIN_REGISTERED",
+      "renderTier": "hero_3d"
     },
     {
       "file": "SV_MPROTO_P3_05_lod2.glb",
@@ -297,7 +365,8 @@
       "engraveEligible": false,
       "labReportRef": "CNAS-2026-P305",
       "in_repo": true,
-      "status": "IN_MAIN_REGISTERED"
+      "status": "IN_MAIN_REGISTERED",
+      "renderTier": "hero_3d"
     },
     {
       "file": "SV_MPROTO_P3_06_lod2.glb",
@@ -321,7 +390,8 @@
       "engraveEligible": false,
       "labReportRef": "CNAS-2026-P306",
       "in_repo": true,
-      "status": "IN_MAIN_REGISTERED"
+      "status": "IN_MAIN_REGISTERED",
+      "renderTier": "hero_3d"
     },
     {
       "file": "SV_MPROTO_P3_08_lod2.glb",
@@ -345,6 +415,63 @@
       ],
       "engraveEligible": false,
       "labReportRef": "CNAS-2026-P308",
+      "in_repo": true,
+      "status": "IN_MAIN_REGISTERED",
+      "renderTier": "hero_3d"
+    },
+    {
+      "file": "SV_MPROTO_P3_09R_lod2.glb",
+      "id": "SV_MPROTO_P3_09R_lod2",
+      "skuId": "P3-09R",
+      "pool": "Pool 3",
+      "title": "Chia & Sea-Salt Quinoa Vegan Crisp Crackers",
+      "renderTier": "hero_3d",
+      "formFactor": "flat_case",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "sv-model/product/p3-09r/SV_MPROTO_P3_09R_lod2.glb",
+      "compat_key": "sv-model/assets/bundle/B/mproto/SV_MPROTO_P3_09R_lod2.glb",
+      "coldPosterKey": "sv-model/product/p3-09r/SV_MPROTO_P3_09R_cold_p2.webp",
+      "sha256": "6da2bfaeb1a69726cc548027035beae484345c7df34ff3a00dc81f00016bbc3d",
+      "bytes": 5056,
+      "triangles": 44,
+      "materials": 3,
+      "dietTags": [
+        "Nut-Free",
+        "Caffeine-Free",
+        "0g Added Sugar",
+        "100% Vegan"
+      ],
+      "engraveEligible": false,
+      "labReportRef": "CNAS-2026-P309R",
+      "in_repo": true,
+      "status": "IN_MAIN_REGISTERED"
+    },
+    {
+      "file": "SV_MPROTO_P4_01_lod2.glb",
+      "id": "SV_MPROTO_P4_01_lod2",
+      "skuId": "P4-01",
+      "pool": "Pool 4",
+      "title": "Artisan Oil-Painting Insulated Travel Tumbler (Hero Lead)",
+      "renderTier": "hero_3d",
+      "formFactor": "cup",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "sv-model/product/p4-01/SV_MPROTO_P4_01_lod2.glb",
+      "compat_key": "sv-model/assets/bundle/B/mproto/SV_MPROTO_P4_01_lod2.glb",
+      "coldPosterKey": "sv-model/product/p4-01/SV_MPROTO_P4_01_cold_p2.webp",
+      "sha256": "1cbf1de2bd989ded84dc29dfe267a7c2f6bb8dae53516bea0f34307b9fe8c38b",
+      "bytes": 15368,
+      "triangles": 192,
+      "materials": 3,
+      "dietTags": [
+        "Nut-Free",
+        "Caffeine-Free",
+        "0g Added Sugar",
+        "100% Vegan"
+      ],
+      "engraveEligible": false,
+      "labReportRef": "FDA-21CFR-P401",
       "in_repo": true,
       "status": "IN_MAIN_REGISTERED"
     },
@@ -371,7 +498,8 @@
       "engraveEligible": false,
       "labReportRef": "ISO17025-2026-P402",
       "in_repo": true,
-      "status": "IN_MAIN_REGISTERED"
+      "status": "IN_MAIN_REGISTERED",
+      "renderTier": "hero_3d"
     },
     {
       "file": "SV_MPROTO_P4_04_lod2.glb",
@@ -396,7 +524,8 @@
       "engraveEligible": false,
       "labReportRef": "ISO17025-2026-P404",
       "in_repo": true,
-      "status": "IN_MAIN_REGISTERED"
+      "status": "IN_MAIN_REGISTERED",
+      "renderTier": "hero_3d"
     },
     {
       "file": "SV_MPROTO_P4_05_lod2.glb",
@@ -421,7 +550,8 @@
       "engraveEligible": false,
       "labReportRef": "ISO17025-2026-P405",
       "in_repo": true,
-      "status": "IN_MAIN_REGISTERED"
+      "status": "IN_MAIN_REGISTERED",
+      "renderTier": "hero_3d"
     },
     {
       "file": "SV_MPROTO_P4_06_lod2.glb",
@@ -446,7 +576,8 @@
       "engraveEligible": false,
       "labReportRef": "ISO17025-2026-P406",
       "in_repo": true,
-      "status": "IN_MAIN_REGISTERED"
+      "status": "IN_MAIN_REGISTERED",
+      "renderTier": "hero_3d"
     },
     {
       "file": "SV_MPROTO_P4_07_lod2.glb",
@@ -471,7 +602,8 @@
       "engraveEligible": false,
       "labReportRef": "ISO17025-2026-P407",
       "in_repo": true,
-      "status": "IN_MAIN_REGISTERED"
+      "status": "IN_MAIN_REGISTERED",
+      "renderTier": "hero_3d"
     },
     {
       "file": "SV_MPROTO_P4_08_lod2.glb",
@@ -496,7 +628,8 @@
       "engraveEligible": false,
       "labReportRef": "ISO17025-2026-P408",
       "in_repo": true,
-      "status": "IN_MAIN_REGISTERED"
+      "status": "IN_MAIN_REGISTERED",
+      "renderTier": "hero_3d"
     },
     {
       "file": "SV_MPROTO_P5_01_lod2.glb",
@@ -520,6 +653,62 @@
       ],
       "engraveEligible": true,
       "labReportRef": "ISO17025-2026-P501",
+      "in_repo": true,
+      "status": "IN_MAIN_REGISTERED",
+      "renderTier": "hero_3d"
+    },
+    {
+      "file": "SV_MPROTO_P5_02R_lod2.glb",
+      "id": "SV_MPROTO_P5_02R_lod2",
+      "skuId": "P5-02R",
+      "pool": "Pool 5",
+      "title": "48h Laser-Engraved Pure Cocoa-Butter Dairy-Free Dark Choco Wood Box",
+      "renderTier": "hero_3d",
+      "formFactor": "flat_case",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "sv-model/product/p5-02r/SV_MPROTO_P5_02R_lod2.glb",
+      "compat_key": "sv-model/assets/bundle/B/mproto/SV_MPROTO_P5_02R_lod2.glb",
+      "coldPosterKey": "sv-model/product/p5-02r/SV_MPROTO_P5_02R_cold_p2.webp",
+      "sha256": "7d7a29665add3b4fbd9dbf48c79b734b3311794238109b5b059ded176853f762",
+      "bytes": 5056,
+      "triangles": 44,
+      "materials": 3,
+      "dietTags": [
+        "Nut-Free",
+        "0g Added Sugar",
+        "100% Vegan"
+      ],
+      "engraveEligible": true,
+      "labReportRef": "CNAS-2026-P502R",
+      "in_repo": true,
+      "status": "IN_MAIN_REGISTERED"
+    },
+    {
+      "file": "SV_MPROTO_P5_03R_lod2.glb",
+      "id": "SV_MPROTO_P5_03R_lod2",
+      "skuId": "P5-03R",
+      "pool": "Pool 5",
+      "title": "USB-C Plug-In Warm White-Noise Sleep Lamp (Zero Lithium, 48h Laser)",
+      "renderTier": "hero_3d",
+      "formFactor": "tin_jar",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "sv-model/product/p5-03r/SV_MPROTO_P5_03R_lod2.glb",
+      "compat_key": "sv-model/assets/bundle/B/mproto/SV_MPROTO_P5_03R_lod2.glb",
+      "coldPosterKey": "sv-model/product/p5-03r/SV_MPROTO_P5_03R_cold_p2.webp",
+      "sha256": "9d0ad2e28f3989e79fcc705dec95c9994c658f97e42e47aafcfd99e2c8694a61",
+      "bytes": 11788,
+      "triangles": 140,
+      "materials": 3,
+      "dietTags": [
+        "Nut-Free",
+        "Caffeine-Free",
+        "0g Added Sugar",
+        "100% Vegan"
+      ],
+      "engraveEligible": true,
+      "labReportRef": "FCC-UKCA-P503R",
       "in_repo": true,
       "status": "IN_MAIN_REGISTERED"
     },
@@ -546,7 +735,8 @@
       "engraveEligible": true,
       "labReportRef": "ISO17025-2026-P504",
       "in_repo": true,
-      "status": "IN_MAIN_REGISTERED"
+      "status": "IN_MAIN_REGISTERED",
+      "renderTier": "hero_3d"
     },
     {
       "file": "SV_MPROTO_P5_05_lod2.glb",
@@ -571,7 +761,8 @@
       "engraveEligible": true,
       "labReportRef": "ISO17025-2026-P505",
       "in_repo": true,
-      "status": "IN_MAIN_REGISTERED"
+      "status": "IN_MAIN_REGISTERED",
+      "renderTier": "hero_3d"
     },
     {
       "file": "SV_MPROTO_P5_08_lod2.glb",
@@ -596,8 +787,10 @@
       "engraveEligible": true,
       "labReportRef": "ISO17025-2026-P508",
       "in_repo": true,
-      "status": "IN_MAIN_REGISTERED"
+      "status": "IN_MAIN_REGISTERED",
+      "renderTier": "hero_3d"
     }
   ],
-  "titleSpecRef": "SV-SPEC-04-v2.1"
+  "titleSpecRef": "SV-SPEC-04-v2.1",
+  "patch": "PATCH-v02.1"
 }

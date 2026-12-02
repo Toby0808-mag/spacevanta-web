@@ -202,10 +202,16 @@
       }
     }),
 
-    /* ---- 2. Bundle Series B L5@v01 (732B Mother + Child_Tray_B lod0..2 + T1-A Cold WebP + 24 M-Proto) ---- */
+    /* ---- 2. Bundle Series B L5@v02 + PATCH-v02.1 (732B Mother + Child_Tray_B lod0..2 + 30 Hero 3D + 5 Auto Bases + T1-A Cold WebP) ---- */
     bundle: Object.freeze({
       series: 'B',
-      l5Version: 'L5@v01',
+      l5Version: 'L5@v02',
+      patch: 'PATCH-v02.1',
+      trayLodSha256: Object.freeze({
+        lod0: '502be34c54f68e50587c750d1edacc59a6d98d2f3ee36aa3b41fab07d7770aec',
+        lod1: '926564da1be04c22f6749b03d7259e10d79265cb169a1ffd9fc534de9f1fe6dc',
+        lod2: 'c56d456dd98ebe6ff3a8749a4eecd0363ee121f8b782c618eb6cd963360f0523'
+      }),
       r2AssetsBase: function () { return resolveR2('assets/bundle/B'); },
       r2ProductBase: function (sku) { return resolveR2('product/' + toKebabSku(sku)); },
       manifestUrl: function () { return resolveR2('assets/bundle/B/lod0/MODEL_MANIFEST.json'); },
@@ -213,14 +219,38 @@
       hotUrl: function (lod, viewMode) {
         return resolveR2(bundleLodPath(lod, viewMode));
       },
+      hotUrlCandidates: function (lod, viewMode) {
+        var rel = bundleLodPath(lod, viewMode);
+        var ds = getHostDataset();
+        var list = [];
+        var customBase = String(ds.modelsBase || '').replace(/\/+$/, '');
+        if (customBase && !/r2\.dev/i.test(customBase)) {
+          var sub = rel.replace(/^assets\/bundle\//, '');
+          list.push(customBase + '/' + sub);
+        }
+        var canonical = resolveR2(rel);
+        if (list.indexOf(canonical) === -1) list.push(canonical);
+        var prefixed = getR2Root() + '/sv-model/' + rel;
+        if (list.indexOf(prefixed) === -1) list.push(prefixed);
+        var legacy = getR2Root() + '/m/bundle/' + rel.replace(/^assets\/bundle\//, '');
+        if (list.indexOf(legacy) === -1) list.push(legacy);
+        return list;
+      },
       mprotoUrl: function (skuId) {
         var clean = String(skuId || '').trim();
         var code = clean.toUpperCase().replace(/-/g, '_');
         return resolveR2('product/' + toKebabSku(clean) + '/SV_MPROTO_' + code + '_lod2.glb');
       },
+      autoBaseUrl: function (formFactor) {
+        var ff = String(formFactor || 'craft_box').trim().toLowerCase().replace(/-/g, '_');
+        if (ff === 'cup') ff = 'tin_jar';
+        if (['pouch', 'stick_box', 'tin_jar', 'craft_box', 'flat_case'].indexOf(ff) === -1) ff = 'craft_box';
+        return resolveR2('assets/bundle/B/mproto-base/SV_MPROTO_BASE_' + ff + '.glb');
+      },
       coldUrl: function (index) {
         var idx = Math.max(1, Math.min(BUNDLE_T1A_SCENES.length, parseInt(index, 10) || 1));
         var ds = getHostDataset();
+        if (idx === 5 && ds.bundleColdPosterWarm) return ds.bundleColdPosterWarm;
         if (idx === 1 && ds.bundleColdPoster) return ds.bundleColdPoster;
         return resolveR2('assets/bundle/B/cold/' + BUNDLE_T1A_SCENES[idx - 1]);
       },
@@ -229,21 +259,33 @@
         return loadModuleOnce('bundle', getHostDataset().driverBundle);
       },
       mountCold: function (container, index, altText) {
-        return renderColdImage(container, registry.bundle.coldUrl(index), altText || 'SpaceVanta Series B 6-Bay Curated Tray preview');
+        var seasonIdx = (index == null && SV.catalog && typeof SV.catalog.coldSceneIndexForSeason === 'function')
+          ? SV.catalog.coldSceneIndexForSeason(1)
+          : (index || 1);
+        return renderColdImage(container, registry.bundle.coldUrl(seasonIdx), altText || 'SpaceVanta Series B 6-Bay Curated Tray preview');
       },
       mountHot: function (container, options) {
         if (getFlags().no3d) return Promise.resolve(registry.bundle.mountCold(container, 1));
         var opts = options || {};
         var viewMode = opts.viewMode || 'bundle_standalone';
-        var glbUrl = registry.bundle.hotUrl(opts.lod, viewMode);
+        var lodKey = (opts.lod === 'lod2' || opts.lod === 2) ? 'lod2'
+          : ((opts.lod === 'lod1' || opts.lod === 1 || viewMode === 'scene_hybrid') ? 'lod1' : 'lod0');
+        var candidates = opts.glbUrl ? [opts.glbUrl] : registry.bundle.hotUrlCandidates(lodKey, viewMode);
         var shadowProfile = (global.innerWidth || 1280) >= 768 ? 'T2-A' : 'T2-B';
         return loadGlbStage().then(function (mod) {
           return mod.mountGlbStage(container, Object.assign({
             kind: 'bundle',
             series: 'B',
+            l5Version: 'L5@v02',
             viewMode: viewMode,
+            lod: lodKey,
+            expectedSha256: registry.bundle.trayLodSha256[lodKey],
             shadowProfile: shadowProfile,
-            glbUrl: glbUrl,
+            glbUrl: candidates[0],
+            fallbackUrls: candidates.slice(1),
+            timeoutMs: opts.timeoutMs || 3000,
+            autoBaseUrlResolver: registry.bundle.autoBaseUrl,
+            heroGlbUrlResolver: registry.bundle.mprotoUrl,
             initialRotX: 0.46,
             initialRotY: 0.48,
             ariaLabel: 'SpaceVanta 6-Bay Curated Bundle 3D Tray'
@@ -410,7 +452,7 @@
   });
 
   SV.models = Object.freeze({
-    __version: '1.3.1',
+    __version: '1.4.0',
     r2Root: getR2Root,
     resolveR2: resolveR2,
     flags: getFlags,

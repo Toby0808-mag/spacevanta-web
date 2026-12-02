@@ -1,7 +1,7 @@
 {
   "id": "Child_Tray_B",
   "series": "B",
-  "l5Version": "L5@v01",
+  "l5Version": "L5@v02",
   "owner": "Antigravity",
   "role": "Unique Physical Mother Model (LOD0) & Active Child Downgrade Source (LOD1)",
   "motherRootRef": "Bundle_MOTHER.glb",
@@ -40,24 +40,24 @@
     "lod0": {
       "file": "lod0/Child_Tray_B.glb",
       "r2Key": "sv-model/assets/bundle/B/lod0/Child_Tray_B.glb",
-      "bytes": 106216,
-      "sha256": "d02e0cd49372460c4469d3ebf1b61bf22b89d2492d049c55e7743178784e8b00",
-      "triangles": 1100,
+      "bytes": 146936,
+      "sha256": "502be34c54f68e50587c750d1edacc59a6d98d2f3ee36aa3b41fab07d7770aec",
+      "triangles": 1856,
       "materials": 12
     },
     "lod1": {
       "file": "lod1/Child_Tray_B_lod1.glb",
       "r2Key": "sv-model/assets/bundle/B/lod1/Child_Tray_B_lod1.glb",
-      "bytes": 99592,
-      "sha256": "bbe3d1d08197271b17ccabffd4682a6b273eeb6e89047d63e4ac23bd0bb938e6",
-      "triangles": 1004,
+      "bytes": 98216,
+      "sha256": "926564da1be04c22f6749b03d7259e10d79265cb169a1ffd9fc534de9f1fe6dc",
+      "triangles": 1036,
       "materials": 12
     },
     "lod2": {
       "file": "lod2/Child_Tray_B_lod2.glb",
       "r2Key": "sv-model/assets/bundle/B/lod2/Child_Tray_B_lod2.glb",
-      "bytes": 95308,
-      "sha256": "64f46531076c2e880c8fb95396114e121265383cb912db1b32d2a52643fdc73e",
+      "bytes": 91596,
+      "sha256": "c56d456dd98ebe6ff3a8749a4eecd0363ee121f8b782c618eb6cd963360f0523",
       "triangles": 932,
       "materials": 12
     }
@@ -66,5 +66,16 @@
     "file": "poster_child_tray_B_t1a.webp",
     "bytes": 35594,
     "sha256": "afcbfb007e291ca2182d267cce859df037184c5687ae1de6221a047d9dbf0036"
-  }
+  },
+  "sfxAnchors": [
+    "SVFX_seam_seal",
+    "HS_SV_CREST",
+    "HS_BAY_GRID"
+  ],
+  "sfxProfile": "web/public/sv-driver/fx/model/profiles/bundle-tray-b.json",
+  "brushedRoughnessRange": [
+    0.38,
+    0.24
+  ],
+  "innerPaperRoughness": 0.88
 }

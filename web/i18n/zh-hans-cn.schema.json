@@ -13512,6 +13512,32 @@
         "sv_models_base": {
           "label": "Bundle 模型 R2 基址",
           "info": "仅限 https（例如 https://assets.spacevanta.com/m/bundle），由全局驱动层 BundleDriver 读取。"
+        },
+        "sv_fx_enabled": {
+          "label": "启用软特效（总开关）",
+          "info": "关闭后不加载任何软特效模块，整站回退 r1 基线态。"
+        },
+        "sv_fx_opening": {
+          "label": "启用全局开屏特效（SFX-1）"
+        },
+        "sv_fx_component": {
+          "label": "启用全局组件特效（SFX-2）"
+        },
+        "sv_fx_model": {
+          "label": "启用全局模型特效（SFX-3）"
+        },
+        "sv_fx_page": {
+          "label": "启用页面级特效（SFX-4）"
+        },
+        "sv_fx_pdp_tier": {
+          "label": "PDP 价值区特效档位（Z2）",
+          "info": "默认关闭（I0）；仅活动商品或标记高价值模版可开启弱档（I1）。",
+          "options_0": {
+            "label": "关闭（I0 · 默认）"
+          },
+          "options_1": {
+            "label": "弱档（I1 · 标记高价值 PDP）"
+          }
         }
       }
     }

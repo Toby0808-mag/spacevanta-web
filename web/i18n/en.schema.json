@@ -13512,6 +13512,32 @@
         "sv_models_base": {
           "label": "Bundle models R2 base URL",
           "info": "https only (e.g. https://assets.spacevanta.com/m/bundle). Read by global BundleDriver."
+        },
+        "sv_fx_enabled": {
+          "label": "Enable Soft FX (master switch)",
+          "info": "Off = zero SFX modules loaded; store runs in clean r1 baseline."
+        },
+        "sv_fx_opening": {
+          "label": "Enable Opening FX (SFX-1)"
+        },
+        "sv_fx_component": {
+          "label": "Enable Component FX (SFX-2)"
+        },
+        "sv_fx_model": {
+          "label": "Enable 3D Model FX (SFX-3)"
+        },
+        "sv_fx_page": {
+          "label": "Enable Page-Level FX (SFX-4)"
+        },
+        "sv_fx_pdp_tier": {
+          "label": "PDP Value Zone FX Tier (Z2)",
+          "info": "Default off (I0). Weak (I1) applies only to marked featured templates.",
+          "options_0": {
+            "label": "Off (I0 · Default)"
+          },
+          "options_1": {
+            "label": "Weak (I1 · Featured PDP)"
+          }
         }
       }
     }

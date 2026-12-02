@@ -1,7 +1,9 @@
 /**
- * SpaceVanta What Arrives Compliance Drawer & Mobile Inspect 3D Sheet (F-03 · L5@v01)
+ * SpaceVanta What Arrives Compliance Drawer & Mobile Inspect 3D Sheet (F-03 · L5@v02)
  * - Uses global <body> direct RootModalPortal singleton (SVRootPortal) when available
  * - Sets background inert, supports Esc / backdrop / close button
+ * - Responsive V1-T4 density: T4-A (>=768px) / T4-B (<=767px), CLS = 0
+ * - Supports both 45-SKU seed & dynamically injected blind-plug Auto M-Proto SKUs
  * - Guarantees 100% deterministic returnFocusEl restoration across repeated open/close cycles
  */
 (function (global) {
@@ -11,6 +13,15 @@
   var returnFocusEl = null;
   var portalInstance = null;
   var inertNodes = [];
+
+  function resolveItem(skuId) {
+    var Draft = global.SVRoutineDraft;
+    var item = Draft && typeof Draft.getItem === 'function' ? Draft.getItem(skuId) : null;
+    if (!item && global.SpaceVanta && global.SpaceVanta.catalog && typeof global.SpaceVanta.catalog.getById === 'function') {
+      item = global.SpaceVanta.catalog.getById(skuId);
+    }
+    return item;
+  }
 
   function ensureBodyMount(drawerEl) {
     if (!drawerEl) return null;
@@ -66,8 +77,10 @@
     ensureBodyMount(drawer);
 
     var Draft = global.SVRoutineDraft;
-    var item = Draft ? Draft.getItem(skuId) : null;
+    var item = resolveItem(skuId);
     var market = Draft ? Draft.resolveMarketFromUrl() : { code: 'hk', isCA: false };
+    var density = (global.innerWidth || 1280) >= 768 ? 'T4-A' : 'T4-B';
+    drawer.setAttribute('data-sv-drawer-density', density);
 
     var titleEl = drawer.querySelector('[data-sv-wa-item-title]');
     var makerEl = drawer.querySelector('[data-sv-wa-maker]');
@@ -77,7 +90,7 @@
     var dietEl = drawer.querySelector('[data-sv-wa-diet]');
 
     if (titleEl) titleEl.textContent = item ? ('What Arrives · ' + item.title) : 'What Arrives in Your Box';
-    if (makerEl) makerEl.textContent = item ? item.maker : 'Origin Workshop Sealed';
+    if (makerEl) makerEl.textContent = item ? (item.maker || 'Origin Workshop Sealed') : 'Origin Workshop Sealed';
     if (labelEl) {
       labelEl.textContent = market.isCA
         ? 'Canada Bilingual EN/FR Over-Label'
@@ -88,8 +101,9 @@
         ? 'Bilingual English/French vessel & material compliance label applied at Dongguan hub.'
         : 'Target-market English compliance over-label applied at our Dongguan consolidation hub.';
     }
-    if (labCode) labCode.textContent = item ? item.lab : 'CNAS-2026-VERIFIED';
-    if (dietEl) dietEl.textContent = item && item.diet && item.diet.length ? item.diet.join(' · ') : 'Calibrated Standard';
+    if (labCode) labCode.textContent = item ? (item.labReportRef || item.lab || 'CNAS-2026-VERIFIED') : 'CNAS-2026-VERIFIED';
+    var dietTags = item ? (item.dietTags || item.diet || []) : [];
+    if (dietEl) dietEl.textContent = dietTags.length ? dietTags.join(' · ') : 'Calibrated Standard';
 
     returnFocusEl = triggerEl || document.activeElement;
     activeDrawer = drawer;
@@ -120,7 +134,7 @@
     if (mount && Draft) {
       var draft = Draft.getDraft();
       var summary = draft.bays.map(function (id, i) {
-        var it = Draft.getItem(id);
+        var it = resolveItem(id);
         return 'Bay 0' + (i + 1) + ': ' + (it ? it.title : 'Open Bay');
       }).join(' · ');
       mount.textContent = summary;

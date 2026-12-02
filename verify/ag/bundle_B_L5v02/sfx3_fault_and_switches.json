@@ -1,0 +1,76 @@
+{
+  "sfx3Faults": {
+    "missing_anchor": {
+      "ok": null,
+      "tier": "r1",
+      "reason": "missing_anchor:SVFX_seam_seal"
+    },
+    "sha256_mismatch": {
+      "ok": null,
+      "tier": "r1",
+      "reason": "sha256_mismatch"
+    },
+    "corrupt_profile": {
+      "ok": null,
+      "tier": "r1",
+      "reason": "corrupt_profile"
+    },
+    "timeout_3000ms": {
+      "ok": null,
+      "tier": "r1",
+      "reason": "resource_timeout",
+      "elapsedMs": 3004
+    },
+    "webglcontextlost": {
+      "degraded": true,
+      "reason": "webgl_context_lost"
+    }
+  },
+  "c2SwitchesGateOff": {
+    "switches": {
+      "fxEnabled": false,
+      "fxModel": false
+    },
+    "status": {
+      "active": false,
+      "tier": "r1",
+      "reason": "c2_switch_disabled",
+      "anchorsFound": [
+        "HS_BAY_GRID",
+        "HS_SV_CREST",
+        "SVFX_seam_seal"
+      ]
+    }
+  },
+  "hubVp5": [
+    {
+      "kind": "404_not_found",
+      "elapsedMs": 7,
+      "mode": "cold",
+      "hasColdImg": true,
+      "within3300ms": true
+    },
+    {
+      "kind": "corrupt_binary",
+      "elapsedMs": 8,
+      "mode": "cold",
+      "hasColdImg": true,
+      "within3300ms": true
+    },
+    {
+      "kind": "503_unavailable",
+      "elapsedMs": 4,
+      "mode": "cold",
+      "hasColdImg": true,
+      "within3300ms": true
+    },
+    {
+      "kind": "timeout_gt_3000ms",
+      "elapsedMs": 3001,
+      "mode": "cold",
+      "hasColdImg": true,
+      "within3300ms": true
+    }
+  ],
+  "allPass": true
+}
