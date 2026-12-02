@@ -1,0 +1,80 @@
+<section
+  id="sv-scene-corner-mto-{{ section.id }}"
+  class="sv-sd-corner-mto"
+  data-sv-module="sv_scene_corner_mto_v01"
+  data-sv-l5="L5@v01"
+  data-sv-webgl="0"
+  data-sv-corner-enabled="{{ section.settings.enabled | default("true") }}"
+  data-sv-corner-sku="{{ section.settings.corner_sku | default("MTO-CON-01") }}"
+  data-sv-corner-depth="{{ section.settings.depth_cm | default("30") }}"
+  data-sv-mto-route="{{ section.settings.mto_route | default("/pages/mto") }}"
+  data-sv-seam="edge"
+>
+  <div class="sv-sd-inner">
+    <div class="sv-sd-corner-wrap">
+      <div class="sv-sd-corner-host" data-sv-sd-corner-host data-sv-webgl="0"></div>
+
+      <div class="sv-sd-corner-guard">
+        <span class="sv-sd-chip sv-sd-chip--gunmetal">Complete the Corner · <span translate="no" class="notranslate">MTO</span> Feasibility</span>
+        <h2 class="sv-sd-h2">Need a narrow alcove cabinet or sintered stone console sized to this corner?</h2>
+        <p class="sv-sd-corner-disclaimer">
+          Submitting a customization request is an engineering &amp; tariff feasibility inquiry—not a guaranteed order. Specs outside structural or customs boundaries will be adjusted or declined at $0 cost.
+        </p>
+        <div class="sv-sd-corner-actions">
+          <a class="sv-sd-btn sv-sd-btn--primary" data-sv-sd-corner-cta href="/pages/mto">
+            Request 72h Feasibility Review ($0 Today)
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{#var sv_cat_js = "sv-driver/catalog-adapter/CatalogFeedAdapter.js" | asset_url() /}}
+{{#var sv_hub_js = "sv-driver/sv-driver-hub.js" | asset_url() /}}
+{{#var sv_draft_js = "sv-routine-fusion/sv-routine-draft.js" | asset_url() /}}
+{{#var sv_ddp_js = "sv-routine-fusion/sv-ddp-passport.js" | asset_url() /}}
+{{#var sv_sd_js = "sv-scene-detail/sv-scene-detail.js" | asset_url() /}}
+<script src="{{ sv_cat_js }}" defer></script>
+<script src="{{ sv_hub_js }}" defer></script>
+<script src="{{ sv_draft_js }}" defer></script>
+<script src="{{ sv_ddp_js }}" defer></script>
+<script src="{{ sv_sd_js }}" defer></script>
+
+{{#schema}}
+{
+  "name": "t:sections.sv_scene_detail.corner_name",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "t:sections.sv_scene_detail.corner_enabled_label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "corner_sku",
+      "label": "t:sections.sv_scene_detail.corner_sku_label",
+      "default": "MTO-CON-01"
+    },
+    {
+      "type": "number",
+      "id": "depth_cm",
+      "label": "t:sections.sv_scene_detail.corner_depth_label",
+      "default": 30
+    },
+    {
+      "type": "text",
+      "id": "mto_route",
+      "label": "t:sections.sv_scene_detail.mto_route_label",
+      "default": "/pages/mto"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.sv_scene_detail.corner_name",
+      "category": "t:sections.sv_scene_detail.category"
+    }
+  ]
+}
+{{/schema}}

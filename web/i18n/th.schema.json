@@ -8037,6 +8037,25 @@
           "label": "Bundle Studio handoff route"
         }
       }
+    },
+    "sv_scene_detail": {
+      "stage_name": "SV Scene Hybrid Stage",
+      "pieces_name": "SV Scene Single Pieces",
+      "corner_name": "SV Scene Complete the Corner",
+      "category": "SpaceVanta",
+      "scene_id_label": "Scene ID",
+      "heading_label": "Heading",
+      "subtitle_label": "Subtitle",
+      "hub_route_label": "Scene hub route",
+      "bundles_route_label": "Bundles workspace route",
+      "lab_route_label": "Lab reports route",
+      "pieces_heading_label": "Section heading",
+      "pieces_subtitle_label": "Section subtitle",
+      "prep_title_label": "30s ritual title",
+      "corner_enabled_label": "Enable Complete the Corner",
+      "corner_sku_label": "Corner MTO SKU",
+      "corner_depth_label": "Target counter depth (cm)",
+      "mto_route_label": "MTO studio route"
     }
   },
   "blocks": {
