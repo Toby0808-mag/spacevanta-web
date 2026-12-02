@@ -13569,6 +13569,10 @@
           "options_1": {
             "label": "r2 (OV-1A drawer transition)"
           }
+        },
+        "sv_endpoint_catalog": {
+          "label": "Catalog SSOT Worker endpoint",
+          "info": "Leave empty for local transitional seed; set after space-vanta-catalog deploys & passes /health"
         }
       }
     }

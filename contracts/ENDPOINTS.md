@@ -10,14 +10,18 @@
 | GET/POST `/deadline` | 各线路最晚下单日（`country`、`event`、`lanes`，可选 `basis=typical`）；返回 `etaText`；festival worker 也通过服务绑定调用 |
 | GET `/markets`、`/market` | 市场表与地址所属市场 |
 | GET `/festival` | 只读自检（绑定/开关/读到什么/某购物车怎么分类） |
-## bundle
+## bundle（v02 · 统一 Scene 独立 / Scene×Bundle 交融 / Bundle 独立机制引擎；`bundle-r002`）
+- 主题端点配置键：`sv_endpoint_bundle`（`https://space-vanta-bundle.huzetao.workers.dev`）
 | 方法 路径 | 说明 |
 |---|---|
-| GET `/bundle/offer?count=N` | 当前周期档位与折扣码 |
-| GET `/bundle/set`、`/bundle/featured`、`/bundle/pool?count=N` | 某个 bundle 集合/今日套装/全部有效套装（带 variant、库存、`unlock:{n,percent}`；可缓存 60 秒）|
-| GET `/scene/items?collection=ID` | Shoppable Scene 页的商品 |
-| POST `/bundle/evaluate` | `{items:[{variantId,qty}]}` → 状态/折扣/折扣码/下一步 |
-| POST `/bundle/signal` | 匿名计数（市场由 Cloudflare 判定）|
+| GET `/bundle/scenes?market={market}&season={auto\|off}` | `scene_standalone` 枢纽列表、自愈替换（高温/断货/CA 非食饮）与整套折后价 + `individualPieces`（`T0` 0% 拆买表） |
+| GET `/bundle/scenes/:slug?market={market}&season={auto\|off}` | 单场景整套报价、`individualPieces`、`cornerMtoMount`、`hybridBootstrap` 与第 6 格试吃席位初始态 |
+| POST `/bundle/evaluate` | 统一三态实时评估：`{ market, mode: "scene_standalone"\|"scene_hybrid"\|"bundle_standalone", anchorPool?, sceneSlug?, bays: [{bayIndex:1..6, skuId, engravingText?}], claimPrivilegeTasting?, dietFilters?, customerToken? }`（向下兼容 `{items:[{variantId,qty}]}`）；返回 `tier`（Plan 1-A：`5%/8%/10%` + `SV-ROUTINE-10-PRIV`）、`pricing`（本币最小单位 + ISO `currency`）、`bay6Privilege`、`rules`（`minSkus:3, maxQty:6, maxPerSku:2, crossPoolLimit:2, dietConflicts`）、`shippingContext`（折前原价只读调 `env.SHIPPING`、美区专属 Air Co-Pay、英区 `>£135` 温和提醒）、`mixedMto`、`cartPlan`（D1 幂等） |
+| GET `/bundle/offer?count=N` | 向下兼容：当前 1-A 阶梯与折扣标签 |
+| GET `/bundle/set`、`/bundle/featured`、`/bundle/pool` | 向下兼容只读路由：底层代理 `env.CATALOG` 与三态引擎（60s SWR 缓存） |
+| POST `/bundle/signal` | 向下兼容：匿名计数（落 D1） |
+| GET `/health`、`/version` | 健康检查（D1 / `CATALOG` / `SHIPPING` 绑定只读自检）与版本 |
+- 非公开 Webhook：`POST /bundle/webhook/orders-paid`（强制 `X-Shopline-Hmac-Sha256`，仅在订单含 `_sv_priv_seat_claim="1"` 时幂等扣减会员试吃席位）。
 ## mto-status
 | 方法 路径 | 说明 |
 |---|---|
@@ -40,8 +44,18 @@
 | GET `ping`、`earn`、`rewards`、`campaign/<id>` | 连通检测、获取方式、奖励、活动 |
 | POST `reward/claim`、`reward/carted`、`earn/checkin` | 领奖、加购回报、签到 |
 **阻塞点：目前无法 open 点击抽奖**（原因待查，见 `workers/promotion/BRIEF.md`）。
-## catalog（DEFERRED，未开放；草稿源码里的计划路由）
-GET `/catalog/product`、`/catalog/products`、`/catalog/mto`、`/catalog/bundle-pool`、`/catalog/classes`（返回 `{air,mto,bundle,mtoCustomizable}`，可直接替代 shipping 现读的 `ship_classes`）。开放前不得被前台或其他 worker 调用。
+## catalog（v01 · 商品池与场景集合 SSOT Worker；`catalog-r001`，待上线切换 `LINKED`）
+- 主题端点配置键：`sv_endpoint_catalog`（上线后填入即可由 `CatalogFeedAdapter` 零改码切流为 `worker_catalog_live`）
+| 方法 路径 | 说明 |
+|---|---|
+| GET `/catalog/bundle-pool?market={market}&season={auto\|off}` | 1:1 兼容 `CatalogFeedAdapter` `schema.v1.json`：`{ schemaVersion: "1.0.0", sourceMode: "worker_catalog_live", market, currency, pools, items }`；支持 `?sv_kv=off` 与 `?sv_season=off`；`/en-ca/` 首月强制 `edible=0` |
+| GET `/catalog/scenes?market={market}&season={auto\|off}` | 场景集合元数据列表（CA 首月自动隐藏纯食饮场景） |
+| GET `/catalog/scenes/:slug?market={market}&season={auto\|off}` | 单场景槽位 SKU 清单与 `cornerMto` 挂点 |
+| GET `/catalog/mto-slots?market={market}&slot1=..&slot4=..` | MTO `1+4` 舞台三级动态槽位解析（美区反倾销改路由 `MTO-CAB-01 -> MTO-PANT-01` 与 `SV_MTO_PROXY_PEDESTAL` 兜底） |
+| GET `/catalog/lab-reports?sku={skuId}&pool={poolId}` | 实验室质检编号、标准标签、PDF 摘要 URL 与原袋/东莞仓覆标双图键 |
+| GET `/health`、`/version` | 只读健康检查与版本信息 |
+- 非公开管理/同步路由：`POST /catalog/webhook/shopline`（`X-Shopline-Hmac-Sha256`）、`POST /catalog/admin/sync-now`（`Authorization: Bearer <ADMIN_SYNC_TOKEN>`）。
+- 内部 Service Binding 专用（公网返回 `403`）：`POST /internal/resolve-skus`、`GET /internal/resolve-scene/:slug`、`GET /internal/scenes`。
 ## mto-model（DEFERRED）
 无路由（Hello World）。
 

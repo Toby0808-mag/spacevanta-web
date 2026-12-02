@@ -1,0 +1,26 @@
+# SpaceVanta Catalog Worker (SSOT for Dynamic Product Pools & Scenes)
+# Protocol 14: zero secrets in repo; inject SHOPLINE_STORE_DOMAIN, SHOPLINE_ADMIN_ACCESS_TOKEN,
+# SHOPLINE_WEBHOOK_SECRET, ADMIN_SYNC_TOKEN via `wrangler secret put` or Cloudflare Dashboard.
+name = "space-vanta-catalog"
+main = "src/index.js"
+compatibility_date = "2025-11-01"
+
+[vars]
+WORKER_VERSION = "catalog-r001"
+SCHEMA_VERSION = "0002"
+DEFAULT_MARKET = "hk"
+CA_PHASE1_NONFOOD_ONLY = "true"
+ALLOW_SEED_FALLBACK = "true"
+SHOPLINE_API_VERSION = "v20260901"
+ALLOWED_ORIGINS = "https://spacevanta.com,https://www.spacevanta.com,https://space-206e.myshopline.com"
+
+# D1 database (production database_id filled by user per CFOPS/DEPLOY.md; local T07 uses isolated SQLite)
+[[d1_databases]]
+binding = "DB"
+database_name = "sv_catalog_db"
+database_id = "00000000-0000-0000-0000-000000000001"
+migrations_dir = "migrations"
+
+# Cron Triggers: every 15m incremental metafield sync + 04:00 UTC daily full reconciliation
+[triggers]
+crons = ["*/15 * * * *", "0 4 * * *"]
