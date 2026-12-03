@@ -25,7 +25,7 @@
   var host = document.querySelector('[data-sv-dna]');
   var ds = (host && host.dataset) || {};
   var cfg = SV.config = {
-    endpoints: { market: ds.endpointMarket || '', shipping: ds.endpointShipping || '', bundle: ds.endpointBundle || '', mto: ds.endpointMto || '', promotion: ds.endpointPromotion || '' },
+    endpoints: { market: ds.endpointMarket || '', shipping: ds.endpointShipping || '', bundle: ds.endpointBundle || '', mto: ds.endpointMto || '', promotion: ds.endpointPromotion || '', catalog: ds.endpointCatalog || '' },
     defaultMarket: (ds.defaultMarket || 'hk').toLowerCase(),
     storeCountry: (ds.country || '').toUpperCase(),
     locale: ds.locale || '',

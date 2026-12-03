@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "effect_id": "svfx-scene-bundle-hero-r3",
+  "model_id": "scene_bundle_hero_r3",
+  "slot_index": 3,
+  "status": "RESERVED_SLOT_3",
+  "tier": "r3",
+  "zone": "Z3",
+  "intensity": "I3",
+  "auto_download": false,
+  "relay": {
+    "mode": "ViewportFocusRelay",
+    "maxHotPerScreen": 3,
+    "maxHotSiteWide": 4,
+    "yieldOnBlur": true
+  },
+  "note": "T3 governance reserved Slot 3 placeholder for future Scene&Bundle dedicated r3 hero model. Recognized by ViewportFocusRelay without triggering any network fetch."
+}

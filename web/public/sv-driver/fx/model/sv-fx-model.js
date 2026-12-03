@@ -15,7 +15,7 @@
 
   var SV = (global.SpaceVanta = global.SpaceVanta || {});
   SV.fx = SV.fx || {};
-  if (SV.fx.model && SV.fx.model.__version === '1.0.0') return;
+  if (SV.fx.model && SV.fx.model.__version === '1.3.0') return;
 
   var DEFAULT_TIMEOUT_MS = 3000;
   var profileCache = Object.create(null);
@@ -370,24 +370,612 @@
     };
   }
 
+  /* ---- Wave 1B Hero r3 SFX-3 Extensions (L5_sfx3_hero_r3_v01_手册.md) ---- */
+  function isCheckoutRoute() {
+    try {
+      var p = String((global.location && global.location.pathname) || '').toLowerCase();
+      return /\/checkouts?\b/.test(p);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function resolveZoneIntensity(zone, capTier) {
+    var z = String(zone || 'Z3').toUpperCase();
+    var cap = capTier || detectCapabilityTier();
+    if (z === 'Z0' || isCheckoutRoute()) {
+      return { zone: 'Z0', allowed: false, intensity: 'I0', tier: 'none', allowAura: false };
+    }
+    if (z === 'Z1') {
+      return { zone: 'Z1', allowed: false, intensity: 'I0', tier: 'r1', allowAura: false };
+    }
+    if (z === 'Z2') {
+      var pdpTier = String(getHostDataset().fxPdpTier || 'off').toLowerCase();
+      if (pdpTier === 'weak' && cap !== 'P-C') {
+        return { zone: 'Z2', allowed: true, intensity: 'I1', tier: 'r1', allowAura: false };
+      }
+      return { zone: 'Z2', allowed: false, intensity: 'I0', tier: 'r1', allowAura: false };
+    }
+    if (z === 'Z4') {
+      return { zone: 'Z4', allowed: cap !== 'P-C', intensity: cap === 'P-C' ? 'I0' : 'I2', tier: cap === 'P-C' ? 'r1' : 'r2', allowAura: false };
+    }
+    if (cap === 'P-C') {
+      return { zone: 'Z3', allowed: true, intensity: 'I1', tier: 'r1', allowAura: false };
+    }
+    if (cap === 'P-B') {
+      return { zone: 'Z3', allowed: true, intensity: 'I2', tier: 'r2', allowAura: false };
+    }
+    return { zone: 'Z3', allowed: true, intensity: 'I3', tier: 'r3', allowAura: true };
+  }
+
+  function resolveHeroMarketGate(profile, marketOverride, seasonOverride) {
+    try {
+      var path = String((global.location && global.location.pathname) || '/');
+      var mMatch = /^\/[a-z]{2}-([a-z]{2})(?=\/|$)/i.exec(path);
+      var code = String(marketOverride || (mMatch && mMatch[1]) || getHostDataset().defaultMarket || 'hk').trim().toLowerCase();
+      if (code.indexOf('-') >= 0) code = code.split('-').pop();
+      var markets = (profile && profile.markets) || {};
+      var rule = markets[code] || markets.us || { mode: 'ACTIVE_CRAFT', showCta: true, showFoodCta: true };
+      var isWarm = seasonOverride === 'warm';
+      if (!seasonOverride) {
+        var qs = new URLSearchParams((global.location && global.location.search) || '');
+        var qS = qs.get('sv_test_season');
+        if (qS === 'warm' || qS === 'cool') isWarm = (qS === 'warm');
+        else {
+          var month = new Date().getMonth() + 1;
+          isWarm = Array.isArray(rule.warmMonths) && rule.warmMonths.indexOf(month) >= 0;
+        }
+      }
+      var showCta = rule.hideAllFoodButtons ? false : (rule.showFoodCta !== undefined ? Boolean(rule.showFoodCta) : (rule.showCta !== false));
+      return {
+        market: code,
+        mode: rule.mode || 'ACTIVE_CRAFT',
+        sku: rule.sku || (profile && profile.sku) || '',
+        showCta: showCta,
+        hideAllFoodButtons: Boolean(rule.hideAllFoodButtons),
+        isWarmSeason: Boolean(isWarm && rule.warmSeasonNotice),
+        warmSeasonNotice: (isWarm && rule.warmSeasonNotice) ? rule.warmSeasonNotice : '',
+        warmRecommendedSku: (isWarm && rule.warmRecommendedSku) ? rule.warmRecommendedSku : null,
+        craftArchiveGuide: rule.craftArchiveGuide || ''
+      };
+    } catch (_) {
+      return { market: 'hk', mode: 'ACTIVE_CRAFT', sku: '', showCta: true, hideAllFoodButtons: false, isWarmSeason: false, warmSeasonNotice: '', warmRecommendedSku: null, craftArchiveGuide: '' };
+    }
+  }
+
+  function bridgeRoutineDraft(skuId) {
+    try {
+      var key = 'sv_routine_draft_v1';
+      var raw = global.localStorage ? global.localStorage.getItem(key) : null;
+      var parsed = raw ? JSON.parse(raw) : { bays: [null, null, null, null, null, null], updatedAt: 0 };
+      if (!Array.isArray(parsed.bays)) parsed.bays = [null, null, null, null, null, null];
+      var norm = String(skuId || 'P4-01').trim().toLowerCase();
+      var idx = parsed.bays.indexOf(norm);
+      if (idx < 0) {
+        var emptyIdx = parsed.bays.indexOf(null);
+        idx = emptyIdx >= 0 ? emptyIdx : 0;
+        parsed.bays[idx] = norm;
+      }
+      parsed.updatedAt = Date.now();
+      if (global.localStorage) global.localStorage.setItem(key, JSON.stringify(parsed));
+      return { ok: true, storageKey: key, skuId: norm, bayIndex: idx, syncDelayMs: 0 };
+    } catch (_) {
+      return { ok: false, storageKey: 'sv_routine_draft_v1', skuId: skuId, bayIndex: -1, syncDelayMs: 0 };
+    }
+  }
+
+  function createSinglePieceElevation(sceneRoot, presetCfg) {
+    var cfg = (presetCfg && presetCfg.elevationFocus) || {};
+    var dimFactor = typeof cfg.dimFactor === 'number' ? cfg.dimFactor : 0.45;
+    var targetPos = Array.isArray(cfg.centerTarget) ? cfg.centerTarget : [0, 0.068, 0];
+    var origPos = Object.create(null);
+    var origCol = new Map();
+    var activeMesh = null;
+
+    var clonedOnce = false;
+    function captureOriginals() {
+      if (!sceneRoot || typeof sceneRoot.traverse !== 'function') return;
+      sceneRoot.traverse(function (n) {
+        if (!n) return;
+        if (String(n.name || '').indexOf('mesh_choco_') === 0 && !origPos[n.name] && n.position) {
+          origPos[n.name] = [n.position.x, n.position.y, n.position.z];
+        }
+        if (n.isMesh && n.material) {
+          if (!clonedOnce) {
+            if (Array.isArray(n.material)) {
+              n.material = n.material.map(function (m) { return (m && typeof m.clone === 'function') ? m.clone() : m; });
+            } else if (typeof n.material.clone === 'function') {
+              n.material = n.material.clone();
+            }
+          }
+          var mats = Array.isArray(n.material) ? n.material : [n.material];
+          mats.forEach(function (m) {
+            if (m && m.color && !origCol.has(m)) {
+              origCol.set(m, { r: m.color.r, g: m.color.g, b: m.color.b });
+            }
+          });
+        }
+      });
+      clonedOnce = true;
+    }
+
+    function applyDim(focusedName) {
+      if (!sceneRoot || typeof sceneRoot.traverse !== 'function') return;
+      var keepMul = 1.0 - dimFactor;
+      sceneRoot.traverse(function (n) {
+        if (!n || !n.isMesh || !n.material) return;
+        var cur = n;
+        var isFocused = false;
+        while (cur) {
+          if (cur.name === focusedName) { isFocused = true; break; }
+          cur = cur.parent;
+        }
+        var mats = Array.isArray(n.material) ? n.material : [n.material];
+        mats.forEach(function (m) {
+          var base = origCol.get(m);
+          if (!base || !m.color) return;
+          var k = (!focusedName || isFocused) ? 1.0 : keepMul;
+          m.color.setRGB(base.r * k, base.g * k, base.b * k);
+        });
+      });
+    }
+
+    function reset() {
+      captureOriginals();
+      if (sceneRoot && typeof sceneRoot.getObjectByName === 'function') {
+        Object.keys(origPos).forEach(function (nm) {
+          var obj = sceneRoot.getObjectByName(nm);
+          var p = origPos[nm];
+          if (obj && obj.position && p) obj.position.set(p[0], p[1], p[2]);
+        });
+      }
+      applyDim(null);
+      activeMesh = null;
+      return { ok: true, elevatedMesh: null, dimFactor: 0, foodZoneBlueBleedPct: 0.0 };
+    }
+
+    function elevate(meshName, opts) {
+      try {
+        captureOriginals();
+        reset();
+        var o = opts || {};
+        if (!sceneRoot || typeof sceneRoot.getObjectByName !== 'function') {
+          return { ok: false, fault: 'missing_scene_root', elevatedMesh: null };
+        }
+        var piece = sceneRoot.getObjectByName(meshName);
+        if (!piece) {
+          return { ok: false, fault: 'missing_anchor:' + meshName, elevatedMesh: null };
+        }
+        // Auto-open sliding lid cleanly before elevating piece
+        var lid = sceneRoot.getObjectByName('choco_box_lid');
+        if (lid && lid.position && lid.position.x < 0.172) {
+          lid.position.x = 0.172;
+        }
+        var reduced = isReducedMotion() || detectCapabilityTier() === 'P-C' || Boolean(o.instant);
+        piece.position.set(targetPos[0], targetPos[1], targetPos[2]);
+        applyDim(meshName);
+        activeMesh = meshName;
+        return {
+          ok: true,
+          elevatedMesh: meshName,
+          lidOpened: Boolean(lid && lid.position && lid.position.x >= 0.17),
+          dimFactor: dimFactor,
+          otherAnchorMaxOpacity: typeof cfg.nonFocusedAnchorMaxOpacity === 'number' ? cfg.nonFocusedAnchorMaxOpacity : 0.35,
+          foodZoneBlueBleedPct: 0.0,
+          durationMs: reduced ? 0 : (cfg.durationMs || 420),
+          reducedMotion: reduced
+        };
+      } catch (_) {
+        return { ok: false, fault: 'elevation_error', elevatedMesh: null };
+      }
+    }
+
+    return {
+      elevate: elevate,
+      reset: reset,
+      getActiveMesh: function () { return activeMesh; }
+    };
+  }
+
+  function createThreeBeatMonologue(targets, timingCfg) {
+    var t = targets || {};
+    var cfg = timingCfg || {};
+    var timers = [];
+
+    function clearTimers() {
+      for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]);
+      timers = [];
+    }
+
+    function setBeat(el, text, visible) {
+      if (!el) return;
+      el.textContent = String(text || '');
+      el.setAttribute('data-sv-beat-visible', visible ? 'true' : 'false');
+    }
+
+    function show(hotspot, opts) {
+      clearTimers();
+      var hs = hotspot || {};
+      var reduced = isReducedMotion() || detectCapabilityTier() === 'P-C' || Boolean(opts && opts.instant);
+      var b1 = hs.beat1 || '';
+      var b2 = hs.beat2 || '';
+      var b3 = hs.beat3 || '';
+      if (opts && opts.market === 'hk') {
+        b3 = b3.replace('0% Dairy', 'HK Local Artisan Batch');
+      }
+      if (reduced) {
+        setBeat(t.beat1El, b1, true);
+        setBeat(t.beat2El, b2, true);
+        setBeat(t.beat3El, b3, true);
+        return { ok: true, reducedMotion: true, delaysMs: [0, 0, 0] };
+      }
+      var d2 = typeof cfg.beat2DelayMs === 'number' ? cfg.beat2DelayMs : 140;
+      var d3 = typeof cfg.beat3DelayMs === 'number' ? cfg.beat3DelayMs : 280;
+      setBeat(t.beat1El, b1, true);
+      setBeat(t.beat2El, '', false);
+      setBeat(t.beat3El, '', false);
+      timers.push(setTimeout(function () { setBeat(t.beat2El, b2, true); }, d2));
+      timers.push(setTimeout(function () { setBeat(t.beat3El, b3, true); }, d3));
+      return { ok: true, reducedMotion: false, delaysMs: [0, d2, d3] };
+    }
+
+    return { show: show, clear: clearTimers };
+  }
+
+  function createViewportFocusRelay(opts) {
+    var cfg = opts || {};
+    var maxPerScreen = Math.min(3, Number(cfg.maxHotPerScreen) || 3);
+    var maxSiteWide = Math.min(4, Number(cfg.maxHotSiteWide) || 4);
+    var slots = Object.create(null);
+    var activeIds = [];
+    var io = null;
+
+    // Pre-register reserved Slot 3 placeholder without triggering download
+    slots['scene_bundle_hero_r3'] = {
+      id: 'scene_bundle_hero_r3',
+      slotIndex: 3,
+      status: 'RESERVED_SLOT_3',
+      autoDownload: false,
+      active: false,
+      el: null
+    };
+
+    function enforceLimits(focusId) {
+      var next = [];
+      if (focusId && slots[focusId] && slots[focusId].status !== 'RESERVED_SLOT_3') {
+        next.push(focusId);
+      }
+      for (var i = 0; i < activeIds.length; i++) {
+        var id = activeIds[i];
+        if (id !== focusId && slots[id] && slots[id].status !== 'RESERVED_SLOT_3' && next.length < maxPerScreen && next.length < maxSiteWide) {
+          next.push(id);
+        }
+      }
+      Object.keys(slots).forEach(function (id) {
+        var s = slots[id];
+        if (s.status === 'RESERVED_SLOT_3') { s.active = false; return; }
+        var shouldBeActive = next.indexOf(id) >= 0;
+        if (s.active && !shouldBeActive && typeof s.onBlur === 'function') {
+          try { s.onBlur(); } catch (_) {}
+        }
+        if (!s.active && shouldBeActive && typeof s.onFocus === 'function') {
+          try { s.onFocus(); } catch (_) {}
+        }
+        s.active = shouldBeActive;
+      });
+      activeIds = next;
+    }
+
+    function register(slotCfg) {
+      var s = slotCfg || {};
+      if (!s.id) return false;
+      slots[s.id] = {
+        id: s.id,
+        slotIndex: s.slotIndex || Object.keys(slots).length + 1,
+        status: s.status || 'ACTIVE',
+        autoDownload: s.status === 'RESERVED_SLOT_3' ? false : (s.autoDownload !== false),
+        active: false,
+        el: s.el || null,
+        onFocus: s.onFocus || null,
+        onBlur: s.onBlur || null
+      };
+      if (s.status !== 'RESERVED_SLOT_3' && s.el && typeof IntersectionObserver === 'function') {
+        if (!io) {
+          io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (ent) {
+              var sid = ent.target && ent.target.getAttribute('data-sv-relay-slot');
+              if (sid && ent.isIntersecting) enforceLimits(sid);
+            });
+          }, { threshold: 0.35 });
+        }
+        s.el.setAttribute('data-sv-relay-slot', s.id);
+        io.observe(s.el);
+      }
+      return true;
+    }
+
+    return {
+      register: register,
+      focus: function (id) { enforceLimits(id); return activeIds.slice(); },
+      getState: function () {
+        return {
+          maxHotPerScreen: maxPerScreen,
+          maxHotSiteWide: maxSiteWide,
+          activeHotCount: activeIds.length,
+          activeIds: activeIds.slice(),
+          slots: Object.keys(slots).map(function (k) {
+            return { id: slots[k].id, slotIndex: slots[k].slotIndex, status: slots[k].status, active: slots[k].active, autoDownload: slots[k].autoDownload };
+          })
+        };
+      },
+      dispose: function () {
+        if (io) { try { io.disconnect(); } catch (_) {} io = null; }
+        activeIds = [];
+      }
+    };
+  }
+
+  function attachHeroR3(opts) {
+    var cfg = opts || {};
+    var modelId = cfg.modelId || 'prod_scene_tumbler_v01';
+    var zoneInfo = resolveZoneIntensity(cfg.zone || 'Z3');
+    if (zoneInfo.zone === 'Z0') {
+      return Promise.resolve(recordDegrade(modelId, 'checkout_z0_blocked'));
+    }
+    if (!isSwitchEnabled()) {
+      return Promise.resolve(recordDegrade(modelId, 'c2_switch_disabled'));
+    }
+    if (cfg.webglLost) {
+      var resLost = recordDegrade(modelId, 'webgl_context_lost');
+      resLost.fallback = 's0_poster';
+      return Promise.resolve(resLost);
+    }
+    var loader = cfg.profileObject
+      ? Promise.resolve({ ok: true, profile: cfg.profileObject })
+      : fetchProfileWithTimeout(cfg.profileUrl, cfg.timeoutMs || DEFAULT_TIMEOUT_MS);
+
+    return loader.then(function (fetched) {
+      if (!fetched || !fetched.ok) {
+        var r = recordDegrade(modelId, (fetched && fetched.fault) || 'profile_load_failed');
+        r.fallback = (fetched && fetched.fault === 'timeout_3000ms') ? 's0_poster' : 'r1';
+        return r;
+      }
+      var profile = fetched.profile;
+      var failReason = validateProfile(profile, {
+        expectedSha256: cfg.expectedSha256,
+        anchors: cfg.anchors
+      });
+      if (failReason) {
+        var rd = recordDegrade(modelId, failReason);
+        rd.fallback = 'r1';
+        return rd;
+      }
+      var isDegraded = false;
+      var canvasEl = cfg.canvas || null;
+      function onContextLost(ev) {
+        try { if (ev && typeof ev.preventDefault === 'function') ev.preventDefault(); } catch (_) {}
+        isDegraded = true;
+        var out = recordDegrade(modelId, 'webgl_context_lost');
+        out.fallback = 's0_poster';
+        if (typeof cfg.onFallback === 'function') {
+          try { cfg.onFallback({ fault: 'webgl_context_lost', fallback: 's0_poster', coldPoster: profile.cold_poster || '' }); } catch (_) {}
+        }
+      }
+      if (canvasEl && typeof canvasEl.addEventListener === 'function') {
+        canvasEl.addEventListener('webglcontextlost', onContextLost, false);
+      }
+      telemetry.activations += 1;
+      telemetry.lastTier = zoneInfo.tier;
+      return {
+        ok: true,
+        active: true,
+        tier: zoneInfo.tier,
+        zone: zoneInfo.zone,
+        intensity: zoneInfo.intensity,
+        allowAura: zoneInfo.allowAura,
+        reducedMotion: isReducedMotion(),
+        profile: profile,
+        marketGate: resolveHeroMarketGate(profile, cfg.market, cfg.season),
+        elevation: cfg.sceneRoot ? createSinglePieceElevation(cfg.sceneRoot, cfg.presetObject) : null,
+        opticalFusion: cfg.sceneRoot ? createOpticalScaleFusion(cfg.sceneRoot, cfg.v1PresetObject || cfg.presetObject, { renderer: cfg.renderer, THREE: cfg.THREE, zone: zoneInfo.zone }) : null,
+        monologue: cfg.monologueTargets ? createThreeBeatMonologue(cfg.monologueTargets, profile.monologue_timing) : null,
+        bridgeDraft: function () { return bridgeRoutineDraft(profile.sku || 'P4-01'); },
+        isDegraded: function () { return isDegraded; },
+        triggerContextLostForTest: function () { onContextLost(); },
+        dispose: function () {
+          if (canvasEl && typeof canvasEl.removeEventListener === 'function') {
+            canvasEl.removeEventListener('webglcontextlost', onContextLost, false);
+          }
+        }
+      };
+    }).catch(function () {
+      var rf = recordDegrade(modelId, 'runtime_exception');
+      rf.fallback = 'r1';
+      return rf;
+    });
+  }
+
+  /* ---- Wave 1B V1 Optical Inner Gauge & A/B Fusion Controller (v1.3.0) ---- */
+  function createOpticalScaleFusion(sceneRoot, presetCfg, opts) {
+    var cfg = presetCfg || {};
+    var o = opts || {};
+    var cutCfg = cfg.opticalCutaway || {};
+    var auraCfg = cfg.meniscusAura || {};
+    var levels = Array.isArray(cfg.brewLevels) && cfg.brewLevels.length ? cfg.brewLevels : [
+      { ml: 150, oz: '5 oz', label: 'Espresso Flat White', yM: 0.0560, mesh: 'mesh_tumbler_scale_150', anchor: 'HS_TUMBLER_SCALE_01' },
+      { ml: 250, oz: '8.5 oz', label: 'Pour-Over Black', yM: 0.0800, mesh: 'mesh_tumbler_scale_250', anchor: 'HS_TUMBLER_SCALE_02' },
+      { ml: 350, oz: '12 oz', label: 'Iced Uji Matcha Latte', yM: 0.1040, mesh: 'mesh_tumbler_scale_350', anchor: 'HS_TUMBLER_SCALE_03' },
+      { ml: 450, oz: '15 oz', label: 'Full Cold Brew', yM: 0.1280, mesh: 'mesh_tumbler_scale_450', anchor: 'HS_TUMBLER_SCALE_04' }
+    ];
+    var clipTargets = Array.isArray(cutCfg.clipTargetMeshes) ? cutCfg.clipTargetMeshes : ['mesh_tumbler_outer_shell', 'mesh_tumbler_vacuum_gap'];
+    var THREE = o.THREE || global.__THREE || global.THREE || null;
+    var renderer = o.renderer || null;
+    var clipPlane = (THREE && typeof THREE.Plane === 'function') ? new THREE.Plane(new THREE.Vector3(-1, 0, 0), 1.0) : { constant: 1.0 };
+    var state = {
+      mode: 'A',
+      splitRatio: 0.0,
+      brewMl: 250,
+      brewOz: '8.5 oz',
+      brewLabel: 'Pour-Over Black',
+      meniscusY: 0.0800,
+      foodZoneBlueBleedPct: 0.0,
+      exteriorScaleLinesForbidden: true,
+      meniscusAuraActive: false,
+      transitionMs: 0,
+      fallback: 'none'
+    };
+
+    function findObj(name) {
+      return (sceneRoot && typeof sceneRoot.getObjectByName === 'function') ? sceneRoot.getObjectByName(name) : null;
+    }
+
+    function applyClipToTarget(name, enableClip, planeConstant, hidden) {
+      var obj = findObj(name);
+      if (!obj || typeof obj.traverse !== 'function') return false;
+      obj.visible = !hidden;
+      obj.traverse(function (n) {
+        if (!n || !n.isMesh || !n.material) return;
+        var mats = Array.isArray(n.material) ? n.material : [n.material];
+        mats.forEach(function (m) {
+          if (!m) return;
+          if (enableClip && THREE) {
+            clipPlane.constant = planeConstant;
+            m.clippingPlanes = [clipPlane];
+            m.clipShadows = true;
+            m.side = THREE.DoubleSide;
+          } else {
+            m.clippingPlanes = [];
+          }
+          m.needsUpdate = true;
+        });
+      });
+      return true;
+    }
+
+    function setFusionMode(mode, splitRatio) {
+      try {
+        var zInfo = resolveZoneIntensity(o.zone || 'Z3');
+        if (zInfo.zone === 'Z0' || zInfo.zone === 'Z1' || !isSwitchEnabled()) {
+          state.mode = 'A';
+          state.splitRatio = 0.0;
+          state.meniscusAuraActive = false;
+          state.fallback = 'direction_a_r1';
+          clipTargets.forEach(function (nm) { applyClipToTarget(nm, false, 1.0, false); });
+          return Object.assign({ ok: true }, state);
+        }
+        var outer = findObj('mesh_tumbler_outer_shell');
+        var gaugeAnchor = findObj('SVFX_tumbler_optical_gauge');
+        if (!outer || !gaugeAnchor) {
+          state.mode = 'A';
+          state.splitRatio = 0.0;
+          state.meniscusAuraActive = false;
+          state.fallback = 'direction_a_r1';
+          return Object.assign({ ok: false, fault: 'missing_v1_optical_anchor' }, state);
+        }
+
+        var m = String(mode || 'A').toUpperCase();
+        var ratio = (m === 'A') ? 0.0 : (m === 'B' ? 1.0 : Math.max(0.0, Math.min(1.0, typeof splitRatio === 'number' ? splitRatio : 0.5)));
+        var reduced = isReducedMotion() || detectCapabilityTier() === 'P-C' || Boolean(o.instant);
+        if (renderer) renderer.localClippingEnabled = (ratio > 0.0 && ratio < 1.0);
+
+        if (m === 'A' || ratio <= 0.001) {
+          clipTargets.forEach(function (nm) { applyClipToTarget(nm, false, 1.0, false); });
+        } else if (m === 'B' || ratio >= 0.999) {
+          clipTargets.forEach(function (nm) { applyClipToTarget(nm, false, -1.0, true); });
+        } else {
+          // Smooth vertical cutaway plane sweeping x from +0.045m (0% cut) to -0.045m (100% cut)
+          var xCut = 0.045 - ratio * 0.090;
+          clipTargets.forEach(function (nm) { applyClipToTarget(nm, true, xCut, false); });
+        }
+
+        state.mode = (m === 'B' || m === 'AB_SPLIT') ? m : 'A';
+        state.splitRatio = Number(ratio.toFixed(3));
+        state.transitionMs = reduced ? 0 : Number(cutCfg.transitionMs || 320);
+        state.meniscusAuraActive = (state.mode !== 'A' && zInfo.allowAura && !reduced);
+        state.fallback = 'none';
+        return Object.assign({ ok: true, seamCutLinePx: cutCfg.seamCutLinePx || 1.5, maxStagePct: auraCfg.maxStagePct || 16.0, maxViewportPct: auraCfg.maxViewportPct || 2.5 }, state);
+      } catch (_) {
+        state.mode = 'A';
+        state.splitRatio = 0.0;
+        state.meniscusAuraActive = false;
+        state.fallback = 'direction_a_r1';
+        return Object.assign({ ok: false, fault: 'optical_fusion_error' }, state);
+      }
+    }
+
+    function setBrewLevel(ml) {
+      try {
+        var num = Number(ml) || 250;
+        var chosen = levels[1];
+        for (var i = 0; i < levels.length; i++) {
+          if (Number(levels[i].ml) === num) { chosen = levels[i]; break; }
+        }
+        levels.forEach(function (lv) {
+          var ring = findObj(lv.mesh);
+          if (!ring || typeof ring.traverse !== 'function') return;
+          var active = (lv.ml === chosen.ml);
+          ring.traverse(function (n) {
+            if (n && n.isMesh && n.material && n.material.emissive) {
+              // Pure 4000K warm champagne glow on active ring only (0.0% blue bleed)
+              n.material.emissive.setRGB(active ? 0.24 : 0.0, active ? 0.16 : 0.0, active ? 0.06 : 0.0);
+            }
+          });
+        });
+        var gauge = findObj('SVFX_tumbler_optical_gauge');
+        if (gauge && gauge.position) gauge.position.y = chosen.yM;
+        state.brewMl = chosen.ml;
+        state.brewOz = chosen.oz;
+        state.brewLabel = chosen.label;
+        state.meniscusY = chosen.yM;
+        state.foodZoneBlueBleedPct = 0.0;
+        return Object.assign({ ok: true, activeScaleMesh: chosen.mesh, activeAnchor: chosen.anchor }, state);
+      } catch (_) {
+        return Object.assign({ ok: false, fault: 'brew_level_error' }, state);
+      }
+    }
+
+    return {
+      setFusionMode: setFusionMode,
+      setBrewLevel: setBrewLevel,
+      getState: function () { return Object.assign({}, state); },
+      resetToA: function () { return setFusionMode('A', 0.0); }
+    };
+  }
+
   var sfx3Api = Object.freeze({
-    __version: '1.1.0',
+    __version: '1.3.0',
     __masterDriver: 'sv-fx-model.js',
     detectCapabilityTier: detectCapabilityTier,
     isMotionReduced: isReducedMotion,
     isEnabled: isSwitchEnabled,
+    resolveZoneIntensity: resolveZoneIntensity,
+    resolveHeroMarketGate: resolveHeroMarketGate,
+    bridgeRoutineDraft: bridgeRoutineDraft,
+    createSinglePieceElevation: createSinglePieceElevation,
+    createThreeBeatMonologue: createThreeBeatMonologue,
+    createViewportFocusRelay: createViewportFocusRelay,
+    createOpticalScaleFusion: createOpticalScaleFusion,
     validateProfile: validateMtoProfile,
     fetchProfileWithTimeout: fetchProfileWithTimeout,
-    bindStage: bindStage
+    bindStage: bindStage,
+    attachHeroR3: attachHeroR3
   });
 
   SV.fx.model = Object.freeze({
-    __version: '1.1.0',
+    __version: '1.3.0',
     isSwitchEnabled: isSwitchEnabled,
     isReducedMotion: isReducedMotion,
     detectCapabilityTier: detectCapabilityTier,
+    resolveZoneIntensity: resolveZoneIntensity,
+    resolveHeroMarketGate: resolveHeroMarketGate,
+    bridgeRoutineDraft: bridgeRoutineDraft,
+    createSinglePieceElevation: createSinglePieceElevation,
+    createThreeBeatMonologue: createThreeBeatMonologue,
+    createViewportFocusRelay: createViewportFocusRelay,
+    createOpticalScaleFusion: createOpticalScaleFusion,
     validateProfile: validateProfile,
     attach: attach,
+    attachHeroR3: attachHeroR3,
     bindStage: bindStage,
     sfx3: sfx3Api,
     getTelemetry: function () {
@@ -404,3 +992,5 @@
 
   SV.sfx3 = sfx3Api;
 })(window);
+
+

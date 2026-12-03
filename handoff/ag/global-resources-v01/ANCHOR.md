@@ -15,15 +15,22 @@ PROGRESS:
   - 按 Treat5 官方 Sline 标签白名单前瞻性拦截并修复 `sv-global-cart.html` / `sv-global-collection.html` / `sv-global-pdp.html` 中 3 处非法 `{{#script ... /}}` -> `<script src="{{ ... }}" defer></script>`。
   - 已沉淀至 `contracts/GLOBAL_LAYER_CONTRACT.md` §4 与 `LEARNING_LOG.md`（`T0029`）；全站 51 个 SpaceVanta HTML 标签/过滤器/配对 100% 通过白名单模拟编译校验。
 
+- [已完成 · 拉取 Wave 1A/1B/1C 3D 商品模型 + 补全后的 Catalog/Bundle Worker（2026-12-03）]
+  - **Wave 1A + 1C**（`ag/mproto-wave1C-v01`，包含全部 Wave 1A）：5+1 动态基底（新增 `SV_MPROTO_BASE_tasting_sachet.glb`）、12 款 C-02/hero_3d 器物 GLB、13 张 Cold P2 WebP、`CatalogFeedAdapter` + `catalog-bundle-seed.v1.json` + `sv-glb-stage.bundle.js` + `sv-driver-hub.js` + `sv-routine-draft.js`。
+  - **Wave 1B（含 Tumbler V1 A/B 融合 L5@v02 终版 + Choco r3 Hero）**（`ag/hero-r3-wave1B-tumbler-v1`）：Tumbler & Choco `lod0..2` GLB、`sv-fx-model.js v1.3.0` + SFX-3 Presets/Profiles + 2 张 S0 Cold 海报。
+  - **补全后的商品池 & Bundle Worker**（`ag/bundle-discount-autosync-v01`，包含全部 `workers-catalog-bundle-v02`）：`workers/catalog`（v01 SSOT + `r002` rolling metafields + D1 migrations 0001..0003）、`workers/bundle`（v02 三态引擎 + `r003` D1 自动折扣 & 智能购物车匹配 + D1 migrations 0001..0003）、`contracts/ENDPOINTS.md`、`sv-dna-body.html` + `sv-core.js` 接入 `sv_endpoint_catalog`、`theme.config/schema.json` + 8 个 `i18n/*.schema.json` 无损深度合并。
+  - **R2 上传包已拉出上传 Drive**：`r2-upload-products-wave1ABC.zip`（ID: `1oqTsPmESKOc30Lh8WS6q1kcJiOLGXtKd`，55 文件：30 GLB 含 Wave 1B 双路径镜像 + 4 Manifest + 21 Cold WebP）。
+
 CONSTRAINTS:
 - 严格遵循 `AGENTS.md`、`docs/protocols/00_总协议_v3.0.md`、`contracts/GLOBAL_LAYER_CONTRACT.md`。
-- 不碰 `workers/`（PR #68/#69/#70 另行审批）与 Checkout；不擅自合入 `main`；**本轮暂不打包 `v1-2-2`，保留 Drive 上现有 `spacevanta-theme-v1-2-1.zip` 不动**。
+- 不碰 Checkout；暂未打包 `v1-2-2.zip`（待用户确认后出包）。
 
 BRANCH_OR_PATH:
-- 分支：`ag/global-resources-v01`（已含全局层去重 + Sline 白名单修复，暂停待命）
-- 当前 Drive 主题包：`spacevanta-theme-v1-2-1.zip`（暂未升 `v1-2-2`），R2 独立上传包：`r2-upload-bundle-L5v02.zip`（`17jAn8QBfEBq8RTPLHRQwFgrBrISVkdHH`）& `r2-upload-mto-L5v02.zip`（`1k4vHs7gJpuib-CWXj90HPqCft-NzWjK7`）
+- 分支：`ag/global-resources-v01`（已拉齐 P0 + Batch 1/2/3 + Bundle/MTO L5@v02 + Wave 1A/1B/1C + Catalog/Bundle Workers）
+- Drive R2 上传包：`r2-upload-products-wave1ABC.zip`（`1oqTsPmESKOc30Lh8WS6q1kcJiOLGXtKd`）、`r2-upload-bundle-L5v02.zip`（`17jAn8QBfEBq8RTPLHRQwFgrBrISVkdHH`）、`r2-upload-mto-L5v02.zip`（`1k4vHs7gJpuib-CWXj90HPqCft-NzWjK7`）
+- Drive Worker 上传包：`space-vanta-catalog_cloudflare_upload.zip`（`1w2ecvP94Scj1kTojRvaZb12WYn1T_cX_`）、`space-vanta-bundle_cloudflare_upload.zip`（`1gkvlpIxjuRqsYow9xp-zzF1aQTjSSDTL`）
 
 NEXT:
-1. 暂停等待其他模版与模型交付到位后，统一拉齐再打包 `spacevanta-theme-v1-2-2.zip`。
+1. 待用户上传 `r2-upload-products-wave1ABC.zip` 至 R2 桶根 `sv-model/` 并部署两个 Worker 后，确认是否打包 `spacevanta-theme-v1-2-2.zip` 及合入 `main`。
 
-UPDATED: 2026-12-02 18:18
+UPDATED: 2026-12-03 00:30

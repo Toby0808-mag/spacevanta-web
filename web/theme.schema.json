@@ -2189,6 +2189,13 @@
         },
         {
           "type": "text",
+          "id": "sv_endpoint_catalog",
+          "label": "t:settings_schema.sv_dna.settings.sv_endpoint_catalog.label",
+          "info": "t:settings_schema.sv_dna.settings.sv_endpoint_catalog.info",
+          "default": ""
+        },
+        {
+          "type": "text",
           "id": "sv_models_base",
           "label": "t:settings_schema.sv_dna.settings.sv_models_base.label",
           "info": "t:settings_schema.sv_dna.settings.sv_models_base.info",

@@ -13607,6 +13607,10 @@
           "options_1": {
             "label": "r2 (OV-1A drawer transition)"
           }
+        },
+        "sv_endpoint_catalog": {
+          "label": "Catalog 商品池 Worker 端點",
+          "info": "留空使用本地過渡種子；上線 space-vanta-catalog 並驗通 /health 後填入即一鍵切流"
         }
       }
     }

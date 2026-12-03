@@ -566,7 +566,7 @@
       autoBaseUrl: function (formFactor) {
         var ff = String(formFactor || 'craft_box').trim().toLowerCase().replace(/-/g, '_');
         if (ff === 'cup') ff = 'tin_jar';
-        if (['pouch', 'stick_box', 'tin_jar', 'craft_box', 'flat_case'].indexOf(ff) === -1) ff = 'craft_box';
+        if (['pouch', 'stick_box', 'tin_jar', 'craft_box', 'flat_case', 'tasting_sachet'].indexOf(ff) === -1) ff = 'craft_box';
         return resolveR2('assets/bundle/B/mproto-base/SV_MPROTO_BASE_' + ff + '.glb');
       },
       coldUrl: function (index) {

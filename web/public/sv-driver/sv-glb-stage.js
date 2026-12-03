@@ -60,12 +60,49 @@ const texturePending = new Map();
 const subGlbTemplateCache = new Map();
 const subGlbPending = new Map();
 const nameplateTextureCache = new Map();
-const AUTO_FORMS = ['pouch', 'stick_box', 'tin_jar', 'craft_box', 'flat_case'];
+const AUTO_FORMS = ['pouch', 'stick_box', 'tin_jar', 'craft_box', 'flat_case', 'tasting_sachet'];
 
 function normalizeFormFactor(ff) {
   const key = String(ff || 'craft_box').trim().toLowerCase().replace(/-/g, '_');
   if (key === 'cup') return 'tin_jar';
   return AUTO_FORMS.indexOf(key) >= 0 ? key : 'craft_box';
+}
+
+function buildAspectSafeLabelTexture(img) {
+  if (typeof document === 'undefined' || !img) {
+    const fallback = new THREE.Texture(img);
+    fallback.colorSpace = THREE.SRGBColorSpace;
+    fallback.needsUpdate = true;
+    return fallback;
+  }
+  const size = 256;
+  const cvs = document.createElement('canvas');
+  cvs.width = size;
+  cvs.height = size;
+  const ctx = cvs.getContext('2d');
+  if (!ctx) {
+    const rawTex = new THREE.Texture(img);
+    rawTex.colorSpace = THREE.SRGBColorSpace;
+    rawTex.needsUpdate = true;
+    return rawTex;
+  }
+  // 4000-4200K warm cotton-paper safe margin framing around centered 1:1 photo (prevents stretch/bleed onto seal edges)
+  ctx.fillStyle = 'rgb(251, 247, 240)';
+  ctx.fillRect(0, 0, size, size);
+  const iw = img.naturalWidth || img.width || size;
+  const ih = img.naturalHeight || img.height || size;
+  const side = Math.min(iw, ih);
+  const sx = Math.max(0, (iw - side) / 2);
+  const sy = Math.max(0, (ih - side) / 2);
+  const pad = 16;
+  ctx.drawImage(img, sx, sy, side, side, pad, pad, size - pad * 2, size - pad * 2);
+  ctx.strokeStyle = 'rgba(74, 70, 66, 0.22)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(10, 10, size - 20, size - 20);
+  const tex = new THREE.CanvasTexture(cvs);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
 }
 
 function loadProductTexture(url, timeoutMs) {
@@ -86,9 +123,7 @@ function loadProductTexture(url, timeoutMs) {
       if (settled) return;
       settled = true;
       clearTimeout(timer);
-      const tex = new THREE.Texture(img);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      tex.needsUpdate = true;
+      const tex = buildAspectSafeLabelTexture(img);
       textureCache.set(url, tex);
       texturePending.delete(url);
       resolve(tex);
@@ -109,7 +144,9 @@ function loadProductTexture(url, timeoutMs) {
 function buildWarmPaperNameplateTexture(item) {
   const sku = String((item && (item.skuId || item.sku || item.id)) || 'SV').toUpperCase();
   const title = String((item && item.title) || sku);
-  const cacheKey = sku + '|' + title;
+  const ff = normalizeFormFactor(item && item.formFactor);
+  const isTasting = ff === 'tasting_sachet' || sku.indexOf('TASTE') >= 0;
+  const cacheKey = sku + '|' + title + '|' + (isTasting ? 'taste' : 'std');
   if (nameplateTextureCache.has(cacheKey)) return nameplateTextureCache.get(cacheKey);
   if (typeof document === 'undefined') return null;
   const cvs = document.createElement('canvas');
@@ -117,7 +154,7 @@ function buildWarmPaperNameplateTexture(item) {
   cvs.height = 256;
   const ctx = cvs.getContext('2d');
   if (!ctx) return null;
-  // 4000-4200K uncoated warm cotton paper (#FBF7F0) — zero blue bleed, zero black block
+  // 4000-4200K uncoated warm cotton paper (zero blue bleed, zero black block)
   ctx.fillStyle = 'rgb(251, 247, 240)';
   ctx.fillRect(0, 0, 256, 256);
   // Subtle debossed archival border
@@ -127,24 +164,34 @@ function buildWarmPaperNameplateTexture(item) {
   ctx.strokeStyle = 'rgba(74, 70, 66, 0.14)';
   ctx.lineWidth = 2;
   ctx.strokeRect(22, 22, 212, 212);
-  // Monogram initials + SKU code
-  const initials = title
-    .replace(/[^A-Za-z0-9\s]/g, ' ')
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0].toUpperCase())
-    .join('') || sku.slice(0, 2);
   ctx.fillStyle = 'rgb(37, 35, 33)';
   ctx.textAlign = 'center';
-  ctx.font = '600 54px Georgia, serif';
-  ctx.fillText(initials, 128, 118);
-  ctx.font = '600 18px system-ui, sans-serif';
-  ctx.fillStyle = 'rgb(92, 86, 78)';
-  ctx.fillText(sku.slice(0, 14), 128, 162);
-  ctx.font = '500 14px system-ui, sans-serif';
-  ctx.fillStyle = 'rgb(118, 110, 100)';
-  ctx.fillText(title.slice(0, 22), 128, 198);
+  if (isTasting) {
+    ctx.font = '600 28px Georgia, serif';
+    ctx.fillText('PRIVILEGE', 128, 108);
+    ctx.font = '600 20px system-ui, sans-serif';
+    ctx.fillStyle = 'rgb(92, 86, 78)';
+    ctx.fillText('TASTING · 1 PC', 128, 150);
+    ctx.font = '500 14px system-ui, sans-serif';
+    ctx.fillStyle = 'rgb(118, 110, 100)';
+    ctx.fillText(sku.slice(0, 18), 128, 188);
+  } else {
+    const initials = title
+      .replace(/[^A-Za-z0-9\s]/g, ' ')
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((w) => w[0].toUpperCase())
+      .join('') || sku.slice(0, 2);
+    ctx.font = '600 54px Georgia, serif';
+    ctx.fillText(initials, 128, 118);
+    ctx.font = '600 18px system-ui, sans-serif';
+    ctx.fillStyle = 'rgb(92, 86, 78)';
+    ctx.fillText(sku.slice(0, 14), 128, 162);
+    ctx.font = '500 14px system-ui, sans-serif';
+    ctx.fillStyle = 'rgb(118, 110, 100)';
+    ctx.fillText(title.slice(0, 22), 128, 198);
+  }
 
   const tex = new THREE.CanvasTexture(cvs);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -189,9 +236,9 @@ function cloneAndFitSubGlb(templateRoot, dims) {
   const box = new THREE.Box3().setFromObject(clone);
   const size = box.getSize(new THREE.Vector3());
   const center = box.getCenter(new THREE.Vector3());
-  const maxW = Math.min(0.074, (dims && dims.w) ? dims.w * 1.06 : 0.072);
-  const maxD = Math.min(0.080, (dims && dims.d) ? dims.d * 1.06 : 0.078);
-  const maxH = 0.0255;
+  const maxW = Math.min(0.076, (dims && dims.w) ? dims.w * 1.06 : 0.076);
+  const maxD = Math.min(0.082, (dims && dims.d) ? dims.d * 1.06 : 0.082);
+  const maxH = 0.0265;
   const sx = size.x > 0.0001 ? maxW / size.x : 1;
   const sz = size.z > 0.0001 ? maxD / size.z : 1;
   const sy = size.y > 0.0001 ? maxH / size.y : 1;
@@ -213,6 +260,7 @@ function bindAutoLabelTexture(rootObj, tex) {
       if (!m) return;
       if (String(m.name || '') === 'MAT_AUTO_LABEL') {
         m.map = tex || null;
+        if (tex) tex.colorSpace = THREE.SRGBColorSpace;
         m.color.setHex(0xffffff);
         m.roughness = 0.85;
         m.metalness = 0.0;
@@ -1144,37 +1192,42 @@ export async function mountGlbStage(container, opts) {
           }
         };
 
+        const hydrateHeroInstance = (heroTemplate) => {
+          if (!heroTemplate || disposed || slot.gen !== myGen) return;
+          const inst = cloneAndFitSubGlb(heroTemplate, slot.dims);
+          const fallbackTex = buildWarmPaperNameplateTexture(item);
+          const hasMat = bindAutoLabelTexture(inst, fallbackTex);
+          const meta = {
+            bayIdx: i,
+            skuId: item.skuId || item.sku || item.id,
+            renderTier: 'hero_3d',
+            formFactor: assets.formFactor,
+            sourceGlb: assets.heroGlbUrl,
+            hasAutoLabelMat: hasMat,
+            hasTexture: hasMat ? Boolean(fallbackTex) : true,
+            isFallbackNameplate: hasMat ? true : false,
+            minY: 0.0
+          };
+          mountBundleSubInstance(slot, myGen, item, inst, meta);
+          if (hasMat && assets.thumbUrl) {
+            loadProductTexture(assets.thumbUrl, 3000).then((tex) => {
+              if (disposed || slot.gen !== myGen || !tex) return;
+              bindAutoLabelTexture(inst, tex);
+              meta.hasTexture = true;
+              meta.isFallbackNameplate = false;
+            });
+          }
+        };
+
         if (assets.renderTier === 'hero_3d' && assets.heroGlbUrl) {
           const cachedHero = subGlbTemplateCache.get(assets.heroGlbUrl);
           if (cachedHero) {
-            const inst = cloneAndFitSubGlb(cachedHero, slot.dims);
-            mountBundleSubInstance(slot, myGen, item, inst, {
-              bayIdx: i,
-              skuId: item.skuId || item.sku || item.id,
-              renderTier: 'hero_3d',
-              formFactor: assets.formFactor,
-              sourceGlb: assets.heroGlbUrl,
-              hasAutoLabelMat: false,
-              hasTexture: true,
-              isFallbackNameplate: false,
-              minY: 0.0
-            });
+            hydrateHeroInstance(cachedHero);
           } else {
             loadSubGlbTemplate(loader, assets.heroGlbUrl, 3000).then((tpl) => {
               if (disposed || slot.gen !== myGen) return;
               if (tpl) {
-                const inst = cloneAndFitSubGlb(tpl, slot.dims);
-                mountBundleSubInstance(slot, myGen, item, inst, {
-                  bayIdx: i,
-                  skuId: item.skuId || item.sku || item.id,
-                  renderTier: 'hero_3d',
-                  formFactor: assets.formFactor,
-                  sourceGlb: assets.heroGlbUrl,
-                  hasAutoLabelMat: false,
-                  hasTexture: true,
-                  isFallbackNameplate: false,
-                  minY: 0.0
-                });
+                hydrateHeroInstance(tpl);
               } else {
                 loadSubGlbTemplate(loader, assets.baseGlbUrl, 3000).then(hydrateAutoBase);
               }

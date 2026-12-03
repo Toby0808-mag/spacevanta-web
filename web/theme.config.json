@@ -265,6 +265,7 @@
         "sv_endpoint_bundle": "https://space-vanta-bundle.huzetao.workers.dev",
         "sv_endpoint_mto": "https://space-vanta-mto-status.huzetao.workers.dev",
         "sv_endpoint_promotion": "https://space-vanta-promotion.huzetao.workers.dev",
+        "sv_endpoint_catalog": "",
         "sv_default_market": "hk",
         "sv_season_enabled": true,
         "sv_models_base": "https://assets.spacevanta.com/assets/bundle",
