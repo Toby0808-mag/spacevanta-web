@@ -7,7 +7,7 @@ main = "src/index.js"
 compatibility_date = "2025-11-01"
 
 [vars]
-WORKER_VERSION = "promotion-r002"
+WORKER_VERSION = "promotion-r003"
 SCHEMA_VERSION = "0002"
 DEFAULT_MARKET = "hk"
 DOWNSTREAM_TIMEOUT_MS = "2800"

@@ -16,7 +16,7 @@ import { fetchTastingPoolFromCatalog, fetchShippingBaseline, getMarketMeta, form
 import { issuePrivilegeSoftToken } from './auth.js';
 
 const VALID_MARKETS = new Set(['hk', 'us', 'gb', 'ca', 'au', 'sg']);
-const OPERATOR_DISCLOSURE = 'Operated by Guangdong Space Cross-Border E-Commerce Logistics Co., Ltd. (广东空间跨境电商物流有限公司) — Cross-border curation & Dongguan QC consolidation hub.';
+const OPERATOR_DISCLOSURE = 'Space Vanta is operated exclusively by Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (广东空间跨境电商物流有限公司, Dongguan, China). Payment collection is facilitated via CHINA SHIPPING GROUPS LIMITED (Hong Kong) solely for Stripe payment processing.';
 
 function safeJson(raw, fallback) {
   if (raw == null) return fallback;
@@ -381,10 +381,14 @@ export async function buildPrivilegeHub(env, { market, season, sv_season, auth, 
         level2: freightRes.level2
       });
     } else if (prog.primitive_type === 'PM_03_STAMP_RESERVE') {
+      const isFission = prog.program_id !== 'pm03_stamp_renewal';
       mechanisms.push({
         programId: prog.program_id,
         primitive: prog.primitive_type,
         levelCode: prog.level_code,
+        fissionInstance: isFission,
+        codeLabel: isFission ? prog.program_id.toUpperCase() : 'PM-03',
+        badge: isFission ? 'Zero-Code D1 Fission' : undefined,
         title: prog.title_en,
         subtitle: prog.subtitle_en,
         guestPreviewBadge: prog.guest_preview_badge,
@@ -498,7 +502,8 @@ export async function handlePreselect(env, body, auth) {
       market,
       preselectedSku: requestedSku,
       expressActivated: activateExpress && (expressRem === -1 || expressRem > 0),
-      privToken: token
+      privToken: token,
+      _sv_priv_token: token
     }
   };
 }
@@ -699,7 +704,10 @@ export async function handleOrdersPaidWebhook(env, payload) {
   }
 
   // 3) PM-03 Verified Paid-Order Stamp & Auto Cycle Renewal at target_stamps (3)
+  // Anti-farming guard (PR #79 Step 3-3): require qualifying routine (paidQty >= 3),
+  // pre-discount subtotal >= market sea/direct free threshold, or verified PM-01/PM-02 L2 redemption.
   let renewedCycle = null;
+  let stampQualified = false;
   if (pm03) {
     const dupStamp = await env.DB.prepare(
       "SELECT ledger_id FROM privilege_redemption_ledger WHERE shopline_order_id = ? AND program_id = ? AND action_type = 'STAMP_EARN'"
@@ -708,50 +716,99 @@ export async function handleOrdersPaidWebhook(env, payload) {
     if (!dupStamp) {
       const rule = safeJson(pm03.renewal_rule_json, { target_stamps: 3, renew_grants: { pm01_5plus1_tasting: 3, pm02_freight_levels: 1 } });
       const targetStamps = Number(rule.target_stamps || 3);
-      const w3 = walletByProgram.get(pm03.program_id);
-      const nextStamps = Number(w3?.verified_stamps || 0) + 1;
-      const curCycle = Number(w3?.passbook_cycle || 1);
+      const minStampPaidCount = Number(rule.min_stamp_paid_count ?? 3);
 
-      await env.DB.batch([
-        env.DB.prepare(
-          `INSERT INTO privilege_redemption_ledger
-           (ledger_id, shopline_order_id, customer_id, program_id, action_type, tasting_sku_id, freight_level_applied, sv_subsidy_cents, currency, created_at)
-           VALUES (?, ?, ?, ?, 'STAMP_EARN', NULL, NULL, 0, ?, ?)`
-        ).bind(`led_${orderId}_${pm03.program_id}_stamp`, orderId, customerId, pm03.program_id, currency, now),
-        env.DB.prepare(
-          'UPDATE privilege_member_wallets SET verified_stamps = ?, updated_at = ? WHERE customer_id = ? AND program_id = ?'
-        ).bind(nextStamps, now, customerId, pm03.program_id)
-      ]);
-      actions.push('PM03_STAMP_EARNED');
+      // Compute paid full-size item quantity (excluding $0 tasting seat lines) and pre-discount subtotal
+      let paidItemQty = 0;
+      let lineSubtotalCents = 0;
+      for (const li of lineItems) {
+        if (getLineProperty(li, '_sv_priv_seat_claim') === '1') continue;
+        const q = Math.max(0, Number(li.quantity ?? 1));
+        paidItemQty += q;
+        const unitCents = li.price_cents != null
+          ? Number(li.price_cents)
+          : (li.price != null ? Math.round(Number(li.price) * 100) : 0);
+        if (Number.isFinite(unitCents) && unitCents > 0) lineSubtotalCents += unitCents * q;
+      }
+      const orderSubtotalCents = payload.subtotal_price_cents != null
+        ? Number(payload.subtotal_price_cents)
+        : (payload.subtotal_price != null
+          ? Math.round(Number(payload.subtotal_price) * 100)
+          : (payload.total_line_items_price != null
+            ? Math.round(Number(payload.total_line_items_price) * 100)
+            : lineSubtotalCents));
 
-      if (nextStamps >= targetStamps) {
-        const newCycle = curCycle + 1;
-        renewedCycle = newCycle;
-        const renewGrants = rule.renew_grants || { pm01_5plus1_tasting: 3, pm02_freight_levels: 1 };
-        const renewStmts = [
+      const orderMarket = normalizeMarket(payload.market || payload.shipping_address?.country_code, env.DEFAULT_MARKET || 'us');
+      let subtotalThresholdCents = null;
+      if (orderSubtotalCents > 0 && paidItemQty < minStampPaidCount && !privTastingLine && !hasExpressLine) {
+        const baseline = await fetchShippingBaseline(env, {
+          market: orderMarket,
+          preDiscountSubtotalCents: orderSubtotalCents,
+          paidItemCount: Math.max(1, paidItemQty)
+        });
+        if (!baseline.degraded) {
+          subtotalThresholdCents = baseline.baseSeaThresholdCents != null
+            ? baseline.baseSeaThresholdCents
+            : baseline.baseAirThresholdCents;
+        }
+      }
+
+      stampQualified = Boolean(
+        paidItemQty >= minStampPaidCount ||
+        privTastingLine ||
+        hasExpressLine ||
+        (subtotalThresholdCents != null && orderSubtotalCents >= subtotalThresholdCents)
+      );
+
+      if (!stampQualified) {
+        actions.push('PM03_STAMP_SKIPPED_BELOW_THRESHOLD');
+      } else {
+        const w3 = walletByProgram.get(pm03.program_id);
+        const nextStamps = Number(w3?.verified_stamps || 0) + 1;
+        const curCycle = Number(w3?.passbook_cycle || 1);
+
+        await env.DB.batch([
           env.DB.prepare(
             `INSERT INTO privilege_redemption_ledger
              (ledger_id, shopline_order_id, customer_id, program_id, action_type, tasting_sku_id, freight_level_applied, sv_subsidy_cents, currency, created_at)
-             VALUES (?, ?, ?, ?, 'CYCLE_RENEW', NULL, NULL, 0, ?, ?)`
-          ).bind(`led_${orderId}_${pm03.program_id}_renew`, orderId, customerId, pm03.program_id, currency, now),
+             VALUES (?, ?, ?, ?, 'STAMP_EARN', NULL, NULL, 0, ?, ?)`
+          ).bind(`led_${orderId}_${pm03.program_id}_stamp`, orderId, customerId, pm03.program_id, currency, now),
           env.DB.prepare(
-            'UPDATE privilege_member_wallets SET passbook_cycle = ?, verified_stamps = 0, updated_at = ? WHERE customer_id = ? AND program_id = ?'
-          ).bind(newCycle, now, customerId, pm03.program_id)
-        ];
-        for (const [pid, addGrant] of Object.entries(renewGrants)) {
-          const gVal = Number(addGrant || 0);
-          if (gVal > 0) {
-            renewStmts.push(
-              env.DB.prepare(
-                'UPDATE privilege_member_wallets SET passbook_cycle = ?, granted_credits = ?, used_credits = 0, updated_at = ? WHERE customer_id = ? AND program_id = ?'
-              ).bind(newCycle, gVal, now, customerId, pid)
-            );
+            'UPDATE privilege_member_wallets SET verified_stamps = ?, updated_at = ? WHERE customer_id = ? AND program_id = ?'
+          ).bind(nextStamps, now, customerId, pm03.program_id)
+        ]);
+        actions.push('PM03_STAMP_EARNED');
+
+        if (nextStamps >= targetStamps) {
+          const newCycle = curCycle + 1;
+          renewedCycle = newCycle;
+          const renewGrants = rule.renew_grants || { pm01_5plus1_tasting: 3, pm02_freight_levels: 1 };
+          const renewStmts = [
+            env.DB.prepare(
+              `INSERT INTO privilege_redemption_ledger
+               (ledger_id, shopline_order_id, customer_id, program_id, action_type, tasting_sku_id, freight_level_applied, sv_subsidy_cents, currency, created_at)
+               VALUES (?, ?, ?, ?, 'CYCLE_RENEW', NULL, NULL, 0, ?, ?)`
+            ).bind(`led_${orderId}_${pm03.program_id}_renew`, orderId, customerId, pm03.program_id, currency, now),
+            env.DB.prepare(
+              'UPDATE privilege_member_wallets SET passbook_cycle = ?, verified_stamps = 0, updated_at = ? WHERE customer_id = ? AND program_id = ?'
+            ).bind(newCycle, now, customerId, pm03.program_id)
+          ];
+          for (const [pid, addGrant] of Object.entries(renewGrants)) {
+            const gVal = Number(addGrant || 0);
+            if (gVal > 0) {
+              renewStmts.push(
+                env.DB.prepare(
+                  'UPDATE privilege_member_wallets SET passbook_cycle = ?, granted_credits = ?, used_credits = 0, updated_at = ? WHERE customer_id = ? AND program_id = ?'
+                ).bind(newCycle, gVal, now, customerId, pid)
+              );
+            }
           }
+          await env.DB.batch(renewStmts);
+          actions.push(`PM03_CYCLE_RENEWED_TO_${newCycle}`);
         }
-        await env.DB.batch(renewStmts);
-        actions.push(`PM03_CYCLE_RENEWED_TO_${newCycle}`);
       }
     } else {
+      stampQualified = true;
       actions.push('PM03_IDEMPOTENT_SKIP');
     }
   }
@@ -767,6 +824,7 @@ export async function handleOrdersPaidWebhook(env, payload) {
     orderId,
     customerId,
     actions,
+    stampQualified,
     svCoveredExpress,
     orderFulfillmentTag,
     renewedCycle,

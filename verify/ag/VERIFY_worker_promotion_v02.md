@@ -67,3 +67,16 @@
    - 当开启 `PROMOTION_V2_LIVE="true"` 并网 `workers/promotion` 后，因为 `PM-01` 初始授信 `3` 席且 `PM-03` 设 `target_stamps = 3`，第 3 笔实付单（`ORD-T07-1003`）同时满足第 3 枚实付章，**触发了 `PM-03` Cycle 1 -> Cycle 2 自动续席，将可用席位立即恢复为 `3`**（与 `V-PR-10` 行为 100% 一致）。
    - **生产运维提示**：正式上线切流 `PROMOTION_V2_LIVE="true"` 后，Shopline `orders/paid` Webhook 统一指向 `workers/promotion/privilege/webhook/orders-paid` 即可（即便同时投递，两端共享 `privilege_redemption_ledger` 唯一索引亦保证零重复扣减）；若业务希望用户在用完 3 席后短暂进入 `0/3` 耗尽态，只需在 D1 `privilege_programs` 将 `PM-03` 的 `target_stamps` 调为 `>3` 即可，零改代码。
 3. **`V-WK-12` 路径隔离说明**：在当前未合入 PR #70 的 `ag/worker-promotion-privilege-v02` 分支工作树内尚无 `workers/catalog/wrangler.toml` 文件（待三 Worker 批审合入 `main` 后即同树具备）。
+
+---
+
+## 四、 R3 专项校准与实机前后端直连验收（`promotion-r003` · `V-PR-01 .. V-PR-15` 15/15 PASS）
+
+围绕 PR #79 切流清关单 Step 3 三项跨线校准与 `sv-theme/privilege-pass`（PR #92）独立页联调，本轮（R3）在本地 Node 22 `node:sqlite` 隔离 D1 沙盒（`workers/promotion/tests/sandbox_local_r03.mjs`）及真实 Playwright Chromium 浏览器中完成了 **15/15** 全量验证：
+
+| 用例编号 | R3 专项新增/校准场景 | 结果 | 实测证据 |
+| :--- | :--- | :---: | :--- |
+| **V-PR-13** | `PM-03` 集章防刷守卫（PR #79 Step 3-3） | **PASS** | 单件 `$9.90` 拆单实付触发 `PM03_STAMP_SKIPPED_BELOW_THRESHOLD`（`stampQualified: false, stampsVerified: 0`）；3 件有效套组实付得第 1 章；单件 `$60.00`（达美区海运门槛 `$55`）实付得第 2 章。 |
+| **V-PR-14** | 零改码 D1 裂变热插拔 Upsert | **PASS** | `POST /privilege/admin/program`（`upsert: true`, `pm03b_microbatch`）返回 `201 created: true`，`/privilege/hub` 即时输出 4 张机制卡（含 `fissionInstance: true, codeLabel: "PM03B_MICROBATCH"`），停用后回退 3 张。 |
+| **V-PR-15** | **`sv-theme/privilege-pass` (PR #92) ↔ 真实 `promotion-r003` HTTP 全栈直连 E2E** | **PASS** | 零 Mock 接口：真实浏览器直连 `promotion-r003` 捕获并修复了 Guest→Member 切换的浏览器 HTTP 缓存碰撞问题（`GET /privilege/hub` 改为 `Cache-Control: no-store` + `Vary: Origin, X-SV-Customer-Id, X-SV-Customer-Sig`）；修后实测 Guest `0/3` → Member HMAC 立即解锁 `3/3`、美区 `$55.00 -> $45.00` & `$130.00 -> $105.00`、`PRIV-TASTE-SYNCING` (`checkoutReady: false`) 真实触发 Spike 2 置灰、点击预装实时签发 HMAC `_sv_priv_token` 落 `sv_routine_draft_v1`、加区 `edible=0`（`0` 食饮 / `1` 非食饮）、D1 热插拔直出 `4` 卡、`pageErrors = 0`。 |
+

@@ -67,17 +67,23 @@ export async function fetchTastingPoolFromCatalog(env, { market, season, sv_seas
       ok: true,
       degraded: false,
       caNonFoodOnly: Boolean(data.caNonFoodOnly),
-      items: safeItems.map((it) => ({
-        skuId: it.skuId,
-        title: it.title,
-        edible: Boolean(it.edible),
-        unitPriceCents: 0,
-        currency: it.currency || getMarketMeta(market).currency,
-        formFactor: it.formFactor || 'pouch',
-        labReportRef: it.labReportRef || 'CNAS-VERIFIED',
-        shoplineHandle: it.shoplineHandle || null,
-        variantId: it.variantId || null
-      }))
+      items: safeItems.map((it) => {
+        const handle = it.shoplineHandle || null;
+        const labRef = it.labReportId || it.labReportRef || 'CNAS-VERIFIED';
+        return {
+          skuId: it.skuId,
+          title: it.title,
+          edible: Boolean(it.edible),
+          unitPriceCents: 0,
+          currency: it.currency || getMarketMeta(market).currency,
+          formFactor: it.formFactor || 'tasting_sachet',
+          labReportRef: labRef,
+          labReportId: labRef,
+          shoplineHandle: handle,
+          checkoutReady: Boolean(handle && it.checkoutReady !== false),
+          variantId: it.variantId || null
+        };
+      })
     };
   } catch (err) {
     return { ok: false, degraded: true, reason: String(err?.message || 'catalog_timeout'), items: [] };

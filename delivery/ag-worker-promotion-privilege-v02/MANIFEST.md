@@ -5,6 +5,7 @@ REDELIVERY: no
 ## 新增
 A|verify/ag/VERIFY_worker_promotion_v02.md
 A|verify/ag/WORKER_SANDBOX_R2.md
+A|verify/ag/WORKER_SANDBOX_R3.md
 A|workers/promotion/CHANGELOG.md
 A|workers/promotion/CONTRACT.md
 A|workers/promotion/DEPLOY.md
@@ -17,6 +18,7 @@ A|workers/promotion/src/auth.js
 A|workers/promotion/src/engine.js
 A|workers/promotion/src/ports.js
 A|workers/promotion/tests/promotion_v_pr_01_12.mjs
+A|workers/promotion/tests/sandbox_local_r03.mjs
 A|workers/promotion/wrangler.toml
 
 ## 删除
