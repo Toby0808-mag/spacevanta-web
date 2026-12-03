@@ -661,8 +661,19 @@ await runTest('V-WK-11', '折前免邮核算、美区 Air Co-Pay 隔离与英区
   });
   assert.equal(caCart.json.shippingContext.usAirFreeGapFormatted, null);
   assert.equal(caCart.json.shippingContext.usAirUpgradeHint, null);
+  assert.ok(/Consolidated DDP Parcel/i.test(caCart.json.shippingContext.oneParcelNote || ''), 'oneParcelNote must use Consolidated DDP Parcel wording');
+  assert.equal(/Space Express|squeeze honey|Sold by/i.test(JSON.stringify(caCart.json)), false, 'Zero banned terms allowed in bundle evaluate response');
 
-  return `US $56->$51.52 seaFreeQualified=true & usAirGap=$74.00 (live shipping-intelligence); GB ${gbHigh.json.pricing.formattedFinalTotal} triggered >£135 warning & null US air; CA null US air`;
+  // Backward-compat alias GET /scene/items (for sv-driver-hub.js:651)
+  const compatAll = await reqJson(`${BUNDLE_URL}/scene/items?market=us`);
+  assert.equal(compatAll.status, 200);
+  assert.equal(compatAll.json.ok, true);
+  assert.ok(Array.isArray(compatAll.json.items) && compatAll.json.items.length >= 20, 'GET /scene/items must return flat items');
+  const compatOne = await reqJson(`${BUNDLE_URL}/scene/items?collection=30cm-compact-coffee-corner&market=us`);
+  assert.equal(compatOne.status, 200);
+  assert.equal(compatOne.json.scene?.sceneSlug, '30cm-compact-coffee-corner');
+
+  return `US $56->$51.52 seaFreeQualified=true & usAirGap=$74.00 (live shipping-intelligence); GB ${gbHigh.json.pricing.formattedFinalTotal} triggered >£135 warning & null US air; CA null US air; GET /scene/items compat OK`;
 });
 
 // ============================================================================
@@ -700,6 +711,16 @@ await runTest('V-WK-12', '前端 CatalogFeedAdapter 一键切流与禁区扫描'
   assert.ok(usItems.some((i) => i.skuId === 'P1-05R' && i.checkoutReady === true));
   assert.ok(usItems.some((i) => i.skuId === 'P1-NEW-01' && i.renderTier === 'auto_mproto'));
 
+  // L4 Wave 1A alignment: verify privilege tasting SKUs expose formFactor === 'tasting_sachet' end-to-end (catalog -> bundle)
+  const sceneUs = await reqJson(`${BUNDLE_URL}/bundle/scenes/30cm-compact-coffee-corner?market=us`);
+  assert.equal(sceneUs.status, 200);
+  assert.equal(sceneUs.json.scene?.hybridBootstrap?.bay6Privilege?.tastingItem?.skuId, 'PRIV-TASTE-01');
+  assert.equal(sceneUs.json.scene?.hybridBootstrap?.bay6Privilege?.tastingItem?.formFactor, 'tasting_sachet', 'PRIV-TASTE-01 must expose formFactor=tasting_sachet');
+  const sceneCa = await reqJson(`${BUNDLE_URL}/bundle/scenes/30cm-compact-coffee-corner?market=ca`);
+  assert.equal(sceneCa.status, 200);
+  assert.equal(sceneCa.json.scene?.hybridBootstrap?.bay6Privilege?.tastingItem?.skuId, 'PRIV-TASTE-CA-01');
+  assert.equal(sceneCa.json.scene?.hybridBootstrap?.bay6Privilege?.tastingItem?.formFactor, 'tasting_sachet', 'PRIV-TASTE-CA-01 must expose formFactor=tasting_sachet');
+
   // Repo static boundary scan: zero protected-data.json / shipping-intelligence / checkout modifications; zero KV bindings
   const diffFiles = execSync('git diff --name-only origin/main', { encoding: 'utf8' }).split('\n').filter(Boolean);
   assert.equal(diffFiles.includes('protected-data.json'), false, 'protected-data.json must have 0 edits');
@@ -710,7 +731,7 @@ await runTest('V-WK-12', '前端 CatalogFeedAdapter 一键切流与禁区扫描'
   const bundleToml = fs.readFileSync('workers/bundle/wrangler.toml', 'utf8');
   assert.equal(/kv_namespaces/i.test(catalogToml + bundleToml), false, 'Zero KV bindings allowed (KV Five-Ban)');
 
-  return `Unmodified CatalogFeedAdapter.js hydrated ${loaded.length} live SKUs via setEndpoint(); protected-data/shipping/checkout diffs=0; KV bindings=0`;
+  return `Unmodified CatalogFeedAdapter.js hydrated ${loaded.length} live SKUs via setEndpoint(); tasting_sachet verified; protected-data/shipping/checkout diffs=0; KV bindings=0`;
 });
 
 const failed = results.filter((r) => r.status !== 'PASS');

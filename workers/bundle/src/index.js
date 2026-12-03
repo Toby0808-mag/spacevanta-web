@@ -242,6 +242,28 @@ export default {
           items: res.scene ? res.scene.items : []
         }, res.ok ? 200 : 404, cors, cacheHeader);
       }
+      if (path === '/scene/items' && req.method === 'GET') {
+        const col = url.searchParams.get('collection') || url.searchParams.get('slug') || url.searchParams.get('handle') || '';
+        const res = await evaluateScenesList(env, url.searchParams, col || null, assertionHeaders);
+        if (col) {
+          const sc = res.scene || null;
+          return jsonResponse({
+            ok: Boolean(sc),
+            collection: col,
+            market: res.market,
+            scene: sc,
+            items: sc ? sc.items : []
+          }, sc ? 200 : 404, cors, cacheHeader);
+        }
+        const scenes = Array.isArray(res.scenes) ? res.scenes : [];
+        const flatItems = scenes.flatMap((s) => Array.isArray(s.items) ? s.items : []);
+        return jsonResponse({
+          ok: true,
+          market: res.market,
+          scenes,
+          items: flatItems
+        }, 200, cors, cacheHeader);
+      }
       if (path === '/bundle/signal' && req.method === 'POST') {
         const body = await req.json().catch(() => ({}));
         const kind = String(body.kind || '').trim();

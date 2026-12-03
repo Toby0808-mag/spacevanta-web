@@ -12,7 +12,7 @@
 
 ## 2. 向下兼容只读与运维端点
 - `GET /bundle/pool`（代理 `env.CATALOG` `/catalog/bundle-pool`）
-- `GET /bundle/featured`、`GET /bundle/set`、`GET /bundle/offer`、`POST /bundle/signal`
+- `GET /bundle/featured`、`GET /bundle/set`、`GET /bundle/offer`、`GET /scene/items`（兼容 `sv-driver-hub.js`）、`POST /bundle/signal`
 - `GET /health`（只读自检 D1 / `CATALOG` / `SHIPPING` 绑定态，零密钥泄露）
 - `GET /version`（返回 `bundle-r002` 与 `schemaVersion: "0002"`）
 

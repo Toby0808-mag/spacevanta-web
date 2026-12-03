@@ -7,22 +7,27 @@
 - `requests/BACKEND/workers-catalog-and-bundle-v02.approval.md` 已落 `main`
 - `requests/CFOPS/catalog-bundle-bindings-v02.approval.md` 已落 `main`
 
-## 2. 本次需创建的 Cloudflare 资源与配置
-1. **D1 数据库**：创建 `sv_catalog_db`（记下生产 `database_id` 并填入 `workers/catalog/wrangler.toml`）。
-2. **Secrets**（`wrangler secret put` 或控制台设置，零明文入库）：
-   - `SHOPLINE_STORE_DOMAIN`
-   - `SHOPLINE_ADMIN_ACCESS_TOKEN`
-   - `SHOPLINE_WEBHOOK_SECRET`
-   - `ADMIN_SYNC_TOKEN`
-3. **环境变量**（已在 `wrangler.toml` `[vars]` 配置）：
-   - `DEFAULT_MARKET="hk"`、`CA_PHASE1_NONFOOD_ONLY="true"`、`ALLOW_SEED_FALLBACK="true"`、`SHOPLINE_API_VERSION="v20260901"`
-4. **Cron Triggers**（由 `wrangler.toml` 自动注册）：`*/15 * * * *`、`0 4 * * *`
+## 2. 本次需创建的 Cloudflare 资源与 API 权限配置
+1. **Shopline Admin Custom App API 权限（纯只读，严禁勾选任何 `write_*`）**：
+   - 必选：`read_products`、`read_collections`（或 `read_product_listings`）、`read_metafields`（或 `read_product_metafields` + `read_collection_metafields`）；推荐：`read_inventory`。
+   - 调用端点：`GET https://<SHOPLINE_STORE_DOMAIN>/admin/openapi/v20260901/{products,custom_collections}.json`。
+2. **Cloudflare API Token 权限（仅 Wrangler CLI 部署时需要，零 KV 权限）**：
+   - `Account -> Workers Scripts: Edit`、`Account -> D1: Edit`（自定义域名另加 `Zone -> Workers Routes: Edit`）。
+3. **D1 数据库**：创建 `sv_catalog_db`（记下生产 `database_id` 并填入 `workers/catalog/wrangler.toml`）。
+4. **Secrets**（`wrangler secret put` 或控制台设置，零明文入库）：
+   - `SHOPLINE_STORE_DOMAIN`、`SHOPLINE_ADMIN_ACCESS_TOKEN`、`SHOPLINE_WEBHOOK_SECRET`、`ADMIN_SYNC_TOKEN`
+5. **环境变量**（已在 `wrangler.toml` `[vars]` 配置）：
+   - `WORKER_VERSION="catalog-r001"`、`SCHEMA_VERSION="0002"`、`DEFAULT_MARKET="hk"`、`CA_PHASE1_NONFOOD_ONLY="true"`、`ALLOW_SEED_FALLBACK="true"`、`SHOPLINE_API_VERSION="v20260901"`、`ALLOWED_ORIGINS`
+6. **Cron Triggers**：`*/15 * * * *`（增量）、`0 4 * * *`（全量对账）
 
-## 3. 部署顺序（先文件与建库，后同步与切流）
-1. 部署 Worker 代码：`wrangler deploy --config workers/catalog/wrangler.toml`
-2. 执行线上 D1 迁移（二选一）：
+## 3. 部署顺序（先建库与迁移，再传代码与切流）
+1. 执行线上 D1 迁移（二选一）：
+   - 控制台单行输入框（推荐无 CLI 时）：依次粘贴 `migrations/console/0001_init_catalog.console.sql` 与 `migrations/console/0002_seed_catalog_v1.console.sql`
    - CLI：`wrangler d1 migrations apply sv_catalog_db --remote --config workers/catalog/wrangler.toml`
-   - 控制台单行输入框：依次粘贴 `migrations/console/0001_init_catalog.console.sql` 与 `migrations/console/0002_seed_catalog_v1.console.sql`
+2. 上传并部署 Worker 代码（二选一）：
+   - **Cloudflare Dashboard 直接上传**：使用三端交付包中的预编译单文件 `space-vanta-catalog.worker.js`（ES Module，零外部依赖，Compatibility Date ≥ `2025-11-01`），随后在 Settings 绑定 D1 `DB`、变量、Secrets 与 2 条 Cron。
+   - **Wrangler CLI**：`wrangler deploy --config workers/catalog/wrangler.toml`
+   - 完整操作与逐项配置见 `delivery/ag-workers-catalog-bundle-v02/CLOUDFLARE_UPLOAD_AND_API_GUIDE.md`。
 3. 健康与契约自检：
    - `GET https://space-vanta-catalog.<subdomain>.workers.dev/health` -> 预期 `200` 且 `d1Ready: true`
    - `GET .../version` -> 预期 `catalog-r001`

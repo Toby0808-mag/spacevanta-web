@@ -18,7 +18,7 @@
 | GET `/bundle/scenes/:slug?market={market}&season={auto\|off}` | 单场景整套报价、`individualPieces`、`cornerMtoMount`、`hybridBootstrap` 与第 6 格试吃席位初始态 |
 | POST `/bundle/evaluate` | 统一三态实时评估：`{ market, mode: "scene_standalone"\|"scene_hybrid"\|"bundle_standalone", anchorPool?, sceneSlug?, bays: [{bayIndex:1..6, skuId, engravingText?}], claimPrivilegeTasting?, dietFilters?, customerToken? }`（向下兼容 `{items:[{variantId,qty}]}`）；返回 `tier`（Plan 1-A：`5%/8%/10%` + `SV-ROUTINE-10-PRIV`）、`pricing`（本币最小单位 + ISO `currency`）、`bay6Privilege`、`rules`（`minSkus:3, maxQty:6, maxPerSku:2, crossPoolLimit:2, dietConflicts`）、`shippingContext`（折前原价只读调 `env.SHIPPING`、美区专属 Air Co-Pay、英区 `>£135` 温和提醒）、`mixedMto`、`cartPlan`（D1 幂等） |
 | GET `/bundle/offer?count=N` | 向下兼容：当前 1-A 阶梯与折扣标签 |
-| GET `/bundle/set`、`/bundle/featured`、`/bundle/pool` | 向下兼容只读路由：底层代理 `env.CATALOG` 与三态引擎（60s SWR 缓存） |
+| GET `/bundle/set`、`/bundle/featured`、`/bundle/pool`、`/scene/items` | 向下兼容只读路由：底层代理 `env.CATALOG` 与三态引擎（含 `sv-driver-hub.js` 场景拉取兼容，60s SWR 缓存） |
 | POST `/bundle/signal` | 向下兼容：匿名计数（落 D1） |
 | GET `/health`、`/version` | 健康检查（D1 / `CATALOG` / `SHIPPING` 绑定只读自检）与版本 |
 - 非公开 Webhook：`POST /bundle/webhook/orders-paid`（强制 `X-Shopline-Hmac-Sha256`，仅在订单含 `_sv_priv_seat_claim="1"` 时幂等扣减会员试吃席位）。

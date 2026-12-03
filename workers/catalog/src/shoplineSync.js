@@ -10,7 +10,7 @@ const VALID_POOLS = new Set([
 ]);
 
 const VALID_FORM_FACTORS = new Set([
-  'pouch', 'stick_box', 'tin_jar', 'craft_box', 'flat_case', 'cup'
+  'pouch', 'stick_box', 'tin_jar', 'craft_box', 'flat_case', 'cup', 'tasting_sachet'
 ]);
 
 const EXPLICIT_EDIBLE_SKUS = new Set(['P5-02R', 'P5-06']);
@@ -91,6 +91,7 @@ function inferEligibleFlags(poolId, rawEligible) {
 function inferFormFactor(poolId, rawFormFactor) {
   const norm = String(rawFormFactor || '').trim().toLowerCase().replace(/-/g, '_');
   if (VALID_FORM_FACTORS.has(norm)) return norm;
+  if (poolId === 'privilege_tasting') return 'tasting_sachet';
   if (/^pool_[1-3]$/.test(poolId)) return 'pouch';
   return 'craft_box';
 }

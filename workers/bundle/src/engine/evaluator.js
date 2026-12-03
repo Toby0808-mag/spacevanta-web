@@ -219,7 +219,7 @@ export async function evaluateScenesList(env, urlParams, singleSlug = null, asse
           totalGranted: entitlement.totalGranted,
           maxPerBundle: 1,
           tastingItem: privCandidate
-            ? { skuId: privCandidate.skuId, title: privCandidate.title, unitPriceCents: 0, addedShippingCents: 0, currency: privCandidate.currency }
+            ? { skuId: privCandidate.skuId, title: privCandidate.title, formFactor: privCandidate.formFactor || 'tasting_sachet', unitPriceCents: 0, addedShippingCents: 0, currency: privCandidate.currency }
             : null,
           registerAction: !entitlement.registered
             ? { label: 'Register for 3 Free Tasting Seats', totalGrant: 3, preserveDraftKey: 'sv_routine_draft_v1', returnParam: 'claim_tasting=1' }
@@ -540,6 +540,7 @@ export async function evaluateBundleRequest(env, rawBody, assertionHeaders = nul
         tastingItem: {
           skuId: compliantTasting.skuId,
           title: compliantTasting.title,
+          formFactor: compliantTasting.formFactor || 'tasting_sachet',
           unitPriceCents: 0,
           addedShippingCents: 0,
           currency: compliantTasting.currency,
@@ -561,6 +562,7 @@ export async function evaluateBundleRequest(env, rawBody, assertionHeaders = nul
         tastingItem: {
           skuId: compliantTasting.skuId,
           title: compliantTasting.title,
+          formFactor: compliantTasting.formFactor || 'tasting_sachet',
           unitPriceCents: 0,
           addedShippingCents: 0,
           currency: compliantTasting.currency,

@@ -57,3 +57,15 @@
 | **V-WK-10** | 防套利删品降档与 `orders/paid` 扣次隔离 | **PASS** | 295 ms | 评估/加购阶段 `remainingCredits` 保持 `3` 不扣减；`POST /bundle/webhook/orders-paid` 扣减 `3 -> 2`，重复投递同一 `ORD-T07-1001` 幂等返回 `alreadyProcessed: true`（仍为 `2`）；删品至 4 件付费品自动剥离试吃行（`tastingStripped: true`）并降回 `8%`；继续扣至 `0/3` 后退回 `EXHAUSTED_OR_PAID_6TH` + `upgradePreviewT3B`。 |
 | **V-WK-11** | 折前免邮核算、美区 Air Co-Pay 隔离与英区 `>£135` 预警 | **PASS** | 160 ms | 美区折前 `$56.00`（8% 折后 `$51.52`）直连本地真实 `shipping-intelligence`（`source: "shipping_intelligence_live"`）仍判 `seaFreeQualified: true`、`usAirFreeGapFormatted: "$74.00"`；英区折后 `£151.92 > £135` 触发 `ukCustomsOver135Warning` 且 `usAirFreeGapFormatted / usAirUpgradeHint` 为 `null`；加区 `usAir*` 严格为 `null`。 |
 | **V-WK-12** | 前端 `CatalogFeedAdapter` 一键切流与禁区扫描 | **PASS** | 62 ms | 零改动 `web/public/sv-driver/catalog-adapter/CatalogFeedAdapter.js` 在 VM 中执行 `setEndpoint()` 切态 `worker_catalog_live` 并通过 `loadSeed()` 实机从本地 `workers/catalog` 拉回 46 款活跃 SKU；全仓扫描 `protected-data.json`、`workers/shipping-intelligence/*`、`checkout*` 改动均为 `0`，KV 绑定为 `0`。 |
+
+---
+
+## 三、 L4 终审对齐收口与 Cloudflare 单文件直传版复测（2026-12-03 · 12/12 PASS）
+
+对照 `design/workers/L4/L4_REVIEW_3workers_catalog_bundle_promotion_v02_FINAL.md`（`L4_RESULT: PASS`）与 `MERGE_AND_CUTOVER_CLEARANCE_3workers_v02.md`，在 `ag/workers-catalog-bundle-v02` 完成三项收口校准后，使用 `wrangler deploy --dry-run --outdir` 预编译生成可直接上传 Cloudflare Dashboard 的单文件 ES Module（`space-vanta-catalog.worker.js` 53.82 KiB / gzip 14.25 KiB；`space-vanta-bundle.worker.js` 53.82 KiB / gzip 13.32 KiB，含预编译 TS `promotionPort.ts`），并在独立持久化目录（`--persist-to` 隔离 SQLite + 独立 `--inspector-port`）**直接挂载预编译单文件**复跑全量 `V-WK-01 .. V-WK-12`：
+
+1. **Wave 1A 第 6 基底对齐（PASS）**：`workers/catalog/src/shoplineSync.js` `VALID_FORM_FACTORS` 纳入 `"tasting_sachet"`、`0002_seed_catalog_v1.sql`（及 `migrations/console/` 单行版）中 `PRIV-TASTE-01` / `PRIV-TASTE-CA-01` 统一标定 `form_factor='tasting_sachet'`，并经 `workers/bundle/src/engine/evaluator.js` 透传至 `bay6Privilege.tastingItem.formFactor`；`V-WK-12` 实机验证美区与加区均端到端返回 `"tasting_sachet"`。
+2. **全站禁词清零与 `Consolidated DDP Parcel` 对齐（PASS）**：`workers/bundle/src/ports/shippingPort.js` 的 `oneParcelNote` 统一采用 `Consolidated DDP Parcel` 措辞，`V-WK-11` 正则全量扫描响应体 `Space Express|squeeze honey|Sold by` 命中为 `0`。
+3. **现网 `sv-driver-hub.js` 向下兼容路由补齐（PASS）**：`workers/bundle/src/index.js` 补齐 `GET /scene/items`（支持无参全量与 `?collection=<slug>` 单场景），`V-WK-11` 实机返回 `200 OK`。
+4. **单文件直传版实机复测结论（`12/12 PASS`）**：`PROMOTION_V2_LIVE="false"`（按用户指令 `Privilege` Worker 与独立页本期保持 **DEFERRED**）下，`space-vanta-catalog.worker.js` + `space-vanta-bundle.worker.js` + 只读 `shipping-intelligence` 全链路 `V-WK-01 .. V-WK-12` **12/12 PASS**（`EXIT=0`）。
+

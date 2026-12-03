@@ -47,7 +47,7 @@ export async function evaluateShippingContext(env, {
     airFreeQualified: false,
     usAirFreeGapFormatted: null,
     usAirUpgradeHint: null,
-    oneParcelNote: 'Consolidated 1-parcel DDP shipping · duties & taxes verified at checkout.',
+    oneParcelNote: 'Consolidated DDP Parcel · duties & taxes verified at checkout.',
     ukCustomsOver135Warning,
     ukZeroVatRatio: market === 'gb' ? ukZeroVatRatio : null
   };
@@ -110,8 +110,8 @@ export async function evaluateShippingContext(env, {
     }
 
     const oneParcelNote = data.dutiesTaxesIncluded
-      ? `1 DDP parcel (${info.country}) · pre-discount subtotal ${formatMoney(preDiscountSubtotalCents, market)} evaluated for shipping thresholds.`
-      : `Consolidated 1-parcel dispatch to ${info.country}.`;
+      ? `Consolidated DDP Parcel (${info.country}) · pre-discount subtotal ${formatMoney(preDiscountSubtotalCents, market)} evaluated for shipping thresholds.`
+      : `Consolidated DDP Parcel dispatch to ${info.country}.`;
 
     return {
       source: 'shipping_intelligence_live',
