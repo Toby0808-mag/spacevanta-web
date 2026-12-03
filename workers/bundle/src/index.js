@@ -35,11 +35,20 @@ function getCorsHeaders(req, env) {
     headers: {
       'Access-Control-Allow-Origin': okOrigin && origin ? origin : allowed[0],
       'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type, Authorization, x-sv-admin, X-Shopline-Hmac-Sha256, X-Shopline-Topic',
+      'Access-Control-Allow-Headers': 'Content-Type, Authorization, x-sv-admin, X-Shopline-Hmac-Sha256, X-Shopline-Topic, X-SV-Customer-Id, X-SV-Customer-Email, X-SV-Customer-Ts, X-SV-Customer-Sig',
       'Access-Control-Max-Age': '86400',
       Vary: 'Origin'
     }
   };
+}
+
+function extractCustomerAssertion(req) {
+  const customerId = req.headers.get('X-SV-Customer-Id') || req.headers.get('x-sv-customer-id') || null;
+  const customerEmail = req.headers.get('X-SV-Customer-Email') || req.headers.get('x-sv-customer-email') || null;
+  const customerTs = req.headers.get('X-SV-Customer-Ts') || req.headers.get('x-sv-customer-ts') || null;
+  const customerSig = req.headers.get('X-SV-Customer-Sig') || req.headers.get('x-sv-customer-sig') || null;
+  if (!customerId && !customerSig) return null;
+  return { customerId, customerEmail, customerTs, customerSig };
 }
 
 function jsonResponse(body, status = 200, corsHeaders = {}, extraHeaders = {}) {
@@ -94,6 +103,7 @@ export default {
       let d1Ready = false;
       let catalogReady = false;
       let shippingBound = Boolean(env.SHIPPING && typeof env.SHIPPING.fetch === 'function');
+      let promotionBound = Boolean(env.PROMOTION && typeof env.PROMOTION.fetch === 'function');
       try {
         if (env.DB) {
           const r = await env.DB.prepare('SELECT count(*) AS cnt FROM bundle_tier_rules').first();
@@ -119,6 +129,7 @@ export default {
         d1Ready,
         catalogReady,
         shippingBound,
+        promotionBound,
         promotionV2Live: String(env.PROMOTION_V2_LIVE || 'false').toLowerCase() === 'true'
       }, ok ? 200 : 503, cors);
     }
@@ -185,20 +196,22 @@ export default {
       ? { 'Cache-Control': 'no-store' }
       : { 'Cache-Control': 'public, max-age=60, stale-while-revalidate=120' };
 
+    const assertionHeaders = extractCustomerAssertion(req);
+
     try {
       // Formal v02 Three-Mode Endpoints
       if (path === '/bundle/scenes' && req.method === 'GET') {
-        const data = await evaluateScenesList(env, url.searchParams, null);
+        const data = await evaluateScenesList(env, url.searchParams, null, assertionHeaders);
         return jsonResponse(data, 200, cors, cacheHeader);
       }
       if (path.startsWith('/bundle/scenes/') && req.method === 'GET') {
         const slug = decodeURIComponent(path.slice('/bundle/scenes/'.length)).replace(/\/+$/, '');
-        const data = await evaluateScenesList(env, url.searchParams, slug);
+        const data = await evaluateScenesList(env, url.searchParams, slug, assertionHeaders);
         return jsonResponse(data, data.ok ? 200 : 404, cors, { 'Cache-Control': 'no-store' });
       }
       if (path === '/bundle/evaluate' && req.method === 'POST') {
         const body = await req.json().catch(() => ({}));
-        const data = await evaluateBundleRequest(env, body);
+        const data = await evaluateBundleRequest(env, body, assertionHeaders);
         return jsonResponse(data, 200, cors, { 'Cache-Control': 'no-store' });
       }
 

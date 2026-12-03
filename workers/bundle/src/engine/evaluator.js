@@ -11,7 +11,7 @@
  */
 import { resolveSkusFromCatalog, fetchScenesFromCatalog } from '../ports/catalogPort.js';
 import { evaluateShippingContext, formatMoney } from '../ports/shippingPort.js';
-import { getPrivilegeSeatStatus, issuePrivilegeSoftToken } from '../ports/promotionPort.ts';
+import { getPrivilegeSeatStatus, issuePrivilegeSoftToken, validateBundleWithPromotion } from '../ports/promotionPort.ts';
 
 const VALID_MODES = new Set(['scene_standalone', 'scene_hybrid', 'bundle_standalone']);
 const VALID_MARKETS = new Set(['hk', 'us', 'gb', 'ca', 'au', 'sg']);
@@ -137,7 +137,7 @@ function selfHealSceneItems(sceneItems, poolCatalog) {
 /**
  * GET /bundle/scenes & GET /bundle/scenes/:slug (scene_standalone + scene_hybrid bootstrap)
  */
-export async function evaluateScenesList(env, urlParams, singleSlug = null) {
+export async function evaluateScenesList(env, urlParams, singleSlug = null, assertionHeaders = null) {
   const market = normalizeMarket(urlParams.get('market'), env.DEFAULT_MARKET || 'hk');
   const customerToken = urlParams.get('customerToken') || null;
   const catalogRes = await fetchScenesFromCatalog(env, urlParams, singleSlug);
@@ -158,7 +158,7 @@ export async function evaluateScenesList(env, urlParams, singleSlug = null) {
     testMonth: urlParams.get('testMonth')
   });
 
-  const entitlement = singleSlug ? await getPrivilegeSeatStatus(env, customerToken) : null;
+  const entitlement = singleSlug ? await getPrivilegeSeatStatus(env, customerToken, market, assertionHeaders) : null;
   const evaluatedScenes = [];
 
   for (const sc of rawScenes) {
@@ -255,7 +255,7 @@ export async function evaluateScenesList(env, urlParams, singleSlug = null) {
 /**
  * POST /bundle/evaluate — Unified Three-Mode Evaluator
  */
-export async function evaluateBundleRequest(env, rawBody) {
+export async function evaluateBundleRequest(env, rawBody, assertionHeaders = null) {
   const body = rawBody && typeof rawBody === 'object' ? rawBody : {};
   const market = normalizeMarket(body.market, env.DEFAULT_MARKET || 'hk');
   const mode = VALID_MODES.has(body.mode) ? body.mode : 'bundle_standalone';
@@ -427,8 +427,9 @@ export async function evaluateBundleRequest(env, rawBody) {
     }
   }
 
-  // Bay 6 Privilege Tasting Seat Engine (L5 §3.1 + V-WK-08/09/10)
-  const entitlement = await getPrivilegeSeatStatus(env, body.customerToken || null);
+  // Bay 6 Privilege Tasting Seat Engine (L5 §3.1 + V-WK-08/09/10 + Promotion v02 PM-01)
+  const entitlement = await getPrivilegeSeatStatus(env, body.customerToken || null, market, assertionHeaders);
+  const minPaidRequired = Number(entitlement.minPaidCount || 5);
   const compliantTasting = privilegeCandidates[0] || null;
   let privilegeClaimedActive = false;
   let tastingStripped = false;
@@ -491,8 +492,8 @@ export async function evaluateBundleRequest(env, rawBody) {
           }
         : null
     };
-  } else if (paidCount < 5) {
-    // Registered with credits, but paidCount < 5 -> forbidden to claim; strip any pre-attached tasting line
+  } else if (paidCount < minPaidRequired) {
+    // Registered with credits, but paidCount < minPaidRequired -> forbidden to claim; strip any pre-attached tasting line
     tastingStripped = hadAttachedTastingLine || wantPrivilegeTasting;
     bay6Privilege = {
       status: 'CLAIMABLE_MEMBER',
@@ -501,7 +502,7 @@ export async function evaluateBundleRequest(env, rawBody) {
       remainingCredits: entitlement.remainingCredits,
       totalGranted: entitlement.totalGranted,
       maxPerBundle: 1,
-      unlockGap: 5 - paidCount,
+      unlockGap: minPaidRequired - paidCount,
       tastingStripped,
       tastingItem: null,
       registerAction: null,
@@ -588,6 +589,28 @@ export async function evaluateBundleRequest(env, rawBody) {
     paidCount,
     ukZeroVatRatio
   });
+
+  // Optional Promotion v02 live validation & PM-02 double-level freight perks (when PROMOTION_V2_LIVE="true")
+  const promoValidation = await validateBundleWithPromotion(env, {
+    customerId: entitlement.customerId,
+    market,
+    paidCount,
+    preDiscountSubtotalCents,
+    claimPrivilegeTasting: privilegeClaimedActive
+  });
+  if (promoValidation && promoValidation.ok) {
+    bay6Privilege.entitlementSource = entitlement.source || 'promotion_v2_live';
+    if (promoValidation.pm02) {
+      shippingContext.privilegeFreight = promoValidation.pm02;
+      if (promoValidation.pm02.level2?.expressQueue?.status === 'AUTO_ENROLLED') {
+        shippingContext.usAirUpgradeHint = market === 'us'
+          ? 'Auto-Enrolled in Express DDP Lane · Extra Fee Covered by Space Vanta ($0.00)'
+          : null;
+      }
+    }
+  } else {
+    bay6Privilege.entitlementSource = entitlement.source || 'bundle_sandbox_ledger';
+  }
 
   // Pool 5 Light-MTO Consolidation & 3-Branch Direct Bypass (L5 §4-4)
   const expressSkus = paidBays.filter((b) => b.item.engraveEligible || b.item.pool === 'pool_5').map((b) => b.item.skuId);
