@@ -524,16 +524,19 @@
       }
     }),
 
-    /* ---- 2. Bundle Series B L5@v02 + PATCH-v02.1 (732B Mother + Child_Tray_B lod0..2 + 30 Hero 3D + 5 Auto Bases + T1-A Cold WebP) ---- */
+    /* ---- 2. Bundle Series B L5@v03 (L3r2-B · Unique Source Child_Tray_B lod0..2 + 6 Auto Bases incl. tasting_sachet + 4000K Cold 2D Real-Card Map + V1-Float-B + MS-BUNDLE-B-TRAY-01) ---- */
     bundle: Object.freeze({
       series: 'B',
-      l5Version: 'L5@v02',
-      patch: 'PATCH-v02.1',
+      baselineDesignation: 'L3r2-B',
+      l5Version: 'L5@v03',
+      defaultLayoutVariant: 'float_b',
+      smartModelSlotId: 'MS-BUNDLE-B-TRAY-01',
       trayLodSha256: Object.freeze({
-        lod0: '502be34c54f68e50587c750d1edacc59a6d98d2f3ee36aa3b41fab07d7770aec',
-        lod1: '926564da1be04c22f6749b03d7259e10d79265cb169a1ffd9fc534de9f1fe6dc',
-        lod2: 'c56d456dd98ebe6ff3a8749a4eecd0363ee121f8b782c618eb6cd963360f0523'
+        lod0: '20a3ad113e9d833d1872565f35126d4ce53e7a5c2450f01f021ef5b6a5827e41',
+        lod1: '8bbc601e173a96de0735d9a5c362abe68a86eaa6b19e5732597ffda8bb150735',
+        lod2: '034c3cf5ccff6778c33c3681a11470955d9701c2f86c088fa721030a54785c1c'
       }),
+      tastingSachetSha256: 'f08a311b61f39e3b4b9017bb2105bd8f5df6f828e2dafbd83ed4f2f7252c3dbf',
       r2AssetsBase: function () { return resolveR2('assets/bundle/B'); },
       r2ProductBase: function (sku) { return resolveR2('product/' + toKebabSku(sku)); },
       manifestUrl: function () { return resolveR2('assets/bundle/B/lod0/MODEL_MANIFEST.json'); },
@@ -598,7 +601,7 @@
           return mod.mountGlbStage(container, Object.assign({
             kind: 'bundle',
             series: 'B',
-            l5Version: 'L5@v02',
+            l5Version: 'L5@v03',
             viewMode: viewMode,
             lod: lodKey,
             expectedSha256: registry.bundle.trayLodSha256[lodKey],

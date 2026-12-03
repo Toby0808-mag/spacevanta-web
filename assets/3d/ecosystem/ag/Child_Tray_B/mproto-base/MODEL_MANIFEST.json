@@ -1,11 +1,11 @@
 {
-  "_说明": "序列 B L5@v02 + PATCH-v02.1 5 套动态 Auto Minimal M-Proto 参数化基底 .glb（单件 <= 8KB / <= 120 tris / 水密闭合 / MAT_AUTO_LABEL 独立 UV 牌面）",
+  "_说明": "序列 B L5@v03 6 套参数化 Auto Minimal M-Proto 基底 .glb（原 5 套 Auto 基底 + 第 6 格 T3-A 试吃小枕袋 SV_MPROTO_BASE_tasting_sachet.glb，水密闭合 / MAT_AUTO_LABEL 独立 UV 牌面）",
   "protocol": "docs/protocols/12_模型资产与全局驱动层协议_v1.0.md §1",
   "models_base": "https://assets.spacevanta.com/",
   "series": "B",
-  "l5": "L5@v02",
+  "l5": "L5@v03",
   "patch": "PATCH-v02.1",
-  "count": 5,
+  "count": 6,
   "models": [
     {
       "file": "SV_MPROTO_BASE_pouch.glb",
@@ -116,6 +116,36 @@
       ],
       "in_repo": true,
       "status": "IN_MAIN_REGISTERED"
+    },
+    {
+      "file": "SV_MPROTO_BASE_tasting_sachet.glb",
+      "id": "SV_MPROTO_BASE_tasting_sachet",
+      "formFactor": "tasting_sachet",
+      "description": "Bay-6 T3-A complimentary pillow tasting sachet parametric base",
+      "labelMaterial": "MAT_AUTO_LABEL",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "sv-model/assets/bundle/B/mproto-base/SV_MPROTO_BASE_tasting_sachet.glb",
+      "sha256": "f08a311b61f39e3b4b9017bb2105bd8f5df6f828e2dafbd83ed4f2f7252c3dbf",
+      "bytes": 13176,
+      "l5_budget_bytes": 32768,
+      "triangles": 600,
+      "materials": 2,
+      "animations": 0,
+      "bboxMinY": 0,
+      "maxEnvelopeMm": [
+        76,
+        82,
+        26.5
+      ],
+      "actualSizeMm": [
+        54,
+        66,
+        14.75
+      ],
+      "in_repo": true,
+      "status": "IN_MAIN_REGISTERED"
     }
-  ]
+  ],
+  "request": "requests/P2/bundle-B-multidim-interactive-float-p2.request.md"
 }

@@ -8,8 +8,8 @@ UPDATED_BY: ag/bundle-B-L5v02
 
 ## 1. 在途施工锁
 <!-- LOCKS -->
-LOCK|ag/bundle-B-L5v02|web/public/sv-bundle-workspace/|577a506dcf|2026-12-02 11:39|ACTIVE
-LOCK|ag/bundle-B-L5v02|web/sections/sv-bundle-workspace/|577a506dcf|2026-12-02 11:39|ACTIVE
+LOCK|ag/bundle-B-L5v02|web/public/sv-bundle-workspace/|577a506dcf|2026-12-02 11:39|DONE
+LOCK|ag/bundle-B-L5v02|web/sections/sv-bundle-workspace/|577a506dcf|2026-12-02 11:39|DONE
 <!-- /LOCKS -->
 
 ## 2. 文件台账
@@ -23,6 +23,7 @@ FILE|web/sections/sv-bundle-workspace/sv-bundle-workspace.html|6fc3a04f6d5f|bc49
 <!-- CHANGES -->
 CHG|2026-12-02 10:31|ag/bundle-B-L5v02|L5@v02|M:web/public/sv-bundle-workspace/sv-bundle-workspace.css M:web/public/sv-bundle-workspace/sv-bundle-workspace.js M:web/sections/sv-bundle-workspace/sv-bundle-workspace.html
 CHG|2026-12-02 11:38|ag/bundle-B-L5v02|L5@v02|M:web/public/sv-bundle-workspace/sv-bundle-workspace.css M:web/public/sv-bundle-workspace/sv-bundle-workspace.js M:web/sections/sv-bundle-workspace/sv-bundle-workspace.html
+CHG|2026-12-02 11:39|ag/bundle-B-L5v02|L5@v02|M:web/public/sv-bundle-workspace/sv-bundle-workspace.css M:web/public/sv-bundle-workspace/sv-bundle-workspace.js M:web/sections/sv-bundle-workspace/sv-bundle-workspace.html
 <!-- /CHANGES -->
 
 ## 4. 拉取记录
