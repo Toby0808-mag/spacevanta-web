@@ -4,3 +4,6 @@
 （示例：2026-12-01|ag/bundle-x|A|Bundle|INTERACT|0.9|3780000）
 2026-12-03|ag/scene-hero-tumbler-choco-p1p2|B|B-P1|PRECISION|0.49|2050000
 2026-12-03|ag/scene-hero-tumbler-choco-p1p2|B|B-P2|PRECISION|0.27|1120000
+2026-12-04|ag/bundle-B-L5v03|B|Bundle|PRECISION|0.43|1790000
+2026-12-04|ag/bundle-B-L5v03|B|Bundle|VARIANT|0.57|2380000
+2026-12-04|ag/bundle-B-L5v03|B|Bundle|PRECISION|0.63|2640000
