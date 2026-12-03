@@ -307,12 +307,83 @@
     });
   });
 
-  // Band B Card 01: Macro loop fault fallback & sound toggle
+  // R2 HTTPS media resolver & non-blocking lazy video loader (prevents large UGC/Short Movie jank)
+  function resolveR2MediaUrl(raw) {
+    var s = String(raw || "").trim();
+    if (!s) return "";
+    if (/^https:\/\//i.test(s)) return /r2\.dev/i.test(s) ? "" : s;
+    if (s.charAt(0) === "/") return s;
+    var dna = document.querySelector("[data-sv-dna]");
+    var rootUrl = String((dna && dna.dataset && dna.dataset.modelsR2Root) || "https://assets.spacevanta.com").replace(/\/+$/, "");
+    if (/r2\.dev/i.test(rootUrl)) rootUrl = "https://assets.spacevanta.com";
+    return rootUrl + "/" + s.replace(/^\/+/, "");
+  }
+
+  function isSaveDataActive() {
+    try {
+      return Boolean(navigator && navigator.connection && navigator.connection.saveData);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function bindLazyR2Video(videoEl, rawUrl, opts) {
+    if (!videoEl) return false;
+    var src = resolveR2MediaUrl(rawUrl || videoEl.getAttribute("data-sv-lazy-src"));
+    if (!src) return false;
+    opts = opts || {};
+    var loaded = false;
+    var stalledTimer = 0;
+
+    function loadAndPlay() {
+      if (prefersReducedMotion() || isSaveDataActive()) return;
+      if (!loaded) {
+        loaded = true;
+        videoEl.preload = "metadata";
+        videoEl.src = src;
+        stalledTimer = setTimeout(function () {
+          if (videoEl.readyState < 2) {
+            videoEl.pause();
+            if (typeof opts.onFault === "function") opts.onFault("stall_timeout");
+          }
+        }, 4500);
+        videoEl.addEventListener("loadeddata", function () {
+          clearTimeout(stalledTimer);
+        }, { once: true });
+      }
+      var p = videoEl.play();
+      if (p && typeof p.catch === "function") p.catch(function () {});
+    }
+
+    if (typeof IntersectionObserver === "function") {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            loadAndPlay();
+          } else if (loaded && !videoEl.paused) {
+            videoEl.pause();
+          }
+        });
+      }, { rootMargin: "120px 0px", threshold: 0.1 });
+      io.observe(videoEl);
+    } else {
+      loadAndPlay();
+    }
+    return true;
+  }
+
+  // Band B Card 01: Macro / UGC loop lazy hydration, fault fallback & sound toggle
   if (macroVideo) {
     macroVideo.addEventListener("error", function () {
       if (soundToggleBtn) soundToggleBtn.hidden = true;
       setState("media_cert_fault");
       emitEvent("hero_bridge.degrade_triggered", { market: currentMarket(), reason: "macro_video_fault" });
+    });
+    bindLazyR2Video(macroVideo, macroVideo.getAttribute("data-sv-lazy-src") || macroVideo.getAttribute("src"), {
+      onFault: function (reason) {
+        if (soundToggleBtn) soundToggleBtn.hidden = true;
+        emitEvent("hero_bridge.degrade_triggered", { market: currentMarket(), reason: "macro_" + reason });
+      }
     });
   }
   if (soundToggleBtn && macroVideo) {
@@ -428,7 +499,7 @@
   if (filmOpenBtn) {
     filmOpenBtn.addEventListener("click", function () {
       var p = ensureGlobalPortal();
-      var src = (root.getAttribute("data-sv-film-src") || "").trim();
+      var src = resolveR2MediaUrl(root.getAttribute("data-sv-film-src") || "");
       var poster = (root.getAttribute("data-sv-film-poster-src") || "").trim();
       if (!p || !src) {
         if (filmFaultEl) filmFaultEl.hidden = false;
@@ -454,10 +525,10 @@
     }
   });
 
-  // Hero Bridge Right Canvas: 0-WebGL Scene Carousel -> Click to Promote to Centered Frameless Floating 3D Space
+  // Hero Bridge Right Canvas: Supports Admin-uploaded Hero Short Movie (R2 lazy) / Editorial Image + 0-WebGL Scene Carousel -> Floating 3D
   var HB_3D_SKUS = [
-    { sku: "sku_oil_coffee_tumbler", label: "Oil Coffee Tumbler", posterKey: "posterTumbler" },
-    { sku: "sku_handmade_filled_choco", label: "Handmade Filled Choco", posterKey: "posterChoco" }
+    { kind: "3d", sku: "sku_oil_coffee_tumbler", label: "Oil Coffee Tumbler", posterKey: "posterTumbler" },
+    { kind: "3d", sku: "sku_handmade_filled_choco", label: "Handmade Filled Choco", posterKey: "posterChoco" }
   ];
 
   function openHeroPromoteModal(initialIdx, triggerEl) {
@@ -534,6 +605,27 @@
       pinBtn.setAttribute("hidden", "");
     });
 
+    var heroMovieUrl = resolveR2MediaUrl(root.getAttribute("data-sv-hero-movie-src") || "");
+    var heroPosterUrl = (root.getAttribute("data-sv-hero-poster-src") || "").trim();
+    var slides = [];
+    if (heroMovieUrl) {
+      slides.push({
+        kind: "video",
+        label: "Hero Film",
+        videoUrl: heroMovieUrl,
+        posterUrl: heroPosterUrl || ds.posterTumbler || ""
+      });
+    } else if (heroPosterUrl) {
+      slides.push({
+        kind: "image",
+        label: "Featured",
+        posterUrl: heroPosterUrl
+      });
+    }
+    HB_3D_SKUS.forEach(function (it, idx3d) {
+      slides.push(Object.assign({ idx3d: idx3d }, it));
+    });
+
     var carousel = document.createElement("div");
     carousel.className = "sv-hb-carousel";
     carousel.setAttribute("role", "region");
@@ -547,6 +639,15 @@
     img.className = "sv-hb-carousel__img";
     img.decoding = "async";
     stageBtn.appendChild(img);
+
+    var heroVideo = document.createElement("video");
+    heroVideo.className = "sv-hb-carousel__video";
+    heroVideo.muted = true;
+    heroVideo.loop = true;
+    heroVideo.playsInline = true;
+    heroVideo.preload = "none";
+    heroVideo.hidden = true;
+    stageBtn.appendChild(heroVideo);
 
     var hint = document.createElement("span");
     hint.className = "sv-hb-carousel__hint";
@@ -580,18 +681,51 @@
 
     var activeIdx = 0;
     var autoTimer = 0;
+    var heroVideoBound = false;
 
     function showSlide(nextIdx) {
-      activeIdx = (nextIdx + HB_3D_SKUS.length) % HB_3D_SKUS.length;
-      var cur = HB_3D_SKUS[activeIdx];
-      var posterSrc = ds[cur.posterKey] || "";
-      if (posterSrc) {
-        img.src = posterSrc;
-        img.alt = cur.label;
+      activeIdx = (nextIdx + slides.length) % slides.length;
+      var cur = slides[activeIdx];
+      if (cur.kind === "video") {
+        img.hidden = true;
+        heroVideo.hidden = false;
+        if (cur.posterUrl) heroVideo.poster = cur.posterUrl;
+        if (!heroVideoBound) {
+          heroVideoBound = true;
+          heroVideo.addEventListener("error", function () {
+            heroVideo.hidden = true;
+            img.src = cur.posterUrl || ds.posterTumbler || "";
+            img.alt = cur.label;
+            img.hidden = false;
+          });
+          bindLazyR2Video(heroVideo, cur.videoUrl, {
+            onFault: function () {
+              heroVideo.hidden = true;
+              img.src = cur.posterUrl || ds.posterTumbler || "";
+              img.alt = cur.label;
+              img.hidden = false;
+            }
+          });
+        } else if (!prefersReducedMotion() && !isSaveDataActive() && heroVideo.src) {
+          var p = heroVideo.play();
+          if (p && typeof p.catch === "function") p.catch(function () {});
+        }
+        hint.textContent = "R2 Short Movie · Tap for 3D ↗";
+        stageBtn.setAttribute("aria-label", "Open floating 3D showcase");
+      } else {
+        if (!heroVideo.paused) heroVideo.pause();
+        heroVideo.hidden = true;
+        img.hidden = false;
+        var posterSrc = cur.posterUrl || (cur.posterKey ? ds[cur.posterKey] : "") || "";
+        if (posterSrc) {
+          img.src = posterSrc;
+          img.alt = cur.label;
+        }
+        hint.textContent = cur.kind === "3d" ? "Tap to float in 3D ↗" : "Editorial · Tap for 3D ↗";
+        stageBtn.setAttribute("aria-label", "Inspect " + cur.label + " in floating 3D");
       }
-      stageBtn.setAttribute("aria-label", "Inspect " + cur.label + " in floating 3D");
       dotsWrap.innerHTML = "";
-      HB_3D_SKUS.forEach(function (it, i) {
+      slides.forEach(function (it, i) {
         var dot = document.createElement("button");
         dot.type = "button";
         dot.className = "sv-hb-carousel__dot";
@@ -607,7 +741,8 @@
 
     stageBtn.addEventListener("click", function (ev) {
       ev.stopPropagation();
-      openHeroPromoteModal(activeIdx, stageBtn);
+      var cur = slides[activeIdx];
+      openHeroPromoteModal(typeof cur.idx3d === "number" ? cur.idx3d : 0, stageBtn);
     });
     prevBtn.addEventListener("click", function (ev) {
       ev.stopPropagation();
@@ -619,7 +754,7 @@
     });
 
     function startAuto() {
-      if (prefersReducedMotion()) return;
+      if (prefersReducedMotion() || heroMovieUrl) return;
       clearInterval(autoTimer);
       autoTimer = setInterval(function () { showSlide(activeIdx + 1); }, 4500);
     }

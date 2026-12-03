@@ -778,11 +778,13 @@
   cursor: pointer;
 }
 
-.sv-hb-carousel__img {
+.sv-hb-carousel__img,
+.sv-hb-carousel__video {
   width: 100%;
   height: 100%;
   object-fit: contain;
   display: block;
+  border-radius: var(--svd-r-sm);
   transition: transform var(--svd-dur) var(--svd-ease);
 }
 

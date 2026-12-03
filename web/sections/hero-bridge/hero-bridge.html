@@ -39,6 +39,14 @@
 
 {{#var planb_desktop_img = section.settings.planb_desktop_image | default(pin_1_prod.featured_image) /}}
 {{#var planb_mobile_img = section.settings.planb_mobile_image | default(planb_desktop_img) /}}
+{{#var hero_poster_src = "" /}}
+{{#if planb_desktop_img}}
+  {{#set hero_poster_src = planb_desktop_img | image_url() /}}
+{{/if}}
+{{#var macro_poster_src = "hero-bridge/macro-poster.webp" | asset_url() /}}
+{{#if section.settings.macro_poster_image}}
+  {{#set macro_poster_src = section.settings.macro_poster_image | image_url() /}}
+{{/if}}
 {{#var cert_preview_src = "hero-bridge/cert-preview.webp" | asset_url() /}}
 {{#if section.settings.cert_preview_image}}
   {{#set cert_preview_src = section.settings.cert_preview_image | image_url() /}}
@@ -56,6 +64,8 @@
   data-sv-l5="L5@v04"
   data-sv-anchor-target="home-core-showcase"
   data-sv-season-allow="{{ section.settings.allow_season_override }}"
+  data-sv-hero-movie-src="{{ section.settings.hero_short_movie_url }}"
+  data-sv-hero-poster-src="{{ hero_poster_src }}"
   data-sv-cert-preview-src="{{ cert_preview_src }}"
   data-sv-film-src="{{ section.settings.film_video_url }}"
   data-sv-film-poster-src="{{ film_poster_src }}"
@@ -202,10 +212,9 @@
                 muted
                 loop
                 playsinline
-                autoplay
-                preload="metadata"
-                {{#if section.settings.macro_poster_image}}poster="{{ section.settings.macro_poster_image | image_url() }}"{{/if}}
-                src="{{ section.settings.macro_video_url }}"
+                preload="none"
+                poster="{{ macro_poster_src }}"
+                data-sv-lazy-src="{{ section.settings.macro_video_url }}"
               ></video>
               <button type="button" class="sv-hb-sound-btn" data-sv-sound-toggle aria-pressed="false">Tap for sound</button>
             {{#else if section.settings.macro_poster_image /}}
@@ -376,46 +385,47 @@
     { "type": "text", "id": "primary_cta_label", "label": "Primary CTA label", "default": "Explore Ways to Shop ↓" },
     { "type": "text", "id": "secondary_cta_label", "label": "Secondary CTA label", "default": "Shop All Products" },
     { "type": "url", "id": "route_catalog_all", "label": "Route: Catalog All (ROUTE_CATALOG_ALL)" },
-    { "type": "image", "id": "planb_desktop_image", "label": "Band A Plan B still (Desktop 4:3, <=140KB)" },
-    { "type": "image", "id": "planb_mobile_image", "label": "Band A Plan B still (Mobile 16:10, <=140KB)" },
+    { "type": "image", "id": "planb_desktop_image", "label": "Band A Hero / Poster image (Desktop 4:3, <=140KB · Admin Upload)" },
+    { "type": "image", "id": "planb_mobile_image", "label": "Band A Hero / Poster image (Mobile 16:10, <=140KB · Admin Upload)" },
+    { "type": "text", "id": "hero_short_movie_url", "label": "Band A Hero Short Movie URL (R2 HTTPS MP4/WebM · Lazy-loaded)" },
     { "type": "text", "id": "planb_alt", "label": "Plan B still alt text", "default": "SpaceVanta curated warm-studio product pairing on brushed metal tray" },
-    { "type": "product", "id": "pin_1_product", "label": "Pin 1 Shopline product (auto-imports title, price & PDP URL)" },
+    { "type": "product", "id": "pin_1_product", "label": "Pin 1 product (Optional override — auto-fed if empty)" },
     { "type": "text", "id": "pin_1_name", "label": "Pin 1 name override (optional)", "default": "" },
     { "type": "text", "id": "pin_1_sku", "label": "Pin 1 SKU fallback", "default": "SV_PIN_01" },
     { "type": "url", "id": "route_pdp_01", "label": "Pin 1 PDP route fallback (ROUTE_PDP_01)" },
     { "type": "range", "id": "pin_1_x", "label": "Pin 1 X (%)", "min": 10, "max": 90, "step": 1, "default": 28 },
     { "type": "range", "id": "pin_1_y", "label": "Pin 1 Y (%)", "min": 10, "max": 90, "step": 1, "default": 44 },
-    { "type": "product", "id": "pin_2_product", "label": "Pin 2 Shopline product (auto-imports title, price & PDP URL)" },
+    { "type": "product", "id": "pin_2_product", "label": "Pin 2 product (Optional override — auto-fed if empty)" },
     { "type": "text", "id": "pin_2_name", "label": "Pin 2 name override (optional)", "default": "" },
     { "type": "text", "id": "pin_2_sku", "label": "Pin 2 SKU fallback", "default": "SV_PIN_02" },
     { "type": "url", "id": "route_pdp_02", "label": "Pin 2 PDP route fallback (ROUTE_PDP_02)" },
     { "type": "range", "id": "pin_2_x", "label": "Pin 2 X (%)", "min": 10, "max": 90, "step": 1, "default": 50 },
     { "type": "range", "id": "pin_2_y", "label": "Pin 2 Y (%)", "min": 10, "max": 90, "step": 1, "default": 38 },
-    { "type": "product", "id": "pin_3_product", "label": "Pin 3 Shopline product (auto-imports title, price & PDP URL)" },
+    { "type": "product", "id": "pin_3_product", "label": "Pin 3 product (Optional override — auto-fed if empty)" },
     { "type": "text", "id": "pin_3_name", "label": "Pin 3 name override (optional)", "default": "" },
     { "type": "text", "id": "pin_3_sku", "label": "Pin 3 SKU fallback", "default": "SV_PIN_03" },
     { "type": "url", "id": "route_pdp_03", "label": "Pin 3 PDP route fallback (ROUTE_PDP_03)" },
     { "type": "range", "id": "pin_3_x", "label": "Pin 3 X (%)", "min": 10, "max": 90, "step": 1, "default": 72 },
     { "type": "range", "id": "pin_3_y", "label": "Pin 3 Y (%)", "min": 10, "max": 90, "step": 1, "default": 46 },
     { "type": "text", "id": "band_b_heading", "label": "Band B section heading", "default": "Verified Craft & Fulfillment" },
-    { "type": "image", "id": "macro_poster_image", "label": "Card 01 Macro poster (16:10, <=70KB)" },
-    { "type": "text", "id": "macro_video_url", "label": "Card 01 Macro loop video path (3-5s MP4 <=1.2MB)" },
+    { "type": "image", "id": "macro_poster_image", "label": "Card 01 Macro / UGC poster (16:10, <=70KB · Admin Upload)" },
+    { "type": "text", "id": "macro_video_url", "label": "Card 01 Macro / UGC Short Video URL (R2 HTTPS MP4/WebM · Lazy-loaded)" },
     { "type": "text", "id": "macro_title", "label": "Card 01 title", "default": "Real surface & tolerance" },
     { "type": "textarea", "id": "macro_desc", "label": "Card 01 description", "default": "Shot under 4100K neutral studio light without retouching." },
     { "type": "text", "id": "macro_alt", "label": "Card 01 alt text", "default": "In-house macro detail shot of SpaceVanta finish" },
-    { "type": "image", "id": "storage_image", "label": "Card 02 Storage still (16:10, <=90KB, no people)" },
+    { "type": "image", "id": "storage_image", "label": "Card 02 Storage still (16:10, <=90KB · Admin Upload)" },
     { "type": "text", "id": "storage_title", "label": "Card 02 title", "default": "Direct-dispatched, tracked stock" },
     { "type": "textarea", "id": "storage_desc", "label": "Card 02 description", "default": "Packed in climate-controlled shelves with transparent market routing." },
     { "type": "text", "id": "storage_alt", "label": "Card 02 alt text", "default": "Clean organized SpaceVanta fulfillment shelves without people" },
     { "type": "url", "id": "route_shipping_policy", "label": "Route: Market shipping policy (ROUTE_SHIPPING_POLICY)" },
-    { "type": "image", "id": "cert_thumb_image", "label": "Card 03 Report EN thumbnail (<=45KB)" },
-    { "type": "image", "id": "cert_preview_image", "label": "Card 03 Report full preview image (<=180KB)" },
+    { "type": "image", "id": "cert_thumb_image", "label": "Card 03 Report EN thumbnail (<=45KB · Admin Upload)" },
+    { "type": "image", "id": "cert_preview_image", "label": "Card 03 Report full preview image (<=180KB · Admin Upload)" },
     { "type": "text", "id": "cert_title", "label": "Card 03 title", "default": "Third-party inspection summary" },
     { "type": "textarea", "id": "cert_desc", "label": "Card 03 description", "default": "English reference summary available inline; original Chinese report on request." },
     { "type": "text", "id": "cert_alt", "label": "Card 03 alt text", "default": "English summary of third-party lab inspection report" },
     { "type": "url", "id": "route_customer_care", "label": "Route: Customer care for CN original (ROUTE_CUSTOMER_CARE)" },
-    { "type": "image", "id": "film_poster_image", "label": "Band C Brand film poster (<=60KB)" },
-    { "type": "text", "id": "film_video_url", "label": "Band C Brand film source path (lazy-loaded on click)" },
+    { "type": "image", "id": "film_poster_image", "label": "Band C Brand Film / UGC poster (<=60KB · Admin Upload)" },
+    { "type": "text", "id": "film_video_url", "label": "Band C Brand Film / UGC Movie URL (R2 HTTPS MP4/WebM · Click-to-load)" },
     { "type": "text", "id": "film_duration", "label": "Band C duration label (e.g. 01:45)", "default": "" },
     { "type": "text", "id": "film_title", "label": "Band C title", "default": "How every piece is tested before it ships" },
     { "type": "textarea", "id": "film_desc", "label": "Band C description", "default": "On-demand studio narrative — zero preloading until you choose to watch." },
