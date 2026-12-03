@@ -61,7 +61,7 @@
       var conn = nav.connection || nav.mozConnection || nav.webkitConnection;
       if (conn && conn.saveData) return 'P-C';
       if (typeof nav.deviceMemory === 'number' && nav.deviceMemory <= 2) return 'P-C';
-      if (typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency <= 2) return 'P-C';
+      if (typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency <= 1) return 'P-C';
       if ((global.innerWidth || 1280) < 768) return 'P-B';
       return 'P-A';
     } catch (_) {
@@ -261,10 +261,19 @@
           return { ok: false, fault: 'sha256_mismatch', fallback: 'r1' };
         }
       }
-      var requiredMount = profile.blueprint_ack_pulse && profile.blueprint_ack_pulse.mount_node;
-      if (requiredMount && Array.isArray(availableMountNodes)) {
-        if (availableMountNodes.indexOf(requiredMount) < 0) {
-          return { ok: false, fault: 'missing_mount', fallback: 'r1' };
+      var bp = profile.blueprint_ack_pulse || {};
+      var reqMounts = [];
+      if (Array.isArray(bp.required_mounts) && bp.required_mounts.length) {
+        reqMounts = bp.required_mounts.slice();
+      } else {
+        if (bp.mount_node) reqMounts.push(bp.mount_node);
+        if (bp.spine_node) reqMounts.push(bp.spine_node);
+      }
+      if (reqMounts.length && Array.isArray(availableMountNodes)) {
+        for (var mIdx = 0; mIdx < reqMounts.length; mIdx++) {
+          if (availableMountNodes.indexOf(reqMounts[mIdx]) < 0) {
+            return { ok: false, fault: 'missing_mount', missingMount: reqMounts[mIdx], fallback: 'r1' };
+          }
         }
       }
       return { ok: true, tier: detectCapabilityTier(), profile: profile };
@@ -347,24 +356,49 @@
       triggerBlueprintAck: function (targets) {
         try {
           var t = targets || {};
+          var bpCfg = (state.profile && state.profile.blueprint_ack_pulse) || {};
           var reduced = isReducedMotion() || state.tier === 'P-C' || !state.active;
-          var dur = reduced ? 0 : Math.min(420, Number((state.profile && state.profile.blueprint_ack_pulse && state.profile.blueprint_ack_pulse.duration_ms) || 420));
-          if (t.spineEl) {
-            t.spineEl.classList.remove('is-ack-pulse');
+          var dur = reduced ? 0 : Math.min(420, Number(bpCfg.duration_ms || 420));
+          var primaryMount = bpCfg.mount_node || 'SVFX_pedestal_ack';
+          var spineMount = bpCfg.spine_node || 'SVFX_seam_spine_out';
+          var mountsTriggered = [];
+
+          [t.spineEl, t.spineLowerEl].forEach(function (el) {
+            if (!el) return;
+            el.classList.remove('is-ack-pulse');
             if (dur > 0) {
-              void t.spineEl.offsetWidth;
-              t.spineEl.classList.add('is-ack-pulse');
+              void el.offsetWidth;
+              el.classList.add('is-ack-pulse');
               setTimeout(function () {
-                try { t.spineEl.classList.remove('is-ack-pulse'); } catch (_) {}
+                try { el.classList.remove('is-ack-pulse'); } catch (_) {}
               }, dur + 20);
             }
-          }
+          });
+
           if (t.stageHandle && typeof t.stageHandle.triggerPedestalAck === 'function' && dur > 0 && !state.webglLost) {
-            t.stageHandle.triggerPedestalAck({ durationMs: dur, mountNode: 'SVFX_pedestal_ack' });
+            var stageRes = t.stageHandle.triggerPedestalAck({
+              durationMs: dur,
+              mountNode: primaryMount,
+              spineMountNode: spineMount,
+              pulseToken: bpCfg.pulse_token || 'var(--sv-sage-tint)',
+              seamToken: bpCfg.seam_token || 'var(--sv-seam)'
+            });
+            if (stageRes && stageRes.ok && Array.isArray(stageRes.mounts)) {
+              mountsTriggered = stageRes.mounts.slice();
+            } else if (stageRes && stageRes.ok) {
+              mountsTriggered = [primaryMount, spineMount];
+            }
           }
-          return { ok: true, durationMs: dur, reduced: reduced, mode: dur === 0 ? 'static_receipt_badge' : 'sfx3_pulse' };
+          return {
+            ok: true,
+            durationMs: dur,
+            reduced: reduced,
+            mode: dur === 0 ? 'static_receipt_badge' : 'sfx3_dual_mount_pulse',
+            mountsTriggered: mountsTriggered,
+            maxGlowViewportPct: Number(bpCfg.max_glow_viewport_pct || 2.0)
+          };
         } catch (_) {
-          return { ok: false, durationMs: 0, reduced: true, mode: 'static_receipt_badge' };
+          return { ok: false, durationMs: 0, reduced: true, mode: 'static_receipt_badge', mountsTriggered: [] };
         }
       }
     };

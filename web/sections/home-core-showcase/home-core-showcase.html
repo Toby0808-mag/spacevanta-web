@@ -215,77 +215,36 @@
 
     <div class="sv-hcs-breath-spacer" data-sv-seam="secondary" aria-hidden="true"></div>
 
-    <div class="sv-hcs-mto" data-sv-mto>
+    {{#var sv_mto_float_css = "sv-driver/sv-mto-float.css" | asset_url() /}}
+    {{#stylesheet sv_mto_float_css unique_key=sv_mto_float_css preload=true rel="stylesheet" /}}
+    <div class="sv-hcs-mto" data-sv-mto data-sv-webgl="0">
       <div class="sv-hcs-mto-dormant" data-sv-mto-dormant>
         <div class="sv-hcs-mto-dormant__copy">
-          <p class="sv-hcs-eyebrow">MADE TO ORDER · M1 STUDIO</p>
+          <p class="sv-hcs-eyebrow">MADE TO ORDER · <span translate="no" class="notranslate">MTO</span> CALIBRATION STUDIO</p>
           <h2 class="sv-hcs-mto-dormant__title">{{ section.settings.mto_title | default("Bespoke dimensions, built after approval") }}</h2>
-          <p class="sv-hcs-mto-dormant__sub">{{ section.settings.mto_trust_1 | default("Zero charge until design approval.") }}</p>
-          <p class="sv-hcs-mto-dormant__sub">{{ section.settings.mto_trust_2 | default("Tracked craft scheduling per batch.") }}</p>
+          <p class="sv-hcs-mto-dormant__sub">{{ section.settings.mto_trust_1 | default("Zero charge until 72h engineering approval.") }}</p>
+          <p class="sv-hcs-mto-dormant__sub">{{ section.settings.mto_trust_2 | default("Tracked craft scheduling & DDP customs clearance per batch.") }}</p>
           <p class="sv-hcs-slot-line" data-sv-slot="hcs-mto-custom-sla" hidden></p>
         </div>
 
-        <button type="button" class="sv-hcs-mto-01map" data-action="mto-expand" aria-expanded="false">
-          <svg class="sv-hcs-mto-01map__svg" viewBox="0 0 132 92" aria-hidden="true">
-            <rect x="44" y="24" width="44" height="44" rx="6" fill="var(--svd-deep-metal)" stroke="var(--svd-seam)" stroke-width="1.5" />
-            <rect x="12" y="14" width="20" height="20" rx="4" fill="none" stroke="var(--svd-ink-soft)" stroke-dasharray="3 2" />
-            <rect x="100" y="14" width="20" height="20" rx="4" fill="none" stroke="var(--svd-ink-soft)" stroke-dasharray="3 2" />
-            <rect x="12" y="58" width="20" height="20" rx="4" fill="none" stroke="var(--svd-ink-soft)" stroke-dasharray="3 2" />
-            <rect x="100" y="58" width="20" height="20" rx="4" fill="none" stroke="var(--svd-ink-soft)" stroke-dasharray="3 2" />
-          </svg>
-          <span class="sv-hcs-mto-01map__label">Open MTO Preview →</span>
+        <button
+          type="button"
+          class="sv-hcs-mto-01map"
+          data-action="mto-expand"
+          data-sv-route-mto="{{ section.settings.route_mto_mother | default("/pages/mto") }}"
+          aria-expanded="false"
+        >
+          <img
+            class="sv-hcs-mto-01map__cold"
+            src="{{ "sv-model/mto/cold/SV_MTO_COLD_STAGE_v02.webp" | asset_url() }}"
+            alt="SpaceVanta Made to Order 1+4 4000K studio calibration stage preview"
+            loading="lazy"
+            decoding="async"
+            width="132"
+            height="92"
+          />
+          <span class="sv-hcs-mto-01map__label">Open <span translate="no" class="notranslate">MTO</span> 3D Preview →</span>
         </button>
-      </div>
-
-      <div class="sv-hcs-mto-expanded" data-sv-mto-expanded hidden>
-        <div class="sv-hcs-mto-modes">
-          <div>
-            <p class="sv-hcs-eyebrow">MADE TO ORDER · M1 STUDIO</p>
-            <p class="sv-hcs-mto-trust-2l">{{ section.settings.mto_trust_1 | default("Zero charge until design approval.") }} · {{ section.settings.mto_trust_2 | default("Tracked craft scheduling per batch.") }}</p>
-          </div>
-        </div>
-
-        <div class="sv-hcs-stage-host" data-sv-stage-host="mto" data-sv-yield-hotspot="true"></div>
-
-        <div class="sv-hcs-tray-cards" data-sv-mto-cards></div>
-
-        <div class="sv-hcs-mto-prefill" data-sv-mto-prefill hidden>
-          <label class="sv-hcs-field">
-            <span>Form</span>
-            <select data-sv-prefill="form">
-              <option value="prism-low">Low Profile</option>
-              <option value="prism-tall">Tall Stack</option>
-            </select>
-          </label>
-          <label class="sv-hcs-field">
-            <span>Finish</span>
-            <select data-sv-prefill="finish">
-              <option value="gunmetal">Gunmetal</option>
-              <option value="warm-paper">Warm Paper</option>
-            </select>
-          </label>
-          <label class="sv-hcs-field">
-            <span>Spec</span>
-            <input type="text" data-sv-prefill="spec" value="Standard Tolerance" />
-          </label>
-          <label class="sv-hcs-field">
-            <span>Note</span>
-            <input type="text" data-sv-prefill="note" placeholder="Optional studio note" />
-          </label>
-        </div>
-
-        <div class="sv-hcs-mto-whisper" data-sv-mto-whisper>
-          MTO Orbit-Dock active — switch category or split layers without price commitment.
-        </div>
-        <p class="sv-hcs-slot-line" data-sv-slot="hcs-mto-handover" hidden></p>
-        <p class="sv-hcs-slot-line" data-sv-slot="hcs-mto-max-rev" hidden></p>
-
-        <div class="sv-hcs-mto-actions">
-          <button type="button" class="sv-hcs-cta-ghost" data-action="mto-collapse"><span>Collapse MTO</span></button>
-          <a class="sv-hcs-cta-solid" href="{{ section.settings.route_mto_mother | default("#home-core-showcase") }}" data-action="mto-exit">
-            <span>{{ section.settings.mto_cta_label | default("Continue in MTO Studio →") }}</span>
-          </a>
-        </div>
       </div>
     </div>
 

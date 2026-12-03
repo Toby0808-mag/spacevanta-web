@@ -1,24 +1,86 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "effect_id": "svfx-mto-stage-v1c",
   "baseline_designation": "L3r2-A",
+  "p1_upgrade_id": "mto-A-precision-anchors-detail-p1",
   "scope": "SFX-3",
   "tier": "r2",
   "zone": "Z3",
   "intensity": "I2",
   "model_id": "SV_MP_MTO_STAGE_V1C_v02",
-  "model_sha256": "f05f554b7c61c211ef8172a12373b060c392f6479c4b4f4dac846d4aa86c2a45",
+  "model_sha256": "f9bab4d773f64398ee2916be2c003989a4ce06e78128f42717146784e81958d6",
+  "model_bytes": 70324,
   "compat_lod_sha256": {
-    "lod0": "f05f554b7c61c211ef8172a12373b060c392f6479c4b4f4dac846d4aa86c2a45",
-    "lod1": "ef543b3aa52d260a398192a0d416b1db94c05fad563a1d6312e35783f320b37b",
-    "lod2": "d9af386fbc50a233a32889068d47a2fcc66ea527ab69f77a5cca5ac6212ba62e"
+    "lod0": "f9bab4d773f64398ee2916be2c003989a4ce06e78128f42717146784e81958d6",
+    "lod1": "4f41cda326dbd3b2a96834a1070214c5d05124e665769c98c5fea288df3d385f",
+    "lod2": "c2e3fead8f1e58e802cbd6270f0be2e5a5a767bd6ef7c8f88997970f0ecc17c6"
+  },
+  "compat_lod_bytes": {
+    "lod0": 70324,
+    "lod1": 45884,
+    "lod2": 12536
+  },
+  "product_assets": {
+    "SV_MTO_PROD_P505_v02": {
+      "r_tier": "r2",
+      "sha256": "8c785ec64c6d79e5c3f47c659e67d702c872af6bd9bf22cf817377d4291b13a7",
+      "bytes": 57844,
+      "lod1_sha256": "1de83134b036b1ef4aa818c30e892d84710cd574f9a226342892ac5c3538eed8",
+      "lod1_bytes": 40564,
+      "lod2_sha256": "ce36f9ffa4fc9b89aab3bcb759f1ab2b51a2c005ca2f70b2929e0c11f95338b1",
+      "lod2_bytes": 22812
+    },
+    "SV_MTO_PROD_P508_v02": {
+      "r_tier": "r2",
+      "sha256": "9c154cc87acfcf688d35d3262c2a7389beee6397d084b29d014f2c88e13312b9",
+      "bytes": 46960,
+      "lod1_sha256": "907dfddcf416f8ad9980e9eb96df6c5c5346f35d330cfb7b5cdc2a810ab850b1",
+      "lod1_bytes": 37396,
+      "lod2_sha256": "16d3097eae98606f7ac1741c06625a57840fe6206ab4702bfedf71617cd6c91a",
+      "lod2_bytes": 19640
+    },
+    "SV_MTO_PROD_P504_v02": {
+      "r_tier": "r2",
+      "sha256": "90883aa65bb79e15e94f538d5a54670ed6ec8ca42549158a04cac686288413c4",
+      "bytes": 60228,
+      "lod1_sha256": "1e5f84dc229d5dcfa69c100a0814719750c71d31121fc1e874a421cdca817472",
+      "lod1_bytes": 42700,
+      "lod2_sha256": "f690d5d58319c08ec58b52d69c51a8906666a59e740d867ceb0d8b48700cc1ca",
+      "lod2_bytes": 15464
+    },
+    "SV_MTO_PROD_CABINET_v02": {
+      "r_tier": "r2",
+      "sha256": "a0cda86517822472c6e08405cd3824cd61445d6811449b23c0afcbfb73dfc3ad",
+      "bytes": 116856,
+      "lod1_sha256": "f6111632379210043cb4cbf5c96e3bd44c9d963f8e9bab1bd2fcac79b283675f",
+      "lod1_bytes": 97344,
+      "lod2_sha256": "e19ebae7bdf787183847406b882c0d92d0f2cc5d3a3b3124584f271deb0486c5",
+      "lod2_bytes": 14904
+    },
+    "SV_MTO_PROD_CONSOLE_v02": {
+      "r_tier": "r2",
+      "sha256": "18bc6cc1edc8c4ff0a6408de18ca0d7b02a284e49487cde3a0b2c531cf572ef5",
+      "bytes": 97656,
+      "lod1_sha256": "545a8c05ac34c012f94f83a461a2147c4b71eb9a6f5781e940d7e9ff1fa33d28",
+      "lod1_bytes": 67148,
+      "lod2_sha256": "51fa280a726186b165d764348d1a96060236cac0acc9a1d3b7a9722bb71efa1a",
+      "lod2_bytes": 15504
+    },
+    "SV_MTO_PROXY_PEDESTAL": {
+      "r_tier": "r1",
+      "sha256": "1407c850c8de7f05a221af0daee79921d1657c4ab171f9ad1db1a60c2dec5532",
+      "bytes": 9988
+    }
   },
   "dna_tokens": {
     "seam": "var(--sv-seam)",
     "seam_aura": "var(--sv-seam-aura)",
     "sage_tint": "var(--sv-sage-tint)",
     "gunmetal": "var(--sv-gunmetal)",
-    "paper": "var(--sv-paper)"
+    "paper": "var(--sv-paper)",
+    "paper_subtle": "var(--sv-paper-subtle)",
+    "ink": "var(--sv-ink)",
+    "ink_muted": "var(--sv-ink-muted)"
   },
   "switch_transition": {
     "class": "C2",
@@ -34,33 +96,156 @@
   "blueprint_ack_pulse": {
     "mount_node": "SVFX_pedestal_ack",
     "spine_node": "SVFX_seam_spine_out",
+    "required_mounts": [
+      "SVFX_pedestal_ack",
+      "SVFX_seam_spine_out"
+    ],
     "duration_ms": 420,
     "max_glow_viewport_pct": 2.0,
     "reduced_motion_ms": 0,
-    "z1_submit_blocking_ms": 0
+    "z1_submit_blocking_ms": 0,
+    "pulse_token": "var(--sv-sage-tint)",
+    "seam_token": "var(--sv-seam)"
   },
   "hotspots": {
     "HS_ENGRAVE_ZONE": {
+      "short": "01",
       "label": "Engraving Safe Zone",
       "aria": "Inspect safe laser engraving zone and character limit",
       "section2_card": "engrave",
       "min_tap_px": 44,
-      "camera_yaw_rad": 0.22
+      "camera_yaw_rad": 0.22,
+      "camera_pitch_rad": 0.4
     },
     "HS_FOOTPRINT_DIM": {
+      "short": "02",
       "label": "Approved Dimensions",
       "aria": "Inspect approved minimum and maximum dimensions in cm and inches",
       "section2_card": "dimensions",
       "min_tap_px": 44,
-      "camera_yaw_rad": -0.58
+      "camera_yaw_rad": -0.58,
+      "camera_pitch_rad": 0.44
     },
     "HS_MATERIAL_PROOF": {
+      "short": "03",
       "label": "Lab & Material Proof",
       "aria": "Inspect Prop 65, ISO 17025 and food-contact lab report verification",
       "section2_card": "material",
       "min_tap_px": 44,
-      "camera_yaw_rad": 0.88
+      "camera_yaw_rad": 0.88,
+      "camera_pitch_rad": 0.42
     }
+  },
+  "engrave_preview": {
+    "canvas_width": 512,
+    "canvas_height": 192,
+    "etch_ink_token": "var(--sv-ink)",
+    "plaque_tint_token": "var(--sv-paper-subtle)",
+    "accent_token": "var(--sv-seam)",
+    "placements": {
+      "SV_MTO_PROD_P505_v02": {
+        "mode": "cylinder",
+        "radius_top": 0.0428,
+        "radius_bottom": 0.0426,
+        "height": 0.02,
+        "arc_rad": 1.32,
+        "pos": [
+          0.0,
+          0.099,
+          0.0
+        ]
+      },
+      "SV_MTO_PROD_P508_v02": {
+        "mode": "plane",
+        "width": 0.032,
+        "height": 0.0195,
+        "pos": [
+          0.048,
+          0.052,
+          0.0192
+        ],
+        "rot": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "SV_MTO_PROD_P504_v02": {
+        "mode": "plane",
+        "width": 0.068,
+        "height": 0.0245,
+        "pos": [
+          0.056,
+          0.0218,
+          0.0
+        ],
+        "rot": [
+          -1.570796,
+          0.0,
+          1.570796
+        ]
+      },
+      "SV_MTO_PROD_CABINET_v02": {
+        "mode": "plane",
+        "width": 0.028,
+        "height": 0.0102,
+        "pos": [
+          0.0,
+          0.0585,
+          0.0462
+        ],
+        "rot": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "SV_MTO_PROD_CONSOLE_v02": {
+        "mode": "plane",
+        "width": 0.0265,
+        "height": 0.0068,
+        "pos": [
+          0.044,
+          0.1225,
+          0.0408
+        ],
+        "rot": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "SV_MTO_PROXY_PEDESTAL": {
+        "mode": "plane",
+        "width": 0.035,
+        "height": 0.0088,
+        "pos": [
+          0.0,
+          0.009,
+          0.0502
+        ],
+        "rot": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "footprint_ruler": {
+    "line_token": "var(--sv-seam)",
+    "out_of_bounds_token": "var(--sv-ink)",
+    "label_bg_token": "var(--sv-paper)",
+    "label_ink_token": "var(--sv-ink)",
+    "min_scale": 0.74,
+    "max_scale": 1.34,
+    "cm_per_inch": 2.54,
+    "floor_lock_y": 0.0
+  },
+  "material_proof_seal": {
+    "ring_token": "var(--sv-sage-tint)",
+    "border_token": "var(--sv-seam)",
+    "lab_archive_path": "/pages/quality-lab-reports"
   },
   "fault_fallback": {
     "missing_mount": "r1",
@@ -68,5 +253,70 @@
     "corrupt_profile": "r1",
     "timeout_ms": 3000,
     "webgl_context_lost": "cold_2d"
+  },
+  "cold_posters": {
+    "stage": {
+      "file": "web/public/sv-model/mto/cold/SV_MTO_COLD_STAGE_v02.webp",
+      "sha256": "1db16d0a1a0c41a969a6e467b4d7a1a5e6f85bb64bb283afde983713c93ac955",
+      "bytes": 13016,
+      "borderAlphaMax": 0,
+      "pureBlackPct": 0.0,
+      "deltaE2000Mean": 0.1309,
+      "warmCoolRatio": 33.67
+    },
+    "p505": {
+      "file": "web/public/sv-model/mto/cold/SV_MTO_COLD_P505_v02.webp",
+      "sha256": "2b46e414f20ca9f5755c21f4f68224885a49dceb4fbca5894a22a0a59c4c17b2",
+      "bytes": 16004,
+      "borderAlphaMax": 0,
+      "pureBlackPct": 0.0,
+      "deltaE2000Mean": 0.2434,
+      "warmCoolRatio": 12.012
+    },
+    "p508": {
+      "file": "web/public/sv-model/mto/cold/SV_MTO_COLD_P508_v02.webp",
+      "sha256": "4500cb22e9a2f83da76f2717a2c4f861a54834a0fd6b7d352566ea1e279847ff",
+      "bytes": 15404,
+      "borderAlphaMax": 0,
+      "pureBlackPct": 0.0,
+      "deltaE2000Mean": 0.249,
+      "warmCoolRatio": 15.74
+    },
+    "p504": {
+      "file": "web/public/sv-model/mto/cold/SV_MTO_COLD_P504_v02.webp",
+      "sha256": "ad9f157e2e1ef1ba7b1adc2a346918dbd62924e73524c7193812ac18ca174b2c",
+      "bytes": 13676,
+      "borderAlphaMax": 0,
+      "pureBlackPct": 0.0,
+      "deltaE2000Mean": 0.233,
+      "warmCoolRatio": 14.992
+    },
+    "cabinet": {
+      "file": "web/public/sv-model/mto/cold/SV_MTO_COLD_CABINET_v02.webp",
+      "sha256": "6661417cc1e8812420760b91d2e2c91a318157582aa05616f269258637b24698",
+      "bytes": 22048,
+      "borderAlphaMax": 0,
+      "pureBlackPct": 0.0,
+      "deltaE2000Mean": 0.278,
+      "warmCoolRatio": 10.373
+    },
+    "console": {
+      "file": "web/public/sv-model/mto/cold/SV_MTO_COLD_CONSOLE_v02.webp",
+      "sha256": "94c460465cd1fe427cfa5d3fab81d81bab48778f89d4ef99a5e5da23ad8ca235",
+      "bytes": 21670,
+      "borderAlphaMax": 0,
+      "pureBlackPct": 0.0,
+      "deltaE2000Mean": 0.3008,
+      "warmCoolRatio": 9.645
+    },
+    "proxy": {
+      "file": "web/public/sv-model/mto/cold/SV_MTO_COLD_PROXY_v02.webp",
+      "sha256": "09053b281c94c3ff8aacede28cdf05ddbbcbc25b9916f5689fc73f010add58e1",
+      "bytes": 17454,
+      "borderAlphaMax": 0,
+      "pureBlackPct": 0.0,
+      "deltaE2000Mean": 0.2515,
+      "warmCoolRatio": 10.955
+    }
   }
 }

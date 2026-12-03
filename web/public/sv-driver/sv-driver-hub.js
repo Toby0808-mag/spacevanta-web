@@ -14,9 +14,13 @@
   'use strict';
 
   var SV = (global.SpaceVanta = global.SpaceVanta || {});
-  if (SV.models && SV.models.__version === '1.2.0') return;
+  if (SV.models && SV.models.__version === '1.6.0') return;
 
   var DEFAULT_R2_ROOT = 'https://assets.spacevanta.com';
+  var P1_MTO_STAGE_SHA256 = 'f9bab4d773f64398ee2916be2c003989a4ce06e78128f42717146784e81958d6';
+  var MTO_CM_PER_INCH = 2.54;
+  var MTO_ROUTINE_KEY = 'sv_routine_draft_v1';
+  var MTO_HANDOFF_KEY = 'sv_hcs_mto_draft';
   var loaderCache = Object.create(null);
 
   function getHostDataset() {
@@ -154,6 +158,11 @@
       proxy: ds.mtoColdProxy
     };
     if (k && map[k]) return map[k];
+    var coldBase = String(ds.mtoColdBase || '').replace(/\/+$/, '');
+    if (coldBase && !/r2\.dev/i.test(coldBase)) {
+      if (k && k !== 'stage') return coldBase + '/SV_MTO_COLD_' + k.toUpperCase() + '_v02.webp';
+      return coldBase + '/SV_MTO_COLD_STAGE_v02.webp';
+    }
     if (ds.mtoColdPoster) return ds.mtoColdPoster;
     if (k && k !== 'stage') {
       return resolveR2('assets/mto/cold/SV_MTO_COLD_' + k.toUpperCase() + '_v02.webp');
@@ -162,12 +171,15 @@
   }
 
   function resolveMtoProductUrl(indexOrSku, lod) {
+    var ds = getHostDataset();
     var key = String(indexOrSku || '1').trim().toLowerCase();
     var base = MTO_SKU_GLB_BASE[key] || 'SV_MTO_PROXY_PEDESTAL';
-    if (base === 'SV_MTO_PROXY_PEDESTAL') {
-      return resolveR2('product/mto/SV_MTO_PROXY_PEDESTAL.glb');
+    var file = base === 'SV_MTO_PROXY_PEDESTAL' ? 'SV_MTO_PROXY_PEDESTAL.glb' : (base + lodSuffix(lod) + '.glb');
+    var prodBase = String(ds.mtoProductBase || '').replace(/\/+$/, '');
+    if (prodBase && !/r2\.dev/i.test(prodBase)) {
+      return prodBase + '/' + file;
     }
-    return resolveR2('product/mto/' + base + lodSuffix(lod) + '.glb');
+    return resolveR2('product/mto/' + file);
   }
 
   function decorateSlotItem(item, slotIdx, resolvedSource, lod) {
@@ -298,7 +310,12 @@
       var needle = indexOrSku.trim().toLowerCase();
       for (var i = 0; i < mtoSelection.slots.length; i++) {
         var s = mtoSelection.slots[i];
-        if (s && (s.sku.toLowerCase() === needle || s.handle.toLowerCase() === needle)) {
+        if (s && (
+          s.sku.toLowerCase() === needle
+          || s.handle.toLowerCase() === needle
+          || (s.usCompliantVariantOf && s.usCompliantVariantOf.toLowerCase() === needle)
+          || (s.reroutedFromSku && s.reroutedFromSku.toLowerCase() === needle)
+        )) {
           targetIdx = i;
           break;
         }
@@ -357,18 +374,1272 @@
     return loaderCache.glbStage;
   }
 
+  /* ---- Unified MTO 1+4 Spatial Float Overlay Engine (P2 · L3r2-A · L5@v02.1) ---- */
+  var MTO_SMART_SLOT = Object.freeze({
+    slotId: 'SMART_MODEL_SLOT_MTO_G0',
+    mode: 'deterministic_local_rules',
+    llmToolCallingAllowed: false,
+    getLlmCallsCount: function () { return 0; }
+  });
+
+  function mtoRound1(n) {
+    return Math.round(Number(n) * 10) / 10;
+  }
+
+  function mtoFormatUnit(cmVal, unit) {
+    var v = Number(cmVal) || 0;
+    return unit === 'in' ? mtoRound1(v / MTO_CM_PER_INCH) : mtoRound1(v);
+  }
+
+  function mtoToCm(val, unit) {
+    var v = Number(val);
+    if (!isFinite(v)) return 0;
+    return unit === 'in' ? mtoRound1(v * MTO_CM_PER_INCH) : mtoRound1(v);
+  }
+
+  function mtoMarketPrefix(mkt) {
+    var m = getMtoMarket(mkt);
+    return m && m !== 'hk' ? ('/en-' + m) : '';
+  }
+
+  function makeBrandSpan(term) {
+    var sp = document.createElement('span');
+    sp.setAttribute('translate', 'no');
+    sp.className = 'notranslate';
+    sp.textContent = term;
+    return sp;
+  }
+
+  function appendBrandRichText(parent, segments) {
+    if (!parent) return;
+    var frag = document.createDocumentFragment();
+    (segments || []).forEach(function (seg) {
+      if (seg && typeof seg === 'object' && seg.brand) {
+        frag.appendChild(makeBrandSpan(seg.brand));
+      } else {
+        frag.appendChild(document.createTextNode(String(seg || '')));
+      }
+    });
+    parent.replaceChildren(frag);
+  }
+
+  function buildMtoZeroResetUrl(snap, routeBase) {
+    var s = snap || mtoSelection;
+    var mkt = getMtoMarket(s.market);
+    var prefix = mkt && mkt !== 'hk' ? ('/en-' + mkt) : '';
+    var base = String(routeBase || '/pages/mto').trim();
+    if (!/^\/[a-z]{2}-[a-z]{2}\//i.test(base) && base.charAt(0) === '/') {
+      base = prefix + base;
+    }
+    var draft = s.draftSpec || {};
+    var qs = new URLSearchParams();
+    qs.set('slot', (s.item && s.item.sku) || s.sku || 'P5-05');
+    if (draft.engraveText) qs.set('engrave', String(draft.engraveText));
+    if (isFinite(Number(draft.wCm)) && Number(draft.wCm) > 0) qs.set('dim_w', String(mtoRound1(draft.wCm)));
+    if (isFinite(Number(draft.dCm)) && Number(draft.dCm) > 0) qs.set('dim_d', String(mtoRound1(draft.dCm)));
+    if (isFinite(Number(draft.hCm)) && Number(draft.hCm) > 0) qs.set('dim_h', String(mtoRound1(draft.hCm)));
+    qs.set('unit', draft.unit === 'in' ? 'in' : 'cm');
+    qs.set('zero_reset', '1');
+    return base + (base.indexOf('?') >= 0 ? '&' : '?') + qs.toString();
+  }
+
+  var mtoFloatPortal = null;
+  var mtoFloatSession = null;
+  var mtoDisposeHistory = [];
+
+  function closeMtoSpatialFloat(reason) {
+    if (!mtoFloatSession) return false;
+    var sess = mtoFloatSession;
+    mtoFloatSession = null;
+
+    var memBefore = null;
+    var memAfter = null;
+    if (sess.stageHandle) {
+      if (typeof sess.stageHandle.getRenderInfo === 'function') {
+        try { memBefore = sess.stageHandle.getRenderInfo(); } catch (_) {}
+      }
+      if (typeof sess.stageHandle.dispose === 'function') {
+        try { sess.stageHandle.dispose(); } catch (_) {}
+      }
+      if (typeof sess.stageHandle.getRenderInfo === 'function') {
+        try { memAfter = sess.stageHandle.getRenderInfo(); } catch (_) {}
+      }
+      mtoDisposeHistory.push({
+        cycle: mtoDisposeHistory.length + 1,
+        reason: reason || 'close',
+        before: memBefore,
+        after: memAfter
+      });
+    }
+    if (typeof sess.unsub === 'function') {
+      try { sess.unsub(); } catch (_) {}
+    }
+    if (sess.portal && sess.portal.getActiveSlot && sess.portal.getActiveSlot() === 'mto-float-3d') {
+      sess.portal.close(reason || 'close');
+    }
+    if (sess.rootEl && sess.rootEl.parentNode) {
+      sess.rootEl.parentNode.removeChild(sess.rootEl);
+    }
+    if (typeof sess.onClose === 'function') {
+      try { sess.onClose(reason || 'close'); } catch (_) {}
+    }
+    return true;
+  }
+
+  function openMtoSpatialFloat(options) {
+    var opts = options || {};
+    if (mtoFloatSession) closeMtoSpatialFloat('reopen');
+
+    var authorityMode = opts.authorityMode === 'studio_full' ? 'studio_full' : 'home_preview';
+    var mkt = getMtoMarket(opts.market || mtoSelection.market);
+    var cat = SV.catalog;
+
+    // Ensure reactive selection is hydrated for active market & slot
+    var initSnap = setMtoActiveProduct(
+      opts.initialSlot != null ? opts.initialSlot : mtoSelection.index,
+      opts.initialDraftPatch || null,
+      { market: mkt, adminOverrides: opts.adminOverrides, forceResolve: Boolean(opts.adminOverrides || mtoSelection.market !== mkt || !mtoSelection.slots.length) }
+    );
+
+    // Ensure SVRootPortal singleton
+    if (!mtoFloatPortal && global.SVRootPortal && typeof global.SVRootPortal.create === 'function') {
+      mtoFloatPortal = global.SVRootPortal.create({
+        onClose: function (slotId, closeReason) {
+          if (slotId === 'mto-float-3d' && mtoFloatSession) {
+            closeMtoSpatialFloat(closeReason || 'portal_close');
+          }
+        }
+      });
+    }
+
+    var rootEl = document.createElement('div');
+    rootEl.id = 'sv-mto-spatial-float';
+    rootEl.className = 'sv-mto-float';
+    rootEl.setAttribute('data-sv-overlay-kind', 'float-3d');
+    rootEl.setAttribute('data-sv-authority-mode', authorityMode);
+    rootEl.setAttribute('role', 'dialog');
+    rootEl.setAttribute('aria-modal', 'true');
+    rootEl.setAttribute('aria-label', 'SpaceVanta MTO 3D Spatial Calibration Studio');
+
+    /* ---- Header ---- */
+    var header = document.createElement('header');
+    header.className = 'sv-mto-float__header';
+
+    var headLeft = document.createElement('div');
+    headLeft.className = 'sv-mto-float__head-left';
+
+    var eyebrow = document.createElement('span');
+    eyebrow.className = 'sv-mto-float__eyebrow';
+    appendBrandRichText(eyebrow, [
+      { brand: 'Space Vanta' }, ' · ', { brand: 'MTO' },
+      authorityMode === 'studio_full' ? ' Calibration Studio' : ' Live Spatial Preview'
+    ]);
+
+    var titleEl = document.createElement('h2');
+    titleEl.className = 'sv-mto-float__title';
+    titleEl.setAttribute('data-sv-float-title', '');
+
+    var zeroPill = document.createElement('span');
+    zeroPill.className = 'sv-mto-float__pill';
+    zeroPill.textContent = '$0 Charged Until 72h Review';
+
+    headLeft.appendChild(eyebrow);
+    headLeft.appendChild(titleEl);
+    headLeft.appendChild(zeroPill);
+
+    var closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'sv-mto-float__close';
+    closeBtn.setAttribute('data-portal-close', '');
+    closeBtn.setAttribute('aria-label', 'Close 3D spatial preview');
+    closeBtn.textContent = '×';
+    closeBtn.addEventListener('click', function () {
+      closeMtoSpatialFloat('close_button');
+    });
+
+    header.appendChild(headLeft);
+    header.appendChild(closeBtn);
+    rootEl.appendChild(header);
+
+    /* ---- Split Body (Desktop 1440x900 Left-Right | Mobile 375x812 Top-Bottom) ---- */
+    var body = document.createElement('div');
+    body.className = 'sv-mto-float__body';
+
+    /* ---- Left Pane: 1+4 3D Stage + Seam Spine + 4 Satellite Switcher ---- */
+    var stagePane = document.createElement('div');
+    stagePane.className = 'sv-mto-float__stage-pane';
+
+    var viewport = document.createElement('div');
+    viewport.className = 'sv-mto-float__viewport';
+    viewport.setAttribute('data-sv-float-viewport', '');
+    viewport.setAttribute('data-sv-model-state', 'cold');
+    viewport.setAttribute('data-sv-webgl', '0');
+
+    var spineEl = document.createElement('div');
+    spineEl.className = 'sv-mto-float__spine';
+    spineEl.setAttribute('data-sv-float-spine', '');
+    spineEl.setAttribute('aria-hidden', 'true');
+    var spL1 = document.createElement('span');
+    spL1.className = 'sv-mto-float__spine-line';
+    var spLbl = document.createElement('span');
+    spLbl.className = 'sv-mto-float__spine-label';
+    spLbl.textContent = '1+4 Calibration Bus · C2 Critical Damping · ≤120ms';
+    var spL2 = document.createElement('span');
+    spL2.className = 'sv-mto-float__spine-line';
+    spineEl.appendChild(spL1);
+    spineEl.appendChild(spLbl);
+    spineEl.appendChild(spL2);
+
+    var satRow = document.createElement('div');
+    satRow.className = 'sv-mto-float__sats';
+    satRow.setAttribute('role', 'tablist');
+    satRow.setAttribute('aria-label', 'Switch 1+4 Specimen Slot');
+    var satBtns = [];
+    for (var sIdx = 0; sIdx < 4; sIdx++) {
+      (function (slotIndex) {
+        var sb = document.createElement('button');
+        sb.type = 'button';
+        sb.className = 'sv-mto-float__sat-btn';
+        sb.setAttribute('role', 'tab');
+        sb.setAttribute('data-sv-float-slot', String(slotIndex));
+        sb.setAttribute('aria-selected', 'false');
+        sb.addEventListener('click', function () {
+          var t0 = performance.now();
+          setMtoActiveProduct(slotIndex);
+          recordSyncLatency(performance.now() - t0, 'satellite_tab');
+        });
+        satRow.appendChild(sb);
+        satBtns.push(sb);
+      })(sIdx);
+    }
+
+    var stageStatus = document.createElement('p');
+    stageStatus.className = 'sv-mto-float__status-line';
+    stageStatus.setAttribute('data-sv-float-status', '');
+    stageStatus.setAttribute('aria-live', 'polite');
+    stageStatus.textContent = 'Promoting 1+4 calibration stage...';
+
+    stagePane.appendChild(viewport);
+    stagePane.appendChild(spineEl);
+    stagePane.appendChild(satRow);
+    stagePane.appendChild(stageStatus);
+
+    /* ---- Right Pane: Customizer Selector Cabin ---- */
+    var cabin = document.createElement('aside');
+    cabin.className = 'sv-mto-float__cabin';
+    cabin.setAttribute('aria-label', 'Live Customizer Controls');
+
+    var cabinScroll = document.createElement('div');
+    cabinScroll.className = 'sv-mto-float__cabin-scroll';
+
+    // Card 01: HS_ENGRAVE_ZONE
+    var cardEngrave = document.createElement('section');
+    cardEngrave.className = 'sv-mto-float__card';
+    cardEngrave.setAttribute('data-sv-float-anchor', 'HS_ENGRAVE_ZONE');
+
+    var engHead = document.createElement('div');
+    engHead.className = 'sv-mto-float__card-head';
+    var engKick = document.createElement('span');
+    engKick.className = 'sv-mto-float__card-kicker';
+    engKick.textContent = '01 · HS_ENGRAVE_ZONE';
+    var engCount = document.createElement('span');
+    engCount.className = 'sv-mto-float__pill';
+    engCount.setAttribute('data-sv-float-engrave-count', '');
+    engHead.appendChild(engKick);
+    engHead.appendChild(engCount);
+
+    var engTitle = document.createElement('h3');
+    engTitle.className = 'sv-mto-float__card-title';
+    engTitle.textContent = 'Live Laser Engraving Preview';
+
+    var engZoneDesc = document.createElement('p');
+    engZoneDesc.className = 'sv-mto-float__meta-text';
+    engZoneDesc.setAttribute('data-sv-float-engrave-zone', '');
+
+    var engField = document.createElement('label');
+    engField.className = 'sv-mto-float__field';
+    var engLbl = document.createElement('span');
+    engLbl.className = 'sv-mto-float__field-row';
+    engLbl.textContent = 'ASCII Laser Inscription (48h Hub Bay)';
+    var engInput = document.createElement('input');
+    engInput.type = 'text';
+    engInput.className = 'sv-mto-float__input';
+    engInput.setAttribute('data-sv-float-engrave-input', '');
+    engInput.setAttribute('autocomplete', 'off');
+    engField.appendChild(engLbl);
+    engField.appendChild(engInput);
+
+    var engAlert = document.createElement('p');
+    engAlert.className = 'sv-mto-float__alert';
+    engAlert.setAttribute('data-sv-float-engrave-alert', '');
+    engAlert.setAttribute('role', 'alert');
+    engAlert.hidden = true;
+
+    cardEngrave.appendChild(engHead);
+    cardEngrave.appendChild(engTitle);
+    cardEngrave.appendChild(engZoneDesc);
+    cardEngrave.appendChild(engField);
+    cardEngrave.appendChild(engAlert);
+    cabinScroll.appendChild(cardEngrave);
+
+    // Card 02: HS_FOOTPRINT_DIM
+    var cardDim = document.createElement('section');
+    cardDim.className = 'sv-mto-float__card';
+    cardDim.setAttribute('data-sv-float-anchor', 'HS_FOOTPRINT_DIM');
+
+    var dimHead = document.createElement('div');
+    dimHead.className = 'sv-mto-float__card-head';
+    var dimKick = document.createElement('span');
+    dimKick.className = 'sv-mto-float__card-kicker';
+    dimKick.textContent = '02 · HS_FOOTPRINT_DIM';
+
+    var unitBar = document.createElement('div');
+    unitBar.className = 'sv-mto-float__unit-bar';
+    unitBar.setAttribute('role', 'group');
+    unitBar.setAttribute('aria-label', 'Dimension Unit Toggle');
+    var unitBtnCm = document.createElement('button');
+    unitBtnCm.type = 'button';
+    unitBtnCm.className = 'sv-mto-float__unit-btn';
+    unitBtnCm.setAttribute('data-sv-float-unit', 'cm');
+    unitBtnCm.setAttribute('aria-pressed', 'true');
+    unitBtnCm.textContent = 'cm';
+    var unitBtnIn = document.createElement('button');
+    unitBtnIn.type = 'button';
+    unitBtnIn.className = 'sv-mto-float__unit-btn';
+    unitBtnIn.setAttribute('data-sv-float-unit', 'in');
+    unitBtnIn.setAttribute('aria-pressed', 'false');
+    unitBtnIn.textContent = 'in';
+    unitBar.appendChild(unitBtnCm);
+    unitBar.appendChild(unitBtnIn);
+    dimHead.appendChild(dimKick);
+    dimHead.appendChild(unitBar);
+
+    var dimTitle = document.createElement('h3');
+    dimTitle.className = 'sv-mto-float__card-title';
+    dimTitle.textContent = 'Calibrated Dimensions & Presets';
+
+    var presetsWrap = document.createElement('div');
+    presetsWrap.className = 'sv-mto-float__presets';
+    presetsWrap.setAttribute('data-sv-float-presets', '');
+
+    var slidersWrap = document.createElement('div');
+    slidersWrap.className = 'sv-mto-float__slider-grid';
+
+    function makeAxisRow(axisKey, labelPrefix) {
+      var row = document.createElement('div');
+      row.className = 'sv-mto-float__slider-row';
+      var lbl = document.createElement('label');
+      lbl.textContent = labelPrefix;
+      var range = document.createElement('input');
+      range.type = 'range';
+      range.step = '0.5';
+      range.className = 'sv-mto-float__range';
+      range.setAttribute('data-sv-float-range', axisKey);
+      range.setAttribute('aria-label', labelPrefix + ' slider');
+      var num = document.createElement('input');
+      num.type = 'number';
+      num.step = '0.5';
+      num.className = 'sv-mto-float__num';
+      num.setAttribute('data-sv-float-num', axisKey);
+      num.setAttribute('aria-label', labelPrefix + ' value');
+      row.appendChild(lbl);
+      row.appendChild(range);
+      row.appendChild(num);
+      slidersWrap.appendChild(row);
+      return { lbl: lbl, range: range, num: num };
+    }
+
+    var axisW = makeAxisRow('w', 'Width');
+    var axisD = makeAxisRow('d', 'Depth');
+    var axisH = makeAxisRow('h', 'Height');
+
+    var dimBoundsLine = document.createElement('p');
+    dimBoundsLine.className = 'sv-mto-float__meta-text';
+    dimBoundsLine.setAttribute('data-sv-float-dim-bounds', '');
+
+    var dimAlert = document.createElement('p');
+    dimAlert.className = 'sv-mto-float__alert';
+    dimAlert.setAttribute('data-sv-float-dim-alert', '');
+    dimAlert.setAttribute('role', 'alert');
+    dimAlert.hidden = true;
+
+    cardDim.appendChild(dimHead);
+    cardDim.appendChild(dimTitle);
+    cardDim.appendChild(presetsWrap);
+    cardDim.appendChild(slidersWrap);
+    cardDim.appendChild(dimBoundsLine);
+    cardDim.appendChild(dimAlert);
+    cabinScroll.appendChild(cardDim);
+
+    // Card 03: HS_MATERIAL_PROOF + Approved vs Declined
+    var cardProof = document.createElement('section');
+    cardProof.className = 'sv-mto-float__card';
+    cardProof.setAttribute('data-sv-float-anchor', 'HS_MATERIAL_PROOF');
+
+    var mpHead = document.createElement('div');
+    mpHead.className = 'sv-mto-float__card-head';
+    var mpKick = document.createElement('span');
+    mpKick.className = 'sv-mto-float__card-kicker';
+    mpKick.textContent = '03 · HS_MATERIAL_PROOF';
+    var mpSeal = document.createElement('span');
+    mpSeal.className = 'sv-mto-float__pill';
+    mpSeal.setAttribute('data-sv-float-lab-id', '');
+    mpHead.appendChild(mpKick);
+    mpHead.appendChild(mpSeal);
+
+    var mpSummary = document.createElement('p');
+    mpSummary.className = 'sv-mto-float__meta-text';
+    mpSummary.setAttribute('data-sv-float-mat-summary', '');
+
+    var mpLabLink = null;
+    if (authorityMode === 'studio_full') {
+      mpLabLink = document.createElement('a');
+      mpLabLink.className = 'sv-mto-float__lab-link';
+      mpLabLink.setAttribute('data-sv-float-lab-link', '');
+      mpLabLink.target = '_blank';
+      mpLabLink.rel = 'noopener';
+      mpLabLink.textContent = 'Inspect CNAS / PONY Lab Report Archive ↗';
+    }
+
+    var boundaries = document.createElement('div');
+    boundaries.className = 'sv-mto-float__boundaries';
+    boundaries.setAttribute('data-sv-float-boundaries', '');
+
+    var appBox = document.createElement('div');
+    appBox.className = 'sv-mto-float__boundary-box sv-mto-float__boundary-box--approved';
+    var appH = document.createElement('h4');
+    appH.className = 'sv-mto-float__boundary-title';
+    appH.textContent = 'Approved Scope';
+    var appList = document.createElement('ul');
+    appList.className = 'sv-mto-float__list';
+    appBox.appendChild(appH);
+    appBox.appendChild(appList);
+
+    var decBox = document.createElement('div');
+    decBox.className = 'sv-mto-float__boundary-box';
+    var decH = document.createElement('h4');
+    decH.className = 'sv-mto-float__boundary-title';
+    decH.textContent = 'Declined Boundaries';
+    var decList = document.createElement('ul');
+    decList.className = 'sv-mto-float__list';
+    decBox.appendChild(decH);
+    decBox.appendChild(decList);
+
+    boundaries.appendChild(appBox);
+    boundaries.appendChild(decBox);
+
+    cardProof.appendChild(mpHead);
+    cardProof.appendChild(mpSummary);
+    if (mpLabLink) cardProof.appendChild(mpLabLink);
+    cardProof.appendChild(boundaries);
+    cabinScroll.appendChild(cardProof);
+
+    /* ---- Authority-Gated Section: studio_full ONLY (NEVER embedded in home_preview!) ---- */
+    var trackABox = null;
+    var addRoutineBtn = null;
+    var routineMsgEl = null;
+    var formEl = null;
+    var emailInput = null;
+    var qtyInput = null;
+    var notesInput = null;
+    var hpInput = null;
+    var submitBtn = null;
+    var receiptEl = null;
+    var receiptCodeEl = null;
+    var receiptMsgEl = null;
+    var formAlertEl = null;
+    var trackInput = null;
+    var trackBtn = null;
+    var statusCard = null;
+    var statusBadgeEl = null;
+    var statusSummaryEl = null;
+    var statusHoldEl = null;
+
+    if (authorityMode === 'studio_full') {
+      // Track A Routine Box Handoff
+      trackABox = document.createElement('section');
+      trackABox.className = 'sv-mto-float__card';
+      trackABox.setAttribute('data-sv-float-track-a', '');
+      var taTitle = document.createElement('h3');
+      taTitle.className = 'sv-mto-float__card-title';
+      appendBrandRichText(taTitle, ['Track A · 48h Laser Light Custom (Ships in ', { brand: 'Bundle' }, ')']);
+      addRoutineBtn = document.createElement('button');
+      addRoutineBtn.type = 'button';
+      addRoutineBtn.className = 'sv-mto-float__cta-ghost';
+      addRoutineBtn.setAttribute('data-sv-float-add-routine', '');
+      addRoutineBtn.textContent = 'Add to Routine Box (Ships Together in 1 DDP Parcel)';
+      routineMsgEl = document.createElement('p');
+      routineMsgEl.className = 'sv-mto-float__meta-text';
+      routineMsgEl.setAttribute('data-sv-float-routine-msg', '');
+      routineMsgEl.setAttribute('aria-live', 'polite');
+      routineMsgEl.hidden = true;
+      trackABox.appendChild(taTitle);
+      trackABox.appendChild(addRoutineBtn);
+      trackABox.appendChild(routineMsgEl);
+      cabinScroll.appendChild(trackABox);
+
+      // Track B / Universal $0 72h Request Form
+      var cardForm = document.createElement('section');
+      cardForm.className = 'sv-mto-float__card';
+      formEl = document.createElement('form');
+      formEl.setAttribute('data-sv-float-form', '');
+      formEl.noValidate = true;
+
+      var fTitle = document.createElement('h3');
+      fTitle.className = 'sv-mto-float__card-title';
+      fTitle.textContent = '72h Engineering Feasibility Request ($0 Charged Now)';
+      var fDesc = document.createElement('p');
+      fDesc.className = 'sv-mto-float__meta-text';
+      fDesc.textContent = 'Human review by Dongguan engineers · Outcomes: Feasible & Quoted / Adjustment Needed / Declined ($0).';
+
+      var fRow = document.createElement('div');
+      fRow.className = 'sv-mto-float__form-grid';
+      var eField = document.createElement('label');
+      eField.className = 'sv-mto-float__field';
+      var eLbl = document.createElement('span');
+      eLbl.className = 'sv-mto-float__field-row';
+      eLbl.textContent = 'Email for Spec & Quote';
+      emailInput = document.createElement('input');
+      emailInput.type = 'email';
+      emailInput.required = true;
+      emailInput.className = 'sv-mto-float__input';
+      emailInput.setAttribute('data-sv-float-email', '');
+      emailInput.placeholder = 'name@example.com';
+      eField.appendChild(eLbl);
+      eField.appendChild(emailInput);
+
+      var qField = document.createElement('label');
+      qField.className = 'sv-mto-float__field';
+      var qLbl = document.createElement('span');
+      qLbl.className = 'sv-mto-float__field-row';
+      qLbl.textContent = 'Qty';
+      qtyInput = document.createElement('input');
+      qtyInput.type = 'number';
+      qtyInput.min = '1';
+      qtyInput.max = '50';
+      qtyInput.value = '1';
+      qtyInput.className = 'sv-mto-float__input';
+      qtyInput.setAttribute('data-sv-float-qty', '');
+      qField.appendChild(qLbl);
+      qField.appendChild(qtyInput);
+      fRow.appendChild(eField);
+      fRow.appendChild(qField);
+
+      var nField = document.createElement('label');
+      nField.className = 'sv-mto-float__field';
+      var nLbl = document.createElement('span');
+      nLbl.className = 'sv-mto-float__field-row';
+      nLbl.textContent = 'Engineering & Placement Notes';
+      notesInput = document.createElement('textarea');
+      notesInput.rows = 2;
+      notesInput.className = 'sv-mto-float__textarea';
+      notesInput.setAttribute('data-sv-float-notes', '');
+      notesInput.placeholder = 'Alcove clearance, finish notes...';
+      nField.appendChild(nLbl);
+      nField.appendChild(notesInput);
+
+      hpInput = document.createElement('input');
+      hpInput.type = 'text';
+      hpInput.name = 'hp';
+      hpInput.tabIndex = -1;
+      hpInput.className = 'sv-mto-float__hp';
+      hpInput.setAttribute('aria-hidden', 'true');
+
+      submitBtn = document.createElement('button');
+      submitBtn.type = 'submit';
+      submitBtn.className = 'sv-mto-float__z1-btn';
+      submitBtn.setAttribute('data-sv-zone', 'Z1');
+      submitBtn.setAttribute('data-sv-intensity', 'I0');
+      submitBtn.setAttribute('data-sv-float-submit', '');
+      submitBtn.textContent = 'Submit Customization Request ($0 Now · 72h Review)';
+
+      formAlertEl = document.createElement('p');
+      formAlertEl.className = 'sv-mto-float__alert';
+      formAlertEl.setAttribute('data-sv-float-form-alert', '');
+      formAlertEl.setAttribute('role', 'alert');
+      formAlertEl.hidden = true;
+
+      receiptEl = document.createElement('div');
+      receiptEl.className = 'sv-mto-float__receipt';
+      receiptEl.setAttribute('data-sv-float-receipt', '');
+      receiptEl.setAttribute('role', 'status');
+      receiptEl.setAttribute('aria-live', 'polite');
+      receiptEl.hidden = true;
+      receiptCodeEl = document.createElement('strong');
+      receiptCodeEl.className = 'sv-mto-float__receipt-code';
+      receiptCodeEl.setAttribute('data-sv-float-receipt-code', '');
+      receiptMsgEl = document.createElement('p');
+      receiptMsgEl.className = 'sv-mto-float__meta-text';
+      receiptEl.appendChild(receiptCodeEl);
+      receiptEl.appendChild(receiptMsgEl);
+
+      formEl.appendChild(fTitle);
+      formEl.appendChild(fDesc);
+      formEl.appendChild(fRow);
+      formEl.appendChild(nField);
+      formEl.appendChild(hpInput);
+      formEl.appendChild(submitBtn);
+      formEl.appendChild(formAlertEl);
+      formEl.appendChild(receiptEl);
+      cardForm.appendChild(formEl);
+      cabinScroll.appendChild(cardForm);
+
+      // SV-XXXX-XXXX 3-Way Status Tracker (dynamic hold_hours; hidden when absent)
+      var cardTrack = document.createElement('section');
+      cardTrack.className = 'sv-mto-float__card';
+      cardTrack.setAttribute('data-sv-float-tracker', '');
+      var trTitle = document.createElement('h3');
+      trTitle.className = 'sv-mto-float__card-title';
+      trTitle.textContent = 'Track Request Status (SV-XXXX-XXXX)';
+      var trRow = document.createElement('div');
+      trRow.className = 'sv-mto-float__tracker-row';
+      trackInput = document.createElement('input');
+      trackInput.type = 'text';
+      trackInput.className = 'sv-mto-float__input';
+      trackInput.setAttribute('data-sv-float-track-input', '');
+      trackInput.placeholder = 'SV-XXXX-XXXX';
+      trackBtn = document.createElement('button');
+      trackBtn.type = 'button';
+      trackBtn.className = 'sv-mto-float__cta-ghost';
+      trackBtn.setAttribute('data-sv-float-track-btn', '');
+      trackBtn.textContent = 'Check Status';
+      trRow.appendChild(trackInput);
+      trRow.appendChild(trackBtn);
+
+      statusCard = document.createElement('div');
+      statusCard.className = 'sv-mto-float__receipt';
+      statusCard.setAttribute('data-sv-float-status-card', '');
+      statusCard.hidden = true;
+      statusBadgeEl = document.createElement('strong');
+      statusBadgeEl.setAttribute('data-sv-float-status-badge', '');
+      statusSummaryEl = document.createElement('p');
+      statusSummaryEl.className = 'sv-mto-float__meta-text';
+      statusSummaryEl.setAttribute('data-sv-float-status-summary', '');
+      statusHoldEl = document.createElement('p');
+      statusHoldEl.className = 'sv-mto-float__meta-text';
+      statusHoldEl.setAttribute('data-sv-float-status-hold', '');
+      statusHoldEl.hidden = true;
+      statusCard.appendChild(statusBadgeEl);
+      statusCard.appendChild(statusSummaryEl);
+      statusCard.appendChild(statusHoldEl);
+
+      cardTrack.appendChild(trTitle);
+      cardTrack.appendChild(trRow);
+      cardTrack.appendChild(statusCard);
+      cabinScroll.appendChild(cardTrack);
+    }
+
+    /* ---- Footer CTA ---- */
+    var footer = document.createElement('footer');
+    footer.className = 'sv-mto-float__footer';
+    var homeZeroCta = null;
+    if (authorityMode === 'home_preview') {
+      homeZeroCta = document.createElement('a');
+      homeZeroCta.className = 'sv-mto-float__cta-primary';
+      homeZeroCta.setAttribute('data-sv-float-cta', 'zero-reset');
+      appendBrandRichText(homeZeroCta, ['Continue in ', { brand: 'MTO' }, ' Studio (Zero Reset) →']);
+      homeZeroCta.addEventListener('click', function (ev) {
+        var cur = mtoSelection;
+        var nextHref = buildMtoZeroResetUrl(cur, opts.routeMtoBase || '/pages/mto');
+        homeZeroCta.href = nextHref;
+        try {
+          global.sessionStorage.setItem(MTO_HANDOFF_KEY, JSON.stringify({
+            slot: (cur.item && cur.item.sku) || cur.sku,
+            engrave: (cur.draftSpec && cur.draftSpec.engraveText) || '',
+            dim_w: cur.draftSpec && cur.draftSpec.wCm,
+            dim_d: cur.draftSpec && cur.draftSpec.dCm,
+            dim_h: cur.draftSpec && cur.draftSpec.hCm,
+            unit: (cur.draftSpec && cur.draftSpec.unit) || 'cm',
+            zero_reset: 1,
+            market: cur.market,
+            ts: Date.now()
+          }));
+        } catch (_) {}
+        if (typeof opts.onZeroResetCta === 'function') {
+          opts.onZeroResetCta(nextHref, cur, ev);
+        }
+      });
+      footer.appendChild(homeZeroCta);
+    } else {
+      var studioFootNote = document.createElement('p');
+      studioFootNote.className = 'sv-mto-float__meta-text';
+      studioFootNote.textContent = 'Press Esc or click backdrop anytime to return cleanly to the main studio spine.';
+      footer.appendChild(studioFootNote);
+    }
+
+    cabin.appendChild(cabinScroll);
+    cabin.appendChild(footer);
+
+    body.appendChild(stagePane);
+    body.appendChild(cabin);
+    rootEl.appendChild(body);
+
+    var session = {
+      authorityMode: authorityMode,
+      rootEl: rootEl,
+      portal: mtoFloatPortal,
+      stageHandle: null,
+      sfx3Handle: null,
+      unsub: null,
+      onClose: opts.onClose,
+      syncTimingsMs: [],
+      lastSyncLatencyMs: 0,
+      lastAckResult: null,
+      lastIdemKey: '',
+      lastSubmitTs: 0,
+      engraveBlocked: false,
+      smartModelSlot: MTO_SMART_SLOT,
+      _lastSlotKey: '',
+      _lastEngKey: '',
+      _lastDimKey: '',
+      _lastProofKey: ''
+    };
+    mtoFloatSession = session;
+
+    function recordSyncLatency(ms, tag) {
+      var r = Math.max(0.1, Math.round(ms * 100) / 100);
+      session.lastSyncLatencyMs = r;
+      session.syncTimingsMs.push({ tag: tag, ms: r });
+    }
+
+    function fillList(ul, arr) {
+      var fg = document.createDocumentFragment();
+      (arr || []).forEach(function (txt) {
+        var li = document.createElement('li');
+        li.textContent = String(txt || '');
+        fg.appendChild(li);
+      });
+      ul.replaceChildren(fg);
+    }
+
+    function syncStageVisuals(snap, focusAnchorKey) {
+      var h = session.stageHandle;
+      if (!h || !snap || !snap.item) return;
+      var item = snap.item;
+      var draft = snap.draftSpec || {};
+      var slotKey = snap.index + ':' + item.sku;
+      if (session._lastSlotKey !== slotKey) {
+        session._lastSlotKey = slotKey;
+        if (typeof h.updateSlotItems === 'function') {
+          h.updateSlotItems(snap.slots, snap.index);
+        }
+        session._lastEngKey = '';
+        session._lastDimKey = '';
+        session._lastProofKey = '';
+      }
+      var engKey = item.sku + '|' + (draft.engraveText || '') + '|' + (session.engraveBlocked ? '1' : '0');
+      if (session._lastEngKey !== engKey && typeof h.setMtoEngravePreview === 'function') {
+        session._lastEngKey = engKey;
+        h.setMtoEngravePreview(draft.engraveText || '', item, { blocked: session.engraveBlocked, focus: false });
+      }
+      var dimKey = item.sku + '|' + draft.wCm + '|' + draft.dCm + '|' + draft.hCm + '|' + (draft.unit || 'cm');
+      if (session._lastDimKey !== dimKey && typeof h.setMtoDimensionPreview === 'function') {
+        session._lastDimKey = dimKey;
+        h.setMtoDimensionPreview({
+          wCm: draft.wCm,
+          dCm: draft.dCm,
+          hCm: draft.hCm,
+          unit: draft.unit || 'cm',
+          itemMeta: item,
+          visible: true,
+          focus: false
+        });
+      }
+      var proofActive = snap.activeAnchor === 'HS_MATERIAL_PROOF';
+      var proofKey = item.sku + '|' + (proofActive ? '1' : '0');
+      if (session._lastProofKey !== proofKey && typeof h.setMtoMaterialProofHighlight === 'function') {
+        session._lastProofKey = proofKey;
+        h.setMtoMaterialProofHighlight(proofActive, item.materialProof, {
+          market: snap.market,
+          focus: false
+        });
+      }
+      if (focusAnchorKey && typeof h.focusAnchor === 'function') {
+        h.focusAnchor(focusAnchorKey);
+      }
+    }
+
+    function renderOverlay(snap) {
+      if (!snap || !snap.item) return;
+      var t0 = performance.now();
+      var item = snap.item;
+      var draft = snap.draftSpec || {};
+      var unit = draft.unit === 'in' ? 'in' : 'cm';
+
+      titleEl.textContent = item.sku + ' · ' + item.title;
+
+      // Update 4 satellite tabs
+      satBtns.forEach(function (btn, idx) {
+        var sl = snap.slots[idx];
+        btn.setAttribute('aria-selected', idx === snap.index ? 'true' : 'false');
+        if (!sl) { btn.hidden = true; return; }
+        btn.hidden = false;
+        btn.setAttribute('data-sv-sku', sl.sku);
+        var cEl = document.createElement('span');
+        cEl.className = 'sv-mto-float__sat-code';
+        cEl.textContent = '0' + (idx + 1) + ' · ' + sl.sku;
+        var nEl = document.createElement('span');
+        nEl.className = 'sv-mto-float__sat-name';
+        nEl.textContent = sl.shortLabel || sl.title;
+        btn.replaceChildren(cEl, nEl);
+      });
+
+      // Cold image fallback if WebGL not mounted yet
+      if (!session.stageHandle) {
+        renderColdImage(viewport, item.coldImage || resolveMtoColdUrl(item.coldImageKey || 'stage'), item.title);
+      }
+
+      // Card 01: Engrave
+      var eng = item.engraveSpec || { maxChars: 20, zone: '', placeholder: '' };
+      engZoneDesc.textContent = eng.zone || '';
+      engInput.maxLength = Number(eng.maxChars || 20) + 12; // allow typing so Defense #4 / length alert surfaces cleanly
+      engInput.placeholder = eng.placeholder || 'e.g. A. CHEN / 07:30';
+      if (engInput.value !== (draft.engraveText || '') && document.activeElement !== engInput) {
+        engInput.value = draft.engraveText || '';
+      }
+      engCount.textContent = String((engInput.value || '').length) + ' / ' + String(eng.maxChars || 20);
+
+      // Card 02: Dimensions
+      unitBtnCm.setAttribute('aria-pressed', unit === 'cm' ? 'true' : 'false');
+      unitBtnIn.setAttribute('aria-pressed', unit === 'in' ? 'true' : 'false');
+      var dim = item.dimSpecCm || { minCm: { w: 8, d: 8, h: 10 }, maxCm: { w: 60, d: 40, h: 100 }, presets: [] };
+      var axes = [
+        { ui: axisW, key: 'w', name: 'W', min: dim.minCm.w, max: dim.maxCm.w, val: draft.wCm },
+        { ui: axisD, key: 'd', name: 'D', min: dim.minCm.d, max: dim.maxCm.d, val: draft.dCm },
+        { ui: axisH, key: 'h', name: 'H', min: dim.minCm.h, max: dim.maxCm.h, val: draft.hCm }
+      ];
+      axes.forEach(function (ax) {
+        var dMin = mtoFormatUnit(ax.min, unit);
+        var dMax = mtoFormatUnit(ax.max, unit);
+        var dVal = mtoFormatUnit(ax.val, unit);
+        ax.ui.lbl.textContent = ax.name + ' (' + unit + ')';
+        ax.ui.range.min = String(dMin);
+        ax.ui.range.max = String(dMax);
+        ax.ui.range.value = String(dVal);
+        ax.ui.num.min = String(dMin);
+        ax.ui.num.max = String(dMax);
+        if (document.activeElement !== ax.ui.num) ax.ui.num.value = String(dVal);
+      });
+      dimBoundsLine.textContent = 'Envelope: W ' + mtoFormatUnit(dim.minCm.w, unit) + '–' + mtoFormatUnit(dim.maxCm.w, unit)
+        + ' × D ' + mtoFormatUnit(dim.minCm.d, unit) + '–' + mtoFormatUnit(dim.maxCm.d, unit)
+        + ' × H ' + mtoFormatUnit(dim.minCm.h, unit) + '–' + mtoFormatUnit(dim.maxCm.h, unit) + ' ' + unit;
+
+      var pFrag = document.createDocumentFragment();
+      (dim.presets || []).forEach(function (pr) {
+        var pb = document.createElement('button');
+        pb.type = 'button';
+        pb.className = 'sv-mto-float__preset-btn';
+        pb.setAttribute('data-sv-float-preset', pr.id);
+        pb.setAttribute('aria-pressed', draft.presetId === pr.id ? 'true' : 'false');
+        pb.textContent = pr.label;
+        pb.addEventListener('click', function () {
+          var pt0 = performance.now();
+          dimAlert.hidden = true;
+          var next = setMtoActiveProduct(snap.index, { wCm: pr.w, dCm: pr.d, hCm: pr.h, presetId: pr.id });
+          syncStageVisuals(next, 'HS_FOOTPRINT_DIM');
+          recordSyncLatency(performance.now() - pt0, 'preset_click');
+        });
+        pFrag.appendChild(pb);
+      });
+      presetsWrap.replaceChildren(pFrag);
+
+      // Card 03: Material Proof & Approved vs Declined
+      var mp = item.materialProof || {};
+      mpSeal.textContent = mp.reportId || 'PENDING-72H';
+      mpSummary.textContent = mp.summary || '';
+      if (mpLabLink) {
+        mpLabLink.href = (cat && typeof cat.resolveLabArchiveUrl === 'function')
+          ? cat.resolveLabArchiveUrl(item, snap.market)
+          : (mtoMarketPrefix(snap.market) + '/pages/quality-lab-reports');
+      }
+      fillList(appList, item.approvedScope || []);
+      var decs = (item.declinedBoundaries || []).slice();
+      if (cat && typeof cat.getBlockedRules === 'function') {
+        cat.getBlockedRules(snap.market).slice(0, 2).forEach(function (r) { decs.push(r.label); });
+      }
+      fillList(decList, decs);
+
+      // Highlight active anchor card & boundaries
+      [cardEngrave, cardDim, cardProof].forEach(function (c) {
+        var ak = c.getAttribute('data-sv-float-anchor');
+        c.setAttribute('data-active', snap.activeAnchor === ak ? 'true' : 'false');
+      });
+      boundaries.setAttribute('data-active', snap.activeAnchor ? 'true' : 'false');
+
+      // Authority-specific updates
+      if (homeZeroCta) {
+        homeZeroCta.href = buildMtoZeroResetUrl(snap, opts.routeMtoBase || '/pages/mto');
+      }
+      if (trackABox) {
+        trackABox.hidden = item.track !== 'mto_express';
+      }
+
+      syncStageVisuals(snap, '');
+      recordSyncLatency(performance.now() - t0, 'render_overlay');
+    }
+
+    /* ---- Forward Sync Listeners ---- */
+    engInput.addEventListener('input', function () {
+      var t0 = performance.now();
+      var snap = mtoSelection;
+      var item = snap.item;
+      var raw = engInput.value || '';
+      engCount.textContent = String(raw.length) + ' / ' + String((item && item.engraveSpec && item.engraveSpec.maxChars) || 20);
+      var chk = (cat && typeof cat.checkEngraveCompliance === 'function')
+        ? cat.checkEngraveCompliance(raw, item && item.engraveSpec)
+        : { ok: true, sanitized: raw };
+      session.engraveBlocked = !chk.ok;
+      if (!chk.ok) {
+        engAlert.textContent = chk.message;
+        engAlert.hidden = false;
+        session._lastEngKey = (item ? item.sku : '') + '|' + raw + '|1';
+        if (session.stageHandle && typeof session.stageHandle.setMtoEngravePreview === 'function') {
+          session.stageHandle.setMtoEngravePreview(raw, item, { blocked: true, reasonCode: chk.reason_code, focus: true });
+        }
+      } else {
+        engAlert.hidden = true;
+        // Fast-path partial sync: update active draftSpec, CTA Zero-Reset href, and 3D CanvasTexture directly (skip full overlay DOM rebuild)
+        mtoSelection.draftSpec = Object.assign({}, mtoSelection.draftSpec, { engraveText: chk.sanitized });
+        mtoSelection.updatedAt = Date.now();
+        if (homeZeroCta) {
+          homeZeroCta.href = buildMtoZeroResetUrl(mtoSelection, opts.routeMtoBase || '/pages/mto');
+        }
+        session._lastEngKey = (item ? item.sku : '') + '|' + chk.sanitized + '|0';
+        if (session.stageHandle && typeof session.stageHandle.setMtoEngravePreview === 'function') {
+          session.stageHandle.setMtoEngravePreview(chk.sanitized, item, { blocked: false, focus: true });
+        }
+        // Keep background studio listeners synchronized without re-entering renderOverlay
+        var nextSnap = Object.assign({}, mtoSelection, { draftSpec: Object.assign({}, mtoSelection.draftSpec) });
+        mtoListeners.slice().forEach(function (fn) {
+          if (fn === renderOverlay) return;
+          try { fn(nextSnap); } catch (_) {}
+        });
+        try {
+          global.dispatchEvent(new CustomEvent('sv:mto:selection', { detail: nextSnap }));
+        } catch (_) {}
+      }
+      recordSyncLatency(performance.now() - t0, 'forward_engrave');
+    });
+
+    function onUnitClick(nextUnit) {
+      var t0 = performance.now();
+      var next = setMtoActiveProduct(mtoSelection.index, { unit: nextUnit });
+      syncStageVisuals(next, 'HS_FOOTPRINT_DIM');
+      recordSyncLatency(performance.now() - t0, 'unit_toggle');
+    }
+    unitBtnCm.addEventListener('click', function () { onUnitClick('cm'); });
+    unitBtnIn.addEventListener('click', function () { onUnitClick('in'); });
+
+    function applyAxisValue(axisKey, rawDisplayVal, isFinalCommit) {
+      var t0 = performance.now();
+      var snap = mtoSelection;
+      var item = snap.item;
+      if (!item || !item.dimSpecCm) return;
+      var unit = snap.draftSpec.unit === 'in' ? 'in' : 'cm';
+      var cmVal = mtoToCm(rawDisplayVal, unit);
+      var minV = item.dimSpecCm.minCm[axisKey];
+      var maxV = item.dimSpecCm.maxCm[axisKey];
+      var oob = cmVal < minV || cmVal > maxV;
+      var clamped = Math.max(minV, Math.min(maxV, cmVal));
+      if (oob) {
+        dimAlert.textContent = 'Out-of-bounds ' + axisKey.toUpperCase() + ' value clamped to approved envelope ('
+          + mtoFormatUnit(minV, unit) + '–' + mtoFormatUnit(maxV, unit) + ' ' + unit + ').';
+        dimAlert.hidden = false;
+        if (session.stageHandle && typeof session.stageHandle.setMtoDimensionPreview === 'function') {
+          session.stageHandle.setMtoDimensionPreview({
+            wCm: axisKey === 'w' ? cmVal : snap.draftSpec.wCm,
+            dCm: axisKey === 'd' ? cmVal : snap.draftSpec.dCm,
+            hCm: axisKey === 'h' ? cmVal : snap.draftSpec.hCm,
+            unit: unit,
+            itemMeta: item,
+            outOfBounds: true,
+            visible: true,
+            focus: true
+          });
+        }
+        if (isFinalCommit) {
+          var patchOob = { presetId: '' };
+          patchOob[axisKey + 'Cm'] = clamped;
+          var nextC = setMtoActiveProduct(snap.index, patchOob);
+          syncStageVisuals(nextC, 'HS_FOOTPRINT_DIM');
+        }
+      } else {
+        dimAlert.hidden = true;
+        var patch = { presetId: '' };
+        patch[axisKey + 'Cm'] = clamped;
+        var nextOk = setMtoActiveProduct(snap.index, patch);
+        syncStageVisuals(nextOk, 'HS_FOOTPRINT_DIM');
+      }
+      recordSyncLatency(performance.now() - t0, 'forward_dim_' + axisKey);
+    }
+
+    [['w', axisW], ['d', axisD], ['h', axisH]].forEach(function (pair) {
+      var k = pair[0];
+      var ui = pair[1];
+      ui.range.addEventListener('input', function () {
+        ui.num.value = ui.range.value;
+        applyAxisValue(k, ui.range.value, false);
+      });
+      ui.num.addEventListener('change', function () {
+        applyAxisValue(k, ui.num.value, true);
+      });
+    });
+
+    cardProof.addEventListener('click', function () {
+      var snap = mtoSelection;
+      registry.mto.setActiveAnchor('HS_MATERIAL_PROOF');
+      if (session.stageHandle && typeof session.stageHandle.setMtoMaterialProofHighlight === 'function') {
+        session.stageHandle.setMtoMaterialProofHighlight(true, snap.item && snap.item.materialProof, { market: snap.market, focus: true });
+      }
+    });
+
+    /* ---- studio_full Actions (Track A Routine Box, Track B Z1 Submit + 3-Click Idempotency + Dual-Mount SFX-3, SV-XXXX-XXXX Tracker) ---- */
+    if (addRoutineBtn) {
+      addRoutineBtn.addEventListener('click', function () {
+        var snap = mtoSelection;
+        if (!snap.item || snap.item.track !== 'mto_express') return;
+        if (session.engraveBlocked) {
+          routineMsgEl.textContent = 'Please resolve the Defense #4 engraving redline before adding to Routine Box.';
+          routineMsgEl.hidden = false;
+          return;
+        }
+        var routineSku = snap.item.routineSkuId || 'p5-anchor-tumbler';
+        try {
+          var raw = global.localStorage.getItem(MTO_ROUTINE_KEY);
+          var parsed = raw ? JSON.parse(raw) : { version: 1, market: snap.market, sourceScene: 'mto-spatial-float', bays: [null, null, null, null, null, null] };
+          if (!Array.isArray(parsed.bays) || parsed.bays.length !== 6) parsed.bays = [null, null, null, null, null, null];
+          var emptyIdx = parsed.bays.indexOf(null);
+          parsed.bays[emptyIdx >= 0 ? emptyIdx : 5] = routineSku;
+          parsed.engravingText = snap.draftSpec.engraveText || '';
+          parsed.mtoExpressSku = snap.item.sku;
+          parsed.updatedAt = Date.now();
+          global.localStorage.setItem(MTO_ROUTINE_KEY, JSON.stringify(parsed));
+        } catch (_) {}
+        routineMsgEl.textContent = 'Saved ' + snap.item.title + (snap.draftSpec.engraveText ? (' ("' + snap.draftSpec.engraveText + '")') : '') + ' to Routine Box draft (sv_routine_draft_v1).';
+        routineMsgEl.hidden = false;
+      });
+    }
+
+    if (formEl) {
+      formEl.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        formAlertEl.hidden = true;
+        var snap = mtoSelection;
+        var item = snap.item;
+        if (!item) return;
+
+        var email = String((emailInput && emailInput.value) || '').trim().toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          formAlertEl.textContent = 'Please enter a valid email address for our Dongguan engineering review.';
+          formAlertEl.hidden = false;
+          if (emailInput) emailInput.focus();
+          return;
+        }
+        var notes = String((notesInput && notesInput.value) || '').trim();
+        var comp = (cat && typeof cat.checkMtoCompliance === 'function')
+          ? cat.checkMtoCompliance({
+              sku: item.sku,
+              engraveText: (engInput && engInput.value) || snap.draftSpec.engraveText || '',
+              engraveSpec: item.engraveSpec,
+              notes: notes,
+              market: snap.market
+            })
+          : { allowed: true };
+        if (!comp.allowed) {
+          formAlertEl.textContent = 'Compliance Pre-Screen Block (' + comp.reason_code + '): ' + comp.label + ' ($0 charged).';
+          formAlertEl.hidden = false;
+          return;
+        }
+
+        // 3-click idempotency guard (2500ms dedupe window; Z1 I0 0ms async dispatch)
+        var nowMs = Date.now();
+        var summary = item.sku + ' · ' + item.title
+          + ' | Size: ' + snap.draftSpec.wCm + 'x' + snap.draftSpec.dCm + 'x' + snap.draftSpec.hCm + ' cm'
+          + (snap.draftSpec.engraveText ? (' | Engraving: ' + snap.draftSpec.engraveText) : '')
+          + (notes ? (' | Notes: ' + notes) : '');
+        var idemKey = 'mto:' + item.sku + ':' + email + ':' + summary.length;
+        if (session.lastIdemKey === idemKey && (nowMs - session.lastSubmitTs) < 2500) {
+          return;
+        }
+        session.lastIdemKey = idemKey;
+        session.lastSubmitTs = nowMs;
+        if (submitBtn) submitBtn.disabled = true;
+
+        registry.mto.submitRequest({
+          kind: 'customize',
+          handle: item.handle,
+          category: item.track,
+          qty: Math.max(1, Math.min(50, parseInt((qtyInput && qtyInput.value) || '1', 10) || 1)),
+          text: summary,
+          email: email,
+          market: snap.market.toUpperCase(),
+          hp: String((hpInput && hpInput.value) || ''),
+          idem: idemKey + ':' + Math.floor(nowMs / 10000)
+        }).then(function (res) {
+          if (submitBtn) submitBtn.disabled = false;
+          if (res && res.ok && res.code) {
+            receiptCodeEl.textContent = res.code;
+            receiptMsgEl.textContent = 'Pending Feasibility Review ($0 charged). Dongguan engineers review within 72h.';
+            receiptEl.hidden = false;
+            if (trackInput) trackInput.value = res.code;
+            if (session.sfx3Handle && typeof session.sfx3Handle.triggerBlueprintAck === 'function') {
+              session.lastAckResult = session.sfx3Handle.triggerBlueprintAck({
+                stageHandle: session.stageHandle,
+                spineEl: spineEl,
+                spineLowerEl: opts.externalSpineEl || null
+              });
+            }
+          } else {
+            formAlertEl.textContent = 'Unable to reach engineering review service right now ($0 charged). Please retry.';
+            formAlertEl.hidden = false;
+          }
+        });
+      });
+    }
+
+    function renderFloatStatus(data) {
+      if (!statusCard) return;
+      statusCard.hidden = false;
+      if (!data || !data.ok) {
+        statusBadgeEl.textContent = 'Not Found';
+        statusSummaryEl.textContent = 'No matching SV-XXXX-XXXX request found.';
+        statusHoldEl.textContent = '';
+        statusHoldEl.hidden = true;
+        return;
+      }
+      var badge = 'Pending Feasibility Review ($0)';
+      if (data.status === 'list_sent' || data.status === 'confirmed' || data.status === 'paid') badge = 'Feasible & Quoted';
+      else if (data.status === 'archived') badge = 'Adjustment Needed';
+      else if (data.status === 'declined' || data.status === 'declined_by_user' || data.status === 'cancelled') badge = 'Declined · $0 Charged';
+      statusBadgeEl.textContent = (data.code || '') + ' · ' + badge;
+      statusSummaryEl.textContent = data.summary || ('Status: ' + data.status);
+      if (typeof data.hold_hours === 'number' && data.hold_hours > 0) {
+        statusHoldEl.textContent = 'Quote Hold Window: ' + data.hold_hours + ' hours.';
+        statusHoldEl.hidden = false;
+      } else {
+        statusHoldEl.textContent = '';
+        statusHoldEl.hidden = true;
+      }
+    }
+
+    if (trackBtn && trackInput) {
+      trackBtn.addEventListener('click', function () {
+        var code = String(trackInput.value || '').trim().toUpperCase();
+        if (!code) return;
+        registry.mto.fetchStatus({ code: code }).then(renderFloatStatus);
+      });
+    }
+
+    session.renderStatus = renderFloatStatus;
+
+    // Register & open via SVRootPortal (zero scroll jump, background inert, Esc/backdrop focus restore)
+    if (mtoFloatPortal) {
+      mtoFloatPortal.registerSlot('mto-float-3d', rootEl);
+      mtoFloatPortal.open('mto-float-3d', opts.triggerEl || document.activeElement);
+    } else {
+      document.body.appendChild(rootEl);
+    }
+
+    renderOverlay(initSnap);
+    session.unsub = registry.mto.subscribe(renderOverlay);
+
+    // Promote Hot 3D 1+4 Calibration Stage on next animation frame so portal open INP stays <= 200ms
+    var lodChoice = (global.innerWidth || 1280) >= 768 ? 'lod0' : 'lod1';
+    var stagePromise = new Promise(function (resolve) {
+      var launch = function () {
+        if (mtoFloatSession !== session) { resolve(null); return; }
+        registry.mto.mountHot(viewport, 'v1c', {
+          lod: lodChoice,
+          slotItems: initSnap.slots,
+          centerIdx: initSnap.index,
+          showHotspots: true,
+          timeoutMs: typeof opts.timeoutMs === 'number' ? opts.timeoutMs : 3000,
+          mtoProfileUrl: opts.profileUrlOverride || getHostDataset().sfx3MtoProfile || '',
+          onMtoSlotSelect: function (slotIdx) {
+            var st0 = performance.now();
+            setMtoActiveProduct(slotIdx);
+            recordSyncLatency(performance.now() - st0, '3d_satellite_click');
+          },
+          onMtoHotspotSelect: function (anchorKey) {
+            var ht0 = performance.now();
+            registry.mto.setActiveAnchor(anchorKey);
+            var targetCard = rootEl.querySelector('[data-sv-float-anchor="' + anchorKey + '"]');
+            if (targetCard && typeof targetCard.scrollIntoView === 'function') {
+              try { targetCard.scrollIntoView({ behavior: getFlags().noMotion ? 'auto' : 'smooth', block: 'nearest' }); } catch (_) {}
+            }
+            recordSyncLatency(performance.now() - ht0, 'reverse_hotspot_' + anchorKey);
+          },
+          onWebglLost: function () {
+            if (session.sfx3Handle && typeof session.sfx3Handle.notifyWebglContextLost === 'function') {
+              session.sfx3Handle.notifyWebglContextLost();
+            }
+            stageStatus.textContent = 'WebGL paused — silently restored Cold 2D studio preview.';
+          }
+        }).then(function (h) {
+          if (mtoFloatSession !== session) {
+            if (h && typeof h.dispose === 'function') h.dispose();
+            resolve(null);
+            return;
+          }
+          if (h && h.mode === 'hot') {
+            session.stageHandle = h;
+            session._lastSlotKey = mtoSelection.index + ':' + ((mtoSelection.item && mtoSelection.item.sku) || '');
+            viewport.setAttribute('data-sv-webgl', '1');
+            stageStatus.textContent = '1+4 Calibration Stage active (bbox.min.y = 0.0000m). Drag to orbit or tap 01–03 anchors.';
+            syncStageVisuals(mtoSelection, '');
+            if (SV.sfx3 && typeof SV.sfx3.bindStage === 'function') {
+              var prefetchedProfile = (!opts.profileUrlOverride && typeof h.getMtoProfile === 'function') ? h.getMtoProfile() : null;
+              session.sfx3Handle = SV.sfx3.bindStage({
+                hostEl: viewport,
+                stageHandle: h,
+                inlineProfile: prefetchedProfile || undefined,
+                profileUrl: opts.profileUrlOverride || getHostDataset().sfx3MtoProfile || '',
+                expectedModelSha256: P1_MTO_STAGE_SHA256,
+                availableMountNodes: typeof h.getMountNodes === 'function' ? h.getMountNodes() : [],
+                onFallback: function (info) {
+                  if (info && info.fallback === 'cold_2d') {
+                    if (session.stageHandle && typeof session.stageHandle.dispose === 'function') {
+                      session.stageHandle.dispose();
+                      session.stageHandle = null;
+                    }
+                    var cur = mtoSelection;
+                    renderColdImage(viewport, (cur.item && cur.item.coldImage) || resolveMtoColdUrl('stage'), 'Cold 2D specimen');
+                  }
+                }
+              });
+            }
+          } else {
+            stageStatus.textContent = 'Cold 2D studio preview active (0 WebGL). All customizer controls remain live.';
+          }
+          resolve(session);
+        });
+      };
+      if (typeof global.requestAnimationFrame === 'function') global.requestAnimationFrame(launch);
+      else setTimeout(launch, 0);
+    });
+
+    session.ready = stagePromise;
+    return session;
+  }
+
   var registry = Object.freeze({
-    /* ---- 1. MTO Series A L5@v02.1 (Mother + Hot Stage v02 + 5 Bespoke & 1 Proxy GLBs + 3-Tier Dynamic Slots + Cold 2D + Corner Card + L-A Worker) ---- */
+    /* ---- 1. MTO Series A L5@v02.1 (Mother + Hot Stage v02 + 5 Bespoke & 1 Proxy GLBs + 3-Tier Dynamic Slots + Unified Spatial Float + Cold 2D + Corner Card + L-A Worker) ---- */
     mto: Object.freeze({
       baselineDesignation: 'L3r2-A',
-      l5Version: 'L5@v02.1',
+      l5Version: 'L5@v03',
+      stageSha256: P1_MTO_STAGE_SHA256,
+      smartModelSlot: MTO_SMART_SLOT,
       r2AssetsBase: function () { return resolveR2('assets/mto'); },
       r2ProductBase: function () { return resolveR2('product/mto'); },
       manifestUrl: function () { return resolveR2('assets/mto/MODEL_MANIFEST.json'); },
       motherUrl: function () { return resolveR2('assets/mto/SV_MOTHER_MTO_v01.glb'); },
       hotUrl: function (mode, lod) {
+        var ds = getHostDataset();
         var base = MTO_MODE_FILE[String(mode || 'v1c').toLowerCase()] || MTO_MODE_FILE.v1c;
-        return resolveR2('assets/mto/' + base + lodSuffix(lod) + '.glb');
+        var file = base + lodSuffix(lod) + '.glb';
+        var ecoBase = String(ds.mtoEcoBase || '').replace(/\/+$/, '');
+        if (ecoBase && !/r2\.dev/i.test(ecoBase)) return ecoBase + '/' + file;
+        return resolveR2('assets/mto/' + file);
       },
       productUrl: resolveMtoProductUrl,
       coldUrl: resolveMtoColdUrl,
@@ -521,16 +1792,35 @@
           return Promise.resolve({ ok: false, error: 'invalid_action' });
         }
         return SV.api.post('mto', '/mto/' + action, body);
+      },
+      buildZeroResetUrl: buildMtoZeroResetUrl,
+      openSpatialFloat: openMtoSpatialFloat,
+      closeSpatialFloat: closeMtoSpatialFloat,
+      getSpatialFloatState: function () {
+        if (!mtoFloatSession) return { open: false, authorityMode: '', disposeHistory: mtoDisposeHistory.slice() };
+        return {
+          open: true,
+          authorityMode: mtoFloatSession.authorityMode,
+          lastSyncLatencyMs: mtoFloatSession.lastSyncLatencyMs,
+          syncTimingsMs: mtoFloatSession.syncTimingsMs.slice(),
+          lastAckResult: mtoFloatSession.lastAckResult,
+          stageHandle: mtoFloatSession.stageHandle,
+          sfx3Handle: mtoFloatSession.sfx3Handle,
+          renderStatus: mtoFloatSession.renderStatus,
+          disposeHistory: mtoDisposeHistory.slice(),
+          smartModelSlot: MTO_SMART_SLOT
+        };
+      },
+      getDisposeHistory: function () {
+        return mtoDisposeHistory.slice();
       }
     }),
 
-    /* ---- 2. Bundle Series B L5@v03 (L3r2-B · Unique Source Child_Tray_B lod0..2 + 6 Auto Bases incl. tasting_sachet + 4000K Cold 2D Real-Card Map + V1-Float-B + MS-BUNDLE-B-TRAY-01) ---- */
+    /* ---- 2. Bundle Series B L5@v03 (732B Mother + Child_Tray_B lod0..2 + 30 Hero 3D + 6 Auto Bases incl. tasting_sachet + T1-A Cold WebP) ---- */
     bundle: Object.freeze({
       series: 'B',
-      baselineDesignation: 'L3r2-B',
       l5Version: 'L5@v03',
-      defaultLayoutVariant: 'float_b',
-      smartModelSlotId: 'MS-BUNDLE-B-TRAY-01',
+      patch: 'PATCH-v02.1',
       trayLodSha256: Object.freeze({
         lod0: '20a3ad113e9d833d1872565f35126d4ce53e7a5c2450f01f021ef5b6a5827e41',
         lod1: '8bbc601e173a96de0735d9a5c362abe68a86eaa6b19e5732597ffda8bb150735',
@@ -782,7 +2072,7 @@
   });
 
   SV.models = Object.freeze({
-    __version: '1.5.0',
+    __version: '1.6.0',
     r2Root: getR2Root,
     resolveR2: resolveR2,
     flags: getFlags,

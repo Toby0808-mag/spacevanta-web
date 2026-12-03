@@ -58,7 +58,21 @@
       "profile": "model/profiles/mto-stage-v1c.json",
       "driver": "model/sv-fx-model.js",
       "degrade": "r1",
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "l5_version": "L5@v03",
+      "profile_schema_version": "2.0.0",
+      "profile_sha256": "069e2641f57e3051c24a2facc47c520fa335fbd18c8895b7ae44d86eb9312448",
+      "model_sha256": "f9bab4d773f64398ee2916be2c003989a4ce06e78128f42717146784e81958d6",
+      "lod_sha256": {
+        "lod0": "f9bab4d773f64398ee2916be2c003989a4ce06e78128f42717146784e81958d6",
+        "lod1": "4f41cda326dbd3b2a96834a1070214c5d05124e665769c98c5fea288df3d385f",
+        "lod2": "c2e3fead8f1e58e802cbd6270f0be2e5a5a767bd6ef7c8f88997970f0ecc17c6"
+      },
+      "mount_nodes": [
+        "SVFX_pedestal_ack",
+        "SVFX_seam_spine_out"
+      ],
+      "smart_model_slot_id": "SMART_MODEL_SLOT_MTO_G0"
     },
     {
       "id": "sv-seam-field",

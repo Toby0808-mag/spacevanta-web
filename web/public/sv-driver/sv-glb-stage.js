@@ -68,6 +68,43 @@ function normalizeFormFactor(ff) {
   return AUTO_FORMS.indexOf(key) >= 0 ? key : 'craft_box';
 }
 
+function buildAspectSafeLabelTexture(img) {
+  if (typeof document === 'undefined' || !img) {
+    const fallback = new THREE.Texture(img);
+    fallback.colorSpace = THREE.SRGBColorSpace;
+    fallback.needsUpdate = true;
+    return fallback;
+  }
+  const size = 256;
+  const cvs = document.createElement('canvas');
+  cvs.width = size;
+  cvs.height = size;
+  const ctx = cvs.getContext('2d');
+  if (!ctx) {
+    const rawTex = new THREE.Texture(img);
+    rawTex.colorSpace = THREE.SRGBColorSpace;
+    rawTex.needsUpdate = true;
+    return rawTex;
+  }
+  // 4000-4200K warm cotton-paper safe margin framing around centered 1:1 photo (prevents stretch/bleed onto seal edges)
+  ctx.fillStyle = 'rgb(251, 247, 240)';
+  ctx.fillRect(0, 0, size, size);
+  const iw = img.naturalWidth || img.width || size;
+  const ih = img.naturalHeight || img.height || size;
+  const side = Math.min(iw, ih);
+  const sx = Math.max(0, (iw - side) / 2);
+  const sy = Math.max(0, (ih - side) / 2);
+  const pad = 16;
+  ctx.drawImage(img, sx, sy, side, side, pad, pad, size - pad * 2, size - pad * 2);
+  ctx.strokeStyle = 'rgba(74, 70, 66, 0.22)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(10, 10, size - 20, size - 20);
+  const tex = new THREE.CanvasTexture(cvs);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
 function loadProductTexture(url, timeoutMs) {
   if (!url) return Promise.resolve(null);
   if (textureCache.has(url)) return Promise.resolve(textureCache.get(url));
@@ -86,9 +123,7 @@ function loadProductTexture(url, timeoutMs) {
       if (settled) return;
       settled = true;
       clearTimeout(timer);
-      const tex = new THREE.Texture(img);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      tex.needsUpdate = true;
+      const tex = buildAspectSafeLabelTexture(img);
       textureCache.set(url, tex);
       texturePending.delete(url);
       resolve(tex);
@@ -141,7 +176,6 @@ function buildWarmPaperNameplateTexture(item) {
     ctx.fillStyle = 'rgb(118, 110, 100)';
     ctx.fillText(sku.slice(0, 18), 128, 188);
   } else {
-    // Monogram initials + SKU code
     const initials = title
       .replace(/[^A-Za-z0-9\s]/g, ' ')
       .split(/\s+/)
@@ -202,9 +236,9 @@ function cloneAndFitSubGlb(templateRoot, dims) {
   const box = new THREE.Box3().setFromObject(clone);
   const size = box.getSize(new THREE.Vector3());
   const center = box.getCenter(new THREE.Vector3());
-  const maxW = Math.min(0.074, (dims && dims.w) ? dims.w * 1.06 : 0.072);
-  const maxD = Math.min(0.080, (dims && dims.d) ? dims.d * 1.06 : 0.078);
-  const maxH = 0.0255;
+  const maxW = Math.min(0.076, (dims && dims.w) ? dims.w * 1.06 : 0.076);
+  const maxD = Math.min(0.082, (dims && dims.d) ? dims.d * 1.06 : 0.082);
+  const maxH = 0.0265;
   const sx = size.x > 0.0001 ? maxW / size.x : 1;
   const sz = size.z > 0.0001 ? maxD / size.z : 1;
   const sy = size.y > 0.0001 ? maxH / size.y : 1;
@@ -226,6 +260,7 @@ function bindAutoLabelTexture(rootObj, tex) {
       if (!m) return;
       if (String(m.name || '') === 'MAT_AUTO_LABEL') {
         m.map = tex || null;
+        if (tex) tex.colorSpace = THREE.SRGBColorSpace;
         m.color.setHex(0xffffff);
         m.roughness = 0.85;
         m.metalness = 0.0;
@@ -279,7 +314,9 @@ function createLiveProductCardMesh(tex, accentHex, dims) {
   const topGeo = new THREE.PlaneGeometry(w * 0.92, d * 0.92);
   const topMat = new THREE.MeshBasicMaterial({
     color: 0xffffff,
-    map: tex || null
+    map: tex || null,
+    transparent: true,
+    alphaTest: 0.02
   });
   const top = new THREE.Mesh(topGeo, topMat);
   top.rotation.x = -Math.PI / 2;
@@ -380,13 +417,96 @@ function isReducedMotion() {
   }
 }
 
-function readPaperColor() {
+function extractCssVarName(tokenOrVar) {
+  const s = String(tokenOrVar || '').trim();
+  const vm = /^var\(\s*(--[a-z0-9_-]+)/i.exec(s);
+  return vm ? vm[1] : s;
+}
+
+function parseCssColorRgb(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return null;
+  const rm = s.match(/rgba?\(\s*(\d+(?:\.\d+)?)\s*[,\s]\s*(\d+(?:\.\d+)?)\s*[,\s]\s*(\d+(?:\.\d+)?)/i);
+  if (rm) return [Number(rm[1]), Number(rm[2]), Number(rm[3])];
+  if (s.charCodeAt(0) === 35 && (s.length === 4 || s.length === 7)) {
+    const h = s.length === 4
+      ? s[1] + s[1] + s[2] + s[2] + s[3] + s[3]
+      : s.slice(1);
+    const n = parseInt(h, 16);
+    if (!isNaN(n)) return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  return null;
+}
+
+const CSS_TOKEN_RGB_CACHE = new Map();
+let mtoEngraveFontWarmed = false;
+
+function warmMtoEngraveFont() {
+  if (mtoEngraveFontWarmed || typeof document === 'undefined') return;
+  mtoEngraveFontWarmed = true;
   try {
-    const raw = getComputedStyle(document.documentElement).getPropertyValue('--svd-paper').trim();
-    const m = raw.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
-    if (m) return new THREE.Color(Number(m[1]) / 255, Number(m[2]) / 255, Number(m[3]) / 255);
+    // Pre-cache PALETTE v1.2.1 tokens so live typing never triggers getComputedStyle flushes
+    readCssTokenRgb('--sv-seam', [29, 107, 255]);
+    readCssTokenRgb('--sv-ink', [37, 35, 33]);
+    readCssTokenRgb('--sv-ink-muted', [110, 105, 100]);
+    readCssTokenRgb('--sv-paper', [251, 247, 240]);
+    readCssTokenRgb('--sv-paper-subtle', [243, 239, 232]);
+    readCssTokenRgb('--sv-sage-tint', [237, 243, 236]);
+    const cv = document.createElement('canvas');
+    cv.width = 512;
+    cv.height = 192;
+    const ctx = cv.getContext('2d');
+    if (ctx) {
+      const sample = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 /.-:·';
+      ctx.font = '700 54px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.fillText(sample, 4, 64, 504);
+      ctx.font = '700 34px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.fillText(sample, 4, 118, 504);
+      ctx.font = '700 20px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.fillText(sample, 4, 160, 504);
+    }
   } catch (_) {}
-  return new THREE.Color(251 / 255, 247 / 255, 240 / 255);
+}
+
+function readCssTokenRgb(tokenOrVar, fallbackRgb) {
+  const varName = extractCssVarName(tokenOrVar);
+  if (varName && CSS_TOKEN_RGB_CACHE.has(varName)) {
+    return CSS_TOKEN_RGB_CACHE.get(varName);
+  }
+  try {
+    if (typeof document !== 'undefined' && typeof getComputedStyle === 'function') {
+      const style = getComputedStyle(document.documentElement);
+      const candidates = [varName];
+      if (varName.indexOf('--sv-') === 0) candidates.push('--svd-' + varName.slice(5));
+      if (varName.indexOf('--svd-') === 0) candidates.push('--sv-' + varName.slice(6));
+      for (let i = 0; i < candidates.length; i++) {
+        const raw = style.getPropertyValue(candidates[i]).trim();
+        const rgb = parseCssColorRgb(raw);
+        if (rgb) {
+          if (varName) CSS_TOKEN_RGB_CACHE.set(varName, rgb);
+          return rgb;
+        }
+      }
+    }
+  } catch (_) {}
+  return Array.isArray(fallbackRgb) ? fallbackRgb.slice(0, 3) : [251, 247, 240];
+}
+
+function readCssTokenThreeColor(tokenOrVar, fallbackRgb) {
+  const rgb = readCssTokenRgb(tokenOrVar, fallbackRgb);
+  return new THREE.Color(rgb[0] / 255, rgb[1] / 255, rgb[2] / 255);
+}
+
+function readCssTokenCssString(tokenOrVar, fallbackRgb, alpha) {
+  const rgb = readCssTokenRgb(tokenOrVar, fallbackRgb);
+  if (typeof alpha === 'number') {
+    return 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + alpha + ')';
+  }
+  return 'rgb(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ')';
+}
+
+function readPaperColor() {
+  return readCssTokenThreeColor('--svd-paper', [251, 247, 240]);
 }
 
 function disposeObject(root) {
@@ -397,6 +517,9 @@ function disposeObject(root) {
       const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
       mats.forEach((mat) => {
         if (!mat) return;
+        if (mat.map && mat.map.userData && mat.map.userData.svDisposable && typeof mat.map.dispose === 'function') {
+          mat.map.dispose();
+        }
         if (typeof mat.dispose === 'function') mat.dispose();
       });
     }
@@ -485,6 +608,7 @@ function criticalDampingFactor(tNorm, omega) {
 export async function mountGlbStage(container, opts) {
   const cfg = opts || {};
   const kind = cfg.kind || 'generic'; // 'bundle' | 'mto' | 'scene' | 'generic'
+  if (kind === 'mto') warmMtoEngraveFont();
   const itemList = Array.isArray(cfg.items) && cfg.items.length
     ? cfg.items
     : (cfg.glbUrl ? [{ glbUrl: cfg.glbUrl, fallbackUrls: cfg.fallbackUrls || [], sku: cfg.sku || '', xOffset: 0, scaleBoost: 1 }] : []);
@@ -503,9 +627,49 @@ export async function mountGlbStage(container, opts) {
 
   const isMulti = itemList.length > 1;
   const targetDim = isMulti ? 1.2 : 1.85;
-  const loaded = await Promise.all(
+  let prefetchedMtoProfile = (cfg.mtoProfile && typeof cfg.mtoProfile === 'object') ? cfg.mtoProfile : null;
+  let prefetchedCenterEntry = null;
+
+  const initCenterIdx = (typeof cfg.centerIdx === 'number' && cfg.centerIdx >= 0 && cfg.centerIdx < 4) ? cfg.centerIdx : 0;
+  const initCenterItem = (kind === 'mto' && Array.isArray(cfg.slotItems))
+    ? (cfg.slotItems[initCenterIdx] || cfg.slotItems.find(Boolean) || null)
+    : null;
+  const initCenterUrl = initCenterItem ? (initCenterItem.glbUrl || initCenterItem.productGlbUrl || '') : '';
+  const initProfileUrl = (kind === 'mto' && !prefetchedMtoProfile)
+    ? (cfg.mtoProfileUrl || getHostDataset().sfx3MtoProfile || '')
+    : '';
+
+  const stageLoadPromise = Promise.all(
     itemList.map((it, idx) => loadNormalizedModel(loader, it.glbUrl, targetDim * (it.scaleBoost || 1), cfg.timeoutMs || (kind === 'bundle' ? 3000 : DEFAULT_TIMEOUT_MS), idx, it.fallbackUrls))
   );
+
+  const profilePrefetchPromise = (initProfileUrl && typeof fetch === 'function')
+    ? (async () => {
+        const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+        const timer = setTimeout(() => { if (ctl) ctl.abort(); }, cfg.timeoutMs || 3000);
+        try {
+          const res = await fetch(initProfileUrl, { method: 'GET', credentials: 'omit', signal: ctl ? ctl.signal : undefined });
+          if (res.ok) prefetchedMtoProfile = await res.json();
+        } catch (_) {
+        } finally {
+          clearTimeout(timer);
+        }
+      })()
+    : Promise.resolve();
+
+  const centerPrefetchPromise = initCenterUrl
+    ? fetchGlbArrayBuffer(initCenterUrl, cfg.timeoutMs || 3000).then((buf) => {
+        const prodLoader = new GLTFLoader();
+        if (draco) prodLoader.setDRACOLoader(draco);
+        return new Promise((resolve, reject) => {
+          prodLoader.parse(buf, initCenterUrl.replace(/[^/]+$/, ''), resolve, reject);
+        });
+      }).then((gltf) => {
+        prefetchedCenterEntry = { url: initCenterUrl, gltf };
+      }).catch(() => {})
+    : Promise.resolve();
+
+  const [loaded] = await Promise.all([stageLoadPromise, profilePrefetchPromise, centerPrefetchPromise]);
 
   const width = Math.max(container.clientWidth || 480, 260);
   const height = Math.max(container.clientHeight || 360, 240);
@@ -527,6 +691,7 @@ export async function mountGlbStage(container, opts) {
   if (useTransparentBg) {
     renderer.setClearColor(0x000000, 0);
   }
+  const cachedMaxAnisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 1);
 
   const canvas = renderer.domElement;
   canvas.className = 'sv-glb-canvas';
@@ -557,45 +722,75 @@ export async function mountGlbStage(container, opts) {
   const scene = new THREE.Scene();
   scene.background = useTransparentBg ? null : readPaperColor();
 
-  // P2 Floating & Scene Studio 4100K Calibration:
-  // Unified 6-Face Warm Softbox PMREM IBL + Dual-Side 4100K Warm Rim/Fill (zero bare hex; 0% pure black; 0% food blue bleed)
-  const isFoodFloating = Boolean(cfg.isFoodSku) || /choco|p5-02|matcha/i.test(String(cfg.skuId || (itemList[0] && itemList[0].sku) || ''));
+  let key;
   let envRT = null;
-  try {
-    const pmremGen = new THREE.PMREMGenerator(renderer);
-    const envScene = new THREE.Scene();
-    envScene.background = new THREE.Color('rgb(245, 240, 232)');
-    const panels = [
-      { pos: [0, 6, 0],   rot: [Math.PI / 2, 0, 0],  color: 'rgb(255, 250, 242)', sz: [12, 12] },
-      { pos: [6, 2, 3],   rot: [0, -Math.PI / 2, 0], color: 'rgb(255, 246, 232)', sz: [10, 8] },
-      { pos: [-6, 2, 3],  rot: [0, Math.PI / 2, 0],  color: 'rgb(255, 247, 235)', sz: [10, 8] },
-      { pos: [0, 2, 6],   rot: [0, Math.PI, 0],      color: 'rgb(251, 247, 240)', sz: [12, 8] },
-      { pos: [0, 2, -6],  rot: [0, 0, 0],            color: 'rgb(255, 248, 238)', sz: [12, 8] },
-      { pos: [0, -5, 0],  rot: [-Math.PI / 2, 0, 0], color: 'rgb(236, 230, 220)', sz: [14, 14] }
-    ];
-    const envTmp = [];
-    panels.forEach((sp) => {
-      const g = new THREE.PlaneGeometry(sp.sz[0], sp.sz[1]);
-      const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(sp.color), side: THREE.DoubleSide });
-      const pm = new THREE.Mesh(g, m);
-      pm.position.set(sp.pos[0], sp.pos[1], sp.pos[2]);
-      pm.rotation.set(sp.rot[0], sp.rot[1], sp.rot[2]);
-      envScene.add(pm);
-      envTmp.push(pm);
-    });
-    envRT = pmremGen.fromScene(envScene, 0.035);
-    scene.environment = envRT.texture;
-    if ('environmentIntensity' in scene) {
-      scene.environmentIntensity = isFoodFloating ? 0.92 : 0.88;
-    }
-    pmremGen.dispose();
-    envTmp.forEach((pm) => { pm.geometry.dispose(); pm.material.dispose(); });
-  } catch (_) {}
-
-  renderer.toneMappingExposure = isFoodFloating ? 0.96 : 0.98;
-  scene.add(new THREE.HemisphereLight(new THREE.Color('rgb(255, 250, 242)'), new THREE.Color('rgb(235, 228, 218)'), isFoodFloating ? 0.88 : 0.82));
-
-  const key = new THREE.DirectionalLight(new THREE.Color('rgb(255, 246, 234)'), isFoodFloating ? 1.28 : 1.22);
+  if (kind === 'mto') {
+    // 4100K Warm Studio Five-Side Softbox PMREM IBL (matches MTO Cold 2D WebP lighting identically; 0% pure black)
+    try {
+      const pmremGen = new THREE.PMREMGenerator(renderer);
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0xeae3d8);
+      const panels = [
+        { pos: [0, 6, 0],  rot: [Math.PI / 2, 0, 0],  color: 0xfff8ee, sz: [12, 12] },
+        { pos: [6, 2, 3],  rot: [0, -Math.PI / 2, 0], color: 0xfff2df, sz: [10, 8] },
+        { pos: [-6, 2, 3], rot: [0, Math.PI / 2, 0],  color: 0xf7f1e6, sz: [10, 8] },
+        { pos: [0, 2, 6],  rot: [0, Math.PI, 0],      color: 0xfbf7f0, sz: [12, 8] },
+        { pos: [0, -5, 0], rot: [-Math.PI / 2, 0, 0], color: 0xd8cfc2, sz: [14, 14] }
+      ];
+      panels.forEach((sp) => {
+        const pm = new THREE.Mesh(
+          new THREE.PlaneGeometry(sp.sz[0], sp.sz[1]),
+          new THREE.MeshBasicMaterial({ color: sp.color })
+        );
+        pm.position.set(sp.pos[0], sp.pos[1], sp.pos[2]);
+        pm.rotation.set(sp.rot[0], sp.rot[1], sp.rot[2]);
+        envScene.add(pm);
+      });
+      envRT = pmremGen.fromScene(envScene, 0.04);
+      scene.environment = envRT.texture;
+      disposeObject(envScene);
+      pmremGen.dispose();
+    } catch (_) {}
+    scene.add(new THREE.AmbientLight(0xfbf7f0, 0.42));
+    scene.add(new THREE.HemisphereLight(0xfff8ee, 0xe8dfd1, 1.35));
+    key = new THREE.DirectionalLight(0xfff2df, 1.55);
+  } else {
+    // PR #112 Floating & Bundle/Scene Studio 4100K Calibration:
+    // Unified 6-Face Warm Softbox PMREM IBL + Dual-Side 4100K Warm Rim/Fill (zero bare hex; 0% pure black; 0% food blue bleed)
+    const isFoodFloating = Boolean(cfg.isFoodSku) || /choco|p5-02|matcha/i.test(String(cfg.skuId || (itemList[0] && itemList[0].sku) || ''));
+    try {
+      const pmremGen = new THREE.PMREMGenerator(renderer);
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color('rgb(245, 240, 232)');
+      const panels = [
+        { pos: [0, 6, 0],   rot: [Math.PI / 2, 0, 0],  color: 'rgb(255, 250, 242)', sz: [12, 12] },
+        { pos: [6, 2, 3],   rot: [0, -Math.PI / 2, 0], color: 'rgb(255, 246, 232)', sz: [10, 8] },
+        { pos: [-6, 2, 3],  rot: [0, Math.PI / 2, 0],  color: 'rgb(255, 247, 235)', sz: [10, 8] },
+        { pos: [0, 2, 6],   rot: [0, Math.PI, 0],      color: 'rgb(251, 247, 240)', sz: [12, 8] },
+        { pos: [0, 2, -6],  rot: [0, 0, 0],            color: 'rgb(255, 248, 238)', sz: [12, 8] },
+        { pos: [0, -5, 0],  rot: [-Math.PI / 2, 0, 0], color: 'rgb(236, 230, 220)', sz: [14, 14] }
+      ];
+      panels.forEach((sp) => {
+        const pm = new THREE.Mesh(
+          new THREE.PlaneGeometry(sp.sz[0], sp.sz[1]),
+          new THREE.MeshBasicMaterial({ color: new THREE.Color(sp.color), side: THREE.DoubleSide })
+        );
+        pm.position.set(sp.pos[0], sp.pos[1], sp.pos[2]);
+        pm.rotation.set(sp.rot[0], sp.rot[1], sp.rot[2]);
+        envScene.add(pm);
+      });
+      envRT = pmremGen.fromScene(envScene, 0.035);
+      scene.environment = envRT.texture;
+      if ('environmentIntensity' in scene) {
+        scene.environmentIntensity = isFoodFloating ? 0.92 : 0.88;
+      }
+      disposeObject(envScene);
+      pmremGen.dispose();
+    } catch (_) {}
+    renderer.toneMappingExposure = isFoodFloating ? 0.96 : 0.98;
+    scene.add(new THREE.HemisphereLight(new THREE.Color('rgb(255, 250, 242)'), new THREE.Color('rgb(235, 228, 218)'), isFoodFloating ? 0.88 : 0.82));
+    key = new THREE.DirectionalLight(new THREE.Color('rgb(255, 246, 234)'), isFoodFloating ? 1.28 : 1.22);
+  }
   key.position.set(2.4, 3.8, 2.8);
   if (useShadowMap) {
     key.castShadow = true;
@@ -603,23 +798,28 @@ export async function mountGlbStage(container, opts) {
     key.shadow.bias = -0.0005;
   }
   scene.add(key);
-
-  // Dual-side 4100K warm-white Rim & Fill lights (eliminates dark obsidian lid/base & dark choco pitch-black clipping; zero cold blue fill!)
-  const fillLeft = new THREE.DirectionalLight(new THREE.Color('rgb(255, 247, 236)'), isFoodFloating ? 0.72 : 0.68);
-  fillLeft.position.set(-2.6, 2.0, 1.9);
-  scene.add(fillLeft);
-
-  const fillRight = new THREE.DirectionalLight(new THREE.Color('rgb(255, 247, 236)'), isFoodFloating ? 0.56 : 0.58);
-  fillRight.position.set(2.6, 1.8, -1.2);
-  scene.add(fillRight);
-
-  const rimLeft = new THREE.DirectionalLight(new THREE.Color('rgb(255, 249, 240)'), isFoodFloating ? 0.62 : 0.64);
-  rimLeft.position.set(-1.4, 2.6, -3.0);
-  scene.add(rimLeft);
-
-  const rimRight = new THREE.DirectionalLight(new THREE.Color('rgb(255, 249, 240)'), isFoodFloating ? 0.48 : 0.52);
-  rimRight.position.set(1.6, 2.2, -2.8);
-  scene.add(rimRight);
+  if (kind === 'mto') {
+    const fill = new THREE.DirectionalLight(0xfff5e8, 0.78);
+    fill.position.set(-2.5, 2.0, 1.6);
+    scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xf6f2ea, 0.50);
+    rim.position.set(0, 2.2, -3.0);
+    scene.add(rim);
+  } else {
+    const isFoodFloating = Boolean(cfg.isFoodSku) || /choco|p5-02|matcha/i.test(String(cfg.skuId || (itemList[0] && itemList[0].sku) || ''));
+    const fillLeft = new THREE.DirectionalLight(new THREE.Color('rgb(255, 247, 236)'), isFoodFloating ? 0.72 : 0.68);
+    fillLeft.position.set(-2.6, 2.0, 1.9);
+    scene.add(fillLeft);
+    const fillRight = new THREE.DirectionalLight(new THREE.Color('rgb(255, 247, 236)'), isFoodFloating ? 0.56 : 0.58);
+    fillRight.position.set(2.6, 1.8, -1.2);
+    scene.add(fillRight);
+    const rimLeft = new THREE.DirectionalLight(new THREE.Color('rgb(255, 249, 240)'), isFoodFloating ? 0.62 : 0.64);
+    rimLeft.position.set(-1.4, 2.6, -3.0);
+    scene.add(rimLeft);
+    const rimRight = new THREE.DirectionalLight(new THREE.Color('rgb(255, 249, 240)'), isFoodFloating ? 0.48 : 0.52);
+    rimRight.position.set(1.6, 2.2, -2.8);
+    scene.add(rimRight);
+  }
 
   // T2-B Mobile Baked Contact AO Plane (shadowMap=false) / T2-A Shadow Receiver
   if (kind === 'bundle') {
@@ -672,10 +872,24 @@ export async function mountGlbStage(container, opts) {
 
   const mtoSfxNodes = new Map();
   const mtoGlbCache = new Map();
+  if (prefetchedCenterEntry && prefetchedCenterEntry.url && prefetchedCenterEntry.gltf) {
+    mtoGlbCache.set(prefetchedCenterEntry.url, prefetchedCenterEntry.gltf);
+  }
   let mtoActiveAnchors = [];
   let mtoC2Anim = null;
   let mtoAckAnim = null;
   let mtoFocusedAnchor = '';
+  let mtoProfileRef = prefetchedMtoProfile || null;
+  let mtoEngraveMesh = null;
+  let mtoRulerGroup = null;
+  let mtoProofGroup = null;
+  let mtoSpineAckBeacon = null;
+  let lastOrbitDragEndMs = 0;
+  const mtoVisualState = {
+    engrave: { text: '', blocked: false, reasonCode: '', maxChars: 20, active: false },
+    dimensions: { wCm: 0, dCm: 0, hCm: 0, unit: 'cm', dimSpecCm: null, outOfBounds: false, visible: false, scale: [1, 1, 1], minY: 0 },
+    materialProof: { active: false, reportId: '', summary: '', standards: [], labArchiveUrl: '' }
+  };
 
   function discoverMtoNodes(targetRoot) {
     mtoSlotMounts.length = 0;
@@ -968,6 +1182,11 @@ export async function mountGlbStage(container, opts) {
     mtoCenterCard = nextObj;
     mtoActiveAnchors = collectProductAnchors(nextObj);
 
+    const c2 = (mtoProfileRef && mtoProfileRef.switch_transition) || {};
+    const outDurMs = Number(c2.old_fade_out_ms || 140);
+    const inDurMs = Number(c2.new_lift_in_ms || 220);
+    const omega = Number(c2.omega || 9.2);
+
     const noAnim = isInstant || isReducedMotion();
     if (noAnim || !oldObj) {
       if (oldObj && oldObj.parent) {
@@ -977,23 +1196,25 @@ export async function mountGlbStage(container, opts) {
       nextObj.position.set(0, baseY, 0);
       host.add(nextObj);
       mtoC2Anim = null;
+      if (typeof syncMtoVisualOverlays === 'function') syncMtoVisualOverlays();
       return;
     }
 
-    // C2 transition (ZONE: Z3, INTENSITY: I2): 140ms old settle-fade -> 220ms critically-damped (zeta=1.0) zero-clip lift-in
+    // C2 transition (ZONE: Z3, INTENSITY: I2): 140ms old settle-fade -> 220ms critically-damped (zeta=1.0, omega=9.2) zero-clip lift-in
     nextObj.visible = false;
     nextObj.position.set(0, baseY + 0.022, 0);
     host.add(nextObj);
     mtoC2Anim = {
       phase: 'out',
       startMs: performance.now(),
-      outDurMs: 140,
-      inDurMs: 220,
-      omega: 9.2,
+      outDurMs,
+      inDurMs,
+      omega,
       baseY,
       oldObj,
       nextObj
     };
+    if (typeof syncMtoVisualOverlays === 'function') syncMtoVisualOverlays();
   }
 
   const mtoGlbInflight = new Map();
@@ -1036,13 +1257,13 @@ export async function mountGlbStage(container, opts) {
         mtoCenterCard = null;
       }
       mtoActiveAnchors = [];
+      if (typeof clearMtoVisualOverlays === 'function') clearMtoVisualOverlays();
       return;
     }
 
     const glbUrl = item.glbUrl || item.productGlbUrl || '';
     if (glbUrl) {
-      mtoCenterLoadingKey = nextKey;
-      loadMtoProductGlb(glbUrl).then((gltf) => {
+      const mountParsedCenterGltf = (gltf) => {
         if (disposed || mtoCenterGen !== myGen) return;
         mtoCenterLoadingKey = '';
         const clone = gltf.scene.clone(true);
@@ -1059,8 +1280,16 @@ export async function mountGlbStage(container, opts) {
         if (isFinite(box.min.y) && Math.abs(box.min.y) > 1e-6) {
           clone.position.y -= box.min.y;
         }
+        clone.updateMatrixWorld(true);
+        const baseBox = new THREE.Box3().setFromObject(clone);
+        const baseSize = baseBox.getSize(new THREE.Vector3());
         const wrapper = new THREE.Group();
         wrapper.name = 'sv_mto_center_glb_wrap';
+        wrapper.userData.productInner = clone;
+        wrapper.userData.itemMeta = item;
+        wrapper.userData.glbId = item.glbId || (glbUrl.split('/').pop() || '').replace(/\.glb$/i, '');
+        wrapper.userData.baseSize = baseSize;
+        wrapper.userData.baseMinY = clone.position.y;
         wrapper.add(clone);
         mountCenterObjectWithC2(host, wrapper, Boolean(instant));
 
@@ -1071,18 +1300,32 @@ export async function mountGlbStage(container, opts) {
             applyCardTexture(wrapper, tex);
           });
         }
-      }).catch(() => {
+      };
+
+      if (mtoGlbCache.has(glbUrl)) {
+        mountParsedCenterGltf(mtoGlbCache.get(glbUrl));
+        return;
+      }
+
+      mtoCenterLoadingKey = nextKey;
+      loadMtoProductGlb(glbUrl).then(mountParsedCenterGltf).catch(() => {
         if (disposed || mtoCenterGen !== myGen) return;
         mtoCenterLoadingKey = '';
         const cachedTex = item.image ? (textureCache.get(item.image) || null) : null;
-        const fallbackMesh = createLiveProductCardMesh(cachedTex, 0x1d6bff, { w: 0.165, h: 0.032, d: 0.165 });
+        const seamHex = readCssTokenThreeColor('--sv-seam', [29, 107, 255]).getHex();
+        const fallbackMesh = createLiveProductCardMesh(cachedTex, seamHex, { w: 0.165, h: 0.032, d: 0.165 });
+        fallbackMesh.userData.itemMeta = item;
+        fallbackMesh.userData.glbId = item.glbId || 'SV_MTO_PROXY_PEDESTAL';
         mountCenterObjectWithC2(host, fallbackMesh, Boolean(instant));
       });
       return;
     }
 
     const cachedTex = item.image ? (textureCache.get(item.image) || null) : null;
-    const cardMesh = createLiveProductCardMesh(cachedTex, 0x1d6bff, { w: 0.165, h: 0.032, d: 0.165 });
+    const seamHex = readCssTokenThreeColor('--sv-seam', [29, 107, 255]).getHex();
+    const cardMesh = createLiveProductCardMesh(cachedTex, seamHex, { w: 0.165, h: 0.032, d: 0.165 });
+    cardMesh.userData.itemMeta = item;
+    cardMesh.userData.glbId = item.glbId || 'SV_MTO_PROXY_PEDESTAL';
     mountCenterObjectWithC2(host, cardMesh, Boolean(instant));
     if (item.image && !cachedTex) {
       loadProductTexture(item.image).then((tex) => {
@@ -1164,37 +1407,42 @@ export async function mountGlbStage(container, opts) {
           }
         };
 
+        const hydrateHeroInstance = (heroTemplate) => {
+          if (!heroTemplate || disposed || slot.gen !== myGen) return;
+          const inst = cloneAndFitSubGlb(heroTemplate, slot.dims);
+          const fallbackTex = buildWarmPaperNameplateTexture(item);
+          const hasMat = bindAutoLabelTexture(inst, fallbackTex);
+          const meta = {
+            bayIdx: i,
+            skuId: item.skuId || item.sku || item.id,
+            renderTier: 'hero_3d',
+            formFactor: assets.formFactor,
+            sourceGlb: assets.heroGlbUrl,
+            hasAutoLabelMat: hasMat,
+            hasTexture: hasMat ? Boolean(fallbackTex) : true,
+            isFallbackNameplate: hasMat ? true : false,
+            minY: 0.0
+          };
+          mountBundleSubInstance(slot, myGen, item, inst, meta);
+          if (hasMat && assets.thumbUrl) {
+            loadProductTexture(assets.thumbUrl, 3000).then((tex) => {
+              if (disposed || slot.gen !== myGen || !tex) return;
+              bindAutoLabelTexture(inst, tex);
+              meta.hasTexture = true;
+              meta.isFallbackNameplate = false;
+            });
+          }
+        };
+
         if (assets.renderTier === 'hero_3d' && assets.heroGlbUrl) {
           const cachedHero = subGlbTemplateCache.get(assets.heroGlbUrl);
           if (cachedHero) {
-            const inst = cloneAndFitSubGlb(cachedHero, slot.dims);
-            mountBundleSubInstance(slot, myGen, item, inst, {
-              bayIdx: i,
-              skuId: item.skuId || item.sku || item.id,
-              renderTier: 'hero_3d',
-              formFactor: assets.formFactor,
-              sourceGlb: assets.heroGlbUrl,
-              hasAutoLabelMat: false,
-              hasTexture: true,
-              isFallbackNameplate: false,
-              minY: 0.0
-            });
+            hydrateHeroInstance(cachedHero);
           } else {
             loadSubGlbTemplate(loader, assets.heroGlbUrl, 3000).then((tpl) => {
               if (disposed || slot.gen !== myGen) return;
               if (tpl) {
-                const inst = cloneAndFitSubGlb(tpl, slot.dims);
-                mountBundleSubInstance(slot, myGen, item, inst, {
-                  bayIdx: i,
-                  skuId: item.skuId || item.sku || item.id,
-                  renderTier: 'hero_3d',
-                  formFactor: assets.formFactor,
-                  sourceGlb: assets.heroGlbUrl,
-                  hasAutoLabelMat: false,
-                  hasTexture: true,
-                  isFallbackNameplate: false,
-                  minY: 0.0
-                });
+                hydrateHeroInstance(tpl);
               } else {
                 loadSubGlbTemplate(loader, assets.baseGlbUrl, 3000).then(hydrateAutoBase);
               }
@@ -1276,10 +1524,6 @@ export async function mountGlbStage(container, opts) {
     mtoActiveCenterIdx = idx;
     highlightSlot(idx);
     renderMtoCenterCard(lastSlotItems[idx]);
-  }
-
-  if (Array.isArray(cfg.slotItems) && cfg.slotItems.length) {
-    updateSlotItems(cfg.slotItems);
   }
 
   if (cfg.seamlessSurface && !useTransparentBg) {
@@ -1853,7 +2097,9 @@ export async function mountGlbStage(container, opts) {
     }
 
     // Clean straight-line displacement tap guard (12px) prevents trackpad/thumb micro-jitter from swallowing clicks
-    if (!wasOrbiting && maxDisp <= 12) {
+    if (wasOrbiting || maxDisp > 12) {
+      lastOrbitDragEndMs = performance.now();
+    } else {
       handleStageTap(e.clientX, e.clientY);
       // C2 4-deg camera micro-zoom breath on bay focus (CLS = 0)
       if (kind === 'bundle') {
@@ -1889,14 +2135,529 @@ export async function mountGlbStage(container, opts) {
     resizeObs.observe(container);
   }
 
-  // Accessible >= 44x44px 3D Projected Hotspot Overlay for MTO (HS_ENGRAVE_ZONE / HS_FOOTPRINT_DIM / HS_MATERIAL_PROOF)
+  // Single-source MTO profile & frozen 3-anchor metadata (loaded from mto-stage-v1c.json; zero hardcoded drift)
+  const DEFAULT_ENGRAVE_PLACEMENTS = {
+    SV_MTO_PROD_P505_v02: { mode: 'cylinder', radius_top: 0.0428, radius_bottom: 0.0426, height: 0.020, arc_rad: 1.32, pos: [0.0, 0.099, 0.0] },
+    SV_MTO_PROD_P508_v02: { mode: 'plane', width: 0.032, height: 0.0195, pos: [0.048, 0.052, 0.0192], rot: [0.0, 0.0, 0.0] },
+    SV_MTO_PROD_P504_v02: { mode: 'plane', width: 0.068, height: 0.0245, pos: [0.056, 0.0218, 0.0], rot: [-1.570796, 0.0, 1.570796] },
+    SV_MTO_PROD_CABINET_v02: { mode: 'plane', width: 0.028, height: 0.0102, pos: [0.0, 0.0585, 0.0462], rot: [0.0, 0.0, 0.0] },
+    SV_MTO_PROD_CONSOLE_v02: { mode: 'plane', width: 0.0265, height: 0.0068, pos: [0.044, 0.1225, 0.0408], rot: [0.0, 0.0, 0.0] },
+    SV_MTO_PROXY_PEDESTAL: { mode: 'plane', width: 0.035, height: 0.0088, pos: [0.0, 0.009, 0.0502], rot: [0.0, 0.0, 0.0] }
+  };
+
   let hotspotLayer = null;
   const hotspotBtns = new Map();
   const ANCHOR_META = {
-    HS_ENGRAVE_ZONE: { short: '01', label: 'Engraving Safe Zone', yaw: 0.24 },
-    HS_FOOTPRINT_DIM: { short: '02', label: 'Approved Dimensions', yaw: -0.56 },
-    HS_MATERIAL_PROOF: { short: '03', label: 'Lab & Material Proof', yaw: 0.86 }
+    HS_ENGRAVE_ZONE: { short: '01', label: 'Engraving Safe Zone', yaw: 0.22, pitch: 0.40, card: 'engrave' },
+    HS_FOOTPRINT_DIM: { short: '02', label: 'Approved Dimensions', yaw: -0.58, pitch: 0.44, card: 'dimensions' },
+    HS_MATERIAL_PROOF: { short: '03', label: 'Lab & Material Proof', yaw: 0.88, pitch: 0.42, card: 'material' }
   };
+  let mtoProfileSource = mtoProfileRef ? 'inline_profile' : 'defaults_pending_fetch';
+
+  function applyMtoProfile(profile) {
+    if (!profile || typeof profile !== 'object') return false;
+    mtoProfileRef = profile;
+    mtoProfileSource = profile.effect_id ? ('single_source:' + profile.effect_id) : 'single_source_profile';
+    const hs = profile.hotspots || {};
+    Object.keys(ANCHOR_META).forEach((key) => {
+      if (!hs[key]) return;
+      const src = hs[key];
+      if (src.short) ANCHOR_META[key].short = String(src.short);
+      if (src.label) ANCHOR_META[key].label = String(src.label);
+      if (typeof src.camera_yaw_rad === 'number') ANCHOR_META[key].yaw = src.camera_yaw_rad;
+      if (typeof src.camera_pitch_rad === 'number') ANCHOR_META[key].pitch = src.camera_pitch_rad;
+      if (src.section2_card) ANCHOR_META[key].card = String(src.section2_card);
+      const btn = hotspotBtns.get(key);
+      if (btn) {
+        btn.setAttribute('aria-label', src.aria || ANCHOR_META[key].label);
+        const dot = btn.querySelector('.sv-mto-hotspot-pin__dot');
+        if (dot) dot.textContent = ANCHOR_META[key].short;
+      }
+    });
+    syncMtoVisualOverlays();
+    return true;
+  }
+
+  if (mtoProfileRef) {
+    applyMtoProfile(mtoProfileRef);
+  } else if (kind === 'mto') {
+    const profUrl = cfg.mtoProfileUrl || getHostDataset().sfx3MtoProfile || '';
+    if (profUrl && typeof fetch === 'function') {
+      const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+      const timer = setTimeout(() => { if (ctl) ctl.abort(); }, 3000);
+      fetch(profUrl, { method: 'GET', credentials: 'omit', signal: ctl ? ctl.signal : undefined })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((json) => {
+          if (!disposed && json) applyMtoProfile(json);
+        })
+        .catch(() => {})
+        .finally(() => { clearTimeout(timer); });
+    }
+  }
+
+  // Helper: create crisp CanvasTexture Sprite label using CSS design tokens (zero bare hex)
+  function makeTokenBadgeSprite(text, opts) {
+    const o = opts || {};
+    const cw = o.canvasW || 384;
+    const ch = o.canvasH || 96;
+    const cv = document.createElement('canvas');
+    cv.width = cw;
+    cv.height = ch;
+    const ctx = cv.getContext('2d');
+    if (ctx) {
+      const bgCss = readCssTokenCssString(o.bgToken || '--sv-paper', [251, 247, 240], 0.94);
+      const borderCss = readCssTokenCssString(o.borderToken || '--sv-seam', [29, 107, 255], 0.95);
+      const inkCss = readCssTokenCssString(o.inkToken || '--sv-ink', [18, 20, 24], 1.0);
+      ctx.clearRect(0, 0, cw, ch);
+      const r = 18;
+      const pad = 6;
+      ctx.beginPath();
+      ctx.moveTo(pad + r, pad);
+      ctx.lineTo(cw - pad - r, pad);
+      ctx.quadraticCurveTo(cw - pad, pad, cw - pad, pad + r);
+      ctx.lineTo(cw - pad, ch - pad - r);
+      ctx.quadraticCurveTo(cw - pad, ch - pad, cw - pad - r, ch - pad);
+      ctx.lineTo(pad + r, ch - pad);
+      ctx.quadraticCurveTo(pad, ch - pad, pad, ch - pad - r);
+      ctx.lineTo(pad, pad + r);
+      ctx.quadraticCurveTo(pad, pad, pad + r, pad);
+      ctx.closePath();
+      ctx.fillStyle = bgCss;
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = borderCss;
+      ctx.stroke();
+
+      ctx.fillStyle = inkCss;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const fSize = o.fontSize || 34;
+      ctx.font = '700 ' + fSize + 'px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.fillText(text, cw / 2, ch / 2 + 1, cw - 36);
+    }
+    const tex = new THREE.CanvasTexture(cv);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.needsUpdate = true;
+    tex.userData.svDisposable = true;
+    const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false });
+    const sp = new THREE.Sprite(mat);
+    sp.scale.set(o.scaleW || 0.088, o.scaleH || 0.022, 1);
+    sp.renderOrder = 12;
+    return sp;
+  }
+
+  function removeEngraveOverlay() {
+    if (mtoEngraveMesh) {
+      if (mtoEngraveMesh.parent) mtoEngraveMesh.parent.remove(mtoEngraveMesh);
+      disposeObject(mtoEngraveMesh);
+      mtoEngraveMesh = null;
+    }
+  }
+
+  function removeRulerOverlay() {
+    if (mtoRulerGroup) {
+      if (mtoRulerGroup.parent) mtoRulerGroup.parent.remove(mtoRulerGroup);
+      disposeObject(mtoRulerGroup);
+      mtoRulerGroup = null;
+    }
+  }
+
+  function removeProofOverlay() {
+    if (mtoProofGroup) {
+      if (mtoProofGroup.parent) mtoProofGroup.parent.remove(mtoProofGroup);
+      disposeObject(mtoProofGroup);
+      mtoProofGroup = null;
+    }
+  }
+
+  function clearMtoVisualOverlays() {
+    removeEngraveOverlay();
+    removeRulerOverlay();
+    removeProofOverlay();
+  }
+
+  // Anchor 1 (HS_ENGRAVE_ZONE): Live Dynamic CanvasTexture Laser Engraving Preview mapped conformally onto product
+  function renderEngraveOverlay() {
+    if (kind !== 'mto' || !mtoCenterCard) {
+      removeEngraveOverlay();
+      return;
+    }
+    const st = mtoVisualState.engrave;
+    const showGuide = Boolean(st.text) || st.blocked || mtoFocusedAnchor === 'HS_ENGRAVE_ZONE';
+    if (!showGuide) {
+      removeEngraveOverlay();
+      return;
+    }
+
+    const epCfg = (mtoProfileRef && mtoProfileRef.engrave_preview) || {};
+    const placements = epCfg.placements || DEFAULT_ENGRAVE_PLACEMENTS;
+    const glbId = String(mtoCenterCard.userData.glbId || 'SV_MTO_PROXY_PEDESTAL');
+    const plc = placements[glbId] || DEFAULT_ENGRAVE_PLACEMENTS[glbId] || DEFAULT_ENGRAVE_PLACEMENTS.SV_MTO_PROXY_PEDESTAL;
+    const targetParent = mtoCenterCard.userData.productInner || mtoCenterCard;
+
+    const cw = Number(epCfg.canvas_width || 512);
+    const ch = Number(epCfg.canvas_height || 192);
+    const canReuse = Boolean(
+      mtoEngraveMesh
+      && mtoEngraveMesh.parent === targetParent
+      && mtoEngraveMesh.userData
+      && mtoEngraveMesh.userData.glbId === glbId
+      && mtoEngraveMesh.userData.canvasWidth === cw
+      && mtoEngraveMesh.userData.canvasHeight === ch
+      && mtoEngraveMesh.userData.canvas
+      && mtoEngraveMesh.userData.texture
+    );
+
+    if (!canReuse) {
+      removeEngraveOverlay();
+    }
+
+    const cv = canReuse ? mtoEngraveMesh.userData.canvas : document.createElement('canvas');
+    if (!canReuse) {
+      cv.width = cw;
+      cv.height = ch;
+    }
+    const ctx = cv.getContext('2d');
+    if (ctx) {
+      ctx.clearRect(0, 0, cw, ch);
+      const accentCss = readCssTokenCssString(epCfg.accent_token || '--sv-seam', [29, 107, 255], st.blocked ? 0.92 : 0.78);
+      const inkCss = readCssTokenCssString(epCfg.etch_ink_token || '--sv-ink', [18, 20, 24], 0.94);
+      const warnCss = readCssTokenCssString('--sv-ink', [18, 20, 24], 0.95);
+      const plateTint = readCssTokenCssString(epCfg.plaque_tint_token || '--sv-paper-subtle', [244, 239, 230], st.text ? 0.72 : 0.35);
+
+      // Subtle laser safe-zone highlight fill + calibrated corner registration brackets
+      ctx.fillStyle = plateTint;
+      ctx.fillRect(10, 10, cw - 20, ch - 20);
+
+      const br = 22;
+      ctx.strokeStyle = st.blocked ? warnCss : accentCss;
+      ctx.lineWidth = st.blocked ? 6 : 4;
+      const corners = [
+        [[14, 14 + br], [14, 14], [14 + br, 14]],
+        [[cw - 14 - br, 14], [cw - 14, 14], [cw - 14, 14 + br]],
+        [[14, ch - 14 - br], [14, ch - 14], [14 + br, ch - 14]],
+        [[cw - 14 - br, ch - 14], [cw - 14, ch - 14], [cw - 14, ch - 14 - br]]
+      ];
+      corners.forEach((pts) => {
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0], pts[0][1]);
+        ctx.lineTo(pts[1][0], pts[1][1]);
+        ctx.lineTo(pts[2][0], pts[2][1]);
+        ctx.stroke();
+      });
+
+      const displayTxt = st.blocked
+        ? 'SAFE ZONE BLOCKED'
+        : (st.text ? st.text.toUpperCase() : 'LASER SAFE ZONE');
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const fSize = st.text ? 54 : 34;
+      ctx.font = '700 ' + fSize + 'px ui-monospace, SFMono-Regular, Menlo, monospace';
+      // Subtle etched specular micro-highlight offset + dark laser contrast core
+      ctx.fillStyle = readCssTokenCssString('--sv-paper', [251, 247, 240], 0.55);
+      ctx.fillText(displayTxt, cw / 2 + 1.5, ch / 2 - 4, cw - 56);
+      ctx.fillStyle = st.blocked ? warnCss : (st.text ? inkCss : readCssTokenCssString('--sv-ink-muted', [91, 96, 108], 0.85));
+      ctx.fillText(displayTxt, cw / 2, ch / 2 - 6, cw - 56);
+
+      // Hairline safe-zone metadata footer
+      ctx.font = '700 20px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.fillStyle = accentCss;
+      const subLabel = st.blocked
+        ? (st.reasonCode || 'DEFENSE #4 DECLINED')
+        : (st.text ? (st.text.length + '/' + st.maxChars + ' ASCII · LASER 48H') : ('MAX ' + st.maxChars + ' ASCII · SAFE ZONE'));
+      ctx.fillText(subLabel, cw / 2, ch - 26, cw - 40);
+    }
+
+    if (canReuse) {
+      mtoEngraveMesh.userData.texture.needsUpdate = true;
+      return;
+    }
+
+    const tex = new THREE.CanvasTexture(cv);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = cachedMaxAnisotropy;
+    tex.needsUpdate = true;
+    tex.userData.svDisposable = true;
+
+    const mat = new THREE.MeshBasicMaterial({
+      map: tex,
+      transparent: true,
+      depthWrite: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -3,
+      polygonOffsetUnits: -3,
+      side: THREE.FrontSide
+    });
+
+    let geo;
+    if (plc.mode === 'cylinder') {
+      const arc = Number(plc.arc_rad || 1.12);
+      geo = new THREE.CylinderGeometry(
+        Number(plc.radius_top || 0.0419),
+        Number(plc.radius_bottom || 0.0417),
+        Number(plc.height || 0.0175),
+        36,
+        1,
+        true,
+        -arc / 2,
+        arc
+      );
+    } else {
+      geo = new THREE.PlaneGeometry(Number(plc.width || 0.032), Number(plc.height || 0.012));
+    }
+
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.name = 'sv_mto_engrave_canvas_preview';
+    mesh.renderOrder = 6;
+    mesh.userData.glbId = glbId;
+    mesh.userData.canvasWidth = cw;
+    mesh.userData.canvasHeight = ch;
+    mesh.userData.canvas = cv;
+    mesh.userData.texture = tex;
+    const pArr = plc.pos || [0, 0.08, 0.045];
+    mesh.position.set(Number(pArr[0]), Number(pArr[1]), Number(pArr[2]));
+    if (Array.isArray(plc.rot)) {
+      mesh.rotation.set(Number(plc.rot[0]), Number(plc.rot[1]), Number(plc.rot[2]));
+    }
+    targetParent.add(mesh);
+    mtoEngraveMesh = mesh;
+  }
+
+  function setMtoEngravePreview(text, itemMeta, opts) {
+    const o = opts || {};
+    const spec = (itemMeta && itemMeta.engraveSpec) || (mtoCenterCard && mtoCenterCard.userData.itemMeta && mtoCenterCard.userData.itemMeta.engraveSpec) || {};
+    let cleanText = String(text == null ? '' : text).trim();
+    let blocked = Boolean(o.blocked);
+    let reasonCode = String(o.reasonCode || '');
+    const svCat = typeof window !== 'undefined' && window.SpaceVanta && window.SpaceVanta.catalog;
+    if (svCat && typeof svCat.checkEngraveCompliance === 'function') {
+      const chk = svCat.checkEngraveCompliance(cleanText, spec);
+      if (!chk.ok) {
+        blocked = true;
+        reasonCode = chk.reason_code || 'DEFENSE_4_PROHIBITED_TERM';
+      }
+    }
+    mtoVisualState.engrave = {
+      text: cleanText.slice(0, Number(spec.maxChars || 24)),
+      blocked,
+      reasonCode,
+      maxChars: Number(spec.maxChars || 20),
+      active: Boolean(cleanText) || blocked
+    };
+    renderEngraveOverlay();
+    if (o.focus) focusAnchor('HS_ENGRAVE_ZONE');
+    return Object.assign({}, mtoVisualState.engrave);
+  }
+
+  // Anchor 2 (HS_FOOTPRINT_DIM): Floor-locked proportional scale preview (min.y === 0.0000m) + lightweight 3D cm/in caliper ruler
+  function renderDimensionOverlay() {
+    removeRulerOverlay();
+    if (kind !== 'mto' || !mtoCenterCard) return;
+    const st = mtoVisualState.dimensions;
+    const inner = mtoCenterCard.userData.productInner;
+    const rulerCfg = (mtoProfileRef && mtoProfileRef.footprint_ruler) || {};
+    const minS = Number(rulerCfg.min_scale || 0.74);
+    const maxS = Number(rulerCfg.max_scale || 1.34);
+
+    // 1. Apply O(1) floor-pinned proportional scale (clone local bottom is strictly pinned to y = 0.0000m)
+    let sx = 1.0, sy = 1.0, sz = 1.0;
+    const def = st.dimSpecCm && st.dimSpecCm.defaultCm;
+    if (inner && def && st.wCm > 0 && st.dCm > 0 && st.hCm > 0) {
+      sx = Math.max(minS, Math.min(maxS, st.wCm / Math.max(0.1, def.w)));
+      sz = Math.max(minS, Math.min(maxS, st.dCm / Math.max(0.1, def.d)));
+      sy = Math.max(minS, Math.min(maxS, st.hCm / Math.max(0.1, def.h)));
+      inner.scale.set(sx, sy, sz);
+      inner.position.y = (mtoCenterCard.userData.baseMinY || 0) * sy;
+      st.minY = 0.0;
+    }
+    st.scale = [+sx.toFixed(4), +sy.toFixed(4), +sz.toFixed(4)];
+
+    const showRuler = st.visible || mtoFocusedAnchor === 'HS_FOOTPRINT_DIM';
+    if (!showRuler || !(st.wCm > 0 && st.dCm > 0 && st.hCm > 0)) return;
+
+    // 2. Measure scaled footprint in mount-local coordinates
+    const baseSz = mtoCenterCard.userData.baseSize || new THREE.Vector3(0.10, 0.14, 0.10);
+    const wM = Math.max(0.055, baseSz.x * sx);
+    const hM = Math.max(0.024, baseSz.y * sy);
+    const dM = Math.max(0.055, baseSz.z * sz);
+    const off = 0.020;
+    const tick = 0.006;
+    const floorY = 0.0014;
+
+    const grp = new THREE.Group();
+    grp.name = 'sv_mto_footprint_ruler';
+
+    const linePts = [
+      // Front Width caliper bar + end ticks
+      -wM / 2, floorY, dM / 2 + off,   wM / 2, floorY, dM / 2 + off,
+      -wM / 2, floorY, dM / 2 + off - tick, -wM / 2, floorY, dM / 2 + off + tick,
+       wM / 2, floorY, dM / 2 + off - tick,  wM / 2, floorY, dM / 2 + off + tick,
+      // Right Depth caliper bar + end ticks
+      wM / 2 + off, floorY, -dM / 2,   wM / 2 + off, floorY, dM / 2,
+      wM / 2 + off - tick, floorY, -dM / 2, wM / 2 + off + tick, floorY, -dM / 2,
+      wM / 2 + off - tick, floorY,  dM / 2, wM / 2 + off + tick, floorY,  dM / 2,
+      // Left-front Height vertical caliper + top/bottom ticks
+      -wM / 2 - off, floorY, dM / 2,   -wM / 2 - off, hM, dM / 2,
+      -wM / 2 - off - tick, floorY, dM / 2, -wM / 2 - off + tick, floorY, dM / 2,
+      -wM / 2 - off - tick, hM, dM / 2,     -wM / 2 - off + tick, hM, dM / 2,
+      // Subtle floor envelope corners
+      -wM / 2, floorY, -dM / 2,   wM / 2, floorY, -dM / 2,
+      -wM / 2, floorY, -dM / 2,  -wM / 2, floorY,  dM / 2
+    ];
+    const lineGeo = new THREE.BufferGeometry();
+    lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(linePts, 3));
+    const lineColor = readCssTokenThreeColor(
+      st.outOfBounds ? (rulerCfg.out_of_bounds_token || '--sv-ink') : (rulerCfg.line_token || '--sv-seam'),
+      st.outOfBounds ? [18, 20, 24] : [29, 107, 255]
+    );
+    const lineMat = new THREE.LineBasicMaterial({ color: lineColor, transparent: true, opacity: 0.92 });
+    grp.add(new THREE.LineSegments(lineGeo, lineMat));
+
+    const cmPerIn = Number(rulerCfg.cm_per_inch || 2.54);
+    const fmt = (cmVal) => st.unit === 'in'
+      ? ((cmVal / cmPerIn).toFixed(1) + ' in')
+      : (Number(cmVal).toFixed(1) + ' cm');
+    const oobTag = st.outOfBounds ? ' · OOB' : '';
+    const borderTok = st.outOfBounds ? '--sv-ink' : '--sv-seam';
+
+    const spW = makeTokenBadgeSprite('W ' + fmt(st.wCm) + oobTag, { borderToken: borderTok, scaleW: 0.086, scaleH: 0.022 });
+    spW.position.set(0, floorY + 0.014, dM / 2 + off + 0.014);
+    grp.add(spW);
+
+    const spD = makeTokenBadgeSprite('D ' + fmt(st.dCm), { borderToken: borderTok, scaleW: 0.078, scaleH: 0.020 });
+    spD.position.set(wM / 2 + off + 0.022, floorY + 0.014, 0);
+    grp.add(spD);
+
+    const spH = makeTokenBadgeSprite('H ' + fmt(st.hCm), { borderToken: borderTok, scaleW: 0.078, scaleH: 0.020 });
+    spH.position.set(-wM / 2 - off - 0.018, hM * 0.56, dM / 2 + 0.010);
+    grp.add(spH);
+
+    const host = mtoCenterMount || mtoCenterNode;
+    if (host) {
+      host.add(grp);
+      mtoRulerGroup = grp;
+    }
+  }
+
+  function setMtoDimensionPreview(opts) {
+    const o = opts || {};
+    const itemMeta = o.itemMeta || (mtoCenterCard && mtoCenterCard.userData.itemMeta) || null;
+    const spec = o.dimSpecCm || (itemMeta && itemMeta.dimSpecCm) || null;
+    const def = (spec && spec.defaultCm) || { w: 12, d: 12, h: 15 };
+    const wCm = Number(o.wCm != null ? o.wCm : def.w);
+    const dCm = Number(o.dCm != null ? o.dCm : def.d);
+    const hCm = Number(o.hCm != null ? o.hCm : def.h);
+    const unit = o.unit === 'in' ? 'in' : 'cm';
+    let outOfBounds = Boolean(o.outOfBounds);
+    if (!outOfBounds && spec && spec.minCm && spec.maxCm) {
+      if (wCm < spec.minCm.w || wCm > spec.maxCm.w || dCm < spec.minCm.d || dCm > spec.maxCm.d || hCm < spec.minCm.h || hCm > spec.maxCm.h) {
+        outOfBounds = true;
+      }
+    }
+    mtoVisualState.dimensions = {
+      wCm,
+      dCm,
+      hCm,
+      unit,
+      dimSpecCm: spec,
+      outOfBounds,
+      visible: o.visible !== false,
+      scale: mtoVisualState.dimensions.scale || [1, 1, 1],
+      minY: 0.0
+    };
+    renderDimensionOverlay();
+    if (o.focus) focusAnchor('HS_FOOTPRINT_DIM');
+    return Object.assign({}, mtoVisualState.dimensions);
+  }
+
+  // Anchor 3 (HS_MATERIAL_PROOF): CNAS / PONY calibration seal ring & lab archive link feedback
+  function renderMaterialProofOverlay() {
+    removeProofOverlay();
+    if (kind !== 'mto' || !mtoCenterCard) return;
+    const st = mtoVisualState.materialProof;
+    if (!st.active && mtoFocusedAnchor !== 'HS_MATERIAL_PROOF') return;
+
+    const anchorEntry = mtoActiveAnchors.find((a) => a.name === 'HS_MATERIAL_PROOF');
+    const mpCfg = (mtoProfileRef && mtoProfileRef.material_proof_seal) || {};
+    const grp = new THREE.Group();
+    grp.name = 'sv_mto_material_proof_seal';
+
+    const ringGeo = new THREE.RingGeometry(0.011, 0.0155, 32);
+    const ringMat = new THREE.MeshBasicMaterial({
+      color: readCssTokenThreeColor(mpCfg.border_token || '--sv-seam', [29, 107, 255]),
+      transparent: true,
+      opacity: 0.88,
+      side: THREE.DoubleSide,
+      depthTest: false
+    });
+    const ring = new THREE.Mesh(ringGeo, ringMat);
+    ring.renderOrder = 10;
+    grp.add(ring);
+
+    const badgeText = (st.reportId || 'CNAS / PONY VERIFIED') + ' · LAB SEAL';
+    const sp = makeTokenBadgeSprite(badgeText, {
+      bgToken: mpCfg.ring_token || '--sv-sage-tint',
+      borderToken: mpCfg.border_token || '--sv-seam',
+      canvasW: 440,
+      canvasH: 96,
+      scaleW: 0.115,
+      scaleH: 0.025,
+      fontSize: 28
+    });
+    sp.position.set(0, 0.028, 0.010);
+    grp.add(sp);
+
+    if (anchorEntry && anchorEntry.node) {
+      anchorEntry.node.add(grp);
+    } else {
+      grp.position.set(0.04, 0.08, 0.04);
+      mtoCenterCard.add(grp);
+    }
+    mtoProofGroup = grp;
+  }
+
+  function setMtoMaterialProofHighlight(active, materialProof, opts) {
+    const o = opts || {};
+    const itemMp = materialProof || (mtoCenterCard && mtoCenterCard.userData.itemMeta && mtoCenterCard.userData.itemMeta.materialProof) || {};
+    const svCat = typeof window !== 'undefined' && window.SpaceVanta && window.SpaceVanta.catalog;
+    const labArchiveUrl = itemMp.labArchiveUrl
+      || (svCat && typeof svCat.resolveLabArchiveUrl === 'function' ? svCat.resolveLabArchiveUrl(itemMp, o.market) : '/pages/quality-lab-reports');
+    mtoVisualState.materialProof = {
+      active: Boolean(active),
+      reportId: String(itemMp.reportId || 'CNAS-2026-MTO'),
+      summary: String(itemMp.summary || ''),
+      standards: Array.isArray(itemMp.standards) ? itemMp.standards.slice() : [],
+      labArchiveUrl
+    };
+    renderMaterialProofOverlay();
+    if (o.focus) focusAnchor('HS_MATERIAL_PROOF');
+    return Object.assign({}, mtoVisualState.materialProof);
+  }
+
+  function syncMtoVisualOverlays() {
+    if (kind !== 'mto' || !mtoCenterCard) return;
+    const itemMeta = mtoCenterCard.userData.itemMeta || null;
+    if (itemMeta && itemMeta.dimSpecCm && (!mtoVisualState.dimensions.dimSpecCm || mtoVisualState.dimensions.dimSpecCm !== itemMeta.dimSpecCm)) {
+      const def = itemMeta.dimSpecCm.defaultCm || { w: 12, d: 12, h: 15 };
+      mtoVisualState.dimensions.dimSpecCm = itemMeta.dimSpecCm;
+      if (!(mtoVisualState.dimensions.wCm > 0)) {
+        mtoVisualState.dimensions.wCm = def.w;
+        mtoVisualState.dimensions.dCm = def.d;
+        mtoVisualState.dimensions.hCm = def.h;
+      }
+    }
+    if (itemMeta && itemMeta.materialProof) {
+      mtoVisualState.materialProof.reportId = itemMeta.materialProof.reportId || mtoVisualState.materialProof.reportId;
+      mtoVisualState.materialProof.summary = itemMeta.materialProof.summary || '';
+      mtoVisualState.materialProof.standards = Array.isArray(itemMeta.materialProof.standards) ? itemMeta.materialProof.standards.slice() : [];
+      if (itemMeta.materialProof.labArchiveUrl) mtoVisualState.materialProof.labArchiveUrl = itemMeta.materialProof.labArchiveUrl;
+    }
+    renderDimensionOverlay();
+    renderEngraveOverlay();
+    renderMaterialProofOverlay();
+  }
+
   if (kind === 'mto' && cfg.showHotspots !== false) {
     hotspotLayer = document.createElement('div');
     hotspotLayer.className = 'sv-mto-hotspot-layer';
@@ -1917,6 +2678,7 @@ export async function mountGlbStage(container, opts) {
       btn.appendChild(dot);
       btn.addEventListener('click', (ev) => {
         ev.stopPropagation();
+        if (performance.now() - lastOrbitDragEndMs < 80) return;
         focusAnchor(anchorKey);
         if (typeof cfg.onMtoHotspotSelect === 'function') {
           try { cfg.onMtoHotspotSelect(anchorKey, mtoActiveCenterIdx); } catch (_) {}
@@ -1926,6 +2688,7 @@ export async function mountGlbStage(container, opts) {
         if (ev.key === 'Escape') {
           mtoFocusedAnchor = '';
           hotspotBtns.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+          syncMtoVisualOverlays();
           if (typeof cfg.onMtoHotspotBlur === 'function') {
             try { cfg.onMtoHotspotBlur(); } catch (_) {}
           }
@@ -1935,6 +2698,10 @@ export async function mountGlbStage(container, opts) {
       hotspotBtns.set(anchorKey, btn);
     });
     container.appendChild(hotspotLayer);
+  }
+
+  if (Array.isArray(cfg.slotItems) && cfg.slotItems.length) {
+    updateSlotItems(cfg.slotItems, typeof cfg.centerIdx === 'number' ? cfg.centerIdx : undefined);
   }
 
   const projVec = new THREE.Vector3();
@@ -1966,28 +2733,74 @@ export async function mountGlbStage(container, opts) {
     });
   }
 
-  function focusAnchor(anchorName) {
+  function focusAnchor(anchorName, skipOverlaySync) {
+    const prevAnchor = mtoFocusedAnchor;
     mtoFocusedAnchor = String(anchorName || '');
     const meta = ANCHOR_META[mtoFocusedAnchor];
     if (meta) {
       targetRotY = meta.yaw;
-      targetRotX = 0.42;
+      targetRotX = typeof meta.pitch === 'number' ? meta.pitch : 0.42;
+      targetCamZ = mtoFocusedAnchor === 'HS_ENGRAVE_ZONE' ? 2.15 : baseCamZ;
       velRotY = 0;
       velRotX = 0;
+    } else {
+      targetCamZ = baseCamZ;
     }
     hotspotBtns.forEach((b, k) => {
       b.setAttribute('aria-pressed', k === mtoFocusedAnchor ? 'true' : 'false');
     });
+    if (mtoFocusedAnchor === 'HS_MATERIAL_PROOF') {
+      mtoVisualState.materialProof.active = true;
+    }
+    if (skipOverlaySync) return;
+    if (mtoFocusedAnchor === 'HS_ENGRAVE_ZONE' && !mtoEngraveMesh) {
+      renderEngraveOverlay();
+    } else if (prevAnchor === 'HS_ENGRAVE_ZONE' && mtoFocusedAnchor !== 'HS_ENGRAVE_ZONE' && !mtoVisualState.engrave.text && !mtoVisualState.engrave.blocked) {
+      removeEngraveOverlay();
+    }
+    if (mtoFocusedAnchor === 'HS_FOOTPRINT_DIM' && !mtoRulerGroup) {
+      renderDimensionOverlay();
+    }
+    if (mtoFocusedAnchor === 'HS_MATERIAL_PROOF' && !mtoProofGroup) {
+      renderMaterialProofOverlay();
+    }
+  }
+
+  function ensureSpineAckBeacon() {
+    const spineNode = mtoSfxNodes.get('SVFX_seam_spine_out');
+    if (!spineNode) return null;
+    if (mtoSpineAckBeacon && mtoSpineAckBeacon.parent === spineNode) return mtoSpineAckBeacon;
+    const geo = new THREE.BoxGeometry(0.16, 0.0032, 0.0032);
+    const mat = new THREE.MeshBasicMaterial({
+      color: readCssTokenThreeColor('--sv-seam', [29, 107, 255]),
+      transparent: true,
+      opacity: 0.0,
+      depthWrite: false
+    });
+    const bar = new THREE.Mesh(geo, mat);
+    bar.name = 'svfx_seam_spine_out_beacon';
+    bar.visible = false;
+    spineNode.add(bar);
+    mtoSpineAckBeacon = bar;
+    return bar;
   }
 
   function triggerPedestalAck(opts) {
     const o = opts || {};
     const mountKey = o.mountNode || 'SVFX_pedestal_ack';
+    const spineKey = o.spineMountNode || 'SVFX_seam_spine_out';
     if (!mtoSfxNodes.has(mountKey)) {
-      return { ok: false, fault: 'missing_mount', fallback: 'r1' };
+      return { ok: false, fault: 'missing_mount', missingMount: mountKey, fallback: 'r1' };
     }
-    const dur = reduced ? 0 : Math.min(420, Number(o.durationMs || 420));
-    if (dur <= 0) return { ok: true, durationMs: 0, mode: 'static' };
+    const hasSpine = mtoSfxNodes.has(spineKey);
+    if (o.requireBothMounts && !hasSpine) {
+      return { ok: false, fault: 'missing_mount', missingMount: spineKey, fallback: 'r1' };
+    }
+    const dur = (reduced || isReducedMotion()) ? 0 : Math.min(420, Number(o.durationMs || 420));
+    const mounts = hasSpine ? [mountKey, spineKey] : [mountKey];
+    if (dur <= 0) {
+      return { ok: true, durationMs: 0, mode: 'static', mountNode: mountKey, mounts };
+    }
     const seamMeshes = [];
     if (mtoCenterNode) {
       mtoCenterNode.traverse((ch) => {
@@ -1996,8 +2809,23 @@ export async function mountGlbStage(container, opts) {
         }
       });
     }
-    mtoAckAnim = { startMs: performance.now(), durationMs: dur, seamMeshes };
-    return { ok: true, durationMs: dur, mode: 'pulse', mountNode: mountKey };
+    const sageColor = readCssTokenThreeColor(o.pulseToken || '--sv-sage-tint', [237, 243, 236]);
+    const seamColor = readCssTokenThreeColor(o.seamToken || '--sv-seam', [29, 107, 255]);
+    const pulseTargetColor = sageColor.clone().lerp(seamColor, 0.25);
+    const spineBeacon = hasSpine ? ensureSpineAckBeacon() : null;
+    if (spineBeacon) {
+      spineBeacon.material.color.copy(pulseTargetColor);
+      spineBeacon.visible = true;
+      spineBeacon.material.opacity = 0;
+    }
+    mtoAckAnim = {
+      startMs: performance.now(),
+      durationMs: dur,
+      seamMeshes,
+      pulseTargetColor,
+      spineBeacon
+    };
+    return { ok: true, durationMs: dur, mode: 'pulse', mountNode: mountKey, mounts };
   }
 
   function tick() {
@@ -2149,16 +2977,23 @@ export async function mountGlbStage(container, opts) {
       mtoCenterCard.position.y = Math.max(cBaseY, mtoCenterCard.position.y + (cBaseY - mtoCenterCard.position.y) * k);
     }
 
-    // SFX-3 Pedestal Ack Pulse (<= 420ms sage-tint & seam weave, then exact restore)
+    // SFX-3 Dual-Mount Pedestal & Seam Spine Out Ack Pulse (<= 420ms CSS token sage-tint weave, exact restore)
     if (mtoAckAnim) {
       const u = Math.min(1, (nowMs - mtoAckAnim.startMs) / mtoAckAnim.durationMs);
       const env = Math.sin(u * Math.PI);
-      const sageTarget = new THREE.Color(0x9fc4a2);
       mtoAckAnim.seamMeshes.forEach((entry) => {
-        entry.mat.color.copy(entry.baseColor).lerp(sageTarget, env * 0.65);
+        entry.mat.color.copy(entry.baseColor).lerp(mtoAckAnim.pulseTargetColor, env * 0.65);
       });
+      if (mtoAckAnim.spineBeacon) {
+        mtoAckAnim.spineBeacon.visible = u < 1;
+        mtoAckAnim.spineBeacon.material.opacity = env * 0.85;
+      }
       if (u >= 1) {
         mtoAckAnim.seamMeshes.forEach((entry) => entry.mat.color.copy(entry.baseColor));
+        if (mtoAckAnim.spineBeacon) {
+          mtoAckAnim.spineBeacon.visible = false;
+          mtoAckAnim.spineBeacon.material.opacity = 0;
+        }
         mtoAckAnim = null;
       }
     }
@@ -2237,6 +3072,23 @@ export async function mountGlbStage(container, opts) {
     setMtoCenterIndex,
     focusAnchor,
     triggerPedestalAck,
+    applyMtoProfile,
+    setMtoEngravePreview,
+    setMtoDimensionPreview,
+    setMtoMaterialProofHighlight,
+    getMtoVisualState: () => JSON.parse(JSON.stringify(mtoVisualState)),
+    getMtoProfile: () => mtoProfileRef,
+    getMtoProfileMeta: () => ({
+      source: mtoProfileSource,
+      anchors: JSON.parse(JSON.stringify(ANCHOR_META)),
+      mounts: Array.from(mtoSfxNodes.keys()),
+      c2: (mtoProfileRef && mtoProfileRef.switch_transition) || { old_fade_out_ms: 140, new_lift_in_ms: 220, zeta: 1.0, omega: 9.2, overshoot_mm: 0.0 }
+    }),
+    getRenderInfo: () => ({
+      geometries: renderer.info && renderer.info.memory ? renderer.info.memory.geometries : 0,
+      textures: renderer.info && renderer.info.memory ? renderer.info.memory.textures : 0,
+      programs: renderer.info && Array.isArray(renderer.info.programs) ? renderer.info.programs.length : 0
+    }),
     getMountNodes: () => Array.from(mtoSfxNodes.keys()),
     getActiveAnchors: () => mtoActiveAnchors.map((a) => a.name),
     isWebglLost: () => webglLost,
@@ -2266,6 +3118,16 @@ export async function mountGlbStage(container, opts) {
       if (disposed) return;
       disposed = true;
       removePullGhost();
+      clearMtoVisualOverlays();
+      if (mtoSpineAckBeacon) {
+        if (mtoSpineAckBeacon.parent) mtoSpineAckBeacon.parent.remove(mtoSpineAckBeacon);
+        disposeObject(mtoSpineAckBeacon);
+        mtoSpineAckBeacon = null;
+      }
+      mtoGlbCache.forEach((gltf) => {
+        if (gltf && gltf.scene) disposeObject(gltf.scene);
+      });
+      mtoGlbCache.clear();
       if (sfxState.handle && typeof sfxState.handle.dispose === 'function') {
         sfxState.handle.dispose();
       }
@@ -2282,10 +3144,17 @@ export async function mountGlbStage(container, opts) {
       if (hotspotLayer && hotspotLayer.parentElement === container) {
         container.removeChild(hotspotLayer);
       }
+      if (envRT) {
+        try { scene.environment = null; envRT.dispose(); } catch (_) {}
+        envRT = null;
+      } else if (scene.environment && typeof scene.environment.dispose === 'function') {
+        scene.environment.dispose();
+        scene.environment = null;
+      }
       disposeObject(scene);
-      if (envRT) { try { scene.environment = null; envRT.dispose(); } catch (_) {} envRT = null; }
       renderer.dispose();
       if (canvas.parentElement === container) container.removeChild(canvas);
+      delete container.__svGlbStage;
     }
   };
 
@@ -2293,6 +3162,14 @@ export async function mountGlbStage(container, opts) {
   return handle;
 }
 
+export { AUTO_FORMS, buildAspectSafeLabelTexture, buildWarmPaperNameplateTexture };
+
 if (typeof window !== 'undefined') {
-  window.SVGlbStage = { mountGlbStage, preloadTextureUrls };
+  window.SVGlbStage = {
+    mountGlbStage,
+    preloadTextureUrls,
+    AUTO_FORMS,
+    buildAspectSafeLabelTexture,
+    buildWarmPaperNameplateTexture
+  };
 }
