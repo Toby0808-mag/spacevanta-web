@@ -23,20 +23,29 @@
       "key": "sv-model/product/p4-01/prod_scene_tumbler_v01.glb",
       "compat_key": "product/prod_scene_tumbler_v01.glb",
       "canonical_key": "sv-model/product/p4-01/prod_scene_tumbler_v01.glb",
-      "sha256": "688a99d1b429b0913480ed10c5d3d0580756b3c01d0894eade0df7802c04b051",
-      "bytes": 328680,
+      "sha256": "98acbbbcbb0cc9a01d934e2be7e84fa1a72d9a6588c989ff1cb2b24c447f34d9",
+      "bytes": 480368,
       "l5_budget_bytes": 4194304,
-      "triangles": 3372,
-      "materials": 5,
+      "triangles": 4804,
+      "materials": 7,
       "hotspot_min": 6,
-      "hotspot_count": 6,
+      "hotspot_count": 10,
       "animations": [
         "clip_lid_peek"
       ],
       "bboxMinY": 0.0,
       "r3_stage_aura_present": false,
       "in_repo": true,
-      "note": "Wave 1B L5@v01 pure watertight GLB (1=A oil impasto relief + clearcoat, zero baked aura, zero fake outer scale, clip_lid_peek, HS_TUMBLER_01..06)"
+      "note": "Wave 1B V1 A/B Fusion pure watertight GLB (Direction A 1=A impasto clearcoat outer shell + Direction B double-wall vacuum gap + ceramic inner liner + 4 embossed scale rings 150/250/350/450 ml)",
+      "v1_optical_scale_meshes": [
+        "mesh_tumbler_outer_shell",
+        "mesh_tumbler_vacuum_gap",
+        "mesh_tumbler_inner_liner",
+        "mesh_tumbler_scale_150",
+        "mesh_tumbler_scale_250",
+        "mesh_tumbler_scale_350",
+        "mesh_tumbler_scale_450"
+      ]
     },
     {
       "file": "prod_scene_tumbler_v01_lod1.glb",
@@ -48,20 +57,29 @@
       "key": "sv-model/product/p4-01/prod_scene_tumbler_v01_lod1.glb",
       "compat_key": "product/prod_scene_tumbler_v01_lod1.glb",
       "canonical_key": "sv-model/product/p4-01/prod_scene_tumbler_v01_lod1.glb",
-      "sha256": "093e33d6f71e5ddb8da042f0eb5c9044f5d17ef5f8371f7dc433115ad1ef2f0c",
-      "bytes": 203828,
+      "sha256": "dd380a26ce8e933d59ef02b73030efc1dabb6d7c2e1bd3ecf5a60da8c57cb2ce",
+      "bytes": 290460,
       "l5_budget_bytes": 2306867,
-      "triangles": 1996,
-      "materials": 5,
+      "triangles": 2956,
+      "materials": 7,
       "hotspot_min": 6,
-      "hotspot_count": 6,
+      "hotspot_count": 10,
       "animations": [
         "clip_lid_peek"
       ],
       "bboxMinY": 0.0,
       "r3_stage_aura_present": false,
       "in_repo": true,
-      "note": "Wave 1B L5@v01 pure watertight GLB (1=A oil impasto relief + clearcoat, zero baked aura, zero fake outer scale, clip_lid_peek, HS_TUMBLER_01..06)"
+      "note": "Wave 1B V1 A/B Fusion pure watertight GLB (Direction A 1=A impasto clearcoat outer shell + Direction B double-wall vacuum gap + ceramic inner liner + 4 embossed scale rings 150/250/350/450 ml)",
+      "v1_optical_scale_meshes": [
+        "mesh_tumbler_outer_shell",
+        "mesh_tumbler_vacuum_gap",
+        "mesh_tumbler_inner_liner",
+        "mesh_tumbler_scale_150",
+        "mesh_tumbler_scale_250",
+        "mesh_tumbler_scale_350",
+        "mesh_tumbler_scale_450"
+      ]
     },
     {
       "file": "prod_scene_tumbler_v01_lod2.glb",
@@ -73,20 +91,30 @@
       "key": "sv-model/product/p4-01/prod_scene_tumbler_v01_lod2.glb",
       "compat_key": "product/prod_scene_tumbler_v01_lod2.glb",
       "canonical_key": "sv-model/product/p4-01/prod_scene_tumbler_v01_lod2.glb",
-      "sha256": "67a0c6bd1d29012c713d772f61e24698028077d88222559cd514d3e3ea201a15",
-      "bytes": 74324,
+      "sha256": "030395f1978e6a2ae58cf62d25afdf531b7a7c816127919834ce838fabe8bb17",
+      "bytes": 116980,
       "l5_budget_bytes": 358400,
-      "triangles": 1132,
-      "materials": 5,
+      "triangles": 1780,
+      "materials": 7,
       "hotspot_min": 6,
-      "hotspot_count": 6,
+      "hotspot_count": 10,
       "animations": [
         "clip_lid_peek"
       ],
       "bboxMinY": 0.0,
       "r3_stage_aura_present": false,
       "in_repo": true,
-      "note": "Wave 1B L5@v01 pure watertight GLB (1=A oil impasto relief + clearcoat, zero baked aura, zero fake outer scale, clip_lid_peek, HS_TUMBLER_01..06)"
+      "note": "Wave 1B V1 A/B Fusion pure watertight GLB (Direction A 1=A impasto clearcoat outer shell + Direction B double-wall vacuum gap + ceramic inner liner + 4 embossed scale rings 150/250/350/450 ml)",
+      "v1_optical_scale_meshes": [
+        "mesh_tumbler_outer_shell",
+        "mesh_tumbler_vacuum_gap",
+        "mesh_tumbler_inner_liner",
+        "mesh_tumbler_scale_150",
+        "mesh_tumbler_scale_250",
+        "mesh_tumbler_scale_350",
+        "mesh_tumbler_scale_450"
+      ]
     }
-  ]
+  ],
+  "variant": "V1_AB_FUSION"
 }

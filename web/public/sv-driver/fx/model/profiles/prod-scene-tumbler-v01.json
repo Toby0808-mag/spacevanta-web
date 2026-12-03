@@ -7,11 +7,11 @@
   "tier": "r3",
   "zone": "Z3",
   "intensity": "I3",
-  "model_sha256": "688a99d1b429b0913480ed10c5d3d0580756b3c01d0894eade0df7802c04b051",
+  "model_sha256": "98acbbbcbb0cc9a01d934e2be7e84fa1a72d9a6588c989ff1cb2b24c447f34d9",
   "lod_sha256": {
-    "lod0": "688a99d1b429b0913480ed10c5d3d0580756b3c01d0894eade0df7802c04b051",
-    "lod1": "093e33d6f71e5ddb8da042f0eb5c9044f5d17ef5f8371f7dc433115ad1ef2f0c",
-    "lod2": "67a0c6bd1d29012c713d772f61e24698028077d88222559cd514d3e3ea201a15"
+    "lod0": "98acbbbcbb0cc9a01d934e2be7e84fa1a72d9a6588c989ff1cb2b24c447f34d9",
+    "lod1": "dd380a26ce8e933d59ef02b73030efc1dabb6d7c2e1bd3ecf5a60da8c57cb2ce",
+    "lod2": "030395f1978e6a2ae58cf62d25afdf531b7a7c816127919834ce838fabe8bb17"
   },
   "preset_ref": "presets/natural-daylight-grazing-4800k.json",
   "cold_poster": "web/public/sv-model/posters/prod_scene_tumbler_v01_s0.webp",
@@ -23,16 +23,44 @@
     "HS_TUMBLER_05",
     "HS_TUMBLER_06",
     "SVFX_tumbler_rim_aura",
-    "SVFX_stage_pedestal"
+    "SVFX_stage_pedestal",
+    "SVFX_tumbler_optical_gauge",
+    "HS_TUMBLER_SCALE_01",
+    "HS_TUMBLER_SCALE_02",
+    "HS_TUMBLER_SCALE_03",
+    "HS_TUMBLER_SCALE_04"
   ],
-  "mechanical_clips": ["clip_lid_peek"],
+  "mechanical_clips": [
+    "clip_lid_peek"
+  ],
   "hotspot_min": 6,
   "edible": false,
   "markets": {
-    "us": { "mode": "ACTIVE_CRAFT", "sku": "P4-01", "showCta": true, "draftBridgeKey": "sv_routine_draft_v1" },
-    "gb": { "mode": "ACTIVE_CRAFT", "sku": "P4-01", "showCta": true, "draftBridgeKey": "sv_routine_draft_v1" },
-    "hk": { "mode": "ACTIVE_CRAFT", "sku": "P4-01", "showCta": true, "draftBridgeKey": "sv_routine_draft_v1" },
-    "ca": { "mode": "ACTIVE_CRAFT", "sku": "P4-01", "showCta": true, "draftBridgeKey": "sv_routine_draft_v1", "phase1Eligible": true }
+    "us": {
+      "mode": "ACTIVE_CRAFT",
+      "sku": "P4-01",
+      "showCta": true,
+      "draftBridgeKey": "sv_routine_draft_v1"
+    },
+    "gb": {
+      "mode": "ACTIVE_CRAFT",
+      "sku": "P4-01",
+      "showCta": true,
+      "draftBridgeKey": "sv_routine_draft_v1"
+    },
+    "hk": {
+      "mode": "ACTIVE_CRAFT",
+      "sku": "P4-01",
+      "showCta": true,
+      "draftBridgeKey": "sv_routine_draft_v1"
+    },
+    "ca": {
+      "mode": "ACTIVE_CRAFT",
+      "sku": "P4-01",
+      "showCta": true,
+      "draftBridgeKey": "sv_routine_draft_v1",
+      "phase1Eligible": true
+    }
   },
   "z1_bridge": {
     "storageKey": "sv_routine_draft_v1",
@@ -54,7 +82,7 @@
       "label": "02",
       "beat1": "1=A Impasto Oil-Painting Relief Coat (4800K Window Grazing)",
       "beat2": "Tactile brushstroke relief highlighted by natural 4800K window grazing light. Zero fake printed scale lines on exterior.",
-      "beat3": "Note: B-Direction 3D optical inner water-level scale is deferred to post-Wave 1B V1 variant."
+      "beat3": "V1 A/B Fusion: Outer wall stays 100% scale-free; toggle Optical Inner Gauge or A+B Split to reveal 3D embossed inner markings."
     },
     {
       "id": "HS_TUMBLER_03",
@@ -84,6 +112,42 @@
       "beat1": "Dongguan Warehouse QC Seal & Custom Routing",
       "beat2": "Ready-to-ship P4-01 ships in 1 DDP parcel. Need 48h laser name engraving? Route to sister SKU P5-05.",
       "beat3": "Click Z1 CTA to write P4-01 into localStorage['sv_routine_draft_v1'] at 0ms."
+    }
+  ],
+  "variant": "V1_AB_FUSION",
+  "v1_preset_ref": "presets/optical-inner-gauge-ab-fusion.json",
+  "optical_scale_levels": [
+    {
+      "id": "HS_TUMBLER_SCALE_01",
+      "mesh": "mesh_tumbler_scale_150",
+      "ml": 150,
+      "oz": "5 oz",
+      "label": "Espresso Flat White",
+      "yM": 0.056
+    },
+    {
+      "id": "HS_TUMBLER_SCALE_02",
+      "mesh": "mesh_tumbler_scale_250",
+      "ml": 250,
+      "oz": "8.5 oz",
+      "label": "Pour-Over Black",
+      "yM": 0.08
+    },
+    {
+      "id": "HS_TUMBLER_SCALE_03",
+      "mesh": "mesh_tumbler_scale_350",
+      "ml": 350,
+      "oz": "12 oz",
+      "label": "Iced Uji Matcha Latte",
+      "yM": 0.104
+    },
+    {
+      "id": "HS_TUMBLER_SCALE_04",
+      "mesh": "mesh_tumbler_scale_450",
+      "ml": 450,
+      "oz": "15 oz",
+      "label": "Full Cold Brew",
+      "yM": 0.128
     }
   ]
 }

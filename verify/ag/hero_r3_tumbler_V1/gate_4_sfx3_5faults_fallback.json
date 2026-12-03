@@ -1,0 +1,76 @@
+{
+  "gate": "Gate 4 (5-Class SFX-3 Faults F1-F5 -> Silent Fallback to Direction A r1 / s0_poster)",
+  "faults": {
+    "f1": {
+      "active": false,
+      "tier": "r1",
+      "reason": "missing_anchor:SVFX_tumbler_optical_gauge",
+      "profile": null,
+      "fallback": "r1"
+    },
+    "f1Ctrl": {
+      "ok": false,
+      "fault": "missing_v1_optical_anchor",
+      "mode": "A",
+      "splitRatio": 0,
+      "brewMl": 250,
+      "brewOz": "8.5 oz",
+      "brewLabel": "Pour-Over Black",
+      "meniscusY": 0.08,
+      "foodZoneBlueBleedPct": 0,
+      "exteriorScaleLinesForbidden": true,
+      "meniscusAuraActive": false,
+      "transitionMs": 0,
+      "fallback": "direction_a_r1"
+    },
+    "f2": {
+      "active": false,
+      "tier": "r1",
+      "reason": "sha256_mismatch",
+      "profile": null,
+      "fallback": "r1"
+    },
+    "f3_404": {
+      "active": false,
+      "tier": "r1",
+      "reason": "http_404",
+      "profile": null,
+      "fallback": "r1"
+    },
+    "f3_503": {
+      "active": false,
+      "tier": "r1",
+      "reason": "http_503",
+      "profile": null,
+      "fallback": "r1"
+    },
+    "f3_corrupt": {
+      "active": false,
+      "tier": "r1",
+      "reason": "corrupt_profile",
+      "profile": null,
+      "fallback": "r1"
+    },
+    "f4": {
+      "result": {
+        "active": false,
+        "tier": "r1",
+        "reason": "timeout_3000ms",
+        "profile": null,
+        "fallback": "s0_poster"
+      },
+      "ms": 3002
+    },
+    "f5": {
+      "defaultPrevented": true,
+      "isDegraded": true,
+      "fallbackPayload": {
+        "fault": "webgl_context_lost",
+        "fallback": "s0_poster",
+        "coldPoster": "web/public/sv-model/posters/prod_scene_tumbler_v01_s0.webp"
+      }
+    }
+  },
+  "pageErrors": [],
+  "pass": true
+}

@@ -1,0 +1,172 @@
+{
+  "gate": "Gate 3 (Dual-Engine + A/B/A+B Three-State + 4 Brew Levels + 0% Blue Bleed + Reduced Motion 0ms)",
+  "fusion": {
+    "threeLoads": [
+      {
+        "url": "/assets/3d/products/sku_oil_coffee_tumbler/prod_scene_tumbler_v01.glb",
+        "ok": true,
+        "ms": 72.6,
+        "meshes": 13,
+        "triangles": 4804,
+        "minY": 0
+      },
+      {
+        "url": "/assets/3d/products/sku_oil_coffee_tumbler/prod_scene_tumbler_v01_lod1.glb",
+        "ok": true,
+        "ms": 33.9,
+        "meshes": 13,
+        "triangles": 2956,
+        "minY": 0
+      },
+      {
+        "url": "/assets/3d/products/sku_oil_coffee_tumbler/prod_scene_tumbler_v01_lod2.glb",
+        "ok": true,
+        "ms": 15.9,
+        "meshes": 13,
+        "triangles": 1780,
+        "minY": 0
+      }
+    ],
+    "clipLidPeekDeg": 18,
+    "stateA": {
+      "out": {
+        "ok": true,
+        "seamCutLinePx": 1.5,
+        "maxStagePct": 16,
+        "maxViewportPct": 2.5,
+        "mode": "A",
+        "splitRatio": 0,
+        "brewMl": 250,
+        "brewOz": "8.5 oz",
+        "brewLabel": "Pour-Over Black",
+        "meniscusY": 0.08,
+        "foodZoneBlueBleedPct": 0,
+        "exteriorScaleLinesForbidden": true,
+        "meniscusAuraActive": false,
+        "transitionMs": 320,
+        "fallback": "none"
+      },
+      "outerVisibleInA": true
+    },
+    "stateB": {
+      "out": {
+        "ok": true,
+        "seamCutLinePx": 1.5,
+        "maxStagePct": 16,
+        "maxViewportPct": 2.5,
+        "mode": "B",
+        "splitRatio": 1,
+        "brewMl": 250,
+        "brewOz": "8.5 oz",
+        "brewLabel": "Pour-Over Black",
+        "meniscusY": 0.08,
+        "foodZoneBlueBleedPct": 0,
+        "exteriorScaleLinesForbidden": true,
+        "meniscusAuraActive": true,
+        "transitionMs": 320,
+        "fallback": "none"
+      },
+      "outerHiddenInB": true,
+      "linerVisibleInB": true
+    },
+    "stateAB": {
+      "out": {
+        "ok": true,
+        "seamCutLinePx": 1.5,
+        "maxStagePct": 16,
+        "maxViewportPct": 2.5,
+        "mode": "AB_SPLIT",
+        "splitRatio": 0.5,
+        "brewMl": 250,
+        "brewOz": "8.5 oz",
+        "brewLabel": "Pour-Over Black",
+        "meniscusY": 0.08,
+        "foodZoneBlueBleedPct": 0,
+        "exteriorScaleLinesForbidden": true,
+        "meniscusAuraActive": true,
+        "transitionMs": 320,
+        "fallback": "none"
+      },
+      "localClipActiveInAB": true
+    },
+    "brewLevels4": [
+      {
+        "ml": 150,
+        "oz": "5 oz",
+        "label": "Espresso Flat White",
+        "meniscusY": 0.056,
+        "activeScaleMesh": "mesh_tumbler_scale_150",
+        "blueBleedPct": 0
+      },
+      {
+        "ml": 250,
+        "oz": "8.5 oz",
+        "label": "Pour-Over Black",
+        "meniscusY": 0.08,
+        "activeScaleMesh": "mesh_tumbler_scale_250",
+        "blueBleedPct": 0
+      },
+      {
+        "ml": 350,
+        "oz": "12 oz",
+        "label": "Iced Uji Matcha Latte",
+        "meniscusY": 0.104,
+        "activeScaleMesh": "mesh_tumbler_scale_350",
+        "blueBleedPct": 0
+      },
+      {
+        "ml": 450,
+        "oz": "15 oz",
+        "label": "Full Cold Brew",
+        "meniscusY": 0.128,
+        "activeScaleMesh": "mesh_tumbler_scale_450",
+        "blueBleedPct": 0
+      }
+    ],
+    "scaleZeroOuterPenetration": true,
+    "z1Isolation": {
+      "transition": "0s",
+      "animation": "none",
+      "gapPx": 20
+    }
+  },
+  "r3f": [
+    {
+      "url": "/assets/3d/products/sku_oil_coffee_tumbler/prod_scene_tumbler_v01.glb",
+      "ok": true,
+      "meshes": 13,
+      "ms": 209.9
+    },
+    {
+      "url": "/assets/3d/products/sku_oil_coffee_tumbler/prod_scene_tumbler_v01_lod1.glb",
+      "ok": true,
+      "meshes": 13,
+      "ms": 49
+    },
+    {
+      "url": "/assets/3d/products/sku_oil_coffee_tumbler/prod_scene_tumbler_v01_lod2.glb",
+      "ok": true,
+      "meshes": 13,
+      "ms": 27.6
+    }
+  ],
+  "reducedMotion": {
+    "ok": true,
+    "seamCutLinePx": 1.5,
+    "maxStagePct": 16,
+    "maxViewportPct": 2.5,
+    "mode": "AB_SPLIT",
+    "splitRatio": 0.5,
+    "brewMl": 250,
+    "brewOz": "8.5 oz",
+    "brewLabel": "Pour-Over Black",
+    "meniscusY": 0.08,
+    "foodZoneBlueBleedPct": 0,
+    "exteriorScaleLinesForbidden": true,
+    "meniscusAuraActive": false,
+    "transitionMs": 0,
+    "fallback": "none"
+  },
+  "pageErrors": [],
+  "pass": true
+}

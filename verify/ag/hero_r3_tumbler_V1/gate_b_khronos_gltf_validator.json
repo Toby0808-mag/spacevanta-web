@@ -1,0 +1,58 @@
+{
+  "totalGlbs": 6,
+  "passed": 6,
+  "totalErrors": 0,
+  "totalWarnings": 0,
+  "totalHints": 0,
+  "allZeroIssues": true,
+  "results": [
+    {
+      "file": "assets/3d/products/sku_oil_coffee_tumbler/prod_scene_tumbler_v01.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 15
+    },
+    {
+      "file": "assets/3d/products/sku_oil_coffee_tumbler/prod_scene_tumbler_v01_lod1.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 13
+    },
+    {
+      "file": "assets/3d/products/sku_oil_coffee_tumbler/prod_scene_tumbler_v01_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 13
+    },
+    {
+      "file": "assets/3d/products/sku_choco_gift_box/prod_scene_choco_v01.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 18
+    },
+    {
+      "file": "assets/3d/products/sku_choco_gift_box/prod_scene_choco_v01_lod1.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 18
+    },
+    {
+      "file": "assets/3d/products/sku_choco_gift_box/prod_scene_choco_v01_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 18
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "gate": "Gate 5 (Dual-Viewport CWV 1440x900 & 375x812)",
+  "viewports": {
+    "desktop_1440x900": {
+      "viewportWidth": 1440,
+      "scrollWidth": 1440,
+      "overflowPx": 0,
+      "cls": 0
+    },
+    "mobile_375x812": {
+      "viewportWidth": 375,
+      "scrollWidth": 375,
+      "overflowPx": 0,
+      "cls": 0
+    }
+  },
+  "pass": true
+}
