@@ -39,6 +39,7 @@ REVIEW|2026-12-02 12:35|ag/mto-A-L5v02|catalog-adapter,l5v02,model-ecosystem,mto
 REVIEW|2026-12-03 14:33|ag/bundle-B-p1v1p2-requests|bundle,p1,p2,requests,v1|0
 REVIEW|2026-12-03 14:40|ag/mto-A-p1p2-requests|hash-ledger,mto,p1,p2,requests|0
 REVIEW|2026-12-03 22:11|ag/scene-hero-tumbler-choco-p1p2|3d-model,glb,p1,p2,sfx3,sv-driver|0
+REVIEW|2026-12-03 22:29|ag/bundle-B-L5v03|-|0
 <!-- /REVIEWS -->
 
 ## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
@@ -73,6 +74,7 @@ TRY|T0027|2026-12-02 12:49|ag/mto-A-L5v02|PASS|catalog-adapter,fusion,l3r2-a,l5v
 TRY|T0029|2026-12-03 14:33|ag/bundle-B-p1v1p2-requests|PASS|bundle,hash-ledger,p1,p2,requests,v1|Land Bundle B P1/V1 (byte-identical to PR #95) + new P2 .request.md into main ahead of design/ reviews and gov/ approvals|Verified zip SHA256SUMS 8/8; P1/V1 reviews cite BODY hash, P2 review/approval cite FILE hash; recorded dual-hash ledger; requests verbatim|-
 TRY|T0029|2026-12-03 14:40|ag/mto-A-p1p2-requests|PASS|hash-ledger,mto,p1,p2,requests|Land MTO A P1/P2 .request.md (backfilled 64-hex BODY SHA256) into main ahead of design/ reviews and gov/ approvals|Verified zip SHA256SUMS 9/9 OK; backfilled exact 64-hex BODY SHA256 matching review/approval REQUEST_SHA256; recorded dual-hash ledger; PR #95 V1 left untouched for SUPERSEDED_BY_P2|-
 TRY|T0030|2026-12-03 22:16|ag/scene-hero-tumbler-choco-p1p2|PASS|3d-model,glb,p1,p2,sfx3,sv-driver|PR #95 Tumbler & Choco P1+P2 L4_RESULT: PASS 转正三端交付|8份锁定哈希GLB入库(Khronos 8/8 0/0/0, Choco lod2紧凑闭合4142 tris/0未用材质), 5+1共享驱动增量合入保留tasting_sachet并修SVDriver.dispatch, 先清后交零_trial|-
+TRY|T0031|2026-12-03 22:29|ag/bundle-B-L5v03|PASS|bundle,cold2d,l3r2-b,l5v03,ms-bus,p1,p2,threejs,v1,v1-float-b|Promote Bundle B L5@v03 (Child_Tray_B LOD0-2, tasting_sachet, Cold2D real-card, V1-Float-B, SVBundleUnifiedDriver, MS-BUNDLE-B-TRAY-01) with 3 L4 micro-calibrations|All 4 GLBs Gate A/B/C PASS; Playwright 1280x800 & 375x812 verified (scrollWidth=375, Row-1 SKU cards visible above Z1, Pool 5 engrave expands on demand, SpaceVanta.market.buildPath handoff verified, zero sha256_mismatch, llmCallsCount=0)|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）
@@ -93,4 +95,5 @@ SUCC|T0026|2026-12-02 10:31|auto-mproto,bundle,catalog,glb,l5v02,sfx3|L3r2-B (L5
 SUCC|T0028|2026-12-03 14:33|bundle,hash-ledger,p1,p2,requests,v1|design/ reviews -> gov/ approvals -> ag-u/ P1 sandbox
 SUCC|T0029|2026-12-03 14:40|hash-ledger,mto,p1,p2,requests|design/ reviews -> gov/ approvals -> ag-u/ P1->P2 serial sandbox
 SUCC|T0030|2026-12-03 22:16|3d-model,glb,p1,p2,sfx3,sv-driver|执行Cloudflare R2三路键名上传与Cache Purge后开启实机验证
+SUCC|T0031|2026-12-03 22:29|bundle,cold2d,l3r2-b,l5v03,ms-bus,p1,p2,threejs,v1,v1-float-b|Merge ag/bundle-B-L5v03 to main, close #102/#106/#107, and execute Protocol 11 three-end delivery + R2 4-GLB upload pack
 <!-- /SUCCESS -->

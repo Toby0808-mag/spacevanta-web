@@ -1,6 +1,11 @@
 {{#var hcs_css_src = "sv-home-core-showcase/sv-home-core-showcase.css" | asset_url() /}}
 {{#stylesheet hcs_css_src unique_key=hcs_css_src preload=true rel="stylesheet" /}}
-{{#var hcs_bundle_t1a_cold = "bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_01.webp" | asset_url() /}}
+{{#var hcs_cold2d_css = "sv-bundle-cold2d/sv-bundle-cold2d-map.css" | asset_url() /}}
+{{#stylesheet hcs_cold2d_css unique_key=hcs_cold2d_css preload=true rel="stylesheet" /}}
+{{#var hcs_bundle_t1a_cold = "bundle-child-cold/SV_COLD_B_4000K_empty_tray_6bay_desktop.webp" | asset_url() /}}
+{{#var hcs_bundle_cold_mobile = "bundle-child-cold/SV_COLD_B_4000K_empty_tray_6bay_mobile.webp" | asset_url() /}}
+{{#var hcs_bundle_proj_desktop = "sv-bundle-cold2d/bay-projection.desktop.json" | asset_url() /}}
+{{#var hcs_bundle_proj_mobile = "sv-bundle-cold2d/bay-projection.mobile.json" | asset_url() /}}
 
 {{#var b1_p = section.settings.bundle_product_1 /}}
 {{#var b1_v = b1_p.selected_or_first_available_variant /}}
@@ -30,13 +35,32 @@
 {{#var b4_price = "" /}}
 {{#if b4_v.price}}{{#set b4_price = b4_v.price | money() /}}{{#else if b4_p.price /}}{{#set b4_price = b4_p.price | money() /}}{{/if}}
 
+{{#var b5_p = section.settings.bundle_product_5 /}}
+{{#var b5_v = b5_p.selected_or_first_available_variant /}}
+{{#var b5_title = section.settings.bundle_label_5 | default(b5_p.title) | default("Core Bay Module 05") /}}
+{{#var b5_sku = b5_v.sku | default(b5_p.handle) | default("SV_BDL_05") /}}
+{{#var b5_price = "" /}}
+{{#if b5_v.price}}{{#set b5_price = b5_v.price | money() /}}{{#else if b5_p.price /}}{{#set b5_price = b5_p.price | money() /}}{{/if}}
+
+{{#var b6_p = section.settings.bundle_product_6 /}}
+{{#var b6_v = b6_p.selected_or_first_available_variant /}}
+{{#var b6_title = section.settings.bundle_label_6 | default(b6_p.title) | default("Complimentary Tasting / Bay 06") /}}
+{{#var b6_sku = b6_v.sku | default(b6_p.handle) | default("SV_BDL_06") /}}
+{{#var b6_price = "" /}}
+{{#if b6_v.price}}{{#set b6_price = b6_v.price | money() /}}{{#else if b6_p.price /}}{{#set b6_price = b6_p.price | money() /}}{{/if}}
+
 <section
   id="home-core-showcase"
   class="sv-hcs color-{{ section.settings.color_scheme.id | default("scheme-1") }}"
   data-sv-module="home-core-showcase"
   data-sv-state="scene_dominant_idle"
-  data-sv-l5="B-L5@v01"
+  data-sv-l5="B-L5@v03"
+  data-sv-permission-scope="single_pool"
+  data-sv-layout-variant="float_b"
   data-sv-bundle-t1a-url="{{ hcs_bundle_t1a_cold }}"
+  data-sv-bundle-cold-mobile-url="{{ hcs_bundle_cold_mobile }}"
+  data-sv-bundle-proj-desktop="{{ hcs_bundle_proj_desktop }}"
+  data-sv-bundle-proj-mobile="{{ hcs_bundle_proj_mobile }}"
   data-sv-route-scene="{{ section.settings.route_scene_hub }}"
   data-sv-route-bundle="{{ section.settings.route_bundle_master }}"
   data-sv-route-mto="{{ section.settings.route_mto_mother }}"
@@ -98,27 +122,38 @@
         </div>
       </div>
 
-      <button
-        type="button"
+      <div
         class="sv-hcs-bundle-peek"
-        data-action="bundle-promote"
-        data-sv-cold-track="T1-A"
+        data-sv-cold-track="T1-A-REALCARD"
+        data-sv-permission-scope="single_pool"
         data-sv-seam-beta="0.32"
-        aria-expanded="false"
-        aria-label="Open 6-Bay Curated Bundle 3D Tray"
       >
         <span class="sv-hcs-bundle-peek__tag">CURATED <span translate="no" class="notranslate">Bundle</span> · 6-BAY</span>
-        <img
-          class="sv-hcs-bundle-peek__map"
-          src="{{ hcs_bundle_t1a_cold }}"
-          width="320"
-          height="240"
-          alt="SpaceVanta Series B 3/4 isometric 6-bay curated bundle tray"
-          loading="lazy"
-          decoding="async"
-        />
-        <span class="sv-hcs-bundle-peek__cta">Inspect 3D Tray →</span>
-      </button>
+        <div
+          class="sv-hcs-bundle-peek__cold2d"
+          data-sv-cold2d-host
+          data-sv-cold2d-slots="{{ b1_sku }},{{ b2_sku }},{{ b3_sku }},{{ b4_sku }},{{ b5_sku }},{{ b6_sku }}"
+          data-sv-permission-scope="single_pool"
+        >
+          <img
+            class="sv-hcs-bundle-peek__map"
+            src="{{ hcs_bundle_t1a_cold }}"
+            width="1600"
+            height="1200"
+            alt="SpaceVanta Series B 4000K empty 6-bay tray base"
+            decoding="async"
+          />
+        </div>
+        <button
+          type="button"
+          class="sv-hcs-bundle-peek__cta"
+          data-action="bundle-promote"
+          aria-expanded="false"
+          aria-label="Elevate 6-Bay Curated Bundle Tray to 3D"
+        >
+          <span>Inspect 3D Tray →</span>
+        </button>
+      </div>
 
       <div class="sv-hcs-bundle-active" data-sv-bundle-active hidden>
         <div class="sv-hcs-bundle-active__head">
@@ -150,6 +185,16 @@
             <span class="sv-hcs-tray-card__slot">BAY 04</span>
             <span class="sv-hcs-tray-card__name">{{ b4_title }}</span>
             {{#if b4_price}}<span class="sv-hcs-tray-card__price">{{ b4_price }}</span>{{/if}}
+          </button>
+          <button type="button" class="sv-hcs-tray-card" data-action="bundle-card" data-slot-index="4" data-sku="{{ b5_sku }}" aria-pressed="false">
+            <span class="sv-hcs-tray-card__slot">BAY 05</span>
+            <span class="sv-hcs-tray-card__name">{{ b5_title }}</span>
+            {{#if b5_price}}<span class="sv-hcs-tray-card__price">{{ b5_price }}</span>{{/if}}
+          </button>
+          <button type="button" class="sv-hcs-tray-card" data-action="bundle-card" data-slot-index="5" data-sku="{{ b6_sku }}" data-sv-bonus-eligible="true" aria-pressed="false">
+            <span class="sv-hcs-tray-card__slot">BAY 06</span>
+            <span class="sv-hcs-tray-card__name">{{ b6_title }}</span>
+            {{#if b6_price}}<span class="sv-hcs-tray-card__price">{{ b6_price }}</span>{{/if}}
           </button>
         </div>
 
@@ -263,6 +308,7 @@
   </div>
 </section>
 
+<script src="{{ "sv-bundle-cold2d/sv-bundle-cold2d-map.js" | asset_url() }}" defer></script>
 <script src="{{ "sv-home-core-showcase/sv-home-core-showcase.js" | asset_url() }}" defer></script>
 
 {{#schema}}
@@ -290,6 +336,10 @@
     { "type": "text", "id": "bundle_label_3", "label": "Bundle Bay 03 label override", "default": "" },
     { "type": "product", "id": "bundle_product_4", "label": "Bundle Bay 04 product" },
     { "type": "text", "id": "bundle_label_4", "label": "Bundle Bay 04 label override", "default": "" },
+    { "type": "product", "id": "bundle_product_5", "label": "Bundle Bay 05 product" },
+    { "type": "text", "id": "bundle_label_5", "label": "Bundle Bay 05 label override", "default": "" },
+    { "type": "product", "id": "bundle_product_6", "label": "Bundle Bay 06 product (or T3-A Tasting Bay)" },
+    { "type": "text", "id": "bundle_label_6", "label": "Bundle Bay 06 label override", "default": "" },
     { "type": "text", "id": "mto_title", "label": "MTO dormant heading", "default": "Bespoke dimensions, built after approval" },
     { "type": "text", "id": "mto_trust_1", "label": "MTO trust line 1", "default": "Zero charge until design approval." },
     { "type": "text", "id": "mto_trust_2", "label": "MTO trust line 2", "default": "Tracked craft scheduling per batch." },
