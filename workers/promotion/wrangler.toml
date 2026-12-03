@@ -1,0 +1,30 @@
+# SpaceVanta Promotion Worker v02 (Brand Name: Privilege)
+# Three Source Primitives (PM-01 / PM-02 L1&L2 / PM-03) + Zero KV Trading Keys
+# Secrets (inject via `wrangler secret put` or Cloudflare Dashboard; zero plaintext in repo):
+#   SHOPLINE_CUSTOMER_HMAC_SECRET, SHOPLINE_WEBHOOK_SECRET, PRIV_TOKEN_SIGNING_SECRET, PROMOTION_TEST_KEY
+name = "space-vanta-promotion"
+main = "src/index.js"
+compatibility_date = "2025-11-01"
+
+[vars]
+WORKER_VERSION = "promotion-r003"
+SCHEMA_VERSION = "0002"
+DEFAULT_MARKET = "hk"
+DOWNSTREAM_TIMEOUT_MS = "2800"
+ALLOWED_ORIGINS = "https://spacevanta.com,https://www.spacevanta.com,https://space-206e.myshopline.com"
+
+# D1 database (production database_id filled by user per CFOPS/DEPLOY.md; local T07 uses isolated SQLite)
+[[d1_databases]]
+binding = "DB"
+database_name = "sv_promotion_db"
+database_id = "00000000-0000-0000-0000-000000000003"
+migrations_dir = "migrations"
+
+# Internal Cloudflare Service Bindings
+[[services]]
+binding = "CATALOG"
+service = "space-vanta-catalog"
+
+[[services]]
+binding = "SHIPPING"
+service = "space-vanta-shipping-intelligence"

@@ -6,11 +6,11 @@
 | 对外名 | worker | 状态 | 版本（源码里） | 阶段 | 主题设置键 |
 |---|---|---|---|---|---|
 | — | shipping-intelligence | LINKED | `001G-R39-FESTIVAL-POOL` | 线上运行；**受保护**（shipping details）| `sv_endpoint_shipping` |
-| — | bundle | LINKED | `bundle-r003`（v02 三态引擎 + D1 自动建码判档）| T07 沙盒 V-WK-01..12 + V-AD-01..08 通过，待部署与 US 试单 | `sv_endpoint_bundle` |
+| — | bundle | LINKED | `bundle-r004`（v02 三态 + 自动建码判档 + Promotion PM-01/02 全通）| T07 4-Worker 沙盒 37/37 PASS（`PROMOTION_V2_LIVE=true/false` 双态验通） | `sv_endpoint_bundle` |
 | — | mto-status | LINKED | `MTO-WORKER-014` | 线上运行；与 mto-model 的绑定已建，**开发与测试未开始** | `sv_endpoint_mto` |
-| **Privilege** | promotion | LINKED | 构建 `2026-10-30.5` | 抽奖主体已写，**阻塞：无法 open 点击抽奖** | `sv_endpoint_promotion` |
+| **Privilege** | promotion | LINKED | `promotion-r003`（v02 三源原语 + App Proxy + `PRIVILEGE_DB` 兼容 + PM-03 防微单） | T07 4-Worker 沙盒 37/37 PASS，待部署与 `PROMOTION_V2_LIVE` 灰度切换 | `sv_endpoint_promotion` |
 | **Season**（正式名 Festival）| market-festival | LINKED | `001-M8-PRODUCT-MARKS` | **开发阶段（前端+后端）**，施工团队按 TRACK 接手 | `sv_endpoint_market` |
-| — | catalog | **DEFERRED**（待部署后转 LINKED） | `catalog-r002`（正式 SSOT + 增量折扣元字段）| T07 沙盒通过，待用户切换后改 LINKED | `sv_endpoint_catalog` |
+| — | catalog | **DEFERRED**（待部署后转 LINKED） | `catalog-r002`（正式 SSOT + 21 项元字段 `access=NONE` + 滚动游标）| T07 4-Worker 沙盒通过，现网元字段权限已解锁，商品入池 NOTIFY 待补传 | `sv_endpoint_catalog` |
 | — | mto-model | **DEFERRED** | 仅 Hello World | 想法刚起稿，是否有必要待你确认 | 暂无 |
 
 ## 2. 绑定、变量、密钥、Cron（控制台截图核对；密钥只列名字）
@@ -18,11 +18,11 @@
 - 绑定：D1 `BUNDLE_DB` → `space-vanta-bundle-db`；服务绑定 `FESTIVAL` → market-festival。
 - 变量：`FESTIVAL_POOL_ENABLED=1`（关掉 = 回到 R38，一行回滚）。可选 `QUOTE_EXTRA_ORIGINS`（源码支持；控制台未见）。
 - 密钥：`SHOPLINE_ACCESS_TOKEN`、`SHOPLINE_APP_SECRET`、`SHOPLINE_CARRIER_SETU…`（名字被截断）。
-- Cron：**无**。被 mto-status、market-festival、bundle（v02 只读）通过服务绑定调用。
-### bundle（v02 · `bundle-r003`）
-- 绑定：D1 `DB` → `sv_bundle_db`；服务绑定 `CATALOG` → `space-vanta-catalog`；服务绑定 `SHIPPING` → `space-vanta-shipping-intelligence`（只读）；可选服务绑定 `PROMOTION` → `space-vanta-promotion`（受 `PROMOTION_V2_LIVE` 开关控制）。
-- 变量：`WORKER_VERSION=bundle-r003`、`SCHEMA_VERSION=0003`、`DEFAULT_MARKET=hk`、`PROMOTION_V2_LIVE=false`、`MIXED_MTO_GATE_ENABLED=true`、`AUTO_DISCOUNT_SYNC_ENABLED=false`、`SHOPLINE_API_VERSION=v20260901`、`ALLOWED_ORIGINS`。
-- 密钥（只写名）：`ADMIN_KEY`、`SHOPLINE_ACCESS_TOKEN`、`SHOPLINE_WEBHOOK_SECRET`、`PRIV_TOKEN_SIGNING_SECRET`。
+- Cron：**无**。被 mto-status、market-festival、bundle（v02 只读）、promotion（v02 只读）通过服务绑定调用。
+### bundle（v02 · `bundle-r004`）
+- 绑定：D1 `DB` → `sv_bundle_db`；服务绑定 `CATALOG` → `space-vanta-catalog`；服务绑定 `SHIPPING` → `space-vanta-shipping-intelligence`（只读）；服务绑定 `PROMOTION` → `space-vanta-promotion`（受 `PROMOTION_V2_LIVE` 开关控制）。
+- 变量：`WORKER_VERSION=bundle-r004`、`SCHEMA_VERSION=0003`、`DEFAULT_MARKET=hk`、`PROMOTION_V2_LIVE=false`（3-Worker 对齐验通后切 `true`）、`MIXED_MTO_GATE_ENABLED=true`、`AUTO_DISCOUNT_SYNC_ENABLED=false`、`SHOPLINE_API_VERSION=v20260901`、`ALLOWED_ORIGINS`。
+- 密钥（只写名）：`ADMIN_KEY`、`SHOPLINE_ACCESS_TOKEN`、`SHOPLINE_WEBHOOK_SECRET`（兼容 `SHOPLINE_APP_SECRET`）、`PRIV_TOKEN_SIGNING_SECRET`（与 `promotion` 保持逐字一致）。
 - Cron：`15 4 * * *`（每日 04:15 UTC 自动巡检自愈 Shopline 阶梯折扣规则，受 `AUTO_DISCOUNT_SYNC_ENABLED` 门控）。
 - D1 表（`migrations/0001..0003`）：`bundle_tier_rules`、`bundle_cart_idempotency`、`bundle_privilege_sandbox_ledger`、`bundle_privilege_order_events`、`bundle_signals`、`bundle_shopline_discounts`、`bundle_discount_sync_logs`（零 KV 交易键）。
 ### mto-status
@@ -32,17 +32,19 @@
 - 源码另读（控制台未见，用默认值）：`ALLOWED_ORIGINS`、`MAIL_FROM`、`MAIL_REPLY_TO`、`MAIL_NOTIFY_TO`、`MAIL_NOTIFY_CC`、`SITE_ORIGIN`、`STATUS_PATH`、`KEEP_PRODUCTS`、`DRAFT_*`、`FX_JSON`、`SHIP_QUOTE_URL` 等。
 - Cron：**每小时**（确认窗口：list_sent → archived → cancelled，一次半程提醒）。
 - D1 表：`mto_requests`、`mto_items`、`mto_events`、`mto_hooks`、`mto_rate`、`mto_catalog`。
-### promotion（Privilege）
-- 绑定：D1 `PRIVILEGE_DB` → `space-vanta-privilege`。
-- 密钥：`PROMOTION_TEST_KEY`、`SHOPLINE_ACCESS_TOKEN`、`SHOPLINE_APP_KEY`、`SHOPLINE_APP_SECRET`、`SHOPLINE_PROXY_APP_SE…`、`SHOPLINE_STOREFRONT_A…`（名字被截断）。可选变量 `PRIVILEGE_DEBUG_LOG`。
-- Cron：未确认。D1 表：`privilege_members`、`privilege_campaigns`、`privilege_prizes`、`privilege_draws`、`privilege_chances`、`privilege_chance_ledger`、`privilege_idempotency` 等。
+### promotion（Privilege · `promotion-r003`）
+- 绑定：D1 `DB`（自动兼容现网绑定名 `PRIVILEGE_DB` → `space-vanta-privilege`）；服务绑定 `CATALOG` → `space-vanta-catalog`；服务绑定 `SHIPPING` → `space-vanta-shipping-intelligence`（只读）；零 KV 交易键。
+- 变量：`WORKER_VERSION=promotion-r003`、`SCHEMA_VERSION=0002`、`DEFAULT_MARKET=hk`、`DOWNSTREAM_TIMEOUT_MS=2800`、`ALLOWED_ORIGINS`。
+- 密钥（只写名）：`PROMOTION_TEST_KEY`（兼容 `ADMIN_KEY`）、`SHOPLINE_WEBHOOK_SECRET`（兼容 `SHOPLINE_APP_SECRET`）、`PRIV_TOKEN_SIGNING_SECRET`（与 `bundle` 逐字一致）、`SHOPLINE_CUSTOMER_HMAC_SECRET`（留空回退 `PRIV_TOKEN_SIGNING_SECRET`）。
+- 路由兼容：同时支持直连 `/privilege/*` 与 Shopline App Proxy `/apps/privilege/*`。
+- Cron：**无**。D1 表（`migrations/0001..0002`）：`privilege_programs`、`privilege_member_wallets`、`privilege_redemption_ledger`、`privilege_email_leads`。
 ### market-festival（Season）
 - 绑定：D1 `Festival_DB` → `space-vanta-market-festival-db`；服务绑定 `SHIP` → shipping-intelligence。
 - 密钥：`ADMIN_KEY`、`SHOPLINE_ACCESS_TOKEN`、`SHOPLINE_APP_KEY`、`SHOPLINE_APP_SECRET`。可选变量 `SITE_ORIGIN`（默认 https://spacevanta.com）。
 - Cron：**无**。被 shipping-intelligence 通过服务绑定调用（`GET /market/pool`）。
 - D1 表：`sv_markets`、`sv_festivals`、`sv_festival_market`、`sv_festival_ship`、`sv_festival_pool`、`sv_festival_products`、`sv_festival_log`、`sv_market_config`。
-### catalog（v01 · `catalog-r002`；沙盒已过，上线验通后转 LINKED）
-- 绑定：D1 `DB` → `sv_catalog_db`（零 KV）。被 `bundle` 通过内部 Service Binding `CATALOG` 调用。
+### catalog（v01 · `catalog-r002`；沙盒已过，商品补传 NOTIFY 后转 LINKED）
+- 绑定：D1 `DB` → `sv_catalog_db`（零 KV）。被 `bundle` 与 `promotion` 通过内部 Service Binding `CATALOG` 调用。
 - 变量：`WORKER_VERSION=catalog-r002`、`SCHEMA_VERSION=0003`、`DEFAULT_MARKET=hk`、`CA_PHASE1_NONFOOD_ONLY=true`、`ALLOW_SEED_FALLBACK=true`、`SHOPLINE_API_VERSION=v20260901`、`ALLOWED_ORIGINS`。
 - 密钥（只写名）：`SHOPLINE_STORE_DOMAIN`、`SHOPLINE_ADMIN_ACCESS_TOKEN`（兼容 `SHOPLINE_ACCESS_TOKEN`）、`SHOPLINE_WEBHOOK_SECRET`（兼容 `SHOPLINE_APP_SECRET`）、`ADMIN_SYNC_TOKEN`（兼容 `ADMIN_KEY`）。
 - Cron：`*/15 * * * *`（增量同步）、`0 4 * * *`（每日 04:00 UTC 全量对账）。
