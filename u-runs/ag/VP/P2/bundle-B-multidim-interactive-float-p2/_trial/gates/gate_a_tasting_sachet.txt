@@ -1,0 +1,5 @@
+# Gate A · original scripts/model_gate.py (SV_MPROTO_BASE_tasting_sachet.glb)
+# date=2026-12-03T15:40:07Z
+$ python3 scripts/model_gate.py check main HEAD
+OK: model-gate passed
+EXIT=0

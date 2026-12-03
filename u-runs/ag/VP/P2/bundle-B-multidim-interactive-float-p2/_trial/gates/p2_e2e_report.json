@@ -1,0 +1,214 @@
+{
+  "gate": "p2_multidim_e2e",
+  "date": "2026-12-03T16:01:36.080Z",
+  "static": {
+    "innerHTML": 0,
+    "strictHexCssViolations": 0,
+    "hardcodedPrices": 0,
+    "pass": true
+  },
+  "checks": {
+    "desktop": {
+      "s0": {
+        "webgl": 0,
+        "cls": 0,
+        "unifiedDriver": true,
+        "glb": 0
+      },
+      "afterWelcome": {
+        "welcomed": true,
+        "lidDeg": 72,
+        "activeBay": 5,
+        "bay6Asset": {
+          "skuId": "SV_TASTING_SACHET_T3A",
+          "appliedScale": 1,
+          "finalSizeMm": [
+            54,
+            14.75,
+            66
+          ],
+          "finalMinYMm": 0,
+          "fitsEnvelope": true,
+          "usedGlb": true
+        },
+        "activeWebGL": 1
+      },
+      "yAxis": {
+        "dropRes": {
+          "minYMm": 0
+        },
+        "pullInfo": {
+          "bayIndex": 0,
+          "liftMm": 22,
+          "tiltDeg": 11
+        },
+        "swapRes": {
+          "action": "swapped",
+          "fromBay": 0,
+          "targetBay": 1
+        },
+        "pull2": {
+          "bayIndex": 2,
+          "liftMm": 22,
+          "tiltDeg": 12.8
+        },
+        "remRes": {
+          "action": "removed",
+          "fromBay": 2
+        }
+      },
+      "orbitRes": {
+        "deadzoneKeptTheta": true,
+        "deadzoneCount": 1,
+        "clampedLow": -18,
+        "clampedHigh": 58,
+        "pitchClampedFlag": true
+      },
+      "bayFocusInfo": {
+        "lidDeg": 72,
+        "liftMm": 7.5,
+        "waOpen": true,
+        "waVisible": true,
+        "clsDelta": 0
+      },
+      "crestFocusInfo": {
+        "lidDeg": 0,
+        "preset": "sv_crest"
+      },
+      "escResetPreset": "tray_view",
+      "bus4d": {
+        "mtoF2Visible": true,
+        "t3bMode": "T3-B",
+        "t3bSlot6": "P1-04",
+        "t3aMode": "T3-A",
+        "t3aSachetAsset": "SV_TASTING_SACHET_T3A",
+        "scopeSwitched": true,
+        "nudgeVisible": true
+      },
+      "sealRes": {
+        "z1ZeroMotion": true,
+        "r1Dispatched": true,
+        "r2Locked": true,
+        "r3Locked": true,
+        "dispatchDelayMs": 0,
+        "cartEventsCount": 1,
+        "seal": {
+          "elapsedMs": 440.5,
+          "lidDeg": 0,
+          "maxOvershootDeg": 0,
+          "motionOff": false
+        }
+      },
+      "busSummary": {
+        "uniqueCmds": [
+          "preview_swap",
+          "set_lid",
+          "focus_bay",
+          "focus_crest",
+          "set_bay6_mode",
+          "highlight_conflicts",
+          "set_permission_scope",
+          "trigger_seal",
+          "demote_cold",
+          "promote_float"
+        ],
+        "uniqueCmdCount": 10,
+        "totalSnapshots": 26,
+        "allZeroLlm": true,
+        "finalStage": "s0",
+        "activeWebGL": 0
+      },
+      "optical": {
+        "wcRatio": 12.789,
+        "pureBlackPct": 0
+      },
+      "videoBytes": 2105604,
+      "errs": [],
+      "pass": true
+    },
+    "s5Dispose5Cycles": {
+      "cycles": [
+        {
+          "cycle": 1,
+          "liveGeometries": 54,
+          "liveTextures": 6,
+          "afterDisposeGeometries": 0,
+          "activeWebGLAfter": 0
+        },
+        {
+          "cycle": 2,
+          "liveGeometries": 54,
+          "liveTextures": 6,
+          "afterDisposeGeometries": 0,
+          "activeWebGLAfter": 0
+        },
+        {
+          "cycle": 3,
+          "liveGeometries": 54,
+          "liveTextures": 6,
+          "afterDisposeGeometries": 0,
+          "activeWebGLAfter": 0
+        },
+        {
+          "cycle": 4,
+          "liveGeometries": 54,
+          "liveTextures": 6,
+          "afterDisposeGeometries": 0,
+          "activeWebGLAfter": 0
+        },
+        {
+          "cycle": 5,
+          "liveGeometries": 54,
+          "liveTextures": 6,
+          "afterDisposeGeometries": 0,
+          "activeWebGLAfter": 0
+        }
+      ],
+      "geometryDrift": 0,
+      "maxAllowedDrift": 2,
+      "pass": true
+    },
+    "mobile": {
+      "tapInp": {
+        "inpBayMs": 17.9,
+        "inpSkuMs": 142.5,
+        "scrollWidth": 375
+      },
+      "swipeRes": {
+        "swipesAfterVertical": 0,
+        "swipesAfterHoriz": 1,
+        "vibrateCalls": [
+          8
+        ],
+        "slotChanged": true
+      },
+      "optical": {
+        "wcRatio": 9.879,
+        "pureBlackPct": 0
+      },
+      "videoBytes": 648560,
+      "errs": [],
+      "pass": true
+    },
+    "motionOff": {
+      "attr": "off",
+      "cssTransitionDur": "0s",
+      "seal": {
+        "elapsedMs": 0,
+        "lidDeg": 0,
+        "maxOvershootDeg": 0,
+        "motionOff": true
+      },
+      "wallMs": 4.3,
+      "errs": [],
+      "pass": true
+    },
+    "faultFallbacks": {
+      "total": 9,
+      "passed": 9,
+      "verdict": "PASS (9/9 silent r1/2D fallback)",
+      "pass": true
+    }
+  },
+  "verdict": "PASS"
+}

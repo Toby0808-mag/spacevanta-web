@@ -1,0 +1,115 @@
+{
+  "gate": "p2_fault_fallbacks",
+  "date": "2026-12-03T16:03:34.569Z",
+  "cases": [
+    {
+      "group": "SFX-3",
+      "name": "missing_anchor",
+      "expected": "missing_anchor",
+      "actual": "missing_anchor",
+      "degradedTier": "r1",
+      "fallback2dVisible": true,
+      "activeWebGL": 0,
+      "elapsedMs": 684.2,
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "group": "SFX-3",
+      "name": "sha256_mismatch",
+      "expected": "sha256_mismatch",
+      "actual": "sha256_mismatch",
+      "degradedTier": "r1",
+      "fallback2dVisible": true,
+      "activeWebGL": 0,
+      "elapsedMs": 657.8,
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "group": "SFX-3",
+      "name": "corrupt_profile",
+      "expected": "corrupt_profile",
+      "actual": "corrupt_profile",
+      "degradedTier": "r1",
+      "fallback2dVisible": true,
+      "activeWebGL": 0,
+      "elapsedMs": 352.1,
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "group": "SFX-3",
+      "name": "resource_timeout",
+      "expected": "resource_timeout",
+      "actual": "resource_timeout",
+      "degradedTier": "r1",
+      "fallback2dVisible": true,
+      "activeWebGL": 0,
+      "elapsedMs": 1400.2,
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "group": "SFX-3",
+      "name": "webgl_context_lost",
+      "expected": "webgl_context_lost",
+      "actual": "webgl_context_lost",
+      "degradedTier": "r1",
+      "fallback2dVisible": true,
+      "activeWebGL": 0,
+      "elapsedMs": 1116.3,
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "group": "Network",
+      "name": "glb_http_404",
+      "expected": "glb_network_error",
+      "actual": "glb_network_error",
+      "degradedTier": "r1",
+      "fallback2dVisible": true,
+      "activeWebGL": 0,
+      "elapsedMs": 431.3,
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "group": "Network",
+      "name": "glb_http_500",
+      "expected": "glb_network_error",
+      "actual": "glb_network_error",
+      "degradedTier": "r1",
+      "fallback2dVisible": true,
+      "activeWebGL": 0,
+      "elapsedMs": 453,
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "group": "Network",
+      "name": "glb_hang_timeout",
+      "expected": "resource_timeout",
+      "actual": "resource_timeout",
+      "degradedTier": "r1",
+      "fallback2dVisible": true,
+      "activeWebGL": 0,
+      "elapsedMs": 1332.3,
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "group": "Network",
+      "name": "glb_corrupt_binary",
+      "expected": "glb_corrupt",
+      "actual": "glb_corrupt",
+      "degradedTier": "r1",
+      "fallback2dVisible": true,
+      "activeWebGL": 0,
+      "elapsedMs": 370.3,
+      "pageErrors": [],
+      "pass": true
+    }
+  ],
+  "verdict": "PASS (9/9 silent r1/2D fallback)"
+}

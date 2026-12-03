@@ -1,0 +1,136 @@
+/* SpaceVanta · Bundle B · P2 Interactive Float Extensions (extends V1 Float Shell CSS)
+ * Tokens ONLY (STRICT_HEX=1): every colour uses var(--svd-*) from web/public/sv-dna/dna.css. */
+
+/* In-place CLS=0 What Arrives dual-state over-label drawer (overlaid inside stage column, never shifts layout) */
+.sv-p2-wa-drawer {
+  position: absolute;
+  left: var(--svd-s3);
+  right: var(--svd-s3);
+  bottom: var(--svd-s3);
+  z-index: 8;
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--svd-r-md);
+  border: 1px solid var(--svd-line);
+  background: color-mix(in srgb, var(--svd-paper) 96%, var(--svd-white));
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--svd-ink) 10%, transparent);
+}
+.sv-p2-wa-drawer[hidden] { display: none; }
+.sv-p2-wa-drawer__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--svd-s2);
+}
+.sv-p2-wa-drawer__title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--svd-ink);
+}
+.sv-p2-wa-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.sv-p2-wa-card {
+  padding: 8px;
+  border-radius: var(--svd-r-sm);
+  border: 1px solid var(--svd-line);
+  background: var(--svd-paper-2);
+  font-size: 11px;
+  line-height: 1.35;
+}
+.sv-p2-wa-card strong {
+  display: block;
+  font-size: 11px;
+  color: var(--svd-ink);
+  margin-bottom: 2px;
+}
+.sv-p2-wa-lab {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--svd-ink-soft);
+}
+
+/* Desktop Don't-want-it drag-out drop zone + stage action chips */
+.sv-p2-stage-bar {
+  position: absolute;
+  top: var(--svd-s2);
+  left: var(--svd-s3);
+  right: var(--svd-s3);
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+.sv-p2-stage-bar > * { pointer-events: auto; }
+
+.sv-p2-dropzone {
+  padding: 6px 12px;
+  border-radius: var(--svd-r-pill);
+  border: 1px dashed var(--svd-slate);
+  background: color-mix(in srgb, var(--svd-paper) 92%, transparent);
+  color: var(--svd-ink-soft);
+  font-size: 11px;
+  font-weight: 600;
+}
+.sv-p2-dropzone[data-over="true"] {
+  border-color: var(--svd-seam);
+  background: var(--svd-seam-aura);
+  color: var(--svd-seam-deep);
+}
+
+/* Silent r1 / Cold-2D fallback container inside stage column */
+.sv-p2-fallback-2d {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--svd-s2);
+  background: var(--svd-paper);
+}
+.sv-p2-fallback-2d[hidden] { display: none; }
+.sv-p2-fallback-2d__inner {
+  width: min(100%, 640px);
+  aspect-ratio: 4 / 3;
+}
+
+/* Pool 5 MixedMtoHintF2 inline badge */
+.sv-p2-mto-f2 {
+  padding: 5px 8px;
+  border-radius: var(--svd-r-sm);
+  border: 1px solid var(--svd-line);
+  background: var(--svd-paper);
+  font-size: 11px;
+  color: var(--svd-ink-soft);
+}
+.sv-p2-mto-f2[hidden] { display: none; }
+
+/* Bay 6 T3-A <-> T3-B toggle pill row */
+.sv-p2-bay6-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: var(--svd-r-sm);
+  border: 1px solid var(--svd-line);
+  background: var(--svd-paper-2);
+  font-size: 11px;
+}
+
+@media (max-width: 767px) {
+  .sv-p2-stage-bar { top: 42px; left: 6px; right: 6px; }
+  .sv-p2-wa-drawer { left: 6px; right: 6px; bottom: 4px; padding: 8px; }
+  .sv-p2-wa-grid { grid-template-columns: 1fr; }
+}

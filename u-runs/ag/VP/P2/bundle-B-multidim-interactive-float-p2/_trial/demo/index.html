@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-sv-dna="v1.2.1" data-catalog-adapter-seed="/web/public/sv-driver/catalog-adapter/catalog-bundle-seed.v1.json">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SpaceVanta · Bundle B · P2 Unified Multi-Dim Interactive Float</title>
+  <link rel="stylesheet" href="/web/public/sv-dna/dna.css" />
+  <link rel="stylesheet" href="/u-runs/ag/VP/P1/bundle-B-cold2d-realcard-mapping-p1/_trial/cold2d/sv-bundle-cold2d-map.css" />
+  <link rel="stylesheet" href="/u-runs/ag/VP/V1/bundle-B-spatial-float-unified-authority-v1/_trial/shell/sv-bundle-float-shell.css" />
+  <link rel="stylesheet" href="../driver/sv-bundle-p2-app.css" />
+  <style>
+    html, body { margin: 0; padding: 0; background: var(--svd-paper); color: var(--svd-ink); overflow-x: clip; }
+    .sv-p2-wrap { max-width: 960px; min-height: 660px; margin: 0 auto; padding: var(--svd-s3); }
+    @media (max-width: 767px) { .sv-p2-wrap { padding: var(--svd-s2); } }
+  </style>
+</head>
+<body>
+  <main class="sv-p2-wrap" data-sv-p2-root></main>
+  <script src="/web/public/sv-driver/catalog-adapter/CatalogFeedAdapter.js"></script>
+  <script src="/u-runs/ag/VP/P1/bundle-B-cold2d-realcard-mapping-p1/_trial/cold2d/sv-bundle-cold2d-map.js"></script>
+  <script src="../driver/sv-bundle-unified-driver.bundle.js"></script>
+  <script src="../driver/sv-bundle-p2-app.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var qs = new URLSearchParams(location.search);
+      var P1 = '/u-runs/ag/VP/P1/bundle-B-cold2d-realcard-mapping-p1/_trial';
+      var P2 = '/u-runs/ag/VP/P2/bundle-B-multidim-interactive-float-p2/_trial';
+      var host = document.querySelector('[data-sv-p2-root]');
+      var opts = {
+        permissionScope: qs.get('scope') || 'cross_pool_plus_scene',
+        layoutVariant: qs.get('layout') || 'float_b',
+        market: qs.get('market') || undefined,
+        season: qs.get('season') || undefined,
+        motionOff: qs.get('sv_motion') === 'off',
+        welcomeOnEntry: qs.get('welcome') === '1',
+        profileUrl: qs.get('profileUrl') || (P2 + '/profile/bundle-tray-b.json'),
+        lod0Url: qs.get('lod0Url') || (P1 + '/model/lod0/Child_Tray_B.glb'),
+        lod1Url: qs.get('lod1Url') || (P1 + '/model/lod1/Child_Tray_B_lod1.glb'),
+        lod2Url: qs.get('lod2Url') || (P1 + '/model/lod2/Child_Tray_B_lod2.glb'),
+        tastingSachetUrl: P2 + '/model/tasting-sachet/SV_MPROTO_BASE_tasting_sachet.glb',
+        expectedSha256: qs.get('badSha') === '1' ? '0000000000000000000000000000000000000000000000000000000000000000' : undefined,
+        simulateMissingAnchor: qs.get('missingAnchor') || undefined,
+        timeoutMs: qs.get('timeoutMs') ? Number(qs.get('timeoutMs')) : 3000,
+        idleDisposeMs: qs.get('idleMs') ? Number(qs.get('idleMs')) : 60000,
+        projection: { desktop: P1 + '/cold2d/bay-projection.desktop.json', mobile: P1 + '/cold2d/bay-projection.mobile.json' },
+        base: { desktop: P1 + '/cold2d/SV_COLD_B_4000K_empty_tray_6bay_desktop.webp', mobile: P1 + '/cold2d/SV_COLD_B_4000K_empty_tray_6bay_mobile.webp' },
+      };
+      window.SVBundleP2App.mount(host, opts).then(function (h) {
+        window.__p2Handle = h;
+        if (qs.get('elevate') === '1') return h.elevate(0);
+      });
+    })();
+  </script>
+</body>
+</html>

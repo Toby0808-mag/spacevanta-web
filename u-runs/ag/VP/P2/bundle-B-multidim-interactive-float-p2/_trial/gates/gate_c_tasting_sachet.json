@@ -1,0 +1,33 @@
+{
+  "file": "SV_MPROTO_BASE_tasting_sachet.glb",
+  "gltfloader": {
+    "loadParseMs": 18.9,
+    "tris": 600,
+    "materialCount": 2,
+    "materials": [
+      "MAT_AUTO_LABEL",
+      "mat_sachet_foil"
+    ],
+    "minMm": [
+      -27,
+      0,
+      -33
+    ],
+    "maxMm": [
+      27,
+      14.75,
+      33
+    ],
+    "sizeMm": [
+      54,
+      14.75,
+      66
+    ]
+  },
+  "r3f": {
+    "mountToReadyMs": 222.4,
+    "tris": 600,
+    "materialCount": 2
+  },
+  "verdict": "PASS"
+}

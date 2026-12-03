@@ -1,0 +1,26 @@
+{
+  "tool": "gltf-validator",
+  "validatorVersion": "2.0.0-dev.3.10",
+  "results": [
+    {
+      "file": "SV_MPROTO_BASE_tasting_sachet.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "info": {
+        "version": "2.0",
+        "generator": "SpaceVanta P2 Procedural Builder (tasting_sachet)",
+        "extensionsRequired": [],
+        "totalTriangleCount": 600,
+        "totalVertexCount": 311,
+        "materialCount": 2,
+        "drawCallCount": 2,
+        "hasTextures": false,
+        "animationCount": 0
+      }
+    }
+  ],
+  "verdict": "PASS (0 Errors / 0 Warnings on every file)"
+}

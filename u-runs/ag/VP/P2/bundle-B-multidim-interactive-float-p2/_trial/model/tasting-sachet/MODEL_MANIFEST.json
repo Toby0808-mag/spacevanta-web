@@ -1,0 +1,39 @@
+{
+  "_说明": "序列 B L3r2-B · P2 第 6 格 T3-A 试吃小枕袋参数化基底 .glb（_trial 候选，L4 PASS 前不入 assets/3d）",
+  "protocol": "docs/protocols/12_模型资产与全局驱动层协议_v1.0.md §1",
+  "models_base": "https://assets.spacevanta.com/",
+  "series": "B",
+  "l5": "L5@v02+ (L3r2-B P2 trial)",
+  "request": "requests/P2/bundle-B-multidim-interactive-float-p2.request.md",
+  "models": [
+    {
+      "file": "SV_MPROTO_BASE_tasting_sachet.glb",
+      "id": "SV_MPROTO_BASE_tasting_sachet",
+      "formFactor": "tasting_sachet",
+      "description": "Bay-6 T3-A complimentary pillow tasting sachet parametric base",
+      "labelMaterial": "MAT_AUTO_LABEL",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "sv-model/assets/bundle/B/mproto-base/SV_MPROTO_BASE_tasting_sachet.glb",
+      "sha256": "f08a311b61f39e3b4b9017bb2105bd8f5df6f828e2dafbd83ed4f2f7252c3dbf",
+      "bytes": 13176,
+      "l5_budget_bytes": 32768,
+      "triangles": 600,
+      "materials": 2,
+      "animations": 0,
+      "bboxMinY": 0,
+      "maxEnvelopeMm": [
+        76,
+        82,
+        26.5
+      ],
+      "actualSizeMm": [
+        54,
+        66,
+        14.75
+      ],
+      "in_repo": false,
+      "status": "TRIAL_CANDIDATE"
+    }
+  ]
+}
