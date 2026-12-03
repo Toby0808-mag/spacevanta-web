@@ -3,7 +3,7 @@
 > **对齐版本**：
 > - `space-vanta-catalog`：`catalog-r002`（Schema `0003`）— 21 项元字段 `access=NONE`、滚动游标、合规清洗、商品入池 NOTIFY 待补传；
 > - `space-vanta-bundle`：`bundle-r004`（Schema `0003`）— 三态引擎 + D1 自动建码判档 + `PROMOTION` Service Binding + `preselectedSku` 跨页回填 + `PM-02` 货运权益透传；
-> - `space-vanta-promotion`（对外名 **Privilege**）：`promotion-r003`（Schema `0002`）— 三源原语（`PM-01/02/03`）+ 生产 `PRIVILEGE_DB` 零改名兼容 + `/apps/privilege/*` App Proxy 原生路由 + `tasting_sachet` / `labReportId` 对齐 `sv-privilege-pass` + `PM-03` 防微单刷章守卫。
+> - `space-vanta-promotion`（对外名 **Privilege**）：`promotion-r003`（Schema `0002`）— 三源原语（`PM-01/02/03`）+ 生产 `PRIVILEGE_DB` 零改名兼容 + `/apps/privilege/*` App Proxy 原生路由 + `tasting_sachet` / `labReportId` 对齐 `sv-privilege-pass` + `PM-03` 防微单刷章守卫 + `Cache-Control: no-store` / `Vary: Origin, X-SV-Customer-Id, X-SV-Customer-Sig` 防访客/会员缓存串台 + `POST /privilege/admin/program { upsert: true }` 零代码 D1 裂变热插拔 + 唯一主体/香港 Stripe 代收合规声明对齐。
 > - **红线状态**：`protected-data.json` 零改动、`workers/shipping-intelligence` 只读零改动、Shopline `Checkout` 零触碰、三 Worker KV 命名空间均为 `0`。
 
 ---

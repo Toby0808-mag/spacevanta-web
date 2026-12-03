@@ -200,7 +200,7 @@ export default {
       return jsonResponse({ ok: false, error: 'not_found' }, 404, cors);
     }
 
-    // Admin parameterized hot-tuning endpoint (header secret ONLY per Protocol 14 §3-4)
+    // Admin parameterized hot-tuning & zero-code D1 fission hot-plug endpoint (header secret ONLY per Protocol 14 §3-4)
     if (path === '/privilege/admin/program' && req.method === 'POST') {
       if (!isAdminAuthorized(req, env)) {
         return jsonResponse({ ok: false, error: 'unauthorized' }, 401, cors);
@@ -211,7 +211,55 @@ export default {
       if (!pid) return jsonResponse({ ok: false, error: 'missing_program_id' }, 400, cors);
       const now = new Date().toISOString();
       const existing = await env.DB.prepare('SELECT * FROM privilege_programs WHERE program_id = ?').bind(pid).first();
-      if (!existing) return jsonResponse({ ok: false, error: 'program_not_found' }, 404, cors);
+      if (!existing) {
+        if (body.upsert !== true) {
+          return jsonResponse({ ok: false, error: 'program_not_found' }, 404, cors);
+        }
+        const ptype = String(body.primitive_type || '').trim();
+        if (!['PM_01_SLOT_BOOST', 'PM_02_FREIGHT_TIER', 'PM_03_STAMP_RESERVE'].includes(ptype)) {
+          return jsonResponse({ ok: false, error: 'invalid_primitive_type' }, 400, cors);
+        }
+        const titleEn = String(body.title_en || '').trim();
+        const subtitleEn = String(body.subtitle_en || '').trim();
+        if (!titleEn || !subtitleEn) {
+          return jsonResponse({ ok: false, error: 'missing_title_or_subtitle' }, 400, cors);
+        }
+        const marketsJson = body.markets_json != null
+          ? (typeof body.markets_json === 'string' ? body.markets_json : JSON.stringify(body.markets_json))
+          : '["us","gb","ca","hk","au","sg"]';
+        const freightJson = body.freight_config_json != null
+          ? (typeof body.freight_config_json === 'string' ? body.freight_config_json : JSON.stringify(body.freight_config_json))
+          : null;
+        const renewalJson = body.renewal_rule_json != null
+          ? (typeof body.renewal_rule_json === 'string' ? body.renewal_rule_json : JSON.stringify(body.renewal_rule_json))
+          : null;
+        await env.DB.prepare(
+          `INSERT INTO privilege_programs
+           (program_id, primitive_type, level_code, title_en, subtitle_en, guest_preview_badge,
+            markets_json, min_paid_count, initial_grant_credits, max_per_order, boost_discount_pct,
+            reward_pool_id, freight_config_json, renewal_rule_json, sort_order, active, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        ).bind(
+          pid,
+          ptype,
+          String(body.level_code || 'L1'),
+          titleEn,
+          subtitleEn,
+          String(body.guest_preview_badge || 'Only Preview · Register Free to Unlock'),
+          marketsJson,
+          Number(body.min_paid_count ?? 0),
+          Number(body.initial_grant_credits ?? -1),
+          Number(body.max_per_order ?? 1),
+          body.boost_discount_pct != null ? Number(body.boost_discount_pct) : null,
+          body.reward_pool_id ? String(body.reward_pool_id) : null,
+          freightJson,
+          renewalJson,
+          Number(body.sort_order ?? 40),
+          body.active != null ? (body.active ? 1 : 0) : 1,
+          now
+        ).run();
+        return jsonResponse({ ok: true, programId: pid, created: true, updatedAt: now }, 201, cors);
+      }
 
       await env.DB.prepare(
         `UPDATE privilege_programs
@@ -260,9 +308,10 @@ export default {
           simulateTimeout,
           simulateNoExpress
         });
-        const cacheHdr = svKvOff || auth.registered
-          ? { 'Cache-Control': 'no-store' }
-          : { 'Cache-Control': 'public, max-age=60, stale-while-revalidate=120' };
+        const cacheHdr = {
+          'Cache-Control': 'no-store',
+          Vary: 'Origin, X-SV-Customer-Id, X-SV-Customer-Sig'
+        };
         return jsonResponse(data, 200, cors, cacheHdr);
       }
 

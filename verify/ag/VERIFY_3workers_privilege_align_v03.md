@@ -30,4 +30,20 @@
 - **Phase 2（`V-PR-01 .. V-PR-12`，`PROMOTION_V2_LIVE=true`）**：**12/12 PASS**
 - **Phase 3（`V-AD-01 .. V-AD-08` + `V-3W-01 .. V-3W-05`，`PROMOTION_V2_LIVE=true`）**：**13/13 PASS**
 - **Catalog Sanitizer 单元测试（`catalog_unit.mjs`）**：**PASS（9/9）**
-- **Cloudflare 单文件直传预编译校验**：`space-vanta-catalog.worker.js`（83.96 KiB）、`space-vanta-bundle.worker.js`（95.81 KiB）、`space-vanta-promotion.worker.js`（60.86 KiB）均经 `wrangler deploy --dry-run` 零报错编译。
+- **Cloudflare 单文件直传预编译校验**：`space-vanta-catalog.worker.js`、`space-vanta-bundle.worker.js`、`space-vanta-promotion.worker.js` 均经 `esbuild --bundle --format=esm --target=es2022` 与 `node --check` 零报错编译。
+
+---
+
+## 三、 编译后单文件直传包增量校准实测（`V-CAL-01 .. V-CAL-04` + 全链路复跑 21/21 PASS）
+
+针对 `promotion-r003` 合入三项专项校准后，直接加载**最终预编译单文件**（`space-vanta-catalog.worker.js`、`space-vanta-bundle.worker.js`、`space-vanta-promotion.worker.js` + 只读 `shipping-intelligence`）于 Node 22 + `node:sqlite` 隔离沙盒复跑全套测试：
+
+| 校验项 | 结果 | 关键证据 |
+| :--- | :---: | :--- |
+| **V-3W-01..05** | **5/5 PASS** | 预编译单文件三 Worker + `PROMOTION_V2_LIVE=true` 联调全绿。 |
+| **V-PR-01..12** | **12/12 PASS** | `PM-01/02/03` 全链路、防重幂等、退单回滚、加区隔离、超时降级、禁区扫描全绿。 |
+| **V-CAL-01** | **PASS** | 仅绑定生产原名 `PRIVILEGE_DB`（无 `DB`），`/health` 返回 `d1Binding: "PRIVILEGE_DB"`、`catalogBound: true`、`shippingBound: true`。 |
+| **V-CAL-02** | **PASS** | `GET /apps/privilege/hub` 恒返回 `Cache-Control: no-store` 与 `Vary: Origin, X-SV-Customer-Id, X-SV-Customer-Sig`，根治访客→会员登录后 HTTP 缓存串台。 |
+| **V-CAL-03** | **PASS** | `operatorDisclosure` 精确锁定 `Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd.` 与 `CHINA SHIPPING GROUPS LIMITED`（仅 Stripe 代收）。 |
+| **V-CAL-04** | **PASS** | `POST /privilege/admin/program { upsert: true }` 零代码热插拔 `PM_03_STAMP_RESERVE` 裂变实例，返回 `201 Created` 并立即在 `/apps/privilege/hub` 输出 `fissionInstance: true`。 |
+

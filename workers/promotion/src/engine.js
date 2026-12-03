@@ -16,7 +16,7 @@ import { fetchTastingPoolFromCatalog, fetchShippingBaseline, getMarketMeta, form
 import { issuePrivilegeSoftToken } from './auth.js';
 
 const VALID_MARKETS = new Set(['hk', 'us', 'gb', 'ca', 'au', 'sg']);
-const OPERATOR_DISCLOSURE = 'Operated by Guangdong Space Cross-Border E-Commerce Logistics Co., Ltd. (广东空间跨境电商物流有限公司) — Cross-border curation & Dongguan QC consolidation hub.';
+const OPERATOR_DISCLOSURE = 'Space Vanta is operated exclusively by Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (广东空间跨境电商物流有限公司, Dongguan, China). Payment collection is facilitated via CHINA SHIPPING GROUPS LIMITED (Hong Kong) solely for Stripe payment processing.';
 
 function safeJson(raw, fallback) {
   if (raw == null) return fallback;
@@ -381,10 +381,14 @@ export async function buildPrivilegeHub(env, { market, season, sv_season, auth, 
         level2: freightRes.level2
       });
     } else if (prog.primitive_type === 'PM_03_STAMP_RESERVE') {
+      const isFission = prog.program_id !== 'pm03_stamp_renewal';
       mechanisms.push({
         programId: prog.program_id,
         primitive: prog.primitive_type,
         levelCode: prog.level_code,
+        fissionInstance: isFission,
+        codeLabel: isFission ? prog.program_id.toUpperCase() : 'PM-03',
+        badge: isFission ? 'Zero-Code D1 Fission' : undefined,
         title: prog.title_en,
         subtitle: prog.subtitle_en,
         guestPreviewBadge: prog.guest_preview_badge,
