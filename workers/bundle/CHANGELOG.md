@@ -1,5 +1,11 @@
 # CHANGELOG · space-vanta-bundle
 
+## bundle-r004 (2026-12-03)
+- 完成 Privilege 区三 Worker（`catalog-r002` × `bundle-r004` × `promotion-r003`）深度对齐：
+  - `src/ports/promotionPort.ts` 从 `GET /internal/privilege/seat` 透传 `preselectedSku` 与 `expressPassesRemaining`。
+  - `POST /bundle/evaluate` 与 `POST /bundle/match-cart` 均优先回填会员在 `Privilege` 页预选的 `preselectedSku`（严守市场合规过滤，`/en-ca/` 绝不泄漏食饮），并在 `PROMOTION_V2_LIVE="true"` 时于 `match-cart` 同步透出 `bay6Privilege`（`promotion_v2_live`）与 `shippingContext.privilegeFreight`（`PM-02` Level 1/2 权益）。
+  - `wrangler.toml` 正式声明 `PROMOTION` Service Binding（默认保持 `PROMOTION_V2_LIVE="false"` 零中断灰度开关），并通过 4-Worker 隔离 T07 全量沙盒 **37/37 PASS**。
+
 ## bundle-r003 (2026-12-03)
 - 落地「D1 规则驱动后台自动建码 + 购买事件智能判档核销」全闭环机制（`bundle-discount-autosync-v01`，零 KV、Checkout 零改动）：
   - 新增只增迁移 `0003_bundle_discount_autosync.sql`（`bundle_shopline_discounts` 与 `bundle_discount_sync_logs` 表，附 `console/*.console.sql` 单行版）。

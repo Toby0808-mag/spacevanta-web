@@ -21,16 +21,24 @@ PROGRESS:
   - **补全后的商品池 & Bundle Worker**（`ag/bundle-discount-autosync-v01`，包含全部 `workers-catalog-bundle-v02`）：`workers/catalog`（v01 SSOT + `r002` rolling metafields + D1 migrations 0001..0003）、`workers/bundle`（v02 三态引擎 + `r003` D1 自动折扣 & 智能购物车匹配 + D1 migrations 0001..0003）、`contracts/ENDPOINTS.md`、`sv-dna-body.html` + `sv-core.js` 接入 `sv_endpoint_catalog`、`theme.config/schema.json` + 8 个 `i18n/*.schema.json` 无损深度合并。
   - **R2 上传包已拉出上传 Drive**：`r2-upload-products-wave1ABC.zip`（ID: `1oqTsPmESKOc30Lh8WS6q1kcJiOLGXtKd`，55 文件：30 GLB 含 Wave 1B 双路径镜像 + 4 Manifest + 21 Cold WebP）。
 
+- [已完成 · `product/px-0x/` 去重校准 + Privilege 独立页拉齐 + 全站沙盒真实数据跑测（2026-12-03）]
+  - **R2 零重叠最终三分包校准**：核对出 6 款 `product/px-0x`（`p2-09 / p4-04 / p4-06 / p5-02r / p5-04 / p5-08`）与 5 个 `mproto-base` 在 Wave 1A 已升级；产出 **`r2-upload-product-px-final.zip`**（52 文件 / 48 GLB，含 24 留存 + 6 Wave 1A 升级 + 6 Wave 1C 新增 + 12 Wave 1B 双路径镜像）并将原 Bundle 包清洗为纯 `assets/bundle/` 的 **`r2-upload-bundle-tray-L5v02.zip`**（39 文件 / 10 GLB，含 Wave 1A 6 基底），与 **`r2-upload-mto-L5v02.zip`** 三包数学验证零路径重叠。
+  - **Privilege 独立页 + 3-Worker 对齐**：拉取 `ag/theme-privilege-pass-v01`（`page.privilege.json`、`sv-privilege-pass.{html,css,js}`）与 `ag/workers-3w-privilege-align-v03`（`catalog-r002` × `bundle-r004` × `promotion-r003`）；拦截修复 `sv-privilege-pass.html` 中 16 处 Sline 报错（15 处单引号 + 1 处 `{{else}}`）；Header/Footer/SoftFX 全部接通 `/pages/privilege`。
+  - **沙盒真实数据跑测 PASS**：`catalog_unit` 9/9 PASS、3 套 Worker JS 0 语法错、52 个 SpaceVanta HTML Treat5 Sline 白名单 0 错；Playwright 实测 Desktop US（45 SKU、Member Privilege、SoftFX `pdp_collection`、0KB 首屏 3D）与 Mobile CA 375px（0 横滚、16 非食品 SKU、0 食品泄漏、0 console/page error）全部 100% PASS。
+
 CONSTRAINTS:
 - 严格遵循 `AGENTS.md`、`docs/protocols/00_总协议_v3.0.md`、`contracts/GLOBAL_LAYER_CONTRACT.md`。
-- 不碰 Checkout；暂未打包 `v1-2-2.zip`（待用户确认后出包）。
+- 不碰 Checkout；暂未打包 `v1-2-2.zip`（已就绪，待用户指令一键出包）。
 
 BRANCH_OR_PATH:
-- 分支：`ag/global-resources-v01`（已拉齐 P0 + Batch 1/2/3 + Bundle/MTO L5@v02 + Wave 1A/1B/1C + Catalog/Bundle Workers）
-- Drive R2 上传包：`r2-upload-products-wave1ABC.zip`（`1oqTsPmESKOc30Lh8WS6q1kcJiOLGXtKd`）、`r2-upload-bundle-L5v02.zip`（`17jAn8QBfEBq8RTPLHRQwFgrBrISVkdHH`）、`r2-upload-mto-L5v02.zip`（`1k4vHs7gJpuib-CWXj90HPqCft-NzWjK7`）
-- Drive Worker 上传包：`space-vanta-catalog_cloudflare_upload.zip`（`1w2ecvP94Scj1kTojRvaZb12WYn1T_cX_`）、`space-vanta-bundle_cloudflare_upload.zip`（`1gkvlpIxjuRqsYow9xp-zzF1aQTjSSDTL`）
+- 分支：`ag/global-resources-v01`（已全量拉齐 P0 + Batch 1/2/3 + Privilege + Bundle/MTO L5@v02 + Wave 1A/1B/1C + 3-Worker v03）
+- Drive 零重叠 R2 三分包：
+  1. `r2-upload-product-px-final.zip`（`1oqTsPmESKOc30Lh8WS6q1kcJiOLGXtKd`，52 文件 / 48 GLB，纯 `product/`）
+  2. `r2-upload-bundle-tray-L5v02.zip`（`17jAn8QBfEBq8RTPLHRQwFgrBrISVkdHH`，39 文件 / 10 GLB，纯 `assets/bundle/`）
+  3. `r2-upload-mto-L5v02.zip`（`1k4vHs7gJpuib-CWXj90HPqCft-NzWjK7`，32 文件 / 23 GLB，纯 `assets/mto/` + `product/mto/`）
+- Drive Worker 部署包：`cloudflare_3workers_privilege_deploy_pack.zip`（`1TZ3RfVOGD3iKxj2gBZ_EDSfnvr35TlA0`，60.6 KB）
 
 NEXT:
-1. 待用户上传 `r2-upload-products-wave1ABC.zip` 至 R2 桶根 `sv-model/` 并部署两个 Worker 后，确认是否打包 `spacevanta-theme-v1-2-2.zip` 及合入 `main`。
+1. 等待用户确认是否立即打包 `spacevanta-theme-v1-2-2.zip` 上传 Drive 并合入 `main`。
 
-UPDATED: 2026-12-03 00:30
+UPDATED: 2026-12-03 03:56

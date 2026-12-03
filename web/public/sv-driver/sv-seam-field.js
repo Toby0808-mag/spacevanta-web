@@ -95,7 +95,7 @@
     var path = ((global.location && global.location.pathname) || '').toLowerCase();
     if (pt === 'cart' || /\/cart(?:\/|$)/.test(path)) return 'cart_checkout';
     if (pt === 'product' || pt === 'collection' || /\/(products|collections)(?:\/|$)/.test(path)) return 'pdp_collection';
-    if (/\/pages\/(trust|customer-care|contact|policy|shipping|return|privacy|terms|quality-lab-reports|legal-entity-disclosure|how-routines-work)/.test(path)) return 'pdp_collection';
+    if (/\/pages\/(trust|customer-care|contact|policy|shipping|return|privacy|terms|quality-lab-reports|legal-entity-disclosure|how-routines-work|privilege)/.test(path)) return 'pdp_collection';
     if (/\/(bundles?|mto)(?:\/|$)/.test(path)) return 'bundle_mto';
     return 'home_scene_season';
   }

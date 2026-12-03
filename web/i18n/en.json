@@ -917,5 +917,19 @@
   "sv_guide_article": {
     "breadcrumb_home": "Home",
     "breadcrumb_guides": "Practical Guides"
+  },
+  "sv_privilege_pass": {
+    "breadcrumb_home": "Space Vanta",
+    "breadcrumb_current": "Privilege",
+    "deck_heading": "Active Privilege Mechanism Deck",
+    "ledger_heading": "Verified Passbook Ledger",
+    "charter_heading": "Fair-Use Charter & Transparent Rules",
+    "guest_pill": "Only Preview · Locked",
+    "member_pill": "Member Active · HMAC OK",
+    "register_cta": "Register Free to Claim 3 Seats",
+    "open_bundle_cta": "Open Bundle with Bay 6 Ready",
+    "handle_syncing": "Preview Only · Handle Syncing",
+    "ca_gate_badge": "CA Phase-1 Gate: edible=0",
+    "fallback_badge": "Fallback: Static Charter"
   }
 }

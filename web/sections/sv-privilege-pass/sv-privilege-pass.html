@@ -1,0 +1,335 @@
+{{#var sv_pp_css = "sv-privilege-pass/sv-privilege-pass.css" | asset_url() /}}
+{{#stylesheet sv_pp_css unique_key=sv_pp_css preload=true rel="stylesheet" /}}
+
+<div
+  id="sv-privilege-pass-root"
+  class="sv-priv"
+  data-sv-module="sv-privilege-pass"
+  data-sv-l5="L5@v01"
+  data-sv-variant-policy="NO_VARIANT"
+  data-sv-auth="{{#if customer}}member{{#else /}}guest{{/if}}"
+  data-sv-tier="r2"
+  data-sv-cust-id="{{ customer.id }}"
+  data-sv-cust-email="{{ customer.email }}"
+  data-sv-endpoint-promotion="{{ settings.sv_endpoint_promotion }}"
+  data-sv-default-market="{{ settings.sv_default_market | default("hk") }}"
+  data-sv-ca-nonfood="{{ settings.sv_ca_phase1_nonfood_only | default("true") }}"
+  data-route-register="{{ section.settings.register_route | default("/user/signUp") }}"
+  data-route-login="{{ section.settings.login_route | default("/user/signIn") }}"
+  data-route-bundles="{{ section.settings.bundles_route | default("/pages/bundles") }}"
+  data-route-routines="{{ section.settings.routines_route | default("/pages/routines") }}"
+  data-route-mto="{{ section.settings.mto_route | default("/pages/mto") }}"
+  data-route-labs="{{ section.settings.lab_route | default("/pages/quality-lab-reports") }}"
+  data-route-legal="{{ section.settings.legal_route | default("/pages/policies-business-information-legal-documents") }}"
+>
+  <div class="sv-priv-announce" role="region" aria-label="DDP Shipping and Lab Verification Notice">
+    <div class="sv-priv-announce__inner">
+      <span class="sv-priv-badge sv-priv-badge--sage">CNAS / ISO 17025 Verified</span>
+      <span class="sv-priv-announce__text" data-sv-priv-announce>
+        Cross-Border DDP Duty-Paid Dispatch — Single-Parcel Dongguan Consolidation Active
+      </span>
+    </div>
+  </div>
+
+  <main class="sv-priv-page">
+    <nav class="sv-priv-breadcrumb" aria-label="Breadcrumb">
+      <a href="/" class="sv-priv-link" data-sv-priv-home-link>
+        <span translate="no" class="notranslate">Space Vanta</span>
+      </a>
+      <span aria-hidden="true">/</span>
+      <span data-sv-priv-crumb-market>/pages/privilege</span>
+      <span aria-hidden="true">/</span>
+      <strong><span translate="no" class="notranslate">Privilege</span></strong>
+    </nav>
+
+    <div class="sv-priv-banner sv-priv-banner--amber" data-sv-priv-ca-banner role="status" hidden>
+      <div class="sv-priv-banner__body" data-sv-priv-ca-text>
+        Canada (/en-ca/) Phase-1 Compliance Gate Active: Food &amp; beverage tasting items are filtered out at query layer (edible=0). Only Pool 4 &amp; Pool 5 non-food craft specimens are shown.
+      </div>
+      <span class="sv-priv-badge sv-priv-badge--amber">CA Phase-1 Gate: edible=0</span>
+    </div>
+
+    <div class="sv-priv-banner sv-priv-banner--danger" data-sv-priv-fallback-banner role="status" hidden>
+      <div class="sv-priv-banner__body" data-sv-priv-fallback-text>
+        Live wallet telemetry temporarily unavailable. Static <span translate="no" class="notranslate">Privilege</span> Charter is active and standard <span translate="no" class="notranslate">Bundle</span>, <span translate="no" class="notranslate">Scene</span>, and Cart flows continue normally.
+      </div>
+      <span class="sv-priv-badge sv-priv-badge--amber">Fallback: Static Charter</span>
+    </div>
+
+    <section class="sv-priv-vault" aria-labelledby="sv-priv-hero-title">
+      <div class="sv-priv-vault__left">
+        <div>
+          <div class="sv-priv-kicker">
+            <span>LAB-VERIFIED MEMBER VAULT</span>
+            <span aria-hidden="true">&middot;</span>
+            <span translate="no" class="notranslate">Space Vanta</span>
+            <span translate="no" class="notranslate">Privilege</span>
+          </div>
+          <h1 class="sv-priv-vault__title" id="sv-priv-hero-title" data-sv-priv-hero-title>
+            {{#if section.settings.heading}}
+              {{ section.settings.heading }}
+            {{#else /}}
+              Preview Your <span translate="no" class="notranslate">Privilege</span> Passbook — Unlock 3 Tasting Seats Free
+            {{/if}}
+          </h1>
+          <p class="sv-priv-vault__sub" data-sv-priv-hero-sub>
+            {{#if section.settings.subtitle}}
+              {{ section.settings.subtitle }}
+            {{#else /}}
+              Every specimen, lab report ID, and DDP freight threshold is 100% transparent before sign-up. Register free to claim 5+1 Bay 6 tasting seats, lower freight thresholds, and 3-stamp renewal.
+            {{/if}}
+          </p>
+        </div>
+
+        <div class="sv-priv-vault__actions">
+          <button
+            type="button"
+            class="sv-priv-btn sv-priv-btn--primary sv-z1-btn"
+            data-sv-priv-cta-primary
+          >
+            Register Free to Claim 3 Seats
+          </button>
+          <a
+            href="{{ section.settings.routines_route | default("/pages/routines") }}"
+            class="sv-priv-btn sv-priv-btn--secondary sv-z1-btn"
+            data-sv-priv-cta-secondary
+          >
+            Explore <span translate="no" class="notranslate">Scene</span> Routines
+          </a>
+        </div>
+      </div>
+
+      <div class="sv-priv-vault__spine" aria-hidden="true"></div>
+
+      <div class="sv-priv-vault__right">
+        <div>
+          <div class="sv-priv-status-bar">
+            <span class="sv-priv-pass-id sv-num" data-sv-priv-pass-id>PASSBOOK #PREVIEW-GUEST</span>
+            <span class="sv-priv-status-pill sv-priv-status-pill--lock" data-sv-priv-pass-pill>
+              Only Preview &middot; Locked
+            </span>
+          </div>
+
+          <div class="sv-priv-metrics">
+            <div class="sv-priv-metric">
+              <div class="sv-priv-metric__label">PM-01 SEATS</div>
+              <div class="sv-priv-metric__val sv-num" data-sv-priv-metric-seats>0 / 3</div>
+            </div>
+            <div class="sv-priv-metric">
+              <div class="sv-priv-metric__label">PM-02 FREIGHT</div>
+              <div class="sv-priv-metric__val sv-num" data-sv-priv-metric-freight>L1 + L2</div>
+            </div>
+            <div class="sv-priv-metric">
+              <div class="sv-priv-metric__label">PM-03 STAMPS</div>
+              <div class="sv-priv-metric__val sv-num" data-sv-priv-metric-stamps>0 / 3</div>
+            </div>
+          </div>
+        </div>
+
+        <p class="sv-priv-vault__footnote" data-sv-priv-footnote>
+          Draft intent is saved automatically before registration and restored to your <span translate="no" class="notranslate">Bundle</span> Bay 6 upon return.
+        </p>
+      </div>
+    </section>
+
+    <section class="sv-priv-deck-section" aria-labelledby="sv-priv-deck-heading">
+      <div class="sv-priv-section-head">
+        <h2 class="sv-priv-section-title" id="sv-priv-deck-heading">
+          Active <span translate="no" class="notranslate">Privilege</span> Mechanism Deck
+        </h2>
+        <span class="sv-priv-section-meta sv-num" data-sv-priv-deck-meta>
+          3 ACTIVE MECHANISMS &middot; CLS=0.000
+        </span>
+      </div>
+
+      <div class="sv-priv-bento-deck" data-sv-priv-deck data-count="3">
+        <article class="sv-priv-card sv-priv-card--featured" data-primitive="PM-01">
+          <div class="sv-priv-card__top">
+            <div>
+              <div class="sv-priv-card__code">PM-01 &middot; SLOT_SEAT_BOOST</div>
+              <h3 class="sv-priv-card__title">
+                5+1 Bay 6 Complimentary Tasting Seat &amp; Instant 10% <span translate="no" class="notranslate">Bundle</span> Tier
+              </h3>
+            </div>
+            <span class="sv-priv-badge sv-priv-badge--amber">Only Preview &middot; Register Free to Claim Seat</span>
+          </div>
+          <p class="sv-priv-card__desc">
+            Add 5 paid full-size items to your <span translate="no" class="notranslate">Bundle</span> to unlock 1 complimentary specimen in Bay 6 while unlocking the 6-item 10% Routine Saving tier. Removing paid items below 5 automatically strips Bay 6 and steps down to 8%.
+          </p>
+        </article>
+
+        <article class="sv-priv-card" data-primitive="PM-02">
+          <div class="sv-priv-card__top">
+            <div>
+              <div class="sv-priv-card__code">PM-02 &middot; DUAL_TIER_FREIGHT_ENGINE</div>
+              <h3 class="sv-priv-card__title">
+                Level 1 Lower Free-Shipping Threshold + Level 2 Express Priority
+              </h3>
+            </div>
+            <span class="sv-priv-badge sv-priv-badge--amber">Only Preview</span>
+          </div>
+          <p class="sv-priv-card__desc">
+            Read-only integration with shipping thresholds. Pre-discount thresholds are lowered by track; when an express lane is available, qualifying orders auto-enter Express priority sorting with extra surcharge covered by <span translate="no" class="notranslate">Space Vanta</span>.
+          </p>
+        </article>
+
+        <article class="sv-priv-card" data-primitive="PM-03">
+          <div class="sv-priv-card__top">
+            <div>
+              <div class="sv-priv-card__code">PM-03 &middot; STAMP_CURATED_RESERVE</div>
+              <h3 class="sv-priv-card__title">
+                3-Stamp Verified Renewal Flywheel &amp; Micro-Batch Reserve
+              </h3>
+            </div>
+            <span class="sv-priv-badge sv-priv-badge--amber">Only Preview</span>
+          </div>
+          <p class="sv-priv-card__desc">
+            Zero points math. Every paid qualifying order logs 1 verified stamp in D1. Reaching 3 stamps automatically renews your 3-seat Passbook and opens priority access to Dongguan warehouse micro-batch non-food curated stock.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="sv-priv-ledger-wrap" aria-label="Verified Ledger and Fair-Use Charter">
+      <div class="sv-priv-panel">
+        <h3 class="sv-priv-panel__title">Verified Passbook Ledger</h3>
+        <ul class="sv-priv-ledger-list" data-sv-priv-ledger>
+          <li class="sv-priv-ledger-item">
+            <span>
+              Sign in or register free to view your verified <span translate="no" class="notranslate">Privilege</span> seat redemptions and order stamps.
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sv-priv-panel">
+        <h3 class="sv-priv-panel__title">Fair-Use Charter &amp; Transparent Rules</h3>
+        <details class="sv-priv-faq" open>
+          <summary>
+            How does the 5+1 Tasting Seat work with <span translate="no" class="notranslate">Bundle</span> tiers?
+          </summary>
+          <p>
+            Unregistered visitors browse all tasting items in Only Preview mode. Registered members receive 3 seats: add 5 paid full-size items to unlock 1 complimentary tasting item in Bay 6 while unlocking the 6-item 10% tier. If paid items drop below 5 in cart, Bay 6 is automatically stripped and the tier returns to 8%. One seat is deducted atomically on orders/paid.
+          </p>
+        </details>
+
+        <details class="sv-priv-faq">
+          <summary>
+            How does PM-02 Freight <span translate="no" class="notranslate">Privilege</span> protect DDP delivery?
+          </summary>
+          <p>
+            Level 1 lowers the pre-discount free-shipping threshold separately for Sea and Air tracks (or Air-only markets). Level 2 automatically routes eligible orders into Express Air priority sorting when available, with the extra express surcharge covered by <span translate="no" class="notranslate">Space Vanta</span> (zero extra charge to member). Checkout is never modified.
+          </p>
+        </details>
+
+        <details class="sv-priv-faq">
+          <summary>How does PM-03 Renewal &amp; Micro-Batch Reserve work?</summary>
+          <p>
+            Every paid qualifying order records 1 verified stamp in D1 (rolled back automatically on full cancellation). Collecting 3 verified stamps automatically renews your 3-seat Passbook and opens priority reservation on small-batch non-food curated craft stock held in our Dongguan warehouse.
+          </p>
+        </details>
+
+        <details class="sv-priv-faq">
+          <summary>Where are items inspected and dispatched?</summary>
+          <p>
+            All curated finished goods are sourced from independent partner brands, verified against third-party lab reports (CNAS / ISO 17025 / PONY), over-stickered with compliant target-market labels, and consolidated into a single DDP parcel at our Dongguan warehouse.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <footer class="sv-priv-footer">
+      <p class="sv-priv-footer__legal" data-sv-priv-operator>
+        <span translate="no" class="notranslate">Space Vanta</span> is operated exclusively by Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (广东空间跨境电商物流有限公司, Dongguan, China). Payment collection is facilitated via CHINA SHIPPING GROUPS LIMITED (Hong Kong) solely for Stripe payment processing.
+      </p>
+      <div class="sv-priv-footer__links">
+        <a href="{{ section.settings.routines_route | default("/pages/routines") }}" class="sv-priv-link" data-sv-priv-nav="routines">
+          Explore <span translate="no" class="notranslate">Scene</span> Routines
+        </a>
+        <a href="{{ section.settings.bundles_route | default("/pages/bundles") }}" class="sv-priv-link" data-sv-priv-nav="bundles">
+          Open <span translate="no" class="notranslate">Bundle</span> Builder
+        </a>
+        <a href="{{ section.settings.mto_route | default("/pages/mto") }}" class="sv-priv-link" data-sv-priv-nav="mto">
+          Visit <span translate="no" class="notranslate">MTO</span> Studio
+        </a>
+        <a href="{{ section.settings.lab_route | default("/pages/quality-lab-reports") }}" class="sv-priv-link" data-sv-priv-nav="labs">
+          Quality Lab Reports
+        </a>
+        <a href="{{ section.settings.legal_route | default("/pages/policies-business-information-legal-documents") }}" class="sv-priv-link" data-sv-priv-nav="legal">
+          Legal &amp; Entity Disclosure
+        </a>
+      </div>
+    </footer>
+  </main>
+</div>
+
+{{#var sv_pp_js = "sv-privilege-pass/sv-privilege-pass.js" | asset_url() /}}
+<script src="{{ sv_pp_js }}" defer></script>
+
+{{#schema}}
+{
+  "name": "t:sections.sv_privilege_pass.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.sv_privilege_pass.heading_label",
+      "default": "Preview Your Privilege Passbook — Unlock 3 Tasting Seats Free"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "t:sections.sv_privilege_pass.subtitle_label",
+      "default": "Every specimen, lab report ID, and DDP freight threshold is 100% transparent before sign-up. Register free to claim 5+1 Bay 6 tasting seats, lower freight thresholds, and 3-stamp renewal."
+    },
+    {
+      "type": "text",
+      "id": "register_route",
+      "label": "t:sections.sv_privilege_pass.register_route_label",
+      "default": "/user/signUp"
+    },
+    {
+      "type": "text",
+      "id": "login_route",
+      "label": "t:sections.sv_privilege_pass.login_route_label",
+      "default": "/user/signIn"
+    },
+    {
+      "type": "text",
+      "id": "bundles_route",
+      "label": "t:sections.sv_privilege_pass.bundles_route_label",
+      "default": "/pages/bundles"
+    },
+    {
+      "type": "text",
+      "id": "routines_route",
+      "label": "t:sections.sv_privilege_pass.routines_route_label",
+      "default": "/pages/routines"
+    },
+    {
+      "type": "text",
+      "id": "mto_route",
+      "label": "t:sections.sv_privilege_pass.mto_route_label",
+      "default": "/pages/mto"
+    },
+    {
+      "type": "text",
+      "id": "lab_route",
+      "label": "t:sections.sv_privilege_pass.lab_route_label",
+      "default": "/pages/quality-lab-reports"
+    },
+    {
+      "type": "text",
+      "id": "legal_route",
+      "label": "t:sections.sv_privilege_pass.legal_route_label",
+      "default": "/pages/policies-business-information-legal-documents"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.sv_privilege_pass.name",
+      "category": "t:sections.sv_privilege_pass.category"
+    }
+  ]
+}
+{{/schema}}

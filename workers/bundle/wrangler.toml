@@ -7,7 +7,7 @@ main = "src/index.js"
 compatibility_date = "2025-11-01"
 
 [vars]
-WORKER_VERSION = "bundle-r003"
+WORKER_VERSION = "bundle-r004"
 SCHEMA_VERSION = "0003"
 DEFAULT_MARKET = "hk"
 PROMOTION_V2_LIVE = "false"
@@ -23,7 +23,7 @@ database_name = "sv_bundle_db"
 database_id = "00000000-0000-0000-0000-000000000002"
 migrations_dir = "migrations"
 
-# Internal Cloudflare Service Bindings (zero public hop for catalog & shipping)
+# Internal Cloudflare Service Bindings (zero public hop for catalog, shipping & promotion)
 [[services]]
 binding = "CATALOG"
 service = "space-vanta-catalog"
@@ -32,11 +32,10 @@ service = "space-vanta-catalog"
 binding = "SHIPPING"
 service = "space-vanta-shipping-intelligence"
 
+[[services]]
+binding = "PROMOTION"
+service = "space-vanta-promotion"
+
 # Daily 04:15 UTC discount rule drift reconciliation (staggered 15m after catalog 04:00 UTC full sync)
 [triggers]
 crons = ["15 4 * * *"]
-
-# Optional Promotion Service Binding (uncomment when Promotion v2 branch deploys and flip PROMOTION_V2_LIVE="true")
-# [[services]]
-# binding = "PROMOTION"
-# service = "space-vanta-promotion"

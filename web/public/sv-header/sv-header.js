@@ -438,7 +438,7 @@
         ROUTE_ABOUT: '/pages/about',
         ROUTE_LAB_REPORTS: '/pages/quality-lab-reports',
         ROUTE_LEGAL_DOCS: '/pages/legal-entity-disclosure',
-        ROUTE_PRIVILEGE: '/pages/MemberSystem',
+        ROUTE_PRIVILEGE: '/pages/privilege',
         ROUTE_CONTACT: '/pages/contact',
         ROUTE_ACCOUNT: '/account',
         ROUTE_SEARCH: '/search'

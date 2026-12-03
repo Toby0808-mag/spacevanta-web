@@ -21,6 +21,8 @@ export interface PrivilegeSeatStatus {
   maxPerBundle: 1;           // Strictly 1 tasting seat per bundle order
   minPaidCount?: number;
   boostDiscountPct?: number;
+  preselectedSku?: string | null;
+  expressPassesRemaining?: number;
   source?: 'promotion_v2_live' | 'bundle_sandbox_ledger' | 'guest_preview';
 }
 
@@ -226,6 +228,8 @@ export async function getPrivilegeSeatStatus(
           maxPerBundle: 1,
           minPaidCount: Number(data.minPaidCount ?? 5),
           boostDiscountPct: Number(data.boostDiscountPct ?? 10),
+          preselectedSku: data.preselectedSku ? String(data.preselectedSku).toUpperCase() : null,
+          expressPassesRemaining: Number(data.expressPassesRemaining ?? 0),
           source: 'promotion_v2_live'
         };
       }

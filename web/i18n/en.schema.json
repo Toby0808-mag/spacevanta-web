@@ -8307,6 +8307,19 @@
       "routines_route_label": "Scene Routines Route",
       "mto_route_label": "Custom Studio (MTO) Route",
       "legal_route_label": "Legal Entity Disclosure Route"
+    },
+    "sv_privilege_pass": {
+      "name": "SV Privilege Pass (L5@v01)",
+      "category": "Space Vanta",
+      "heading_label": "Vault Hero Heading (H1)",
+      "subtitle_label": "Vault Hero Subtitle",
+      "register_route_label": "Member Registration Route",
+      "login_route_label": "Member Login Route",
+      "bundles_route_label": "Bundle Builder Route",
+      "routines_route_label": "Scene Routines Route",
+      "mto_route_label": "MTO Studio Route",
+      "lab_route_label": "Quality Lab Reports Route",
+      "legal_route_label": "Legal & Entity Disclosure Route"
     }
   },
   "blocks": {
