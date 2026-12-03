@@ -3,7 +3,7 @@
   "effect_id": "svfx-prod-tumbler-v01",
   "model_id": "prod_scene_tumbler_v01",
   "sku": "P4-01",
-  "l5_version": "L5@v01",
+  "l5_version": "L5@v02",
   "tier": "r3",
   "zone": "Z3",
   "intensity": "I3",

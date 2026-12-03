@@ -22,6 +22,7 @@ M|assets/3d/products/sku_oil_coffee_tumbler/prod_scene_tumbler_v01.glb
 M|assets/3d/products/sku_oil_coffee_tumbler/prod_scene_tumbler_v01_lod1.glb
 M|assets/3d/products/sku_oil_coffee_tumbler/prod_scene_tumbler_v01_lod2.glb
 M|links/LINKS.md
+M|web/public/sv-driver/fx/REGISTRY.json
 M|web/public/sv-driver/fx/model/profiles/prod-scene-tumbler-v01.json
 M|web/public/sv-driver/fx/model/sv-fx-model.js
 

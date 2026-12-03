@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0.0",
+  "effect_id": "svfx-prod-tumbler-v01",
+  "model_id": "prod_scene_tumbler_v01",
+  "sku": "P4-01",
+  "l5_version": "L5@v01",
+  "tier": "r3",
+  "zone": "Z3",
+  "intensity": "I3",
+  "model_sha256": "688a99d1b429b0913480ed10c5d3d0580756b3c01d0894eade0df7802c04b051",
+  "lod_sha256": {
+    "lod0": "688a99d1b429b0913480ed10c5d3d0580756b3c01d0894eade0df7802c04b051",
+    "lod1": "093e33d6f71e5ddb8da042f0eb5c9044f5d17ef5f8371f7dc433115ad1ef2f0c",
+    "lod2": "67a0c6bd1d29012c713d772f61e24698028077d88222559cd514d3e3ea201a15"
+  },
+  "preset_ref": "presets/natural-daylight-grazing-4800k.json",
+  "cold_poster": "web/public/sv-model/posters/prod_scene_tumbler_v01_s0.webp",
+  "required_anchors": [
+    "HS_TUMBLER_01",
+    "HS_TUMBLER_02",
+    "HS_TUMBLER_03",
+    "HS_TUMBLER_04",
+    "HS_TUMBLER_05",
+    "HS_TUMBLER_06",
+    "SVFX_tumbler_rim_aura",
+    "SVFX_stage_pedestal"
+  ],
+  "mechanical_clips": ["clip_lid_peek"],
+  "hotspot_min": 6,
+  "edible": false,
+  "markets": {
+    "us": { "mode": "ACTIVE_CRAFT", "sku": "P4-01", "showCta": true, "draftBridgeKey": "sv_routine_draft_v1" },
+    "gb": { "mode": "ACTIVE_CRAFT", "sku": "P4-01", "showCta": true, "draftBridgeKey": "sv_routine_draft_v1" },
+    "hk": { "mode": "ACTIVE_CRAFT", "sku": "P4-01", "showCta": true, "draftBridgeKey": "sv_routine_draft_v1" },
+    "ca": { "mode": "ACTIVE_CRAFT", "sku": "P4-01", "showCta": true, "draftBridgeKey": "sv_routine_draft_v1", "phase1Eligible": true }
+  },
+  "z1_bridge": {
+    "storageKey": "sv_routine_draft_v1",
+    "skuId": "P4-01",
+    "syncDelayMs": 0,
+    "z1Intensity": "I0",
+    "minGapPxFromZ3": 16
+  },
+  "hotspots": [
+    {
+      "id": "HS_TUMBLER_01",
+      "label": "01",
+      "beat1": "Lead-Free & PFAS-Free Inner Rim (FDA-21CFR-P401)",
+      "beat2": "Food-contact 316L/ceramic-feel rim engineered for pure coffee & matcha aroma without metallic aftertaste.",
+      "beat3": "Lab Batch Verified: FDA-21CFR-P401 · Zero leachates · 4-market compliant (US/GB/CA/HK)."
+    },
+    {
+      "id": "HS_TUMBLER_02",
+      "label": "02",
+      "beat1": "1=A Impasto Oil-Painting Relief Coat (4800K Window Grazing)",
+      "beat2": "Tactile brushstroke relief highlighted by natural 4800K window grazing light. Zero fake printed scale lines on exterior.",
+      "beat3": "Note: B-Direction 3D optical inner water-level scale is deferred to post-Wave 1B V1 variant."
+    },
+    {
+      "id": "HS_TUMBLER_03",
+      "label": "03",
+      "clip": "clip_lid_peek",
+      "beat1": "360-Deg Silicone Leak-Proof Twist Lid (clip_lid_peek)",
+      "beat2": "Commuter bag safe sealing ring. Trigger Lid Peek to inspect the mechanical 18-deg opening track.",
+      "beat3": "Mechanical clip lives cleanly inside .glb; lighting & hover response are externalized in SFX-3."
+    },
+    {
+      "id": "HS_TUMBLER_04",
+      "label": "04",
+      "beat1": "72mm Tapered Narrow Footprint Base",
+      "beat2": "Slides effortlessly into standard car cupholders and pairs with our 30cm Narrow Bamboo Rack (P4-06).",
+      "beat3": "bbox.min.y === 0.0000m · Zero clipping across 360-deg orbit."
+    },
+    {
+      "id": "HS_TUMBLER_05",
+      "label": "05",
+      "beat1": "Double-Wall Vacuum Thermal Core",
+      "beat2": "Maintains 6h hot brew or 12h iced matcha rhythm without exterior condensation on desk notebooks.",
+      "beat3": "Non-edible vessel (edible: false) · Open in /en-ca/ Phase-1 16-item craft catalog."
+    },
+    {
+      "id": "HS_TUMBLER_06",
+      "label": "06",
+      "beat1": "Dongguan Warehouse QC Seal & Custom Routing",
+      "beat2": "Ready-to-ship P4-01 ships in 1 DDP parcel. Need 48h laser name engraving? Route to sister SKU P5-05.",
+      "beat3": "Click Z1 CTA to write P4-01 into localStorage['sv_routine_draft_v1'] at 0ms."
+    }
+  ]
+}
