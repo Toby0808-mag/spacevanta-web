@@ -1,0 +1,205 @@
+{
+  "gate": "p1_cold2d_e2e",
+  "date": "2026-12-03T15:17:34.661Z",
+  "static": {
+    "innerHTML": 0,
+    "strictHexCssViolations": 0,
+    "hardcodedPrices": 0,
+    "showcaseSlotCards": 6,
+    "showcaseSchemaProducts": 6,
+    "pass": true
+  },
+  "viewports": {
+    "desktop_1280x800": {
+      "webglCalls": 0,
+      "cls": 0,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "variant": "desktop",
+      "bay6Mode": "T3-A",
+      "llmCallsCount": 0,
+      "seedCount": 45,
+      "brandProtectedCount": 2,
+      "bays": [
+        {
+          "bay": 1,
+          "w": 180.1,
+          "h": 73.9,
+          "ge44": true,
+          "centerHitBay": "0",
+          "hitSelf": true
+        },
+        {
+          "bay": 2,
+          "w": 182.2,
+          "h": 83.2,
+          "ge44": true,
+          "centerHitBay": "1",
+          "hitSelf": true
+        },
+        {
+          "bay": 3,
+          "w": 210.2,
+          "h": 105.8,
+          "ge44": true,
+          "centerHitBay": "2",
+          "hitSelf": true
+        },
+        {
+          "bay": 4,
+          "w": 204,
+          "h": 92.9,
+          "ge44": true,
+          "centerHitBay": "3",
+          "hitSelf": true
+        },
+        {
+          "bay": 5,
+          "w": 210.1,
+          "h": 106.8,
+          "ge44": true,
+          "centerHitBay": "4",
+          "hitSelf": true
+        },
+        {
+          "bay": 6,
+          "w": 243.8,
+          "h": 139.7,
+          "ge44": true,
+          "centerHitBay": "5",
+          "hitSelf": true
+        }
+      ],
+      "glbRequests": 0,
+      "pageErrors": [],
+      "keyboardSeq": [
+        1,
+        4,
+        3,
+        5,
+        2
+      ],
+      "keyboardActivatedBay": 2,
+      "escaped": true,
+      "pass": true
+    },
+    "mobile_375x812": {
+      "webglCalls": 0,
+      "cls": 0,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "variant": "mobile",
+      "bay6Mode": "T3-A",
+      "llmCallsCount": 0,
+      "seedCount": 45,
+      "brandProtectedCount": 2,
+      "bays": [
+        {
+          "bay": 1,
+          "w": 80.8,
+          "h": 44,
+          "ge44": true,
+          "centerHitBay": "0",
+          "hitSelf": true
+        },
+        {
+          "bay": 2,
+          "w": 81.8,
+          "h": 44,
+          "ge44": true,
+          "centerHitBay": "1",
+          "hitSelf": true
+        },
+        {
+          "bay": 3,
+          "w": 94.3,
+          "h": 47.5,
+          "ge44": true,
+          "centerHitBay": "2",
+          "hitSelf": true
+        },
+        {
+          "bay": 4,
+          "w": 91.6,
+          "h": 44,
+          "ge44": true,
+          "centerHitBay": "3",
+          "hitSelf": true
+        },
+        {
+          "bay": 5,
+          "w": 94.3,
+          "h": 47.9,
+          "ge44": true,
+          "centerHitBay": "4",
+          "hitSelf": true
+        },
+        {
+          "bay": 6,
+          "w": 109.4,
+          "h": 62.7,
+          "ge44": true,
+          "centerHitBay": "5",
+          "hitSelf": true
+        }
+      ],
+      "glbRequests": 0,
+      "pageErrors": [],
+      "keyboardSeq": [
+        1,
+        4,
+        3,
+        5,
+        2
+      ],
+      "keyboardActivatedBay": 2,
+      "escaped": true,
+      "pass": true
+    }
+  },
+  "scenarios": {
+    "warmSeasonSwap": {
+      "season": "warm",
+      "bay3": {
+        "skuId": "P3-06",
+        "pool": "pool_3",
+        "isDynamic": false,
+        "swappedFromSku": "P3-03"
+      },
+      "bay6": {
+        "mode": "T3-A",
+        "filledCount": 5,
+        "fullTraySavingText": "",
+        "privilegeTastingText": ""
+      },
+      "pass": true
+    },
+    "enCaIsolation": {
+      "market": "ca",
+      "filledPools": [
+        "pool_4",
+        "pool_5",
+        "pool_4",
+        "pool_5",
+        "pool_4"
+      ],
+      "edibleCount": 0,
+      "pass": true
+    },
+    "dynamicBlindInsertAndBay6": {
+      "before": {
+        "bay1": "P1-01",
+        "bay6": "T3-A"
+      },
+      "afterDyn": {
+        "skuId": "DYN-99",
+        "pool": "pool_1",
+        "isDynamic": true,
+        "swappedFromSku": null
+      },
+      "afterBay6": "T3-B",
+      "pass": true
+    }
+  },
+  "verdict": "PASS"
+}

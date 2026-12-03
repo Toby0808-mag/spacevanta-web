@@ -1,0 +1,77 @@
+{
+  "tool": "gltf-validator",
+  "validatorVersion": "2.0.0-dev.3.10",
+  "results": [
+    {
+      "file": "Child_Tray_B.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "info": {
+        "version": "2.0",
+        "generator": "SpaceVanta-P1-ChildTrayB-Builder (bundle-B-cold2d-realcard-mapping-p1)",
+        "extensionsUsed": [
+          "KHR_materials_anisotropy",
+          "KHR_materials_emissive_strength"
+        ],
+        "extensionsRequired": [],
+        "totalTriangleCount": 9533,
+        "totalVertexCount": 10967,
+        "materialCount": 11,
+        "drawCallCount": 25,
+        "hasTextures": true,
+        "animationCount": 0
+      }
+    },
+    {
+      "file": "Child_Tray_B_lod1.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "info": {
+        "version": "2.0",
+        "generator": "SpaceVanta-P1-ChildTrayB-Builder (bundle-B-cold2d-realcard-mapping-p1)",
+        "extensionsUsed": [
+          "KHR_materials_anisotropy",
+          "KHR_materials_emissive_strength",
+          "KHR_materials_unlit"
+        ],
+        "extensionsRequired": [],
+        "totalTriangleCount": 1678,
+        "totalVertexCount": 2024,
+        "materialCount": 11,
+        "drawCallCount": 20,
+        "hasTextures": true,
+        "animationCount": 0
+      }
+    },
+    {
+      "file": "Child_Tray_B_lod2.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "info": {
+        "version": "2.0",
+        "generator": "SpaceVanta-P1-ChildTrayB-Builder (bundle-B-cold2d-realcard-mapping-p1)",
+        "extensionsUsed": [
+          "KHR_materials_emissive_strength",
+          "KHR_materials_unlit"
+        ],
+        "extensionsRequired": [],
+        "totalTriangleCount": 808,
+        "totalVertexCount": 1128,
+        "materialCount": 10,
+        "drawCallCount": 19,
+        "hasTextures": true,
+        "animationCount": 0
+      }
+    }
+  ],
+  "verdict": "PASS (0 Errors / 0 Warnings on every file)"
+}

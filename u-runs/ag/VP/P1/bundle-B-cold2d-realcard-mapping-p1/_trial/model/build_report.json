@@ -1,0 +1,50 @@
+[
+  {
+    "lod": 0,
+    "tag": "lod0",
+    "file": "Child_Tray_B.glb",
+    "bytes": 436964,
+    "sha256": "20a3ad113e9d833d1872565f35126d4ce53e7a5c2450f01f021ef5b6a5827e41",
+    "tris": {
+      "body": 2624,
+      "liners": 5541,
+      "lid": 1028,
+      "crest": 340,
+      "shadow": 0
+    },
+    "triangles": 9533,
+    "materials": 11
+  },
+  {
+    "lod": 1,
+    "tag": "lod1",
+    "file": "Child_Tray_B_lod1.glb",
+    "bytes": 110356,
+    "sha256": "8bbc601e173a96de0735d9a5c362abe68a86eaa6b19e5732597ffda8bb150735",
+    "tris": {
+      "body": 792,
+      "liners": 468,
+      "lid": 292,
+      "crest": 124,
+      "shadow": 2
+    },
+    "triangles": 1678,
+    "materials": 11
+  },
+  {
+    "lod": 2,
+    "tag": "lod2",
+    "file": "Child_Tray_B_lod2.glb",
+    "bytes": 49360,
+    "sha256": "034c3cf5ccff6778c33c3681a11470955d9701c2f86c088fa721030a54785c1c",
+    "tris": {
+      "body": 312,
+      "liners": 228,
+      "lid": 148,
+      "crest": 118,
+      "shadow": 2
+    },
+    "triangles": 808,
+    "materials": 10
+  }
+]

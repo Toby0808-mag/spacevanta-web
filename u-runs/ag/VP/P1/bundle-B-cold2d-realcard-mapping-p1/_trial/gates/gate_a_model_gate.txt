@@ -1,0 +1,13 @@
+# Gate A · original scripts/model_gate.py (unmodified, sha256 ef656dfde3f61023cc5cddaaa8d1baef7df45183d143532a54cf5e7cff22a8e2)
+# base=main (a81aa7e)  head=throwaway mirror commit 2978815
+# date=2026-12-03T14:54:10Z
+# mirrored files:
+#   M	assets/3d/ecosystem/ag/Child_Tray_B/lod0/Child_Tray_B.glb
+#   M	assets/3d/ecosystem/ag/Child_Tray_B/lod0/MODEL_MANIFEST.json
+#   M	assets/3d/ecosystem/ag/Child_Tray_B/lod1/Child_Tray_B_lod1.glb
+#   M	assets/3d/ecosystem/ag/Child_Tray_B/lod1/MODEL_MANIFEST.json
+#   M	assets/3d/ecosystem/ag/Child_Tray_B/lod2/Child_Tray_B_lod2.glb
+#   M	assets/3d/ecosystem/ag/Child_Tray_B/lod2/MODEL_MANIFEST.json
+$ python3 scripts/model_gate.py check main HEAD
+OK: model-gate passed
+EXIT=0

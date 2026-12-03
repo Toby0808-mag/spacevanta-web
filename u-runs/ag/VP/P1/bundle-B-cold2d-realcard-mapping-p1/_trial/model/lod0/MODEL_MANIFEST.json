@@ -1,0 +1,48 @@
+{
+  "_说明": "序列 B L3r2-B · P1 唯一实体源模型 Child_Tray_B LOD0（_trial 候选，未入 assets/3d；L4 PASS 前不得替换主干）",
+  "protocol": "docs/protocols/12_模型资产与全局驱动层协议_v1.0.md §1",
+  "models_base": "https://assets.spacevanta.com/",
+  "series": "B",
+  "l5": "L5@v02+ (L3r2-B P1 trial)",
+  "request": "requests/VP/P1/bundle-B-cold2d-realcard-mapping-p1.request.md",
+  "models": [
+    {
+      "file": "Child_Tray_B.glb",
+      "id": "Child_Tray_B",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/assets/bundle/B/lod0/Child_Tray_B.glb",
+      "sha256": "20a3ad113e9d833d1872565f35126d4ce53e7a5c2450f01f021ef5b6a5827e41",
+      "bytes": 436964,
+      "l5_budget_bytes": 2621440,
+      "triangles": 9533,
+      "triangle_budget": {
+        "min": 8000,
+        "max": 15000
+      },
+      "materials": 11,
+      "materials_max": 12,
+      "bakedDummyMeshes": 0,
+      "bayClearanceMm": [
+        80,
+        86,
+        28.5
+      ],
+      "safetyMarginMm": 2,
+      "sfxAnchors": [
+        "SVFX_seam_seal",
+        "HS_SV_CREST",
+        "HS_BAY_GRID"
+      ],
+      "nonVisualNodes": [
+        "SVFX_ms_dock"
+      ],
+      "animations": 0,
+      "contactShadow": "runtime_shadow_map_T2-A",
+      "description": "Desktop home float + /pages/bundles shared single source (45deg chamfer, 5-stage anisotropic brushed gunmetal 0.38->0.24, plinth-less origami SV Crest with S-V fracture seam, warm paper liners 01-06 deboss)",
+      "generator": "u-runs/ag/VP/P1/bundle-B-cold2d-realcard-mapping-p1/_trial/build/build_child_tray_b.mjs (deterministic)",
+      "in_repo": false,
+      "status": "TRIAL_CANDIDATE"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-sv-dna="v1.2.1" data-catalog-adapter-seed="/web/public/sv-driver/catalog-adapter/catalog-bundle-seed.v1.json">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SpaceVanta · Bundle B · S0 Cold 2D Real-Card Mapping (P1 Trial)</title>
+  <link rel="stylesheet" href="/web/public/sv-dna/dna.css" />
+  <link rel="stylesheet" href="./sv-bundle-cold2d-map.css" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--svd-paper); color: var(--svd-ink); font-family: system-ui, -apple-system, sans-serif; }
+    .sv-demo { max-width: 960px; margin: 0 auto; padding: var(--svd-s4); display: grid; gap: var(--svd-s3); }
+    .sv-demo__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--svd-s2); border-bottom: 1px solid var(--svd-line); padding-bottom: var(--svd-s2); }
+    .sv-demo__eyebrow { margin: 0; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--svd-ink-soft); }
+    .sv-demo__meta { margin: 0; font-size: 13px; color: var(--svd-ink-soft); }
+    .sv-demo__mount { width: 100%; max-width: 800px; aspect-ratio: 4 / 3; margin: 0 auto; }
+    .sv-demo__strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--svd-s2); min-height: 56px; }
+    .sv-demo__chip { padding: var(--svd-s2); border: 1px solid var(--svd-line); border-radius: var(--svd-r-sm); background: var(--svd-paper-2); font-size: 12px; min-width: 0; }
+    .sv-demo__chip strong { display: block; font-size: 11px; color: var(--svd-ink-soft); }
+    .sv-demo__chip span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    @media (max-width: 767px) {
+      .sv-demo { padding: var(--svd-s2); }
+      .sv-demo__strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <main class="sv-demo" data-sv-p1-demo>
+    <header class="sv-demo__head">
+      <p class="sv-demo__eyebrow"><span translate="no" class="notranslate">SpaceVanta</span> · <span translate="no" class="notranslate">Bundle</span> Series B · S0 Cold 2D</p>
+      <p class="sv-demo__meta" data-sv-demo-meta>0 WebGL · 0 GLB · 4000K Base</p>
+    </header>
+    <div class="sv-demo__mount" data-sv-cold2d-host></div>
+    <div class="sv-demo__strip" data-sv-demo-strip aria-label="Bay contents"></div>
+  </main>
+  <script src="/web/public/sv-driver/catalog-adapter/CatalogFeedAdapter.js"></script>
+  <script src="./sv-bundle-cold2d-map.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var qs = new URLSearchParams(location.search);
+      var host = document.querySelector('[data-sv-cold2d-host]');
+      var strip = document.querySelector('[data-sv-demo-strip]');
+      var meta = document.querySelector('[data-sv-demo-meta]');
+      function renderStrip(h) {
+        var st = h.state;
+        meta.textContent = 'market=' + st.market + ' · season=' + st.season + ' · scope=' + st.permissionScope + ' · bay6=' + st.bay6.mode;
+        while (strip.firstChild) strip.removeChild(strip.firstChild);
+        st.slots.forEach(function (s, i) {
+          var box = document.createElement('div'); box.className = 'sv-demo__chip';
+          var b = document.createElement('strong'); b.textContent = 'BAY 0' + (i + 1);
+          var t = document.createElement('span'); t.textContent = s ? s.skuId : (i === 5 ? st.bay6.mode : 'OPEN');
+          box.appendChild(b); box.appendChild(t); strip.appendChild(box);
+        });
+      }
+      var opts = {
+        projection: { desktop: './bay-projection.desktop.json', mobile: './bay-projection.mobile.json' },
+        base: { desktop: './SV_COLD_B_4000K_empty_tray_6bay_desktop.webp', mobile: './SV_COLD_B_4000K_empty_tray_6bay_mobile.webp' },
+        permissionScope: qs.get('scope') || 'cross_pool_plus_scene',
+        market: qs.get('market') || undefined,
+        season: qs.get('season') || undefined,
+        priority: true,
+      };
+      if (qs.get('slots')) opts.slots = qs.get('slots').split(',').map(function (x) { return x || null; });
+      window.SVBundleCold2D.mount(host, opts).then(function (h) {
+        window.__p1Handle = h;
+        renderStrip(h);
+        host.addEventListener('sv:cold2d:bay-activate', function (e) { window.__lastActivate = e.detail; renderStrip(h); });
+        host.addEventListener('sv:cold2d:bay6-mode', function () { renderStrip(h); });
+        if (window.SpaceVanta && window.SpaceVanta.catalog && window.SpaceVanta.catalog.subscribe) {
+          window.SpaceVanta.catalog.subscribe(function () { renderStrip(h); });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

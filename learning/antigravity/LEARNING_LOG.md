@@ -38,6 +38,7 @@ REVIEW|2026-12-02 09:41|ag/bundle-B-L5v02|auto-mproto,bundle,catalog,glb,l5v02,s
 REVIEW|2026-12-02 12:35|ag/mto-A-L5v02|catalog-adapter,l5v02,model-ecosystem,mto,sfx3|0
 REVIEW|2026-12-03 14:33|ag/bundle-B-p1v1p2-requests|bundle,p1,p2,requests,v1|0
 REVIEW|2026-12-03 14:40|ag/mto-A-p1p2-requests|hash-ledger,mto,p1,p2,requests|0
+REVIEW|2026-12-03 15:20|ag-u/bundle-B-cold2d-realcard-mapping-p1|bundle-b,cold2d,glb,p1,r3f,threejs|0
 <!-- /REVIEWS -->
 
 ## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
@@ -71,6 +72,7 @@ TRY|T0026|2026-12-02 10:31|ag/bundle-B-L5v02|PASS|auto-mproto,bundle,catalog,glb
 TRY|T0027|2026-12-02 12:49|ag/mto-A-L5v02|PASS|catalog-adapter,fusion,l3r2-a,l5v02,model-ecosystem,mto,sfx3|MTO L3r2-A (L5@v02.1) final delivery rebase & shared-layer fusion with Bundle L3r2-B|Lossless 4-part rebase onto main (PR #61/#63/#65/#66): unified CatalogFeedAdapter v1.1.0, single master SFX-3 sv-fx-model.js v1.1.0, recompiled sv-glb-stage.bundle.js, r2/r1 manifest calibration, 100% coexistence + 20/20 dual-engine GLB pass.|-
 TRY|T0029|2026-12-03 14:33|ag/bundle-B-p1v1p2-requests|PASS|bundle,hash-ledger,p1,p2,requests,v1|Land Bundle B P1/V1 (byte-identical to PR #95) + new P2 .request.md into main ahead of design/ reviews and gov/ approvals|Verified zip SHA256SUMS 8/8; P1/V1 reviews cite BODY hash, P2 review/approval cite FILE hash; recorded dual-hash ledger; requests verbatim|-
 TRY|T0029|2026-12-03 14:40|ag/mto-A-p1p2-requests|PASS|hash-ledger,mto,p1,p2,requests|Land MTO A P1/P2 .request.md (backfilled 64-hex BODY SHA256) into main ahead of design/ reviews and gov/ approvals|Verified zip SHA256SUMS 9/9 OK; backfilled exact 64-hex BODY SHA256 matching review/approval REQUEST_SHA256; recorded dual-hash ledger; PR #95 V1 left untouched for SUPERSEDED_BY_P2|-
+TRY|T0030|2026-12-03 15:20|ag-u/bundle-B-cold2d-realcard-mapping-p1|PASS|bundle-b,cold2d,glb,p1,r3f,threejs|P1 唯一源模型扩容(LOD0/1/2)与S0 Cold 2D真实卡片映射沙箱实测|LOD0 9533tris/437KB/11mat, LOD1 1678/110KB, LOD2 808/49KB全过原版GateA+Khronos0E0W+GLTFLoader(56.5ms)+R3F useGLTF; 无损WebP(106KB/32KB)达DeltaE2000 0.05/p95 0.48, W/C 7.98, 0WebGL/0GLB/CLS=0, 44px热区与home-core-showcase 6槽补丁全绿|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）
@@ -90,4 +92,5 @@ SUCC|T0025|2026-12-02 11:27|d-01,sv-dna-global-kit,sv-tagcard|Merge Track 1 to m
 SUCC|T0026|2026-12-02 10:31|auto-mproto,bundle,catalog,glb,l5v02,sfx3|L3r2-B (L5@v02) 三端终态封板合入 main，作为 ag/mto-A-L5v02 共享驱动层变基并流基准
 SUCC|T0028|2026-12-03 14:33|bundle,hash-ledger,p1,p2,requests,v1|design/ reviews -> gov/ approvals -> ag-u/ P1 sandbox
 SUCC|T0029|2026-12-03 14:40|hash-ledger,mto,p1,p2,requests|design/ reviews -> gov/ approvals -> ag-u/ P1->P2 serial sandbox
+SUCC|T0030|2026-12-03 15:20|bundle-b,cold2d,glb,p1,r3f,threejs|基于P1底座叠分支推进V1空间升维悬浮态与Float-A/B对比
 <!-- /SUCCESS -->

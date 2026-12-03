@@ -1,0 +1,18 @@
+{
+  "desktop": {
+    "webp": "SV_COLD_B_4000K_empty_tray_6bay_desktop.webp",
+    "bytes": 105844,
+    "px": [
+      1600,
+      1200
+    ]
+  },
+  "mobile": {
+    "webp": "SV_COLD_B_4000K_empty_tray_6bay_mobile.webp",
+    "bytes": 31910,
+    "px": [
+      800,
+      600
+    ]
+  }
+}

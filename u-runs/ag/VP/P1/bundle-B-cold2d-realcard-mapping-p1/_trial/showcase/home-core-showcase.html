@@ -1,0 +1,368 @@
+{{#var hcs_css_src = "sv-home-core-showcase/sv-home-core-showcase.css" | asset_url() /}}
+{{#stylesheet hcs_css_src unique_key=hcs_css_src preload=true rel="stylesheet" /}}
+{{#var hcs_cold2d_css = "sv-bundle-cold2d/sv-bundle-cold2d-map.css" | asset_url() /}}
+{{#stylesheet hcs_cold2d_css unique_key=hcs_cold2d_css preload=true rel="stylesheet" /}}
+{{#var hcs_bundle_t1a_cold = "bundle-child-cold/SV_COLD_B_4000K_empty_tray_6bay_desktop.webp" | asset_url() /}}
+{{#var hcs_bundle_cold_mobile = "bundle-child-cold/SV_COLD_B_4000K_empty_tray_6bay_mobile.webp" | asset_url() /}}
+{{#var hcs_bundle_proj_desktop = "sv-bundle-cold2d/bay-projection.desktop.json" | asset_url() /}}
+{{#var hcs_bundle_proj_mobile = "sv-bundle-cold2d/bay-projection.mobile.json" | asset_url() /}}
+
+{{#var b1_p = section.settings.bundle_product_1 /}}
+{{#var b1_v = b1_p.selected_or_first_available_variant /}}
+{{#var b1_title = section.settings.bundle_label_1 | default(b1_p.title) | default("Core Bay Module 01") /}}
+{{#var b1_sku = b1_v.sku | default(b1_p.handle) | default("SV_BDL_01") /}}
+{{#var b1_price = "" /}}
+{{#if b1_v.price}}{{#set b1_price = b1_v.price | money() /}}{{#else if b1_p.price /}}{{#set b1_price = b1_p.price | money() /}}{{/if}}
+
+{{#var b2_p = section.settings.bundle_product_2 /}}
+{{#var b2_v = b2_p.selected_or_first_available_variant /}}
+{{#var b2_title = section.settings.bundle_label_2 | default(b2_p.title) | default("Core Bay Module 02") /}}
+{{#var b2_sku = b2_v.sku | default(b2_p.handle) | default("SV_BDL_02") /}}
+{{#var b2_price = "" /}}
+{{#if b2_v.price}}{{#set b2_price = b2_v.price | money() /}}{{#else if b2_p.price /}}{{#set b2_price = b2_p.price | money() /}}{{/if}}
+
+{{#var b3_p = section.settings.bundle_product_3 /}}
+{{#var b3_v = b3_p.selected_or_first_available_variant /}}
+{{#var b3_title = section.settings.bundle_label_3 | default(b3_p.title) | default("Core Bay Module 03") /}}
+{{#var b3_sku = b3_v.sku | default(b3_p.handle) | default("SV_BDL_03") /}}
+{{#var b3_price = "" /}}
+{{#if b3_v.price}}{{#set b3_price = b3_v.price | money() /}}{{#else if b3_p.price /}}{{#set b3_price = b3_p.price | money() /}}{{/if}}
+
+{{#var b4_p = section.settings.bundle_product_4 /}}
+{{#var b4_v = b4_p.selected_or_first_available_variant /}}
+{{#var b4_title = section.settings.bundle_label_4 | default(b4_p.title) | default("Core Bay Module 04") /}}
+{{#var b4_sku = b4_v.sku | default(b4_p.handle) | default("SV_BDL_04") /}}
+{{#var b4_price = "" /}}
+{{#if b4_v.price}}{{#set b4_price = b4_v.price | money() /}}{{#else if b4_p.price /}}{{#set b4_price = b4_p.price | money() /}}{{/if}}
+
+{{#var b5_p = section.settings.bundle_product_5 /}}
+{{#var b5_v = b5_p.selected_or_first_available_variant /}}
+{{#var b5_title = section.settings.bundle_label_5 | default(b5_p.title) | default("Core Bay Module 05") /}}
+{{#var b5_sku = b5_v.sku | default(b5_p.handle) | default("SV_BDL_05") /}}
+{{#var b5_price = "" /}}
+{{#if b5_v.price}}{{#set b5_price = b5_v.price | money() /}}{{#else if b5_p.price /}}{{#set b5_price = b5_p.price | money() /}}{{/if}}
+
+{{#var b6_p = section.settings.bundle_product_6 /}}
+{{#var b6_v = b6_p.selected_or_first_available_variant /}}
+{{#var b6_title = section.settings.bundle_label_6 | default(b6_p.title) | default("Complimentary Tasting / Bay 06") /}}
+{{#var b6_sku = b6_v.sku | default(b6_p.handle) | default("SV_BDL_06") /}}
+{{#var b6_price = "" /}}
+{{#if b6_v.price}}{{#set b6_price = b6_v.price | money() /}}{{#else if b6_p.price /}}{{#set b6_price = b6_p.price | money() /}}{{/if}}
+
+<section
+  id="home-core-showcase"
+  class="sv-hcs color-{{ section.settings.color_scheme.id | default("scheme-1") }}"
+  data-sv-module="home-core-showcase"
+  data-sv-state="scene_dominant_idle"
+  data-sv-l5="B-L5@v02+"
+  data-sv-permission-scope="single_pool"
+  data-sv-bundle-t1a-url="{{ hcs_bundle_t1a_cold }}"
+  data-sv-bundle-cold-mobile-url="{{ hcs_bundle_cold_mobile }}"
+  data-sv-bundle-proj-desktop="{{ hcs_bundle_proj_desktop }}"
+  data-sv-bundle-proj-mobile="{{ hcs_bundle_proj_mobile }}"
+  data-sv-route-scene="{{ section.settings.route_scene_hub }}"
+  data-sv-route-bundle="{{ section.settings.route_bundle_master }}"
+  data-sv-route-mto="{{ section.settings.route_mto_mother }}"
+  data-sv-route-shipping="{{ section.settings.route_shipping_policy }}"
+  data-sv-season-allow="{{ section.settings.allow_season_override }}"
+  data-sv-scene-1-title="{{ section.settings.scene_1_title | default("Morning Desk — Quiet Precision") }}"
+  data-sv-scene-1-copy="{{ section.settings.scene_1_copy | default("Structured essentials arranged for zero-clutter morning starts.") }}"
+  data-sv-scene-2-title="{{ section.settings.scene_2_title | default("Afternoon Transit — Modular Carry") }}"
+  data-sv-scene-2-copy="{{ section.settings.scene_2_copy | default("Balanced weight and protected compartments for daily movement.") }}"
+  data-sv-scene-3-title="{{ section.settings.scene_3_title | default("Evening Reset — Docked & Ready") }}"
+  data-sv-scene-3-copy="{{ section.settings.scene_3_copy | default("Return every piece to a single warm-paper tray before tomorrow.") }}"
+>
+  <div class="sv-hcs__inner">
+    <div class="sv-hcs-fusion" data-sv-fusion data-active-pool="scene" data-sv-seam="primary">
+      <div class="sv-hcs-scene-pane" data-sv-scene-pane>
+        <div class="sv-hcs-scene-pane__copy">
+          <p class="sv-hcs-eyebrow"><span translate="no" class="notranslate">SpaceVanta</span> · <span translate="no" class="notranslate">Scene</span> Theater</p>
+          <h2 class="sv-hcs-heading" data-sv-scene-title>{{ section.settings.scene_1_title | default("Morning Desk — Quiet Precision") }}</h2>
+          <p class="sv-hcs-copy" data-sv-scene-copy>{{ section.settings.scene_1_copy | default("Structured essentials arranged for zero-clutter morning starts.") }}</p>
+
+          <div class="sv-hcs-moments" role="group" aria-label="Scene moments">
+            <button type="button" class="sv-hcs-pill" data-action="scene-moment" data-moment="1" aria-pressed="true">
+              <span>{{ section.settings.scene_1_label | default("Morning") }}</span>
+            </button>
+            <button type="button" class="sv-hcs-pill" data-action="scene-moment" data-moment="2" aria-pressed="false">
+              <span>{{ section.settings.scene_2_label | default("Afternoon") }}</span>
+            </button>
+            <button type="button" class="sv-hcs-pill" data-action="scene-moment" data-moment="3" aria-pressed="false">
+              <span>{{ section.settings.scene_3_label | default("Evening") }}</span>
+            </button>
+          </div>
+
+          <a
+            class="sv-hcs-cta-solid"
+            href="{{ section.settings.route_scene_hub | default("#home-core-showcase") }}"
+            data-action="scene-hub-exit"
+          >
+            <span>{{ section.settings.scene_cta_label | default("Explore Scenes →") }}</span>
+          </a>
+        </div>
+
+        <div class="sv-hcs-scene-pane__visual" data-sv-yield-hotspot="true">
+          {{#if section.settings.scene_1_image}}
+            <img
+              src="{{ section.settings.scene_1_image | image_url() }}"
+              alt="{{ section.settings.scene_1_title | default("SpaceVanta curated scene") }}"
+              loading="lazy"
+            />
+          {{#else/}}
+            <svg class="sv-hcs-svg" viewBox="0 0 640 480" role="img" aria-label="SpaceVanta scene architectural still">
+              <rect width="640" height="480" fill="var(--svd-paper-2)" />
+              <rect y="330" width="640" height="150" fill="var(--svd-line)" />
+              <rect x="140" y="180" width="360" height="150" rx="12" fill="var(--svd-deep-metal)" stroke="var(--svd-gunmetal)" stroke-width="2" />
+              <line x1="168" y1="194" x2="472" y2="194" stroke="var(--svd-seam)" stroke-width="2" />
+              <rect x="200" y="110" width="96" height="110" rx="8" fill="var(--svd-paper)" stroke="var(--svd-gunmetal)" stroke-width="1.5" />
+              <rect x="344" y="128" width="96" height="92" rx="8" fill="var(--svd-silver)" stroke="var(--svd-gunmetal)" stroke-width="1.5" />
+            </svg>
+          {{/if}}
+        </div>
+      </div>
+
+      <div
+        class="sv-hcs-bundle-peek"
+        data-sv-cold-track="T1-A-REALCARD"
+        data-sv-permission-scope="single_pool"
+        data-sv-seam-beta="0.32"
+      >
+        <span class="sv-hcs-bundle-peek__tag">CURATED <span translate="no" class="notranslate">Bundle</span> · 6-BAY</span>
+        <div
+          class="sv-hcs-bundle-peek__cold2d"
+          data-sv-cold2d-host
+          data-sv-cold2d-slots="{{ b1_sku }},{{ b2_sku }},{{ b3_sku }},{{ b4_sku }},{{ b5_sku }},{{ b6_sku }}"
+          data-sv-permission-scope="single_pool"
+        >
+          <img
+            class="sv-hcs-bundle-peek__map"
+            src="{{ hcs_bundle_t1a_cold }}"
+            width="1600"
+            height="1200"
+            alt="SpaceVanta Series B 4000K empty 6-bay tray base"
+            decoding="async"
+          />
+        </div>
+        <button
+          type="button"
+          class="sv-hcs-bundle-peek__cta"
+          data-action="bundle-promote"
+          aria-expanded="false"
+          aria-label="Elevate 6-Bay Curated Bundle Tray to 3D"
+        >
+          <span>Inspect 3D Tray →</span>
+        </button>
+      </div>
+
+      <div class="sv-hcs-bundle-active" data-sv-bundle-active hidden>
+        <div class="sv-hcs-bundle-active__head">
+          <div>
+            <p class="sv-hcs-eyebrow">ASSIGNED <span translate="no" class="notranslate">Bundle</span> POOL · 6-BAY TRAY</p>
+            <p class="sv-hcs-slot-line" data-sv-slot="hcs-bundle-pool" hidden></p>
+          </div>
+        </div>
+
+        <div class="sv-hcs-stage-host" data-sv-stage-host="bundle" data-sv-yield-hotspot="true"></div>
+
+        <div class="sv-hcs-tray-cards" data-sv-tray-cards>
+          <button type="button" class="sv-hcs-tray-card" data-action="bundle-card" data-slot-index="0" data-sku="{{ b1_sku }}" aria-pressed="true">
+            <span class="sv-hcs-tray-card__slot">BAY 01</span>
+            <span class="sv-hcs-tray-card__name">{{ b1_title }}</span>
+            {{#if b1_price}}<span class="sv-hcs-tray-card__price">{{ b1_price }}</span>{{/if}}
+          </button>
+          <button type="button" class="sv-hcs-tray-card" data-action="bundle-card" data-slot-index="1" data-sku="{{ b2_sku }}" aria-pressed="false">
+            <span class="sv-hcs-tray-card__slot">BAY 02</span>
+            <span class="sv-hcs-tray-card__name">{{ b2_title }}</span>
+            {{#if b2_price}}<span class="sv-hcs-tray-card__price">{{ b2_price }}</span>{{/if}}
+          </button>
+          <button type="button" class="sv-hcs-tray-card" data-action="bundle-card" data-slot-index="2" data-sku="{{ b3_sku }}" aria-pressed="false">
+            <span class="sv-hcs-tray-card__slot">BAY 03</span>
+            <span class="sv-hcs-tray-card__name">{{ b3_title }}</span>
+            {{#if b3_price}}<span class="sv-hcs-tray-card__price">{{ b3_price }}</span>{{/if}}
+          </button>
+          <button type="button" class="sv-hcs-tray-card" data-action="bundle-card" data-slot-index="3" data-sku="{{ b4_sku }}" aria-pressed="false">
+            <span class="sv-hcs-tray-card__slot">BAY 04</span>
+            <span class="sv-hcs-tray-card__name">{{ b4_title }}</span>
+            {{#if b4_price}}<span class="sv-hcs-tray-card__price">{{ b4_price }}</span>{{/if}}
+          </button>
+          <button type="button" class="sv-hcs-tray-card" data-action="bundle-card" data-slot-index="4" data-sku="{{ b5_sku }}" aria-pressed="false">
+            <span class="sv-hcs-tray-card__slot">BAY 05</span>
+            <span class="sv-hcs-tray-card__name">{{ b5_title }}</span>
+            {{#if b5_price}}<span class="sv-hcs-tray-card__price">{{ b5_price }}</span>{{/if}}
+          </button>
+          <button type="button" class="sv-hcs-tray-card" data-action="bundle-card" data-slot-index="5" data-sku="{{ b6_sku }}" data-sv-bonus-eligible="true" aria-pressed="false">
+            <span class="sv-hcs-tray-card__slot">BAY 06</span>
+            <span class="sv-hcs-tray-card__name">{{ b6_title }}</span>
+            {{#if b6_price}}<span class="sv-hcs-tray-card__price">{{ b6_price }}</span>{{/if}}
+          </button>
+        </div>
+
+        <div class="sv-hcs-bundle-bar">
+          <div>
+            <p class="sv-hcs-slot-line" data-sv-slot="hcs-bundle-tiers" hidden></p>
+            <p class="sv-hcs-slot-line" data-sv-slot="hcs-bundle-parcel" hidden></p>
+          </div>
+          <div class="sv-hcs-bar-actions">
+            <button type="button" class="sv-hcs-cta-ghost" data-action="bundle-collapse"><span>Collapse Tray</span></button>
+            <a class="sv-hcs-cta-solid" href="{{ section.settings.route_bundle_master | default("#home-core-showcase") }}" data-action="bundle-exit">
+              <span>{{ section.settings.bundle_cta_label | default("Open Bundle Configurator →") }}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sv-hcs-breath-spacer" data-sv-seam="secondary" aria-hidden="true"></div>
+
+    <div class="sv-hcs-mto" data-sv-mto>
+      <div class="sv-hcs-mto-dormant" data-sv-mto-dormant>
+        <div class="sv-hcs-mto-dormant__copy">
+          <p class="sv-hcs-eyebrow">MADE TO ORDER · M1 STUDIO</p>
+          <h2 class="sv-hcs-mto-dormant__title">{{ section.settings.mto_title | default("Bespoke dimensions, built after approval") }}</h2>
+          <p class="sv-hcs-mto-dormant__sub">{{ section.settings.mto_trust_1 | default("Zero charge until design approval.") }}</p>
+          <p class="sv-hcs-mto-dormant__sub">{{ section.settings.mto_trust_2 | default("Tracked craft scheduling per batch.") }}</p>
+          <p class="sv-hcs-slot-line" data-sv-slot="hcs-mto-custom-sla" hidden></p>
+        </div>
+
+        <button type="button" class="sv-hcs-mto-01map" data-action="mto-expand" aria-expanded="false">
+          <svg class="sv-hcs-mto-01map__svg" viewBox="0 0 132 92" aria-hidden="true">
+            <rect x="44" y="24" width="44" height="44" rx="6" fill="var(--svd-deep-metal)" stroke="var(--svd-seam)" stroke-width="1.5" />
+            <rect x="12" y="14" width="20" height="20" rx="4" fill="none" stroke="var(--svd-ink-soft)" stroke-dasharray="3 2" />
+            <rect x="100" y="14" width="20" height="20" rx="4" fill="none" stroke="var(--svd-ink-soft)" stroke-dasharray="3 2" />
+            <rect x="12" y="58" width="20" height="20" rx="4" fill="none" stroke="var(--svd-ink-soft)" stroke-dasharray="3 2" />
+            <rect x="100" y="58" width="20" height="20" rx="4" fill="none" stroke="var(--svd-ink-soft)" stroke-dasharray="3 2" />
+          </svg>
+          <span class="sv-hcs-mto-01map__label">Open MTO Preview →</span>
+        </button>
+      </div>
+
+      <div class="sv-hcs-mto-expanded" data-sv-mto-expanded hidden>
+        <div class="sv-hcs-mto-modes">
+          <div>
+            <p class="sv-hcs-eyebrow">MADE TO ORDER · M1 STUDIO</p>
+            <p class="sv-hcs-mto-trust-2l">{{ section.settings.mto_trust_1 | default("Zero charge until design approval.") }} · {{ section.settings.mto_trust_2 | default("Tracked craft scheduling per batch.") }}</p>
+          </div>
+        </div>
+
+        <div class="sv-hcs-stage-host" data-sv-stage-host="mto" data-sv-yield-hotspot="true"></div>
+
+        <div class="sv-hcs-tray-cards" data-sv-mto-cards></div>
+
+        <div class="sv-hcs-mto-prefill" data-sv-mto-prefill hidden>
+          <label class="sv-hcs-field">
+            <span>Form</span>
+            <select data-sv-prefill="form">
+              <option value="prism-low">Low Profile</option>
+              <option value="prism-tall">Tall Stack</option>
+            </select>
+          </label>
+          <label class="sv-hcs-field">
+            <span>Finish</span>
+            <select data-sv-prefill="finish">
+              <option value="gunmetal">Gunmetal</option>
+              <option value="warm-paper">Warm Paper</option>
+            </select>
+          </label>
+          <label class="sv-hcs-field">
+            <span>Spec</span>
+            <input type="text" data-sv-prefill="spec" value="Standard Tolerance" />
+          </label>
+          <label class="sv-hcs-field">
+            <span>Note</span>
+            <input type="text" data-sv-prefill="note" placeholder="Optional studio note" />
+          </label>
+        </div>
+
+        <div class="sv-hcs-mto-whisper" data-sv-mto-whisper>
+          MTO Orbit-Dock active — switch category or split layers without price commitment.
+        </div>
+        <p class="sv-hcs-slot-line" data-sv-slot="hcs-mto-handover" hidden></p>
+        <p class="sv-hcs-slot-line" data-sv-slot="hcs-mto-max-rev" hidden></p>
+
+        <div class="sv-hcs-mto-actions">
+          <button type="button" class="sv-hcs-cta-ghost" data-action="mto-collapse"><span>Collapse MTO</span></button>
+          <a class="sv-hcs-cta-solid" href="{{ section.settings.route_mto_mother | default("#home-core-showcase") }}" data-action="mto-exit">
+            <span>{{ section.settings.mto_cta_label | default("Continue in MTO Studio →") }}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    {{#if section.settings.seo_body}}
+      <div class="sv-hcs-seo sv-hcs-seo--desktop" aria-label="{{ section.settings.seo_heading | default("SpaceVanta Core Showcase") }}">
+        <h3 class="sv-hcs-seo__heading">{{ section.settings.seo_heading | default("SpaceVanta Core Showcase") }}</h3>
+        <p class="sv-hcs-seo__body">{{ section.settings.seo_body }}</p>
+      </div>
+      <details class="sv-hcs-seo sv-hcs-seo--mobile">
+        <summary>{{ section.settings.seo_heading | default("SpaceVanta Core Showcase") }}</summary>
+        <p class="sv-hcs-seo__body">{{ section.settings.seo_body }}</p>
+      </details>
+    {{/if}}
+  </div>
+
+  <div class="sv-hcs-mobile-bar">
+    <a class="sv-hcs-cta-solid" href="{{ section.settings.route_scene_hub | default("#home-core-showcase") }}" data-action="mobile-bar-cta">
+      <span>{{ section.settings.scene_cta_label | default("Explore Scenes →") }}</span>
+    </a>
+  </div>
+</section>
+
+<script src="{{ "sv-bundle-cold2d/sv-bundle-cold2d-map.js" | asset_url() }}" defer></script>
+<script src="{{ "sv-home-core-showcase/sv-home-core-showcase.js" | asset_url() }}" defer></script>
+
+{{#schema}}
+{
+  "name": "Home Core Showcase (L5@v02)",
+  "icon": "generalSection",
+  "settings": [
+    { "type": "text", "id": "scene_1_label", "label": "Scene moment 1 label", "default": "Morning" },
+    { "type": "text", "id": "scene_1_title", "label": "Scene moment 1 title", "default": "Morning Desk — Quiet Precision" },
+    { "type": "textarea", "id": "scene_1_copy", "label": "Scene moment 1 copy", "default": "Structured essentials arranged for zero-clutter morning starts." },
+    { "type": "image", "id": "scene_1_image", "label": "Scene moment 1 still (<=140KB)" },
+    { "type": "text", "id": "scene_2_label", "label": "Scene moment 2 label", "default": "Afternoon" },
+    { "type": "text", "id": "scene_2_title", "label": "Scene moment 2 title", "default": "Afternoon Transit — Modular Carry" },
+    { "type": "textarea", "id": "scene_2_copy", "label": "Scene moment 2 copy", "default": "Balanced weight and protected compartments for daily movement." },
+    { "type": "text", "id": "scene_3_label", "label": "Scene moment 3 label", "default": "Evening" },
+    { "type": "text", "id": "scene_3_title", "label": "Scene moment 3 title", "default": "Evening Reset — Docked & Ready" },
+    { "type": "textarea", "id": "scene_3_copy", "label": "Scene moment 3 copy", "default": "Return every piece to a single warm-paper tray before tomorrow." },
+    { "type": "text", "id": "scene_cta_label", "label": "Primary CTA label", "default": "Explore Scenes →" },
+    { "type": "text", "id": "bundle_cta_label", "label": "Bundle exit CTA label", "default": "Open Bundle Configurator →" },
+    { "type": "product", "id": "bundle_product_1", "label": "Bundle Bay 01 product" },
+    { "type": "text", "id": "bundle_label_1", "label": "Bundle Bay 01 label override", "default": "" },
+    { "type": "product", "id": "bundle_product_2", "label": "Bundle Bay 02 product" },
+    { "type": "text", "id": "bundle_label_2", "label": "Bundle Bay 02 label override", "default": "" },
+    { "type": "product", "id": "bundle_product_3", "label": "Bundle Bay 03 product" },
+    { "type": "text", "id": "bundle_label_3", "label": "Bundle Bay 03 label override", "default": "" },
+    { "type": "product", "id": "bundle_product_4", "label": "Bundle Bay 04 product" },
+    { "type": "text", "id": "bundle_label_4", "label": "Bundle Bay 04 label override", "default": "" },
+    { "type": "product", "id": "bundle_product_5", "label": "Bundle Bay 05 product" },
+    { "type": "text", "id": "bundle_label_5", "label": "Bundle Bay 05 label override", "default": "" },
+    { "type": "product", "id": "bundle_product_6", "label": "Bundle Bay 06 product (or T3-A Tasting Bay)" },
+    { "type": "text", "id": "bundle_label_6", "label": "Bundle Bay 06 label override", "default": "" },
+    { "type": "text", "id": "mto_title", "label": "MTO dormant heading", "default": "Bespoke dimensions, built after approval" },
+    { "type": "text", "id": "mto_trust_1", "label": "MTO trust line 1", "default": "Zero charge until design approval." },
+    { "type": "text", "id": "mto_trust_2", "label": "MTO trust line 2", "default": "Tracked craft scheduling per batch." },
+    { "type": "text", "id": "mto_cat_1", "label": "MTO category 1", "default": "Desk" },
+    { "type": "text", "id": "mto_cat_2", "label": "MTO category 2", "default": "Carry" },
+    { "type": "text", "id": "mto_cat_3", "label": "MTO category 3", "default": "Insert" },
+    { "type": "text", "id": "mto_cat_4", "label": "MTO category 4", "default": "Shell" },
+    { "type": "text", "id": "mto_cat_5", "label": "MTO category 5", "default": "Studio" },
+    { "type": "text", "id": "mto_cta_label", "label": "MTO exit CTA label", "default": "Continue in MTO Studio →" },
+    { "type": "url", "id": "route_scene_hub", "label": "Route: Scene Hub (DEFERRED)" },
+    { "type": "url", "id": "route_bundle_master", "label": "Route: Bundle Master (DEFERRED)" },
+    { "type": "url", "id": "route_mto_mother", "label": "Route: MTO Studio (DEFERRED)" },
+    { "type": "url", "id": "route_shipping_policy", "label": "Route: Shipping Policy (DEFERRED)" },
+    { "type": "text", "id": "seo_heading", "label": "SEO heading", "default": "SpaceVanta Core Showcase" },
+    { "type": "textarea", "id": "seo_body", "label": "SEO summary copy", "default": "SpaceVanta pairs curated scene kits, a 6-bay modular bundle tray, and made-to-order bespoke hardware with transparent market fulfillment." },
+    { "type": "checkbox", "id": "allow_season_override", "label": "Allow seasonal skin override", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "presets": [
+    {
+      "category": "Space Vanta",
+      "name": "Home Core Showcase (L5@v01)",
+      "settings": {}
+    }
+  ]
+}
+{{/schema}}

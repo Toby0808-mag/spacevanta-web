@@ -1,0 +1,48 @@
+{
+  "_说明": "序列 B L3r2-B · P1 唯一实体源模型 Child_Tray_B LOD2（_trial 候选，未入 assets/3d；L4 PASS 前不得替换主干）",
+  "protocol": "docs/protocols/12_模型资产与全局驱动层协议_v1.0.md §1",
+  "models_base": "https://assets.spacevanta.com/",
+  "series": "B",
+  "l5": "L5@v02+ (L3r2-B P1 trial)",
+  "request": "requests/VP/P1/bundle-B-cold2d-realcard-mapping-p1.request.md",
+  "models": [
+    {
+      "file": "Child_Tray_B_lod2.glb",
+      "id": "Child_Tray_B_lod2",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "sv-model/assets/bundle/B/lod2/Child_Tray_B_lod2.glb",
+      "sha256": "034c3cf5ccff6778c33c3681a11470955d9701c2f86c088fa721030a54785c1c",
+      "bytes": 49360,
+      "l5_budget_bytes": 307200,
+      "triangles": 808,
+      "triangle_budget": {
+        "min": 0,
+        "max": 1500
+      },
+      "materials": 10,
+      "materials_max": 12,
+      "bakedDummyMeshes": 0,
+      "bayClearanceMm": [
+        80,
+        86,
+        28.5
+      ],
+      "safetyMarginMm": 2,
+      "sfxAnchors": [
+        "SVFX_seam_seal",
+        "HS_SV_CREST",
+        "HS_BAY_GRID"
+      ],
+      "nonVisualNodes": [
+        "SVFX_ms_dock"
+      ],
+      "animations": 0,
+      "contactShadow": "baked_T2-B",
+      "description": "r1 fallback tier",
+      "generator": "u-runs/ag/VP/P1/bundle-B-cold2d-realcard-mapping-p1/_trial/build/build_child_tray_b.mjs (deterministic)",
+      "in_repo": false,
+      "status": "TRIAL_CANDIDATE"
+    }
+  ]
+}

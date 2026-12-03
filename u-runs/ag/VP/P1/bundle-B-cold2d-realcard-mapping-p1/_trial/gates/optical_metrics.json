@@ -1,0 +1,110 @@
+{
+  "gate": "optical_metrics",
+  "variants": {
+    "desktop": {
+      "variant": "desktop",
+      "px": [
+        1600,
+        1200
+      ],
+      "webpBytes": 105844,
+      "borderAlphaMax": 0,
+      "deltaE2000_cold4000K_vs_s34100K": {
+        "trayMean": 0.0501,
+        "trayP95": 0.4754,
+        "trayMax": 2.5202,
+        "fullFrameMean": 0.019,
+        "fullFrameP95": 0.0
+      },
+      "wc_cold_on_paper": {
+        "warmPx": 1701193,
+        "coolPx": 213092,
+        "warmPct": 88.6,
+        "coolPct": 11.1,
+        "wcRatio": 7.983
+      },
+      "wc_s3_frame": {
+        "warmPx": 1701171,
+        "coolPx": 213113,
+        "warmPct": 88.6,
+        "coolPct": 11.1,
+        "wcRatio": 7.982
+      },
+      "wc_s3_tray_only": {
+        "warmPx": 483034,
+        "coolPx": 213113,
+        "warmPct": 68.92,
+        "coolPct": 30.41,
+        "wcRatio": 2.267
+      },
+      "pureBlackPct": {
+        "coldOnPaper": 0.0,
+        "s3Frame": 0.0,
+        "minRgbChannelS3": 21
+      },
+      "food_zone_blue_bleed": {
+        "visibleInteriorPixels": 175490,
+        "visibleFloorPixels": 108763,
+        "s3InteriorBleedPixels": 0,
+        "s3FloorBleedPixels": 0,
+        "s3BleedPct": 0.0,
+        "coldInteriorBleedPixels": 0,
+        "coldBleedPct": 0.0
+      },
+      "pass": true
+    },
+    "mobile": {
+      "variant": "mobile",
+      "px": [
+        800,
+        600
+      ],
+      "webpBytes": 31910,
+      "borderAlphaMax": 0,
+      "deltaE2000_cold4000K_vs_s34100K": {
+        "trayMean": 0.0496,
+        "trayP95": 0.4754,
+        "trayMax": 1.7039,
+        "fullFrameMean": 0.0182,
+        "fullFrameP95": 0.0
+      },
+      "wc_cold_on_paper": {
+        "warmPx": 424895,
+        "coolPx": 53109,
+        "warmPct": 88.52,
+        "coolPct": 11.06,
+        "wcRatio": 8.0
+      },
+      "wc_s3_frame": {
+        "warmPx": 424884,
+        "coolPx": 53113,
+        "warmPct": 88.52,
+        "coolPct": 11.07,
+        "wcRatio": 8.0
+      },
+      "wc_s3_tray_only": {
+        "warmPx": 120451,
+        "coolPx": 53113,
+        "warmPct": 68.83,
+        "coolPct": 30.35,
+        "wcRatio": 2.268
+      },
+      "pureBlackPct": {
+        "coldOnPaper": 0.0,
+        "s3Frame": 0.0,
+        "minRgbChannelS3": 21
+      },
+      "food_zone_blue_bleed": {
+        "visibleInteriorPixels": 43998,
+        "visibleFloorPixels": 27475,
+        "s3InteriorBleedPixels": 0,
+        "s3FloorBleedPixels": 0,
+        "s3BleedPct": 0.0,
+        "coldInteriorBleedPixels": 0,
+        "coldBleedPct": 0.0
+      },
+      "pass": true
+    }
+  },
+  "verdict": "PASS"
+}

@@ -1,0 +1,1095 @@
+{
+  "gate": "C",
+  "date": "2026-12-03T14:59:28.616Z",
+  "env": {
+    "browser": "Google Chrome 158.0.8127.36 headless, ANGLE SwiftShader (CPU rasteriser, no GPU)",
+    "three": "0.187.0",
+    "r3f": "8.18.0",
+    "drei": "9.122.0"
+  },
+  "gltfloader": {
+    "lod0": {
+      "runs": [
+        {
+          "run": 1,
+          "fetchMs": 28,
+          "parseMs": 39.3,
+          "loadParseMs": 67.3,
+          "firstFrameMs": 5928
+        },
+        {
+          "run": 2,
+          "fetchMs": 22.5,
+          "parseMs": 33,
+          "loadParseMs": 55.5,
+          "firstFrameMs": 5476.7
+        },
+        {
+          "run": 3,
+          "fetchMs": 18.9,
+          "parseMs": 37.6,
+          "loadParseMs": 56.5,
+          "firstFrameMs": 5473.8
+        },
+        {
+          "run": 4,
+          "fetchMs": 17,
+          "parseMs": 39.7,
+          "loadParseMs": 56.7,
+          "firstFrameMs": 5430.6
+        },
+        {
+          "run": 5,
+          "fetchMs": 19.7,
+          "parseMs": 35.9,
+          "loadParseMs": 55.6,
+          "firstFrameMs": 5418.9
+        },
+        {
+          "run": 6,
+          "fetchMs": 25.6,
+          "parseMs": 40.3,
+          "loadParseMs": 65.9,
+          "firstFrameMs": 5294.9
+        }
+      ],
+      "firstRunLoadParseMs": 67.3,
+      "warmMedianLoadParseMs": 56.5,
+      "warmMaxLoadParseMs": 65.9,
+      "maxParseMs": 40.3,
+      "budgetMs": 1500,
+      "missingAnchors": [],
+      "clearanceOk": true,
+      "minYOk": true,
+      "tris": 9533,
+      "meshes": 25,
+      "materialCount": 11,
+      "materials": [
+        "mat_crest_silver",
+        "mat_crest_specular",
+        "mat_inner_paper",
+        "mat_inner_paper_subtle",
+        "mat_metal_gunmetal",
+        "mat_metal_pewter",
+        "mat_metal_recess",
+        "mat_metal_slate",
+        "mat_metal_steel",
+        "mat_seam_blue",
+        "mat_seam_mid"
+      ],
+      "nodes": [
+        "Scene",
+        "Child_Tray_B",
+        "tray_metal_shell",
+        "Child_Tray_B_shell_mesh",
+        "Child_Tray_B_shell_mesh_1",
+        "Child_Tray_B_shell_mesh_2",
+        "Child_Tray_B_shell_mesh_3",
+        "Child_Tray_B_shell_mesh_4",
+        "HS_BAY_GRID",
+        "bay_1",
+        "bay_1_collar",
+        "bay_1_liner_mesh",
+        "bay_1_liner_mesh_1",
+        "bay_1_item_mount",
+        "bay_2",
+        "bay_2_collar",
+        "bay_2_liner_mesh",
+        "bay_2_liner_mesh_1",
+        "bay_2_item_mount",
+        "bay_3",
+        "bay_3_collar",
+        "bay_3_liner_mesh",
+        "bay_3_liner_mesh_1",
+        "bay_3_item_mount",
+        "bay_4",
+        "bay_4_collar",
+        "bay_4_liner_mesh",
+        "bay_4_liner_mesh_1",
+        "bay_4_item_mount",
+        "bay_5",
+        "bay_5_collar",
+        "bay_5_liner_mesh",
+        "bay_5_liner_mesh_1",
+        "bay_5_item_mount",
+        "bay_6",
+        "bay_6_collar",
+        "bay_6_liner_mesh",
+        "bay_6_liner_mesh_1",
+        "bay_6_item_mount",
+        "SVFX_seam_seal",
+        "SVFX_ms_dock",
+        "lid_hinge",
+        "lidPivot",
+        "lid_panel",
+        "Child_Tray_B_lid_mesh",
+        "Child_Tray_B_lid_mesh_1",
+        "Child_Tray_B_lid_mesh_2",
+        "Child_Tray_B_lid_mesh_3",
+        "svLogoGroup",
+        "sv_origami_crest_78x72_mesh",
+        "sv_origami_crest_78x72_mesh_1",
+        "sv_origami_crest_78x72_mesh_2",
+        "sv_origami_crest_78x72_mesh_3",
+        "HS_SV_CREST"
+      ],
+      "renderer": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "minY": {
+        "min": [
+          -0.14000000059604645,
+          0,
+          -0.11265105238385248
+        ],
+        "max": [
+          0.14000000059604645,
+          0.23794678773044398,
+          0.10499999672174454
+        ]
+      },
+      "bayClearanceAudit": [
+        {
+          "bay": 1,
+          "innerWidthMm": 80,
+          "innerDepthMm": 86,
+          "floorYmm": 7.5,
+          "heightToRimMm": 28.5,
+          "mountYmm": 7.5,
+          "extras": {
+            "name": "bay_1_item_mount",
+            "clearanceMm": [
+              80,
+              86,
+              28.5
+            ],
+            "safetyMarginMm": 2,
+            "safeItemEnvelopeMm": [
+              76,
+              82,
+              26.5
+            ],
+            "touchToleranceMm": 4,
+            "hitBoundsMm": [
+              88,
+              94
+            ],
+            "bonusEligible": false,
+            "embossedNumeral": "01",
+            "minYMm": 0
+          }
+        },
+        {
+          "bay": 2,
+          "innerWidthMm": 80,
+          "innerDepthMm": 86,
+          "floorYmm": 7.5,
+          "heightToRimMm": 28.5,
+          "mountYmm": 7.5,
+          "extras": {
+            "name": "bay_2_item_mount",
+            "clearanceMm": [
+              80,
+              86,
+              28.5
+            ],
+            "safetyMarginMm": 2,
+            "safeItemEnvelopeMm": [
+              76,
+              82,
+              26.5
+            ],
+            "touchToleranceMm": 4,
+            "hitBoundsMm": [
+              88,
+              94
+            ],
+            "bonusEligible": false,
+            "embossedNumeral": "02",
+            "minYMm": 0
+          }
+        },
+        {
+          "bay": 3,
+          "innerWidthMm": 80,
+          "innerDepthMm": 86,
+          "floorYmm": 7.5,
+          "heightToRimMm": 28.5,
+          "mountYmm": 7.5,
+          "extras": {
+            "name": "bay_3_item_mount",
+            "clearanceMm": [
+              80,
+              86,
+              28.5
+            ],
+            "safetyMarginMm": 2,
+            "safeItemEnvelopeMm": [
+              76,
+              82,
+              26.5
+            ],
+            "touchToleranceMm": 4,
+            "hitBoundsMm": [
+              88,
+              94
+            ],
+            "bonusEligible": false,
+            "embossedNumeral": "03",
+            "minYMm": 0
+          }
+        },
+        {
+          "bay": 4,
+          "innerWidthMm": 80,
+          "innerDepthMm": 86,
+          "floorYmm": 7.5,
+          "heightToRimMm": 28.5,
+          "mountYmm": 7.5,
+          "extras": {
+            "name": "bay_4_item_mount",
+            "clearanceMm": [
+              80,
+              86,
+              28.5
+            ],
+            "safetyMarginMm": 2,
+            "safeItemEnvelopeMm": [
+              76,
+              82,
+              26.5
+            ],
+            "touchToleranceMm": 4,
+            "hitBoundsMm": [
+              88,
+              94
+            ],
+            "bonusEligible": false,
+            "embossedNumeral": "04",
+            "minYMm": 0
+          }
+        },
+        {
+          "bay": 5,
+          "innerWidthMm": 80,
+          "innerDepthMm": 86,
+          "floorYmm": 7.5,
+          "heightToRimMm": 28.5,
+          "mountYmm": 7.5,
+          "extras": {
+            "name": "bay_5_item_mount",
+            "clearanceMm": [
+              80,
+              86,
+              28.5
+            ],
+            "safetyMarginMm": 2,
+            "safeItemEnvelopeMm": [
+              76,
+              82,
+              26.5
+            ],
+            "touchToleranceMm": 4,
+            "hitBoundsMm": [
+              88,
+              94
+            ],
+            "bonusEligible": false,
+            "embossedNumeral": "05",
+            "minYMm": 0
+          }
+        },
+        {
+          "bay": 6,
+          "innerWidthMm": 80,
+          "innerDepthMm": 86,
+          "floorYmm": 7.5,
+          "heightToRimMm": 28.5,
+          "mountYmm": 7.5,
+          "extras": {
+            "name": "bay_6_item_mount",
+            "clearanceMm": [
+              80,
+              86,
+              28.5
+            ],
+            "safetyMarginMm": 2,
+            "safeItemEnvelopeMm": [
+              76,
+              82,
+              26.5
+            ],
+            "touchToleranceMm": 4,
+            "hitBoundsMm": [
+              88,
+              94
+            ],
+            "bonusEligible": true,
+            "embossedNumeral": "06",
+            "minYMm": 0
+          }
+        }
+      ],
+      "swiftshaderFps2s": 2.4,
+      "canvases": 1,
+      "pageErrors": [],
+      "pass": true
+    },
+    "lod1": {
+      "runs": [
+        {
+          "run": 1,
+          "fetchMs": 12,
+          "parseMs": 34.9,
+          "loadParseMs": 46.9,
+          "firstFrameMs": 4509.7
+        },
+        {
+          "run": 2,
+          "fetchMs": 14.9,
+          "parseMs": 33.4,
+          "loadParseMs": 48.3,
+          "firstFrameMs": 4559.1
+        },
+        {
+          "run": 3,
+          "fetchMs": 10.5,
+          "parseMs": 36.8,
+          "loadParseMs": 47.3,
+          "firstFrameMs": 4478.5
+        },
+        {
+          "run": 4,
+          "fetchMs": 13.8,
+          "parseMs": 39.7,
+          "loadParseMs": 53.5,
+          "firstFrameMs": 4389.7
+        },
+        {
+          "run": 5,
+          "fetchMs": 11.8,
+          "parseMs": 31.8,
+          "loadParseMs": 43.6,
+          "firstFrameMs": 4773.9
+        },
+        {
+          "run": 6,
+          "fetchMs": 12,
+          "parseMs": 37.1,
+          "loadParseMs": 49.1,
+          "firstFrameMs": 4603.5
+        }
+      ],
+      "firstRunLoadParseMs": 46.9,
+      "warmMedianLoadParseMs": 48.3,
+      "warmMaxLoadParseMs": 53.5,
+      "maxParseMs": 39.7,
+      "budgetMs": 1500,
+      "missingAnchors": [],
+      "clearanceOk": true,
+      "minYOk": true,
+      "tris": 1678,
+      "meshes": 20,
+      "materialCount": 11,
+      "materials": [
+        "mat_contact_shadow",
+        "mat_crest_silver",
+        "mat_crest_specular",
+        "mat_inner_paper",
+        "mat_metal_gunmetal",
+        "mat_metal_pewter",
+        "mat_metal_recess",
+        "mat_metal_slate",
+        "mat_metal_steel",
+        "mat_seam_blue",
+        "mat_seam_mid"
+      ],
+      "nodes": [
+        "Scene",
+        "Child_Tray_B",
+        "tray_metal_shell",
+        "Child_Tray_B_shell_mesh",
+        "Child_Tray_B_shell_mesh_1",
+        "Child_Tray_B_shell_mesh_2",
+        "Child_Tray_B_shell_mesh_3",
+        "Child_Tray_B_shell_mesh_4",
+        "tray_contact_shadow_t2b",
+        "HS_BAY_GRID",
+        "bay_1",
+        "bay_1_collar",
+        "bay_1_item_mount",
+        "bay_2",
+        "bay_2_collar",
+        "bay_2_item_mount",
+        "bay_3",
+        "bay_3_collar",
+        "bay_3_item_mount",
+        "bay_4",
+        "bay_4_collar",
+        "bay_4_item_mount",
+        "bay_5",
+        "bay_5_collar",
+        "bay_5_item_mount",
+        "bay_6",
+        "bay_6_collar",
+        "bay_6_item_mount",
+        "SVFX_seam_seal",
+        "SVFX_ms_dock",
+        "lid_hinge",
+        "lidPivot",
+        "lid_panel",
+        "Child_Tray_B_lid_mesh",
+        "Child_Tray_B_lid_mesh_1",
+        "Child_Tray_B_lid_mesh_2",
+        "Child_Tray_B_lid_mesh_3",
+        "svLogoGroup",
+        "sv_origami_crest_78x72_mesh",
+        "sv_origami_crest_78x72_mesh_1",
+        "sv_origami_crest_78x72_mesh_2",
+        "sv_origami_crest_78x72_mesh_3",
+        "HS_SV_CREST"
+      ],
+      "renderer": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "minY": {
+        "min": [
+          -0.1550000011920929,
+          0,
+          -0.11800000071525574
+        ],
+        "max": [
+          0.1550000011920929,
+          0.23794678773044398,
+          0.11800000071525574
+        ]
+      },
+      "bayClearanceAudit": [
+        {
+          "bay": 1,
+          "innerWidthMm": 80,
+          "innerDepthMm": 86,
+          "floorYmm": 7.5,
+          "heightToRimMm": 28.5,
+          "mountYmm": 7.5,
+          "extras": {
+            "name": "bay_1_item_mount",
+            "clearanceMm": [
+              80,
+              86,
+              28.5
+            ],
+            "safetyMarginMm": 2,
+            "safeItemEnvelopeMm": [
+              76,
+              82,
+              26.5
+            ],
+            "touchToleranceMm": 4,
+            "hitBoundsMm": [
+              88,
+              94
+            ],
+            "bonusEligible": false,
+            "embossedNumeral": "01",
+            "minYMm": 0
+          }
+        },
+        {
+          "bay": 2,
+          "innerWidthMm": 80,
+          "innerDepthMm": 86,
+          "floorYmm": 7.5,
+          "heightToRimMm": 28.5,
+          "mountYmm": 7.5,
+          "extras": {
+            "name": "bay_2_item_mount",
+            "clearanceMm": [
+              80,
+              86,
+              28.5
+            ],
+            "safetyMarginMm": 2,
+            "safeItemEnvelopeMm": [
+              76,
+              82,
+              26.5
+            ],
+            "touchToleranceMm": 4,
+            "hitBoundsMm": [
+              88,
+              94
+            ],
+            "bonusEligible": false,
+            "embossedNumeral": "02",
+            "minYMm": 0
+          }
+        },
+        {
+          "bay": 3,
+          "innerWidthMm": 80,
+          "innerDepthMm": 86,
+          "floorYmm": 7.5,
+          "heightToRimMm": 28.5,
+          "mountYmm": 7.5,
+          "extras": {
+            "name": "bay_3_item_mount",
+            "clearanceMm": [
+              80,
+              86,
+              28.5
+            ],
+            "safetyMarginMm": 2,
+            "safeItemEnvelopeMm": [
+              76,
+              82,
+              26.5
+            ],
+            "touchToleranceMm": 4,
+            "hitBoundsMm": [
+              88,
+              94
+            ],
+            "bonusEligible": false,
+            "embossedNumeral": "03",
+            "minYMm": 0
+          }
+        },
+        {
+          "bay": 4,
+          "innerWidthMm": 80,
+          "innerDepthMm": 86,
+          "floorYmm": 7.5,
+          "heightToRimMm": 28.5,
+          "mountYmm": 7.5,
+          "extras": {
+            "name": "bay_4_item_mount",
+            "clearanceMm": [
+              80,
+              86,
+              28.5
+            ],
+            "safetyMarginMm": 2,
+            "safeItemEnvelopeMm": [
+              76,
+              82,
+              26.5
+            ],
+            "touchToleranceMm": 4,
+            "hitBoundsMm": [
+              88,
+              94
+            ],
+            "bonusEligible": false,
+            "embossedNumeral": "04",
+            "minYMm": 0
+          }
+        },
+        {
+          "bay": 5,
+          "innerWidthMm": 80,
+          "innerDepthMm": 86,
+          "floorYmm": 7.5,
+          "heightToRimMm": 28.5,
+          "mountYmm": 7.5,
+          "extras": {
+            "name": "bay_5_item_mount",
+            "clearanceMm": [
+              80,
+              86,
+              28.5
+            ],
+            "safetyMarginMm": 2,
+            "safeItemEnvelopeMm": [
+              76,
+              82,
+              26.5
+            ],
+            "touchToleranceMm": 4,
+            "hitBoundsMm": [
+              88,
+              94
+            ],
+            "bonusEligible": false,
+            "embossedNumeral": "05",
+            "minYMm": 0
+          }
+        },
+        {
+          "bay": 6,
+          "innerWidthMm": 80,
+          "innerDepthMm": 86,
+          "floorYmm": 7.5,
+          "heightToRimMm": 28.5,
+          "mountYmm": 7.5,
+          "extras": {
+            "name": "bay_6_item_mount",
+            "clearanceMm": [
+              80,
+              86,
+              28.5
+            ],
+            "safetyMarginMm": 2,
+            "safeItemEnvelopeMm": [
+              76,
+              82,
+              26.5
+            ],
+            "touchToleranceMm": 4,
+            "hitBoundsMm": [
+              88,
+              94
+            ],
+            "bonusEligible": true,
+            "embossedNumeral": "06",
+            "minYMm": 0
+          }
+        }
+      ],
+      "swiftshaderFps2s": 20.6,
+      "canvases": 1,
+      "pageErrors": [],
+      "pass": true
+    },
+    "lod2": {
+      "runs": [
+        {
+          "run": 1,
+          "fetchMs": 10.9,
+          "parseMs": 27.1,
+          "loadParseMs": 38,
+          "firstFrameMs": 4373.7
+        },
+        {
+          "run": 2,
+          "fetchMs": 12.3,
+          "parseMs": 28.7,
+          "loadParseMs": 41,
+          "firstFrameMs": 4307.4
+        },
+        {
+          "run": 3,
+          "fetchMs": 12.3,
+          "parseMs": 30.8,
+          "loadParseMs": 43.1,
+          "firstFrameMs": 4360.2
+        },
+        {
+          "run": 4,
+          "fetchMs": 12.1,
+          "parseMs": 31.8,
+          "loadParseMs": 43.9,
+          "firstFrameMs": 4487.9
+        },
+        {
+          "run": 5,
+          "fetchMs": 13,
+          "parseMs": 31.2,
+          "loadParseMs": 44.2,
+          "firstFrameMs": 4298.5
+        },
+        {
+          "run": 6,
+          "fetchMs": 12.3,
+          "parseMs": 31.2,
+          "loadParseMs": 43.5,
+          "firstFrameMs": 4405.2
+        }
+      ],
+      "firstRunLoadParseMs": 38,
+      "warmMedianLoadParseMs": 43.5,
+      "warmMaxLoadParseMs": 44.2,
+      "maxParseMs": 31.8,
+      "budgetMs": 1500,
+      "missingAnchors": [],
+      "clearanceOk": true,
+      "minYOk": true,
+      "tris": 808,
+      "meshes": 19,
+      "materialCount": 10,
+      "materials": [
+        "mat_contact_shadow",
+        "mat_crest_silver",
+        "mat_crest_specular",
+        "mat_inner_paper",
+        "mat_metal_gunmetal",
+        "mat_metal_recess",
+        "mat_metal_slate",
+        "mat_metal_steel",
+        "mat_seam_blue",
+        "mat_seam_mid"
+      ],
+      "nodes": [
+        "Scene",
+        "Child_Tray_B",
+        "tray_metal_shell",
+        "Child_Tray_B_shell_mesh",
+        "Child_Tray_B_shell_mesh_1",
+        "Child_Tray_B_shell_mesh_2",
+        "Child_Tray_B_shell_mesh_3",
+        "tray_contact_shadow_t2b",
+        "HS_BAY_GRID",
+        "bay_1",
+        "bay_1_collar",
+        "bay_1_item_mount",
+        "bay_2",
+        "bay_2_collar",
+        "bay_2_item_mount",
+        "bay_3",
+        "bay_3_collar",
+        "bay_3_item_mount",
+        "bay_4",
+        "bay_4_collar",
+        "bay_4_item_mount",
+        "bay_5",
+        "bay_5_collar",
+        "bay_5_item_mount",
+        "bay_6",
+        "bay_6_collar",
+        "bay_6_item_mount",
+        "SVFX_seam_seal",
+        "SVFX_ms_dock",
+        "lid_hinge",
+        "lidPivot",
+        "lid_panel",
+        "Child_Tray_B_lid_mesh",
+        "Child_Tray_B_lid_mesh_1",
+        "Child_Tray_B_lid_mesh_2",
+        "Child_Tray_B_lid_mesh_3",
+        "svLogoGroup",
+        "sv_origami_crest_78x72_mesh",
+        "sv_origami_crest_78x72_mesh_1",
+        "sv_origami_crest_78x72_mesh_2",
+        "sv_origami_crest_78x72_mesh_3",
+        "HS_SV_CREST"
+      ],
+      "renderer": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "minY": {
+        "min": [
+          -0.1550000011920929,
+          0,
+          -0.11800000071525574
+        ],
+        "max": [
+          0.1550000011920929,
+          0.23794678773044398,
+          0.11800000071525574
+        ]
+      },
+      "bayClearanceAudit": [
+        {
+          "bay": 1,
+          "innerWidthMm": 80,
+          "innerDepthMm": 86,
+          "floorYmm": 7.5,
+          "heightToRimMm": 28.5,
+          "mountYmm": 7.5,
+          "extras": {
+            "name": "bay_1_item_mount",
+            "clearanceMm": [
+              80,
+              86,
+              28.5
+            ],
+            "safetyMarginMm": 2,
+            "safeItemEnvelopeMm": [
+              76,
+              82,
+              26.5
+            ],
+            "touchToleranceMm": 4,
+            "hitBoundsMm": [
+              88,
+              94
+            ],
+            "bonusEligible": false,
+            "embossedNumeral": "01",
+            "minYMm": 0
+          }
+        },
+        {
+          "bay": 2,
+          "innerWidthMm": 80,
+          "innerDepthMm": 86,
+          "floorYmm": 7.5,
+          "heightToRimMm": 28.5,
+          "mountYmm": 7.5,
+          "extras": {
+            "name": "bay_2_item_mount",
+            "clearanceMm": [
+              80,
+              86,
+              28.5
+            ],
+            "safetyMarginMm": 2,
+            "safeItemEnvelopeMm": [
+              76,
+              82,
+              26.5
+            ],
+            "touchToleranceMm": 4,
+            "hitBoundsMm": [
+              88,
+              94
+            ],
+            "bonusEligible": false,
+            "embossedNumeral": "02",
+            "minYMm": 0
+          }
+        },
+        {
+          "bay": 3,
+          "innerWidthMm": 80,
+          "innerDepthMm": 86,
+          "floorYmm": 7.5,
+          "heightToRimMm": 28.5,
+          "mountYmm": 7.5,
+          "extras": {
+            "name": "bay_3_item_mount",
+            "clearanceMm": [
+              80,
+              86,
+              28.5
+            ],
+            "safetyMarginMm": 2,
+            "safeItemEnvelopeMm": [
+              76,
+              82,
+              26.5
+            ],
+            "touchToleranceMm": 4,
+            "hitBoundsMm": [
+              88,
+              94
+            ],
+            "bonusEligible": false,
+            "embossedNumeral": "03",
+            "minYMm": 0
+          }
+        },
+        {
+          "bay": 4,
+          "innerWidthMm": 80,
+          "innerDepthMm": 86,
+          "floorYmm": 7.5,
+          "heightToRimMm": 28.5,
+          "mountYmm": 7.5,
+          "extras": {
+            "name": "bay_4_item_mount",
+            "clearanceMm": [
+              80,
+              86,
+              28.5
+            ],
+            "safetyMarginMm": 2,
+            "safeItemEnvelopeMm": [
+              76,
+              82,
+              26.5
+            ],
+            "touchToleranceMm": 4,
+            "hitBoundsMm": [
+              88,
+              94
+            ],
+            "bonusEligible": false,
+            "embossedNumeral": "04",
+            "minYMm": 0
+          }
+        },
+        {
+          "bay": 5,
+          "innerWidthMm": 80,
+          "innerDepthMm": 86,
+          "floorYmm": 7.5,
+          "heightToRimMm": 28.5,
+          "mountYmm": 7.5,
+          "extras": {
+            "name": "bay_5_item_mount",
+            "clearanceMm": [
+              80,
+              86,
+              28.5
+            ],
+            "safetyMarginMm": 2,
+            "safeItemEnvelopeMm": [
+              76,
+              82,
+              26.5
+            ],
+            "touchToleranceMm": 4,
+            "hitBoundsMm": [
+              88,
+              94
+            ],
+            "bonusEligible": false,
+            "embossedNumeral": "05",
+            "minYMm": 0
+          }
+        },
+        {
+          "bay": 6,
+          "innerWidthMm": 80,
+          "innerDepthMm": 86,
+          "floorYmm": 7.5,
+          "heightToRimMm": 28.5,
+          "mountYmm": 7.5,
+          "extras": {
+            "name": "bay_6_item_mount",
+            "clearanceMm": [
+              80,
+              86,
+              28.5
+            ],
+            "safetyMarginMm": 2,
+            "safeItemEnvelopeMm": [
+              76,
+              82,
+              26.5
+            ],
+            "touchToleranceMm": 4,
+            "hitBoundsMm": [
+              88,
+              94
+            ],
+            "bonusEligible": true,
+            "embossedNumeral": "06",
+            "minYMm": 0
+          }
+        }
+      ],
+      "swiftshaderFps2s": 26.6,
+      "canvases": 1,
+      "pageErrors": [],
+      "pass": true
+    }
+  },
+  "r3f": {
+    "lod0": {
+      "runs": [
+        {
+          "engine": "r3f-useGLTF",
+          "mountToReadyMs": 218.7,
+          "firstFramesMs": 324.4,
+          "meshes": 25,
+          "tris": 9533,
+          "materialCount": 11,
+          "missingAnchors": [],
+          "animations": 0,
+          "contexts": 1,
+          "pageErrors": []
+        },
+        {
+          "engine": "r3f-useGLTF",
+          "mountToReadyMs": 198.2,
+          "firstFramesMs": 352.7,
+          "meshes": 25,
+          "tris": 9533,
+          "materialCount": 11,
+          "missingAnchors": [],
+          "animations": 0,
+          "contexts": 1,
+          "pageErrors": []
+        },
+        {
+          "engine": "r3f-useGLTF",
+          "mountToReadyMs": 208.8,
+          "firstFramesMs": 374.9,
+          "meshes": 25,
+          "tris": 9533,
+          "materialCount": 11,
+          "missingAnchors": [],
+          "animations": 0,
+          "contexts": 1,
+          "pageErrors": []
+        }
+      ],
+      "pass": true
+    },
+    "lod1": {
+      "runs": [
+        {
+          "engine": "r3f-useGLTF",
+          "mountToReadyMs": 190.4,
+          "firstFramesMs": 464.2,
+          "meshes": 20,
+          "tris": 1678,
+          "materialCount": 11,
+          "missingAnchors": [],
+          "animations": 0,
+          "contexts": 1,
+          "pageErrors": []
+        },
+        {
+          "engine": "r3f-useGLTF",
+          "mountToReadyMs": 181.8,
+          "firstFramesMs": 437.1,
+          "meshes": 20,
+          "tris": 1678,
+          "materialCount": 11,
+          "missingAnchors": [],
+          "animations": 0,
+          "contexts": 1,
+          "pageErrors": []
+        },
+        {
+          "engine": "r3f-useGLTF",
+          "mountToReadyMs": 210.8,
+          "firstFramesMs": 396.6,
+          "meshes": 20,
+          "tris": 1678,
+          "materialCount": 11,
+          "missingAnchors": [],
+          "animations": 0,
+          "contexts": 1,
+          "pageErrors": []
+        }
+      ],
+      "pass": true
+    },
+    "lod2": {
+      "runs": [
+        {
+          "engine": "r3f-useGLTF",
+          "mountToReadyMs": 192,
+          "firstFramesMs": 373.8,
+          "meshes": 19,
+          "tris": 808,
+          "materialCount": 10,
+          "missingAnchors": [],
+          "animations": 0,
+          "contexts": 1,
+          "pageErrors": []
+        },
+        {
+          "engine": "r3f-useGLTF",
+          "mountToReadyMs": 186.8,
+          "firstFramesMs": 331.6,
+          "meshes": 19,
+          "tris": 808,
+          "materialCount": 10,
+          "missingAnchors": [],
+          "animations": 0,
+          "contexts": 1,
+          "pageErrors": []
+        },
+        {
+          "engine": "r3f-useGLTF",
+          "mountToReadyMs": 208.7,
+          "firstFramesMs": 356.3,
+          "meshes": 19,
+          "tris": 808,
+          "materialCount": 10,
+          "missingAnchors": [],
+          "animations": 0,
+          "contexts": 1,
+          "pageErrors": []
+        }
+      ],
+      "pass": true
+    }
+  },
+  "verdict": "PASS",
+  "notes": [
+    "loadParseMs = fetch(no-store, local static server) + GLTFLoader.parse; shader compile / first draw excluded and reported separately as R3F firstFramesMs.",
+    "Run 1 of each LOD includes headless browser cold start effects; warm figures are runs 2..6 in fresh contexts.",
+    "History: an earlier run timed fetch AFTER renderer+PMREM creation and saw sporadic 3080-4832 ms fetch stalls caused by the SwiftShader GPU-process backlog (resource timing on an idle page showed 5-11 ms). The harness now measures load+parse before any WebGL work; firstFrameMs (compile+render+readPixels sync) is reported separately.",
+    "SwiftShader fps is a CPU-rasteriser floor and is NOT used as a pass criterion."
+  ]
+}
