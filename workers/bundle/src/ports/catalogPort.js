@@ -49,3 +49,14 @@ export async function fetchBundlePoolFromCatalog(env, urlParams) {
   }
   return resp.json();
 }
+
+export async function fetchDiscountEntitledPoolFromCatalog(env) {
+  const binding = requireCatalogBinding(env);
+  const resp = await binding.fetch('https://catalog.internal/internal/discount-entitled-pool', {
+    method: 'GET'
+  });
+  if (!resp.ok) {
+    throw new Error(`CATALOG_DISCOUNT_POOL_HTTP_${resp.status}`);
+  }
+  return resp.json();
+}

@@ -1,8 +1,8 @@
 # Antigravity 代码清单：全局/驱动层共用代码
 
-PULLED_SHA: ad0c26bd462de2bd7319ee5f6b1b439db91d1e36
-UPDATED_AT: 2026-12-03 01:28
-UPDATED_BY: ag/workers-catalog-bundle-v02
+PULLED_SHA: 44206122807ad0f3c87ab34eb82b6d1e46f0b1e4
+UPDATED_AT: 2026-12-03 07:52
+UPDATED_BY: ag/bundle-discount-autosync-v01
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
 
@@ -45,11 +45,14 @@ LOCK|ag/mto-A-L5v02|web/i18n/vi.schema.json|f42e910c46|2026-12-02 12:35|DONE
 LOCK|ag/mto-A-L5v02|web/i18n/zh-hans-cn.schema.json|f42e910c46|2026-12-02 12:35|DONE
 LOCK|ag/mto-A-L5v02|web/i18n/zh-hant-tw.schema.json|f42e910c46|2026-12-02 12:35|DONE
 LOCK|ag/workers-catalog-bundle-v02|workers/bundle/|ad0c26bd46|2026-12-03 01:28|DONE
+LOCK|ag/bundle-discount-autosync-v01|workers/catalog/|4420612280|2026-12-03 07:52|DONE
+LOCK|ag/bundle-discount-autosync-v01|workers/bundle/|4420612280|2026-12-03 07:52|DONE
+LOCK|ag/bundle-discount-autosync-v01|contracts/|4420612280|2026-12-03 07:52|DONE
 <!-- /LOCKS -->
 
 ## 2. 文件台账
 <!-- FILES -->
-FILE|contracts/ENDPOINTS.md|84972630c82f|dc4054f|L5v02|ag
+FILE|contracts/ENDPOINTS.md|2756eb044d3e|6defc42|L5v02|ag
 FILE|contracts/GLOBAL_LAYER_CONTRACT.md|fb782c548995|3baf736|L5v02|ag
 FILE|web/blocks/article/_cover.html|02d384a2cb80|98ab58e|L5v02|ag
 FILE|web/blocks/article/_date-author.html|5c09a6b2e5ad|98ab58e|L5v02|ag
@@ -664,36 +667,42 @@ FILE|web/templates/proofing.html|2f2271dc9276|98ab58e|L5v02|ag
 FILE|web/theme.config.json|958196ef9fb1|dc4054f|L5v02|ag
 FILE|web/theme.schema.json|0ef86a00b16d|dc4054f|L5v02|ag
 FILE|workers/README.md|bf0b4b12515e|feaccea|L5v02|ag
-FILE|workers/REGISTRY.md|91cf3dbbf4f0|dc4054f|L5v02|ag
-FILE|workers/bundle/CHANGELOG.md|51532b54d2f9|dc4054f|L5v02|ag
-FILE|workers/bundle/CONTRACT.md|4836931241eb|dc4054f|L5v02|ag
-FILE|workers/bundle/DEPLOY.md|33a3ff345772|dc4054f|L5v02|ag
+FILE|workers/REGISTRY.md|ecdc9d7e5c6a|dc4054f|L5v02|ag
+FILE|workers/bundle/CHANGELOG.md|2e003715c43d|6defc42|L5v02|ag
+FILE|workers/bundle/CONTRACT.md|7f11480a7839|6defc42|L5v02|ag
+FILE|workers/bundle/DEPLOY.md|fc7f635ab868|6defc42|L5v02|ag
 FILE|workers/bundle/README.md|ff33479b0dca|dc4054f|L5v02|ag
 FILE|workers/bundle/migrations/0001_init_bundle_v02.sql|bbd516798676|dc4054f|L5v02|ag
 FILE|workers/bundle/migrations/0002_seed_bundle_rules_v02.sql|d22d9e2be11a|dc4054f|L5v02|ag
+FILE|workers/bundle/migrations/0003_bundle_discount_autosync.sql|888fc09269fd|-|L5v02|ag
 FILE|workers/bundle/migrations/console/0001_init_bundle_v02.console.sql|b03156e188d7|dc4054f|L5v02|ag
 FILE|workers/bundle/migrations/console/0002_seed_bundle_rules_v02.console.sql|cbd163fecd81|dc4054f|L5v02|ag
-FILE|workers/bundle/src/engine/evaluator.js|58c9f5220498|dc4054f|L5v02|ag
-FILE|workers/bundle/src/index.js|5f6193d213b9|dc4054f|L5v02|ag
-FILE|workers/bundle/src/ports/catalogPort.js|694ebc526eea|dc4054f|L5v02|ag
-FILE|workers/bundle/src/ports/promotionPort.ts|a3f65a2fefa1|dc4054f|L5v02|ag
-FILE|workers/bundle/src/ports/shippingPort.js|baca7f8a9018|dc4054f|L5v02|ag
-FILE|workers/bundle/tests/sandbox_v_wk_01_12.mjs|a6ec493dc884|dc4054f|L5v02|ag
-FILE|workers/bundle/wrangler.toml|a4bec6757cd4|dc4054f|L5v02|ag
-FILE|workers/catalog/CHANGELOG.md|0ddbb9d31b12|dc4054f|L5v02|ag
-FILE|workers/catalog/CONTRACT.md|3e8b3cd80f36|dc4054f|L5v02|ag
-FILE|workers/catalog/DEPLOY.md|e827023b11a3|dc4054f|L5v02|ag
+FILE|workers/bundle/migrations/console/0003_bundle_discount_autosync.console.sql|5b90eedd2201|-|L5v02|ag
+FILE|workers/bundle/src/engine/discountSync.js|0e36a9233857|-|L5v02|ag
+FILE|workers/bundle/src/engine/evaluator.js|be7c604960e6|6defc42|L5v02|ag
+FILE|workers/bundle/src/index.js|9d4025122bb3|4420612|L5v02|ag
+FILE|workers/bundle/src/ports/catalogPort.js|e17025931081|dc4054f|L5v02|ag
+FILE|workers/bundle/src/ports/promotionPort.ts|a3f65a2fefa1|5dd4143|L5v02|ag
+FILE|workers/bundle/src/ports/shippingPort.js|9f0e730e7a5b|6defc42|L5v02|ag
+FILE|workers/bundle/tests/sandbox_discount_autosync_r03.mjs|3ce7def1463f|-|L5v02|ag
+FILE|workers/bundle/tests/sandbox_v_wk_01_12.mjs|ddf2652967c7|6defc42|L5v02|ag
+FILE|workers/bundle/wrangler.toml|91e8e00bd3cf|dc4054f|L5v02|ag
+FILE|workers/catalog/CHANGELOG.md|67cbf4f7473c|6defc42|L5v02|ag
+FILE|workers/catalog/CONTRACT.md|d9b7dd104455|dc4054f|L5v02|ag
+FILE|workers/catalog/DEPLOY.md|fdbb013e9acf|6defc42|L5v02|ag
 FILE|workers/catalog/README.md|905d629468f0|dc4054f|L5v02|ag
 FILE|workers/catalog/migrations/0001_init_catalog.sql|309dff3df0fb|dc4054f|L5v02|ag
-FILE|workers/catalog/migrations/0002_seed_catalog_v1.sql|cafb40737f11|dc4054f|L5v02|ag
+FILE|workers/catalog/migrations/0002_seed_catalog_v1.sql|4f1402345f35|6defc42|L5v02|ag
+FILE|workers/catalog/migrations/0003_catalog_discount_metafields.sql|2db86a8c5116|-|L5v02|ag
 FILE|workers/catalog/migrations/console/0001_init_catalog.console.sql|e30045238e22|dc4054f|L5v02|ag
-FILE|workers/catalog/migrations/console/0002_seed_catalog_v1.console.sql|8470c8f3323d|dc4054f|L5v02|ag
-FILE|workers/catalog/src/index.js|33f758165399|dc4054f|L5v02|ag
-FILE|workers/catalog/src/queries.js|6748ecae95cc|dc4054f|L5v02|ag
+FILE|workers/catalog/migrations/console/0002_seed_catalog_v1.console.sql|b8696e8c79a1|6defc42|L5v02|ag
+FILE|workers/catalog/migrations/console/0003_catalog_discount_metafields.console.sql|b16d7abd7121|-|L5v02|ag
+FILE|workers/catalog/src/index.js|5daee5cc7743|4420612|L5v02|ag
+FILE|workers/catalog/src/queries.js|3b9db62a8d9c|dc4054f|L5v02|ag
 FILE|workers/catalog/src/sanitizer.js|5b29df75b130|dc4054f|L5v02|ag
-FILE|workers/catalog/src/shoplineSync.js|074b526c1586|dc4054f|L5v02|ag
+FILE|workers/catalog/src/shoplineSync.js|f756c713fe9e|4420612|L5v02|ag
 FILE|workers/catalog/tests/catalog_unit.mjs|6c4186cc03fb|dc4054f|L5v02|ag
-FILE|workers/catalog/wrangler.toml|6f18e461a9b5|dc4054f|L5v02|ag
+FILE|workers/catalog/wrangler.toml|a810de7ff769|dc4054f|L5v02|ag
 FILE|workers/market-festival/BRIEF.md|4cfa24096200|feaccea|L5v02|ag
 FILE|workers/market-festival/src/index.js|eafb48e6490e|feaccea|L5v02|ag
 FILE|workers/mto-status/MAINTENANCE.md|74fd9d85e5f1|feaccea|L5v02|ag
@@ -705,20 +714,20 @@ FILE|workers/shipping-intelligence/src/index.js|a4cd4208bfde|feaccea|L5v02|ag
 
 ## 3. 变更记录
 <!-- CHANGES -->
-CHG|2026-12-02 11:38|ag/bundle-B-L5v02|L5@v02|M:web/components/sv-dna-body.html M:web/components/sv-routine-fusion/sv-fusion-controls.html M:web/components/sv-routine-fusion/sv-fusion-tray.html A:web/public/bundle-mproto-cold/SV_MPROTO_P1_05R_cold_p2.webp A:web/public/bundle-mproto-cold/SV_MPROTO_P2_04R_cold_p2.webp A:web/public/bundle-mproto-cold/SV_MPROTO_P2_08R_cold_p2.webp A:web/public/bundle-mproto-cold/SV_MPROTO_P3_09R_cold_p2.webp A:web/public/bundle-mproto-cold/SV_MPROTO_P4_01_cold_p2.webp A:web/public/bundle-mproto-cold/SV_MPROTO_P5_02R_cold_p2.webp A:web/public/bundle-mproto-cold/SV_MPROTO_P5_03R_cold_p2.webp M:web/public/sv-driver/SVDriver.js A:web/public/sv-driver/catalog-adapter/CatalogFeedAdapter.js A:web/public/sv-driver/catalog-adapter/catalog-bundle-seed.v1.json A:web/public/sv-driver/catalog-adapter/schema.v1.json A:web/public/sv-driver/fx/REGISTRY.json A:web/public/sv-driver/fx/model/profiles/bundle-tray-b.json A:web/public/sv-driver/fx/model/sv-fx-model.js M:web/public/sv-driver/sv-driver-hub.js M:web/public/sv-driver/sv-glb-stage.bundle.js M:web/public/sv-driver/sv-glb-stage.js M:web/public/sv-routine-fusion/sv-fusion-controls.js M:web/public/sv-routine-fusion/sv-fusion-tray.js M:web/public/sv-routine-fusion/sv-routine-draft.js M:web/public/sv-routine-fusion/sv-routine-fusion.css M:web/public/sv-routine-fusion/sv-what-arrives.js
 CHG|2026-12-02 11:39|ag/bundle-B-L5v02|L5@v02|M:web/components/sv-dna-body.html M:web/components/sv-routine-fusion/sv-fusion-controls.html M:web/components/sv-routine-fusion/sv-fusion-tray.html A:web/public/bundle-mproto-cold/SV_MPROTO_P1_05R_cold_p2.webp A:web/public/bundle-mproto-cold/SV_MPROTO_P2_04R_cold_p2.webp A:web/public/bundle-mproto-cold/SV_MPROTO_P2_08R_cold_p2.webp A:web/public/bundle-mproto-cold/SV_MPROTO_P3_09R_cold_p2.webp A:web/public/bundle-mproto-cold/SV_MPROTO_P4_01_cold_p2.webp A:web/public/bundle-mproto-cold/SV_MPROTO_P5_02R_cold_p2.webp A:web/public/bundle-mproto-cold/SV_MPROTO_P5_03R_cold_p2.webp M:web/public/sv-driver/SVDriver.js A:web/public/sv-driver/catalog-adapter/CatalogFeedAdapter.js A:web/public/sv-driver/catalog-adapter/catalog-bundle-seed.v1.json A:web/public/sv-driver/catalog-adapter/schema.v1.json A:web/public/sv-driver/fx/REGISTRY.json A:web/public/sv-driver/fx/model/profiles/bundle-tray-b.json A:web/public/sv-driver/fx/model/sv-fx-model.js M:web/public/sv-driver/sv-driver-hub.js M:web/public/sv-driver/sv-glb-stage.bundle.js M:web/public/sv-driver/sv-glb-stage.js M:web/public/sv-routine-fusion/sv-fusion-controls.js M:web/public/sv-routine-fusion/sv-fusion-tray.js M:web/public/sv-routine-fusion/sv-routine-draft.js M:web/public/sv-routine-fusion/sv-routine-fusion.css M:web/public/sv-routine-fusion/sv-what-arrives.js
 CHG|2026-12-02 12:49|ag/mto-A-L5v02|L5@v02.1|M:web/components/sv-dna-body.html M:web/components/sv-dna-head.html M:web/i18n/en.schema.json M:web/i18n/id.schema.json M:web/i18n/ja.schema.json M:web/i18n/ms.schema.json M:web/i18n/th.schema.json M:web/i18n/vi.schema.json M:web/i18n/zh-hans-cn.schema.json M:web/i18n/zh-hant-tw.schema.json M:web/public/sv-dna/dna.tokens.css M:web/public/sv-dna/sv-core.js M:web/public/sv-driver/catalog-adapter/CatalogFeedAdapter.js A:web/public/sv-driver/catalog-adapter/catalog-mto-seed.v1.json M:web/public/sv-driver/catalog-adapter/schema.v1.json M:web/public/sv-driver/fx/REGISTRY.json A:web/public/sv-driver/fx/model/profiles/mto-stage-v1c.json M:web/public/sv-driver/fx/model/sv-fx-model.js M:web/public/sv-driver/sv-driver-hub.js M:web/public/sv-driver/sv-driver.css M:web/public/sv-driver/sv-glb-stage.bundle.js M:web/public/sv-driver/sv-glb-stage.js A:web/public/sv-model/mto.js A:web/public/sv-model/mto/cold/SV_MTO_COLD_CABINET_v02.webp A:web/public/sv-model/mto/cold/SV_MTO_COLD_CONSOLE_v02.webp A:web/public/sv-model/mto/cold/SV_MTO_COLD_P504_v02.webp A:web/public/sv-model/mto/cold/SV_MTO_COLD_P505_v02.webp A:web/public/sv-model/mto/cold/SV_MTO_COLD_P508_v02.webp A:web/public/sv-model/mto/cold/SV_MTO_COLD_PROXY_v02.webp A:web/public/sv-model/mto/cold/SV_MTO_COLD_STAGE_v02.webp
 CHG|2026-12-02 14:09|ag/workers-catalog-bundle-v02|L5v02|M:contracts/ENDPOINTS.md M:web/components/sv-dna-body.html M:web/i18n/en.schema.json M:web/i18n/id.schema.json M:web/i18n/ja.schema.json M:web/i18n/ms.schema.json M:web/i18n/th.schema.json M:web/i18n/vi.schema.json M:web/i18n/zh-hans-cn.schema.json M:web/i18n/zh-hant-tw.schema.json M:web/theme.config.json M:web/theme.schema.json M:workers/REGISTRY.md M:workers/bundle/src/index.js
 CHG|2026-12-03 01:28|ag/workers-catalog-bundle-v02|L5v02|M:contracts/ENDPOINTS.md M:web/components/sv-dna-body.html M:web/i18n/en.schema.json M:web/i18n/id.schema.json M:web/i18n/ja.schema.json M:web/i18n/ms.schema.json M:web/i18n/th.schema.json M:web/i18n/vi.schema.json M:web/i18n/zh-hans-cn.schema.json M:web/i18n/zh-hant-tw.schema.json M:web/theme.config.json M:web/theme.schema.json M:workers/REGISTRY.md A:workers/bundle/CHANGELOG.md A:workers/bundle/CONTRACT.md A:workers/bundle/DEPLOY.md A:workers/bundle/README.md A:workers/bundle/migrations/0001_init_bundle_v02.sql A:workers/bundle/migrations/0002_seed_bundle_rules_v02.sql A:workers/bundle/migrations/console/0001_init_bundle_v02.console.sql A:workers/bundle/migrations/console/0002_seed_bundle_rules_v02.console.sql A:workers/bundle/src/engine/evaluator.js M:workers/bundle/src/index.js A:workers/bundle/src/ports/catalogPort.js A:workers/bundle/src/ports/promotionPort.ts A:workers/bundle/src/ports/shippingPort.js A:workers/bundle/tests/sandbox_v_wk_01_12.mjs A:workers/bundle/wrangler.toml A:workers/catalog/CHANGELOG.md A:workers/catalog/CONTRACT.md A:workers/catalog/DEPLOY.md A:workers/catalog/README.md A:workers/catalog/migrations/0001_init_catalog.sql A:workers/catalog/migrations/0002_seed_catalog_v1.sql A:workers/catalog/migrations/console/0001_init_catalog.console.sql A:workers/catalog/migrations/console/0002_seed_catalog_v1.console.sql A:workers/catalog/src/index.js A:workers/catalog/src/queries.js A:workers/catalog/src/sanitizer.js A:workers/catalog/src/shoplineSync.js A:workers/catalog/tests/catalog_unit.mjs A:workers/catalog/wrangler.toml
+CHG|2026-12-03 07:52|ag/bundle-discount-autosync-v01|L5v02|M:contracts/ENDPOINTS.md M:workers/REGISTRY.md M:workers/bundle/CHANGELOG.md M:workers/bundle/CONTRACT.md M:workers/bundle/DEPLOY.md M:workers/bundle/src/engine/evaluator.js M:workers/bundle/src/index.js M:workers/bundle/src/ports/catalogPort.js M:workers/bundle/wrangler.toml M:workers/catalog/CHANGELOG.md M:workers/catalog/CONTRACT.md M:workers/catalog/DEPLOY.md M:workers/catalog/src/index.js M:workers/catalog/src/queries.js M:workers/catalog/src/shoplineSync.js M:workers/catalog/wrangler.toml
 <!-- /CHANGES -->
 
 ## 4. 拉取记录
 <!-- PULLS -->
-PULL|ag/bundle-B-L5v02|577a506dcf|2026-12-02 11:38|重叠1个文件
 PULL|ag/bundle-B-L5v02|577a506dcf|2026-12-02 11:39|重叠1个文件
 PULL|ag/mto-A-L5v02|f42e910c46|2026-12-02 12:35|重叠11个文件
 PULL|ag/workers-catalog-bundle-v02|3c6c934eb5|2026-12-02 13:52|重叠9个文件
 PULL|ag/workers-catalog-bundle-v02|ad0c26bd46|2026-12-03 01:28|无重叠
+PULL|ag/bundle-discount-autosync-v01|4420612280|2026-12-03 07:52|重叠30个文件
 <!-- /PULLS -->
 
 ## 5. 依赖其他模板内部组件（DEP|被依赖模板|路径|被依赖方基线SHA|时间）
@@ -727,26 +736,6 @@ PULL|ag/workers-catalog-bundle-v02|ad0c26bd46|2026-12-03 01:28|无重叠
 
 ## 6. 已保留的源实现（SRC|批次|分支|路径|修改前基线SHA|KEPT/HOLD；仅全局/驱动层）
 <!-- SOURCES -->
-SRC|20261202-124942_ag-mto-A-L5v02|ag/mto-A-L5v02|web/components/sv-dna-body.html|f42e910c46|KEPT
-SRC|20261202-124942_ag-mto-A-L5v02|ag/mto-A-L5v02|web/components/sv-dna-head.html|f42e910c46|KEPT
-SRC|20261202-124942_ag-mto-A-L5v02|ag/mto-A-L5v02|web/i18n/en.schema.json|f42e910c46|KEPT
-SRC|20261202-124942_ag-mto-A-L5v02|ag/mto-A-L5v02|web/i18n/id.schema.json|f42e910c46|KEPT
-SRC|20261202-124942_ag-mto-A-L5v02|ag/mto-A-L5v02|web/i18n/ja.schema.json|f42e910c46|KEPT
-SRC|20261202-124942_ag-mto-A-L5v02|ag/mto-A-L5v02|web/i18n/ms.schema.json|f42e910c46|KEPT
-SRC|20261202-124942_ag-mto-A-L5v02|ag/mto-A-L5v02|web/i18n/th.schema.json|f42e910c46|KEPT
-SRC|20261202-124942_ag-mto-A-L5v02|ag/mto-A-L5v02|web/i18n/vi.schema.json|f42e910c46|KEPT
-SRC|20261202-124942_ag-mto-A-L5v02|ag/mto-A-L5v02|web/i18n/zh-hans-cn.schema.json|f42e910c46|KEPT
-SRC|20261202-124942_ag-mto-A-L5v02|ag/mto-A-L5v02|web/i18n/zh-hant-tw.schema.json|f42e910c46|KEPT
-SRC|20261202-124942_ag-mto-A-L5v02|ag/mto-A-L5v02|web/public/sv-dna/dna.tokens.css|f42e910c46|KEPT
-SRC|20261202-124942_ag-mto-A-L5v02|ag/mto-A-L5v02|web/public/sv-dna/sv-core.js|f42e910c46|KEPT
-SRC|20261202-124942_ag-mto-A-L5v02|ag/mto-A-L5v02|web/public/sv-driver/catalog-adapter/CatalogFeedAdapter.js|f42e910c46|KEPT
-SRC|20261202-124942_ag-mto-A-L5v02|ag/mto-A-L5v02|web/public/sv-driver/catalog-adapter/schema.v1.json|f42e910c46|KEPT
-SRC|20261202-124942_ag-mto-A-L5v02|ag/mto-A-L5v02|web/public/sv-driver/fx/REGISTRY.json|f42e910c46|KEPT
-SRC|20261202-124942_ag-mto-A-L5v02|ag/mto-A-L5v02|web/public/sv-driver/fx/model/sv-fx-model.js|f42e910c46|KEPT
-SRC|20261202-124942_ag-mto-A-L5v02|ag/mto-A-L5v02|web/public/sv-driver/sv-driver-hub.js|f42e910c46|KEPT
-SRC|20261202-124942_ag-mto-A-L5v02|ag/mto-A-L5v02|web/public/sv-driver/sv-driver.css|f42e910c46|KEPT
-SRC|20261202-124942_ag-mto-A-L5v02|ag/mto-A-L5v02|web/public/sv-driver/sv-glb-stage.bundle.js|f42e910c46|KEPT
-SRC|20261202-124942_ag-mto-A-L5v02|ag/mto-A-L5v02|web/public/sv-driver/sv-glb-stage.js|f42e910c46|KEPT
 SRC|20261202-140906_ag-workers-catalog-bundle-v02|ag/workers-catalog-bundle-v02|contracts/ENDPOINTS.md|3c6c934eb5|KEPT
 SRC|20261202-140906_ag-workers-catalog-bundle-v02|ag/workers-catalog-bundle-v02|web/components/sv-dna-body.html|3c6c934eb5|KEPT
 SRC|20261202-140906_ag-workers-catalog-bundle-v02|ag/workers-catalog-bundle-v02|web/i18n/en.schema.json|3c6c934eb5|KEPT
@@ -775,6 +764,22 @@ SRC|20261203-012809_ag-workers-catalog-bundle-v02|ag/workers-catalog-bundle-v02|
 SRC|20261203-012809_ag-workers-catalog-bundle-v02|ag/workers-catalog-bundle-v02|web/theme.schema.json|ad0c26bd46|KEPT
 SRC|20261203-012809_ag-workers-catalog-bundle-v02|ag/workers-catalog-bundle-v02|workers/REGISTRY.md|ad0c26bd46|KEPT
 SRC|20261203-012809_ag-workers-catalog-bundle-v02|ag/workers-catalog-bundle-v02|workers/bundle/src/index.js|ad0c26bd46|KEPT
+SRC|20261203-075223_ag-bundle-discount-autosync-v01|ag/bundle-discount-autosync-v01|contracts/ENDPOINTS.md|4420612280|KEPT
+SRC|20261203-075223_ag-bundle-discount-autosync-v01|ag/bundle-discount-autosync-v01|workers/REGISTRY.md|4420612280|KEPT
+SRC|20261203-075223_ag-bundle-discount-autosync-v01|ag/bundle-discount-autosync-v01|workers/bundle/CHANGELOG.md|4420612280|KEPT
+SRC|20261203-075223_ag-bundle-discount-autosync-v01|ag/bundle-discount-autosync-v01|workers/bundle/CONTRACT.md|4420612280|KEPT
+SRC|20261203-075223_ag-bundle-discount-autosync-v01|ag/bundle-discount-autosync-v01|workers/bundle/DEPLOY.md|4420612280|KEPT
+SRC|20261203-075223_ag-bundle-discount-autosync-v01|ag/bundle-discount-autosync-v01|workers/bundle/src/engine/evaluator.js|4420612280|KEPT
+SRC|20261203-075223_ag-bundle-discount-autosync-v01|ag/bundle-discount-autosync-v01|workers/bundle/src/index.js|4420612280|KEPT
+SRC|20261203-075223_ag-bundle-discount-autosync-v01|ag/bundle-discount-autosync-v01|workers/bundle/src/ports/catalogPort.js|4420612280|KEPT
+SRC|20261203-075223_ag-bundle-discount-autosync-v01|ag/bundle-discount-autosync-v01|workers/bundle/wrangler.toml|4420612280|KEPT
+SRC|20261203-075223_ag-bundle-discount-autosync-v01|ag/bundle-discount-autosync-v01|workers/catalog/CHANGELOG.md|4420612280|KEPT
+SRC|20261203-075223_ag-bundle-discount-autosync-v01|ag/bundle-discount-autosync-v01|workers/catalog/CONTRACT.md|4420612280|KEPT
+SRC|20261203-075223_ag-bundle-discount-autosync-v01|ag/bundle-discount-autosync-v01|workers/catalog/DEPLOY.md|4420612280|KEPT
+SRC|20261203-075223_ag-bundle-discount-autosync-v01|ag/bundle-discount-autosync-v01|workers/catalog/src/index.js|4420612280|KEPT
+SRC|20261203-075223_ag-bundle-discount-autosync-v01|ag/bundle-discount-autosync-v01|workers/catalog/src/queries.js|4420612280|KEPT
+SRC|20261203-075223_ag-bundle-discount-autosync-v01|ag/bundle-discount-autosync-v01|workers/catalog/src/shoplineSync.js|4420612280|KEPT
+SRC|20261203-075223_ag-bundle-discount-autosync-v01|ag/bundle-discount-autosync-v01|workers/catalog/wrangler.toml|4420612280|KEPT
 <!-- /SOURCES -->
 
 ## 7. 异常与人工备注

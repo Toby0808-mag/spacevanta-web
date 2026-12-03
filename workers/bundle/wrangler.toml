@@ -7,11 +7,13 @@ main = "src/index.js"
 compatibility_date = "2025-11-01"
 
 [vars]
-WORKER_VERSION = "bundle-r002"
-SCHEMA_VERSION = "0002"
+WORKER_VERSION = "bundle-r003"
+SCHEMA_VERSION = "0003"
 DEFAULT_MARKET = "hk"
 PROMOTION_V2_LIVE = "false"
 MIXED_MTO_GATE_ENABLED = "true"
+AUTO_DISCOUNT_SYNC_ENABLED = "false"
+SHOPLINE_API_VERSION = "v20260901"
 ALLOWED_ORIGINS = "https://spacevanta.com,https://www.spacevanta.com,https://space-206e.myshopline.com"
 
 # D1 database (production database_id filled by user per CFOPS/DEPLOY.md; local T07 uses isolated SQLite)
@@ -29,6 +31,10 @@ service = "space-vanta-catalog"
 [[services]]
 binding = "SHIPPING"
 service = "space-vanta-shipping-intelligence"
+
+# Daily 04:15 UTC discount rule drift reconciliation (staggered 15m after catalog 04:00 UTC full sync)
+[triggers]
+crons = ["15 4 * * *"]
 
 # Optional Promotion Service Binding (uncomment when Promotion v2 branch deploys and flip PROMOTION_V2_LIVE="true")
 # [[services]]

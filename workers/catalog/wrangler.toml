@@ -6,8 +6,8 @@ main = "src/index.js"
 compatibility_date = "2025-11-01"
 
 [vars]
-WORKER_VERSION = "catalog-r001"
-SCHEMA_VERSION = "0002"
+WORKER_VERSION = "catalog-r002"
+SCHEMA_VERSION = "0003"
 DEFAULT_MARKET = "hk"
 CA_PHASE1_NONFOOD_ONLY = "true"
 ALLOW_SEED_FALLBACK = "true"

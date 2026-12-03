@@ -1,27 +1,28 @@
-# DEPLOY & ROLLBACK CHECKLIST · space-vanta-bundle (`bundle-r002`)
+# DEPLOY & ROLLBACK CHECKLIST · space-vanta-bundle (`bundle-r003`)
 
-> 执行人：**用户**（按协议 14 §1/§4-6；涉及折扣与运费路径改动，放量前须按协议 14 §4-4 先在 US 真实下单测一单）。
+> 执行人：**用户**（按协议 14 §1/§4-6；涉及折扣与运费路径改动，放量前须按协议 14 §4-4 先跑 `dryRun: true` 再在 US 真实下单测一单）。
 
 ## 1. 前置依赖
-1. `space-vanta-catalog`（`catalog-r001`）已先完成部署、`sv_catalog_db` 迁移及 `/health` 200 自检。
-2. `requests/BACKEND/workers-catalog-and-bundle-v02.approval.md` 与 `requests/CFOPS/catalog-bundle-bindings-v02.approval.md` 已落 `main`。
+1. `space-vanta-catalog`（`catalog-r002`）已先完成部署、`sv_catalog_db` 迁移及 `/health` 200 自检。
+2. `requests/BACKEND/workers-catalog-and-bundle-v02.approval.md`、`requests/BACKEND/bundle-discount-autosync-v01.approval.md` 与对应 `CFOPS` 批准单已落 `main`。
 
 ## 2. 本次需核对/新增的绑定、变量与密钥
-1. **D1 数据库**：新建独立库 `sv_bundle_db` 并绑定为 `DB`（填入生产 `database_id`；**不动历史 `space-vanta-bundle-db`**，保障现网 `shipping-intelligence` / `mto-status` 零抖动）。
+1. **D1 数据库**：绑定 `sv_bundle_db`（或专用 Bundle v02 库）为 `DB`。
 2. **Service Bindings**：
    - `CATALOG` -> `space-vanta-catalog`（Production）
    - `SHIPPING` -> `space-vanta-shipping-intelligence`（Production，只读）
    - `PROMOTION` -> **本期暂不绑定（Privilege Worker 已按用户指令 DEFERRED）**，保持 `PROMOTION_V2_LIVE="false"` 即可独立运行。
 3. **Secrets**（`wrangler secret put` 或 Dashboard 加密变量注入，仓库零明文）：
    - `ADMIN_KEY`
-   - `SHOPLINE_WEBHOOK_SECRET`
+   - `SHOPLINE_ACCESS_TOKEN`（`Space Vanta Bundle` 自定义应用令牌，具备 `read_products, read_price_rules, write_price_rules, write_discounts` 权限）
+   - `SHOPLINE_WEBHOOK_SECRET`（兼容 `SHOPLINE_APP_SECRET`）
    - `PRIV_TOKEN_SIGNING_SECRET`（强随机 64 位 Hex，校验会员令牌 HMAC-SHA256）
-4. **Vars**（见 `wrangler.toml`）：`WORKER_VERSION="bundle-r002"`、`SCHEMA_VERSION="0002"`、`PROMOTION_V2_LIVE="false"`、`MIXED_MTO_GATE_ENABLED="true"`、`DEFAULT_MARKET="hk"`、`ALLOWED_ORIGINS`。
-5. **Shopline Plan 1-A 折扣码核对**：确认后台存在 `SV-ROUTINE-5`（5%）、`SV-ROUTINE-8`（8%）、`SV-ROUTINE-10`（10%）、`SV-ROUTINE-10-PRIV`（10%）。
+4. **Vars**（见 `wrangler.toml`）：`WORKER_VERSION="bundle-r003"`、`SCHEMA_VERSION="0003"`、`PROMOTION_V2_LIVE="false"`、`MIXED_MTO_GATE_ENABLED="true"`、`AUTO_DISCOUNT_SYNC_ENABLED="false"`（先跑 `dryRun: true` 验收后翻转为 `"true"`）、`SHOPLINE_API_VERSION="v20260901"`、`DEFAULT_MARKET="hk"`、`ALLOWED_ORIGINS`。
+5. **Cron Triggers**：`15 4 * * *`（每日 UTC 04:15 自动巡检并自愈 Shopline 四档套组折扣规则）。
 
 ## 3. 部署顺序
 1. 执行线上 `sv_bundle_db` 迁移（二选一）：
-   - 控制台单行输入框（推荐无 CLI 时）：依次粘贴 `migrations/console/0001_init_bundle_v02.console.sql` 与 `migrations/console/0002_seed_bundle_rules_v02.console.sql`
+   - 控制台单行输入框（推荐无 CLI 时）：依次粘贴 `migrations/console/0001_init_bundle_v02.console.sql`、`migrations/console/0002_seed_bundle_rules_v02.console.sql`、`migrations/console/0003_bundle_discount_autosync.console.sql`（若已在跑 `bundle-r002`，只需追加粘贴 `0003`）
    - CLI：`wrangler d1 migrations apply sv_bundle_db --remote --config workers/bundle/wrangler.toml`
 2. 上传并部署 Worker 代码（二选一）：
    - **Cloudflare Dashboard 直接上传**：使用三端交付包中的预编译单文件 `space-vanta-bundle.worker.js`（TS 已预编译为纯 JS ES Module，零外部依赖，Compatibility Date ≥ `2025-11-01`），随后绑定 D1 `DB`、`CATALOG`、`SHIPPING` 及变量/Secrets。

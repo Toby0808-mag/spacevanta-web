@@ -8,7 +8,8 @@
  * - Zero KV trading keys (D1 sv_bundle_db only)
  * - Preserves backward-compatible /bundle/pool, /bundle/featured, /bundle/offer, /bundle/set, /bundle/signal, /health
  */
-import { evaluateScenesList, evaluateBundleRequest, normalizeMarket } from './engine/evaluator.js';
+import { evaluateScenesList, evaluateBundleRequest, matchCartPurchaseEvent, normalizeMarket } from './engine/evaluator.js';
+import { syncBundleDiscountsWithShopline, getDiscountsAdminStatus } from './engine/discountSync.js';
 import { fetchBundlePoolFromCatalog } from './ports/catalogPort.js';
 import { deductCreditOnOrderPaid, verifyHmacSignature } from './ports/promotionPort.ts';
 
@@ -51,6 +52,14 @@ function extractCustomerAssertion(req) {
   return { customerId, customerEmail, customerTs, customerSig };
 }
 
+function verifyAdminHeader(req, env) {
+  const expected = env.ADMIN_KEY || env.ADMIN_SYNC_TOKEN || '';
+  if (!expected) return false;
+  const auth = req.headers.get('Authorization') || '';
+  const xAdmin = req.headers.get('x-sv-admin') || '';
+  return auth === `Bearer ${expected}` || xAdmin === expected;
+}
+
 function jsonResponse(body, status = 200, corsHeaders = {}, extraHeaders = {}) {
   return new Response(JSON.stringify(body), {
     status,
@@ -79,7 +88,7 @@ async function handleLegacyOffer(env, urlParams) {
   const matched = tiers.find((t) => count >= t.min && count <= t.max) || null;
   return {
     ok: true,
-    version: env.WORKER_VERSION || 'bundle-r002',
+    version: env.WORKER_VERSION || 'bundle-r003',
     count,
     tiers,
     activeTier: matched,
@@ -89,6 +98,19 @@ async function handleLegacyOffer(env, urlParams) {
 }
 
 export default {
+  async scheduled(event, env, ctx) {
+    if (String(env.AUTO_DISCOUNT_SYNC_ENABLED || 'false').toLowerCase() !== 'true') {
+      return;
+    }
+    ctx.waitUntil(
+      syncBundleDiscountsWithShopline(env, {
+        triggerSource: `cron:${event?.cron || '15 4 * * *'}`,
+        dryRun: false,
+        apply: true
+      }).catch(() => {})
+    );
+  },
+
   async fetch(req, env) {
     const url = new URL(req.url);
     const path = url.pathname;
@@ -124,13 +146,14 @@ export default {
       return jsonResponse({
         ok,
         service: 'space-vanta-bundle',
-        version: env.WORKER_VERSION || 'bundle-r002',
-        schemaVersion: env.SCHEMA_VERSION || '0002',
+        version: env.WORKER_VERSION || 'bundle-r003',
+        schemaVersion: env.SCHEMA_VERSION || '0003',
         d1Ready,
         catalogReady,
         shippingBound,
         promotionBound,
-        promotionV2Live: String(env.PROMOTION_V2_LIVE || 'false').toLowerCase() === 'true'
+        promotionV2Live: String(env.PROMOTION_V2_LIVE || 'false').toLowerCase() === 'true',
+        autoDiscountSyncEnabled: String(env.AUTO_DISCOUNT_SYNC_ENABLED || 'false').toLowerCase() === 'true'
       }, ok ? 200 : 503, cors);
     }
 
@@ -138,10 +161,37 @@ export default {
       return jsonResponse({
         ok: true,
         service: 'space-vanta-bundle',
-        version: env.WORKER_VERSION || 'bundle-r002',
-        schemaVersion: env.SCHEMA_VERSION || '0002',
-        contractVersion: '2.0.0'
+        version: env.WORKER_VERSION || 'bundle-r003',
+        schemaVersion: env.SCHEMA_VERSION || '0003',
+        contractVersion: '2.1.0'
       }, 200, cors);
+    }
+
+    // Admin Discount Auto-Provisioning & Status Routes (Bearer / x-sv-admin header only per Protocol 14 §3-4)
+    if (path === '/bundle/admin/discounts-status' && req.method === 'GET') {
+      if (!env.DB) return jsonResponse({ ok: false, error: 'db_unavailable' }, 503, cors);
+      if (!verifyAdminHeader(req, env)) {
+        return jsonResponse({ ok: false, error: 'unauthorized' }, 401, cors);
+      }
+      const status = await getDiscountsAdminStatus(env);
+      return jsonResponse(status, 200, cors);
+    }
+
+    if (path === '/bundle/admin/sync-discounts' && req.method === 'POST') {
+      if (!env.DB) return jsonResponse({ ok: false, error: 'db_unavailable' }, 503, cors);
+      if (!verifyAdminHeader(req, env)) {
+        return jsonResponse({ ok: false, error: 'unauthorized' }, 401, cors);
+      }
+      const body = await req.json().catch(() => ({}));
+      const res = await syncBundleDiscountsWithShopline(env, {
+        triggerSource: 'admin_api',
+        dryRun: typeof body.dryRun === 'boolean' ? body.dryRun : null,
+        apply: Boolean(body.apply),
+        forceRebuild: Boolean(body.forceRebuild),
+        retireAll: Boolean(body.retireAll),
+        allowStorewideFallback: Boolean(body.allowStorewideFallback)
+      });
+      return jsonResponse(res, res.ok ? 200 : 502, cors);
     }
 
     // Verified Shopline orders/paid webhook -> atomic idempotent privilege seat credit deduction
@@ -199,7 +249,7 @@ export default {
     const assertionHeaders = extractCustomerAssertion(req);
 
     try {
-      // Formal v02 Three-Mode Endpoints
+      // Formal v02 Three-Mode + r003 Smart Cart Event Endpoints
       if (path === '/bundle/scenes' && req.method === 'GET') {
         const data = await evaluateScenesList(env, url.searchParams, null, assertionHeaders);
         return jsonResponse(data, 200, cors, cacheHeader);
@@ -212,6 +262,11 @@ export default {
       if (path === '/bundle/evaluate' && req.method === 'POST') {
         const body = await req.json().catch(() => ({}));
         const data = await evaluateBundleRequest(env, body, assertionHeaders);
+        return jsonResponse(data, 200, cors, { 'Cache-Control': 'no-store' });
+      }
+      if (path === '/bundle/match-cart' && req.method === 'POST') {
+        const body = await req.json().catch(() => ({}));
+        const data = await matchCartPurchaseEvent(env, body, assertionHeaders);
         return jsonResponse(data, 200, cors, { 'Cache-Control': 'no-store' });
       }
 

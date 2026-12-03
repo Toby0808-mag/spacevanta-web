@@ -37,6 +37,7 @@ REVIEW|2026-12-02 11:27|ag/sv-dna-global-kit-b-v02|d-01,sv-dna-global-kit,sv-tag
 REVIEW|2026-12-02 09:41|ag/bundle-B-L5v02|auto-mproto,bundle,catalog,glb,l5v02,sfx3|0
 REVIEW|2026-12-02 12:35|ag/mto-A-L5v02|catalog-adapter,l5v02,model-ecosystem,mto,sfx3|0
 REVIEW|2026-12-02 13:52|ag/workers-catalog-bundle-v02|bundle,catalog,d1,sandbox,workers|0
+REVIEW|2026-12-03 07:31|ag/bundle-discount-autosync-v01|bundle,catalog,d1,discount-autosync,metafields,sandbox,workers|0
 <!-- /REVIEWS -->
 
 ## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
@@ -70,6 +71,7 @@ TRY|T0026|2026-12-02 10:31|ag/bundle-B-L5v02|PASS|auto-mproto,bundle,catalog,glb
 TRY|T0027|2026-12-02 12:49|ag/mto-A-L5v02|PASS|catalog-adapter,fusion,l3r2-a,l5v02,model-ecosystem,mto,sfx3|MTO L3r2-A (L5@v02.1) final delivery rebase & shared-layer fusion with Bundle L3r2-B|Lossless 4-part rebase onto main (PR #61/#63/#65/#66): unified CatalogFeedAdapter v1.1.0, single master SFX-3 sv-fx-model.js v1.1.0, recompiled sv-glb-stage.bundle.js, r2/r1 manifest calibration, 100% coexistence + 20/20 dual-engine GLB pass.|-
 TRY|T0028|2026-12-02 14:09|ag/workers-catalog-bundle-v02|PASS|bundle,catalog,d1,sandbox,workers|完成 workers/catalog v01 正式建设与 workers/bundle v02 三态引擎校准及 T07 12/12 沙盒验证|首轮发现 migrations/*.console.sql 会被 wrangler d1 migrations apply 重复扫描，已迁至 migrations/console/；三 Worker 本地 Service Binding (catalog+bundle+只读 shipping-intelligence) 跑通 V-WK-01..12 全部 12/12 PASS，零改动 protected-data/checkout，零 KV 交易键|-
 TRY|T0029|2026-12-03 02:10|ag/workers-catalog-bundle-v02|PASS|bundle,catalog,cloudflare-upload,l4-pass,sandbox,workers|对齐 L4 终审项（tasting_sachet / Consolidated DDP Parcel / GET /scene/items 兼容）并输出 Cloudflare 单文件直传三端交付包|并行运行多 wrangler dev 进程需分配独立 --persist-to 目录与 --inspector-port 避免 SQLITE_BUSY/端口冲突；使用 wrangler deploy --dry-run --outdir 编译出的单文件 space-vanta-catalog.worker.js 与 space-vanta-bundle.worker.js 直接挂 workerd 复跑 V-WK-01..12 达成 12/12 PASS|隔离 persist-to 与 inspector-port 后零锁冲突
+TRY|T0030|2026-12-03 07:52|ag/bundle-discount-autosync-v01|PASS|bundle,catalog,d1,discount-autosync,metafields,sandbox,workers|落地 catalog-r002 增量元字段与滚动游标及 bundle-r003 D1驱动Shopline自动建码与购买事件智能判档|查明 Shopline 手动建元字段默认 MERCHANT_READ_WRITE 屏蔽自定义 App 读取并补齐 21 项 access.admin=NONE 字典与滚动游标及 smart_collections；实现 PriceRule+DiscountCode 自动建码负号自适应半程回滚漂移自愈与 match-cart 实时判档防套利；T07 隔离沙盒 20/20 PASS|跨阶段启停清理 ~/.config/.wrangler/registry 并使用 --var 注入避免本地 Service Binding 陈旧端口缓存
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）
@@ -88,4 +90,5 @@ SUCC|T0024|2026-12-02 09:40|cfops,l5v02,mto,request,sfx3|待 Gemini 复核 V1/P1
 SUCC|T0025|2026-12-02 11:27|d-01,sv-dna-global-kit,sv-tagcard|Merge Track 1 to main and execute Track 2/3/4 (global-cart, global-pdp, global-collection)
 SUCC|T0026|2026-12-02 10:31|auto-mproto,bundle,catalog,glb,l5v02,sfx3|L3r2-B (L5@v02) 三端终态封板合入 main，作为 ag/mto-A-L5v02 共享驱动层变基并流基准
 SUCC|T0028|2026-12-02 14:09|bundle,catalog,d1,sandbox,workers|待用户 gov/ 分支落签 BACKEND/CFOPS/DEFERRED 批准后合入 main 并按 DEPLOY.md 部署及 US 试单
+SUCC|T0030|2026-12-03 07:52|bundle,catalog,d1,discount-autosync,metafields,sandbox,workers|待用户解锁 Shopline 元字段 App 读取权限并执行 dryRun->apply 自动建码，实机验收通过后随 PR #70/#84 批次落签合入
 <!-- /SUCCESS -->
