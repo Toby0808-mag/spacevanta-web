@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="en" data-sv-motion="on" data-sv-season="on" data-sv-tier="r2" data-sv-market="us" data-sv-auth="guest">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Space Vanta — Privilege Pass (L3 Interactive Preview v01)</title>
+  <style>
+    :root {
+      /* RES-01 Brand DNA Palette (0.1.1) — ONLY place hex colors appear */
+      --sv-paper: #FBF7F0;
+      --sv-paper-subtle: #F3EFE8;
+      --sv-paper-card: #FFFFFF;
+      --sv-ink: #252321;
+      --sv-ink-muted: #5C5752;
+      --sv-border: #DDD6CC;
+      --sv-gunmetal-deep: #1E2128;
+      --sv-gunmetal: #313540;
+      --sv-gunmetal-mid: #464C5B;
+      --sv-gunmetal-light: #6B7285;
+      --sv-silver: #C8CDD8;
+      --sv-on-metal: #F7F5F0;
+      --sv-on-metal-muted: #C9CFD8;
+      --sv-seam: #1D6BFF;
+      --sv-seam-aura: #E5FFFF;
+      --sv-sage-tint: #E6EFEA;
+      --sv-sage-ink: #1C4532;
+      --sv-sage-border: #B5CFC2;
+      --sv-amber-tint: #F7EFE2;
+      --sv-amber-ink: #6B4513;
+      --sv-amber-border: #DFC8A4;
+      --sv-danger-tint: #F9EAE8;
+      --sv-danger-ink: #7A231D;
+      --sv-danger-border: #E0B4B0;
+      --sv-shadow-soft: rgba(30, 33, 40, 0.08);
+      --sv-shadow-metal: rgba(18, 20, 26, 0.28);
+      --sv-sheen-hi: rgba(255, 255, 255, 0.10);
+      --sv-sheen-zero: rgba(255, 255, 255, 0.00);
+      --sv-seam-glow: rgba(29, 107, 255, 0.24);
+
+      /* Layout & Typography Tokens */
+      --sv-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --sv-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sv-radius-sm: 6px;
+      --sv-radius-md: 12px;
+      --sv-radius-lg: 18px;
+      --sv-max-w: 1280px;
+      --sv-fx-dur: 420ms;
+      --sv-fx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-sv-motion="off"] {
+      --sv-fx-dur: 0ms;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      :root {
+        --sv-fx-dur: 0ms;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--sv-paper);
+      color: var(--sv-ink);
+      font-family: var(--sv-font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ordinary small text links: ink + underline (14.66:1 AAA, never seam blue) */
+    a.sv-link {
+      color: var(--sv-ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    a.sv-link:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--sv-seam);
+      outline-offset: 2px;
+    }
+
+    /* Z1 Hard-Freeze: Buttons & Numeric Figures strictly 0ms */
+    .sv-z1-btn,
+    .sv-num {
+      transition: none;
+      animation: none;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =========================================================================
+       L3 OFFLINE SIMULATOR DOCK (Preview-Only Harness, outside theme section)
+       ========================================================================= */
+    .l3-dock {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background-color: var(--sv-gunmetal-deep);
+      color: var(--sv-on-metal);
+      border-bottom: 2px solid var(--sv-seam);
+      padding: 10px 16px;
+      font-size: 12px;
+    }
+    .l3-dock-inner {
+      max-width: var(--sv-max-w);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+    }
+    .l3-dock-title {
+      font-family: var(--sv-font-mono);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--sv-seam-aura);
+      margin-right: 4px;
+    }
+    .l3-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .l3-label {
+      color: var(--sv-on-metal-muted);
+      font-family: var(--sv-font-mono);
+    }
+    .l3-btn {
+      background-color: var(--sv-gunmetal);
+      color: var(--sv-on-metal);
+      border: 1px solid var(--sv-gunmetal-light);
+      border-radius: var(--sv-radius-sm);
+      padding: 4px 9px;
+      font-size: 12px;
+      cursor: pointer;
+      font-family: var(--sv-font-mono);
+    }
+    .l3-btn[aria-pressed="true"] {
+      background-color: var(--sv-seam);
+      border-color: var(--sv-seam-aura);
+      color: var(--sv-paper-card);
+      font-weight: 700;
+    }
+    .l3-btn-warn[aria-pressed="true"] {
+      background-color: var(--sv-danger-ink);
+      border-color: var(--sv-danger-border);
+    }
+    .l3-telemetry {
+      margin-left: auto;
+      font-family: var(--sv-font-mono);
+      font-size: 11px;
+      color: var(--sv-seam-aura);
+      background-color: var(--sv-gunmetal);
+      padding: 4px 8px;
+      border-radius: var(--sv-radius-sm);
+      border: 1px solid var(--sv-gunmetal-light);
+    }
+
+    /* =========================================================================
+       TOP TRUST ANNOUNCEMENT BAR (Market-Driven DDP Strip)
+       ========================================================================= */
+    .sv-announce {
+      background-color: var(--sv-paper-subtle);
+      border-bottom: 1px solid var(--sv-border);
+      padding: 8px 16px;
+      font-size: 13px;
+      text-align: center;
+      color: var(--sv-ink);
+    }
+    .sv-announce-inner {
+      max-width: var(--sv-max-w);
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sv-badge-sage {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background-color: var(--sv-sage-tint);
+      color: var(--sv-sage-ink);
+      border: 1px solid var(--sv-sage-border);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .sv-badge-amber {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background-color: var(--sv-amber-tint);
+      color: var(--sv-amber-ink);
+      border: 1px solid var(--sv-amber-border);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* =========================================================================
+       MAIN CONTAINER (Warm Paper Dominant: W/C = 2.21 >= 1.60)
+       ========================================================================= */
+    .sv-priv-page {
+      max-width: var(--sv-max-w);
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .sv-breadcrumb {
+      font-size: 13px;
+      color: var(--sv-ink-muted);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================================================
+       SECTION 1: C-02 SPLIT PASSBOOK VAULT HERO (High DNA: Desktop alpha=28.0%)
+       Five-step brushed gunmetal ramp (bright silver confined to final 18%)
+       ========================================================================= */
+    .sv-vault-hero {
+      position: relative;
+      border-radius: var(--sv-radius-lg);
+      overflow: hidden;
+      background: linear-gradient(
+        132deg,
+        var(--sv-gunmetal-deep) 0%,
+        var(--sv-gunmetal) 36%,
+        var(--sv-gunmetal-mid) 68%,
+        var(--sv-gunmetal-light) 82%,
+        var(--sv-silver) 100%
+      );
+      color: var(--sv-on-metal);
+      box-shadow: 0 18px 42px var(--sv-shadow-metal);
+      display: grid;
+      grid-template-columns: 1.25fr 3px 0.95fr;
+      min-height: 310px;
+      margin-bottom: 28px;
+    }
+
+    /* Z3 x I3 Lightweight CSS Anisotropic Sheen (P-A/r2 only; disabled on r1/motion=off) */
+    .sv-vault-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        112deg,
+        var(--sv-sheen-zero) 32%,
+        var(--sv-sheen-hi) 48%,
+        var(--sv-sheen-zero) 64%
+      );
+      opacity: 0.7;
+      transform: translateX(0);
+      transition: transform var(--sv-fx-dur) var(--sv-fx-ease), opacity var(--sv-fx-dur) var(--sv-fx-ease);
+    }
+    html[data-sv-motion="off"] .sv-vault-hero::after,
+    html[data-sv-tier="r1"] .sv-vault-hero::after {
+      opacity: 0;
+      transition: none;
+    }
+
+    /* E2 Seasonal Skin subtle border accent (bypassed when ?sv_season=off) */
+    html[data-sv-season="on"] .sv-vault-hero {
+      border: 1px solid var(--sv-gunmetal-light);
+    }
+    html[data-sv-season="off"] .sv-vault-hero {
+      border: 1px solid var(--sv-gunmetal);
+    }
+
+    .sv-vault-left {
+      padding: 32px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      z-index: 2;
+      background-color: var(--sv-gunmetal-deep);
+      opacity: 0.96;
+    }
+
+    /* PRIMARY SEAM (beta=0.46): 2px var(--sv-seam) + 1px var(--sv-seam-aura) */
+    .sv-vault-spine {
+      position: relative;
+      z-index: 3;
+      width: 3px;
+      background: linear-gradient(
+        to right,
+        var(--sv-seam) 0%,
+        var(--sv-seam) 66%,
+        var(--sv-seam-aura) 66%,
+        var(--sv-seam-aura) 100%
+      );
+      box-shadow: 0 0 12px var(--sv-seam-glow);
+      transform-origin: top center;
+      transition: transform var(--sv-fx-dur) var(--sv-fx-ease);
+    }
+
+    .sv-vault-right {
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      z-index: 2;
+      background-color: var(--sv-gunmetal);
+    }
+
+    .sv-kicker {
+      font-family: var(--sv-font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sv-seam-aura);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sv-vault-title {
+      margin: 0 0 12px;
+      font-size: 32px;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--sv-on-metal);
+    }
+
+    .sv-vault-sub {
+      margin: 0 0 22px;
+      font-size: 15px;
+      color: var(--sv-on-metal-muted);
+      max-width: 54ch;
+    }
+
+    .sv-vault-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sv-btn-primary {
+      background-color: var(--sv-paper);
+      color: var(--sv-ink);
+      border: 1px solid var(--sv-paper);
+      border-radius: var(--sv-radius-sm);
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sv-btn-secondary {
+      background-color: transparent;
+      color: var(--sv-on-metal);
+      border: 1px solid var(--sv-silver);
+      border-radius: var(--sv-radius-sm);
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sv-pass-status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--sv-gunmetal-light);
+      margin-bottom: 16px;
+      gap: 10px;
+    }
+    .sv-pass-id {
+      font-family: var(--sv-font-mono);
+      font-size: 12px;
+      color: var(--sv-on-metal-muted);
+    }
+    .sv-status-pill-lock {
+      background-color: var(--sv-gunmetal-deep);
+      color: var(--sv-seam-aura);
+      border: 1px solid var(--sv-seam);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: var(--sv-font-mono);
+    }
+    .sv-status-pill-active {
+      background-color: var(--sv-sage-tint);
+      color: var(--sv-sage-ink);
+      border: 1px solid var(--sv-sage-border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: var(--sv-font-mono);
+    }
+
+    .sv-metric-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .sv-metric-box {
+      background-color: var(--sv-gunmetal-deep);
+      border: 1px solid var(--sv-gunmetal-mid);
+      border-radius: var(--sv-radius-sm);
+      padding: 12px 10px;
+    }
+    .sv-metric-label {
+      font-size: 11px;
+      color: var(--sv-on-metal-muted);
+      margin-bottom: 4px;
+      font-family: var(--sv-font-mono);
+    }
+    .sv-metric-val {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--sv-on-metal);
+    }
+
+    .sv-vault-footnote {
+      font-size: 12px;
+      color: var(--sv-on-metal-muted);
+      border-top: 1px solid var(--sv-gunmetal-mid);
+      padding-top: 12px;
+    }
+
+    /* =========================================================================
+       ALERT / FALLBACK / CA NON-FOOD GATE BANNER (CLS = 0 reserve)
+       ========================================================================= */
+    .sv-banner {
+      border-radius: var(--sv-radius-md);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .sv-banner[hidden] {
+      display: none;
+    }
+    .sv-banner-amber {
+      background-color: var(--sv-amber-tint);
+      border: 1px solid var(--sv-amber-border);
+      color: var(--sv-amber-ink);
+    }
+    .sv-banner-danger {
+      background-color: var(--sv-danger-tint);
+      border: 1px solid var(--sv-danger-border);
+      color: var(--sv-danger-ink);
+    }
+
+    /* =========================================================================
+       SECTION 2: DYNAMIC BENTO MECHANISM DECK (Auto-reflow, CLS = 0)
+       ========================================================================= */
+    .sv-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .sv-section-title {
+      margin: 0;
+      font-size: 22px;
+      color: var(--sv-ink);
+    }
+    .sv-section-meta {
+      font-size: 13px;
+      color: var(--sv-ink-muted);
+      font-family: var(--sv-font-mono);
+    }
+
+    .sv-bento-deck {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .sv-mech-card {
+      background-color: var(--sv-paper-card);
+      border: 1px solid var(--sv-border);
+      border-radius: var(--sv-radius-md);
+      padding: 22px 24px;
+      box-shadow: 0 4px 16px var(--sv-shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+    }
+
+    /* AUXILIARY SEAM #1: Active primary mechanism top edge (2px seam) */
+    .sv-mech-card.sv-mech-featured {
+      grid-column: 1 / -1;
+      border-top: 3px solid var(--sv-seam);
+    }
+    .sv-bento-deck[data-count="1"] .sv-mech-card {
+      grid-column: 1 / -1;
+    }
+
+    .sv-mech-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sv-mech-code {
+      font-family: var(--sv-font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sv-ink-muted);
+      letter-spacing: 0.05em;
+    }
+    .sv-mech-title {
+      margin: 4px 0 0;
+      font-size: 20px;
+      color: var(--sv-ink);
+    }
+    .sv-mech-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--sv-ink-muted);
+    }
+
+    /* PM-01 Specimen Window: STRICTLY 4000-4200K warm paper, 0.0% blue light */
+    .sv-specimen-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .sv-specimen-card {
+      background-color: var(--sv-paper);
+      border: 1px solid var(--sv-border);
+      border-radius: var(--sv-radius-sm);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sv-specimen-visual {
+      background-color: var(--sv-paper-subtle);
+      border: 1px solid var(--sv-border);
+      border-radius: var(--sv-radius-sm);
+      height: 86px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--sv-ink-muted);
+    }
+    .sv-specimen-name {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--sv-ink);
+    }
+    .sv-specimen-lab {
+      font-family: var(--sv-font-mono);
+      font-size: 11px;
+      color: var(--sv-sage-ink);
+      background-color: var(--sv-sage-tint);
+      padding: 2px 7px;
+      border-radius: 4px;
+      align-self: flex-start;
+    }
+
+    .sv-btn-action {
+      background-color: var(--sv-gunmetal);
+      color: var(--sv-on-metal);
+      border: 1px solid var(--sv-gunmetal);
+      border-radius: var(--sv-radius-sm);
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+    .sv-btn-action[disabled] {
+      background-color: var(--sv-paper-subtle);
+      color: var(--sv-ink-muted);
+      border-color: var(--sv-border);
+      cursor: not-allowed;
+    }
+    .sv-btn-locked {
+      background-color: var(--sv-paper-subtle);
+      color: var(--sv-ink);
+      border: 1px dashed var(--sv-gunmetal-light);
+      border-radius: var(--sv-radius-sm);
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    /* PM-01 Interactive 5+1 Bay Guard Simulator Strip */
+    .sv-bay-strip {
+      background-color: var(--sv-paper-subtle);
+      border: 1px solid var(--sv-border);
+      border-radius: var(--sv-radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .sv-bay-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sv-mini-btn {
+      background-color: var(--sv-paper-card);
+      color: var(--sv-ink);
+      border: 1px solid var(--sv-border);
+      border-radius: var(--sv-radius-sm);
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* PM-02 Dual/Single-Track Freight Table */
+    .sv-freight-box {
+      background-color: var(--sv-paper);
+      border: 1px solid var(--sv-border);
+      border-radius: var(--sv-radius-sm);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sv-freight-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 10px;
+      background-color: var(--sv-paper-card);
+      border: 1px solid var(--sv-border);
+      border-radius: var(--sv-radius-sm);
+      font-size: 13px;
+    }
+    .sv-freight-row-l2 {
+      border-left: 3px solid var(--sv-seam);
+    }
+
+    /* PM-03 Stamp Track + AUXILIARY SEAM #2 (Stamp Ring) */
+    .sv-stamp-track {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .sv-stamp-slot {
+      background-color: var(--sv-paper);
+      border: 1px dashed var(--sv-border);
+      border-radius: var(--sv-radius-sm);
+      padding: 14px 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .sv-stamp-slot.sv-stamped {
+      background-color: var(--sv-sage-tint);
+      border: 1px solid var(--sv-sage-border);
+    }
+    .sv-stamp-ring {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--sv-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--sv-font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sv-ink-muted);
+    }
+    .sv-stamp-slot.sv-stamped .sv-stamp-ring {
+      border-color: var(--sv-seam);
+      background-color: var(--sv-paper-card);
+      color: var(--sv-sage-ink);
+    }
+
+    /* =========================================================================
+       SECTION 3: VERIFIED LEDGER & FAIR-USE CHARTER (Zero-Mutation SSR + <details>)
+       ========================================================================= */
+    .sv-ledger-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+    .sv-panel {
+      background-color: var(--sv-paper-card);
+      border: 1px solid var(--sv-border);
+      border-radius: var(--sv-radius-md);
+      padding: 22px 24px;
+    }
+    .sv-panel h3 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      color: var(--sv-ink);
+    }
+    .sv-ledger-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sv-ledger-item {
+      background-color: var(--sv-paper);
+      border: 1px solid var(--sv-border);
+      border-radius: var(--sv-radius-sm);
+      padding: 10px 12px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    details.sv-faq {
+      border-bottom: 1px solid var(--sv-border);
+      padding: 10px 0;
+    }
+    details.sv-faq:last-of-type {
+      border-bottom: none;
+    }
+    details.sv-faq summary {
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      color: var(--sv-ink);
+    }
+    details.sv-faq p {
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: var(--sv-ink-muted);
+    }
+
+    /* =========================================================================
+       LEGAL & SOLE OPERATOR FOOTER (GMC Zero-Tolerance Compliance)
+       ========================================================================= */
+    .sv-legal-footer {
+      border-top: 1px solid var(--sv-border);
+      padding-top: 20px;
+      font-size: 13px;
+      color: var(--sv-ink-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sv-legal-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================================================
+       MOBILE 375px RESPONSIVE STACK (Mobile alpha = 19.5%, 0 horizontal scroll)
+       ========================================================================= */
+    @media (max-width: 860px) {
+      .sv-vault-hero {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 3px auto;
+      }
+      .sv-vault-spine {
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(
+          to bottom,
+          var(--sv-seam) 0%,
+          var(--sv-seam) 66%,
+          var(--sv-seam-aura) 66%,
+          var(--sv-seam-aura) 100%
+        );
+      }
+      .sv-vault-left,
+      .sv-vault-right {
+        padding: 20px 18px;
+      }
+      .sv-vault-title {
+        font-size: 24px;
+      }
+      .sv-bento-deck,
+      .sv-ledger-wrap,
+      .sv-specimen-grid {
+        grid-template-columns: 1fr;
+      }
+      .sv-priv-page {
+        padding: 18px 14px 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- L3 OFFLINE SIMULATOR HARNESS -->
+  <aside class="l3-dock" aria-label="L3 Interactive Preview Controls">
+    <div class="l3-dock-inner">
+      <span class="l3-dock-title">L3 PREVIEW HARNESS</span>
+
+      <div class="l3-group">
+        <span class="l3-label">AUTH:</span>
+        <button type="button" class="l3-btn sv-z1-btn" id="ctl-auth-guest" aria-pressed="true">Guest (Only Preview)</button>
+        <button type="button" class="l3-btn sv-z1-btn" id="ctl-auth-member" aria-pressed="false">Member (Active)</button>
+      </div>
+
+      <div class="l3-group">
+        <span class="l3-label">MARKET:</span>
+        <button type="button" class="l3-btn sv-z1-btn" data-mkt="us" aria-pressed="true">/en-us/ USD</button>
+        <button type="button" class="l3-btn sv-z1-btn" data-mkt="gb" aria-pressed="false">/en-gb/ GBP</button>
+        <button type="button" class="l3-btn sv-z1-btn" data-mkt="ca" aria-pressed="false">/en-ca/ CAD (Non-Food)</button>
+        <button type="button" class="l3-btn sv-z1-btn" data-mkt="hk" aria-pressed="false">/en-hk/ HKD</button>
+      </div>
+
+      <div class="l3-group">
+        <span class="l3-label">FISSION:</span>
+        <button type="button" class="l3-btn sv-z1-btn" id="ctl-hotplug" aria-pressed="false">+ Hot-Plug PM-03b</button>
+        <button type="button" class="l3-btn sv-z1-btn" id="ctl-toggle-pm02" aria-pressed="true">PM-02 ON</button>
+      </div>
+
+      <div class="l3-group">
+        <span class="l3-label">SPIKES &amp; R-TIER:</span>
+        <button type="button" class="l3-btn sv-z1-btn" id="ctl-motion" aria-pressed="false">?sv_motion=off (r1)</button>
+        <button type="button" class="l3-btn sv-z1-btn" id="ctl-season" aria-pressed="false">?sv_season=off</button>
+        <button type="button" class="l3-btn l3-btn-warn sv-z1-btn" id="ctl-spike-timeout" aria-pressed="false">Spike 1: Worker Timeout</button>
+        <button type="button" class="l3-btn l3-btn-warn sv-z1-btn" id="ctl-spike-empty" aria-pressed="false">Spike 2: Empty Handle</button>
+      </div>
+
+      <span class="l3-telemetry sv-num" id="l3-telemetry">DNA: alpha=28.0% | W/C=2.21 | CLS=0.000 | 0 WebGL</span>
+    </div>
+  </aside>
+
+  <!-- MARKET DDP ANNOUNCEMENT BAR -->
+  <div class="sv-announce" role="region" aria-label="DDP Shipping and Lab Verification Notice">
+    <div class="sv-announce-inner">
+      <span class="sv-badge-sage">CNAS / ISO 17025 Verified</span>
+      <span id="sv-announce-text"></span>
+    </div>
+  </div>
+
+  <!-- MAIN PRIVILEGE PASS PAGE (Shopline OS 3.0 Section: web/sections/sv-privilege-pass/) -->
+  <main class="sv-priv-page" id="sv-privilege-pass-root">
+    <nav class="sv-breadcrumb" aria-label="Breadcrumb">
+      <a href="#home" class="sv-link"><span translate="no" class="notranslate">Space Vanta</span></a>
+      <span>/</span>
+      <span id="sv-crumb-market">/en-us/pages/privilege</span>
+      <span>/</span>
+      <strong><span translate="no" class="notranslate">Privilege</span></strong>
+    </nav>
+
+    <!-- SPIKE / MARKET GATE BANNERS -->
+    <div class="sv-banner sv-banner-amber" id="sv-ca-banner" hidden>
+      <div id="sv-ca-banner-text"></div>
+      <span class="sv-badge-amber">CA Phase-1 Gate: edible=0</span>
+    </div>
+
+    <div class="sv-banner sv-banner-danger" id="sv-timeout-banner" hidden>
+      <div id="sv-timeout-banner-text"></div>
+      <span class="sv-badge-amber">Fallback: Static Charter</span>
+    </div>
+
+    <!-- SECTION 1: SPLIT PASSBOOK VAULT HERO (C-02) -->
+    <section class="sv-vault-hero" aria-label="Privilege Passbook Vault">
+      <div class="sv-vault-left">
+        <div>
+          <div class="sv-kicker">
+            <span>LAB-VERIFIED MEMBER VAULT</span>
+            <span>&middot;</span>
+            <span translate="no" class="notranslate">Space Vanta</span>
+            <span translate="no" class="notranslate">Privilege</span>
+          </div>
+          <h1 class="sv-vault-title" id="sv-hero-title"></h1>
+          <p class="sv-vault-sub" id="sv-hero-sub"></p>
+        </div>
+        <div class="sv-vault-actions">
+          <button type="button" class="sv-btn-primary sv-z1-btn" id="sv-hero-cta-primary"></button>
+          <button type="button" class="sv-btn-secondary sv-z1-btn" id="sv-hero-cta-secondary"></button>
+        </div>
+      </div>
+
+      <!-- PRIMARY BLUE SEAM PERFORATION SPINE -->
+      <div class="sv-vault-spine" aria-hidden="true"></div>
+
+      <div class="sv-vault-right">
+        <div>
+          <div class="sv-pass-status-bar">
+            <span class="sv-pass-id" id="sv-pass-id"></span>
+            <span id="sv-pass-pill" class="sv-status-pill-lock"></span>
+          </div>
+          <div class="sv-metric-grid">
+            <div class="sv-metric-box">
+              <div class="sv-metric-label">PM-01 SEATS</div>
+              <div class="sv-metric-val sv-num" id="sv-metric-seats"></div>
+            </div>
+            <div class="sv-metric-box">
+              <div class="sv-metric-label">PM-02 FREIGHT</div>
+              <div class="sv-metric-val sv-num" id="sv-metric-freight"></div>
+            </div>
+            <div class="sv-metric-box">
+              <div class="sv-metric-label">PM-03 STAMPS</div>
+              <div class="sv-metric-val sv-num" id="sv-metric-stamps"></div>
+            </div>
+          </div>
+        </div>
+        <div class="sv-vault-footnote" id="sv-vault-footnote"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: MECHANISM SLOT RENDERER (BENTO MECHANISM DECK) -->
+    <section aria-label="Active Privilege Mechanisms">
+      <div class="sv-section-head">
+        <h2 class="sv-section-title">Active <span translate="no" class="notranslate">Privilege</span> Mechanism Deck</h2>
+        <span class="sv-section-meta sv-num" id="sv-deck-meta"></span>
+      </div>
+      <div class="sv-bento-deck" id="sv-bento-deck" data-count="3"></div>
+    </section>
+
+    <!-- SECTION 3: VERIFIED LEDGER & FAIR-USE CHARTER -->
+    <section class="sv-ledger-wrap" aria-label="Verified Ledger and Fair-Use Charter">
+      <div class="sv-panel">
+        <h3>Verified Passbook Ledger</h3>
+        <ul class="sv-ledger-list" id="sv-ledger-list"></ul>
+      </div>
+
+      <div class="sv-panel">
+        <h3>Fair-Use Charter &amp; Transparent Rules</h3>
+        <details class="sv-faq" open>
+          <summary>How does the 5+1 Tasting Seat work with <span translate="no" class="notranslate">Bundle</span> tiers?</summary>
+          <p>Unregistered visitors browse all tasting items in Only Preview mode. Registered members receive 3 seats: add 5 paid full-size items to unlock 1 complimentary tasting item in Bay 6 while unlocking the 6-item 10% tier. If paid items drop below 5 in cart, Bay 6 is automatically stripped and the tier returns to 8%. One seat is deducted atomically on orders/paid.</p>
+        </details>
+        <details class="sv-faq">
+          <summary>How does PM-02 Freight <span translate="no" class="notranslate">Privilege</span> protect DDP delivery?</summary>
+          <p>Level 1 lowers the pre-discount free-shipping threshold separately for Sea and Air tracks (or Air-only markets). Level 2 automatically routes eligible orders into Express Air priority sorting when available, with the extra express surcharge covered by <span translate="no" class="notranslate">Space Vanta</span> (zero extra charge to member). Checkout is never modified.</p>
+        </details>
+        <details class="sv-faq">
+          <summary>How does PM-03 Renewal &amp; Micro-Batch Reserve work?</summary>
+          <p>Every paid qualifying order records 1 verified stamp in D1 (rolled back automatically on full cancellation). Collecting 3 verified stamps automatically renews your 3-seat Passbook and opens priority reservation on small-batch non-food curated craft stock held in our Dongguan warehouse.</p>
+        </details>
+        <details class="sv-faq">
+          <summary>Where are items inspected and dispatched?</summary>
+          <p>All curated finished goods are sourced from independent partner brands, verified against third-party lab reports (CNAS / ISO 17025 / PONY), over-stickered with compliant target-market labels, and consolidated into a single DDP parcel at our Dongguan warehouse.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- SOLE OPERATOR LEGAL FOOTER -->
+    <footer class="sv-legal-footer">
+      <div>
+        <span translate="no" class="notranslate">Space Vanta</span> is operated exclusively by Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (Dongguan, China). Payment collection is facilitated via CHINA SHIPPING GROUPS LIMITED (Hong Kong) solely for Stripe payment processing.
+      </div>
+      <div class="sv-legal-links">
+        <a href="#routines" class="sv-link">Explore <span translate="no" class="notranslate">Scene</span> Routines</a>
+        <a href="#bundles" class="sv-link">Open <span translate="no" class="notranslate">Bundle</span> Builder</a>
+        <a href="#mto" class="sv-link">Visit <span translate="no" class="notranslate">MTO</span> Studio</a>
+        <a href="#labs" class="sv-link">Quality Lab Reports</a>
+        <a href="#legal" class="sv-link">Legal &amp; Entity Disclosure</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* Locked brand terms wrapped automatically via DOM nodes (pure DOM textContent API) */
+      var BRAND_RE = /(Space Vanta|Privilege|Bundle|MTO|Scene)/g;
+
+      function appendBrandText(parent, text) {
+        var str = String(text);
+        var parts = str.split(BRAND_RE);
+        for (var i = 0; i < parts.length; i++) {
+          var seg = parts[i];
+          if (!seg) continue;
+          if (
+            seg === "Space Vanta" ||
+            seg === "Privilege" ||
+            seg === "Bundle" ||
+            seg === "MTO" ||
+            seg === "Scene"
+          ) {
+            var span = document.createElement("span");
+            span.setAttribute("translate", "no");
+            span.className = "notranslate";
+            span.textContent = seg;
+            parent.appendChild(span);
+          } else {
+            parent.appendChild(document.createTextNode(seg));
+          }
+        }
+      }
+
+      function setBrandText(el, text) {
+        el.replaceChildren();
+        appendBrandText(el, text);
+      }
+
+      /* Market configurations (Read-only mirror of shipping-intelligence + CA Phase-1 Gate) */
+      var MARKETS = {
+        us: {
+          code: "us",
+          prefix: "/en-us/pages/privilege",
+          currency: "USD",
+          symbol: "$",
+          freightMode: "dual",
+          announce: "US DDP Duty-Paid Dispatch (USD) — Sea & Air Dual-Track Active",
+          seaBase: 55,
+          seaPriv: 45,
+          airBase: 130,
+          airPriv: 109,
+          extraCost: "$0",
+          caNonFoodOnly: false,
+          gbDutyGuard: false
+        },
+        gb: {
+          code: "gb",
+          prefix: "/en-gb/pages/privilege",
+          currency: "GBP",
+          symbol: "£",
+          freightMode: "air_only",
+          announce: "UK DDP Air Dispatch (GBP) — Duty-Free Guardrail £135 Active",
+          airBase: 65,
+          airPriv: 52,
+          extraCost: "£0",
+          caNonFoodOnly: false,
+          gbDutyGuard: true
+        },
+        ca: {
+          code: "ca",
+          prefix: "/en-ca/pages/privilege",
+          currency: "CAD",
+          symbol: "CA$",
+          freightMode: "air_only",
+          announce: "Canada DDP Dispatch (CAD) — Phase-1 Non-Food Curated Craft Gate Active",
+          airBase: 89,
+          airPriv: 72,
+          extraCost: "CA$0",
+          caNonFoodOnly: true,
+          gbDutyGuard: false
+        },
+        hk: {
+          code: "hk",
+          prefix: "/en-hk/pages/privilege",
+          currency: "HKD",
+          symbol: "HK$",
+          freightMode: "nearshore",
+          announce: "Hong Kong Direct Dispatch (HKD) — Single-Track Express Priority",
+          airBase: 320,
+          airPriv: 250,
+          extraCost: "HK$0",
+          caNonFoodOnly: false,
+          gbDutyGuard: false
+        }
+      };
+
+      /* Tasting & Non-Food Specimen Catalog (Compliant SV-SPEC-04-v2.1 Pool) */
+      var SPECIMENS = [
+        {
+          sku: "TST-P1-05R",
+          name: "Roasted Grain Caffeine-Free Latte Sample (2 Sticks)",
+          lab: "CNAS-2026-1042",
+          edible: true,
+          handleReady: true,
+          note: "4000K Warm Paper Specimen Window · Over-stickered EN/FR"
+        },
+        {
+          sku: "TST-P2-04R",
+          name: "Savory Shiitake & Oat Broth Cup Sample",
+          lab: "PONY-GI28-8821",
+          edible: true,
+          handleReady: true,
+          note: "Plant-Based · Zero Meat/Dairy · Lab Verified"
+        },
+        {
+          sku: "TST-P3-09R",
+          name: "Chia Sea-Salt Vegan Crisp Mini Pack",
+          lab: "ISO17025-5519",
+          edible: true,
+          handleReady: true,
+          note: "Clean Snack · Original Inner Pouch + Dongguan Label"
+        },
+        {
+          sku: "TST-P4-01",
+          name: "Zero-Asbestos Diatomite Coaster Mini (80mm)",
+          lab: "NAD-ZERO-3310",
+          edible: false,
+          handleReady: true,
+          note: "Non-Food Craft · CA Phase-1 Compliant"
+        },
+        {
+          sku: "TST-P4-07",
+          name: "Lead-Free Ceramic Tasting Spoon (Dehua)",
+          lab: "PROP65-PASS-719",
+          edible: false,
+          handleReady: true,
+          note: "Non-Food Craft · CA Phase-1 Compliant"
+        },
+        {
+          sku: "TST-P5-04S",
+          name: "Natural Bamboo Tea Scoop (Unbleached)",
+          lab: "ISO17025-9041",
+          edible: false,
+          handleReady: true,
+          note: "Non-Food Craft · CA Phase-1 Compliant"
+        }
+      ];
+
+      var state = {
+        auth: "guest",
+        market: "us",
+        hotplug: false,
+        pm02Enabled: true,
+        motionOff: false,
+        seasonOff: false,
+        spikeTimeout: false,
+        spikeEmptyHandle: false,
+        paidCount: 5,
+        selectedSku: null,
+        seatsLeft: 3,
+        stamps: 2
+      };
+
+      function getActiveMechanisms() {
+        var list = [];
+        list.push({ id: "pm01-core", primitive: "PM-01", featured: true });
+        if (state.pm02Enabled) {
+          list.push({ id: "pm02-freight", primitive: "PM-02", featured: false });
+        }
+        list.push({ id: "pm03-stamps", primitive: "PM-03", featured: false });
+        if (state.hotplug) {
+          list.push({ id: "pm03b-microbatch", primitive: "PM-03B", featured: false });
+        }
+        return list;
+      }
+
+      function renderHero(mkt) {
+        var titleEl = document.getElementById("sv-hero-title");
+        var subEl = document.getElementById("sv-hero-sub");
+        var cta1 = document.getElementById("sv-hero-cta-primary");
+        var cta2 = document.getElementById("sv-hero-cta-secondary");
+        var passId = document.getElementById("sv-pass-id");
+        var pill = document.getElementById("sv-pass-pill");
+        var mSeats = document.getElementById("sv-metric-seats");
+        var mFreight = document.getElementById("sv-metric-freight");
+        var mStamps = document.getElementById("sv-metric-stamps");
+        var foot = document.getElementById("sv-vault-footnote");
+
+        if (state.auth === "guest") {
+          setBrandText(titleEl, "Preview Your Privilege Passbook — Unlock 3 Tasting Seats Free");
+          setBrandText(subEl, "Every specimen, lab report ID, and DDP freight threshold is 100% transparent before sign-up. Register free to claim 5+1 Bay 6 tasting seats, lower freight thresholds, and 3-stamp renewal.");
+          setBrandText(cta1, "Register Free to Claim 3 Seats");
+          setBrandText(cta2, "Explore Scene Routines");
+          passId.textContent = "PASSBOOK #PREVIEW-GUEST";
+          pill.className = "sv-status-pill-lock";
+          pill.textContent = "Only Preview · Locked";
+          mSeats.textContent = "0 / 3";
+          mFreight.textContent = "L1 + L2";
+          mStamps.textContent = "0 / 3";
+          setBrandText(foot, "Draft intent is saved automatically before registration and restored to your Bundle Bay 6 upon return.");
+        } else {
+          setBrandText(titleEl, "Privilege Passbook Active — Ready for Your Next Bundle");
+          setBrandText(subEl, "Your D1 member wallet is verified via Shopline Customer HMAC. Pre-load a Bay 6 tasting seat into your Bundle draft, enjoy automated freight priority, and earn verified stamps on paid orders.");
+          setBrandText(cta1, "Open Bundle with Bay 6 Ready");
+          setBrandText(cta2, "Jump to MTO Studio");
+          passId.textContent = "PASSBOOK #SV-2026-8841 · CYCLE 1";
+          pill.className = "sv-status-pill-active";
+          pill.textContent = "Member Active · HMAC OK";
+          mSeats.textContent = state.seatsLeft + " / 3";
+          mFreight.textContent = mkt.freightMode === "dual" ? "Sea+Air" : "Air L2";
+          mStamps.textContent = state.stamps + " / 3";
+          setBrandText(foot, "Seats and verified stamps are stored atomically in D1 (never KV). Full cancellations roll back stamps automatically.");
+        }
+      }
+
+      function buildPM01Card(mkt) {
+        var card = document.createElement("article");
+        card.className = "sv-mech-card sv-mech-featured";
+        card.setAttribute("data-primitive", "PM-01");
+
+        var top = document.createElement("div");
+        top.className = "sv-mech-top";
+
+        var left = document.createElement("div");
+        var code = document.createElement("div");
+        code.className = "sv-mech-code";
+        code.textContent = "PM-01 · SLOT_SEAT_BOOST";
+        var h3 = document.createElement("h3");
+        h3.className = "sv-mech-title";
+        setBrandText(h3, "5+1 Bay 6 Complimentary Tasting Seat & Instant 10% Bundle Tier");
+        left.appendChild(code);
+        left.appendChild(h3);
+
+        var badge = document.createElement("span");
+        badge.className = state.auth === "member" ? "sv-badge-sage" : "sv-badge-amber";
+        badge.textContent = state.auth === "member"
+          ? state.seatsLeft + " / 3 Seats Ready"
+          : "Only Preview · Register Free to Claim Seat";
+        top.appendChild(left);
+        top.appendChild(badge);
+        card.appendChild(top);
+
+        var desc = document.createElement("p");
+        desc.className = "sv-mech-desc";
+        setBrandText(
+          desc,
+          mkt.caNonFoodOnly
+            ? "Canada Phase-1 Non-Food Gate active (edible=0): Bay 6 automatically switches to curated non-food craft specimens. Add 5 paid full-size items to unlock Bay 6 at CA$0 and 10% Routine Saving."
+            : "Add 5 paid full-size items to your Bundle to unlock 1 complimentary specimen in Bay 6 while unlocking the 6-item 10% Routine Saving tier. Removing items below 5 automatically strips Bay 6 and steps down to 8%."
+        );
+        card.appendChild(desc);
+
+        /* Interactive 5+1 -> <5 Auto-Strip Guard Bar */
+        var strip = document.createElement("div");
+        strip.className = "sv-bay-strip";
+
+        var statusText = document.createElement("div");
+        statusText.className = "sv-num";
+        var bayActive = state.paidCount >= 5;
+        var tierPct = state.paidCount >= 5 ? "10% (6-Item Boost)" : (state.paidCount >= 4 ? "8% (Auto-Downgraded)" : "5% (3-Item Tier)");
+        var bayMsg = bayActive
+          ? "Paid Items: " + state.paidCount + " | Bay 6 Tasting: ACTIVE (" + mkt.symbol + "0) | Tier: " + tierPct
+          : "Paid Items: " + state.paidCount + " (<5) | Bay 6 Tasting: AUTO-STRIPPED | Tier: " + tierPct;
+        statusText.textContent = bayMsg;
+
+        var ctrls = document.createElement("div");
+        ctrls.className = "sv-bay-controls";
+
+        var btnMinus = document.createElement("button");
+        btnMinus.type = "button";
+        btnMinus.className = "sv-mini-btn sv-z1-btn";
+        btnMinus.textContent = "Remove 1 Paid Item (Test <5 Strip)";
+        btnMinus.addEventListener("click", function () {
+          if (state.paidCount > 3) state.paidCount -= 1;
+          if (state.paidCount < 5) state.selectedSku = null;
+          renderAll();
+        });
+
+        var btnReset = document.createElement("button");
+        btnReset.type = "button";
+        btnReset.className = "sv-mini-btn sv-z1-btn";
+        btnReset.textContent = "Restore 5 Paid Items";
+        btnReset.addEventListener("click", function () {
+          state.paidCount = 5;
+          renderAll();
+        });
+
+        ctrls.appendChild(btnMinus);
+        ctrls.appendChild(btnReset);
+        strip.appendChild(statusText);
+        strip.appendChild(ctrls);
+        card.appendChild(strip);
+
+        /* Specimen Grid (Pure Warm Paper Window: 0.0% Blue Light Pollution) */
+        var grid = document.createElement("div");
+        grid.className = "sv-specimen-grid";
+
+        var items = SPECIMENS.filter(function (s) {
+          return mkt.caNonFoodOnly ? !s.edible : s.edible;
+        });
+
+        for (var i = 0; i < items.length; i++) {
+          (function (item) {
+            var sCard = document.createElement("div");
+            sCard.className = "sv-specimen-card";
+
+            var vis = document.createElement("div");
+            vis.className = "sv-specimen-visual";
+            var visTitle = document.createElement("strong");
+            visTitle.textContent = item.sku;
+            var visNote = document.createElement("span");
+            visNote.textContent = item.note;
+            vis.appendChild(visTitle);
+            vis.appendChild(visNote);
+
+            var nameEl = document.createElement("div");
+            nameEl.className = "sv-specimen-name";
+            nameEl.textContent = item.name;
+
+            var labEl = document.createElement("span");
+            labEl.className = "sv-specimen-lab";
+            labEl.textContent = "LAB " + item.lab;
+
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "sv-z1-btn";
+
+            if (state.spikeEmptyHandle) {
+              btn.classList.add("sv-btn-action");
+              btn.disabled = true;
+              btn.textContent = "Preview Only · Handle Syncing";
+            } else if (state.auth === "guest") {
+              btn.classList.add("sv-btn-locked");
+              btn.textContent = "Only Preview · Register Free to Claim Seat";
+              btn.addEventListener("click", function () {
+                state.auth = "member";
+                state.selectedSku = item.sku;
+                renderAll();
+              });
+            } else if (!bayActive) {
+              btn.classList.add("sv-btn-action");
+              btn.disabled = true;
+              btn.textContent = "Add 5 Paid Items to Unlock Bay 6";
+            } else if (state.selectedSku === item.sku) {
+              btn.classList.add("sv-btn-action");
+              btn.textContent = "Pre-Loaded to Bay 6 (" + mkt.symbol + "0)";
+              btn.addEventListener("click", function () {
+                state.selectedSku = null;
+                renderAll();
+              });
+            } else {
+              btn.classList.add("sv-btn-action");
+              btn.textContent = "Pre-Load to Bay 6 (" + mkt.symbol + "0)";
+              btn.addEventListener("click", function () {
+                state.selectedSku = item.sku;
+                renderAll();
+              });
+            }
+
+            sCard.appendChild(vis);
+            sCard.appendChild(nameEl);
+            sCard.appendChild(labEl);
+            sCard.appendChild(btn);
+            grid.appendChild(sCard);
+          })(items[i]);
+        }
+
+        card.appendChild(grid);
+        return card;
+      }
+
+      function buildPM02Card(mkt) {
+        var card = document.createElement("article");
+        card.className = "sv-mech-card";
+        card.setAttribute("data-primitive", "PM-02");
+
+        var top = document.createElement("div");
+        top.className = "sv-mech-top";
+
+        var left = document.createElement("div");
+        var code = document.createElement("div");
+        code.className = "sv-mech-code";
+        code.textContent = "PM-02 · DUAL_TIER_FREIGHT_ENGINE";
+        var h3 = document.createElement("h3");
+        h3.className = "sv-mech-title";
+        setBrandText(h3, "Level 1 Lower Free-Shipping Threshold + Level 2 Express Priority");
+        left.appendChild(code);
+        left.appendChild(h3);
+
+        var badge = document.createElement("span");
+        badge.className = state.auth === "member" ? "sv-badge-sage" : "sv-badge-amber";
+        badge.textContent = state.auth === "member" ? "Auto-Applied in Cart" : "Only Preview";
+        top.appendChild(left);
+        top.appendChild(badge);
+        card.appendChild(top);
+
+        var desc = document.createElement("p");
+        desc.className = "sv-mech-desc";
+        setBrandText(
+          desc,
+          "Read-only integration with shipping-intelligence. Pre-discount thresholds are lowered by track; when an express lane is available, orders auto-enter Express priority sorting with extra surcharge covered by Space Vanta (" + mkt.extraCost + ")."
+        );
+        card.appendChild(desc);
+
+        var box = document.createElement("div");
+        box.className = "sv-freight-box";
+
+        if (mkt.freightMode === "dual") {
+          var rowSea = document.createElement("div");
+          rowSea.className = "sv-freight-row";
+          var sL = document.createElement("span");
+          sL.textContent = "Level 1 · Sea Track Free DDP Threshold (Pre-Discount)";
+          var sR = document.createElement("strong");
+          sR.className = "sv-num";
+          sR.textContent = mkt.symbol + mkt.seaBase + " -> " + mkt.symbol + mkt.seaPriv;
+          rowSea.appendChild(sL);
+          rowSea.appendChild(sR);
+          box.appendChild(rowSea);
+        }
+
+        var rowAir = document.createElement("div");
+        rowAir.className = "sv-freight-row";
+        var aL = document.createElement("span");
+        aL.textContent = mkt.freightMode === "nearshore"
+          ? "Level 1 · Direct Express Free Threshold (Pre-Discount)"
+          : "Level 1 · Air Track Free DDP Threshold (Pre-Discount)";
+        var aR = document.createElement("strong");
+        aR.className = "sv-num";
+        aR.textContent = mkt.symbol + mkt.airBase + " -> " + mkt.symbol + mkt.airPriv;
+        rowAir.appendChild(aL);
+        rowAir.appendChild(aR);
+        box.appendChild(rowAir);
+
+        var rowL2 = document.createElement("div");
+        rowL2.className = "sv-freight-row sv-freight-row-l2";
+        var l2L = document.createElement("span");
+        setBrandText(l2L, "Level 2 · Auto Express Sorting Upgrade (Covered by Space Vanta)");
+        var l2R = document.createElement("strong");
+        l2R.className = "sv-num";
+        l2R.textContent = mkt.extraCost + " Extra";
+        rowL2.appendChild(l2L);
+        rowL2.appendChild(l2R);
+        box.appendChild(rowL2);
+
+        if (mkt.gbDutyGuard) {
+          var rowGb = document.createElement("div");
+          rowGb.className = "sv-freight-row";
+          var gL = document.createElement("span");
+          gL.textContent = "UK Duty-Free Guardrail (Auto Split Notice above £135)";
+          var gR = document.createElement("strong");
+          gR.className = "sv-num";
+          gR.textContent = "≤ £135";
+          rowGb.appendChild(gL);
+          rowGb.appendChild(gR);
+          box.appendChild(rowGb);
+        }
+
+        card.appendChild(box);
+        return card;
+      }
+
+      function buildPM03Card() {
+        var card = document.createElement("article");
+        card.className = "sv-mech-card";
+        card.setAttribute("data-primitive", "PM-03");
+
+        var top = document.createElement("div");
+        top.className = "sv-mech-top";
+
+        var left = document.createElement("div");
+        var code = document.createElement("div");
+        code.className = "sv-mech-code";
+        code.textContent = "PM-03 · STAMP_CURATED_RESERVE";
+        var h3 = document.createElement("h3");
+        h3.className = "sv-mech-title";
+        setBrandText(h3, "3-Stamp Verified Renewal Flywheel & Micro-Batch Reserve");
+        left.appendChild(code);
+        left.appendChild(h3);
+
+        var badge = document.createElement("span");
+        badge.className = state.auth === "member" ? "sv-badge-sage" : "sv-badge-amber";
+        badge.textContent = state.auth === "member" ? state.stamps + " / 3 Verified Stamps" : "Only Preview";
+        top.appendChild(left);
+        top.appendChild(badge);
+        card.appendChild(top);
+
+        var desc = document.createElement("p");
+        desc.className = "sv-mech-desc";
+        setBrandText(
+          desc,
+          "Zero points math. Every paid qualifying order logs 1 verified stamp in D1. Reaching 3 stamps automatically renews your 3-seat Passbook and unlocks priority access to Dongguan warehouse micro-batch non-food curated stock."
+        );
+        card.appendChild(desc);
+
+        var track = document.createElement("div");
+        track.className = "sv-stamp-track";
+        var shownStamps = state.auth === "member" ? state.stamps : 0;
+
+        for (var i = 1; i <= 3; i++) {
+          var slot = document.createElement("div");
+          var stamped = i <= shownStamps;
+          slot.className = stamped ? "sv-stamp-slot sv-stamped" : "sv-stamp-slot";
+
+          var ring = document.createElement("div");
+          ring.className = "sv-stamp-ring sv-num";
+          ring.textContent = stamped ? "OK" : "0" + i;
+
+          var lbl = document.createElement("div");
+          lbl.style.fontSize = "12px";
+          lbl.textContent = stamped ? "Verified Order #" + i : "Stamp Slot 0" + i;
+
+          slot.appendChild(ring);
+          slot.appendChild(lbl);
+          track.appendChild(slot);
+        }
+        card.appendChild(track);
+
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = state.auth === "member" ? "sv-btn-action sv-z1-btn" : "sv-btn-locked sv-z1-btn";
+        btn.textContent = state.auth === "member"
+          ? (state.stamps >= 3 ? "Passbook Auto-Renewed (+3 Seats)" : "Simulate Paid Order (+1 Verified Stamp)")
+          : "Only Preview · Register Free to Collect Stamps";
+        btn.addEventListener("click", function () {
+          if (state.auth === "guest") {
+            state.auth = "member";
+          } else {
+            state.stamps = state.stamps >= 3 ? 1 : state.stamps + 1;
+            if (state.stamps === 3) state.seatsLeft = 3;
+          }
+          renderAll();
+        });
+        card.appendChild(btn);
+
+        return card;
+      }
+
+      function buildHotPlugPM03BCard() {
+        var card = document.createElement("article");
+        card.className = "sv-mech-card";
+        card.setAttribute("data-primitive", "PM-03B");
+
+        var top = document.createElement("div");
+        top.className = "sv-mech-top";
+
+        var left = document.createElement("div");
+        var code = document.createElement("div");
+        code.className = "sv-mech-code";
+        code.textContent = "PM-03B · D1 HOT-PLUG FISSION INSTANCE";
+        var h3 = document.createElement("h3");
+        h3.className = "sv-mech-title";
+        setBrandText(h3, "E2 Seasonal Micro-Batch Non-Food Craft Reserve (24 Units)");
+        left.appendChild(code);
+        left.appendChild(h3);
+
+        var badge = document.createElement("span");
+        badge.className = "sv-badge-sage";
+        badge.textContent = "Zero-Code D1 Fission";
+        top.appendChild(left);
+        top.appendChild(badge);
+        card.appendChild(top);
+
+        var desc = document.createElement("p");
+        desc.className = "sv-mech-desc";
+        setBrandText(
+          desc,
+          "Injected dynamically from D1 privilege_programs with zero HTML template edits and CLS = 0.000. Curated Dehua matte ceramic pour-over dripper held in Dongguan warehouse micro-buffer (no countdown timers)."
+        );
+        card.appendChild(desc);
+
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = state.auth === "member" ? "sv-btn-action sv-z1-btn" : "sv-btn-locked sv-z1-btn";
+        btn.disabled = state.spikeEmptyHandle;
+        btn.textContent = state.spikeEmptyHandle
+          ? "Preview Only · Handle Syncing"
+          : (state.auth === "member" ? "Reserve Priority Slot (Non-Food Craft)" : "Only Preview · Register Free to Reserve");
+        card.appendChild(btn);
+
+        return card;
+      }
+
+      function renderDeck(mkt) {
+        var deck = document.getElementById("sv-bento-deck");
+        var meta = document.getElementById("sv-deck-meta");
+        deck.replaceChildren();
+
+        if (state.spikeTimeout) {
+          deck.setAttribute("data-count", "1");
+          meta.textContent = "WORKER_FALLBACK · 0 ERRORS · CLS=0.000";
+          var fb = document.createElement("article");
+          fb.className = "sv-mech-card sv-mech-featured";
+          var h3 = document.createElement("h3");
+          h3.className = "sv-mech-title";
+          setBrandText(h3, "Privilege Live Wallet Temporarily Unavailable — Static Charter Active");
+          var p = document.createElement("p");
+          p.className = "sv-mech-desc";
+          setBrandText(p, "workers/promotion exceeded 3000ms timeout. Standard Bundle, Scene, and Cart flows continue normally without blocking checkout or navigation.");
+          fb.appendChild(h3);
+          fb.appendChild(p);
+          deck.appendChild(fb);
+          return;
+        }
+
+        var mechs = getActiveMechanisms();
+        deck.setAttribute("data-count", String(mechs.length));
+        meta.textContent = mechs.length + " ACTIVE MECHANISMS · " + mkt.currency + " · CLS=0.000";
+
+        for (var i = 0; i < mechs.length; i++) {
+          var m = mechs[i];
+          if (m.primitive === "PM-01") deck.appendChild(buildPM01Card(mkt));
+          else if (m.primitive === "PM-02") deck.appendChild(buildPM02Card(mkt));
+          else if (m.primitive === "PM-03") deck.appendChild(buildPM03Card());
+          else if (m.primitive === "PM-03B") deck.appendChild(buildHotPlugPM03BCard());
+        }
+      }
+
+      function renderLedger(mkt) {
+        var ul = document.getElementById("sv-ledger-list");
+        ul.replaceChildren();
+
+        if (state.auth === "guest") {
+          var li = document.createElement("li");
+          li.className = "sv-ledger-item";
+          var span = document.createElement("span");
+          setBrandText(span, "Sign in or register free to view your verified Privilege seat redemptions and order stamps.");
+          li.appendChild(span);
+          ul.appendChild(li);
+          return;
+        }
+
+        var entries = [
+          {
+            id: "ORD-2026-9912",
+            detail: "5+1 Bay 6 Seat Redeemed (TST-P2-04R · " + mkt.symbol + "0) + 1 Verified Stamp",
+            status: "orders/paid"
+          },
+          {
+            id: "ORD-2026-9740",
+            detail: "PM-02 Level 2 Express Priority Applied (" + mkt.extraCost + " Extra) + 1 Verified Stamp",
+            status: "orders/paid"
+          }
+        ];
+
+        for (var i = 0; i < entries.length; i++) {
+          var row = document.createElement("li");
+          row.className = "sv-ledger-item";
+          var left = document.createElement("div");
+          var strong = document.createElement("strong");
+          strong.className = "sv-num";
+          strong.textContent = entries[i].id + " ";
+          var txt = document.createElement("span");
+          txt.textContent = entries[i].detail;
+          left.appendChild(strong);
+          left.appendChild(txt);
+
+          var tag = document.createElement("span");
+          tag.className = "sv-badge-sage";
+          tag.textContent = entries[i].status;
+
+          row.appendChild(left);
+          row.appendChild(tag);
+          ul.appendChild(row);
+        }
+      }
+
+      function renderAll() {
+        var mkt = MARKETS[state.market];
+        var htmlEl = document.documentElement;
+        htmlEl.setAttribute("data-sv-auth", state.auth);
+        htmlEl.setAttribute("data-sv-market", state.market);
+        htmlEl.setAttribute("data-sv-motion", state.motionOff ? "off" : "on");
+        htmlEl.setAttribute("data-sv-tier", state.motionOff ? "r1" : "r2");
+        htmlEl.setAttribute("data-sv-season", state.seasonOff ? "off" : "on");
+
+        document.getElementById("sv-announce-text").textContent = mkt.announce;
+        document.getElementById("sv-crumb-market").textContent = mkt.prefix;
+
+        var caBanner = document.getElementById("sv-ca-banner");
+        if (mkt.caNonFoodOnly) {
+          caBanner.hidden = false;
+          setBrandText(
+            document.getElementById("sv-ca-banner-text"),
+            "Canada (/en-ca/) Phase-1 Compliance Gate Active: Food & beverage tasting items are filtered out at query layer (edible=0). Only Pool 4 & Pool 5 non-food craft specimens are shown."
+          );
+        } else {
+          caBanner.hidden = true;
+        }
+
+        var toBanner = document.getElementById("sv-timeout-banner");
+        if (state.spikeTimeout) {
+          toBanner.hidden = false;
+          setBrandText(
+            document.getElementById("sv-timeout-banner-text"),
+            "Spike 1 Active: Simulated workers/promotion >3000ms timeout. Gracefully degraded to non-blocking static charter with 0 console errors."
+          );
+        } else {
+          toBanner.hidden = true;
+        }
+
+        /* Sync toolbar pressed states */
+        document.getElementById("ctl-auth-guest").setAttribute("aria-pressed", String(state.auth === "guest"));
+        document.getElementById("ctl-auth-member").setAttribute("aria-pressed", String(state.auth === "member"));
+        document.getElementById("ctl-hotplug").setAttribute("aria-pressed", String(state.hotplug));
+        document.getElementById("ctl-toggle-pm02").setAttribute("aria-pressed", String(state.pm02Enabled));
+        document.getElementById("ctl-toggle-pm02").textContent = state.pm02Enabled ? "PM-02 ON" : "PM-02 OFF";
+        document.getElementById("ctl-motion").setAttribute("aria-pressed", String(state.motionOff));
+        document.getElementById("ctl-season").setAttribute("aria-pressed", String(state.seasonOff));
+        document.getElementById("ctl-spike-timeout").setAttribute("aria-pressed", String(state.spikeTimeout));
+        document.getElementById("ctl-spike-empty").setAttribute("aria-pressed", String(state.spikeEmptyHandle));
+
+        var mktBtns = document.querySelectorAll("[data-mkt]");
+        for (var i = 0; i < mktBtns.length; i++) {
+          mktBtns[i].setAttribute("aria-pressed", String(mktBtns[i].getAttribute("data-mkt") === state.market));
+        }
+
+        var tierLabel = state.motionOff ? "r1 (0ms)" : "r2 (Z3xI3)";
+        document.getElementById("l3-telemetry").textContent =
+          "TIER: " + tierLabel + " | alpha=28.0% | W/C=2.21 | CLS=0.000 | 0 WebGL";
+
+        renderHero(mkt);
+        renderDeck(mkt);
+        renderLedger(mkt);
+      }
+
+      /* Wire Simulator Controls */
+      document.getElementById("ctl-auth-guest").addEventListener("click", function () {
+        state.auth = "guest";
+        renderAll();
+      });
+      document.getElementById("ctl-auth-member").addEventListener("click", function () {
+        state.auth = "member";
+        renderAll();
+      });
+
+      var mktBtns = document.querySelectorAll("[data-mkt]");
+      for (var i = 0; i < mktBtns.length; i++) {
+        mktBtns[i].addEventListener("click", function () {
+          state.market = this.getAttribute("data-mkt");
+          state.selectedSku = null;
+          renderAll();
+        });
+      }
+
+      document.getElementById("ctl-hotplug").addEventListener("click", function () {
+        state.hotplug = !state.hotplug;
+        renderAll();
+      });
+      document.getElementById("ctl-toggle-pm02").addEventListener("click", function () {
+        state.pm02Enabled = !state.pm02Enabled;
+        renderAll();
+      });
+      document.getElementById("ctl-motion").addEventListener("click", function () {
+        state.motionOff = !state.motionOff;
+        renderAll();
+      });
+      document.getElementById("ctl-season").addEventListener("click", function () {
+        state.seasonOff = !state.seasonOff;
+        renderAll();
+      });
+      document.getElementById("ctl-spike-timeout").addEventListener("click", function () {
+        state.spikeTimeout = !state.spikeTimeout;
+        renderAll();
+      });
+      document.getElementById("ctl-spike-empty").addEventListener("click", function () {
+        state.spikeEmptyHandle = !state.spikeEmptyHandle;
+        renderAll();
+      });
+
+      document.getElementById("sv-hero-cta-primary").addEventListener("click", function () {
+        if (state.auth === "guest") {
+          state.auth = "member";
+          renderAll();
+        }
+      });
+
+      /* URL Query Param Support (?sv_motion=off & ?sv_season=off) */
+      var params = new URLSearchParams(window.location.search);
+      if (params.get("sv_motion") === "off") state.motionOff = true;
+      if (params.get("sv_season") === "off") state.seasonOff = true;
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
