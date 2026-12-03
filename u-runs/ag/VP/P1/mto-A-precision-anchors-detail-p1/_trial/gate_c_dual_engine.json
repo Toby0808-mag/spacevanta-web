@@ -1,0 +1,261 @@
+{
+  "gate": "Gate C (THREE.GLTFLoader + React 18 @react-three/fiber useGLTF + 4 Fault Injections)",
+  "threePassed": 20,
+  "threeTotal": 20,
+  "r3fPassed": 20,
+  "r3fTotal": 20,
+  "faultsPassed": 4,
+  "faultsTotal": 4,
+  "pageErrors": [],
+  "pass": true,
+  "three": [
+    {
+      "file": "SV_MOTHER_MTO_v01.glb",
+      "ok": true,
+      "meshes": 0,
+      "nodesCount": 11
+    },
+    {
+      "file": "SV_MP_MTO_STAGE_V1C_v02.glb",
+      "ok": true,
+      "meshes": 30,
+      "nodesCount": 43
+    },
+    {
+      "file": "SV_MP_MTO_STAGE_V1C_v02_lod1.glb",
+      "ok": true,
+      "meshes": 30,
+      "nodesCount": 43
+    },
+    {
+      "file": "SV_MP_MTO_STAGE_V1C_v02_lod2.glb",
+      "ok": true,
+      "meshes": 20,
+      "nodesCount": 33
+    },
+    {
+      "file": "SV_MTO_PROD_CABINET_v02.glb",
+      "ok": true,
+      "meshes": 6,
+      "nodesCount": 11
+    },
+    {
+      "file": "SV_MTO_PROD_CABINET_v02_lod1.glb",
+      "ok": true,
+      "meshes": 6,
+      "nodesCount": 11
+    },
+    {
+      "file": "SV_MTO_PROD_CABINET_v02_lod2.glb",
+      "ok": true,
+      "meshes": 6,
+      "nodesCount": 11
+    },
+    {
+      "file": "SV_MTO_PROD_CONSOLE_v02.glb",
+      "ok": true,
+      "meshes": 6,
+      "nodesCount": 11
+    },
+    {
+      "file": "SV_MTO_PROD_CONSOLE_v02_lod1.glb",
+      "ok": true,
+      "meshes": 6,
+      "nodesCount": 11
+    },
+    {
+      "file": "SV_MTO_PROD_CONSOLE_v02_lod2.glb",
+      "ok": true,
+      "meshes": 6,
+      "nodesCount": 11
+    },
+    {
+      "file": "SV_MTO_PROD_P504_v02.glb",
+      "ok": true,
+      "meshes": 5,
+      "nodesCount": 10
+    },
+    {
+      "file": "SV_MTO_PROD_P504_v02_lod1.glb",
+      "ok": true,
+      "meshes": 5,
+      "nodesCount": 10
+    },
+    {
+      "file": "SV_MTO_PROD_P504_v02_lod2.glb",
+      "ok": true,
+      "meshes": 4,
+      "nodesCount": 9
+    },
+    {
+      "file": "SV_MTO_PROD_P505_v02.glb",
+      "ok": true,
+      "meshes": 4,
+      "nodesCount": 9
+    },
+    {
+      "file": "SV_MTO_PROD_P505_v02_lod1.glb",
+      "ok": true,
+      "meshes": 4,
+      "nodesCount": 9
+    },
+    {
+      "file": "SV_MTO_PROD_P505_v02_lod2.glb",
+      "ok": true,
+      "meshes": 4,
+      "nodesCount": 9
+    },
+    {
+      "file": "SV_MTO_PROD_P508_v02.glb",
+      "ok": true,
+      "meshes": 5,
+      "nodesCount": 10
+    },
+    {
+      "file": "SV_MTO_PROD_P508_v02_lod1.glb",
+      "ok": true,
+      "meshes": 5,
+      "nodesCount": 10
+    },
+    {
+      "file": "SV_MTO_PROD_P508_v02_lod2.glb",
+      "ok": true,
+      "meshes": 5,
+      "nodesCount": 10
+    },
+    {
+      "file": "SV_MTO_PROXY_PEDESTAL.glb",
+      "ok": true,
+      "meshes": 5,
+      "nodesCount": 10
+    }
+  ],
+  "r3fUseGltf": [
+    {
+      "file": "SV_MOTHER_MTO_v01.glb",
+      "ok": true,
+      "meshes": 0
+    },
+    {
+      "file": "SV_MP_MTO_STAGE_V1C_v02.glb",
+      "ok": true,
+      "meshes": 30
+    },
+    {
+      "file": "SV_MP_MTO_STAGE_V1C_v02_lod1.glb",
+      "ok": true,
+      "meshes": 30
+    },
+    {
+      "file": "SV_MP_MTO_STAGE_V1C_v02_lod2.glb",
+      "ok": true,
+      "meshes": 20
+    },
+    {
+      "file": "SV_MTO_PROD_CABINET_v02.glb",
+      "ok": true,
+      "meshes": 6
+    },
+    {
+      "file": "SV_MTO_PROD_CABINET_v02_lod1.glb",
+      "ok": true,
+      "meshes": 6
+    },
+    {
+      "file": "SV_MTO_PROD_CABINET_v02_lod2.glb",
+      "ok": true,
+      "meshes": 6
+    },
+    {
+      "file": "SV_MTO_PROD_CONSOLE_v02.glb",
+      "ok": true,
+      "meshes": 6
+    },
+    {
+      "file": "SV_MTO_PROD_CONSOLE_v02_lod1.glb",
+      "ok": true,
+      "meshes": 6
+    },
+    {
+      "file": "SV_MTO_PROD_CONSOLE_v02_lod2.glb",
+      "ok": true,
+      "meshes": 6
+    },
+    {
+      "file": "SV_MTO_PROD_P504_v02.glb",
+      "ok": true,
+      "meshes": 5
+    },
+    {
+      "file": "SV_MTO_PROD_P504_v02_lod1.glb",
+      "ok": true,
+      "meshes": 5
+    },
+    {
+      "file": "SV_MTO_PROD_P504_v02_lod2.glb",
+      "ok": true,
+      "meshes": 4
+    },
+    {
+      "file": "SV_MTO_PROD_P505_v02.glb",
+      "ok": true,
+      "meshes": 4
+    },
+    {
+      "file": "SV_MTO_PROD_P505_v02_lod1.glb",
+      "ok": true,
+      "meshes": 4
+    },
+    {
+      "file": "SV_MTO_PROD_P505_v02_lod2.glb",
+      "ok": true,
+      "meshes": 4
+    },
+    {
+      "file": "SV_MTO_PROD_P508_v02.glb",
+      "ok": true,
+      "meshes": 5
+    },
+    {
+      "file": "SV_MTO_PROD_P508_v02_lod1.glb",
+      "ok": true,
+      "meshes": 5
+    },
+    {
+      "file": "SV_MTO_PROD_P508_v02_lod2.glb",
+      "ok": true,
+      "meshes": 5
+    },
+    {
+      "file": "SV_MTO_PROXY_PEDESTAL.glb",
+      "ok": true,
+      "meshes": 5
+    }
+  ],
+  "faults": [
+    {
+      "fault": "http_404",
+      "fallbackOk": true,
+      "reason": "HTTP_404",
+      "elapsedMs": 9
+    },
+    {
+      "fault": "http_503",
+      "fallbackOk": true,
+      "reason": "HTTP_503",
+      "elapsedMs": 5
+    },
+    {
+      "fault": "corrupt_glb",
+      "fallbackOk": true,
+      "reason": "Unexpected token 'N', \"NOT_A_VALI\"... is not valid JSON",
+      "elapsedMs": 8
+    },
+    {
+      "fault": "timeout_3000ms",
+      "fallbackOk": true,
+      "reason": "AbortError_timeout",
+      "elapsedMs": 3001
+    }
+  ]
+}

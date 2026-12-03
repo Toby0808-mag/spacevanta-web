@@ -1,0 +1,51 @@
+{
+  "stage": "P1",
+  "requestId": "requests/P1/mto-A-precision-anchors-detail-p1",
+  "baseline": "L3r2-A \u00b7 L5@v02.1",
+  "capBudget": 1680000,
+  "serialUnlockForP2": true,
+  "gates": {
+    "gateA_model_gate": {
+      "pass": true,
+      "glbs": "20/20",
+      "dualManifestKeys": 40
+    },
+    "gateB_khronos_manifold_bbox": {
+      "pass": true,
+      "khronosErrors": 0,
+      "khronosWarnings": 0,
+      "manifoldZero": true,
+      "minYZero": true,
+      "materialsLte12": true,
+      "proxyUnder10KB": true
+    },
+    "gateC_dual_engine_faults": {
+      "pass": true,
+      "threeGltfLoader": "20/20",
+      "r3fUseGltf": "20/20",
+      "faults4": "4/4",
+      "pageErrors": 0
+    },
+    "cold2D_and_orbit144": {
+      "pass": true,
+      "maxDeltaE2000": 0.3008,
+      "posters": 7
+    },
+    "anchors_singleSource_compliance": {
+      "pass": true,
+      "yaws": [
+        0.22,
+        -0.58,
+        0.88
+      ],
+      "dualAckMounts": [
+        "SVFX_pedestal_ack",
+        "SVFX_seam_spine_out"
+      ],
+      "ackDurationMs": 420,
+      "disposeDrift": 0,
+      "disposeRemaining": 0
+    }
+  },
+  "overallPass": true
+}

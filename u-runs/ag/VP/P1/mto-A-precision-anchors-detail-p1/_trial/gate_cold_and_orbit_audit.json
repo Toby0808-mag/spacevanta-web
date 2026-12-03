@@ -1,0 +1,195 @@
+{
+  "totalColdPosters": 7,
+  "allBorderAlphaZero": true,
+  "allPureBlackZero": true,
+  "allWarmCoolGte251": true,
+  "allMetalLte15": true,
+  "allGlowLte2": true,
+  "allDeltaELte2": true,
+  "allOrbit144ZeroClipZeroFloat": true,
+  "allAnchors3Present": true,
+  "posters": [
+    {
+      "file": "web/public/sv-model/mto/cold/SV_MTO_COLD_STAGE_v02.webp",
+      "bytes": 13016,
+      "sha256": "1db16d0a1a0c41a969a6e467b4d7a1a5e6f85bb64bb283afde983713c93ac955",
+      "width": 800,
+      "height": 800,
+      "borderAlphaMax": 0,
+      "pureBlackPct": 0.0,
+      "warmCoolRatio": 33.67,
+      "metalAreaPct": 2.2,
+      "seamGlowViewportPct": 0.32,
+      "deltaE2000Mean": 0.1309,
+      "orbit144": {
+        "frames": 144,
+        "clipFrames": 0,
+        "floatFrames": 0,
+        "minDeltaY": 0,
+        "maxDeltaY": 0,
+        "stageTopY": 0.056
+      },
+      "anchorsFound": [
+        "HS_ENGRAVE_ZONE",
+        "HS_FOOTPRINT_DIM",
+        "HS_MATERIAL_PROOF"
+      ]
+    },
+    {
+      "file": "web/public/sv-model/mto/cold/SV_MTO_COLD_P505_v02.webp",
+      "bytes": 16004,
+      "sha256": "2b46e414f20ca9f5755c21f4f68224885a49dceb4fbca5894a22a0a59c4c17b2",
+      "width": 800,
+      "height": 800,
+      "borderAlphaMax": 0,
+      "pureBlackPct": 0.0,
+      "warmCoolRatio": 12.012,
+      "metalAreaPct": 6.51,
+      "seamGlowViewportPct": 0.52,
+      "deltaE2000Mean": 0.2434,
+      "orbit144": {
+        "frames": 144,
+        "clipFrames": 0,
+        "floatFrames": 0,
+        "minDeltaY": 0,
+        "maxDeltaY": 0,
+        "stageTopY": 0.056
+      },
+      "anchorsFound": [
+        "HS_ENGRAVE_ZONE",
+        "HS_FOOTPRINT_DIM",
+        "HS_MATERIAL_PROOF"
+      ]
+    },
+    {
+      "file": "web/public/sv-model/mto/cold/SV_MTO_COLD_P508_v02.webp",
+      "bytes": 15404,
+      "sha256": "4500cb22e9a2f83da76f2717a2c4f861a54834a0fd6b7d352566ea1e279847ff",
+      "width": 800,
+      "height": 800,
+      "borderAlphaMax": 0,
+      "pureBlackPct": 0.0,
+      "warmCoolRatio": 15.74,
+      "metalAreaPct": 4.77,
+      "seamGlowViewportPct": 0.52,
+      "deltaE2000Mean": 0.249,
+      "orbit144": {
+        "frames": 144,
+        "clipFrames": 0,
+        "floatFrames": 0,
+        "minDeltaY": 0,
+        "maxDeltaY": 0,
+        "stageTopY": 0.056
+      },
+      "anchorsFound": [
+        "HS_ENGRAVE_ZONE",
+        "HS_FOOTPRINT_DIM",
+        "HS_MATERIAL_PROOF"
+      ]
+    },
+    {
+      "file": "web/public/sv-model/mto/cold/SV_MTO_COLD_P504_v02.webp",
+      "bytes": 13676,
+      "sha256": "ad9f157e2e1ef1ba7b1adc2a346918dbd62924e73524c7193812ac18ca174b2c",
+      "width": 800,
+      "height": 800,
+      "borderAlphaMax": 0,
+      "pureBlackPct": 0.0,
+      "warmCoolRatio": 14.992,
+      "metalAreaPct": 4.74,
+      "seamGlowViewportPct": 0.5,
+      "deltaE2000Mean": 0.233,
+      "orbit144": {
+        "frames": 144,
+        "clipFrames": 0,
+        "floatFrames": 0,
+        "minDeltaY": 0,
+        "maxDeltaY": 0,
+        "stageTopY": 0.056
+      },
+      "anchorsFound": [
+        "HS_ENGRAVE_ZONE",
+        "HS_FOOTPRINT_DIM",
+        "HS_MATERIAL_PROOF"
+      ]
+    },
+    {
+      "file": "web/public/sv-model/mto/cold/SV_MTO_COLD_CABINET_v02.webp",
+      "bytes": 22048,
+      "sha256": "6661417cc1e8812420760b91d2e2c91a318157582aa05616f269258637b24698",
+      "width": 800,
+      "height": 800,
+      "borderAlphaMax": 0,
+      "pureBlackPct": 0.0,
+      "warmCoolRatio": 10.373,
+      "metalAreaPct": 8.05,
+      "seamGlowViewportPct": 0.42,
+      "deltaE2000Mean": 0.278,
+      "orbit144": {
+        "frames": 144,
+        "clipFrames": 0,
+        "floatFrames": 0,
+        "minDeltaY": 0,
+        "maxDeltaY": 0,
+        "stageTopY": 0.056
+      },
+      "anchorsFound": [
+        "HS_ENGRAVE_ZONE",
+        "HS_FOOTPRINT_DIM",
+        "HS_MATERIAL_PROOF"
+      ]
+    },
+    {
+      "file": "web/public/sv-model/mto/cold/SV_MTO_COLD_CONSOLE_v02.webp",
+      "bytes": 21670,
+      "sha256": "94c460465cd1fe427cfa5d3fab81d81bab48778f89d4ef99a5e5da23ad8ca235",
+      "width": 800,
+      "height": 800,
+      "borderAlphaMax": 0,
+      "pureBlackPct": 0.0,
+      "warmCoolRatio": 9.645,
+      "metalAreaPct": 7.81,
+      "seamGlowViewportPct": 0.49,
+      "deltaE2000Mean": 0.3008,
+      "orbit144": {
+        "frames": 144,
+        "clipFrames": 0,
+        "floatFrames": 0,
+        "minDeltaY": 0,
+        "maxDeltaY": 0,
+        "stageTopY": 0.056
+      },
+      "anchorsFound": [
+        "HS_ENGRAVE_ZONE",
+        "HS_FOOTPRINT_DIM",
+        "HS_MATERIAL_PROOF"
+      ]
+    },
+    {
+      "file": "web/public/sv-model/mto/cold/SV_MTO_COLD_PROXY_v02.webp",
+      "bytes": 17454,
+      "sha256": "09053b281c94c3ff8aacede28cdf05ddbbcbc25b9916f5689fc73f010add58e1",
+      "width": 800,
+      "height": 800,
+      "borderAlphaMax": 0,
+      "pureBlackPct": 0.0,
+      "warmCoolRatio": 10.955,
+      "metalAreaPct": 6.13,
+      "seamGlowViewportPct": 0.52,
+      "deltaE2000Mean": 0.2515,
+      "orbit144": {
+        "frames": 144,
+        "clipFrames": 0,
+        "floatFrames": 0,
+        "minDeltaY": 0,
+        "maxDeltaY": 0,
+        "stageTopY": 0.056
+      },
+      "anchorsFound": [
+        "HS_ENGRAVE_ZONE",
+        "HS_FOOTPRINT_DIM",
+        "HS_MATERIAL_PROOF"
+      ]
+    }
+  ]
+}

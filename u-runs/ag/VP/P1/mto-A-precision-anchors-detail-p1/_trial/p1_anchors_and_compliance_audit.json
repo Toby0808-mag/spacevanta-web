@@ -1,0 +1,344 @@
+{
+  "singleSourceProfile": {
+    "source": "single_source:svfx-mto-stage-v1c",
+    "anchors": {
+      "HS_ENGRAVE_ZONE": {
+        "short": "01",
+        "label": "Engraving Safe Zone",
+        "yaw": 0.22,
+        "pitch": 0.4,
+        "card": "engrave"
+      },
+      "HS_FOOTPRINT_DIM": {
+        "short": "02",
+        "label": "Approved Dimensions",
+        "yaw": -0.58,
+        "pitch": 0.44,
+        "card": "dimensions"
+      },
+      "HS_MATERIAL_PROOF": {
+        "short": "03",
+        "label": "Lab & Material Proof",
+        "yaw": 0.88,
+        "pitch": 0.42,
+        "card": "material"
+      }
+    },
+    "mounts": [
+      "SVFX_pedestal_ack",
+      "SVFX_seam_spine_out"
+    ],
+    "c2": {
+      "class": "C2",
+      "zone": "Z3",
+      "intensity": "I2",
+      "old_fade_out_ms": 140,
+      "new_lift_in_ms": 220,
+      "zeta": 1,
+      "omega": 9.2,
+      "overshoot_mm": 0,
+      "reduced_motion_ms": 0
+    }
+  },
+  "mountsFound": [
+    "SVFX_pedestal_ack",
+    "SVFX_seam_spine_out"
+  ],
+  "anchorsFound": [
+    "HS_ENGRAVE_ZONE",
+    "HS_FOOTPRINT_DIM",
+    "HS_MATERIAL_PROOF"
+  ],
+  "sfx3DualMountAck": {
+    "readyOk": true,
+    "ackResult": {
+      "ok": true,
+      "durationMs": 420,
+      "reduced": false,
+      "mode": "sfx3_dual_mount_pulse",
+      "mountsTriggered": [
+        "SVFX_pedestal_ack",
+        "SVFX_seam_spine_out"
+      ],
+      "maxGlowViewportPct": 2
+    }
+  },
+  "compliancePreScreen": {
+    "engraveOk": true,
+    "defense4NikeBlocked": true,
+    "defense4LVBlocked": true,
+    "dishwasherBlocked": true,
+    "lithiumBlocked": true,
+    "usAutoRoutedSku": "MTO-PANT-01",
+    "usReroutedFrom": "MTO-CAB-01",
+    "caSeatingBlocked": true,
+    "labUrlUS": "/en-us/pages/quality-lab-reports#CNAS-2026-MTO-P505"
+  },
+  "engraveP505": {
+    "text": "A. CHEN / 07:30",
+    "blocked": false,
+    "reasonCode": "",
+    "maxChars": 18,
+    "active": true
+  },
+  "dimensionCabinetCm": {
+    "wCm": 48,
+    "dCm": 36,
+    "hCm": 120,
+    "unit": "cm",
+    "dimSpecCm": {
+      "fixedArchitecture": false,
+      "defaultCm": {
+        "w": 36,
+        "d": 30,
+        "h": 92
+      },
+      "minCm": {
+        "w": 26,
+        "d": 24,
+        "h": 68
+      },
+      "maxCm": {
+        "w": 60,
+        "d": 42,
+        "h": 135
+      },
+      "presets": [
+        {
+          "id": "alcove-30",
+          "label": "30 cm Ultra-Narrow Alcove",
+          "w": 30,
+          "d": 28,
+          "h": 88
+        },
+        {
+          "id": "alcove-36",
+          "label": "36 cm Standard Niche",
+          "w": 36,
+          "d": 30,
+          "h": 92
+        },
+        {
+          "id": "alcove-48",
+          "label": "48 cm Utility Tower",
+          "w": 48,
+          "d": 36,
+          "h": 120
+        }
+      ]
+    },
+    "outOfBounds": false,
+    "visible": true,
+    "scale": [
+      1.3333,
+      1.3043,
+      1.2
+    ],
+    "minY": 0
+  },
+  "dimensionConsoleIn": {
+    "d": {
+      "wCm": 85,
+      "dCm": 40,
+      "hCm": 88,
+      "unit": "in",
+      "dimSpecCm": {
+        "fixedArchitecture": false,
+        "defaultCm": {
+          "w": 60,
+          "d": 30,
+          "h": 84
+        },
+        "minCm": {
+          "w": 30,
+          "d": 28,
+          "h": 74
+        },
+        "maxCm": {
+          "w": 90,
+          "d": 45,
+          "h": 92
+        },
+        "presets": [
+          {
+            "id": "corner-30",
+            "label": "Scene 01 \u00b7 30 cm Depth Match",
+            "w": 52,
+            "d": 30,
+            "h": 84
+          },
+          {
+            "id": "bar-60",
+            "label": "60 cm Micro Coffee Bar",
+            "w": 60,
+            "d": 34,
+            "h": 86
+          },
+          {
+            "id": "bar-85",
+            "label": "85 cm Pour-Over Console",
+            "w": 85,
+            "d": 40,
+            "h": 88
+          }
+        ]
+      },
+      "outOfBounds": false,
+      "visible": true,
+      "scale": [
+        1.34,
+        1.0476,
+        1.3333
+      ],
+      "minY": 0
+    },
+    "vis": {
+      "engrave": {
+        "text": "CORNER 30CM",
+        "blocked": false,
+        "reasonCode": "",
+        "maxChars": 18,
+        "active": true
+      },
+      "dimensions": {
+        "wCm": 85,
+        "dCm": 40,
+        "hCm": 88,
+        "unit": "in",
+        "dimSpecCm": {
+          "fixedArchitecture": false,
+          "defaultCm": {
+            "w": 60,
+            "d": 30,
+            "h": 84
+          },
+          "minCm": {
+            "w": 30,
+            "d": 28,
+            "h": 74
+          },
+          "maxCm": {
+            "w": 90,
+            "d": 45,
+            "h": 92
+          },
+          "presets": [
+            {
+              "id": "corner-30",
+              "label": "Scene 01 \u00b7 30 cm Depth Match",
+              "w": 52,
+              "d": 30,
+              "h": 84
+            },
+            {
+              "id": "bar-60",
+              "label": "60 cm Micro Coffee Bar",
+              "w": 60,
+              "d": 34,
+              "h": 86
+            },
+            {
+              "id": "bar-85",
+              "label": "85 cm Pour-Over Console",
+              "w": 85,
+              "d": 40,
+              "h": 88
+            }
+          ]
+        },
+        "outOfBounds": false,
+        "visible": true,
+        "scale": [
+          1.34,
+          1.0476,
+          1.3333
+        ],
+        "minY": 0
+      },
+      "materialProof": {
+        "active": true,
+        "reportId": "PONY-2026-MTO-CON01",
+        "summary": "12mm EN 14411 sintered stone slab (zero silica resin) + 65 kg static load steel frame",
+        "standards": [
+          "EN 14411 Class A Sintered Stone (Heat & Stain Proof)",
+          "ASTM 65 kg Static Deck Load Tested",
+          "Zero-Upholstery Global Tariff Clear (US/UK/CA/HK)"
+        ],
+        "labArchiveUrl": "/en-gb/pages/quality-lab-reports#PONY-2026-MTO-CON01"
+      }
+    }
+  },
+  "dispose5CycleAudit": {
+    "cycles": [
+      {
+        "cycle": 1,
+        "before": {
+          "geometries": 31,
+          "textures": 6,
+          "programs": 5
+        },
+        "after": {
+          "geometries": 0,
+          "textures": 0,
+          "programs": 0
+        }
+      },
+      {
+        "cycle": 2,
+        "before": {
+          "geometries": 31,
+          "textures": 6,
+          "programs": 5
+        },
+        "after": {
+          "geometries": 0,
+          "textures": 0,
+          "programs": 0
+        }
+      },
+      {
+        "cycle": 3,
+        "before": {
+          "geometries": 31,
+          "textures": 6,
+          "programs": 5
+        },
+        "after": {
+          "geometries": 0,
+          "textures": 0,
+          "programs": 0
+        }
+      },
+      {
+        "cycle": 4,
+        "before": {
+          "geometries": 31,
+          "textures": 6,
+          "programs": 5
+        },
+        "after": {
+          "geometries": 0,
+          "textures": 0,
+          "programs": 0
+        }
+      },
+      {
+        "cycle": 5,
+        "before": {
+          "geometries": 31,
+          "textures": 6,
+          "programs": 5
+        },
+        "after": {
+          "geometries": 0,
+          "textures": 0,
+          "programs": 0
+        }
+      }
+    ],
+    "maxBeforeDrift": 0,
+    "maxAfterRemaining": 0
+  },
+  "pageErrors": [],
+  "pass": true
+}
