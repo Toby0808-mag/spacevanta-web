@@ -146,7 +146,7 @@ export default {
       return jsonResponse({
         ok,
         service: 'space-vanta-bundle',
-        version: env.WORKER_VERSION || 'bundle-r003',
+        version: env.WORKER_VERSION || 'bundle-r004',
         schemaVersion: env.SCHEMA_VERSION || '0003',
         d1Ready,
         catalogReady,
@@ -161,9 +161,9 @@ export default {
       return jsonResponse({
         ok: true,
         service: 'space-vanta-bundle',
-        version: env.WORKER_VERSION || 'bundle-r003',
+        version: env.WORKER_VERSION || 'bundle-r004',
         schemaVersion: env.SCHEMA_VERSION || '0003',
-        contractVersion: '2.1.0'
+        contractVersion: '2.2.0'
       }, 200, cors);
     }
 
@@ -230,7 +230,12 @@ export default {
       } else {
         bundleGroupId = props._sv_bundle_group_id || null;
       }
-      const result = await deductCreditOnOrderPaid(env, { orderId, customerId, bundleGroupId });
+      const result = await deductCreditOnOrderPaid(env, {
+        orderId,
+        customerId,
+        bundleGroupId,
+        tastingSku: privLine.sku || 'PRIV-TASTE-01'
+      });
       return jsonResponse({ ...result, orderId, customerId }, result.ok ? 200 : 400, cors);
     }
 

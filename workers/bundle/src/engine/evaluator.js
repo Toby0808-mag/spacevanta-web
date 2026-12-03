@@ -431,7 +431,11 @@ export async function evaluateBundleRequest(env, rawBody, assertionHeaders = nul
   // Bay 6 Privilege Tasting Seat Engine (L5 §3.1 + V-WK-08/09/10 + Promotion v02 PM-01)
   const entitlement = await getPrivilegeSeatStatus(env, body.customerToken || null, market, assertionHeaders);
   const minPaidRequired = Number(entitlement.minPaidCount || 5);
-  const compliantTasting = privilegeCandidates[0] || null;
+  const preferredTastingSku = (body.tastingSku || entitlement.preselectedSku || '').toString().trim().toUpperCase();
+  const compliantTasting =
+    (preferredTastingSku ? privilegeCandidates.find((c) => c.skuId === preferredTastingSku) : null) ||
+    privilegeCandidates[0] ||
+    null;
   let privilegeClaimedActive = false;
   let tastingStripped = false;
   let bay6Privilege;
@@ -992,11 +996,16 @@ export async function matchCartPurchaseEvent(env, rawBody, assertionHeaders = nu
     privilegeClaimedActive = true;
   }
 
-  const compliantTasting = privilegeCandidates[0] || null;
+  const preferredTastingSku = (body.tastingSku || entitlement.preselectedSku || '').toString().trim().toUpperCase();
+  const compliantTasting =
+    (preferredTastingSku ? privilegeCandidates.find((c) => c.skuId === preferredTastingSku) : null) ||
+    privilegeCandidates[0] ||
+    null;
   const claimableTastingOffer = (!privilegeClaimedActive && memberCanHoldTasting && compliantTasting)
     ? {
         skuId: compliantTasting.skuId,
         title: compliantTasting.title,
+        formFactor: compliantTasting.formFactor || 'tasting_sachet',
         variantId: compliantTasting.variantId,
         shoplineHandle: compliantTasting.shoplineHandle,
         unitPriceCents: 0,
@@ -1046,6 +1055,38 @@ export async function matchCartPurchaseEvent(env, rawBody, assertionHeaders = nu
     ukZeroVatRatio: eligiblePaidUnits > 0 ? Number((ukZeroUnits / eligiblePaidUnits).toFixed(2)) : 0
   });
 
+  // Optional Promotion v02 live validation & PM-02 double-level freight perks (when PROMOTION_V2_LIVE="true")
+  const promoValidation = await validateBundleWithPromotion(env, {
+    customerId: entitlement.customerId,
+    market,
+    paidCount: eligiblePaidUnits,
+    preDiscountSubtotalCents,
+    claimPrivilegeTasting: privilegeClaimedActive
+  });
+  if (promoValidation && promoValidation.ok && promoValidation.pm02) {
+    shippingContext.privilegeFreight = promoValidation.pm02;
+    if (promoValidation.pm02.level2?.expressQueue?.status === 'AUTO_ENROLLED') {
+      shippingContext.usAirUpgradeHint = market === 'us'
+        ? 'Auto-Enrolled in Express DDP Lane · Extra Fee Covered by Space Vanta ($0.00)'
+        : null;
+    }
+  }
+
+  const bay6Privilege = {
+    status: !entitlement.registered
+      ? 'PREVIEW_GUEST'
+      : (privilegeClaimedActive
+          ? 'CLAIMED_ACTIVE'
+          : (entitlement.remainingCredits > 0 ? 'CLAIMABLE_MEMBER' : 'EXHAUSTED_OR_PAID_6TH')),
+    registered: entitlement.registered,
+    remainingCredits: entitlement.remainingCredits,
+    totalGranted: entitlement.totalGranted,
+    minPaidRequired: minPaidForPriv,
+    preselectedSku: entitlement.preselectedSku || null,
+    entitlementSource: entitlement.source || 'bundle_sandbox_ledger',
+    tastingStripped: cartMutations.stripTastingRequired
+  };
+
   const allRoutineCheckoutReady = eligibleRoutineLines.length > 0 && eligibleRoutineLines.every((l) => l.checkoutReady);
   const discountMap = await loadShoplineDiscountMap(env);
   const discountResolution = buildDiscountResolution(tier, discountMap, {
@@ -1075,6 +1116,7 @@ export async function matchCartPurchaseEvent(env, rawBody, assertionHeaders = nu
     discountResolution,
     pricing,
     shippingContext,
+    bay6Privilege,
     cartMutations,
     claimableTastingOffer,
     rules: {

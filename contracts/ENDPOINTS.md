@@ -10,19 +10,19 @@
 | GET/POST `/deadline` | 各线路最晚下单日（`country`、`event`、`lanes`，可选 `basis=typical`）；返回 `etaText`；festival worker 也通过服务绑定调用 |
 | GET `/markets`、`/market` | 市场表与地址所属市场 |
 | GET `/festival` | 只读自检（绑定/开关/读到什么/某购物车怎么分类） |
-## bundle（v02 · 统一 Scene 独立 / Scene×Bundle 交融 / Bundle 独立与自动判档机制引擎；`bundle-r003`）
+## bundle（v02 · 统一 Scene 独立 / Scene×Bundle 交融 / Bundle 独立与自动判档机制引擎；`bundle-r004`）
 - 主题端点配置键：`sv_endpoint_bundle`（`https://space-vanta-bundle.huzetao.workers.dev`）
 | 方法 路径 | 说明 |
 |---|---|
 | GET `/bundle/scenes?market={market}&season={auto\|off}` | `scene_standalone` 枢纽列表、自愈替换（高温/断货/CA 非食饮）与整套折后价 + `individualPieces`（`T0` 0% 拆买表） |
 | GET `/bundle/scenes/:slug?market={market}&season={auto\|off}` | 单场景整套报价、`individualPieces`、`cornerMtoMount`、`hybridBootstrap` 与第 6 格试吃席位初始态 |
-| POST `/bundle/evaluate` | 统一三态实时评估：`{ market, mode: "scene_standalone"\|"scene_hybrid"\|"bundle_standalone", anchorPool?, sceneSlug?, bays: [{bayIndex:1..6, skuId, engravingText?}], claimPrivilegeTasting?, dietFilters?, customerToken? }`（向下兼容 `{items:[{variantId,qty}]}`）；返回 `tier`（Plan 1-A：`5%/8%/10%` + `SV-ROUTINE-10-PRIV`）、`discountResolution`（在线自动核销路径 `/discount/{code}?redirect=%2Fcheckout`）、`pricing`（本币最小单位 + ISO `currency`）、`bay6Privilege`、`rules`、`shippingContext`、`mixedMto`、`cartPlan`（D1 幂等） |
-| POST `/bundle/match-cart` | 购物车购买事件实时智能判档：接收 `/cart.js` 行项数组，自动隔离 `discountEligible=false` 与非池商品、执行 `<3` 件清码与 `<5` 件剥离 `$0` 试吃降档防套利，输出唯一命中在线折扣 `discountResolution` 与 `cartMutations` |
+| POST `/bundle/evaluate` | 统一三态实时评估：`{ market, mode: "scene_standalone"\|"scene_hybrid"\|"bundle_standalone", anchorPool?, sceneSlug?, bays: [{bayIndex:1..6, skuId, engravingText?}], claimPrivilegeTasting?, tastingSku?, dietFilters?, customerToken? }`（向下兼容 `{items:[{variantId,qty}]}`）；返回 `tier`（Plan 1-A：`5%/8%/10%` + `SV-ROUTINE-10-PRIV`）、`discountResolution`（在线自动核销路径 `/discount/{code}?redirect=%2Fcheckout`）、`pricing`、`bay6Privilege`（`PROMOTION_V2_LIVE="true"` 时实时透传 `promotion` 钱包与 `preselectedSku`）、`rules`、`shippingContext`（含 `PM-02` `privilegeFreight`）、`mixedMto`、`cartPlan`（D1 幂等） |
+| POST `/bundle/match-cart` | 购物车购买事件实时智能判档：接收 `/cart.js` 行项数组，自动隔离 `discountEligible=false` 与非池商品、执行 `<3` 件清码与 `<5` 件剥离 `$0` 试吃降档防套利；`PROMOTION_V2_LIVE="true"` 时同步返回 `bay6Privilege`（`promotion_v2_live`）与 `shippingContext.privilegeFreight`（`PM-02` L1/L2） |
 | GET `/bundle/offer?count=N` | 向下兼容：当前 1-A 阶梯与折扣标签 |
 | GET `/bundle/set`、`/bundle/featured`、`/bundle/pool`、`/scene/items` | 向下兼容只读路由：底层代理 `env.CATALOG` 与三态引擎（含 `sv-driver-hub.js` 场景拉取兼容，60s SWR 缓存） |
 | POST `/bundle/signal` | 向下兼容：匿名计数（落 D1） |
-| GET `/health`、`/version` | 健康检查（D1 / `CATALOG` / `SHIPPING` 绑定只读自检）与版本 |
-- 非公开 Webhook / 管理：`POST /bundle/webhook/orders-paid`（强制 `X-Shopline-Hmac-Sha256`）、`POST /bundle/admin/sync-discounts`、`GET /bundle/admin/discounts-status`（强制请求头 `ADMIN_KEY`）。
+| GET `/health`、`/version` | 健康检查（D1 / `CATALOG` / `SHIPPING` / `PROMOTION` 绑定只读自检）与版本 |
+- 非公开 Webhook / 管理：`POST /bundle/webhook/orders-paid`（强制 `X-Shopline-Hmac-Sha256`；生产开启 `PROMOTION_V2_LIVE="true"` 后建议统一由 `promotion` 承接 `orders/paid`）、`POST /bundle/admin/sync-discounts`、`GET /bundle/admin/discounts-status`（强制请求头 `ADMIN_KEY`）。
 ## mto-status
 | 方法 路径 | 说明 |
 |---|---|
@@ -36,15 +36,17 @@
 | GET `/market/active?market=us`（或 `path=`，可加 `country=`）| 当前节日数据；失败时前台整条不显示 |
 | GET `/market/calendar`、`/market/products` | 节日日历、节日商品 |
 | GET `/market/pool?country=US` | 节日商品池（**shipping 通过服务绑定读取**，前台不用）|
-## promotion（对外名 Privilege）
-前台正式入口是 **Shopline App Proxy**：`https://spacevanta.com/apps/privilege/<后缀>` → worker 的 `/api/promotion/proxy/<后缀>`（由 Shopline 签名并带顾客身份）。
-| 方法 后缀 | 说明 |
+## promotion（对外名 Privilege · v02 三源原语会员通行证与双阶货运引擎；`promotion-r003`）
+- 同时支持 **Shopline App Proxy**（`https://spacevanta.com/apps/privilege/*`）与直连端点（`sv_endpoint_promotion`：`https://space-vanta-promotion.huzetao.workers.dev/privilege/*`），自动兼容生产 D1 绑定 `PRIVILEGE_DB` 或 `DB`。
+| 方法 路径 | 说明 |
 |---|---|
-| GET `member`（或空）| 当前会员与剩余抽奖次数 |
-| POST `draw`（或空）| 抽奖（注册用户免费 1 次，必中，概率由奖品权重决定）|
-| GET `ping`、`earn`、`rewards`、`campaign/<id>` | 连通检测、获取方式、奖励、活动 |
-| POST `reward/claim`、`reward/carted`、`earn/checkin` | 领奖、加购回报、签到 |
-**阻塞点：目前无法 open 点击抽奖**（原因待查，见 `workers/promotion/BRIEF.md`）。
+| GET `/privilege/hub`（及 `/apps/privilege/hub`） | Passbook 总览 + `PM-01/PM-02/PM-03` 三源原语清单 + 合规试吃池（含 `formFactor: "tasting_sachet"`、`labReportId`、`checkoutReady`，`/en-ca/` 强制非食饮）+ `<=3000ms` 静默降级 |
+| POST `/privilege/preselect`（及 `/apps/privilege/preselect`） | 会员预选第 6 格试吃样品并签发 HMAC 软令牌（同时返回 `privToken` 与 `_sv_priv_token`），未注册访客强制 `403 onlyPreview: true` |
+| POST `/privilege/freight-eval`（及 `/apps/privilege/freight-eval`） | 联合只读 `env.SHIPPING` 输出 `PM-02` Level 1（Sea/Air 折前免运降槛）与 Level 2（美区满 5 件自动快线 `$0` Co-Pay，SV 承担差价） |
+| POST `/api/promotion/proxy/earn/checkin` | 向下兼容首页邮箱留资（CORS 放行 + 幂等落 D1 `privilege_email_leads`，注册自动归并） |
+| GET `/health`、`/api/promotion/health`、`/version` | 只读健康检查与版本（回显 `d1Binding`、`catalogBound`、`shippingBound`） |
+- 内部 Service Binding 专用（公网返回 `403`）：`GET /internal/privilege/seat`、`POST /internal/privilege/validate-bundle`、`POST /internal/privilege/deduct`。
+- 非公开 Webhook / 管理：`POST /privilege/webhook/orders-paid`（含 `PM-03` 集章防微单套利守卫）、`POST /privilege/webhook/orders-cancelled`、`POST /privilege/webhook/customers-create`（强制 `X-Shopline-Hmac-Sha256`，兼容 `SHOPLINE_WEBHOOK_SECRET || SHOPLINE_APP_SECRET`）、`POST /privilege/admin/program`（强制请求头 `PROMOTION_TEST_KEY || ADMIN_KEY`）。
 ## catalog（v01 · 商品池与场景集合 SSOT Worker；`catalog-r002`，待上线切换 `LINKED`）
 - 主题端点配置键：`sv_endpoint_catalog`（上线后填入即可由 `CatalogFeedAdapter` 零改码切流为 `worker_catalog_live`）
 | 方法 路径 | 说明 |

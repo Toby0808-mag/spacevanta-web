@@ -1,0 +1,4 @@
+REQUEST: worker-promotion-privilege-v02
+BUNDLE_REQUEST: bundle-discount-autosync-v01
+CATALOG_REQUEST: catalog-metafield-autosync-v02
+NOTE: 三 Worker（catalog-r002 × bundle-r004 × promotion-r003）Privilege 区对齐收口分支；关联前置申请单 PR #69 / PR #77 / PR #84 均已提交并同步 Google Drive，L4 终审 L4_RESULT: PASS 已入库 PR #79，按用户指令保持 OPEN 待实机三 Worker 联调通过后随 gov/ 批准单批次合入 main。

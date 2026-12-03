@@ -1,0 +1,42 @@
+# SpaceVanta Bundle Worker v02 (Unified Three-Mode Pure Rules Engine)
+# Zero static product pools; zero hardcoded shipping thresholds; zero KV trading keys.
+# Secrets (inject via `wrangler secret put` or Cloudflare Dashboard):
+#   ADMIN_KEY, SHOPLINE_WEBHOOK_SECRET, PRIV_TOKEN_SIGNING_SECRET
+name = "space-vanta-bundle"
+main = "src/index.js"
+compatibility_date = "2025-11-01"
+
+[vars]
+WORKER_VERSION = "bundle-r003"
+SCHEMA_VERSION = "0003"
+DEFAULT_MARKET = "hk"
+PROMOTION_V2_LIVE = "false"
+MIXED_MTO_GATE_ENABLED = "true"
+AUTO_DISCOUNT_SYNC_ENABLED = "false"
+SHOPLINE_API_VERSION = "v20260901"
+ALLOWED_ORIGINS = "https://spacevanta.com,https://www.spacevanta.com,https://space-206e.myshopline.com"
+
+# D1 database (production database_id filled by user per CFOPS/DEPLOY.md; local T07 uses isolated SQLite)
+[[d1_databases]]
+binding = "DB"
+database_name = "sv_bundle_db"
+database_id = "00000000-0000-0000-0000-000000000002"
+migrations_dir = "migrations"
+
+# Internal Cloudflare Service Bindings (zero public hop for catalog & shipping)
+[[services]]
+binding = "CATALOG"
+service = "space-vanta-catalog"
+
+[[services]]
+binding = "SHIPPING"
+service = "space-vanta-shipping-intelligence"
+
+# Daily 04:15 UTC discount rule drift reconciliation (staggered 15m after catalog 04:00 UTC full sync)
+[triggers]
+crons = ["15 4 * * *"]
+
+# Optional Promotion Service Binding (uncomment when Promotion v2 branch deploys and flip PROMOTION_V2_LIVE="true")
+# [[services]]
+# binding = "PROMOTION"
+# service = "space-vanta-promotion"
