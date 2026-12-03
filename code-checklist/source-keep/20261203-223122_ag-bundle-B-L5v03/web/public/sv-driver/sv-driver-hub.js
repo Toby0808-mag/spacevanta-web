@@ -114,9 +114,219 @@
   };
 
   var MTO_MODE_FILE = {
-    v1c: 'SV_MP_MTO_STAGE_V1C_v01',
-    stage: 'SV_MP_MTO_STAGE_V1C_v01'
+    v1c: 'SV_MP_MTO_STAGE_V1C_v02',
+    stage: 'SV_MP_MTO_STAGE_V1C_v02',
+    v1c_v01: 'SV_MP_MTO_STAGE_V1C_v01'
   };
+
+  var MTO_SKU_GLB_BASE = {
+    'p5-05': 'SV_MTO_PROD_P505_v02',
+    'p5-08': 'SV_MTO_PROD_P508_v02',
+    'p5-04': 'SV_MTO_PROD_P504_v02',
+    'mto-cab-01': 'SV_MTO_PROD_CABINET_v02',
+    'mto-pant-01': 'SV_MTO_PROD_CABINET_v02',
+    'mto-con-01': 'SV_MTO_PROD_CONSOLE_v02',
+    'proxy': 'SV_MTO_PROXY_PEDESTAL',
+    '1': 'SV_MTO_PROD_P505_v02',
+    '2': 'SV_MTO_PROD_P508_v02',
+    '3': 'SV_MTO_PROD_CABINET_v02',
+    '4': 'SV_MTO_PROD_CONSOLE_v02'
+  };
+
+  function getMtoMarket(overrideMarket) {
+    var m = String(overrideMarket || '').trim().toLowerCase();
+    if (!m && SV.market && typeof SV.market.get === 'function') {
+      m = String((SV.market.get() || {}).key || 'hk').toLowerCase();
+    }
+    if (m === 'uk') m = 'gb';
+    return m || 'hk';
+  }
+
+  function resolveMtoColdUrl(coldKey) {
+    var ds = getHostDataset();
+    var k = String(coldKey || '').toLowerCase();
+    var map = {
+      p505: ds.mtoColdP505,
+      p508: ds.mtoColdP508,
+      p504: ds.mtoColdP504,
+      cabinet: ds.mtoColdCabinet,
+      console: ds.mtoColdConsole,
+      proxy: ds.mtoColdProxy
+    };
+    if (k && map[k]) return map[k];
+    if (ds.mtoColdPoster) return ds.mtoColdPoster;
+    if (k && k !== 'stage') {
+      return resolveR2('assets/mto/cold/SV_MTO_COLD_' + k.toUpperCase() + '_v02.webp');
+    }
+    return resolveR2('assets/mto/cold/SV_MTO_COLD_STAGE_v02.webp');
+  }
+
+  function resolveMtoProductUrl(indexOrSku, lod) {
+    var key = String(indexOrSku || '1').trim().toLowerCase();
+    var base = MTO_SKU_GLB_BASE[key] || 'SV_MTO_PROXY_PEDESTAL';
+    if (base === 'SV_MTO_PROXY_PEDESTAL') {
+      return resolveR2('product/mto/SV_MTO_PROXY_PEDESTAL.glb');
+    }
+    return resolveR2('product/mto/' + base + lodSuffix(lod) + '.glb');
+  }
+
+  function decorateSlotItem(item, slotIdx, resolvedSource, lod) {
+    if (!item) return null;
+    var copy = Object.assign({}, item);
+    copy.slotIndex = slotIdx;
+    copy.resolvedSource = resolvedSource;
+    copy.glbUrl = copy.isProxy
+      ? resolveMtoProductUrl('proxy')
+      : resolveMtoProductUrl(copy.sku || (slotIdx + 1), lod);
+    copy.coldImage = resolveMtoColdUrl(copy.coldImageKey || (copy.isProxy ? 'proxy' : 'stage'));
+    if (!copy.image) copy.image = copy.coldImage;
+    return copy;
+  }
+
+  /**
+   * 3-Tier Dynamic Slot Resolver (PATCH_DISPATCH_mto_A_v02_1.md §1.1):
+   *  - Level 1: Admin Theme Editor SKU overrides (mto_slot_1..4_sku) validated by track & market compliance
+   *  - Level 2: Dynamic CatalogFeedAdapter (future workers/catalog) top-2 Track A + top-2 Track B
+   *  - Level 3: Empty Handle full demo mode + arbitrary custom SKU automatic SV_MTO_PROXY_PEDESTAL.glb fallback
+   */
+  function resolveMtoStageSlots(market, adminOverrides, opts) {
+    var mkt = getMtoMarket(market);
+    var cat = SV.catalog;
+    var lod = (opts && opts.lod) || 'lod0';
+    var ov = adminOverrides || {};
+    var rawOverrides = Array.isArray(ov)
+      ? ov
+      : [ov.mto_slot_1_sku || ov.slot1 || '', ov.mto_slot_2_sku || ov.slot2 || '', ov.mto_slot_3_sku || ov.slot3 || '', ov.mto_slot_4_sku || ov.slot4 || ''];
+
+    var expressPool = cat ? cat.query({ eligible: 'mto_express', market: mkt }).items : [];
+    var bespokePool = cat ? cat.query({ eligible: 'mto_bespoke', market: mkt }).items : [];
+
+    var usedSkus = Object.create(null);
+    var slots = [];
+
+    for (var i = 0; i < 4; i++) {
+      var expectedTrack = i < 2 ? 'mto_express' : 'mto_bespoke';
+      var pool = i < 2 ? expressPool : bespokePool;
+      var adminSku = String(rawOverrides[i] || '').trim();
+      var chosen = null;
+      var source = 'level2_catalog_default';
+
+      if (adminSku && cat) {
+        var matched = cat.getBySku(adminSku, mkt, expectedTrack);
+        if (matched && !usedSkus[matched.sku]) {
+          chosen = matched;
+          source = matched.reroutedFromSku ? 'level1_admin_market_reroute' : 'level1_admin_override';
+        } else {
+          // Check if admin entered an arbitrary new custom SKU not in bespoke GLB pool yet
+          var knownAny = cat.getBySku(adminSku, mkt);
+          var compliance = cat.checkCategoryCompliance(adminSku, mkt);
+          if (!knownAny && compliance.allowed && !usedSkus[adminSku.toUpperCase()]) {
+            var proxyItem = cat.getProxySpec(adminSku, expectedTrack, mkt, opts && opts.customMeta && opts.customMeta[adminSku]);
+            if (proxyItem) {
+              chosen = proxyItem;
+              source = 'level3_proxy_pedestal';
+            }
+          }
+        }
+      }
+
+      if (!chosen) {
+        for (var j = 0; j < pool.length; j++) {
+          if (!usedSkus[pool[j].sku]) {
+            chosen = pool[j];
+            break;
+          }
+        }
+      }
+      if (!chosen && pool.length) {
+        chosen = pool[0];
+      }
+      if (chosen) {
+        usedSkus[chosen.sku] = true;
+        slots.push(decorateSlotItem(chosen, i, source, lod));
+      } else {
+        slots.push(null);
+      }
+    }
+    return slots;
+  }
+
+  var mtoListeners = [];
+  var mtoSelection = {
+    index: 0,
+    sku: 'P5-05',
+    market: 'hk',
+    slots: [],
+    item: null,
+    activeAnchor: '',
+    draftSpec: {
+      unit: 'cm',
+      wCm: 8.2,
+      dCm: 8.2,
+      hCm: 15.6,
+      engraveText: '',
+      presetId: '',
+      notes: ''
+    },
+    updatedAt: 0
+  };
+
+  function emitMtoSelection() {
+    var snap = Object.assign({}, mtoSelection, {
+      draftSpec: Object.assign({}, mtoSelection.draftSpec)
+    });
+    mtoListeners.slice().forEach(function (fn) {
+      try { fn(snap); } catch (_) {}
+    });
+    try {
+      global.dispatchEvent(new CustomEvent('sv:mto:selection', { detail: snap }));
+    } catch (_) {}
+    return snap;
+  }
+
+  function setMtoActiveProduct(indexOrSku, draftSpecPatch, opts) {
+    var cfg = opts || {};
+    var mkt = getMtoMarket(cfg.market || mtoSelection.market);
+    if (!mtoSelection.slots.length || cfg.adminOverrides || cfg.forceResolve || mtoSelection.market !== mkt) {
+      mtoSelection.slots = resolveMtoStageSlots(mkt, cfg.adminOverrides, cfg);
+      mtoSelection.market = mkt;
+    }
+    var targetIdx = mtoSelection.index;
+    if (typeof indexOrSku === 'number' && indexOrSku >= 0 && indexOrSku < mtoSelection.slots.length) {
+      targetIdx = indexOrSku;
+    } else if (typeof indexOrSku === 'string' && indexOrSku.trim()) {
+      var needle = indexOrSku.trim().toLowerCase();
+      for (var i = 0; i < mtoSelection.slots.length; i++) {
+        var s = mtoSelection.slots[i];
+        if (s && (s.sku.toLowerCase() === needle || s.handle.toLowerCase() === needle)) {
+          targetIdx = i;
+          break;
+        }
+      }
+    }
+    var item = mtoSelection.slots[targetIdx] || mtoSelection.slots[0] || null;
+    var switchedItem = !mtoSelection.item || !item || mtoSelection.item.sku !== item.sku;
+    mtoSelection.index = targetIdx;
+    mtoSelection.item = item;
+    mtoSelection.sku = item ? item.sku : '';
+    if (switchedItem && item && item.dimSpecCm && item.dimSpecCm.defaultCm) {
+      mtoSelection.draftSpec = {
+        unit: mtoSelection.draftSpec.unit || 'cm',
+        wCm: item.dimSpecCm.defaultCm.w,
+        dCm: item.dimSpecCm.defaultCm.d,
+        hCm: item.dimSpecCm.defaultCm.h,
+        engraveText: '',
+        presetId: (item.dimSpecCm.presets && item.dimSpecCm.presets[0] && item.dimSpecCm.presets[0].id) || '',
+        notes: ''
+      };
+      mtoSelection.activeAnchor = '';
+    }
+    if (draftSpecPatch && typeof draftSpecPatch === 'object') {
+      mtoSelection.draftSpec = Object.assign({}, mtoSelection.draftSpec, draftSpecPatch);
+    }
+    mtoSelection.updatedAt = Date.now();
+    return emitMtoSelection();
+  }
 
   function loadGlbStage() {
     if (global.SVGlbStage && typeof global.SVGlbStage.mountGlbStage === 'function') {
@@ -148,8 +358,10 @@
   }
 
   var registry = Object.freeze({
-    /* ---- 1. MTO (Mother + Hot Child V1-C + Product 01..04 + Cold 0-WebGL + Worker) ---- */
+    /* ---- 1. MTO Series A L5@v02.1 (Mother + Hot Stage v02 + 5 Bespoke & 1 Proxy GLBs + 3-Tier Dynamic Slots + Cold 2D + Corner Card + L-A Worker) ---- */
     mto: Object.freeze({
+      baselineDesignation: 'L3r2-A',
+      l5Version: 'L5@v02.1',
       r2AssetsBase: function () { return resolveR2('assets/mto'); },
       r2ProductBase: function () { return resolveR2('product/mto'); },
       manifestUrl: function () { return resolveR2('assets/mto/MODEL_MANIFEST.json'); },
@@ -158,38 +370,64 @@
         var base = MTO_MODE_FILE[String(mode || 'v1c').toLowerCase()] || MTO_MODE_FILE.v1c;
         return resolveR2('assets/mto/' + base + lodSuffix(lod) + '.glb');
       },
-      productUrl: function (index, lod) {
-        var idx = Math.max(1, Math.min(4, parseInt(index, 10) || 1));
-        var pad = idx < 10 ? '0' + idx : String(idx);
-        return resolveR2('product/mto/SV_MTO_PROD_' + pad + '_v01' + lodSuffix(lod) + '.glb');
-      },
-      coldUrl: function () {
-        var ds = getHostDataset();
-        return ds.mtoColdPoster || resolveR2('assets/mto/poster_mto_1600.png');
-      },
+      productUrl: resolveMtoProductUrl,
+      coldUrl: resolveMtoColdUrl,
       workerKey: 'mto',
+      get activeSelection() {
+        return Object.assign({}, mtoSelection, { draftSpec: Object.assign({}, mtoSelection.draftSpec) });
+      },
+      resolveStageSlots: resolveMtoStageSlots,
+      setActiveProduct: setMtoActiveProduct,
+      setActiveAnchor: function (anchorName) {
+        mtoSelection.activeAnchor = String(anchorName || '');
+        mtoSelection.updatedAt = Date.now();
+        return emitMtoSelection();
+      },
+      subscribe: function (fn) {
+        if (typeof fn !== 'function') return function () {};
+        mtoListeners.push(fn);
+        return function () {
+          var i = mtoListeners.indexOf(fn);
+          if (i >= 0) mtoListeners.splice(i, 1);
+        };
+      },
       loadDriver: function () {
         return loadModuleOnce('mto', getHostDataset().driverMto);
       },
-      mountCold: function (container, altText) {
-        return renderColdImage(container, registry.mto.coldUrl(), altText || 'SpaceVanta Made to Order preview');
+      mountCold: function (container, altOrKey, altText) {
+        var isKey = altOrKey && /^(stage|p505|p508|p504|cabinet|console|proxy)$/i.test(String(altOrKey));
+        var url = resolveMtoColdUrl(isKey ? altOrKey : 'stage');
+        var alt = isKey ? (altText || 'SpaceVanta Made to Order preview') : (altOrKey || 'SpaceVanta Made to Order preview');
+        return renderColdImage(container, url, alt);
       },
       mountHot: function (container, mode, options) {
         if (getFlags().no3d) return Promise.resolve(registry.mto.mountCold(container));
-        var glbUrl = registry.mto.hotUrl(mode || 'v1c', options && options.lod);
-        var fallbackUrl = registry.mto.hotUrl('v1c', 'lod2');
+        var opts = options || {};
+        var glbUrl = opts.glbUrlOverride || registry.mto.hotUrl(mode || 'v1c', opts.lod);
+        var fallbackLod2 = registry.mto.hotUrl('v1c', 'lod2');
+        var fallbackV01 = registry.mto.hotUrl('v1c_v01', 'lod2');
+        var timeoutMs = typeof opts.timeoutMs === 'number' ? opts.timeoutMs : 3000;
         return loadGlbStage().then(function (mod) {
           return mod.mountGlbStage(container, Object.assign({
             kind: 'mto',
             glbUrl: glbUrl,
-            ariaLabel: 'SpaceVanta Made to Order 3D model (' + (mode || 'v1c') + ')'
-          }, options || {})).catch(function () {
-            if (glbUrl !== fallbackUrl) {
+            timeoutMs: timeoutMs,
+            ariaLabel: 'SpaceVanta Made to Order 3D calibration stage'
+          }, opts)).catch(function () {
+            if (glbUrl !== fallbackLod2) {
               return mod.mountGlbStage(container, Object.assign({
                 kind: 'mto',
-                glbUrl: fallbackUrl,
-                ariaLabel: 'SpaceVanta Made to Order 3D model (v1c lod2)'
-              }, options || {}));
+                glbUrl: fallbackLod2,
+                timeoutMs: timeoutMs,
+                ariaLabel: 'SpaceVanta Made to Order 3D calibration stage (r1)'
+              }, opts)).catch(function () {
+                return mod.mountGlbStage(container, Object.assign({
+                  kind: 'mto',
+                  glbUrl: fallbackV01,
+                  timeoutMs: timeoutMs,
+                  ariaLabel: 'SpaceVanta Made to Order 3D stage fallback'
+                }, opts));
+              });
             }
             throw new Error('MTO_GLB_FAILED');
           });
@@ -197,8 +435,92 @@
           return registry.mto.mountCold(container);
         });
       },
+      /**
+       * Scene 01 Complete the Corner S0 Cold 2D Card (L5@v02 Module 5: 0 WebGL, 0 GLB, 0 innerHTML).
+       */
+      mountCornerCard: function (el, opts) {
+        if (!el) return { ok: false, reason: 'missing_el' };
+        var cfg = opts || {};
+        var mkt = getMtoMarket(cfg.market);
+        var targetSku = cfg.sku || (cfg.productIndex === 3 ? 'MTO-CAB-01' : 'MTO-CON-01');
+        var item = SV.catalog ? SV.catalog.getBySku(targetSku, mkt) : null;
+        if (!item && SV.catalog) {
+          var q = SV.catalog.query({ eligible: 'mto_bespoke', market: mkt });
+          item = (q.items && q.items[0]) || null;
+        }
+        var titleText = (item && item.title) || 'Sintered Stone Micro Coffee Console';
+        var skuCode = (item && item.sku) || 'MTO-CON-01';
+        var coldUrl = resolveMtoColdUrl((item && item.coldImageKey) || 'console');
+        var sceneSlug = (cfg.sceneContext && (cfg.sceneContext.slug || cfg.sceneContext.id)) || 'coffee-corner-30cm';
+        var dimD = (cfg.sceneContext && cfg.sceneContext.depthCm) || 30;
+        var mktPrefix = mkt && mkt !== 'hk' ? ('/en-' + mkt) : '';
+        var href = mktPrefix + '/pages/mto?slot=' + encodeURIComponent(skuCode) + '&scene=' + encodeURIComponent(sceneSlug) + '&dim_d=' + encodeURIComponent(String(dimD));
+
+        var card = document.createElement('article');
+        card.className = 'sv-mto-corner-card';
+        card.setAttribute('data-sv-mto-corner-card', skuCode);
+        card.setAttribute('data-sv-webgl', '0');
+
+        var media = document.createElement('div');
+        media.className = 'sv-mto-corner-card__media';
+        var img = document.createElement('img');
+        img.className = 'sv-mto-corner-card__img';
+        img.src = coldUrl;
+        img.alt = titleText + ' — 4000K warm studio preview';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        media.appendChild(img);
+
+        var body = document.createElement('div');
+        body.className = 'sv-mto-corner-card__body';
+
+        var badge = document.createElement('span');
+        badge.className = 'sv-mto-corner-card__badge';
+        badge.textContent = 'Complete the Corner · $0 Request · 72h Review';
+
+        var h3 = document.createElement('h3');
+        h3.className = 'sv-mto-corner-card__title';
+        h3.textContent = titleText;
+
+        var desc = document.createElement('p');
+        desc.className = 'sv-mto-corner-card__desc';
+        desc.textContent = 'Pre-calibrated to ' + dimD + ' cm narrow coffee-corner depth. Inspect engineering tolerances & request a DDP sea-freight quote with $0 charged upfront.';
+
+        var cta = document.createElement('a');
+        cta.className = 'sv-mto-corner-card__cta';
+        cta.href = href;
+        cta.appendChild(document.createTextNode('Calibrate in '));
+        var brandSpan = document.createElement('span');
+        brandSpan.setAttribute('translate', 'no');
+        brandSpan.className = 'notranslate';
+        brandSpan.textContent = 'MTO';
+        cta.appendChild(brandSpan);
+        cta.appendChild(document.createTextNode(' Studio →'));
+
+        body.appendChild(badge);
+        body.appendChild(h3);
+        body.appendChild(desc);
+        body.appendChild(cta);
+        card.appendChild(media);
+        card.appendChild(body);
+        el.replaceChildren(card);
+        return { ok: true, webgl: 0, sku: skuCode, href: href };
+      },
+      submitRequest: function (payload) {
+        if (!SV.api || typeof SV.api.post !== 'function') {
+          return Promise.resolve({ ok: false, degraded: true, error: 'api_unavailable' });
+        }
+        return SV.api.post('mto', '/mto/request', payload);
+      },
       fetchStatus: function (params) {
-        return fetchWorker('mto', '/mto/status', params);
+        return fetchWorker('mto', '/mto/status', params, { noSwr: true, ttl: 0 });
+      },
+      actRequest: function (action, body) {
+        var allowed = { confirm: 1, decline: 1, reopen: 1, more: 1, ship: 1, cancel: 1 };
+        if (!allowed[action] || !SV.api || typeof SV.api.post !== 'function') {
+          return Promise.resolve({ ok: false, error: 'invalid_action' });
+        }
+        return SV.api.post('mto', '/mto/' + action, body);
       }
     }),
 
@@ -244,7 +566,7 @@
       autoBaseUrl: function (formFactor) {
         var ff = String(formFactor || 'craft_box').trim().toLowerCase().replace(/-/g, '_');
         if (ff === 'cup') ff = 'tin_jar';
-        if (['pouch', 'stick_box', 'tin_jar', 'craft_box', 'flat_case'].indexOf(ff) === -1) ff = 'craft_box';
+        if (['pouch', 'stick_box', 'tin_jar', 'craft_box', 'flat_case', 'tasting_sachet'].indexOf(ff) === -1) ff = 'craft_box';
         return resolveR2('assets/bundle/B/mproto-base/SV_MPROTO_BASE_' + ff + '.glb');
       },
       coldUrl: function (index) {
@@ -344,6 +666,9 @@
             glbUrl: glbUrl,
             initialRotX: 0.16,
             initialRotY: 0.38,
+            skuId: skuId,
+            isFoodSku: /choco|p5-02|matcha/i.test(String(skuId || '')),
+            floatingStudio4100k: true,
             ariaLabel: 'SpaceVanta Scene 3D Product (' + skuId + ')'
           }, options || {}));
         }).catch(function () {
@@ -390,6 +715,8 @@
 
           var stageNode = document.createElement('div');
           stageNode.setAttribute('data-sv-promote-stage', '');
+          stageNode.setAttribute('translate', 'no');
+          stageNode.classList.add('notranslate');
           stageNode.style.width = '100%';
           stageNode.style.height = '100%';
           stageNode.style.background = 'transparent';
@@ -452,7 +779,7 @@
   });
 
   SV.models = Object.freeze({
-    __version: '1.4.0',
+    __version: '1.5.0',
     r2Root: getR2Root,
     resolveR2: resolveR2,
     flags: getFlags,

@@ -1,7 +1,7 @@
 # Antigravity 代码清单：模板「sv-bundle-workspace」内部代码
 
 PULLED_SHA: b1da8e73fafeed29fd7e66af314fc8c0592bf9a7
-UPDATED_AT: 2026-12-03 22:30
+UPDATED_AT: 2026-12-03 22:31
 UPDATED_BY: ag/bundle-B-L5v03
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
@@ -17,7 +17,7 @@ LOCK|ag/bundle-B-L5v03|web/sections/sv-bundle-workspace/|b1da8e73fa|2026-12-03 2
 <!-- FILES -->
 FILE|web/public/sv-bundle-workspace/sv-bundle-workspace.css|8b6ca1c09735|bc4900c|L5@v03|ag
 FILE|web/public/sv-bundle-workspace/sv-bundle-workspace.js|ac833700a684|bc4900c|L5@v03|ag
-FILE|web/sections/sv-bundle-workspace/sv-bundle-workspace.html|29a3f7c71787|bc4900c|L5@v03|ag
+FILE|web/sections/sv-bundle-workspace/sv-bundle-workspace.html|29a3f7c71787|485af29|L5@v03|ag
 <!-- /FILES -->
 
 ## 3. 变更记录
@@ -26,6 +26,7 @@ CHG|2026-12-02 10:31|ag/bundle-B-L5v02|L5@v02|M:web/public/sv-bundle-workspace/s
 CHG|2026-12-02 11:38|ag/bundle-B-L5v02|L5@v02|M:web/public/sv-bundle-workspace/sv-bundle-workspace.css M:web/public/sv-bundle-workspace/sv-bundle-workspace.js M:web/sections/sv-bundle-workspace/sv-bundle-workspace.html
 CHG|2026-12-02 11:39|ag/bundle-B-L5v02|L5@v02|M:web/public/sv-bundle-workspace/sv-bundle-workspace.css M:web/public/sv-bundle-workspace/sv-bundle-workspace.js M:web/sections/sv-bundle-workspace/sv-bundle-workspace.html
 CHG|2026-12-03 22:30|ag/bundle-B-L5v03|L5@v03|M:web/sections/sv-bundle-workspace/sv-bundle-workspace.html
+CHG|2026-12-03 22:31|ag/bundle-B-L5v03|L5@v03|M:web/sections/sv-bundle-workspace/sv-bundle-workspace.html
 <!-- /CHANGES -->
 
 ## 4. 拉取记录
