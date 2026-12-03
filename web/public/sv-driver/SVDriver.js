@@ -137,7 +137,7 @@ function attachTumblerRaycast(inst) {
     if (hits && hits.length > 0) {
       var binding = resolveBinding(hits[0].object);
       if (binding) {
-        SVDriver.dispatchEvent(inst.id, binding.eventName);
+        SVDriver.dispatch(inst.id, binding.eventName);
       }
     }
   }
@@ -474,26 +474,40 @@ function applyTierVisuals(inst, tier) {
 }
 
 function playClip(inst, clipName, reverse) {
-  if (!inst.mixer || !inst.clips || !inst.clips[clipName]) return false;
+  if (!inst || !inst.mixer || !inst.clips) return false;
   var clip = inst.clips[clipName];
-  var act = inst.mixer.clipAction(clip);
-  act.reset();
-  act.setLoop(inst.THREE.LoopOnce, 1);
-  act.clampWhenFinished = true;
-  if (inst.switches.motionOff) {
-    // 0ms instant snap to final pose under ?sv_motion=off / prefers-reduced-motion
-    act.play();
-    act.time = reverse ? 0 : Math.max(0, clip.duration - 0.0001);
-    inst.mixer.update(0);
-    act.paused = true;
-  } else {
-    act.timeScale = reverse ? -1 : 1;
-    if (reverse) act.time = clip.duration;
-    act.play();
+  if (!clip && clipName === 'clip_tumbler_lid_open') clip = inst.clips.clip_lid_peek;
+  if (!clip && clipName === 'clip_choco_lid_open') clip = inst.clips.clip_box_slide;
+  if (!clip) return false;
+  try {
+    var action = inst.mixer.clipAction(clip);
+    var isPan = clipName === 'clip_tumbler_relief_pan';
+    var isSway = clipName === 'clip_tumbler_lanyard_sway';
+    action.reset();
+    action.setLoop(inst.THREE.LoopOnce, 1);
+    action.clampWhenFinished = true;
+    // P2 Critical Damping Contract: toggles & single sway strictly <= 420ms, 0.000 deg overshoot; ?sv_motion=off -> 0ms instant cut
+    var motionOff = Boolean(inst.switches && inst.switches.motionOff);
+    if (motionOff) {
+      action.timeScale = 1;
+      action.play();
+      action.time = (reverse || isSway) ? 0 : clip.duration;
+      inst.mixer.update(0);
+      action.paused = true;
+      inst.lastTransitionMs = 0;
+    } else {
+      var targetDur = isPan ? clip.duration : Math.min(clip.duration, 0.42);
+      var speed = clip.duration > 0 ? (clip.duration / Math.max(targetDur, 0.05)) : 1.0;
+      action.timeScale = reverse ? -speed : speed;
+      if (reverse) action.time = clip.duration;
+      action.play();
+      inst.lastTransitionMs = Math.round(targetDur * 1000);
+    }
+    inst.activeClip = clipName;
+    return true;
+  } catch (_e) {
+    return false;
   }
-  inst.activeClip = clipName;
-  renderFrameOnce(inst);
-  return true;
 }
 
 function setCameraPose(inst, camSpec) {
@@ -574,7 +588,7 @@ async function ensurePersistentRenderer(inst, options) {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.0;
+  renderer.toneMappingExposure = 0.96;
 
   inst.renderer = renderer;
   inst.webglContextCreatedCount += 1;

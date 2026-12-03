@@ -73,7 +73,7 @@ export function createWarmStudio(THREE, renderer, options) {
   var envRT = pmrem.fromScene(envScene, 0.035);
   scene.environment = envRT.texture;
   if ('environmentIntensity' in scene) {
-    scene.environmentIntensity = isFoodSku ? 0.85 : 0.74;
+    scene.environmentIntensity = isFoodSku ? 0.92 : 0.88;
   }
   pmrem.dispose();
   for (var j = 0; j < envMeshes.length; j++) {
@@ -104,14 +104,25 @@ export function createWarmStudio(THREE, renderer, options) {
   keyLight.shadow.bias = -0.00025;
   scene.add(keyLight);
 
-  var fillLight = new THREE.DirectionalLight(new THREE.Color('rgb(255, 247, 235)'), isFoodSku ? 0.62 : 0.48);
-  fillLight.position.set(-0.44, 0.38, 0.32);
+  // P2 Dual-Side 4100K Warm-White Rim & Fill Calibration (0% pure black; W/C >= 1.60; 0% food blue bleed)
+  var hemiLight = new THREE.HemisphereLight(new THREE.Color('rgb(255, 250, 242)'), new THREE.Color('rgb(235, 228, 218)'), isFoodSku ? 0.86 : 0.80);
+  scene.add(hemiLight);
+
+  var fillLight = new THREE.DirectionalLight(new THREE.Color('rgb(255, 247, 236)'), isFoodSku ? 0.72 : 0.68);
+  fillLight.position.set(-0.48, 0.36, 0.36);
   scene.add(fillLight);
 
-  var rimColor = isFoodSku ? 'rgb(255, 248, 238)' : 'rgb(246, 248, 252)';
-  var rimLight = new THREE.DirectionalLight(new THREE.Color(rimColor), isFoodSku ? 0.50 : 0.45);
-  rimLight.position.set(-0.10, 0.46, -0.45);
+  var fillRightLight = new THREE.DirectionalLight(new THREE.Color('rgb(255, 247, 236)'), isFoodSku ? 0.56 : 0.58);
+  fillRightLight.position.set(0.48, 0.28, -0.18);
+  scene.add(fillRightLight);
+
+  var rimLight = new THREE.DirectionalLight(new THREE.Color('rgb(255, 249, 240)'), isFoodSku ? 0.62 : 0.64);
+  rimLight.position.set(-0.22, 0.46, -0.50);
   scene.add(rimLight);
+
+  var rimRightLight = new THREE.DirectionalLight(new THREE.Color('rgb(255, 249, 240)'), isFoodSku ? 0.48 : 0.52);
+  rimRightLight.position.set(0.28, 0.38, -0.46);
+  scene.add(rimRightLight);
 
   var grazingLight = null;
   if (enableGrazing) {
@@ -125,7 +136,7 @@ export function createWarmStudio(THREE, renderer, options) {
     scene: scene,
     floor: floor,
     tokens: tokens,
-    lights: { keyLight: keyLight, fillLight: fillLight, rimLight: rimLight, grazingLight: grazingLight },
+    lights: { hemiLight: hemiLight, keyLight: keyLight, fillLight: fillLight, fillRightLight: fillRightLight, rimLight: rimLight, rimRightLight: rimRightLight, grazingLight: grazingLight },
     disposeStudio: function () {
       try {
         if (scene.environment) scene.environment = null;
@@ -135,7 +146,10 @@ export function createWarmStudio(THREE, renderer, options) {
         scene.remove(floor);
         scene.remove(keyLight);
         scene.remove(fillLight);
+        scene.remove(hemiLight);
+        scene.remove(fillRightLight);
         scene.remove(rimLight);
+        scene.remove(rimRightLight);
         if (grazingLight) {
           scene.remove(grazingLight.target);
           scene.remove(grazingLight);

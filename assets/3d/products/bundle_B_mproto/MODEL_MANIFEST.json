@@ -460,10 +460,10 @@
       "key": "sv-model/product/p4-01/SV_MPROTO_P4_01_lod2.glb",
       "compat_key": "sv-model/assets/bundle/B/mproto/SV_MPROTO_P4_01_lod2.glb",
       "coldPosterKey": "sv-model/product/p4-01/SV_MPROTO_P4_01_cold_p2.webp",
-      "sha256": "1cbf1de2bd989ded84dc29dfe267a7c2f6bb8dae53516bea0f34307b9fe8c38b",
-      "bytes": 15368,
-      "triangles": 192,
-      "materials": 3,
+      "sha256": "d57be8534355cfaeb71f68e82c2e9ac70e175737260c2e8bd476293cddc4918c",
+      "bytes": 154212,
+      "triangles": 13264,
+      "materials": 6,
       "dietTags": [
         "Nut-Free",
         "Caffeine-Free",
@@ -473,7 +473,9 @@
       "engraveEligible": false,
       "labReportRef": "FDA-21CFR-P401",
       "in_repo": true,
-      "status": "IN_MAIN_REGISTERED"
+      "status": "IN_MAIN_REGISTERED",
+      "r3_stage_aura_present": false,
+      "p1p2_upgraded": "2026-12-03"
     },
     {
       "file": "SV_MPROTO_P4_02_lod2.glb",
@@ -670,10 +672,10 @@
       "key": "sv-model/product/p5-02r/SV_MPROTO_P5_02R_lod2.glb",
       "compat_key": "sv-model/assets/bundle/B/mproto/SV_MPROTO_P5_02R_lod2.glb",
       "coldPosterKey": "sv-model/product/p5-02r/SV_MPROTO_P5_02R_cold_p2.webp",
-      "sha256": "7d7a29665add3b4fbd9dbf48c79b734b3311794238109b5b059ded176853f762",
-      "bytes": 5056,
-      "triangles": 44,
-      "materials": 3,
+      "sha256": "f8021131f90030c10c99a26ec415de2c96abc41065fab24e8d904d9d5234ec10",
+      "bytes": 111100,
+      "triangles": 4142,
+      "materials": 4,
       "dietTags": [
         "Nut-Free",
         "0g Added Sugar",
@@ -682,7 +684,14 @@
       "engraveEligible": true,
       "labReportRef": "CNAS-2026-P502R",
       "in_repo": true,
-      "status": "IN_MAIN_REGISTERED"
+      "status": "IN_MAIN_REGISTERED",
+      "r3_stage_aura_present": false,
+      "bundle_compact_closed_mm": [
+        219.0,
+        40.5,
+        170.5
+      ],
+      "p1p2_upgraded": "2026-12-03"
     },
     {
       "file": "SV_MPROTO_P5_03R_lod2.glb",

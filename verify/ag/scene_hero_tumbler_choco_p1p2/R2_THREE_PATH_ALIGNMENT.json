@@ -1,0 +1,72 @@
+{
+  "protocol": "PR #95 P1 Three-Path R2 Alignment (Aligned 1:1 with sv-driver-hub.js & catalog-bundle-seed.v1.json; NOT uploaded until L4_RESULT: PASS & user adoption approval)",
+  "routes": [
+    {
+      "sku": "P4-01",
+      "lod": "lod0",
+      "file": "prod_scene_tumbler_v01.glb",
+      "sha256": "70f8561b7985f84951e655a5d3946df7f8ac36dca544aafa399cb411dbc2a6ed",
+      "bytes": 6425304,
+      "canonical_r2_key": "sv-model/product/p4-01/prod_scene_tumbler_v01.glb",
+      "compat_r2_key": "product/prod_scene_tumbler_v01.glb"
+    },
+    {
+      "sku": "P4-01",
+      "lod": "lod1",
+      "file": "prod_scene_tumbler_v01_lod1.glb",
+      "sha256": "45369d2bc2658dc049d53050846dfe493c8f4080b1fd87a73bfdcf5b231c013d",
+      "bytes": 738092,
+      "canonical_r2_key": "sv-model/product/p4-01/prod_scene_tumbler_v01_lod1.glb",
+      "compat_r2_key": "product/prod_scene_tumbler_v01_lod1.glb"
+    },
+    {
+      "sku": "P4-01",
+      "lod": "lod2",
+      "file": "prod_scene_tumbler_v01_lod2.glb",
+      "sha256": "d57be8534355cfaeb71f68e82c2e9ac70e175737260c2e8bd476293cddc4918c",
+      "bytes": 154212,
+      "canonical_r2_key": "sv-model/product/p4-01/prod_scene_tumbler_v01_lod2.glb",
+      "compat_r2_key": "product/prod_scene_tumbler_v01_lod2.glb",
+      "bundle_mproto_r2_key": "sv-model/product/p4-01/SV_MPROTO_P4_01_lod2.glb",
+      "bundle_local_copy": "glbs/SV_MPROTO_P4_01_lod2.glb",
+      "bundle_sha256_identical": true
+    },
+    {
+      "sku": "P5-02R",
+      "lod": "lod0",
+      "file": "prod_scene_choco_v01.glb",
+      "sha256": "9a37fb2b5b384c4d7c1b1bf949c96368170358b1d28ada162b8c9436bdfd7c55",
+      "bytes": 4731224,
+      "canonical_r2_key": "sv-model/product/p5-02r/prod_scene_choco_v01.glb",
+      "compat_r2_key": "product/prod_scene_choco_v01.glb"
+    },
+    {
+      "sku": "P5-02R",
+      "lod": "lod1",
+      "file": "prod_scene_choco_v01_lod1.glb",
+      "sha256": "1830c21a4b3ed78dc5da5eff9121708bb656628c9f3a17c02445d51a8ff5aa9d",
+      "bytes": 597916,
+      "canonical_r2_key": "sv-model/product/p5-02r/prod_scene_choco_v01_lod1.glb",
+      "compat_r2_key": "product/prod_scene_choco_v01_lod1.glb"
+    },
+    {
+      "sku": "P5-02R",
+      "lod": "lod2",
+      "file": "prod_scene_choco_v01_lod2.glb",
+      "sha256": "f8021131f90030c10c99a26ec415de2c96abc41065fab24e8d904d9d5234ec10",
+      "bytes": 111100,
+      "triangles": 4142,
+      "bboxSize": [
+        0.219,
+        0.0405,
+        0.1705
+      ],
+      "bundle_slot_config": "compact_closed_rigid_box_no_plinth",
+      "canonical_r2_key": "sv-model/product/p5-02r/prod_scene_choco_v01_lod2.glb",
+      "compat_r2_key": "product/prod_scene_choco_v01_lod2.glb",
+      "bundle_mproto_r2_key": "sv-model/product/p5-02r/SV_MPROTO_P5_02R_lod2.glb",
+      "bundle_local_copy": "glbs/SV_MPROTO_P5_02R_lod2.glb",
+      "bundle_sha256_identical": true
+    }
+  ]
+}

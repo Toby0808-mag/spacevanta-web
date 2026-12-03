@@ -60,7 +60,7 @@ const texturePending = new Map();
 const subGlbTemplateCache = new Map();
 const subGlbPending = new Map();
 const nameplateTextureCache = new Map();
-const AUTO_FORMS = ['pouch', 'stick_box', 'tin_jar', 'craft_box', 'flat_case'];
+const AUTO_FORMS = ['pouch', 'stick_box', 'tin_jar', 'craft_box', 'flat_case', 'tasting_sachet'];
 
 function normalizeFormFactor(ff) {
   const key = String(ff || 'craft_box').trim().toLowerCase().replace(/-/g, '_');
@@ -109,7 +109,9 @@ function loadProductTexture(url, timeoutMs) {
 function buildWarmPaperNameplateTexture(item) {
   const sku = String((item && (item.skuId || item.sku || item.id)) || 'SV').toUpperCase();
   const title = String((item && item.title) || sku);
-  const cacheKey = sku + '|' + title;
+  const ff = normalizeFormFactor(item && item.formFactor);
+  const isTasting = ff === 'tasting_sachet' || sku.indexOf('TASTE') >= 0;
+  const cacheKey = sku + '|' + title + '|' + (isTasting ? 'taste' : 'std');
   if (nameplateTextureCache.has(cacheKey)) return nameplateTextureCache.get(cacheKey);
   if (typeof document === 'undefined') return null;
   const cvs = document.createElement('canvas');
@@ -117,7 +119,7 @@ function buildWarmPaperNameplateTexture(item) {
   cvs.height = 256;
   const ctx = cvs.getContext('2d');
   if (!ctx) return null;
-  // 4000-4200K uncoated warm cotton paper (#FBF7F0) — zero blue bleed, zero black block
+  // 4000-4200K uncoated warm cotton paper (zero blue bleed, zero black block)
   ctx.fillStyle = 'rgb(251, 247, 240)';
   ctx.fillRect(0, 0, 256, 256);
   // Subtle debossed archival border
@@ -127,24 +129,35 @@ function buildWarmPaperNameplateTexture(item) {
   ctx.strokeStyle = 'rgba(74, 70, 66, 0.14)';
   ctx.lineWidth = 2;
   ctx.strokeRect(22, 22, 212, 212);
-  // Monogram initials + SKU code
-  const initials = title
-    .replace(/[^A-Za-z0-9\s]/g, ' ')
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0].toUpperCase())
-    .join('') || sku.slice(0, 2);
   ctx.fillStyle = 'rgb(37, 35, 33)';
   ctx.textAlign = 'center';
-  ctx.font = '600 54px Georgia, serif';
-  ctx.fillText(initials, 128, 118);
-  ctx.font = '600 18px system-ui, sans-serif';
-  ctx.fillStyle = 'rgb(92, 86, 78)';
-  ctx.fillText(sku.slice(0, 14), 128, 162);
-  ctx.font = '500 14px system-ui, sans-serif';
-  ctx.fillStyle = 'rgb(118, 110, 100)';
-  ctx.fillText(title.slice(0, 22), 128, 198);
+  if (isTasting) {
+    ctx.font = '600 28px Georgia, serif';
+    ctx.fillText('PRIVILEGE', 128, 108);
+    ctx.font = '600 20px system-ui, sans-serif';
+    ctx.fillStyle = 'rgb(92, 86, 78)';
+    ctx.fillText('TASTING · 1 PC', 128, 150);
+    ctx.font = '500 14px system-ui, sans-serif';
+    ctx.fillStyle = 'rgb(118, 110, 100)';
+    ctx.fillText(sku.slice(0, 18), 128, 188);
+  } else {
+    // Monogram initials + SKU code
+    const initials = title
+      .replace(/[^A-Za-z0-9\s]/g, ' ')
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((w) => w[0].toUpperCase())
+      .join('') || sku.slice(0, 2);
+    ctx.font = '600 54px Georgia, serif';
+    ctx.fillText(initials, 128, 118);
+    ctx.font = '600 18px system-ui, sans-serif';
+    ctx.fillStyle = 'rgb(92, 86, 78)';
+    ctx.fillText(sku.slice(0, 14), 128, 162);
+    ctx.font = '500 14px system-ui, sans-serif';
+    ctx.fillStyle = 'rgb(118, 110, 100)';
+    ctx.fillText(title.slice(0, 22), 128, 198);
+  }
 
   const tex = new THREE.CanvasTexture(cvs);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -544,40 +557,45 @@ export async function mountGlbStage(container, opts) {
   const scene = new THREE.Scene();
   scene.background = useTransparentBg ? null : readPaperColor();
 
-  let key;
-  if (kind === 'mto') {
-    // 4100K Warm Studio Five-Side Softbox PMREM IBL (matches MTO Cold 2D WebP lighting identically; 0% pure black)
-    try {
-      const pmremGen = new THREE.PMREMGenerator(renderer);
-      const envScene = new THREE.Scene();
-      envScene.background = new THREE.Color(0xeae3d8);
-      const panels = [
-        { pos: [0, 6, 0],  rot: [Math.PI / 2, 0, 0],  color: 0xfff8ee, sz: [12, 12] },
-        { pos: [6, 2, 3],  rot: [0, -Math.PI / 2, 0], color: 0xfff2df, sz: [10, 8] },
-        { pos: [-6, 2, 3], rot: [0, Math.PI / 2, 0],  color: 0xf7f1e6, sz: [10, 8] },
-        { pos: [0, 2, 6],  rot: [0, Math.PI, 0],      color: 0xfbf7f0, sz: [12, 8] },
-        { pos: [0, -5, 0], rot: [-Math.PI / 2, 0, 0], color: 0xd8cfc2, sz: [14, 14] }
-      ];
-      panels.forEach((sp) => {
-        const pm = new THREE.Mesh(
-          new THREE.PlaneGeometry(sp.sz[0], sp.sz[1]),
-          new THREE.MeshBasicMaterial({ color: sp.color })
-        );
-        pm.position.set(sp.pos[0], sp.pos[1], sp.pos[2]);
-        pm.rotation.set(sp.rot[0], sp.rot[1], sp.rot[2]);
-        envScene.add(pm);
-      });
-      scene.environment = pmremGen.fromScene(envScene, 0.04).texture;
-      pmremGen.dispose();
-    } catch (_) {}
-    scene.add(new THREE.AmbientLight(0xfbf7f0, 0.42));
-    scene.add(new THREE.HemisphereLight(0xfff8ee, 0xe8dfd1, 1.35));
-    key = new THREE.DirectionalLight(0xfff2df, 1.55);
-  } else {
-    // 4100K Warm Studio Lighting (Bundle L3r2-B zero blue bleed on food cavity)
-    scene.add(new THREE.HemisphereLight(0xfff9f0, 0xd8cfc2, 1.45));
-    key = new THREE.DirectionalLight(0xfff4e4, 1.7);
-  }
+  // P2 Floating & Scene Studio 4100K Calibration:
+  // Unified 6-Face Warm Softbox PMREM IBL + Dual-Side 4100K Warm Rim/Fill (zero bare hex; 0% pure black; 0% food blue bleed)
+  const isFoodFloating = Boolean(cfg.isFoodSku) || /choco|p5-02|matcha/i.test(String(cfg.skuId || (itemList[0] && itemList[0].sku) || ''));
+  let envRT = null;
+  try {
+    const pmremGen = new THREE.PMREMGenerator(renderer);
+    const envScene = new THREE.Scene();
+    envScene.background = new THREE.Color('rgb(245, 240, 232)');
+    const panels = [
+      { pos: [0, 6, 0],   rot: [Math.PI / 2, 0, 0],  color: 'rgb(255, 250, 242)', sz: [12, 12] },
+      { pos: [6, 2, 3],   rot: [0, -Math.PI / 2, 0], color: 'rgb(255, 246, 232)', sz: [10, 8] },
+      { pos: [-6, 2, 3],  rot: [0, Math.PI / 2, 0],  color: 'rgb(255, 247, 235)', sz: [10, 8] },
+      { pos: [0, 2, 6],   rot: [0, Math.PI, 0],      color: 'rgb(251, 247, 240)', sz: [12, 8] },
+      { pos: [0, 2, -6],  rot: [0, 0, 0],            color: 'rgb(255, 248, 238)', sz: [12, 8] },
+      { pos: [0, -5, 0],  rot: [-Math.PI / 2, 0, 0], color: 'rgb(236, 230, 220)', sz: [14, 14] }
+    ];
+    const envTmp = [];
+    panels.forEach((sp) => {
+      const g = new THREE.PlaneGeometry(sp.sz[0], sp.sz[1]);
+      const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(sp.color), side: THREE.DoubleSide });
+      const pm = new THREE.Mesh(g, m);
+      pm.position.set(sp.pos[0], sp.pos[1], sp.pos[2]);
+      pm.rotation.set(sp.rot[0], sp.rot[1], sp.rot[2]);
+      envScene.add(pm);
+      envTmp.push(pm);
+    });
+    envRT = pmremGen.fromScene(envScene, 0.035);
+    scene.environment = envRT.texture;
+    if ('environmentIntensity' in scene) {
+      scene.environmentIntensity = isFoodFloating ? 0.92 : 0.88;
+    }
+    pmremGen.dispose();
+    envTmp.forEach((pm) => { pm.geometry.dispose(); pm.material.dispose(); });
+  } catch (_) {}
+
+  renderer.toneMappingExposure = isFoodFloating ? 0.96 : 0.98;
+  scene.add(new THREE.HemisphereLight(new THREE.Color('rgb(255, 250, 242)'), new THREE.Color('rgb(235, 228, 218)'), isFoodFloating ? 0.88 : 0.82));
+
+  const key = new THREE.DirectionalLight(new THREE.Color('rgb(255, 246, 234)'), isFoodFloating ? 1.28 : 1.22);
   key.position.set(2.4, 3.8, 2.8);
   if (useShadowMap) {
     key.castShadow = true;
@@ -585,21 +603,23 @@ export async function mountGlbStage(container, opts) {
     key.shadow.bias = -0.0005;
   }
   scene.add(key);
-  if (kind === 'mto') {
-    const fill = new THREE.DirectionalLight(0xfff5e8, 0.78);
-    fill.position.set(-2.5, 2.0, 1.6);
-    scene.add(fill);
-    const rim = new THREE.DirectionalLight(0xf6f2ea, 0.50);
-    rim.position.set(0, 2.2, -3.0);
-    scene.add(rim);
-  } else {
-    const fill = new THREE.DirectionalLight(0xeef4ff, 0.72);
-    fill.position.set(-2.5, 1.9, -1.8);
-    scene.add(fill);
-    const rim = new THREE.DirectionalLight(0xffffff, 0.56);
-    rim.position.set(0, 2.4, -3.0);
-    scene.add(rim);
-  }
+
+  // Dual-side 4100K warm-white Rim & Fill lights (eliminates dark obsidian lid/base & dark choco pitch-black clipping; zero cold blue fill!)
+  const fillLeft = new THREE.DirectionalLight(new THREE.Color('rgb(255, 247, 236)'), isFoodFloating ? 0.72 : 0.68);
+  fillLeft.position.set(-2.6, 2.0, 1.9);
+  scene.add(fillLeft);
+
+  const fillRight = new THREE.DirectionalLight(new THREE.Color('rgb(255, 247, 236)'), isFoodFloating ? 0.56 : 0.58);
+  fillRight.position.set(2.6, 1.8, -1.2);
+  scene.add(fillRight);
+
+  const rimLeft = new THREE.DirectionalLight(new THREE.Color('rgb(255, 249, 240)'), isFoodFloating ? 0.62 : 0.64);
+  rimLeft.position.set(-1.4, 2.6, -3.0);
+  scene.add(rimLeft);
+
+  const rimRight = new THREE.DirectionalLight(new THREE.Color('rgb(255, 249, 240)'), isFoodFloating ? 0.48 : 0.52);
+  rimRight.position.set(1.6, 2.2, -2.8);
+  scene.add(rimRight);
 
   // T2-B Mobile Baked Contact AO Plane (shadowMap=false) / T2-A Shadow Receiver
   if (kind === 'bundle') {
@@ -2263,6 +2283,7 @@ export async function mountGlbStage(container, opts) {
         container.removeChild(hotspotLayer);
       }
       disposeObject(scene);
+      if (envRT) { try { scene.environment = null; envRT.dispose(); } catch (_) {} envRT = null; }
       renderer.dispose();
       if (canvas.parentElement === container) container.removeChild(canvas);
     }
