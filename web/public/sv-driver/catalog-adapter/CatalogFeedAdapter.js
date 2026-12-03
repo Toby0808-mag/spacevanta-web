@@ -96,13 +96,19 @@
 
   function resolveMarket(overrideMarket) {
     if (overrideMarket) {
-      var m = String(overrideMarket).trim().toLowerCase();
+      var m = String(overrideMarket).trim().toLowerCase().replace(/^\/+|\/+$/g, '');
       if (m.indexOf('-') >= 0) m = m.split('-').pop();
+      if (m === 'uk') m = 'gb';
       return { code: m || 'hk', isCA: m === 'ca', isUS: m === 'us', isGB: m === 'gb' };
     }
+    if (SV.market && typeof SV.market.get === 'function') {
+      var gm = SV.market.get();
+      var gk = String((gm && (gm.key || gm.code)) || '').toLowerCase();
+      if (gk) return { code: gk, isCA: gk === 'ca', isUS: gk === 'us', isGB: gk === 'gb' };
+    }
     var path = String((global.location && global.location.pathname) || '/');
-    var match = /^\/([a-z]{2}-[a-z]{2})(?=\/|$)/i.exec(path);
-    var code = match ? match[1].toLowerCase().split('-')[1] : String(getHostDataset().defaultMarket || 'hk').toLowerCase();
+    var match = /^\/([a-z]{2,3}-[a-z]{2})(?=\/|$)/i.exec(path);
+    var code = match ? match[1].toLowerCase().split('-').pop() : String(getHostDataset().defaultMarket || 'hk').toLowerCase();
     return { code: code || 'hk', isCA: code === 'ca', isUS: code === 'us', isGB: code === 'gb' };
   }
 
@@ -903,6 +909,107 @@
   }
 
 
+  var coldAssetCache = null;
+  function getColdAssetMap() {
+    if (coldAssetCache) return coldAssetCache;
+    if (typeof document === 'undefined') return {};
+    var el = document.getElementById('sv-cold-asset-map');
+    if (!el) return {};
+    try {
+      coldAssetCache = JSON.parse(el.textContent || '{}') || {};
+      return coldAssetCache;
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function resolveCardImage(itemOrId) {
+    var item = typeof itemOrId === 'string' ? getById(itemOrId) : (itemOrId && itemOrId.skuId ? itemOrId : normalizeItem(itemOrId));
+    var map = getColdAssetMap();
+    if (!item) return map['form:craft_box'] || '';
+    var skuUpper = String(item.skuId || '').toUpperCase();
+    if (map[skuUpper]) return map[skuUpper];
+    if (item.shoplineImage && /^(https?:|\/)/i.test(item.shoplineImage)) return item.shoplineImage;
+    var ds = getHostDataset();
+    if (skuUpper === 'P5-04' && ds.mtoColdP504) return ds.mtoColdP504;
+    if (skuUpper === 'P5-05' && ds.mtoColdP505) return ds.mtoColdP505;
+    if (skuUpper === 'P5-08' && ds.mtoColdP508) return ds.mtoColdP508;
+    var ffKey = 'form:' + normalizeFormFactor(item.formFactor);
+    if (map[ffKey]) return map[ffKey];
+    return map['form:craft_box'] || ds.bundleColdPoster || '';
+  }
+
+  function hashSeed32(str) {
+    var h = 2166136261;
+    var s = String(str || '');
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  var COLLECTION_POOLS = {
+    breakfast: ['pool_1', 'pool_2'],
+    drinks: ['pool_1'],
+    snacks: ['pool_3'],
+    home: ['pool_4', 'pool_5'],
+    seasonal_nonfood: ['pool_4', 'pool_5'],
+    pool_1: ['pool_1'],
+    pool_2: ['pool_2'],
+    pool_3: ['pool_3'],
+    pool_4: ['pool_4'],
+    pool_5: ['pool_5'],
+    all: ['pool_1', 'pool_2', 'pool_3', 'pool_4', 'pool_5']
+  };
+
+  function getCollectionFeed(opts) {
+    var cfg = opts || {};
+    var mInfo = resolveMarket(cfg.market);
+    var colKey = String(cfg.collection || 'all').toLowerCase();
+    var count = Math.max(1, Math.min(24, parseInt(cfg.count, 10) || 4));
+    var pinnedSkus = Array.isArray(cfg.pinnedSkus) ? cfg.pinnedSkus : [];
+    var pools = COLLECTION_POOLS[colKey] || COLLECTION_POOLS.all;
+    if (mInfo.isCA && isCaPhase1NonFoodOnly()) {
+      pools = ['pool_4', 'pool_5'];
+    }
+    var baseList = query({ eligible: true, market: mInfo.code }).filter(function (it) {
+      if (colKey === 'seasonal_nonfood' && it.edible !== false) return false;
+      return pools.indexOf(it.pool) >= 0;
+    });
+    var hourBucket = cfg.seedKey || (new Date().toISOString().slice(0, 13) + '|' + mInfo.code + '|' + colKey);
+    var picked = [];
+    var used = Object.create(null);
+
+    pinnedSkus.forEach(function (sku) {
+      var found = getById(sku, { season: cfg.season });
+      if (found && !used[found.skuId] && baseList.some(function (b) { return b.skuId === found.skuId; })) {
+        used[found.skuId] = true;
+        picked.push(found);
+      }
+    });
+
+    var rest = baseList.filter(function (it) { return !used[it.skuId]; }).slice();
+    rest.sort(function (a, b) {
+      var ha = hashSeed32(hourBucket + ':' + a.skuId);
+      var hb = hashSeed32(hourBucket + ':' + b.skuId);
+      return ha < hb ? -1 : (ha > hb ? 1 : 0);
+    });
+
+    for (var i = 0; i < rest.length && picked.length < count; i++) {
+      picked.push(rest[i]);
+    }
+
+    var prefix = mInfo.code && mInfo.code !== 'hk' ? ('/en-' + mInfo.code) : '';
+    return picked.map(function (it) {
+      var handle = it.shoplineHandle || it.id;
+      return Object.assign({}, it, {
+        cardImage: resolveCardImage(it),
+        pdpUrl: prefix + '/products/' + handle
+      });
+    });
+  }
+
   var api = Object.freeze({
     __version: '1.1.0',
     queryMto: queryMto,
@@ -921,6 +1028,7 @@
     hydrate: hydrateFromPayload,
     loadSeed: loadSeed,
     query: query,
+    getAll: function () { return seedItems.concat(dynamicItems); },
     getById: getById,
     getVisiblePools: getVisiblePools,
     getTastingSachetItem: getTastingSachetItem,
@@ -928,6 +1036,8 @@
     resolveMarket: resolveMarket,
     resolveSeason: resolveSeason,
     resolveRenderAsset: resolveRenderAsset,
+    resolveCardImage: resolveCardImage,
+    getCollectionFeed: getCollectionFeed,
     registerDynamicItems: registerDynamicItems,
     findSamePoolSwap: findSamePoolSwap,
     coldSceneIndexForSeason: function (defaultIdx, seasonOverride) {

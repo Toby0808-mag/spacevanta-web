@@ -96,7 +96,51 @@
           shipEl.setAttribute('hidden', '');
         }
       }
+      function hydrateSeasonalCards() {
+        var sv = global.SpaceVanta || global.SV || {};
+        var cat = sv.catalog;
+        if (!cat || typeof cat.loadSeed !== 'function' || typeof cat.getCollectionFeed !== 'function') return;
+        var ctx = resolveMarket();
+        cat.loadSeed().then(function () {
+          var cards = Array.prototype.slice.call(root.querySelectorAll('.sv-sc-card'));
+          var unconfigured = cards.filter(function (c) {
+            if (c.getAttribute('data-sv-catalog-hydrated') === 'true' || c.getAttribute('data-sv-sc-unconfigured') === 'true') return true;
+            var link = c.querySelector('.sv-sc-card__link');
+            var href = link ? (link.getAttribute('href') || '') : '';
+            return !href || href.charAt(0) === '#';
+          });
+          if (!unconfigured.length) return;
+          var feed = cat.getCollectionFeed({
+            collection: 'seasonal_nonfood',
+            market: ctx.code.toLowerCase(),
+            count: unconfigured.length
+          });
+          for (var i = 0; i < unconfigured.length && i < feed.length; i++) {
+            var c = unconfigured[i];
+            var it = feed[i];
+            c.setAttribute('data-sv-catalog-hydrated', 'true');
+            var a = c.querySelector('.sv-sc-card__link');
+            if (a) a.setAttribute('href', it.pdpUrl);
+            var tEl = c.querySelector('.sv-sc-card__title');
+            if (tEl) tEl.textContent = it.title;
+            var sEl = c.querySelector('.sv-sc-card__spec');
+            if (sEl) sEl.textContent = (it.maker || 'Verified Workshop') + ' · Non-Food · ' + (it.labReportRef || 'CNAS Verified');
+            var media = c.querySelector('.sv-sc-card__media');
+            if (media && it.cardImage) {
+              var img = document.createElement('img');
+              img.className = 'sv-pcard__img';
+              img.src = it.cardImage;
+              img.alt = it.title;
+              img.loading = 'lazy';
+              img.decoding = 'async';
+              media.replaceChildren(img);
+            }
+          }
+        });
+      }
+
       updateMarketMeta();
+      hydrateSeasonalCards();
       if (stripEl) {
         var visibleItems = stripEl.querySelectorAll('.sv-trust-strip__item:not([hidden])');
         if (visibleItems.length > 0) stripEl.removeAttribute('hidden');
@@ -106,6 +150,11 @@
     }
 
     root.svApplySeasonPayload = applyPayload;
+    global.addEventListener('sv:market', function () {
+      if (root.getAttribute('data-sv-state') === 'capsule_e2_active') {
+        updateMarketMeta();
+      }
+    });
 
     /* ---- Card PDP click telemetry (OQ-01=A) ---- */
     root.addEventListener('click', function (e) {

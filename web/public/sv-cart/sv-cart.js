@@ -747,6 +747,36 @@
     }
   };
 
+  global.addEventListener('sv:bundle:add_batch', function (e) {
+    var d = e && e.detail ? e.detail : null;
+    if (!d || !Array.isArray(d.items) || !d.items.length) return;
+    addBatch(d.items, { intentKey: d.intentKey || ('bundle:' + (d.market || '')) }).then(function (res) {
+      if (res && res.ok) openDrawer();
+    });
+  });
+
+  global.addEventListener('sv:scene:take_set', function (e) {
+    var d = e && e.detail ? e.detail : null;
+    if (!d || !Array.isArray(d.items) || !d.items.length) return;
+    addBatch(d.items, { intentKey: 'scene:' + (d.sceneId || '') }).then(function (res) {
+      if (res && res.ok) openDrawer();
+    });
+  });
+
+  global.addEventListener('sv:scene:add_single', function (e) {
+    var d = e && e.detail ? e.detail : null;
+    if (!d || !(d.id || d.sku)) return;
+    add({
+      skuId: d.sku || d.id,
+      variantId: d.id || d.sku,
+      title: d.title || 'Scene Object',
+      pool: 'Scene',
+      qty: d.qty || 1
+    }).then(function (res) {
+      if (res && res.ok) openDrawer();
+    });
+  });
+
   global.SVCart = {
     add: add,
     addBatch: addBatch,

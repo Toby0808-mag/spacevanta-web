@@ -2,28 +2,20 @@
  * Zero bare hex values. 90px (24mm) pure hollow dashed circle + unclipped caption on 375px Mobile.
  */
 .sv-agent-slot-g0 {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: center;
-  gap: var(--svd-s2);
-  margin-left: auto;
-  padding: var(--svd-s3) var(--svd-s4);
-  max-width: 100%;
-  box-sizing: border-box;
-  background: transparent;
-  color: var(--svd-ink-soft, var(--sv-ink-soft));
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
 }
 
 .sv-agent-slot-g0__ring {
-  display: block;
-  width: 90px;
-  height: 90px;
-  border-radius: var(--svd-r-pill);
-  border: 1.5px dashed var(--svd-ink-soft, var(--sv-ink-soft));
-  background: transparent;
-  box-shadow: none;
-  flex-shrink: 0;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  border: 0 !important;
 }
 
 .sv-agent-slot-g0__caption {

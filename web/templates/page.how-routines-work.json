@@ -10,7 +10,7 @@
         "mto_route": "/pages/mto",
         "ddp_route": "/pages/shipping-ddp-guarantee",
         "lab_route": "/pages/quality-lab-reports",
-        "legal_route": "/pages/policies-business-information-legal-documents",
+        "legal_route": "/pages/legal-entity-disclosure",
         "contact_route": "/pages/contact"
       },
       "disabled": false,

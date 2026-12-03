@@ -12,7 +12,7 @@
   data-sv-webgl="0"
   data-sv-seam="secondary"
   data-sv-bundles-route="{{ section.settings.bundles_route | default("/pages/bundles") }}"
-  data-sv-detail-prefix="{{ section.settings.detail_route_prefix | default("/pages/routines") }}"
+  data-sv-detail-prefix="{{ section.settings.detail_route_prefix | default("/pages/routine-detail") }}"
   data-sv-mto-route="{{ section.settings.mto_route | default("/pages/mto") }}"
   data-sv-lab-route="{{ section.settings.lab_route | default("/pages/quality-lab-reports") }}"
   data-sv-poster-01="{{ sv_sh_poster_01 }}"
@@ -90,7 +90,7 @@
           <a class="sv-sh-link" data-slot="lab-link" href="/pages/quality-lab-reports">View CNAS / ISO 17025 Summary</a>
         </div>
         <div class="sv-sh-card__actions">
-          <a class="sv-sh-btn sv-sh-btn--primary" data-slot="explore-btn" href="/pages/routines">Explore Setup →</a>
+          <a class="sv-sh-btn sv-sh-btn--primary" data-slot="explore-btn" href="/pages/routine-detail">Explore Setup →</a>
           <button type="button" class="sv-sh-btn sv-sh-btn--secondary" data-slot="customize-btn">Customize in Box</button>
         </div>
       </div>
@@ -115,7 +115,7 @@
       "type": "text",
       "id": "detail_route_prefix",
       "label": "t:sections.sv_scene_hub.detail_route_label",
-      "default": "/pages/routines"
+      "default": "/pages/routine-detail"
     },
     {
       "type": "text",

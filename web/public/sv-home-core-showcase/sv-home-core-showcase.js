@@ -160,16 +160,103 @@
   var mtoStageHandle = null;
   var selectedMtoSlotIdx = 0;
 
+  function normalizePoolItemForDeck(raw, mktPrefix) {
+    if (!raw || typeof raw !== "object") return null;
+    var cat = window.SpaceVanta && window.SpaceVanta.catalog;
+    var norm = (cat && typeof cat.getById === "function" && raw.skuId && cat.getById(raw.skuId)) || raw;
+    var id = String(raw.id || norm.id || raw.skuId || "").toLowerCase();
+    var skuId = String(raw.skuId || norm.skuId || id).toUpperCase();
+    if (!id) return null;
+    var handle = raw.shoplineHandle || norm.shoplineHandle || id;
+    var img = (cat && typeof cat.resolveCardImage === "function")
+      ? cat.resolveCardImage(raw.skuId ? raw : norm)
+      : (raw.image || norm.textureThumbUrl || "");
+    var assetInfo = (cat && typeof cat.resolveRenderAsset === "function")
+      ? cat.resolveRenderAsset(raw.skuId ? raw : norm)
+      : null;
+    return {
+      id: id,
+      skuId: skuId,
+      pool: raw.pool || norm.pool || "pool_1",
+      title: raw.title || norm.title || skuId,
+      maker: raw.maker || norm.maker || "SpaceVanta Verified Workshop",
+      variantId: raw.variantId || norm.variantId || id,
+      url: raw.url || ((mktPrefix || "") + "/products/" + handle),
+      image: img,
+      formFactor: raw.formFactor || norm.formFactor || "craft_box",
+      renderTier: (assetInfo && assetInfo.renderTier) || raw.renderTier || norm.renderTier || "auto_mproto",
+      glbUrl: (assetInfo && assetInfo.glbUrl) || raw.glbUrl || null,
+      mode: raw.engraveEligible || norm.engraveEligible ? "ondemand" : "stock"
+    };
+  }
+
+  function buildSetsFromFlatItems(items, poolsMeta) {
+    var sv = window.SpaceVanta || {};
+    var mkt = (sv.market && typeof sv.market.get === "function") ? sv.market.get() : { key: "hk", prefix: "" };
+    var pfx = mkt.prefix || "";
+    var normalized = (Array.isArray(items) ? items : []).map(function (it) {
+      return normalizePoolItemForDeck(it, pfx);
+    }).filter(Boolean);
+    if (!normalized.length) return [];
+    var primaryPoolId = (mkt.key === "ca" || mkt.caNonFoodOnly) ? "pool_4" : "pool_1";
+    var poolObj = (Array.isArray(poolsMeta) ? poolsMeta : []).filter(function (p) { return p && p.id === primaryPoolId; })[0];
+    var primaryItems = normalized.filter(function (it) { return it.pool === primaryPoolId; });
+    var restItems = normalized.filter(function (it) { return it.pool !== primaryPoolId; });
+    var orderedForHome = primaryItems.concat(restItems);
+    return [
+      {
+        id: primaryPoolId,
+        title: (poolObj && poolObj.label) ? (poolObj.code + " · " + poolObj.label) : "Curated Routine Pool",
+        unlock: { n: 3, percent: 5 },
+        items: orderedForHome
+      },
+      {
+        id: "all_pools",
+        title: "All Eligible Bundle Pools",
+        items: normalized
+      }
+    ];
+  }
+
   function fetchSharedWorkerSets() {
-    if (workerPoolCache) return Promise.resolve(workerPoolCache);
-    var models = window.SpaceVanta && window.SpaceVanta.models;
-    if (!models || !models.bundle || typeof models.bundle.fetchPool !== "function") {
-      return Promise.resolve([]);
-    }
-    return models.bundle.fetchPool().then(function (res) {
-      var sets = (res && res.ok && Array.isArray(res.sets)) ? res.sets : [];
-      workerPoolCache = sets;
-      return sets;
+    if (workerPoolCache && workerPoolCache.length) return Promise.resolve(workerPoolCache);
+    var sv = window.SpaceVanta || {};
+    var models = sv.models;
+    var cat = sv.catalog;
+    var mkt = (sv.market && typeof sv.market.get === "function") ? sv.market.get() : { key: "hk" };
+
+    var seedPromise = (cat && typeof cat.loadSeed === "function") ? cat.loadSeed() : Promise.resolve([]);
+    var workerPromise = (models && models.bundle && typeof models.bundle.fetchPool === "function")
+      ? models.bundle.fetchPool({ market: mkt.key || "hk" }).catch(function () { return null; })
+      : Promise.resolve(null);
+
+    return Promise.all([workerPromise, seedPromise]).then(function (pair) {
+      var res = pair[0];
+      if (res && res.ok) {
+        if (Array.isArray(res.sets) && res.sets.length) {
+          workerPoolCache = res.sets;
+          return res.sets;
+        }
+        if (Array.isArray(res.items) && res.items.length) {
+          if (cat && typeof cat.registerDynamicItems === "function") {
+            cat.registerDynamicItems(res.items);
+          }
+          var v2Sets = buildSetsFromFlatItems(res.items, res.pools);
+          if (v2Sets.length) {
+            workerPoolCache = v2Sets;
+            return v2Sets;
+          }
+        }
+      }
+      if (cat && typeof cat.query === "function") {
+        var seedItems = cat.query({ eligible: true, market: mkt.key || "hk" });
+        var fallbackSets = buildSetsFromFlatItems(seedItems, cat.getVisiblePools ? cat.getVisiblePools(mkt.key) : []);
+        if (fallbackSets.length) {
+          workerPoolCache = fallbackSets;
+          return fallbackSets;
+        }
+      }
+      return [];
     }).catch(function () { return []; });
   }
 
@@ -867,12 +954,33 @@
       stageState.owner = "mto";
       fetchSharedWorkerSets().then(function (sets) {
         if (!mtoPoolCandidates.length) {
-          var hwSet = sets[2] || sets[0] || { items: [] };
-          var allItems = Array.isArray(hwSet.items) ? hwSet.items : [];
-          var ondemandFirst = allItems.filter(function (x) { return x.mode === "ondemand"; }).concat(
-            allItems.filter(function (x) { return x.mode !== "ondemand"; })
-          );
-          mtoPoolCandidates = ondemandFirst.length ? ondemandFirst : allItems;
+          var svMkt = (window.SpaceVanta && window.SpaceVanta.market && typeof window.SpaceVanta.market.get === "function")
+            ? window.SpaceVanta.market.get()
+            : { key: "hk", prefix: "" };
+          var resolvedMto = (models.mto && typeof models.mto.resolveStageSlots === "function")
+            ? models.mto.resolveStageSlots(svMkt.key || "hk")
+            : [];
+          var validMto = (Array.isArray(resolvedMto) ? resolvedMto : []).filter(Boolean).map(function (slotItem) {
+            return Object.assign({}, slotItem, {
+              id: String(slotItem.sku || slotItem.handle || "").toLowerCase(),
+              skuId: slotItem.sku,
+              mode: "ondemand",
+              url: (svMkt.prefix || "") + "/pages/mto?slot=" + encodeURIComponent(slotItem.sku || ""),
+              options: slotItem.dimSpecCm && Array.isArray(slotItem.dimSpecCm.presets)
+                ? slotItem.dimSpecCm.presets.map(function (pr) { return { title: pr.label }; })
+                : []
+            });
+          });
+          if (validMto.length) {
+            mtoPoolCandidates = validMto;
+          } else {
+            var hwSet = sets[2] || sets[0] || { items: [] };
+            var allItems = Array.isArray(hwSet.items) ? hwSet.items : [];
+            var ondemandFirst = allItems.filter(function (x) { return x.mode === "ondemand"; }).concat(
+              allItems.filter(function (x) { return x.mode !== "ondemand"; })
+            );
+            mtoPoolCandidates = ondemandFirst.length ? ondemandFirst : allItems;
+          }
           for (var j = 0; j < 4; j++) {
             mtoSlots[j] = mtoPoolCandidates[j] || null;
           }

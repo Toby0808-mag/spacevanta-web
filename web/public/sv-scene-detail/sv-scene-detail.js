@@ -31,9 +31,11 @@
   }
 
   function resolveMarket() {
+    var sv = global.SpaceVanta || {};
+    var gm = (sv.market && typeof sv.market.get === 'function') ? sv.market.get() : null;
     var path = String((global.location && global.location.pathname) || '/').toLowerCase();
-    var m = /^\/([a-z]{2})-([a-z]{2})(?=\/|$)/.exec(path);
-    var code = m ? m[2] : 'hk';
+    var m = /^\/([a-z]{2,3})-([a-z]{2})(?=\/|$)/.exec(path);
+    var code = m ? m[2] : (gm && gm.key ? String(gm.key).toLowerCase() : 'hk');
     var meta = MARKET_META[code] || MARKET_META.hk;
     return {
       code: code,
@@ -41,7 +43,7 @@
       isUS: code === 'us',
       currency: meta.currency,
       overlabel: meta.overlabel,
-      prefix: m ? '/' + m[1] + '-' + m[2] : ''
+      prefix: m ? '/' + m[1] + '-' + m[2] : ((gm && gm.prefix) || '')
     };
   }
 

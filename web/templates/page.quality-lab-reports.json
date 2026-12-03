@@ -15,7 +15,7 @@
       "settings": {
         "routines_route": "/pages/routines",
         "bundles_route": "/pages/bundles",
-        "legal_route": "/pages/policies-business-information-legal-documents",
+        "legal_route": "/pages/legal-entity-disclosure",
         "contact_route": "/pages/contact"
       },
       "disabled": false,

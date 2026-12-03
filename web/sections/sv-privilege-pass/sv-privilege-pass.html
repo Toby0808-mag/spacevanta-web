@@ -20,7 +20,7 @@
   data-route-routines="{{ section.settings.routines_route | default("/pages/routines") }}"
   data-route-mto="{{ section.settings.mto_route | default("/pages/mto") }}"
   data-route-labs="{{ section.settings.lab_route | default("/pages/quality-lab-reports") }}"
-  data-route-legal="{{ section.settings.legal_route | default("/pages/policies-business-information-legal-documents") }}"
+  data-route-legal="{{ section.settings.legal_route | default("/pages/legal-entity-disclosure") }}"
 >
   <div class="sv-priv-announce" role="region" aria-label="DDP Shipping and Lab Verification Notice">
     <div class="sv-priv-announce__inner">
@@ -255,7 +255,7 @@
         <a href="{{ section.settings.lab_route | default("/pages/quality-lab-reports") }}" class="sv-priv-link" data-sv-priv-nav="labs">
           Quality Lab Reports
         </a>
-        <a href="{{ section.settings.legal_route | default("/pages/policies-business-information-legal-documents") }}" class="sv-priv-link" data-sv-priv-nav="legal">
+        <a href="{{ section.settings.legal_route | default("/pages/legal-entity-disclosure") }}" class="sv-priv-link" data-sv-priv-nav="legal">
           Legal &amp; Entity Disclosure
         </a>
       </div>
@@ -322,7 +322,7 @@
       "type": "text",
       "id": "legal_route",
       "label": "t:sections.sv_privilege_pass.legal_route_label",
-      "default": "/pages/policies-business-information-legal-documents"
+      "default": "/pages/legal-entity-disclosure"
     }
   ],
   "presets": [

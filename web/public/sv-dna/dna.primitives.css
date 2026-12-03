@@ -727,24 +727,15 @@ a,
   display: block !important;
 }
 
-/* G-0 Safe Zone: bottom-right 24mm (90px) hollow dashed ring, 100% empty interior */
-.sv-g0-slot {
-  position: fixed;
-  right: var(--svd-g0-offset);
-  bottom: calc(var(--svd-g0-offset) + env(safe-area-inset-bottom, 0px));
-  z-index: var(--svd-z-g0);
-  width: var(--svd-g0-size);
-  height: var(--svd-g0-size);
-  box-sizing: border-box;
-  border-radius: var(--svd-r-pill);
-  border: 1.5px dashed var(--svd-ink-soft);
-  background: transparent;
-  box-shadow: none;
-  pointer-events: none;
-}
-
-[data-sv-agent="off"] .sv-g0-slot {
+/* G-0 Safe Zone: bottom-right dashed circle removed per storefront clean UI spec */
+.sv-g0-slot,
+[data-sv-agent-slot="g0"],
+#sv-g0-circle {
   display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  border: 0 !important;
+  pointer-events: none !important;
 }
 
 /* Motion kill switch overrides */

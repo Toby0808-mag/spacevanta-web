@@ -1,12 +1,30 @@
 {
   "sections": {
-    "sv-trust-hub": {
-      "type": "sv-trust-hub",
+    "sv-mechanism-rules-hub": {
+      "type": "sv-mechanism-rules-hub",
       "settings": {
-        "heading": "Trust, Compliance & Lab Archive",
-        "subtitle": "Transparent DDP logistics, CNAS / PONY batch certificates, and hand-translated policies under our Hong Kong registered entity.",
-        "v_tr_order": "A",
-        "v_tr_grid": "A"
+        "heading": "How Routines, Bundle Boxes & Custom Studio Work.",
+        "lead_copy": "One clear reference for our dynamic 6-bay routine tiers, Dongguan single-parcel DDP consolidation, and 72-hour Custom Studio feasibility evaluations.",
+        "routines_route": "/pages/routines",
+        "bundles_route": "/pages/bundles",
+        "mto_route": "/pages/mto",
+        "ddp_route": "/pages/shipping-ddp-guarantee",
+        "lab_route": "/pages/quality-lab-reports",
+        "legal_route": "/pages/legal-entity-disclosure",
+        "contact_route": "/pages/contact"
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    },
+    "sv-ddp-policy-matrix": {
+      "type": "sv-ddp-policy-matrix",
+      "settings": {
+        "heading": "Duties-Paid Delivery & Hassle-Free Guarantee.",
+        "subtitle": "Every Space Vanta parcel ships Delivered Duty Paid (DDP) in local storefront currency \u2014 no surprise customs bills at your door.",
+        "lab_route": "/pages/quality-lab-reports",
+        "legal_route": "/pages/legal-entity-disclosure",
+        "mto_route": "/pages/mto"
       },
       "disabled": false,
       "blocks": {},
@@ -14,6 +32,7 @@
     }
   },
   "order": [
-    "sv-trust-hub"
+    "sv-mechanism-rules-hub",
+    "sv-ddp-policy-matrix"
   ]
 }

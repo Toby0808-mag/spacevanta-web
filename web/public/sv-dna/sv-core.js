@@ -45,46 +45,148 @@
 
   /* ---- market: path key (hk root, /en-us/ ...) + delivery country (sv_ship_to > store country > market default) ---- */
   var MARKETS = { hk: 'HK', ca: 'CA', gb: 'GB', us: 'US', au: 'AU', sg: 'SG' };
+  var MARKET_META = {
+    hk: { code: 'HK', slug: 'en-hk', currency: 'HKD', currencySymbol: 'HK$', prefix: '' },
+    us: { code: 'US', slug: 'en-us', currency: 'USD', currencySymbol: '$', prefix: '/en-us' },
+    gb: { code: 'GB', slug: 'en-gb', currency: 'GBP', currencySymbol: '£', prefix: '/en-gb' },
+    ca: { code: 'CA', slug: 'en-ca', currency: 'CAD', currencySymbol: 'C$', prefix: '/en-ca' },
+    au: { code: 'AU', slug: 'en-au', currency: 'AUD', currencySymbol: 'A$', prefix: '/en-au' },
+    sg: { code: 'SG', slug: 'en-sg', currency: 'SGD', currencySymbol: 'S$', prefix: '/en-sg' }
+  };
   var STOREFRONT_CURRENCIES = [
     { key: 'us', label: 'United States (USD)', currency: 'USD' },
     { key: 'gb', label: 'United Kingdom (GBP)', currency: 'GBP' },
-    { key: 'ca', label: 'Canada (CAD)', currency: 'CAD' }
+    { key: 'ca', label: 'Canada (CAD)', currency: 'CAD' },
+    { key: 'hk', label: 'Hong Kong SAR (HKD)', currency: 'HKD' }
   ];
-  function pathKey() {
-    var m = /^\/[a-z]{2,3}-(hk|us|ca|gb|au|sg)(?=\/|$)/i.exec(location.pathname);
+  function normalizeMarketKey(raw) {
+    var s = String(raw || '').trim().toLowerCase().replace(/^\/+|\/+$/g, '');
+    if (!s) return '';
+    if (s === 'uk') return 'gb';
+    var m = /^(?:[a-z]{2,3}-)?(hk|us|ca|gb|au|sg)$/i.exec(s);
     return m ? m[1].toLowerCase() : '';
   }
-  function savedCountry() {
+  function queryMarketKey() {
+    try {
+      var sp = new URLSearchParams(location.search || '');
+      var mlp = sp.get('marketLangPath') || sp.get('market') || sp.get('sv_market') || '';
+      var k = normalizeMarketKey(mlp);
+      if (k) return k;
+    } catch (e) {}
+    return '';
+  }
+  function pathKey() {
+    var m = /^\/[a-z]{2,3}-(hk|us|ca|gb|au|sg)(?=\/|$)/i.exec(location.pathname || '');
+    if (m) return m[1].toLowerCase();
+    return queryMarketKey();
+  }
+  function savedMarketInfo() {
     var raw = store.get('sv_ship_to');
-    if (!raw) return '';
-    var v = raw;
-    try { var j = JSON.parse(raw); v = (j && (j.country || j.code || j.iso)) || j; } catch (e) {}
-    v = String(v || '').toUpperCase();
-    return /^[A-Z]{2}$/.test(v) ? v : '';
+    if (!raw) return { key: '', country: '', lang: '' };
+    try {
+      var j = JSON.parse(raw);
+      if (j && typeof j === 'object') {
+        var c = String(j.country || j.code || j.iso || '').toUpperCase();
+        var k = normalizeMarketKey(j.market || j.slug || c);
+        return { key: k, country: /^[A-Z]{2}$/.test(c) ? c : (MARKETS[k] || ''), lang: String(j.lang || '') };
+      }
+    } catch (e) {}
+    var v = String(raw || '').toUpperCase();
+    var k2 = normalizeMarketKey(v);
+    return { key: k2, country: /^[A-Z]{2}$/.test(v) ? v : (MARKETS[k2] || ''), lang: '' };
   }
   var marketState = null;
-  function computeMarket() {
+  var syncingMarketEvent = false;
+  function computeMarket(overrideKey, overrideLang) {
     var pk = pathKey();
-    var key = pk || (MARKETS[cfg.defaultMarket] ? cfg.defaultMarket : 'hk');
-    var saved = savedCountry();
-    var country = saved || cfg.storeCountry || MARKETS[key];
-    var caNonFoodOnly = pk === 'ca' && cfg.caPhase1NonFoodOnly;
+    var saved = savedMarketInfo();
+    var ov = normalizeMarketKey(overrideKey);
+    var key = ov || pk || saved.key || normalizeMarketKey(cfg.storeCountry) || (MARKETS[cfg.defaultMarket] ? cfg.defaultMarket : 'hk');
+    if (!MARKETS[key]) key = 'hk';
+    var meta = MARKET_META[key] || MARKET_META.hk;
+    var country = MARKETS[key] || saved.country || cfg.storeCountry || 'HK';
+    var lang = String(overrideLang || saved.lang || (cfg.locale ? cfg.locale.split('-')[0] : '') || 'en').toLowerCase();
+    var langLabel = lang === 'zh' ? '中文' : 'English';
+    var caNonFoodOnly = key === 'ca' && cfg.caPhase1NonFoodOnly;
     window.SVMarket = window.SVMarket || {};
     window.SVMarket.caNonFoodOnly = caNonFoodOnly;
     window.SVMarket.currencies = STOREFRONT_CURRENCIES;
-    return { key: key, country: country, caNonFoodOnly: caNonFoodOnly, source: saved ? 'saved' : (cfg.storeCountry ? 'store' : 'market') };
+    window.SVMarket.active = meta.code;
+    return {
+      key: key,
+      code: meta.code,
+      slug: meta.slug,
+      country: country,
+      currency: meta.currency,
+      currencySymbol: meta.currencySymbol,
+      lang: lang,
+      langLabel: langLabel,
+      prefix: meta.prefix,
+      caNonFoodOnly: caNonFoodOnly,
+      source: ov ? 'manual' : (pk ? 'route' : (saved.key ? 'saved' : (cfg.storeCountry ? 'store' : 'market')))
+    };
+  }
+  function syncMarketLinks(rootEl) {
+    var scope = rootEl && rootEl.querySelectorAll ? rootEl : document;
+    var m = SV.market.get();
+    var pfx = m.prefix || '';
+    var links = scope.querySelectorAll('a[href]');
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      var rawHref = a.getAttribute('href') || '';
+      if (!rawHref || rawHref.charAt(0) === '#' || /^(https?:|mailto:|tel:|javascript:)/i.test(rawHref)) continue;
+      var stripped = rawHref.replace(/^\/[a-z]{2,3}-(hk|us|ca|gb|au|sg)(?=\/|$)/i, '') || '/';
+      if (!/^\/(pages|collections|products|blogs|cart|search)(\/|\?|$|#)/i.test(stripped) && stripped !== '/') continue;
+      var nextHref = pfx ? (stripped === '/' ? pfx + '/' : pfx + stripped) : stripped;
+      if (nextHref !== rawHref) a.setAttribute('href', nextHref);
+    }
   }
   SV.market = {
     list: function () { return Object.keys(MARKETS); },
     currencies: function () { return STOREFRONT_CURRENCIES.slice(); },
-    get: function () { if (!marketState) marketState = computeMarket(); return { key: marketState.key, country: marketState.country, caNonFoodOnly: marketState.caNonFoodOnly, source: marketState.source }; },
+    get: function () {
+      if (!marketState) marketState = computeMarket();
+      return Object.assign({}, marketState);
+    },
+    set: function (codeOrSlug, lang) {
+      var next = computeMarket(codeOrSlug, lang);
+      store.set('sv_ship_to', JSON.stringify({ market: next.slug, country: next.country, lang: next.lang }));
+      marketState = next;
+      guard(syncMarketLinks)();
+      if (!syncingMarketEvent) {
+        syncingMarketEvent = true;
+        emit('sv:market', SV.market.get());
+        syncingMarketEvent = false;
+      }
+      return SV.market.get();
+    },
+    syncLinks: guard(syncMarketLinks),
     refresh: function () {
       var next = computeMarket();
-      if (!marketState || next.key !== marketState.key || next.country !== marketState.country || next.caNonFoodOnly !== marketState.caNonFoodOnly) { marketState = next; emit('sv:market', SV.market.get()); }
+      if (!marketState || next.key !== marketState.key || next.country !== marketState.country || next.caNonFoodOnly !== marketState.caNonFoodOnly) {
+        marketState = next;
+        guard(syncMarketLinks)();
+        if (!syncingMarketEvent) {
+          syncingMarketEvent = true;
+          emit('sv:market', SV.market.get());
+          syncingMarketEvent = false;
+        }
+      }
       return SV.market.get();
     }
   };
   window.addEventListener('storage', guard(function (e) { if (e.key === 'sv_ship_to') SV.market.refresh(); }));
+  window.addEventListener('sv:market', guard(function (e) {
+    if (syncingMarketEvent || !e || !e.detail) return;
+    var extKey = normalizeMarketKey(e.detail.code || e.detail.market || e.detail.key);
+    if (extKey && (!marketState || marketState.key !== extKey)) {
+      syncingMarketEvent = true;
+      marketState = computeMarket(extKey, e.detail.lang);
+      store.set('sv_ship_to', JSON.stringify({ market: marketState.slug, country: marketState.country, lang: marketState.lang }));
+      syncMarketLinks();
+      syncingMarketEvent = false;
+    }
+  }));
 
   /* ---- season: read-only state + kill switch ?sv_season=off|on (persisted on this device) ---- */
   var GATE = 'sv_season_gate';
@@ -256,6 +358,7 @@
   SV.slots = { refresh: guard(hydrate) };
   SV.ready(function () {
     SV.market.get();
+    SV.market.syncLinks();
     var els = document.querySelectorAll('[data-sv-slot]');
     Array.prototype.forEach.call(els, guard(hydrate));
     window.addEventListener('sv:market', guard(function () {

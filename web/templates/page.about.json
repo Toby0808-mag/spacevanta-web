@@ -26,7 +26,7 @@
         "bundles_route": "/pages/bundles",
         "lab_route": "/pages/quality-lab-reports",
         "ddp_route": "/pages/shipping-ddp-guarantee",
-        "legal_route": "/pages/policies-business-information-legal-documents",
+        "legal_route": "/pages/legal-entity-disclosure",
         "contact_route": "/pages/contact"
       },
       "disabled": false,

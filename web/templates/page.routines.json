@@ -14,7 +14,7 @@
       "type": "sv-routine-hub-grid",
       "settings": {
         "bundles_route": "/pages/bundles",
-        "detail_route_prefix": "/pages/routines",
+        "detail_route_prefix": "/pages/routine-detail",
         "mto_route": "/pages/mto",
         "lab_route": "/pages/quality-lab-reports"
       },

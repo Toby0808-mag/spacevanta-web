@@ -84,16 +84,18 @@
   }
 
   function resolveMarket() {
+    var sv = global.SpaceVanta || {};
+    var gm = (sv.market && typeof sv.market.get === 'function') ? sv.market.get() : null;
     var path = String((global.location && global.location.pathname) || '/').toLowerCase();
-    var m = /^\/([a-z]{2})-([a-z]{2})(?=\/|$)/.exec(path);
-    var code = m ? m[2] : 'hk';
+    var m = /^\/([a-z]{2,3})-([a-z]{2})(?=\/|$)/.exec(path);
+    var code = m ? m[2] : (gm && gm.key ? String(gm.key).toLowerCase() : 'hk');
     var meta = MARKET_META[code] || MARKET_META.hk;
     return {
       code: code,
       isCA: code === 'ca',
       currency: meta.currency,
       label: meta.label,
-      prefix: m ? '/' + m[1] + '-' + m[2] : ''
+      prefix: m ? '/' + m[1] + '-' + m[2] : ((gm && gm.prefix) || '')
     };
   }
 
@@ -196,7 +198,8 @@
 
     // Wire M4 links with market prefix
     var bundlesRoute = gridSec.getAttribute('data-sv-bundles-route') || '/pages/bundles';
-    var detailPrefix = gridSec.getAttribute('data-sv-detail-prefix') || '/pages/routines';
+    var detailPrefix = gridSec.getAttribute('data-sv-detail-prefix') || '/pages/routine-detail';
+    if (detailPrefix === '/pages/routines') detailPrefix = '/pages/routine-detail';
     var mtoRoute = gridSec.getAttribute('data-sv-mto-route') || '/pages/mto';
     var labRoute = gridSec.getAttribute('data-sv-lab-route') || '/pages/quality-lab-reports';
 
@@ -312,7 +315,7 @@
 
         var exploreBtn = card.querySelector('[data-slot="explore-btn"]');
         if (exploreBtn) {
-          exploreBtn.setAttribute('href', buildUrl(market.prefix, detailPrefix + '/' + scene.slug + '?scene=' + encodeURIComponent(scene.id)));
+          exploreBtn.setAttribute('href', buildUrl(market.prefix, detailPrefix + '?scene=' + encodeURIComponent(scene.id)));
         }
 
         var customBtn = card.querySelector('[data-slot="customize-btn"]');

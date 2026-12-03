@@ -83,14 +83,35 @@
     }
   }
 
+  function normalizeMarketSlug(val) {
+    var s = String(val || '').trim().toLowerCase().replace(/^\/+|\/+$/g, '');
+    if (!s) return '';
+    if (MARKET_META[s]) return s;
+    if (s === 'uk') return 'en-gb';
+    if (/^(us|gb|au|ca|sg|hk)$/.test(s)) return 'en-' + s;
+    var m = /^[a-z]{2,3}-(us|gb|au|ca|sg|hk)$/.exec(s);
+    return m ? ('en-' + m[1]) : '';
+  }
+
   function detectRouteMarket(defaultMarket) {
     try {
-      var m = (global.location && global.location.pathname || '').match(/^\/([a-z]{2}-[a-z]{2})(\/|$)/i);
-      if (m && m[1]) return m[1].toLowerCase();
+      var m = (global.location && global.location.pathname || '').match(/^\/([a-z]{2,3}-[a-z]{2})(\/|$)/i);
+      if (m && m[1]) {
+        var norm = normalizeMarketSlug(m[1]);
+        if (norm) return norm;
+      }
+      var flags = parseFlags();
+      var fromFlag = normalizeMarketSlug(flags.marketLangPath || flags.market || flags.sv_market);
+      if (fromFlag) return fromFlag;
+      if (global.SpaceVanta && global.SpaceVanta.market && typeof global.SpaceVanta.market.get === 'function') {
+        var gm = global.SpaceVanta.market.get();
+        var fromCore = normalizeMarketSlug(gm && (gm.slug || gm.key || gm.code));
+        if (fromCore) return fromCore;
+      }
     } catch (_e) {
       // Fallback
     }
-    return (defaultMarket || 'en-us').toLowerCase();
+    return normalizeMarketSlug(defaultMarket) || 'en-hk';
   }
 
   function initGlobalHeader(headerEl) {
@@ -237,7 +258,8 @@
 
       // Update market UI
       function renderMarket(codeSlug, currencySymbol, lang) {
-        if (codeSlug) activeMarket = String(codeSlug).toLowerCase();
+        var norm = normalizeMarketSlug(codeSlug);
+        if (norm) activeMarket = norm;
         var meta = MARKET_META[activeMarket] || {
           code: activeMarket.split('-').pop().toUpperCase(),
           currencySymbol: currencySymbol || activeCurrency
@@ -365,7 +387,8 @@
       global.addEventListener('sv:market', function (e) {
         var detail = e && e.detail ? e.detail : null;
         if (!detail) return;
-        renderMarket(detail.code || detail.market, detail.currencySymbol, detail.lang);
+        renderMarket(detail.slug || detail.code || detail.market || detail.key, detail.currencySymbol, detail.lang);
+        syncLiveRoutes();
       });
 
       global.addEventListener('sv:season', function (e) {
@@ -376,8 +399,9 @@
       // Hydrate if window.SpaceVanta already holds state
       if (global.SpaceVanta) {
         var sv = global.SpaceVanta;
-        if (sv.market && (sv.market.code || sv.market.market)) {
-          renderMarket(sv.market.code || sv.market.market, sv.market.currencySymbol, sv.market.lang);
+        var svMkt = sv.market && (typeof sv.market.get === 'function' ? sv.market.get() : sv.market);
+        if (svMkt && (svMkt.slug || svMkt.code || svMkt.key || svMkt.market)) {
+          renderMarket(svMkt.slug || svMkt.code || svMkt.key || svMkt.market, svMkt.currencySymbol, svMkt.lang);
         }
         if (sv.slots && typeof sv.slots.cartCount !== 'undefined' && cartCountEl) {
           cartCountEl.textContent = String(sv.slots.cartCount);
@@ -387,7 +411,7 @@
           renderAnnouncement(sv.data);
         }
         if (sv.season) {
-          renderSeason(sv.season);
+          renderSeason(typeof sv.season.get === 'function' ? sv.season.get() : sv.season);
         }
       }
 
@@ -436,6 +460,7 @@
         ROUTE_POLICY_SHIPPING: '/pages/shipping-ddp-guarantee',
         ROUTE_HOW_IT_WORKS: '/pages/how-routines-work',
         ROUTE_ABOUT: '/pages/about',
+        ROUTE_TRUST_HUB: '/pages/quality-lab-reports',
         ROUTE_LAB_REPORTS: '/pages/quality-lab-reports',
         ROUTE_LEGAL_DOCS: '/pages/legal-entity-disclosure',
         ROUTE_PRIVILEGE: '/pages/privilege',
@@ -559,29 +584,34 @@
         );
       });
 
-      // Market form submit: dispatch sv:market non-blocking & re-sync market-prefixed routes
+      // Market form submit: dispatch via SpaceVanta.market.set() & re-sync market-prefixed routes
       var marketForm = document.querySelector('[data-sv-market-form]');
       if (marketForm) {
         marketForm.addEventListener('submit', function (e) {
           e.preventDefault();
           var mSel = marketForm.querySelector('[data-sv-market-select]');
           var lSel = marketForm.querySelector('[data-sv-lang-select]');
-          var nextMarket = mSel ? mSel.value : activeMarket;
+          var nextMarket = normalizeMarketSlug(mSel ? mSel.value : activeMarket) || activeMarket;
           var nextLang = lSel ? lSel.value : activeLang;
           var fromMarket = activeMarket;
-          var meta = MARKET_META[nextMarket] || { code: nextMarket.toUpperCase(), currencySymbol: '$' };
+          var meta = MARKET_META[nextMarket] || { code: nextMarket.split('-').pop().toUpperCase(), currencySymbol: '$' };
 
           setState('market_switching');
           renderMarket(nextMarket, meta.currencySymbol, nextLang);
           syncLiveRoutes();
 
-          global.dispatchEvent(new CustomEvent('sv:market', {
-            detail: {
-              code: nextMarket,
-              currencySymbol: meta.currencySymbol,
-              lang: nextLang
-            }
-          }));
+          if (global.SpaceVanta && global.SpaceVanta.market && typeof global.SpaceVanta.market.set === 'function') {
+            global.SpaceVanta.market.set(nextMarket, nextLang);
+          } else {
+            global.dispatchEvent(new CustomEvent('sv:market', {
+              detail: {
+                code: meta.code,
+                slug: nextMarket,
+                currencySymbol: meta.currencySymbol,
+                lang: nextLang
+              }
+            }));
+          }
 
           emitTelemetry('sv.header.market_switched', {
             fromMarket: fromMarket,

@@ -4,8 +4,8 @@
 {{#var pin_1_prod = section.settings.pin_1_product /}}
 {{#var pin_1_var = pin_1_prod.selected_or_first_available_variant /}}
 {{#var pin_1_title = section.settings.pin_1_name | default(pin_1_prod.title) | default("Signature Core Unit") /}}
-{{#var pin_1_url = pin_1_prod.url | default(section.settings.route_pdp_01) /}}
-{{#var pin_1_sku = pin_1_var.sku | default(pin_1_prod.handle) | default(section.settings.pin_1_sku) | default("SV_PIN_01") /}}
+{{#var pin_1_url = pin_1_prod.url | default(section.settings.route_pdp_01) | default("/products/48h-laser-ceramic-lined-tumbler") /}}
+{{#var pin_1_sku = pin_1_var.sku | default(pin_1_prod.handle) | default(section.settings.pin_1_sku) | default("P5-05") /}}
 {{#var pin_1_price = "" /}}
 {{#if pin_1_var.price}}
   {{#set pin_1_price = pin_1_var.price | money() /}}
@@ -16,7 +16,7 @@
 {{#var pin_2_prod = section.settings.pin_2_product /}}
 {{#var pin_2_var = pin_2_prod.selected_or_first_available_variant /}}
 {{#var pin_2_title = section.settings.pin_2_name | default(pin_2_prod.title) | default("Precision Tray Base") /}}
-{{#var pin_2_url = pin_2_prod.url | default(section.settings.route_pdp_02) /}}
+{{#var pin_2_url = pin_2_prod.url | default(section.settings.route_pdp_02) | default("/pages/bundles") /}}
 {{#var pin_2_sku = pin_2_var.sku | default(pin_2_prod.handle) | default(section.settings.pin_2_sku) | default("SV_PIN_02") /}}
 {{#var pin_2_price = "" /}}
 {{#if pin_2_var.price}}
@@ -28,8 +28,8 @@
 {{#var pin_3_prod = section.settings.pin_3_product /}}
 {{#var pin_3_var = pin_3_prod.selected_or_first_available_variant /}}
 {{#var pin_3_title = section.settings.pin_3_name | default(pin_3_prod.title) | default("Companion Insert") /}}
-{{#var pin_3_url = pin_3_prod.url | default(section.settings.route_pdp_03) /}}
-{{#var pin_3_sku = pin_3_var.sku | default(pin_3_prod.handle) | default(section.settings.pin_3_sku) | default("SV_PIN_03") /}}
+{{#var pin_3_url = pin_3_prod.url | default(section.settings.route_pdp_03) | default("/products/ambient-espresso-concentrate-strips") /}}
+{{#var pin_3_sku = pin_3_var.sku | default(pin_3_prod.handle) | default(section.settings.pin_3_sku) | default("P1-01") /}}
 {{#var pin_3_price = "" /}}
 {{#if pin_3_var.price}}
   {{#set pin_3_price = pin_3_var.price | money() /}}
@@ -39,11 +39,11 @@
 
 {{#var planb_desktop_img = section.settings.planb_desktop_image | default(pin_1_prod.featured_image) /}}
 {{#var planb_mobile_img = section.settings.planb_mobile_image | default(planb_desktop_img) /}}
-{{#var cert_preview_src = "" /}}
+{{#var cert_preview_src = "hero-bridge/cert-preview.webp" | asset_url() /}}
 {{#if section.settings.cert_preview_image}}
   {{#set cert_preview_src = section.settings.cert_preview_image | image_url() /}}
 {{/if}}
-{{#var film_poster_src = "" /}}
+{{#var film_poster_src = "hero-bridge/film-poster.webp" | asset_url() /}}
 {{#if section.settings.film_poster_image}}
   {{#set film_poster_src = section.settings.film_poster_image | image_url() /}}
 {{/if}}
@@ -59,7 +59,7 @@
   data-sv-cert-preview-src="{{ cert_preview_src }}"
   data-sv-film-src="{{ section.settings.film_video_url }}"
   data-sv-film-poster-src="{{ film_poster_src }}"
-  data-sv-route-care="{{ section.settings.route_customer_care }}"
+  data-sv-route-care="{{ section.settings.route_customer_care | default("/pages/contact") }}"
 >
   <div class="sv-hb__inner">
     <div class="sv-hb-band-a" data-sv-band="band-a">
@@ -90,7 +90,7 @@
           </a>
           <a
             class="sv-hb-cta-secondary"
-            href="{{ section.settings.route_catalog_all | default("#home-core-showcase") }}"
+            href="{{ section.settings.route_catalog_all | default("/collections/all") }}"
             data-sv-outbound-cta="catalog-all"
           >
             {{ section.settings.secondary_cta_label | default("Shop All Products") }}
@@ -268,11 +268,7 @@
             <p class="sv-hb-card__desc">{{ section.settings.storage_desc | default("Packed in climate-controlled shelves with transparent market routing.") }}</p>
             <p class="sv-hb-worker-bar" data-sv-slot="fulfillment-summary" data-sv-endpoint-key="shipping" data-sv-path="{{ section.settings.fulfillment_path }}" data-sv-query="{{ section.settings.worker_query }}" data-sv-follow-market="true" data-sv-state="idle" hidden></p>
             <div class="sv-hb-card__foot">
-              {{#if section.settings.route_shipping_policy}}
-                <a class="sv-hb-text-link" href="{{ section.settings.route_shipping_policy }}" data-sv-outbound-cta="shipping-policy">Market shipping policy</a>
-              {{#else/}}
-                <span class="sv-hb-card__note">Market shipping policy</span>
-              {{/if}}
+              <a class="sv-hb-text-link" href="{{ section.settings.route_shipping_policy | default("/pages/shipping-ddp-guarantee") }}" data-sv-outbound-cta="shipping-policy">Market shipping policy →</a>
             </div>
           </div>
         </article>
@@ -306,11 +302,7 @@
             <p class="sv-hb-card__desc">{{ section.settings.cert_desc | default("English reference summary available inline; original Chinese report on request.") }}</p>
             <div class="sv-hb-card__foot">
               <button type="button" class="sv-hb-link-btn" data-sv-cert-open>Preview report</button>
-              {{#if section.settings.route_customer_care}}
-                <a class="sv-hb-text-link" href="{{ section.settings.route_customer_care }}" data-sv-outbound-cta="cert-cn-request">Request CN original</a>
-              {{#else/}}
-                <span class="sv-hb-card__note">Request CN original via support</span>
-              {{/if}}
+              <a class="sv-hb-text-link" href="{{ section.settings.route_customer_care | default("/pages/contact") }}" data-sv-outbound-cta="cert-cn-request">Request CN original →</a>
             </div>
           </div>
         </article>

@@ -74,8 +74,8 @@
         </div>
 
         <div class="sv-pf__links-row">
-          <a class="sv-pf__link" href="{{ section.settings.route_faq | default("#home-privilege-faq") }}" data-route-key="route.faq">Read Full FAQ →</a>
-          <a class="sv-pf__link" href="{{ section.settings.route_policy_shipping | default("#home-privilege-faq") }}" data-route-key="route.policy_shipping">Shipping &amp; Duties Policy →</a>
+          <a class="sv-pf__link" href="{{ section.settings.route_faq | default("/pages/contact#faq") }}" data-route-key="route.faq">Read Full FAQ →</a>
+          <a class="sv-pf__link" href="{{ section.settings.route_policy_shipping | default("/pages/shipping-ddp-guarantee") }}" data-route-key="route.policy_shipping">Shipping &amp; Duties Policy →</a>
         </div>
       </div>
 
@@ -87,7 +87,7 @@
             {{ section.settings.priv_copy | default("Receive early dispatch notices for limited batches, seasonal non-food objects, and MTO allocation windows—no spam, no popups.") }}
           </p>
 
-          <form class="sv-pf-form" action="{{ section.settings.route_privilege_join | default("#home-privilege-faq") }}" method="post" novalidate data-sv-pf-form>
+          <form class="sv-pf-form" action="{{ section.settings.route_privilege_join | default("/pages/privilege") }}" method="post" novalidate data-sv-pf-form>
             <label class="sv-pf-form__label" for="sv-pf-email">Email Address</label>
             <input
               id="sv-pf-email"
@@ -108,7 +108,7 @@
 
           <p class="sv-pf-card__note">
             Managed directly by <span translate="no" class="notranslate">Space Vanta</span>. Review our
-            <a class="sv-pf__link" href="{{ section.settings.route_privilege_policy | default("#home-privilege-faq") }}" data-route-key="route.privilege_policy">Privilege Program Terms</a>.
+            <a class="sv-pf__link" href="{{ section.settings.route_privilege_policy | default("/pages/privilege") }}" data-route-key="route.privilege_policy">Privilege Program Terms</a>.
           </p>
         </div>
       </div>

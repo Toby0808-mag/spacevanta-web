@@ -141,26 +141,49 @@
 
     /* ---- Read-only metadata hydration per contracts/ENDPOINTS.md (GET /deadline & GET /health, 3s timeout silent) ---- */
     var sv = global.SpaceVanta || global.SV;
-    if (metaStrip && sv && sv.api && typeof sv.api.get === 'function') {
-      var shipSlot = root.querySelector('[data-sv-slot="pf_ship_summary"]');
-      var mtoSlot = root.querySelector('[data-sv-slot="pf_mto_summary"]');
-      var m = (sv.market && typeof sv.market.get === 'function') ? sv.market.get() : { key: 'hk', country: 'HK' };
+    var marketSlot = root.querySelector('[data-sv-slot="pf_market_summary"]');
+    var shipSlot = root.querySelector('[data-sv-slot="pf_ship_summary"]');
+    var mtoSlot = root.querySelector('[data-sv-slot="pf_mto_summary"]');
+
+    function syncPfMarketSlot() {
+      var m = (sv && sv.market && typeof sv.market.get === 'function') ? sv.market.get() : null;
+      var code = (m && (m.code || m.country || m.key)) ? String(m.code || m.country || m.key).toUpperCase() : 'HK';
+      var currency = (m && m.currency) ? String(m.currency).toUpperCase() : 'HKD';
+      var langLabel = (m && m.langLabel) ? String(m.langLabel) : 'English';
+      if (marketSlot) {
+        marketSlot.textContent = code + ' · ' + currency + ' · ' + langLabel;
+        marketSlot.removeAttribute('hidden');
+      }
+      if (metaStrip) metaStrip.removeAttribute('hidden');
+      return { country: (m && m.country) ? m.country : code };
+    }
+
+    var mInit = syncPfMarketSlot();
+
+    function refreshPfWorkerMeta(countryCode) {
+      if (!metaStrip || !sv || !sv.api || typeof sv.api.get !== 'function') return;
+      var evDate = new Date(Date.now() + 28 * 86400000).toISOString().slice(0, 10);
       var timedOut = false;
       var timer = setTimeout(function () {
         timedOut = true;
-        metaStrip.setAttribute('hidden', '');
+        if (shipSlot) shipSlot.setAttribute('hidden', '');
+        if (mtoSlot) mtoSlot.setAttribute('hidden', '');
         setState('faq_slot_timeout_hidden');
       }, TIMEOUT_MS);
 
       Promise.all([
-        sv.api.get('shipping', 'deadline', { country: m.country || 'HK', basis: 'typical' }, { timeout: TIMEOUT_MS }),
+        sv.api.get('shipping', 'deadline', { country: countryCode || 'HK', event: evDate, basis: 'typical' }, { timeout: TIMEOUT_MS }),
         sv.api.get('mto', 'health', {}, { timeout: TIMEOUT_MS })
       ]).then(function (results) {
         clearTimeout(timer);
         if (timedOut) return;
         var shipData = results[0];
         var mtoData = results[1];
-        var etaText = shipData && (shipData.etaText || shipData.summary);
+        var etaText = shipData && (
+          shipData.etaText ||
+          shipData.summary ||
+          (shipData.lanes && ((shipData.lanes.stock && shipData.lanes.stock.etaText) || (shipData.lanes.air && shipData.lanes.air.etaText)))
+        );
         if (shipSlot && etaText) {
           shipSlot.textContent = String(etaText);
           shipSlot.removeAttribute('hidden');
@@ -175,11 +198,18 @@
       }).catch(function () {
         clearTimeout(timer);
         if (!timedOut) {
-          metaStrip.setAttribute('hidden', '');
+          if (shipSlot) shipSlot.setAttribute('hidden', '');
+          if (mtoSlot) mtoSlot.setAttribute('hidden', '');
           setState('faq_slot_timeout_hidden');
         }
       });
     }
+
+    refreshPfWorkerMeta(mInit.country);
+    global.addEventListener('sv:market', function () {
+      var nextM = syncPfMarketSlot();
+      refreshPfWorkerMeta(nextM.country);
+    });
 
     global.addEventListener('hashchange', function () {
       if (readQueryFlag('sv_motion') === 'off') {

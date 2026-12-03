@@ -11,7 +11,7 @@
         "routines_route": "/pages/routines",
         "mto_route": "/pages/mto",
         "lab_route": "/pages/quality-lab-reports",
-        "legal_route": "/pages/policies-business-information-legal-documents"
+        "legal_route": "/pages/legal-entity-disclosure"
       },
       "disabled": false,
       "blocks": {},

@@ -137,7 +137,7 @@
         } catch (e) {}
 
         // Also support global-header market trigger click fallback if no custom listener mounted
-        var hdrTrigger = document.querySelector('[data-sv-anchor="A2"], [data-sv-switch-to-market]');
+        var hdrTrigger = document.querySelector('[data-sv-anchor="A4"], [data-sv-trigger="market"], [data-sv-switch-to-market]');
         var portalHost = document.getElementById('sv-root-portal');
         if ((!portalHost || portalHost.getAttribute('data-open') !== 'true') && hdrTrigger) {
           hdrTrigger.click();

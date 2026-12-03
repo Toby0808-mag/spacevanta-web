@@ -24,7 +24,7 @@
 
       <a
         class="sv-act sv-act--a4"
-        href="{{ section.settings.route_season_collection | default("#home-seasonal-capsule") }}"
+        href="{{ section.settings.route_season_collection | default("/pages/routines") }}"
         data-route-key="route.season_collection"
       >
         <span>{{ section.settings.view_all_label | default("Explore Seasonal Edit →") }}</span>
@@ -39,10 +39,10 @@
     <div class="sv-sc__grid">
       {{#var p_sc1 = section.settings.sc1_product /}}
       {{#var p_sc1_title = "Brushed Brass Candle Snuffer" /}}
-      {{#var p_sc1_url = "#home-seasonal-capsule" /}}
+      {{#var p_sc1_url = "/pages/routines" /}}
       {{#if p_sc1.title}}{{#set p_sc1_title = p_sc1.title /}}{{/if}}
       {{#if p_sc1.url}}{{#set p_sc1_url = p_sc1.url /}}{{/if}}
-      <article class="sv-pcard sv-sc-card" data-sv-card-variant="seasonal" data-sv-non-food="true">
+      <article class="sv-pcard sv-sc-card" data-sv-card-variant="seasonal" data-sv-non-food="true" {{#if !(p_sc1.url)}}data-sv-sc-unconfigured="true"{{/if}}>
         <a class="sv-sc-card__link" href="{{ p_sc1_url }}" data-route-key="route.product_detail">
           <div class="sv-sc-card__media">
             {{#if p_sc1.featured_image}}
@@ -65,10 +65,10 @@
 
       {{#var p_sc2 = section.settings.sc2_product /}}
       {{#var p_sc2_title = "Matte Stoneware Serving Tray" /}}
-      {{#var p_sc2_url = "#home-seasonal-capsule" /}}
+      {{#var p_sc2_url = "/pages/routines" /}}
       {{#if p_sc2.title}}{{#set p_sc2_title = p_sc2.title /}}{{/if}}
       {{#if p_sc2.url}}{{#set p_sc2_url = p_sc2.url /}}{{/if}}
-      <article class="sv-pcard sv-sc-card" data-sv-card-variant="seasonal" data-sv-non-food="true">
+      <article class="sv-pcard sv-sc-card" data-sv-card-variant="seasonal" data-sv-non-food="true" {{#if !(p_sc2.url)}}data-sv-sc-unconfigured="true"{{/if}}>
         <a class="sv-sc-card__link" href="{{ p_sc2_url }}" data-route-key="route.product_detail">
           <div class="sv-sc-card__media">
             {{#if p_sc2.featured_image}}
@@ -91,10 +91,10 @@
 
       {{#var p_sc3 = section.settings.sc3_product /}}
       {{#var p_sc3_title = "Heavyweight Flax Table Runner" /}}
-      {{#var p_sc3_url = "#home-seasonal-capsule" /}}
+      {{#var p_sc3_url = "/pages/routines" /}}
       {{#if p_sc3.title}}{{#set p_sc3_title = p_sc3.title /}}{{/if}}
       {{#if p_sc3.url}}{{#set p_sc3_url = p_sc3.url /}}{{/if}}
-      <article class="sv-pcard sv-sc-card" data-sv-card-variant="seasonal" data-sv-non-food="true">
+      <article class="sv-pcard sv-sc-card" data-sv-card-variant="seasonal" data-sv-non-food="true" {{#if !(p_sc3.url)}}data-sv-sc-unconfigured="true"{{/if}}>
         <a class="sv-sc-card__link" href="{{ p_sc3_url }}" data-route-key="route.product_detail">
           <div class="sv-sc-card__media">
             {{#if p_sc3.featured_image}}
@@ -116,10 +116,10 @@
 
       {{#var p_sc4 = section.settings.sc4_product /}}
       {{#var p_sc4_title = "Anodized Aluminum Incense Holder" /}}
-      {{#var p_sc4_url = "#home-seasonal-capsule" /}}
+      {{#var p_sc4_url = "/pages/routines" /}}
       {{#if p_sc4.title}}{{#set p_sc4_title = p_sc4.title /}}{{/if}}
       {{#if p_sc4.url}}{{#set p_sc4_url = p_sc4.url /}}{{/if}}
-      <article class="sv-pcard sv-sc-card" data-sv-card-variant="seasonal" data-sv-non-food="true">
+      <article class="sv-pcard sv-sc-card" data-sv-card-variant="seasonal" data-sv-non-food="true" {{#if !(p_sc4.url)}}data-sv-sc-unconfigured="true"{{/if}}>
         <a class="sv-sc-card__link" href="{{ p_sc4_url }}" data-route-key="route.product_detail">
           <div class="sv-sc-card__media">
             {{#if p_sc4.featured_image}}

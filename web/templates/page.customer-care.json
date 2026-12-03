@@ -1,12 +1,25 @@
 {
   "sections": {
-    "sv-policy-care-doc": {
-      "type": "sv-policy-care-doc",
+    "sv-contact-human-desk": {
+      "type": "sv-contact-human-desk",
       "settings": {
-        "doc_preset": "customer_care",
-        "doc_key": "customer-care",
-        "heading": "Customer Care & Support Desk",
-        "effective_date": "2026-12-01"
+        "heading": "Human Support, Direct from Our Dongguan Hub.",
+        "subtitle": "No chatbots, no ticket mazes. Reach our Dongguan fulfillment specialists directly by email or WhatsApp — guaranteed human reply within 24 hours.",
+        "support_email": "support@spacevanta.com",
+        "whatsapp_url": "https://wa.me/8613800138000",
+        "operator_address_en": "Room 5318, No. 38 Daxin Road, Hadi, Nancheng Subdistrict, Dongguan, Guangdong, China"
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    },
+    "sv-contact-selfservice-faq": {
+      "type": "sv-contact-selfservice-faq",
+      "settings": {
+        "ddp_route": "/pages/shipping-ddp-guarantee",
+        "lab_route": "/pages/quality-lab-reports",
+        "legal_route": "/pages/legal-entity-disclosure",
+        "mto_route": "/pages/mto"
       },
       "disabled": false,
       "blocks": {},
@@ -14,6 +27,7 @@
     }
   },
   "order": [
-    "sv-policy-care-doc"
+    "sv-contact-human-desk",
+    "sv-contact-selfservice-faq"
   ]
 }

@@ -354,6 +354,7 @@
           global.SVCart.add({
             skuId: qsState.skuId,
             variantId: qsState.variantId,
+            title: qsState.title || '',
             qty: qsState.qty
           }).then(function (res) {
             if (res && res.deduped) return;
@@ -398,6 +399,8 @@
         // Single-variant direct idempotent add (2.5s lock)
         var skuId = cardEl.getAttribute('data-sku-id') || '';
         var variantId = cardEl.getAttribute('data-default-variant-id') || skuId;
+        var skuTitle = cardEl.getAttribute('data-sku-title') || '';
+        var skuMaker = cardEl.getAttribute('data-sku-maker') || 'SpaceVanta Verified Workshop';
         if (!global.SVCart) {
           setState('variant_fetch_degraded');
           if (noticeEl) {
@@ -407,7 +410,7 @@
           return;
         }
         setState('quick_add_dispatched');
-        global.SVCart.add({ skuId: skuId, variantId: variantId, qty: 1 }).then(function (res) {
+        global.SVCart.add({ skuId: skuId, variantId: variantId, title: skuTitle, vendor: skuMaker, qty: 1 }).then(function (res) {
           if (res && res.deduped) return;
           if (res && res.ok) {
             var ctx = resolveMarketContext();
@@ -449,6 +452,138 @@
         });
       }
     });
+
+    /* ---- Auto-Hydrate Unconfigured Shelf Cards from CatalogFeedAdapter + Live Worker Pool ---- */
+    function enrichFromShoplineHandle(cardEl, handle) {
+      if (!handle || !global.location || !/^https?:$/.test(global.location.protocol) || typeof fetch !== 'function') return;
+      var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+      var t = setTimeout(function () { if (ctl) ctl.abort(); }, TIMEOUT_MS);
+      fetch('/products/' + encodeURIComponent(handle) + '.js', {
+        method: 'GET',
+        credentials: 'same-origin',
+        headers: { 'Accept': 'application/json' },
+        signal: ctl ? ctl.signal : undefined
+      }).then(function (r) {
+        clearTimeout(t);
+        return r.ok ? r.json() : null;
+      }).then(function (prod) {
+        if (!prod || typeof prod !== 'object') return;
+        var featImg = prod.featured_image || (Array.isArray(prod.images) && prod.images[0]) || '';
+        if (featImg && typeof featImg === 'object') featImg = featImg.src || featImg.url || '';
+        if (featImg) {
+          var mediaLink = cardEl.querySelector('.sv-shelf-card__media .sv-shelf-card__link');
+          var img = mediaLink && mediaLink.querySelector('img');
+          if (img) img.src = String(featImg);
+        }
+        var firstVar = Array.isArray(prod.variants) && prod.variants[0];
+        if (firstVar && firstVar.id) {
+          cardEl.setAttribute('data-default-variant-id', String(firstVar.id));
+        }
+      }).catch(function () { clearTimeout(t); });
+    }
+
+    function applyCatalogItemToCard(cardEl, item) {
+      if (!cardEl || !item) return;
+      var pdpUrl = item.pdpUrl || ('/products/' + (item.shoplineHandle || item.id));
+      cardEl.setAttribute('data-sku-id', item.skuId || item.id);
+      cardEl.setAttribute('data-default-variant-id', item.variantId || item.id);
+      cardEl.setAttribute('data-sku-title', item.title);
+      cardEl.setAttribute('data-sku-maker', item.maker || 'SpaceVanta Verified Workshop');
+      cardEl.setAttribute('data-pdp-url', pdpUrl);
+      cardEl.removeAttribute('data-variants');
+      cardEl.setAttribute('data-sv-catalog-hydrated', 'true');
+
+      var links = cardEl.querySelectorAll('.sv-shelf-card__link');
+      for (var i = 0; i < links.length; i++) {
+        links[i].setAttribute('href', pdpUrl);
+      }
+
+      var addBtn = cardEl.querySelector('[data-sv-shelf-add]');
+      if (addBtn) {
+        addBtn.setAttribute('href', pdpUrl);
+        addBtn.setAttribute('data-action', 'quick-add');
+        addBtn.setAttribute('aria-label', 'Quick add ' + item.title);
+      }
+
+      var varHint = cardEl.querySelector('[data-sv-slot="var_hint"]');
+      if (varHint) varHint.setAttribute('hidden', '');
+
+      var titleEl = cardEl.querySelector('[data-sv-slot="sku_title"]');
+      if (titleEl) titleEl.textContent = item.title;
+
+      var specEl = cardEl.querySelector('[data-sv-slot="sku_spec"]');
+      if (specEl) {
+        var poolCode = String(item.pool || 'pool_1').replace('pool_', 'Pool ');
+        specEl.textContent = (item.maker || 'Verified Workshop') + ' · ' + poolCode + ' · ' + (item.labReportRef || 'CNAS Verified');
+      }
+
+      var mediaLink = cardEl.querySelector('.sv-shelf-card__media .sv-shelf-card__link');
+      if (mediaLink && item.cardImage) {
+        var img = document.createElement('img');
+        img.src = item.cardImage;
+        img.alt = item.title;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        mediaLink.replaceChildren(img);
+      }
+
+      if (item.shoplineHandle) {
+        enrichFromShoplineHandle(cardEl, item.shoplineHandle);
+      }
+    }
+
+    function syncCaShelfTabs(isCA) {
+      for (var i = 0; i < tabs.length; i++) {
+        var ck = tabs[i].getAttribute('data-cat-key');
+        if (ck === 'breakfast' || ck === 'snacks') {
+          tabs[i].hidden = Boolean(isCA);
+        }
+      }
+      if (isCA) {
+        selectTab('home', false);
+      }
+    }
+
+    function autoHydrateShelf() {
+      var sv = global.SpaceVanta || global.SV || {};
+      var cat = sv.catalog;
+      if (!cat || typeof cat.loadSeed !== 'function' || typeof cat.getCollectionFeed !== 'function') return;
+      var m = (sv.market && typeof sv.market.get === 'function') ? sv.market.get() : { key: 'hk', caNonFoodOnly: false };
+      syncCaShelfTabs(Boolean(m.caNonFoodOnly || m.key === 'ca'));
+
+      cat.loadSeed().then(function () {
+        for (var p = 0; p < panels.length; p++) {
+          var panelEl = panels[p];
+          var catKey = panelEl.getAttribute('data-cat-panel') || 'all';
+          var cards = Array.prototype.slice.call(panelEl.querySelectorAll('[data-sv-shelf-card]'));
+          var unconfigured = cards.filter(function (c) {
+            if (c.getAttribute('data-sv-catalog-hydrated') === 'true') return true;
+            var u = c.getAttribute('data-pdp-url') || '';
+            return !u || u.charAt(0) === '#';
+          });
+          if (!unconfigured.length) continue;
+          var feedItems = cat.getCollectionFeed({
+            collection: catKey,
+            market: m.key || 'hk',
+            count: unconfigured.length
+          });
+          for (var k = 0; k < unconfigured.length && k < feedItems.length; k++) {
+            applyCatalogItemToCard(unconfigured[k], feedItems[k]);
+          }
+        }
+      });
+
+      if (sv.models && sv.models.bundle && typeof sv.models.bundle.fetchPool === 'function') {
+        sv.models.bundle.fetchPool({ market: m.key || 'hk' }).then(function (res) {
+          if (res && res.ok && Array.isArray(res.items) && res.items.length && typeof cat.registerDynamicItems === 'function') {
+            cat.registerDynamicItems(res.items);
+          }
+        }).catch(function () {});
+      }
+    }
+
+    autoHydrateShelf();
+    global.addEventListener('sv:market', autoHydrateShelf);
 
     /* ---- 3s Pricing Timeout Degradation Hook (DQ / V-05) ---- */
     function degradePricingTimeout() {

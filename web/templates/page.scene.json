@@ -1,15 +1,36 @@
 {
   "sections": {
-    "sv-scene-routine": {
-      "type": "sv-scene-routine",
+    "sv-scene-hybrid-stage": {
+      "type": "sv-scene-hybrid-stage",
       "settings": {
-        "page_mode": "detail",
         "scene_id": "coffee-corner-30cm",
-        "fusion_variant": "half_open_cold",
         "heading": "30cm Compact Coffee Corner",
-        "subtitle": "Calibrated desk vessels and origin-sealed daily rituals built on our 6-bay architecture.",
+        "subtitle": "Calibrated pour-over vessels, thermal anchor, and origin-sealed morning fuel engineered for narrow counters.",
+        "hub_route": "/pages/routines",
         "bundles_route": "/pages/bundles",
-        "lab_route": "/pages/quality-lab-reports",
+        "lab_route": "/pages/quality-lab-reports"
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    },
+    "sv-scene-single-pieces": {
+      "type": "sv-scene-single-pieces",
+      "settings": {
+        "heading": "Shop Individual Pieces",
+        "subtitle": "Not ready for a full 6-bay box? Pick any calibrated piece individually with the same CNAS verification and DDP compliance.",
+        "prep_title": "30-Second Daily Ritual"
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    },
+    "sv-scene-corner-mto": {
+      "type": "sv-scene-corner-mto",
+      "settings": {
+        "enabled": true,
+        "corner_sku": "MTO-CON-01",
+        "depth_cm": 30,
         "mto_route": "/pages/mto"
       },
       "disabled": false,
@@ -18,6 +39,8 @@
     }
   },
   "order": [
-    "sv-scene-routine"
+    "sv-scene-hybrid-stage",
+    "sv-scene-single-pieces",
+    "sv-scene-corner-mto"
   ]
 }

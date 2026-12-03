@@ -37,10 +37,10 @@
   data-sv-state="scene_dominant_idle"
   data-sv-l5="B-L5@v01"
   data-sv-bundle-t1a-url="{{ hcs_bundle_t1a_cold }}"
-  data-sv-route-scene="{{ section.settings.route_scene_hub }}"
-  data-sv-route-bundle="{{ section.settings.route_bundle_master }}"
-  data-sv-route-mto="{{ section.settings.route_mto_mother }}"
-  data-sv-route-shipping="{{ section.settings.route_shipping_policy }}"
+  data-sv-route-scene="{{ section.settings.route_scene_hub | default("/pages/routines") }}"
+  data-sv-route-bundle="{{ section.settings.route_bundle_master | default("/pages/bundles") }}"
+  data-sv-route-mto="{{ section.settings.route_mto_mother | default("/pages/mto") }}"
+  data-sv-route-shipping="{{ section.settings.route_shipping_policy | default("/pages/shipping-ddp-guarantee") }}"
   data-sv-season-allow="{{ section.settings.allow_season_override }}"
   data-sv-scene-1-title="{{ section.settings.scene_1_title | default("Morning Desk — Quiet Precision") }}"
   data-sv-scene-1-copy="{{ section.settings.scene_1_copy | default("Structured essentials arranged for zero-clutter morning starts.") }}"
@@ -71,7 +71,7 @@
 
           <a
             class="sv-hcs-cta-solid"
-            href="{{ section.settings.route_scene_hub | default("#home-core-showcase") }}"
+            href="{{ section.settings.route_scene_hub | default("/pages/routines") }}"
             data-action="scene-hub-exit"
           >
             <span>{{ section.settings.scene_cta_label | default("Explore Scenes →") }}</span>
@@ -160,7 +160,7 @@
           </div>
           <div class="sv-hcs-bar-actions">
             <button type="button" class="sv-hcs-cta-ghost" data-action="bundle-collapse"><span>Collapse Tray</span></button>
-            <a class="sv-hcs-cta-solid" href="{{ section.settings.route_bundle_master | default("#home-core-showcase") }}" data-action="bundle-exit">
+            <a class="sv-hcs-cta-solid" href="{{ section.settings.route_bundle_master | default("/pages/bundles") }}" data-action="bundle-exit">
               <span>{{ section.settings.bundle_cta_label | default("Open Bundle Configurator →") }}</span>
             </a>
           </div>
@@ -237,7 +237,7 @@
 
         <div class="sv-hcs-mto-actions">
           <button type="button" class="sv-hcs-cta-ghost" data-action="mto-collapse"><span>Collapse MTO</span></button>
-          <a class="sv-hcs-cta-solid" href="{{ section.settings.route_mto_mother | default("#home-core-showcase") }}" data-action="mto-exit">
+          <a class="sv-hcs-cta-solid" href="{{ section.settings.route_mto_mother | default("/pages/mto") }}" data-action="mto-exit">
             <span>{{ section.settings.mto_cta_label | default("Continue in MTO Studio →") }}</span>
           </a>
         </div>
@@ -257,7 +257,7 @@
   </div>
 
   <div class="sv-hcs-mobile-bar">
-    <a class="sv-hcs-cta-solid" href="{{ section.settings.route_scene_hub | default("#home-core-showcase") }}" data-action="mobile-bar-cta">
+    <a class="sv-hcs-cta-solid" href="{{ section.settings.route_scene_hub | default("/pages/routines") }}" data-action="mobile-bar-cta">
       <span>{{ section.settings.scene_cta_label | default("Explore Scenes →") }}</span>
     </a>
   </div>

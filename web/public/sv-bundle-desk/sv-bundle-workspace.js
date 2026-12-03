@@ -30,16 +30,18 @@
   }
 
   function resolveMarket() {
+    var sv = global.SpaceVanta || {};
+    var gm = (sv.market && typeof sv.market.get === 'function') ? sv.market.get() : null;
     var path = String((global.location && global.location.pathname) || '/').toLowerCase();
-    var m = /^\/([a-z]{2})-([a-z]{2})(?=\/|$)/.exec(path);
-    var code = m ? m[2] : 'hk';
+    var m = /^\/([a-z]{2,3})-([a-z]{2})(?=\/|$)/.exec(path);
+    var code = m ? m[2] : (gm && gm.key ? String(gm.key).toLowerCase() : 'hk');
     var meta = MARKET_META[code] || MARKET_META.hk;
     return {
       code: code,
       isCA: code === 'ca',
       currency: meta.currency,
       overlabel: meta.overlabel,
-      prefix: m ? '/' + m[1] + '-' + m[2] : ''
+      prefix: m ? '/' + m[1] + '-' + m[2] : ((gm && gm.prefix) || '')
     };
   }
 
@@ -131,7 +133,8 @@
     function getAllItems() {
       var items = [];
       if (catalog && typeof catalog.query === 'function') {
-        items = catalog.query({ eligible: 'bundle', market: market.code, season: warm ? 'warm' : 'cool' }) || [];
+        var q = catalog.query({ eligible: 'bundle', market: market.code, season: warm ? 'warm' : 'cool' });
+        items = Array.isArray(q) ? q : ((q && Array.isArray(q.items)) ? q.items : []);
       }
       if (!items.length && Draft) {
         if (typeof Draft.getCatalogItems === 'function') {
@@ -154,7 +157,7 @@
       }
       if (market.isCA) {
         items = items.filter(function (it) {
-          return it && (it.pool === 'pool_4' || it.pool === 'pool_5');
+          return it && (it.pool === 'pool_4' || it.pool === 'pool_5') && it.edible !== true;
         });
       }
       return items;
@@ -193,10 +196,12 @@
                 state.bays[i] = rec.id;
               }
             }
-            if (state.sourceSceneTitle) {
-              state.focusedBay = 5;
+            if (state.bays.some(Boolean)) {
+              if (state.sourceSceneTitle) {
+                state.focusedBay = 5;
+              }
+              return;
             }
-            return;
           }
         }
       } catch (_e) {}
@@ -587,7 +592,12 @@
         var batchPayload = items.map(function (it) {
           return {
             id: it.variantId || it.id,
+            variantId: it.variantId || it.id,
             sku: it.skuId,
+            skuId: it.skuId,
+            title: it.title,
+            vendor: it.maker || 'SpaceVanta Verified Workshop',
+            pool: 'Bundle',
             quantity: 1
           };
         });
@@ -599,6 +609,9 @@
             statusEl.textContent = 'Added ' + items.length + '-Bay Bundle Box to Bag (0ms dispatch · idempotency verified).';
           }
           renderZ1AndTiers();
+          if (global.SVCart && typeof global.SVCart.openDrawer === 'function') {
+            global.SVCart.openDrawer(addBtn);
+          }
         };
 
         if (global.SVCart && typeof global.SVCart.addBatch === 'function') {
@@ -647,14 +660,48 @@
       }
     };
 
+    function rehydrateWhenPoolReady() {
+      if (!state.bays.some(Boolean)) {
+        loadInitialDraft();
+      }
+      renderAll();
+    }
+
     if (catalog && typeof catalog.subscribe === 'function') {
-      catalog.subscribe(function () {
-        renderAll();
-      });
+      catalog.subscribe(rehydrateWhenPoolReady);
     }
 
     loadInitialDraft();
     renderAll();
+
+    if (catalog && typeof catalog.loadSeed === 'function') {
+      catalog.loadSeed().then(rehydrateWhenPoolReady);
+    }
+
+    var svModels = global.SpaceVanta && global.SpaceVanta.models;
+    if (svModels && svModels.bundle && typeof svModels.bundle.fetchPool === 'function') {
+      svModels.bundle.fetchPool({ market: market.code }).then(function (res) {
+        if (res && res.ok && Array.isArray(res.items) && res.items.length && catalog && typeof catalog.registerDynamicItems === 'function') {
+          catalog.registerDynamicItems(res.items);
+          rehydrateWhenPoolReady();
+        }
+      }).catch(function () {});
+    }
+
+    global.addEventListener('sv:market', function () {
+      market = resolveMarket();
+      if (curChip) curChip.textContent = market.currency;
+      if (caBanner) caBanner.hidden = !market.isCA;
+      if (market.isCA && ['pool_1', 'pool_2', 'pool_3'].indexOf(state.activePool) >= 0) {
+        state.activePool = 'pool_4';
+      }
+      poolTabs.forEach(function (tab) {
+        var isEdible = tab.getAttribute('data-sv-edible-pool') === 'true';
+        tab.hidden = market.isCA && isEdible;
+        tab.setAttribute('aria-selected', tab.getAttribute('data-sv-pool-tab') === state.activePool ? 'true' : 'false');
+      });
+      rehydrateWhenPoolReady();
+    });
   }
 
   if (document.readyState === 'loading') {
