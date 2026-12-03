@@ -87,4 +87,5 @@ SUCC|T0024|2026-12-02 09:40|cfops,l5v02,mto,request,sfx3|待 Gemini 复核 V1/P1
 SUCC|T0025|2026-12-02 11:27|d-01,sv-dna-global-kit,sv-tagcard|Merge Track 1 to main and execute Track 2/3/4 (global-cart, global-pdp, global-collection)
 SUCC|T0026|2026-12-02 10:31|auto-mproto,bundle,catalog,glb,l5v02,sfx3|L3r2-B (L5@v02) 三端终态封板合入 main，作为 ag/mto-A-L5v02 共享驱动层变基并流基准
 SUCC|T0028|2026-12-03 14:33|bundle,hash-ledger,p1,p2,requests,v1|design/ reviews -> gov/ approvals -> ag-u/ P1 sandbox
+SUCC|T0029|2026-12-03 15:18|choco,draco,p1,p2,pbr,tumbler,vp-sandbox|Tumbler & Choco P1(Draco+2K PBR DeltaE 1.042/1.998 Khronos 8/8 0/0/0) -> P2(4100K双入口0%死黑+临界阻尼+天地盖适配) VP沙箱提审L4
 <!-- /SUCCESS -->

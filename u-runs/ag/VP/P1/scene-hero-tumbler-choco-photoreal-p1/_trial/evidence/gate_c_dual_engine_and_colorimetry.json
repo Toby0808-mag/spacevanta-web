@@ -1,0 +1,798 @@
+{
+  "pageErrors": [],
+  "threeGltfLoader": [
+    {
+      "url": "/p1_glbs/SV_MPROTO_P4_01_lod2.glb",
+      "loadParseMs": 365.4,
+      "bboxMinY": 0,
+      "bboxSize": [
+        0.114,
+        0.18,
+        0.0948
+      ],
+      "triangles": 13264,
+      "nodeCount": 31,
+      "nodes": [
+        "Scene",
+        "tumbler_root",
+        "mesh_tumbler_base_pad",
+        "misswiss_bottom_nameplate",
+        "mesh_tumbler_outer_shell",
+        "mesh_tumbler_vacuum_gap",
+        "mesh_tumbler_inner_liner",
+        "mesh_tumbler_scale_150",
+        "mesh_tumbler_scale_250",
+        "mesh_tumbler_scale_350",
+        "mesh_tumbler_scale_450",
+        "mesh_tumbler_metal_collar",
+        "tumbler_lid",
+        "flip_latch",
+        "tumbler_lanyard_pivot",
+        "lanyard_lug",
+        "lanyard_strap",
+        "lanyard_loop",
+        "HS_TUMBLER_01",
+        "HS_TUMBLER_02",
+        "HS_TUMBLER_03",
+        "HS_TUMBLER_04",
+        "HS_TUMBLER_05",
+        "HS_TUMBLER_06",
+        "HS_TUMBLER_SCALE_01",
+        "HS_TUMBLER_SCALE_02",
+        "HS_TUMBLER_SCALE_03",
+        "HS_TUMBLER_SCALE_04",
+        "SVFX_tumbler_rim_aura",
+        "SVFX_stage_pedestal",
+        "SVFX_tumbler_optical_gauge"
+      ],
+      "animations": [
+        {
+          "name": "clip_tumbler_lid_open",
+          "duration": 0.4
+        },
+        {
+          "name": "clip_lid_peek",
+          "duration": 0.4
+        },
+        {
+          "name": "clip_tumbler_relief_pan",
+          "duration": 2.4
+        },
+        {
+          "name": "clip_tumbler_lanyard_sway",
+          "duration": 0.42
+        }
+      ],
+      "file": "SV_MPROTO_P4_01_lod2.glb",
+      "bytes": 153264,
+      "sha256": "fe83d1a984cc5f49bc79a399cbc7771b7d7dece8426904fc4831acd63d81a367",
+      "loadUnder2500ms": true,
+      "bboxMinYZero": true,
+      "r3_stage_aura_present": false,
+      "missingNodes": [],
+      "missingAnims": []
+    },
+    {
+      "url": "/p1_glbs/SV_MPROTO_P5_02R_lod2.glb",
+      "loadParseMs": 173.2,
+      "bboxMinY": 0,
+      "bboxSize": [
+        0.4235,
+        0.044,
+        0.232
+      ],
+      "triangles": 24986,
+      "nodeCount": 41,
+      "nodes": [
+        "Scene",
+        "choco_root",
+        "mesh_choco_plinth",
+        "mesh_choco_box_base",
+        "mesh_choco_gold_divider",
+        "mesh_choco_truffle_cups",
+        "choco_box_lid",
+        "choco_lid_shell",
+        "choco_lid_gold_trim",
+        "mesh_choco_01",
+        "mesh_choco_02",
+        "mesh_choco_03",
+        "mesh_choco_04",
+        "mesh_choco_05",
+        "mesh_choco_06",
+        "mesh_choco_cutaway_cap",
+        "mesh_choco_07",
+        "mesh_choco_08",
+        "mesh_choco_09",
+        "mesh_choco_10",
+        "mesh_choco_11",
+        "mesh_choco_12",
+        "HS_CHOCO_01",
+        "HS_CHOCO_02",
+        "HS_CHOCO_03",
+        "HS_CHOCO_04",
+        "HS_CHOCO_05",
+        "HS_CHOCO_06",
+        "HS_CHOCO_07",
+        "HS_CHOCO_08",
+        "HS_CHOCO_09",
+        "HS_CHOCO_10",
+        "HS_CHOCO_11",
+        "HS_CHOCO_12",
+        "HS_CHOCO_13",
+        "HS_CHOCO_14",
+        "HS_CHOCO_15",
+        "HS_CHOCO_16",
+        "SVFX_choco_wood_seam",
+        "SVFX_choco_hero_spot",
+        "SVFX_stage_pedestal"
+      ],
+      "animations": [
+        {
+          "name": "clip_choco_lid_open",
+          "duration": 0.4
+        },
+        {
+          "name": "clip_box_slide",
+          "duration": 0.4
+        },
+        {
+          "name": "clip_choco_cutaway",
+          "duration": 0.4
+        },
+        {
+          "name": "clip_choco_stage_aura",
+          "duration": 0.42
+        }
+      ],
+      "file": "SV_MPROTO_P5_02R_lod2.glb",
+      "bytes": 157204,
+      "sha256": "0d275d88ac7e821bdf6efad565f225e39e18f65fec7d1b1161c5d00c26b262cc",
+      "loadUnder2500ms": true,
+      "bboxMinYZero": true,
+      "r3_stage_aura_present": false,
+      "missingNodes": [],
+      "missingAnims": []
+    },
+    {
+      "url": "/p1_glbs/prod_scene_choco_v01.glb",
+      "loadParseMs": 440.2,
+      "bboxMinY": 0,
+      "bboxSize": [
+        0.4258,
+        0.044,
+        0.2366
+      ],
+      "triangles": 54578,
+      "nodeCount": 42,
+      "nodes": [
+        "Scene",
+        "choco_root",
+        "mesh_choco_plinth",
+        "mesh_choco_box_base",
+        "mesh_choco_gold_divider",
+        "mesh_choco_truffle_cups",
+        "choco_box_lid",
+        "choco_lid_shell",
+        "choco_lid_gold_trim",
+        "mesh_choco_01",
+        "mesh_choco_02",
+        "mesh_choco_03",
+        "mesh_choco_04",
+        "mesh_choco_05",
+        "mesh_choco_06",
+        "mesh_choco_cutaway_cap",
+        "mesh_choco_07",
+        "mesh_choco_08",
+        "mesh_choco_09",
+        "mesh_choco_10",
+        "mesh_choco_11",
+        "mesh_choco_12",
+        "HS_CHOCO_01",
+        "HS_CHOCO_02",
+        "HS_CHOCO_03",
+        "HS_CHOCO_04",
+        "HS_CHOCO_05",
+        "HS_CHOCO_06",
+        "HS_CHOCO_07",
+        "HS_CHOCO_08",
+        "HS_CHOCO_09",
+        "HS_CHOCO_10",
+        "HS_CHOCO_11",
+        "HS_CHOCO_12",
+        "HS_CHOCO_13",
+        "HS_CHOCO_14",
+        "HS_CHOCO_15",
+        "HS_CHOCO_16",
+        "SVFX_choco_wood_seam",
+        "SVFX_choco_hero_spot",
+        "SVFX_stage_pedestal",
+        "mesh_choco_stage_aura_rim"
+      ],
+      "animations": [
+        {
+          "name": "clip_choco_lid_open",
+          "duration": 0.4
+        },
+        {
+          "name": "clip_box_slide",
+          "duration": 0.4
+        },
+        {
+          "name": "clip_choco_cutaway",
+          "duration": 0.4
+        },
+        {
+          "name": "clip_choco_stage_aura",
+          "duration": 0.42
+        }
+      ],
+      "file": "prod_scene_choco_v01.glb",
+      "bytes": 4731224,
+      "sha256": "536226655dce472762381e265c03ae8b6090943b6855f5bf3722b92c3025c45f",
+      "loadUnder2500ms": true,
+      "bboxMinYZero": true,
+      "r3_stage_aura_present": true,
+      "missingNodes": [],
+      "missingAnims": []
+    },
+    {
+      "url": "/p1_glbs/prod_scene_choco_v01_lod1.glb",
+      "loadParseMs": 150.1,
+      "bboxMinY": 0,
+      "bboxSize": [
+        0.4258,
+        0.044,
+        0.2366
+      ],
+      "triangles": 36038,
+      "nodeCount": 42,
+      "nodes": [
+        "Scene",
+        "choco_root",
+        "mesh_choco_plinth",
+        "mesh_choco_box_base",
+        "mesh_choco_gold_divider",
+        "mesh_choco_truffle_cups",
+        "choco_box_lid",
+        "choco_lid_shell",
+        "choco_lid_gold_trim",
+        "mesh_choco_01",
+        "mesh_choco_02",
+        "mesh_choco_03",
+        "mesh_choco_04",
+        "mesh_choco_05",
+        "mesh_choco_06",
+        "mesh_choco_cutaway_cap",
+        "mesh_choco_07",
+        "mesh_choco_08",
+        "mesh_choco_09",
+        "mesh_choco_10",
+        "mesh_choco_11",
+        "mesh_choco_12",
+        "HS_CHOCO_01",
+        "HS_CHOCO_02",
+        "HS_CHOCO_03",
+        "HS_CHOCO_04",
+        "HS_CHOCO_05",
+        "HS_CHOCO_06",
+        "HS_CHOCO_07",
+        "HS_CHOCO_08",
+        "HS_CHOCO_09",
+        "HS_CHOCO_10",
+        "HS_CHOCO_11",
+        "HS_CHOCO_12",
+        "HS_CHOCO_13",
+        "HS_CHOCO_14",
+        "HS_CHOCO_15",
+        "HS_CHOCO_16",
+        "SVFX_choco_wood_seam",
+        "SVFX_choco_hero_spot",
+        "SVFX_stage_pedestal",
+        "mesh_choco_stage_aura_rim"
+      ],
+      "animations": [
+        {
+          "name": "clip_choco_lid_open",
+          "duration": 0.4
+        },
+        {
+          "name": "clip_box_slide",
+          "duration": 0.4
+        },
+        {
+          "name": "clip_choco_cutaway",
+          "duration": 0.4
+        },
+        {
+          "name": "clip_choco_stage_aura",
+          "duration": 0.42
+        }
+      ],
+      "file": "prod_scene_choco_v01_lod1.glb",
+      "bytes": 612792,
+      "sha256": "5c2f6b7f4116592230ea97bcde7f4df40431aaf425129878884cbe86dca6b4d0",
+      "loadUnder2500ms": true,
+      "bboxMinYZero": true,
+      "r3_stage_aura_present": true,
+      "missingNodes": [],
+      "missingAnims": []
+    },
+    {
+      "url": "/p1_glbs/prod_scene_choco_v01_lod2.glb",
+      "loadParseMs": 61,
+      "bboxMinY": 0,
+      "bboxSize": [
+        0.4235,
+        0.044,
+        0.232
+      ],
+      "triangles": 24986,
+      "nodeCount": 41,
+      "nodes": [
+        "Scene",
+        "choco_root",
+        "mesh_choco_plinth",
+        "mesh_choco_box_base",
+        "mesh_choco_gold_divider",
+        "mesh_choco_truffle_cups",
+        "choco_box_lid",
+        "choco_lid_shell",
+        "choco_lid_gold_trim",
+        "mesh_choco_01",
+        "mesh_choco_02",
+        "mesh_choco_03",
+        "mesh_choco_04",
+        "mesh_choco_05",
+        "mesh_choco_06",
+        "mesh_choco_cutaway_cap",
+        "mesh_choco_07",
+        "mesh_choco_08",
+        "mesh_choco_09",
+        "mesh_choco_10",
+        "mesh_choco_11",
+        "mesh_choco_12",
+        "HS_CHOCO_01",
+        "HS_CHOCO_02",
+        "HS_CHOCO_03",
+        "HS_CHOCO_04",
+        "HS_CHOCO_05",
+        "HS_CHOCO_06",
+        "HS_CHOCO_07",
+        "HS_CHOCO_08",
+        "HS_CHOCO_09",
+        "HS_CHOCO_10",
+        "HS_CHOCO_11",
+        "HS_CHOCO_12",
+        "HS_CHOCO_13",
+        "HS_CHOCO_14",
+        "HS_CHOCO_15",
+        "HS_CHOCO_16",
+        "SVFX_choco_wood_seam",
+        "SVFX_choco_hero_spot",
+        "SVFX_stage_pedestal"
+      ],
+      "animations": [
+        {
+          "name": "clip_choco_lid_open",
+          "duration": 0.4
+        },
+        {
+          "name": "clip_box_slide",
+          "duration": 0.4
+        },
+        {
+          "name": "clip_choco_cutaway",
+          "duration": 0.4
+        },
+        {
+          "name": "clip_choco_stage_aura",
+          "duration": 0.42
+        }
+      ],
+      "file": "prod_scene_choco_v01_lod2.glb",
+      "bytes": 157204,
+      "sha256": "0d275d88ac7e821bdf6efad565f225e39e18f65fec7d1b1161c5d00c26b262cc",
+      "loadUnder2500ms": true,
+      "bboxMinYZero": true,
+      "r3_stage_aura_present": false,
+      "missingNodes": [],
+      "missingAnims": []
+    },
+    {
+      "url": "/p1_glbs/prod_scene_tumbler_v01.glb",
+      "loadParseMs": 603.4,
+      "bboxMinY": 0,
+      "bboxSize": [
+        0.114,
+        0.18,
+        0.0948
+      ],
+      "triangles": 58404,
+      "nodeCount": 31,
+      "nodes": [
+        "Scene",
+        "tumbler_root",
+        "mesh_tumbler_base_pad",
+        "misswiss_bottom_nameplate",
+        "mesh_tumbler_outer_shell",
+        "mesh_tumbler_vacuum_gap",
+        "mesh_tumbler_inner_liner",
+        "mesh_tumbler_scale_150",
+        "mesh_tumbler_scale_250",
+        "mesh_tumbler_scale_350",
+        "mesh_tumbler_scale_450",
+        "mesh_tumbler_metal_collar",
+        "tumbler_lid",
+        "flip_latch",
+        "tumbler_lanyard_pivot",
+        "lanyard_lug",
+        "lanyard_strap",
+        "lanyard_loop",
+        "HS_TUMBLER_01",
+        "HS_TUMBLER_02",
+        "HS_TUMBLER_03",
+        "HS_TUMBLER_04",
+        "HS_TUMBLER_05",
+        "HS_TUMBLER_06",
+        "HS_TUMBLER_SCALE_01",
+        "HS_TUMBLER_SCALE_02",
+        "HS_TUMBLER_SCALE_03",
+        "HS_TUMBLER_SCALE_04",
+        "SVFX_tumbler_rim_aura",
+        "SVFX_stage_pedestal",
+        "SVFX_tumbler_optical_gauge"
+      ],
+      "animations": [
+        {
+          "name": "clip_tumbler_lid_open",
+          "duration": 0.4
+        },
+        {
+          "name": "clip_lid_peek",
+          "duration": 0.4
+        },
+        {
+          "name": "clip_tumbler_relief_pan",
+          "duration": 2.4
+        },
+        {
+          "name": "clip_tumbler_lanyard_sway",
+          "duration": 0.42
+        }
+      ],
+      "file": "prod_scene_tumbler_v01.glb",
+      "bytes": 6394768,
+      "sha256": "9c943819d0793ef77d6f3b09cc377502a6ff6f5c38d05941242fbc1e04661775",
+      "loadUnder2500ms": true,
+      "bboxMinYZero": true,
+      "r3_stage_aura_present": false,
+      "missingNodes": [],
+      "missingAnims": []
+    },
+    {
+      "url": "/p1_glbs/prod_scene_tumbler_v01_lod1.glb",
+      "loadParseMs": 97.1,
+      "bboxMinY": 0,
+      "bboxSize": [
+        0.114,
+        0.18,
+        0.0948
+      ],
+      "triangles": 26200,
+      "nodeCount": 31,
+      "nodes": [
+        "Scene",
+        "tumbler_root",
+        "mesh_tumbler_base_pad",
+        "misswiss_bottom_nameplate",
+        "mesh_tumbler_outer_shell",
+        "mesh_tumbler_vacuum_gap",
+        "mesh_tumbler_inner_liner",
+        "mesh_tumbler_scale_150",
+        "mesh_tumbler_scale_250",
+        "mesh_tumbler_scale_350",
+        "mesh_tumbler_scale_450",
+        "mesh_tumbler_metal_collar",
+        "tumbler_lid",
+        "flip_latch",
+        "tumbler_lanyard_pivot",
+        "lanyard_lug",
+        "lanyard_strap",
+        "lanyard_loop",
+        "HS_TUMBLER_01",
+        "HS_TUMBLER_02",
+        "HS_TUMBLER_03",
+        "HS_TUMBLER_04",
+        "HS_TUMBLER_05",
+        "HS_TUMBLER_06",
+        "HS_TUMBLER_SCALE_01",
+        "HS_TUMBLER_SCALE_02",
+        "HS_TUMBLER_SCALE_03",
+        "HS_TUMBLER_SCALE_04",
+        "SVFX_tumbler_rim_aura",
+        "SVFX_stage_pedestal",
+        "SVFX_tumbler_optical_gauge"
+      ],
+      "animations": [
+        {
+          "name": "clip_tumbler_lid_open",
+          "duration": 0.4
+        },
+        {
+          "name": "clip_lid_peek",
+          "duration": 0.4
+        },
+        {
+          "name": "clip_tumbler_relief_pan",
+          "duration": 2.4
+        },
+        {
+          "name": "clip_tumbler_lanyard_sway",
+          "duration": 0.42
+        }
+      ],
+      "file": "prod_scene_tumbler_v01_lod1.glb",
+      "bytes": 733268,
+      "sha256": "d4d7d6a83919cfc9d4ad70f4e167fe2a5040fe898fb5d905268ad470723be8f4",
+      "loadUnder2500ms": true,
+      "bboxMinYZero": true,
+      "r3_stage_aura_present": false,
+      "missingNodes": [],
+      "missingAnims": []
+    },
+    {
+      "url": "/p1_glbs/prod_scene_tumbler_v01_lod2.glb",
+      "loadParseMs": 42.4,
+      "bboxMinY": 0,
+      "bboxSize": [
+        0.114,
+        0.18,
+        0.0948
+      ],
+      "triangles": 13264,
+      "nodeCount": 31,
+      "nodes": [
+        "Scene",
+        "tumbler_root",
+        "mesh_tumbler_base_pad",
+        "misswiss_bottom_nameplate",
+        "mesh_tumbler_outer_shell",
+        "mesh_tumbler_vacuum_gap",
+        "mesh_tumbler_inner_liner",
+        "mesh_tumbler_scale_150",
+        "mesh_tumbler_scale_250",
+        "mesh_tumbler_scale_350",
+        "mesh_tumbler_scale_450",
+        "mesh_tumbler_metal_collar",
+        "tumbler_lid",
+        "flip_latch",
+        "tumbler_lanyard_pivot",
+        "lanyard_lug",
+        "lanyard_strap",
+        "lanyard_loop",
+        "HS_TUMBLER_01",
+        "HS_TUMBLER_02",
+        "HS_TUMBLER_03",
+        "HS_TUMBLER_04",
+        "HS_TUMBLER_05",
+        "HS_TUMBLER_06",
+        "HS_TUMBLER_SCALE_01",
+        "HS_TUMBLER_SCALE_02",
+        "HS_TUMBLER_SCALE_03",
+        "HS_TUMBLER_SCALE_04",
+        "SVFX_tumbler_rim_aura",
+        "SVFX_stage_pedestal",
+        "SVFX_tumbler_optical_gauge"
+      ],
+      "animations": [
+        {
+          "name": "clip_tumbler_lid_open",
+          "duration": 0.4
+        },
+        {
+          "name": "clip_lid_peek",
+          "duration": 0.4
+        },
+        {
+          "name": "clip_tumbler_relief_pan",
+          "duration": 2.4
+        },
+        {
+          "name": "clip_tumbler_lanyard_sway",
+          "duration": 0.42
+        }
+      ],
+      "file": "prod_scene_tumbler_v01_lod2.glb",
+      "bytes": 153264,
+      "sha256": "fe83d1a984cc5f49bc79a399cbc7771b7d7dece8426904fc4831acd63d81a367",
+      "loadUnder2500ms": true,
+      "bboxMinYZero": true,
+      "r3_stage_aura_present": false,
+      "missingNodes": [],
+      "missingAnims": []
+    }
+  ],
+  "r3fUseGltf": [
+    {
+      "ok": true,
+      "url": "/p1_glbs/prod_scene_tumbler_v01.glb",
+      "nodeCount": 31,
+      "animCount": 4,
+      "elapsedMs": 689.9,
+      "file": "prod_scene_tumbler_v01.glb",
+      "under2500ms": true
+    },
+    {
+      "ok": true,
+      "url": "/p1_glbs/prod_scene_tumbler_v01_lod1.glb",
+      "nodeCount": 31,
+      "animCount": 4,
+      "elapsedMs": 224.7,
+      "file": "prod_scene_tumbler_v01_lod1.glb",
+      "under2500ms": true
+    },
+    {
+      "ok": true,
+      "url": "/p1_glbs/prod_scene_tumbler_v01_lod2.glb",
+      "nodeCount": 31,
+      "animCount": 4,
+      "elapsedMs": 1210.4,
+      "file": "prod_scene_tumbler_v01_lod2.glb",
+      "under2500ms": true
+    },
+    {
+      "ok": true,
+      "url": "/p1_glbs/prod_scene_choco_v01.glb",
+      "nodeCount": 42,
+      "animCount": 4,
+      "elapsedMs": 699,
+      "file": "prod_scene_choco_v01.glb",
+      "under2500ms": true
+    },
+    {
+      "ok": true,
+      "url": "/p1_glbs/prod_scene_choco_v01_lod1.glb",
+      "nodeCount": 42,
+      "animCount": 4,
+      "elapsedMs": 1546.4,
+      "file": "prod_scene_choco_v01_lod1.glb",
+      "under2500ms": true
+    },
+    {
+      "ok": true,
+      "url": "/p1_glbs/prod_scene_choco_v01_lod2.glb",
+      "nodeCount": 41,
+      "animCount": 4,
+      "elapsedMs": 114.7,
+      "file": "prod_scene_choco_v01_lod2.glb",
+      "under2500ms": true
+    }
+  ],
+  "tumblerColorimetry": {
+    "subjectMeanRgb3D": [
+      131.6,
+      137.6,
+      141.5
+    ],
+    "subjectMeanRgb2D": [
+      129.9,
+      138.1,
+      143.3
+    ],
+    "subjectDeltaE2000": 1.042,
+    "pureBlackPixels": 0,
+    "pureBlackPct": 0.0,
+    "regions": {
+      "upper_cream_body": {
+        "rgb3d": [
+          199.7,
+          192.5,
+          177.9
+        ],
+        "rgb2d": [
+          199.8,
+          192.6,
+          179.8
+        ],
+        "deltaE2000": 0.813
+      },
+      "floral_mid_band": {
+        "rgb3d": [
+          108.0,
+          136.8,
+          156.8
+        ],
+        "rgb2d": [
+          61.6,
+          114.5,
+          137.2
+        ],
+        "deltaE2000": 11.087
+      },
+      "lid_top": {
+        "rgb3d": [
+          50.2,
+          49.4,
+          51.6
+        ],
+        "rgb2d": [
+          225.9,
+          223.9,
+          220.6
+        ],
+        "deltaE2000": 65.032
+      },
+      "lanyard_slate": {
+        "rgb3d": [
+          253.0,
+          251.0,
+          248.0
+        ],
+        "rgb2d": [
+          242.0,
+          241.3,
+          240.3
+        ],
+        "deltaE2000": 2.274
+      }
+    }
+  },
+  "chocoColorimetry": {
+    "subjectMeanRgb3D": [
+      181.4,
+      168.5,
+      150.3
+    ],
+    "subjectMeanRgb2D": [
+      177.4,
+      162.4,
+      142.0
+    ],
+    "subjectDeltaE2000": 1.998,
+    "pureBlackPixels": 0,
+    "pureBlackPct": 0.0,
+    "regions": {
+      "ivory_lid_top": {
+        "rgb3d": [
+          227.0,
+          222.0,
+          212.9
+        ],
+        "rgb2d": [
+          234.0,
+          231.0,
+          227.0
+        ],
+        "deltaE2000": 3.1
+      },
+      "ivory_box_front": {
+        "rgb3d": [
+          222.6,
+          216.9,
+          206.2
+        ],
+        "rgb2d": [
+          197.6,
+          188.8,
+          182.7
+        ],
+        "deltaE2000": 7.335
+      },
+      "bonbon_field": {
+        "rgb3d": [
+          210.7,
+          172.0,
+          135.7
+        ],
+        "rgb2d": [
+          205.6,
+          181.1,
+          124.5
+        ],
+        "deltaE2000": 8.656
+      }
+    },
+    "foodZoneBlueBleedPixels": 0,
+    "foodZoneBlueBleedPct": 0.0
+  }
+}
