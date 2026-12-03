@@ -1,0 +1,4 @@
+REQUEST: workers-catalog-and-bundle-v02
+CFOPS_REQUEST: catalog-bundle-bindings-v02
+DEFERRED_IDS: catalog, catalog-feed
+NOTE: 对应申请单已由 ag/workers-catalog-bundle-v02-requests (PR #69) 提交，待用户在 gov/ 分支落签 requests/BACKEND/workers-catalog-and-bundle-v02.approval.md、requests/CFOPS/catalog-bundle-bindings-v02.approval.md 及 deferred/catalog{,-feed}/DEFERRED_APPROVAL.md 合入 main 后即可放行合入。
