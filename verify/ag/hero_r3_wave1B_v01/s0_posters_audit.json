@@ -1,0 +1,29 @@
+{
+  "total": 2,
+  "passed": 2,
+  "lightingK": "4000-4200K",
+  "results": [
+    {
+      "assetId": "prod_scene_tumbler_v01",
+      "file": "prod_scene_tumbler_v01_s0.webp",
+      "bytes": 7966,
+      "resolution": "640x640",
+      "borderAlphaMax": 0,
+      "edgeNearWhitePct": 0.0,
+      "pureBlackPct": 0.0,
+      "deltaE2000": 0.1439,
+      "pass": true
+    },
+    {
+      "assetId": "prod_scene_choco_v01",
+      "file": "prod_scene_choco_v01_s0.webp",
+      "bytes": 10948,
+      "resolution": "640x640",
+      "borderAlphaMax": 0,
+      "edgeNearWhitePct": 0.0,
+      "pureBlackPct": 0.0,
+      "deltaE2000": 0.0662,
+      "pass": true
+    }
+  ]
+}

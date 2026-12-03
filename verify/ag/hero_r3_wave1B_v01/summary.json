@@ -1,0 +1,14 @@
+{
+  "wave": "Space 1 Wave 1B (hero-r3-wave1B + sfx3-hero-r3)",
+  "l5_version": "L5@v01",
+  "allPass": true,
+  "gates": {
+    "Gate_A_Manifest_Budget_SFX3": true,
+    "Gate_B_Khronos_Watertight_Anchors": true,
+    "Gate_C_DualEngine_Mechanics_12Piece": true,
+    "Gate_5_S0_Posters_4000K": true,
+    "Gates_4_6_7_Optics_Markets_Z3_Z1": true,
+    "Gate_8_SFX3_5Faults_Slot3Relay": true,
+    "Gates_9_10_CWV_Purity": true
+  }
+}

@@ -1,0 +1,291 @@
+{
+  "gate": "Gate C (Dual-Engine Three.js GLTFLoader + R3F useGLTF + Mechanics & 12-Piece Elevation)",
+  "threeJs": {
+    "threeLoad": [
+      {
+        "url": "/assets/3d/products/sku_oil_coffee_tumbler/prod_scene_tumbler_v01.glb",
+        "ok": true,
+        "ms": 39.6,
+        "meshes": 8,
+        "triangles": 3372,
+        "animations": [
+          "clip_lid_peek"
+        ],
+        "worldBboxMinY": 0,
+        "worldBboxMaxY": 0.1704
+      },
+      {
+        "url": "/assets/3d/products/sku_oil_coffee_tumbler/prod_scene_tumbler_v01_lod1.glb",
+        "ok": true,
+        "ms": 21,
+        "meshes": 8,
+        "triangles": 1996,
+        "animations": [
+          "clip_lid_peek"
+        ],
+        "worldBboxMinY": 0,
+        "worldBboxMaxY": 0.1704
+      },
+      {
+        "url": "/assets/3d/products/sku_oil_coffee_tumbler/prod_scene_tumbler_v01_lod2.glb",
+        "ok": true,
+        "ms": 12.2,
+        "meshes": 8,
+        "triangles": 1132,
+        "animations": [
+          "clip_lid_peek"
+        ],
+        "worldBboxMinY": 0,
+        "worldBboxMaxY": 0.1704
+      },
+      {
+        "url": "/assets/3d/products/sku_choco_gift_box/prod_scene_choco_v01.glb",
+        "ok": true,
+        "ms": 11.3,
+        "meshes": 19,
+        "triangles": 1560,
+        "animations": [
+          "clip_box_slide"
+        ],
+        "worldBboxMinY": 0,
+        "worldBboxMaxY": 0.0348
+      },
+      {
+        "url": "/assets/3d/products/sku_choco_gift_box/prod_scene_choco_v01_lod1.glb",
+        "ok": true,
+        "ms": 9.1,
+        "meshes": 19,
+        "triangles": 1344,
+        "animations": [
+          "clip_box_slide"
+        ],
+        "worldBboxMinY": 0,
+        "worldBboxMaxY": 0.0348
+      },
+      {
+        "url": "/assets/3d/products/sku_choco_gift_box/prod_scene_choco_v01_lod2.glb",
+        "ok": true,
+        "ms": 11.2,
+        "meshes": 19,
+        "triangles": 1128,
+        "animations": [
+          "clip_box_slide"
+        ],
+        "worldBboxMinY": 0,
+        "worldBboxMaxY": 0.0348
+      }
+    ],
+    "tumblerClipLidPeek": {
+      "rot0Deg": 0,
+      "rotPeakDeg": 18,
+      "rotEndDeg": 0.04,
+      "lidClearsBody": true,
+      "pass": true
+    },
+    "chocoClipBoxSlide": {
+      "startX": 0,
+      "endX": 0.172,
+      "pass": true
+    },
+    "singlePieceElevations12": [
+      {
+        "mesh": "mesh_choco_01",
+        "ok": true,
+        "lidOpened": true,
+        "dimFactor": 0.45,
+        "clearanceAboveBoxMm": 40.2,
+        "intersectsOtherPieces": false,
+        "intersectsLid": false,
+        "zeroClipping360": true,
+        "focusedColorSum": 0.3844,
+        "otherDimmedColorSum": 0.0935,
+        "blueBleedPct": 0
+      },
+      {
+        "mesh": "mesh_choco_02",
+        "ok": true,
+        "lidOpened": true,
+        "dimFactor": 0.45,
+        "clearanceAboveBoxMm": 40.2,
+        "intersectsOtherPieces": false,
+        "intersectsLid": false,
+        "zeroClipping360": true,
+        "focusedColorSum": 0.17,
+        "otherDimmedColorSum": 0.2114,
+        "blueBleedPct": 0
+      },
+      {
+        "mesh": "mesh_choco_03",
+        "ok": true,
+        "lidOpened": true,
+        "dimFactor": 0.45,
+        "clearanceAboveBoxMm": 40.2,
+        "intersectsOtherPieces": false,
+        "intersectsLid": false,
+        "zeroClipping360": true,
+        "focusedColorSum": 0.2786,
+        "otherDimmedColorSum": 0.2114,
+        "blueBleedPct": 0
+      },
+      {
+        "mesh": "mesh_choco_04",
+        "ok": true,
+        "lidOpened": true,
+        "dimFactor": 0.45,
+        "clearanceAboveBoxMm": 40.2,
+        "intersectsOtherPieces": false,
+        "intersectsLid": false,
+        "zeroClipping360": true,
+        "focusedColorSum": 0.0974,
+        "otherDimmedColorSum": 0.2114,
+        "blueBleedPct": 0
+      },
+      {
+        "mesh": "mesh_choco_05",
+        "ok": true,
+        "lidOpened": true,
+        "dimFactor": 0.45,
+        "clearanceAboveBoxMm": 40.2,
+        "intersectsOtherPieces": false,
+        "intersectsLid": false,
+        "zeroClipping360": true,
+        "focusedColorSum": 0.2786,
+        "otherDimmedColorSum": 0.2114,
+        "blueBleedPct": 0
+      },
+      {
+        "mesh": "mesh_choco_06",
+        "ok": true,
+        "lidOpened": true,
+        "dimFactor": 0.45,
+        "clearanceAboveBoxMm": 40.2,
+        "intersectsOtherPieces": false,
+        "intersectsLid": false,
+        "zeroClipping360": true,
+        "focusedColorSum": 0.17,
+        "otherDimmedColorSum": 0.2114,
+        "blueBleedPct": 0
+      },
+      {
+        "mesh": "mesh_choco_07",
+        "ok": true,
+        "lidOpened": true,
+        "dimFactor": 0.45,
+        "clearanceAboveBoxMm": 40.2,
+        "intersectsOtherPieces": false,
+        "intersectsLid": false,
+        "zeroClipping360": true,
+        "focusedColorSum": 0.0974,
+        "otherDimmedColorSum": 0.2114,
+        "blueBleedPct": 0
+      },
+      {
+        "mesh": "mesh_choco_08",
+        "ok": true,
+        "lidOpened": true,
+        "dimFactor": 0.45,
+        "clearanceAboveBoxMm": 40.2,
+        "intersectsOtherPieces": false,
+        "intersectsLid": false,
+        "zeroClipping360": true,
+        "focusedColorSum": 0.17,
+        "otherDimmedColorSum": 0.2114,
+        "blueBleedPct": 0
+      },
+      {
+        "mesh": "mesh_choco_09",
+        "ok": true,
+        "lidOpened": true,
+        "dimFactor": 0.45,
+        "clearanceAboveBoxMm": 40.2,
+        "intersectsOtherPieces": false,
+        "intersectsLid": false,
+        "zeroClipping360": true,
+        "focusedColorSum": 0.2786,
+        "otherDimmedColorSum": 0.2114,
+        "blueBleedPct": 0
+      },
+      {
+        "mesh": "mesh_choco_10",
+        "ok": true,
+        "lidOpened": true,
+        "dimFactor": 0.45,
+        "clearanceAboveBoxMm": 40.2,
+        "intersectsOtherPieces": false,
+        "intersectsLid": false,
+        "zeroClipping360": true,
+        "focusedColorSum": 0.0974,
+        "otherDimmedColorSum": 0.2114,
+        "blueBleedPct": 0
+      },
+      {
+        "mesh": "mesh_choco_11",
+        "ok": true,
+        "lidOpened": true,
+        "dimFactor": 0.45,
+        "clearanceAboveBoxMm": 40.2,
+        "intersectsOtherPieces": false,
+        "intersectsLid": false,
+        "zeroClipping360": true,
+        "focusedColorSum": 0.17,
+        "otherDimmedColorSum": 0.2114,
+        "blueBleedPct": 0
+      },
+      {
+        "mesh": "mesh_choco_12",
+        "ok": true,
+        "lidOpened": true,
+        "dimFactor": 0.45,
+        "clearanceAboveBoxMm": 40.2,
+        "intersectsOtherPieces": false,
+        "intersectsLid": false,
+        "zeroClipping360": true,
+        "focusedColorSum": 0.0974,
+        "otherDimmedColorSum": 0.2114,
+        "blueBleedPct": 0
+      }
+    ],
+    "resetOk": true,
+    "all12ZeroClipping": true
+  },
+  "r3fDreiUseGLTF": [
+    {
+      "url": "/assets/3d/products/sku_oil_coffee_tumbler/prod_scene_tumbler_v01.glb",
+      "ok": true,
+      "meshes": 8,
+      "ms": 190.4
+    },
+    {
+      "url": "/assets/3d/products/sku_oil_coffee_tumbler/prod_scene_tumbler_v01_lod1.glb",
+      "ok": true,
+      "meshes": 8,
+      "ms": 41.6
+    },
+    {
+      "url": "/assets/3d/products/sku_oil_coffee_tumbler/prod_scene_tumbler_v01_lod2.glb",
+      "ok": true,
+      "meshes": 8,
+      "ms": 26.6
+    },
+    {
+      "url": "/assets/3d/products/sku_choco_gift_box/prod_scene_choco_v01.glb",
+      "ok": true,
+      "meshes": 19,
+      "ms": 22
+    },
+    {
+      "url": "/assets/3d/products/sku_choco_gift_box/prod_scene_choco_v01_lod1.glb",
+      "ok": true,
+      "meshes": 19,
+      "ms": 23
+    },
+    {
+      "url": "/assets/3d/products/sku_choco_gift_box/prod_scene_choco_v01_lod2.glb",
+      "ok": true,
+      "meshes": 19,
+      "ms": 11.7
+    }
+  ],
+  "pageErrors": [],
+  "pass": true
+}

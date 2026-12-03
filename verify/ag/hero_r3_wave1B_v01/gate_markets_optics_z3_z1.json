@@ -1,0 +1,312 @@
+{
+  "gate": "Gates 4, 6, 7 (Optics/Zone Matrix + 4-Market US/GB/HK/CA + May-Sep Warm Gate + Z3 3-Beat + Z1 Isolation)",
+  "markets": {
+    "us": {
+      "pathname": "/en-us/",
+      "tumblerGate": {
+        "market": "us",
+        "mode": "ACTIVE_CRAFT",
+        "sku": "P4-01",
+        "showCta": true,
+        "hideAllFoodButtons": false,
+        "isWarmSeason": false,
+        "warmSeasonNotice": "",
+        "warmRecommendedSku": null,
+        "craftArchiveGuide": ""
+      },
+      "chocoGateWarm": {
+        "market": "us",
+        "mode": "DAIRY_FREE_EXPORT",
+        "sku": "P5-02R",
+        "showCta": true,
+        "hideAllFoodButtons": false,
+        "isWarmSeason": true,
+        "warmSeasonNotice": "May-Sep Warm Season Advisory: To protect cocoa temper in transit, we gently recommend P3-06 Slow-Roasted Spiced Cashews.",
+        "warmRecommendedSku": "P3-06",
+        "craftArchiveGuide": ""
+      },
+      "chocoGateCool": {
+        "market": "us",
+        "mode": "DAIRY_FREE_EXPORT",
+        "sku": "P5-02R",
+        "showCta": true,
+        "hideAllFoodButtons": false,
+        "isWarmSeason": false,
+        "warmSeasonNotice": "",
+        "warmRecommendedSku": null,
+        "craftArchiveGuide": ""
+      },
+      "renderedFoodCtaCount": 1,
+      "routineBridge": {
+        "ok": true,
+        "storageKey": "sv_routine_draft_v1",
+        "skuId": "p4-01",
+        "bayIndex": 0,
+        "syncDelayMs": 0
+      },
+      "routineBridgeElapsedMs": 1,
+      "routineStorageContainsP401": true,
+      "pageErrors": []
+    },
+    "gb": {
+      "pathname": "/en-gb/",
+      "tumblerGate": {
+        "market": "gb",
+        "mode": "ACTIVE_CRAFT",
+        "sku": "P4-01",
+        "showCta": true,
+        "hideAllFoodButtons": false,
+        "isWarmSeason": false,
+        "warmSeasonNotice": "",
+        "warmRecommendedSku": null,
+        "craftArchiveGuide": ""
+      },
+      "chocoGateWarm": {
+        "market": "gb",
+        "mode": "DAIRY_FREE_EXPORT",
+        "sku": "P5-02R",
+        "showCta": true,
+        "hideAllFoodButtons": false,
+        "isWarmSeason": true,
+        "warmSeasonNotice": "May-Sep Warm Season Advisory: To protect cocoa temper in transit, we gently recommend P3-06 Slow-Roasted Spiced Cashews.",
+        "warmRecommendedSku": "P3-06",
+        "craftArchiveGuide": ""
+      },
+      "chocoGateCool": {
+        "market": "gb",
+        "mode": "DAIRY_FREE_EXPORT",
+        "sku": "P5-02R",
+        "showCta": true,
+        "hideAllFoodButtons": false,
+        "isWarmSeason": false,
+        "warmSeasonNotice": "",
+        "warmRecommendedSku": null,
+        "craftArchiveGuide": ""
+      },
+      "renderedFoodCtaCount": 1,
+      "routineBridge": {
+        "ok": true,
+        "storageKey": "sv_routine_draft_v1",
+        "skuId": "p4-01",
+        "bayIndex": 0,
+        "syncDelayMs": 0
+      },
+      "routineBridgeElapsedMs": 0.8,
+      "routineStorageContainsP401": true,
+      "pageErrors": []
+    },
+    "hk": {
+      "pathname": "/en-hk/",
+      "tumblerGate": {
+        "market": "hk",
+        "mode": "ACTIVE_CRAFT",
+        "sku": "P4-01",
+        "showCta": true,
+        "hideAllFoodButtons": false,
+        "isWarmSeason": false,
+        "warmSeasonNotice": "",
+        "warmRecommendedSku": null,
+        "craftArchiveGuide": ""
+      },
+      "chocoGateWarm": {
+        "market": "hk",
+        "mode": "HK_LOCAL_ARTISAN",
+        "sku": "P5-02",
+        "showCta": true,
+        "hideAllFoodButtons": false,
+        "isWarmSeason": false,
+        "warmSeasonNotice": "",
+        "warmRecommendedSku": null,
+        "craftArchiveGuide": ""
+      },
+      "chocoGateCool": {
+        "market": "hk",
+        "mode": "HK_LOCAL_ARTISAN",
+        "sku": "P5-02",
+        "showCta": true,
+        "hideAllFoodButtons": false,
+        "isWarmSeason": false,
+        "warmSeasonNotice": "",
+        "warmRecommendedSku": null,
+        "craftArchiveGuide": ""
+      },
+      "renderedFoodCtaCount": 1,
+      "routineBridge": {
+        "ok": true,
+        "storageKey": "sv_routine_draft_v1",
+        "skuId": "p4-01",
+        "bayIndex": 0,
+        "syncDelayMs": 0
+      },
+      "routineBridgeElapsedMs": 1,
+      "routineStorageContainsP401": true,
+      "pageErrors": []
+    },
+    "ca": {
+      "pathname": "/en-ca/",
+      "tumblerGate": {
+        "market": "ca",
+        "mode": "ACTIVE_CRAFT",
+        "sku": "P4-01",
+        "showCta": true,
+        "hideAllFoodButtons": false,
+        "isWarmSeason": false,
+        "warmSeasonNotice": "",
+        "warmRecommendedSku": null,
+        "craftArchiveGuide": ""
+      },
+      "chocoGateWarm": {
+        "market": "ca",
+        "mode": "READ_ONLY_CRAFT_ARCHIVE",
+        "sku": "P5-02R",
+        "showCta": false,
+        "hideAllFoodButtons": true,
+        "isWarmSeason": false,
+        "warmSeasonNotice": "",
+        "warmRecommendedSku": null,
+        "craftArchiveGuide": "Canada Phase-1 Read-Only Craft Archive: Inspect mortise wood & packaging craft freely; browse our 16 compliant non-food vessels for shipping to Canada."
+      },
+      "chocoGateCool": {
+        "market": "ca",
+        "mode": "READ_ONLY_CRAFT_ARCHIVE",
+        "sku": "P5-02R",
+        "showCta": false,
+        "hideAllFoodButtons": true,
+        "isWarmSeason": false,
+        "warmSeasonNotice": "",
+        "warmRecommendedSku": null,
+        "craftArchiveGuide": "Canada Phase-1 Read-Only Craft Archive: Inspect mortise wood & packaging craft freely; browse our 16 compliant non-food vessels for shipping to Canada."
+      },
+      "renderedFoodCtaCount": 0,
+      "routineBridge": {
+        "ok": true,
+        "storageKey": "sv_routine_draft_v1",
+        "skuId": "p4-01",
+        "bayIndex": 0,
+        "syncDelayMs": 0
+      },
+      "routineBridgeElapsedMs": 0.9,
+      "routineStorageContainsP401": true,
+      "pageErrors": []
+    }
+  },
+  "zoneAndOptics": {
+    "zoneMatrix": {
+      "Z0": {
+        "zone": "Z0",
+        "allowed": false,
+        "intensity": "I0",
+        "tier": "none",
+        "allowAura": false
+      },
+      "Z1": {
+        "zone": "Z1",
+        "allowed": false,
+        "intensity": "I0",
+        "tier": "r1",
+        "allowAura": false
+      },
+      "Z2_default": {
+        "zone": "Z2",
+        "allowed": false,
+        "intensity": "I0",
+        "tier": "r1",
+        "allowAura": false
+      },
+      "Z4_PA": {
+        "zone": "Z4",
+        "allowed": true,
+        "intensity": "I2",
+        "tier": "r2",
+        "allowAura": false
+      },
+      "Z3_PA": {
+        "zone": "Z3",
+        "allowed": true,
+        "intensity": "I3",
+        "tier": "r3",
+        "allowAura": true
+      },
+      "Z3_PB": {
+        "zone": "Z3",
+        "allowed": true,
+        "intensity": "I2",
+        "tier": "r2",
+        "allowAura": false
+      },
+      "Z3_PC": {
+        "zone": "Z3",
+        "allowed": true,
+        "intensity": "I1",
+        "tier": "r1",
+        "allowAura": false
+      }
+    },
+    "presetsCheck": {
+      "tumblerKelvin": 4800,
+      "tumblerAuraStageMaxPct": 18,
+      "tumblerAuraViewportMaxPct": 3,
+      "tumblerExteriorScaleForbidden": true,
+      "chocoKelvin": 4000,
+      "chocoFoodBlueBleedPct": 0,
+      "chocoDimFactor": 0.45,
+      "chocoWoodSeamIsolated": true
+    },
+    "monologueNormal": {
+      "call": {
+        "ok": true,
+        "reducedMotion": false,
+        "delaysMs": [
+          0,
+          140,
+          280
+        ]
+      },
+      "immediate": {
+        "b1": "true",
+        "b2": "false",
+        "b3": "false"
+      },
+      "settled": {
+        "b1": "Piece #01 · Uji Matcha Cacao Nib",
+        "b2": "Stone-milled Uji matcha folded into 70% dark single-origin cacao.",
+        "b3": "0% Dairy · Pairs with P4-01 iced matcha · 4000K pure warm spotlight (0.0% blue bleed)."
+      }
+    },
+    "z1Isolation": {
+      "transitionDuration": "0s",
+      "animationName": "none",
+      "z3ToZ1GapPx": 20,
+      "pass": true
+    }
+  },
+  "reducedMotionMonologue": {
+    "isReducedMotion": true,
+    "call": {
+      "ok": true,
+      "reducedMotion": true,
+      "delaysMs": [
+        0,
+        0,
+        0
+      ]
+    },
+    "immediateAllVisible": true
+  },
+  "checkoutZ0RouteBlock": {
+    "zoneCheck": {
+      "zone": "Z0",
+      "allowed": false,
+      "intensity": "I0",
+      "tier": "none",
+      "allowAura": false
+    },
+    "attachResult": {
+      "active": false,
+      "tier": "r1",
+      "reason": "checkout_z0_blocked",
+      "profile": null
+    }
+  },
+  "pass": true
+}

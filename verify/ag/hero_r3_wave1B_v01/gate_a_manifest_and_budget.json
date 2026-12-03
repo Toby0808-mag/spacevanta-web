@@ -1,0 +1,100 @@
+{
+  "gate": "Gate A (model_gate manifest/budget + SFX-3 gzip & C7 single driver)",
+  "pass": true,
+  "glbs": [
+    {
+      "label": "tumbler_lod0",
+      "file": "assets/3d/products/sku_oil_coffee_tumbler/prod_scene_tumbler_v01.glb",
+      "bytes": 328680,
+      "budgetBytes": 4194304,
+      "r_tier": "r3",
+      "sha256": "688a99d1b429b0913480ed10c5d3d0580756b3c01d0894eade0df7802c04b051",
+      "canonical_key": "sv-model/product/p4-01/prod_scene_tumbler_v01.glb",
+      "compat_key": "product/prod_scene_tumbler_v01.glb",
+      "hotspot_min": 6,
+      "pass": true
+    },
+    {
+      "label": "tumbler_lod1",
+      "file": "assets/3d/products/sku_oil_coffee_tumbler/prod_scene_tumbler_v01_lod1.glb",
+      "bytes": 203828,
+      "budgetBytes": 2306867,
+      "r_tier": "r2",
+      "sha256": "093e33d6f71e5ddb8da042f0eb5c9044f5d17ef5f8371f7dc433115ad1ef2f0c",
+      "canonical_key": "sv-model/product/p4-01/prod_scene_tumbler_v01_lod1.glb",
+      "compat_key": "product/prod_scene_tumbler_v01_lod1.glb",
+      "hotspot_min": 6,
+      "pass": true
+    },
+    {
+      "label": "tumbler_lod2",
+      "file": "assets/3d/products/sku_oil_coffee_tumbler/prod_scene_tumbler_v01_lod2.glb",
+      "bytes": 74324,
+      "budgetBytes": 358400,
+      "r_tier": "r1",
+      "sha256": "67a0c6bd1d29012c713d772f61e24698028077d88222559cd514d3e3ea201a15",
+      "canonical_key": "sv-model/product/p4-01/prod_scene_tumbler_v01_lod2.glb",
+      "compat_key": "product/prod_scene_tumbler_v01_lod2.glb",
+      "hotspot_min": 6,
+      "pass": true
+    },
+    {
+      "label": "choco_lod0",
+      "file": "assets/3d/products/sku_choco_gift_box/prod_scene_choco_v01.glb",
+      "bytes": 94400,
+      "budgetBytes": 6291456,
+      "r_tier": "r3",
+      "sha256": "b5e41f111a7774b0266b88bee47c182209ba0dd81d56a50bcf82cad22b36b2ac",
+      "canonical_key": "sv-model/product/p5-02r/prod_scene_choco_v01.glb",
+      "compat_key": "product/prod_scene_choco_v01.glb",
+      "hotspot_min": 16,
+      "pass": true
+    },
+    {
+      "label": "choco_lod1",
+      "file": "assets/3d/products/sku_choco_gift_box/prod_scene_choco_v01_lod1.glb",
+      "bytes": 83888,
+      "budgetBytes": 3145728,
+      "r_tier": "r2",
+      "sha256": "af56742f0b5bee159a82c0d260af70efecb1af9bad340ecab1795d26ca002c97",
+      "canonical_key": "sv-model/product/p5-02r/prod_scene_choco_v01_lod1.glb",
+      "compat_key": "product/prod_scene_choco_v01_lod1.glb",
+      "hotspot_min": 16,
+      "pass": true
+    },
+    {
+      "label": "choco_lod2",
+      "file": "assets/3d/products/sku_choco_gift_box/prod_scene_choco_v01_lod2.glb",
+      "bytes": 73036,
+      "budgetBytes": 1048576,
+      "r_tier": "r1",
+      "sha256": "ab4c4b5c8ae357ee000cd00a91796401e2a06f342b90dd613919c30288eeae62",
+      "canonical_key": "sv-model/product/p5-02r/prod_scene_choco_v01_lod2.glb",
+      "compat_key": "product/prod_scene_choco_v01_lod2.glb",
+      "hotspot_min": 16,
+      "pass": true
+    }
+  ],
+  "sfx3Budget": {
+    "svFxModelJsDeltaGzBytes": 4122,
+    "registryDeltaGzBytes": 420,
+    "newJsonFilesGzBytes": {
+      "web/public/sv-driver/fx/model/presets/natural-daylight-grazing-4800k.json": 578,
+      "web/public/sv-driver/fx/model/presets/warm-atelier-4000k-food.json": 667,
+      "web/public/sv-driver/fx/model/profiles/prod-scene-tumbler-v01.json": 1667,
+      "web/public/sv-driver/fx/model/profiles/prod-scene-choco-v01.json": 2742,
+      "web/public/sv-driver/fx/model/profiles/scene-bundle-hero-r3.slot.json": 353
+    },
+    "totalAddedGzBytes": 10549,
+    "totalAddedGzKB": 10.3,
+    "budgetLimitGzBytes": 14336,
+    "pass": true
+  },
+  "singleMasterDriverCheck": {
+    "modifiedJsInWave1B": [
+      "web/public/sv-driver/fx/model/sv-fx-model.js"
+    ],
+    "newlyCreatedJsCount": 0,
+    "pass": true
+  }
+}

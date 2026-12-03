@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "preset_id": "natural-daylight-grazing-4800k",
+  "name": "A-Direction 4800K Natural Window Daylight Grazing Light Rig",
+  "protocol": "L5_sfx3_hero_r3_v01_手册.md §1",
+  "kelvin": 4800,
+  "ambient": {
+    "rgb": [248, 245, 238],
+    "intensity": 0.42
+  },
+  "hemisphere": {
+    "skyRgb": [250, 248, 244],
+    "groundRgb": [232, 224, 212],
+    "intensity": 1.10
+  },
+  "grazingKey": {
+    "rgb": [255, 249, 239],
+    "intensity": 1.72,
+    "azimuthDamping": 0.18,
+    "elevationDeg": 34,
+    "offsetAzimuthDeg": 42,
+    "highlightImpastoRelief": true
+  },
+  "fill": {
+    "rgb": [244, 240, 234],
+    "intensity": 0.62
+  },
+  "rimAura": {
+    "mountNode": "SVFX_tumbler_rim_aura",
+    "allowedZones": ["Z3"],
+    "allowedCapabilityTiers": ["P-A"],
+    "allowedRTiers": ["r3"],
+    "colorToken": "var(--svd-seam)",
+    "auraToken": "var(--svd-seam-aura)",
+    "maxStagePct": 18.0,
+    "maxViewportPct": 3.0,
+    "hardStageLimitPct": 40.0,
+    "hardViewportLimitPct": 20.0,
+    "suppressedInZones": ["Z0", "Z1", "Z2", "Z4"]
+  },
+  "exteriorScaleLinesForbidden": true
+}
