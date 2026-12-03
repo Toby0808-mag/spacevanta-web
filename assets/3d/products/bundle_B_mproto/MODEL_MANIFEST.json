@@ -110,6 +110,43 @@
       "renderTier": "hero_3d"
     },
     {
+      "file": "SV_MPROTO_P1_07_lod2.glb",
+      "id": "SV_MPROTO_P1_07_lod2",
+      "skuId": "P1-07",
+      "pool": "Pool 1",
+      "title": "Freeze-Dried Cold-Steep Oolong Tea Crystal Cups",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "sv-model/product/p1-07/SV_MPROTO_P1_07_lod2.glb",
+      "compat_key": "sv-model/assets/bundle/B/mproto/SV_MPROTO_P1_07_lod2.glb",
+      "sha256": "77d2638a1aec4ea0ae4c8022c6144519875d35a02c5ed913e15b24ac60a82aa5",
+      "bytes": 20060,
+      "l5_budget_bytes": 32768,
+      "triangles": 360,
+      "materials": 4,
+      "dimsMm": [
+        54.0,
+        54.0,
+        25.2
+      ],
+      "clearanceToLidMm": 3.3,
+      "warmPct": 100.0,
+      "hasAutoLabel": false,
+      "coldPosterKey": "sv-model/product/p1-07/SV_MPROTO_P1_07_cold_p2.webp",
+      "dietTags": [
+        "Nut-Free",
+        "0g Added Sugar",
+        "100% Vegan"
+      ],
+      "engraveEligible": false,
+      "labReportRef": "CNAS-2026-P107",
+      "in_repo": true,
+      "status": "WAVE1C_L5V01_HERO_3D",
+      "renderTier": "hero_3d",
+      "wave": "Wave1C",
+      "l5_version": "L5@v01"
+    },
+    {
       "file": "SV_MPROTO_P1_08_lod2.glb",
       "id": "SV_MPROTO_P1_08_lod2",
       "skuId": "P1-08",
@@ -358,6 +395,44 @@
       "renderTier": "hero_3d"
     },
     {
+      "file": "SV_MPROTO_P3_04_lod2.glb",
+      "id": "SV_MPROTO_P3_04_lod2",
+      "skuId": "P3-04",
+      "pool": "Pool 3",
+      "title": "100% Single-Origin Freeze-Dried Fruit Crisps",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "sv-model/product/p3-04/SV_MPROTO_P3_04_lod2.glb",
+      "compat_key": "sv-model/assets/bundle/B/mproto/SV_MPROTO_P3_04_lod2.glb",
+      "sha256": "898d8c22b458971efb9912cc3312b8a24f14e18661edb8f8ff0e7c70743f9298",
+      "bytes": 16740,
+      "l5_budget_bytes": 32768,
+      "triangles": 268,
+      "materials": 4,
+      "dimsMm": [
+        68.0,
+        76.0,
+        23.6
+      ],
+      "clearanceToLidMm": 4.9,
+      "warmPct": 100.0,
+      "hasAutoLabel": true,
+      "coldPosterKey": "sv-model/product/p3-04/SV_MPROTO_P3_04_cold_p2.webp",
+      "dietTags": [
+        "Nut-Free",
+        "Caffeine-Free",
+        "0g Added Sugar",
+        "100% Vegan"
+      ],
+      "engraveEligible": false,
+      "labReportRef": "CNAS-2026-P304",
+      "in_repo": true,
+      "status": "WAVE1C_L5V01_HERO_3D",
+      "renderTier": "hero_3d",
+      "wave": "Wave1C",
+      "l5_version": "L5@v01"
+    },
+    {
       "file": "SV_MPROTO_P3_05_lod2.glb",
       "id": "SV_MPROTO_P3_05_lod2",
       "skuId": "P3-05",
@@ -515,6 +590,41 @@
       "in_repo": true,
       "status": "IN_MAIN_REGISTERED",
       "renderTier": "hero_3d"
+    },
+    {
+      "file": "SV_MPROTO_P4_03_lod2.glb",
+      "id": "SV_MPROTO_P4_03_lod2",
+      "skuId": "P4-03",
+      "pool": "Pool 4",
+      "title": "Precision Stainless Kitchen & Herb Shears (SV Micro-Engraved)",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "sv-model/product/p4-03/SV_MPROTO_P4_03_lod2.glb",
+      "compat_key": "sv-model/assets/bundle/B/mproto/SV_MPROTO_P4_03_lod2.glb",
+      "sha256": "22e357fbd55fc0d90cdb6339bedca6280b5050daed0fe86b00b7a45350713cbe",
+      "bytes": 23796,
+      "l5_budget_bytes": 32768,
+      "triangles": 424,
+      "materials": 6,
+      "dimsMm": [
+        52.0,
+        80.0,
+        15.8
+      ],
+      "clearanceToLidMm": 12.7,
+      "warmPct": 91.0,
+      "hasAutoLabel": false,
+      "coldPosterKey": "sv-model/product/p4-03/SV_MPROTO_P4_03_cold_p2.webp",
+      "dietTags": [
+        "Non-Food Vessel"
+      ],
+      "engraveEligible": false,
+      "labReportRef": "LFGB-2026-P403",
+      "in_repo": true,
+      "status": "WAVE1C_L5V01_HERO_3D",
+      "renderTier": "hero_3d",
+      "wave": "Wave1C",
+      "l5_version": "L5@v01"
     },
     {
       "file": "SV_MPROTO_P4_04_lod2.glb",
@@ -675,6 +785,41 @@
       "in_repo": true,
       "status": "IN_MAIN_REGISTERED",
       "renderTier": "hero_3d"
+    },
+    {
+      "file": "SV_MPROTO_P4_09_lod2.glb",
+      "id": "SV_MPROTO_P4_09_lod2",
+      "skuId": "P4-09",
+      "pool": "Pool 4",
+      "title": "Minimalist Bamboo Desk Cable & Tea Organizer Box",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "sv-model/product/p4-09/SV_MPROTO_P4_09_lod2.glb",
+      "compat_key": "sv-model/assets/bundle/B/mproto/SV_MPROTO_P4_09_lod2.glb",
+      "sha256": "a09ffeeb075ee286ca5b523b1717f091e2a25b62c347c3a530a47526905283e6",
+      "bytes": 15732,
+      "l5_budget_bytes": 32768,
+      "triangles": 240,
+      "materials": 4,
+      "dimsMm": [
+        58.0,
+        80.0,
+        25.0
+      ],
+      "clearanceToLidMm": 3.5,
+      "warmPct": 99.74,
+      "hasAutoLabel": false,
+      "coldPosterKey": "sv-model/product/p4-09/SV_MPROTO_P4_09_cold_p2.webp",
+      "dietTags": [
+        "Non-Food Vessel"
+      ],
+      "engraveEligible": false,
+      "labReportRef": "CANFER-TSCA-P409",
+      "in_repo": true,
+      "status": "WAVE1C_L5V01_HERO_3D",
+      "renderTier": "hero_3d",
+      "wave": "Wave1C",
+      "l5_version": "L5@v01"
     },
     {
       "file": "SV_MPROTO_P5_01_lod2.glb",
@@ -839,6 +984,43 @@
       "renderTier": "hero_3d"
     },
     {
+      "file": "SV_MPROTO_P5_06_lod2.glb",
+      "id": "SV_MPROTO_P5_06_lod2",
+      "skuId": "P5-06",
+      "pool": "Pool 5",
+      "title": "48h Micro-Batch Fresh-Roasted Specialty Coffee Beans (Named Label)",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "sv-model/product/p5-06/SV_MPROTO_P5_06_lod2.glb",
+      "compat_key": "sv-model/assets/bundle/B/mproto/SV_MPROTO_P5_06_lod2.glb",
+      "sha256": "8fca98fa46209bc29f4c89d4531b97b2bb7da927a8d8b69b9a3c7c8bb3db49e6",
+      "bytes": 20308,
+      "l5_budget_bytes": 32768,
+      "triangles": 332,
+      "materials": 4,
+      "dimsMm": [
+        66.0,
+        78.0,
+        24.8
+      ],
+      "clearanceToLidMm": 3.7,
+      "warmPct": 100.0,
+      "hasAutoLabel": true,
+      "coldPosterKey": "sv-model/product/p5-06/SV_MPROTO_P5_06_cold_p2.webp",
+      "dietTags": [
+        "Nut-Free",
+        "0g Added Sugar",
+        "100% Vegan"
+      ],
+      "engraveEligible": true,
+      "labReportRef": "CNAS-2026-P506",
+      "in_repo": true,
+      "status": "WAVE1C_L5V01_HERO_3D",
+      "renderTier": "hero_3d",
+      "wave": "Wave1C",
+      "l5_version": "L5@v01"
+    },
+    {
       "file": "SV_MPROTO_P5_08_lod2.glb",
       "id": "SV_MPROTO_P5_08_lod2",
       "skuId": "P5-08",
@@ -878,6 +1060,41 @@
       "warmPct": 100.0,
       "coldPosterKey": "sv-model/product/p5-08/SV_MPROTO_P5_08_cold_p2.webp",
       "wave": "Wave1A-L5@v01"
+    },
+    {
+      "file": "SV_MPROTO_P5_09_lod2.glb",
+      "id": "SV_MPROTO_P5_09_lod2",
+      "skuId": "P5-09",
+      "pool": "Pool 5",
+      "title": "12/16-Inch Modular Wire Shelf Solid Wood Lid Plate (Laser Mark)",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "sv-model/product/p5-09/SV_MPROTO_P5_09_lod2.glb",
+      "compat_key": "sv-model/assets/bundle/B/mproto/SV_MPROTO_P5_09_lod2.glb",
+      "sha256": "e8d9dfd8017a1f3807cbaf294a4406c67e30dcd1ebaa4c5269b49943aaafcc32",
+      "bytes": 13044,
+      "l5_budget_bytes": 32768,
+      "triangles": 204,
+      "materials": 3,
+      "dimsMm": [
+        72.0,
+        76.0,
+        14.5
+      ],
+      "clearanceToLidMm": 14.0,
+      "warmPct": 98.83,
+      "hasAutoLabel": false,
+      "coldPosterKey": "sv-model/product/p5-09/SV_MPROTO_P5_09_cold_p2.webp",
+      "dietTags": [
+        "Non-Food Vessel"
+      ],
+      "engraveEligible": true,
+      "labReportRef": "CANFER-TSCA-P509",
+      "in_repo": true,
+      "status": "WAVE1C_L5V01_HERO_3D",
+      "renderTier": "hero_3d",
+      "wave": "Wave1C",
+      "l5_version": "L5@v01"
     }
   ],
   "titleSpecRef": "SV-SPEC-04-v2.1",

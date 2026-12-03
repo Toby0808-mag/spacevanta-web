@@ -1,0 +1,124 @@
+{
+  "gate": "Gate 1 (Manifest, <= 32KB r1 budget, 42-GLB pool, 0 byte Wave 1A drift)",
+  "wave1aProtectedGlbsChecked": 40,
+  "wave1aSha256DriftCount": 0,
+  "wave1aDriftFiles": [],
+  "totalMprotoPoolGlbs": 42,
+  "wave1cNew6": [
+    {
+      "sku": "P1-07",
+      "file": "SV_MPROTO_P1_07_lod2.glb",
+      "bytes": 20060,
+      "budgetBytes": 32768,
+      "sha256": "77d2638a1aec4ea0ae4c8022c6144519875d35a02c5ed913e15b24ac60a82aa5",
+      "r_tier": "r1",
+      "triangles": 360,
+      "dimsMm": [
+        54.0,
+        54.0,
+        25.2
+      ],
+      "clearanceToLidMm": 3.3,
+      "warmPct": 100.0,
+      "hasAutoLabel": false,
+      "edible": true,
+      "pass": true
+    },
+    {
+      "sku": "P5-06",
+      "file": "SV_MPROTO_P5_06_lod2.glb",
+      "bytes": 20308,
+      "budgetBytes": 32768,
+      "sha256": "8fca98fa46209bc29f4c89d4531b97b2bb7da927a8d8b69b9a3c7c8bb3db49e6",
+      "r_tier": "r1",
+      "triangles": 332,
+      "dimsMm": [
+        66.0,
+        78.0,
+        24.8
+      ],
+      "clearanceToLidMm": 3.7,
+      "warmPct": 100.0,
+      "hasAutoLabel": true,
+      "edible": true,
+      "pass": true
+    },
+    {
+      "sku": "P3-04",
+      "file": "SV_MPROTO_P3_04_lod2.glb",
+      "bytes": 16740,
+      "budgetBytes": 32768,
+      "sha256": "898d8c22b458971efb9912cc3312b8a24f14e18661edb8f8ff0e7c70743f9298",
+      "r_tier": "r1",
+      "triangles": 268,
+      "dimsMm": [
+        68.0,
+        76.0,
+        23.6
+      ],
+      "clearanceToLidMm": 4.9,
+      "warmPct": 100.0,
+      "hasAutoLabel": true,
+      "edible": true,
+      "pass": true
+    },
+    {
+      "sku": "P4-03",
+      "file": "SV_MPROTO_P4_03_lod2.glb",
+      "bytes": 23796,
+      "budgetBytes": 32768,
+      "sha256": "22e357fbd55fc0d90cdb6339bedca6280b5050daed0fe86b00b7a45350713cbe",
+      "r_tier": "r1",
+      "triangles": 424,
+      "dimsMm": [
+        52.0,
+        80.0,
+        15.8
+      ],
+      "clearanceToLidMm": 12.7,
+      "warmPct": 91.0,
+      "hasAutoLabel": false,
+      "edible": false,
+      "pass": true
+    },
+    {
+      "sku": "P4-09",
+      "file": "SV_MPROTO_P4_09_lod2.glb",
+      "bytes": 15732,
+      "budgetBytes": 32768,
+      "sha256": "a09ffeeb075ee286ca5b523b1717f091e2a25b62c347c3a530a47526905283e6",
+      "r_tier": "r1",
+      "triangles": 240,
+      "dimsMm": [
+        58.0,
+        80.0,
+        25.0
+      ],
+      "clearanceToLidMm": 3.5,
+      "warmPct": 99.74,
+      "hasAutoLabel": false,
+      "edible": false,
+      "pass": true
+    },
+    {
+      "sku": "P5-09",
+      "file": "SV_MPROTO_P5_09_lod2.glb",
+      "bytes": 13044,
+      "budgetBytes": 32768,
+      "sha256": "e8d9dfd8017a1f3807cbaf294a4406c67e30dcd1ebaa4c5269b49943aaafcc32",
+      "r_tier": "r1",
+      "triangles": 204,
+      "dimsMm": [
+        72.0,
+        76.0,
+        14.5
+      ],
+      "clearanceToLidMm": 14.0,
+      "warmPct": 98.83,
+      "hasAutoLabel": false,
+      "edible": false,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

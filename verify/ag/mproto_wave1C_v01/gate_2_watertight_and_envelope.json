@@ -1,0 +1,10 @@
+{
+  "gate": "Gate 2 (Khronos glTF-Validator 42/42 0/0/0 + Watertight 2-Manifold + Envelope)",
+  "khronosTotalGlbs": 42,
+  "khronosPassed": 42,
+  "khronosErrors": 0,
+  "khronosWarnings": 0,
+  "khronosHints": 0,
+  "all6WatertightAndWithinEnvelope": true,
+  "pass": true
+}

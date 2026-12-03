@@ -1,0 +1,13 @@
+{
+  "wave": "Space 1 Wave 1C (mproto-wave1c · L5@v01)",
+  "allPass": true,
+  "gates": {
+    "Gate_1_Manifest_Budget_ZeroDrift": true,
+    "Gate_2_Khronos42_Watertight_Envelope": true,
+    "Gate_3_DualEngine_144fClosedLid_ZeroBlue": true,
+    "Gate_4_Faults4_MatAutoLabel_404Nameplate": true,
+    "Gate_5_ColdP2_6WebP_4000K": true,
+    "Gate_6_Markets_CA16_DualViewport_Z1": true,
+    "Gate_7_Purity_ZeroSFX_ZeroProtectedTouch": true
+  }
+}
