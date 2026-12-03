@@ -6,11 +6,11 @@
 | 对外名 | worker | 状态 | 版本（源码里） | 阶段 | 主题设置键 |
 |---|---|---|---|---|---|
 | — | shipping-intelligence | LINKED | `001G-R39-FESTIVAL-POOL` | 线上运行；**受保护**（shipping details）| `sv_endpoint_shipping` |
-| — | bundle | LINKED | `bundle-r002`（v02 三态引擎）| 施工完结、T07 12/12 通过，待部署与 US 试单 | `sv_endpoint_bundle` |
+| — | bundle | LINKED | `bundle-r003`（v02 三态引擎 + D1 自动建码判档）| T07 沙盒 V-WK-01..12 + V-AD-01..08 通过，待部署与 US 试单 | `sv_endpoint_bundle` |
 | — | mto-status | LINKED | `MTO-WORKER-014` | 线上运行；与 mto-model 的绑定已建，**开发与测试未开始** | `sv_endpoint_mto` |
 | **Privilege** | promotion | LINKED | 构建 `2026-10-30.5` | 抽奖主体已写，**阻塞：无法 open 点击抽奖** | `sv_endpoint_promotion` |
 | **Season**（正式名 Festival）| market-festival | LINKED | `001-M8-PRODUCT-MARKS` | **开发阶段（前端+后端）**，施工团队按 TRACK 接手 | `sv_endpoint_market` |
-| — | catalog | **DEFERRED**（待部署后转 LINKED） | `catalog-r001`（正式 SSOT）| 施工完结、T07 12/12 通过，待用户部署后改 LINKED | `sv_endpoint_catalog` |
+| — | catalog | **DEFERRED**（待部署后转 LINKED） | `catalog-r002`（正式 SSOT + 增量折扣元字段）| T07 沙盒通过，待用户切换后改 LINKED | `sv_endpoint_catalog` |
 | — | mto-model | **DEFERRED** | 仅 Hello World | 想法刚起稿，是否有必要待你确认 | 暂无 |
 
 ## 2. 绑定、变量、密钥、Cron（控制台截图核对；密钥只列名字）
@@ -19,12 +19,12 @@
 - 变量：`FESTIVAL_POOL_ENABLED=1`（关掉 = 回到 R38，一行回滚）。可选 `QUOTE_EXTRA_ORIGINS`（源码支持；控制台未见）。
 - 密钥：`SHOPLINE_ACCESS_TOKEN`、`SHOPLINE_APP_SECRET`、`SHOPLINE_CARRIER_SETU…`（名字被截断）。
 - Cron：**无**。被 mto-status、market-festival、bundle（v02 只读）通过服务绑定调用。
-### bundle（v02 · `bundle-r002`）
+### bundle（v02 · `bundle-r003`）
 - 绑定：D1 `DB` → `sv_bundle_db`；服务绑定 `CATALOG` → `space-vanta-catalog`；服务绑定 `SHIPPING` → `space-vanta-shipping-intelligence`（只读）；可选服务绑定 `PROMOTION` → `space-vanta-promotion`（受 `PROMOTION_V2_LIVE` 开关控制）。
-- 变量：`WORKER_VERSION=bundle-r002`、`SCHEMA_VERSION=0002`、`DEFAULT_MARKET=hk`、`PROMOTION_V2_LIVE=false`、`MIXED_MTO_GATE_ENABLED=true`、`ALLOWED_ORIGINS`。
-- 密钥（只写名）：`ADMIN_KEY`、`SHOPLINE_WEBHOOK_SECRET`、`PRIV_TOKEN_SIGNING_SECRET`。
-- Cron：无（商品池与场景同步已完全交由 `space-vanta-catalog` 承接）。
-- D1 表（`migrations/0001_init_bundle_v02.sql`）：`bundle_tier_rules`、`bundle_cart_idempotency`、`bundle_privilege_sandbox_ledger`、`bundle_privilege_order_events`、`bundle_signals`（零 KV 交易键）。
+- 变量：`WORKER_VERSION=bundle-r003`、`SCHEMA_VERSION=0003`、`DEFAULT_MARKET=hk`、`PROMOTION_V2_LIVE=false`、`MIXED_MTO_GATE_ENABLED=true`、`AUTO_DISCOUNT_SYNC_ENABLED=false`、`SHOPLINE_API_VERSION=v20260901`、`ALLOWED_ORIGINS`。
+- 密钥（只写名）：`ADMIN_KEY`、`SHOPLINE_ACCESS_TOKEN`、`SHOPLINE_WEBHOOK_SECRET`、`PRIV_TOKEN_SIGNING_SECRET`。
+- Cron：`15 4 * * *`（每日 04:15 UTC 自动巡检自愈 Shopline 阶梯折扣规则，受 `AUTO_DISCOUNT_SYNC_ENABLED` 门控）。
+- D1 表（`migrations/0001..0003`）：`bundle_tier_rules`、`bundle_cart_idempotency`、`bundle_privilege_sandbox_ledger`、`bundle_privilege_order_events`、`bundle_signals`、`bundle_shopline_discounts`、`bundle_discount_sync_logs`（零 KV 交易键）。
 ### mto-status
 - 绑定：D1 `DB` → `space-vanta-mto-status-db`；D1 `BUNDLE_DB` → `space-vanta-bundle-db`；服务绑定 `SHIP` → shipping-intelligence；服务绑定 `MTO_MODEL` → mto-model（**已建，源码尚未使用**）；KV `MTO_QUOTA_KV`（**属于 mto-status，源码尚未使用**）。
 - 变量：`CHECKOUT_MODE=product`、`MTO_HOST_PRODUCT_ID`、`MTO_UPSTREAM=edge_min`、`SHOPLINE_DRAFT_ORDER_…`=false（名字被截断）。
@@ -41,12 +41,12 @@
 - 密钥：`ADMIN_KEY`、`SHOPLINE_ACCESS_TOKEN`、`SHOPLINE_APP_KEY`、`SHOPLINE_APP_SECRET`。可选变量 `SITE_ORIGIN`（默认 https://spacevanta.com）。
 - Cron：**无**。被 shipping-intelligence 通过服务绑定调用（`GET /market/pool`）。
 - D1 表：`sv_markets`、`sv_festivals`、`sv_festival_market`、`sv_festival_ship`、`sv_festival_pool`、`sv_festival_products`、`sv_festival_log`、`sv_market_config`。
-### catalog（v01 · `catalog-r001`；沙盒已过，上线验通后转 LINKED）
+### catalog（v01 · `catalog-r002`；沙盒已过，上线验通后转 LINKED）
 - 绑定：D1 `DB` → `sv_catalog_db`（零 KV）。被 `bundle` 通过内部 Service Binding `CATALOG` 调用。
-- 变量：`WORKER_VERSION=catalog-r001`、`SCHEMA_VERSION=0002`、`DEFAULT_MARKET=hk`、`CA_PHASE1_NONFOOD_ONLY=true`、`ALLOW_SEED_FALLBACK=true`、`SHOPLINE_API_VERSION=v20260901`、`ALLOWED_ORIGINS`。
-- 密钥（只写名）：`SHOPLINE_STORE_DOMAIN`、`SHOPLINE_ADMIN_ACCESS_TOKEN`、`SHOPLINE_WEBHOOK_SECRET`、`ADMIN_SYNC_TOKEN`。
+- 变量：`WORKER_VERSION=catalog-r002`、`SCHEMA_VERSION=0003`、`DEFAULT_MARKET=hk`、`CA_PHASE1_NONFOOD_ONLY=true`、`ALLOW_SEED_FALLBACK=true`、`SHOPLINE_API_VERSION=v20260901`、`ALLOWED_ORIGINS`。
+- 密钥（只写名）：`SHOPLINE_STORE_DOMAIN`、`SHOPLINE_ADMIN_ACCESS_TOKEN`（兼容 `SHOPLINE_ACCESS_TOKEN`）、`SHOPLINE_WEBHOOK_SECRET`（兼容 `SHOPLINE_APP_SECRET`）、`ADMIN_SYNC_TOKEN`（兼容 `ADMIN_KEY`）。
 - Cron：`*/15 * * * *`（增量同步）、`0 4 * * *`（每日 04:00 UTC 全量对账）。
-- D1 表（`migrations/0001_init_catalog.sql`）：`catalog_items`、`catalog_market_offers`、`catalog_scenes`、`catalog_seasonal_rules`、`catalog_lab_archives`、`catalog_sync_state`、`catalog_sync_logs`。
+- D1 表（`migrations/0001..0003`）：`catalog_items`（含 `discount_eligible`）、`catalog_market_offers`、`catalog_scenes`（含 `discount_mode`）、`catalog_seasonal_rules`、`catalog_lab_archives`、`catalog_sync_state`、`catalog_sync_logs`。
 ### mto-model（DEFERRED）
 - 绑定：无。变量：`MTO_MODEL_MODE=edge_min`、`MTO_MODEL_VERSION=v1`；密钥 `MTO_MODEL_API_KEY`。
 ### 共用资源

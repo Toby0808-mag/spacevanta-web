@@ -12,6 +12,7 @@
 import { resolveSkusFromCatalog, fetchScenesFromCatalog } from '../ports/catalogPort.js';
 import { evaluateShippingContext, formatMoney } from '../ports/shippingPort.js';
 import { getPrivilegeSeatStatus, issuePrivilegeSoftToken, validateBundleWithPromotion } from '../ports/promotionPort.ts';
+import { loadShoplineDiscountMap, buildDiscountResolution } from './discountSync.js';
 
 const VALID_MODES = new Set(['scene_standalone', 'scene_hybrid', 'bundle_standalone']);
 const VALID_MARKETS = new Set(['hk', 'us', 'gb', 'ca', 'au', 'sg']);
@@ -575,11 +576,35 @@ export async function evaluateBundleRequest(env, rawBody, assertionHeaders = nul
     }
   }
 
-  // Compute Plan 1-A tier & pricing strictly on paid items
+  // Compute Plan 1-A tier & pricing strictly on discount-eligible paid items
   const tierRules = await loadTierRules(env);
-  const tier = selectTier(tierRules, paidCount, privilegeClaimedActive);
-  const preDiscountSubtotalCents = paidBays.reduce((sum, b) => sum + Number(b.item.unitPriceCents || 0), 0);
-  const pricing = buildPricing(preDiscountSubtotalCents, tier.discountPct, market);
+  const eligiblePaidBays = paidBays.filter((b) => b.item.discountEligible !== false);
+  const eligiblePaidCount = eligiblePaidBays.length;
+  const sceneDiscountMode = sceneSpec?.discountMode || 'tier_routine';
+  const rawTier = selectTier(tierRules, eligiblePaidCount, privilegeClaimedActive && eligiblePaidCount === 5);
+  const tier = (sceneDiscountMode === 'none' || (mode === 'scene_standalone' && sceneDiscountMode === 'scene_standalone_only'))
+    ? {
+        currentCode: 'T0_NONE',
+        discountPct: 0,
+        autoDiscountTag: null,
+        progressHint: 'Standalone scene pricing active (no routine tier coupon stacked).'
+      }
+    : rawTier;
+  const eligiblePreSubtotalCents = eligiblePaidBays.reduce((sum, b) => sum + Number(b.item.unitPriceCents || 0), 0);
+  const nonEligibleSubtotalCents = paidBays
+    .filter((b) => b.item.discountEligible === false)
+    .reduce((sum, b) => sum + Number(b.item.unitPriceCents || 0), 0);
+  const preDiscountSubtotalCents = eligiblePreSubtotalCents + nonEligibleSubtotalCents;
+  const eligiblePricing = buildPricing(eligiblePreSubtotalCents, tier.discountPct, market);
+  const finalTotalCents = eligiblePricing.finalBundleTotalCents + nonEligibleSubtotalCents;
+  const pricing = {
+    preDiscountSubtotalCents,
+    discountAmountCents: eligiblePricing.discountAmountCents,
+    finalBundleTotalCents: finalTotalCents,
+    formattedPreDiscount: formatMoney(preDiscountSubtotalCents, market),
+    formattedFinalTotal: formatMoney(finalTotalCents, market),
+    formattedSaving: formatMoney(eligiblePricing.discountAmountCents, market)
+  };
 
   // Pre-discount shipping check via read-only env.SHIPPING Service Binding (L5 §4)
   const ukZeroCount = paidBays.filter((b) => b.item.ukZeroVat).length;
@@ -709,11 +734,25 @@ export async function evaluateBundleRequest(env, rawBody, assertionHeaders = nul
     ...paidBays.filter((b) => !b.item.checkoutReady).map((b) => b.item.skuId)
   ];
 
+  const checkoutReadyPlan = unmappedSkus.length === 0 && paidCount > 0 && !handoffRequired && !crossPoolExceeded && maxPerSkuViolations.length === 0;
+  const discountMap = await loadShoplineDiscountMap(env);
+  const discountResolution = buildDiscountResolution(tier, discountMap, {
+    checkoutReady: checkoutReadyPlan,
+    paidCount: eligiblePaidCount,
+    mode,
+    sceneDiscountMode,
+    guardrailBlocked: handoffRequired || crossPoolExceeded || maxPerSkuViolations.length > 0
+  });
+
   const cartPlan = {
-    checkoutReady: unmappedSkus.length === 0 && paidCount > 0 && !handoffRequired && !crossPoolExceeded && maxPerSkuViolations.length === 0,
+    checkoutReady: checkoutReadyPlan,
     unmappedSkus,
     idempotencyKey,
     bundleGroupId,
+    autoApplyDiscountCode: discountResolution.autoApplyDiscountCode,
+    clearDiscountCode: discountResolution.clearDiscountCode,
+    checkoutRedirectPath: discountResolution.checkoutRedirectPath,
+    discountResolution,
     lines
   };
 
@@ -742,11 +781,13 @@ export async function evaluateBundleRequest(env, rawBody, assertionHeaders = nul
     sceneSlug,
     anchorPool,
     paidCount,
+    eligiblePaidCount,
     totalItemCount: paidCount + (privilegeClaimedActive ? 1 : 0),
     handoffRequired,
     handoffReason,
     handoffDraft,
     tier,
+    discountResolution,
     pricing,
     bay6Privilege,
     rules: {
@@ -771,3 +812,283 @@ export async function evaluateBundleRequest(env, rawBody, assertionHeaders = nul
 
   return response;
 }
+
+function readLineProp(props, key) {
+  if (!props) return null;
+  if (Array.isArray(props)) {
+    const hit = props.find((p) => p && p.name === key);
+    return hit ? String(hit.value ?? '') : null;
+  }
+  if (typeof props === 'object' && key in props) {
+    return props[key] != null ? String(props[key]) : null;
+  }
+  return null;
+}
+
+/**
+ * POST /bundle/match-cart — Real-Time Purchase Event Smart Tier-Matching Engine
+ * Evaluates live Shopline Storefront cart lines (`/cart.js` or custom cart events),
+ * enforces anti-arbitrage (strips $0 privilege tasting when paid count < 5, clears discount < 3),
+ * and matches the exact live D1 + Shopline discount rule (`SV-ROUTINE-5/8/10/10-PRIV`).
+ */
+export async function matchCartPurchaseEvent(env, rawBody, assertionHeaders = null) {
+  const body = rawBody && typeof rawBody === 'object' ? rawBody : {};
+  const market = normalizeMarket(body.market, env.DEFAULT_MARKET || 'hk');
+  const mode = VALID_MODES.has(body.mode) ? body.mode : 'bundle_standalone';
+  const sceneSlug = body.sceneSlug ? String(body.sceneSlug).trim() : null;
+  const rawItems = Array.isArray(body.items) ? body.items : [];
+
+  // Collect every identifier (sku, variant_id, product_id) for single-hop Catalog resolution
+  const identifiers = [];
+  for (const li of rawItems) {
+    if (!li) continue;
+    if (li.sku || li.skuId) identifiers.push(String(li.sku || li.skuId).trim());
+    if (li.variant_id || li.variantId || li.id) identifiers.push(String(li.variant_id || li.variantId || li.id).trim());
+    if (li.product_id || li.productId) identifiers.push(String(li.product_id || li.productId).trim());
+  }
+
+  let sceneDiscountMode = 'tier_routine';
+  let sceneAnchorPool = null;
+  if (sceneSlug) {
+    const sp = new URLSearchParams({ market });
+    const scRes = await fetchScenesFromCatalog(env, sp, sceneSlug);
+    if (scRes?.ok && scRes.scene) {
+      sceneDiscountMode = scRes.scene.discountMode || 'tier_routine';
+      sceneAnchorPool = scRes.scene.anchorPool || null;
+    }
+  }
+
+  const catalogData = await resolveSkusFromCatalog(env, {
+    market,
+    skus: identifiers,
+    season: body.season,
+    sv_season: body.sv_season,
+    testMonth: body.testMonth
+  });
+  const resolved = catalogData.resolved || {};
+  const privilegeCandidates = catalogData.privilegeCandidates || [];
+
+  const eligibleRoutineLines = [];
+  const excludedPaidLines = [];
+  const tastingLines = [];
+
+  for (const li of rawItems) {
+    if (!li) continue;
+    const qty = Math.max(0, parseInt(li.quantity ?? li.qty ?? 1, 10) || 0);
+    if (qty <= 0) continue;
+
+    const skuCand = String(li.sku || li.skuId || '').trim();
+    const varCand = String(li.variant_id || li.variantId || li.id || '').trim();
+    const prodCand = String(li.product_id || li.productId || '').trim();
+    const lineKey = String(li.key || varCand || skuCand || '');
+    const isPrivProp = readLineProp(li.properties, '_sv_priv_seat_claim') === '1';
+
+    const item = (skuCand && resolved[skuCand.toUpperCase()])
+      || (varCand && resolved[varCand])
+      || (prodCand && resolved[prodCand])
+      || null;
+
+    if (isPrivProp || (item && item.pool === 'privilege_tasting')) {
+      tastingLines.push({
+        lineKey,
+        variantId: varCand || item?.variantId || null,
+        skuId: item?.skuId || skuCand || 'PRIV-TASTING',
+        quantity: qty,
+        item
+      });
+      continue;
+    }
+
+    if (!item || item.pool === 'mto_bespoke' || item.discountEligible === false) {
+      const unitCents = item ? Number(item.unitPriceCents || 0) : Math.max(0, Math.round(Number(li.price || 0)));
+      excludedPaidLines.push({
+        lineKey,
+        skuId: item?.skuId || skuCand || varCand,
+        pool: item?.pool || 'external',
+        discountEligible: false,
+        quantity: qty,
+        unitPriceCents: unitCents,
+        lineSubtotalCents: unitCents * qty
+      });
+      continue;
+    }
+
+    eligibleRoutineLines.push({
+      lineKey,
+      skuId: item.skuId,
+      title: item.title,
+      pool: item.pool,
+      variantId: item.variantId || varCand || null,
+      shoplineProductId: item.shoplineProductId || prodCand || null,
+      checkoutReady: item.checkoutReady,
+      ukZeroVat: item.ukZeroVat,
+      quantity: qty,
+      unitPriceCents: Number(item.unitPriceCents || 0),
+      lineSubtotalCents: Number(item.unitPriceCents || 0) * qty
+    });
+  }
+
+  const eligiblePaidUnits = eligibleRoutineLines.reduce((sum, l) => sum + l.quantity, 0);
+  const excludedPaidUnits = excludedPaidLines.reduce((sum, l) => sum + l.quantity, 0);
+  const tastingUnitsInCart = tastingLines.reduce((sum, l) => sum + l.quantity, 0);
+
+  // Guardrails: maxPerSku <= 2 & optional crossPoolLimit <= 2
+  const skuCounts = new Map();
+  for (const l of eligibleRoutineLines) {
+    skuCounts.set(l.skuId, (skuCounts.get(l.skuId) || 0) + l.quantity);
+  }
+  const maxPerSkuViolations = [...skuCounts.entries()]
+    .filter(([, cnt]) => cnt > 2)
+    .map(([skuId, count]) => ({ skuId, count, maxAllowed: 2 }));
+
+  const anchorPool = String(
+    body.anchorPool ||
+    sceneAnchorPool ||
+    (eligibleRoutineLines[0] && eligibleRoutineLines[0].pool) ||
+    'pool_4'
+  ).toLowerCase();
+
+  let crossPoolUsed = 0;
+  for (const l of eligibleRoutineLines) {
+    if (l.pool !== anchorPool) crossPoolUsed += l.quantity;
+  }
+  const enforceCrossPool = body.enforceCrossPool === true;
+  const crossPoolExceeded = enforceCrossPool && crossPoolUsed > 2;
+  const enforceMaxPerSku = body.enforceMaxPerSku !== false;
+  const guardrailBlocked = crossPoolExceeded || (enforceMaxPerSku && maxPerSkuViolations.length > 0);
+
+  // Member Bay 6 Tasting Seat & Anti-Arbitrage Validation
+  const entitlement = await getPrivilegeSeatStatus(env, body.customerToken || null, market, assertionHeaders);
+  const minPaidForPriv = Number(entitlement.minPaidCount || 5);
+  const memberCanHoldTasting = entitlement.registered && entitlement.remainingCredits > 0 && eligiblePaidUnits === minPaidForPriv;
+
+  let privilegeClaimedActive = false;
+  const cartMutations = {
+    stripTastingRequired: false,
+    clampTastingQtyToOne: false,
+    stripLineKeys: [],
+    stripVariantIds: [],
+    reason: null
+  };
+
+  if (tastingUnitsInCart > 0) {
+    if (!memberCanHoldTasting) {
+      cartMutations.stripTastingRequired = true;
+      cartMutations.stripLineKeys = tastingLines.map((t) => t.lineKey).filter(Boolean);
+      cartMutations.stripVariantIds = tastingLines.map((t) => t.variantId).filter(Boolean);
+      cartMutations.reason = !entitlement.registered
+        ? 'guest_cannot_claim_tasting_seat'
+        : (entitlement.remainingCredits <= 0
+            ? 'member_tasting_seats_exhausted'
+            : `paid_units_below_threshold (${eligiblePaidUnits} < ${minPaidForPriv})`);
+    } else {
+      privilegeClaimedActive = true;
+      if (tastingUnitsInCart > 1) {
+        cartMutations.clampTastingQtyToOne = true;
+        cartMutations.reason = 'max_one_tasting_seat_per_bundle';
+      }
+    }
+  } else if (body.claimPrivilegeTasting === true && memberCanHoldTasting && privilegeCandidates.length > 0) {
+    privilegeClaimedActive = true;
+  }
+
+  const compliantTasting = privilegeCandidates[0] || null;
+  const claimableTastingOffer = (!privilegeClaimedActive && memberCanHoldTasting && compliantTasting)
+    ? {
+        skuId: compliantTasting.skuId,
+        title: compliantTasting.title,
+        variantId: compliantTasting.variantId,
+        shoplineHandle: compliantTasting.shoplineHandle,
+        unitPriceCents: 0,
+        unlocksTierCode: 'SV-ROUTINE-10-PRIV',
+        unlocksDiscountPct: 10
+      }
+    : null;
+
+  // Match tier against D1 bundle_tier_rules (6+ eligible units match the 6-piece 10% tier in cart context)
+  const tierRules = await loadTierRules(env);
+  const effectiveTierCount = eligiblePaidUnits > 6 ? 6 : eligiblePaidUnits;
+  const rawTier = selectTier(tierRules, effectiveTierCount, privilegeClaimedActive);
+  const tier = (guardrailBlocked || sceneDiscountMode === 'none' || (mode === 'scene_standalone' && sceneDiscountMode === 'scene_standalone_only'))
+    ? {
+        currentCode: 'T0_NONE',
+        discountPct: 0,
+        autoDiscountTag: null,
+        progressHint: guardrailBlocked
+          ? 'Adjust duplicate SKU quantity (max 2 per SKU) to unlock Routine Saving.'
+          : rawTier.progressHint
+      }
+    : rawTier;
+
+  const eligiblePreSubtotalCents = eligibleRoutineLines.reduce((sum, l) => sum + l.lineSubtotalCents, 0);
+  const excludedSubtotalCents = excludedPaidLines.reduce((sum, l) => sum + l.lineSubtotalCents, 0);
+  const preDiscountSubtotalCents = eligiblePreSubtotalCents + excludedSubtotalCents;
+  const eligiblePricing = buildPricing(eligiblePreSubtotalCents, tier.discountPct, market);
+  const finalCartTotalCents = eligiblePricing.finalBundleTotalCents + excludedSubtotalCents;
+  const pricing = {
+    eligiblePreSubtotalCents,
+    excludedSubtotalCents,
+    preDiscountSubtotalCents,
+    discountAmountCents: eligiblePricing.discountAmountCents,
+    finalBundleTotalCents: finalCartTotalCents,
+    formattedPreDiscount: formatMoney(preDiscountSubtotalCents, market),
+    formattedFinalTotal: formatMoney(finalCartTotalCents, market),
+    formattedSaving: formatMoney(eligiblePricing.discountAmountCents, market)
+  };
+
+  const ukZeroUnits = eligibleRoutineLines.reduce((sum, l) => sum + (l.ukZeroVat ? l.quantity : 0), 0);
+  const totalPaidUnits = eligiblePaidUnits + excludedPaidUnits;
+  const shippingContext = await evaluateShippingContext(env, {
+    market,
+    preDiscountSubtotalCents,
+    finalBundleTotalCents: finalCartTotalCents,
+    paidCount: totalPaidUnits,
+    ukZeroVatRatio: eligiblePaidUnits > 0 ? Number((ukZeroUnits / eligiblePaidUnits).toFixed(2)) : 0
+  });
+
+  const allRoutineCheckoutReady = eligibleRoutineLines.length > 0 && eligibleRoutineLines.every((l) => l.checkoutReady);
+  const discountMap = await loadShoplineDiscountMap(env);
+  const discountResolution = buildDiscountResolution(tier, discountMap, {
+    checkoutReady: allRoutineCheckoutReady || eligiblePaidUnits >= 3,
+    paidCount: eligiblePaidUnits,
+    mode,
+    sceneDiscountMode,
+    guardrailBlocked
+  });
+
+  return {
+    ok: true,
+    eventType: 'cart_tier_match',
+    market,
+    currency: catalogData.currency || 'HKD',
+    mode,
+    sceneSlug,
+    sceneDiscountMode,
+    counts: {
+      eligiblePaidUnits,
+      excludedPaidUnits,
+      totalPaidUnits,
+      tastingUnitsInCart,
+      effectiveTastingUnits: privilegeClaimedActive ? 1 : 0
+    },
+    tier,
+    discountResolution,
+    pricing,
+    shippingContext,
+    cartMutations,
+    claimableTastingOffer,
+    rules: {
+      maxPerSku: 2,
+      maxPerSkuViolations,
+      crossPoolUsed,
+      crossPoolExceeded,
+      guardrailBlocked
+    },
+    lines: {
+      eligibleRoutine: eligibleRoutineLines,
+      excludedPaid: excludedPaidLines,
+      privilegeTasting: tastingLines
+    }
+  };
+}
+

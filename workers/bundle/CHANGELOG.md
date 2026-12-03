@@ -1,5 +1,11 @@
 # CHANGELOG · space-vanta-bundle
 
+## bundle-r003 (2026-12-03)
+- 落地「D1 规则驱动后台自动建码 + 购买事件智能判档核销」全闭环机制（`bundle-discount-autosync-v01`，零 KV、Checkout 零改动）：
+  - 新增只增迁移 `0003_bundle_discount_autosync.sql`（`bundle_shopline_discounts` 与 `bundle_discount_sync_logs` 表，附 `console/*.console.sql` 单行版）。
+  - 新增 `src/engine/discountSync.js`：从 D1 `bundle_tier_rules` 与 `env.CATALOG` `/internal/discount-entitled-pool` 读取四档规则及参折商品白名单，通过 Shopline Admin OpenAPI `v20260901` 幂等创建与漂移自愈 `SV-ROUTINE-5` / `SV-ROUTINE-8` / `SV-ROUTINE-10` / `SV-ROUTINE-10-PRIV`（内置正负号自适应重试、半程失败自动 `DELETE` 孤儿规则回滚、空池防全店误折守卫、`dryRun` 只读预演、`retireAll` 一键撤回及每日 `15 4 * * *` 错峰对账 Cron）。
+  - 新增实时购物车事件智能判档路由 `POST /bundle/match-cart` 并在 `POST /bundle/evaluate` 透出 `discountResolution`：支持按 `sku` / `variant_id` / `product_id` 识别车内商品、自动剔除 `discountEligible=false` 单品、校验 `maxPerSku<=2` 与 `scene_standalone_only`、执行 `<3` 件清码与 `<5` 件剥离 `$0` 试吃降档防套利，返回在线核实的原生免改 Checkout 带码路径 `/discount/{code}?redirect=%2Fcheckout`。
+
 ## bundle-r002 (2026-12-02)
 - 按 `L5_worker_bundle_v02.md` 完成三态合一机制引擎升级（零固定商品池、零硬编码运费门槛、零 KV 交易键）：
   - 新增 D1 迁移 `0001_init_bundle_v02.sql` 与 Plan 1-A 阶梯种子 `0002_seed_bundle_rules_v02.sql`（附 `migrations/console/*.console.sql` 单行版）。

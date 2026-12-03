@@ -123,9 +123,11 @@ function rowToSchemaItem(row, seasonRule, swappedFromSku = null) {
           warmColdSceneIndex: 5
         }
       : null,
+    shoplineProductId: row.shopline_product_id || null,
     shoplineHandle: row.shopline_handle || null,
     variantId: row.shopline_variant_id || null,
     checkoutReady: Boolean(row.checkout_ready && (row.shopline_handle || row.shopline_variant_id)),
+    discountEligible: row.discount_eligible == null ? true : Boolean(row.discount_eligible),
     // Extended live offer fields (additive per Protocol 14 §4-7)
     currency: row.currency || 'HKD',
     unitPriceCents: Number(row.unit_price_cents || 0),
@@ -288,6 +290,7 @@ function buildResolvedScene(sceneRow, itemBySku, seasonalMap, market, caNonFood,
     subtitle: sceneRow.subtitle_en || '',
     painPointTag: sceneRow.pain_point_tag || '',
     anchorPool: sceneRow.anchor_pool,
+    discountMode: sceneRow.discount_mode || 'tier_routine',
     market,
     currency: MARKET_CURRENCY[market] || 'HKD',
     baySkus: resolvedItems.map((i) => i.skuId),
@@ -472,29 +475,40 @@ export async function internalResolveSkus(env, body) {
   const seasonalMap = await loadActiveSeasonalMap(env, market, seasonState);
 
   const allRows = await fetchMarketRows(env, market, {
-    poolIn: ['pool_1', 'pool_2', 'pool_3', 'pool_4', 'pool_5', 'privilege_tasting'],
+    poolIn: ['pool_1', 'pool_2', 'pool_3', 'pool_4', 'pool_5', 'privilege_tasting', 'mto_bespoke'],
     caNonFood
   });
   const bySku = new Map(allRows.map((r) => [r.sku_id, r]));
+  const byVariantId = new Map();
+  const byProductId = new Map();
+  for (const r of allRows) {
+    if (r.shopline_variant_id) byVariantId.set(String(r.shopline_variant_id), r);
+    if (r.shopline_product_id) byProductId.set(String(r.shopline_product_id), r);
+  }
 
-  const requested = Array.isArray(body.skus) ? body.skus.map((s) => String(s).trim().toUpperCase()).filter(Boolean) : [];
+  const requested = Array.isArray(body.skus) ? body.skus.map((s) => String(s).trim()).filter(Boolean) : [];
   const resolved = {};
   const missing = [];
 
-  for (const sku of requested) {
-    const rule = seasonalMap.get(sku);
-    let targetSku = sku;
+  for (const rawIdentifier of requested) {
+    const upper = rawIdentifier.toUpperCase();
+    const rule = seasonalMap.get(upper);
+    let targetSku = upper;
     let swappedFrom = null;
     if (rule && rule.appliesNow && bySku.has(rule.replaceWithSku)) {
       targetSku = rule.replaceWithSku;
-      swappedFrom = sku;
+      swappedFrom = upper;
     }
-    const row = bySku.get(targetSku);
+    const row = bySku.get(targetSku) || byVariantId.get(rawIdentifier) || byProductId.get(rawIdentifier) || null;
     if (!row) {
-      missing.push(sku);
+      missing.push(rawIdentifier);
       continue;
     }
-    resolved[sku] = rowToSchemaItem(row, seasonalMap.get(targetSku) || null, swappedFrom);
+    const schemaItem = rowToSchemaItem(row, seasonalMap.get(row.sku_id) || null, swappedFrom);
+    resolved[upper] = schemaItem;
+    resolved[schemaItem.skuId] = schemaItem;
+    if (row.shopline_variant_id) resolved[String(row.shopline_variant_id)] = schemaItem;
+    if (row.shopline_product_id) resolved[String(row.shopline_product_id)] = schemaItem;
   }
 
   const privilegeCandidates = allRows
@@ -502,7 +516,7 @@ export async function internalResolveSkus(env, body) {
     .map((r) => rowToSchemaItem(r, null, null));
 
   const poolCatalog = allRows
-    .filter((r) => r.pool_id !== 'privilege_tasting' && r.in_stock === 1)
+    .filter((r) => r.pool_id !== 'privilege_tasting' && r.pool_id !== 'mto_bespoke' && r.in_stock === 1)
     .map((r) => rowToSchemaItem(r, seasonalMap.get(r.sku_id) || null, null));
 
   return {
@@ -517,3 +531,73 @@ export async function internalResolveSkus(env, body) {
     poolCatalog
   };
 }
+
+/**
+ * INTERNAL Service Binding: GET /internal/discount-entitled-pool
+ * Supplies workers/bundle auto-discount sync with the exact deduplicated list of real Shopline product IDs
+ * in pool_1..pool_5 that are active, approved, checkout_ready=1, and discount_eligible=1.
+ */
+export async function internalDiscountEntitledPool(env) {
+  let hasDiscCol = false;
+  try {
+    const info = (await env.DB.prepare('PRAGMA table_info(catalog_items)').all()).results || [];
+    hasDiscCol = info.some((c) => c.name === 'discount_eligible');
+  } catch {
+    hasDiscCol = false;
+  }
+
+  const sql = `
+    SELECT DISTINCT i.sku_id, i.shopline_product_id, i.pool_id, i.title,
+           ${hasDiscCol ? 'i.discount_eligible' : '1 AS discount_eligible'},
+           o.shopline_variant_id, o.shopline_handle
+    FROM catalog_items i
+    JOIN catalog_market_offers o ON o.sku_id = i.sku_id
+    WHERE i.active = 1
+      AND i.compliance_status = 'approved'
+      AND i.pool_id IN ('pool_1','pool_2','pool_3','pool_4','pool_5')
+      ${hasDiscCol ? 'AND i.discount_eligible = 1' : ''}
+      AND o.checkout_ready = 1
+      AND i.shopline_product_id IS NOT NULL
+      AND i.shopline_product_id <> ''
+    ORDER BY i.shopline_product_id ASC, i.sku_id ASC
+  `;
+
+  const rows = (await env.DB.prepare(sql).all()).results || [];
+  const pidSet = new Set();
+  const skuSummaries = [];
+  const seenSkus = new Set();
+
+  for (const r of rows) {
+    const pid = String(r.shopline_product_id || '').trim();
+    if (pid) pidSet.add(pid);
+    if (!seenSkus.has(r.sku_id)) {
+      seenSkus.add(r.sku_id);
+      skuSummaries.push({
+        skuId: r.sku_id,
+        shoplineProductId: pid,
+        variantId: r.shopline_variant_id || null,
+        handle: r.shopline_handle || null,
+        pool: r.pool_id,
+        title: r.title
+      });
+    }
+  }
+
+  const shoplineProductIds = [...pidSet].sort();
+  const hashBuf = await crypto.subtle.digest(
+    'SHA-256',
+    new TextEncoder().encode(JSON.stringify(shoplineProductIds))
+  );
+  const entitledHash = Array.from(new Uint8Array(hashBuf), (b) => b.toString(16).padStart(2, '0'))
+    .join('')
+    .slice(0, 16);
+
+  return {
+    ok: true,
+    totalEntitledProducts: shoplineProductIds.length,
+    shoplineProductIds,
+    entitledHash,
+    items: skuSummaries
+  };
+}
+

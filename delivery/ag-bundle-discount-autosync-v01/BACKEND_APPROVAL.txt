@@ -1,0 +1,4 @@
+REQUEST: bundle-discount-autosync-v01
+CATALOG_REQUEST: catalog-metafield-autosync-v02
+CFOPS_REQUEST: bundle-discount-autosync-v01
+NOTE: 用户已在对话中明确下达指令「批准D1驱动后台自动建数码+购买事件智能判断（可补增量元字段，将namespace/key/description和方式拉出来给我），进模拟沙盒跑测」；前置申请单已由 ag/bundle-discount-autosync-v01-requests (PR #84) 提交并同步 Google Drive，待用户在 gov/ 分支落签 requests/BACKEND/bundle-discount-autosync-v01.approval.md 与 catalog-metafield-autosync-v02.approval.md 合入 main 后即可与 PR #70 批次合入。

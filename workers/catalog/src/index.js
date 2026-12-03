@@ -8,12 +8,14 @@ import {
   queryScenes,
   queryMtoSlots,
   queryLabReports,
-  internalResolveSkus
+  internalResolveSkus,
+  internalDiscountEntitledPool
 } from './queries.js';
 import {
   verifyShoplineHmac,
   runSyncBatch,
-  handleShoplineWebhookEvent
+  handleShoplineWebhookEvent,
+  ensureMetafieldDefinitions
 } from './shoplineSync.js';
 
 const DEFAULT_ORIGINS = [
@@ -95,6 +97,10 @@ export default {
           const data = await internalResolveSkus(env, body);
           return jsonResponse(data, 200, cors);
         }
+        if (path === '/internal/discount-entitled-pool' && req.method === 'GET') {
+          const data = await internalDiscountEntitledPool(env);
+          return jsonResponse(data, 200, cors);
+        }
         if (path.startsWith('/internal/resolve-scene/') && req.method === 'GET') {
           const slug = decodeURIComponent(path.slice('/internal/resolve-scene/'.length)).replace(/\/+$/, '');
           const data = await queryScenes(env, url.searchParams, slug);
@@ -125,8 +131,8 @@ export default {
       return jsonResponse({
         ok: d1Ready,
         service: 'catalog',
-        version: env.WORKER_VERSION || 'catalog-r001',
-        schemaVersion: env.SCHEMA_VERSION || '0002',
+        version: env.WORKER_VERSION || 'catalog-r002',
+        schemaVersion: env.SCHEMA_VERSION || '0003',
         d1Ready,
         seedFallbackActive
       }, d1Ready ? 200 : 503, cors);
@@ -136,9 +142,9 @@ export default {
       return jsonResponse({
         ok: true,
         service: 'catalog',
-        version: env.WORKER_VERSION || 'catalog-r001',
-        schemaVersion: env.SCHEMA_VERSION || '0002',
-        contractVersion: '1.0.0'
+        version: env.WORKER_VERSION || 'catalog-r002',
+        schemaVersion: env.SCHEMA_VERSION || '0003',
+        contractVersion: '1.1.0'
       }, 200, cors);
     }
 
@@ -175,9 +181,28 @@ export default {
         runType: body.mode === 'full' ? 'admin_full' : 'admin_sync_now',
         products: Array.isArray(body.products) ? body.products : null,
         collections: Array.isArray(body.collections) ? body.collections : null,
+        productIds: Array.isArray(body.productIds) ? body.productIds : null,
+        productHandles: Array.isArray(body.productHandles) ? body.productHandles : null,
+        collectionIds: Array.isArray(body.collectionIds) ? body.collectionIds : null,
+        collectionHandles: Array.isArray(body.collectionHandles) ? body.collectionHandles : null,
+        includeDiag: Boolean(body.includeDiag),
         reconcileFull: body.mode === 'full'
       });
       return jsonResponse(res, 200, cors);
+    }
+
+    // Admin helper: POST /catalog/admin/ensure-metafield-definitions (dryRun preview or OpenAPI access.admin=NONE unlock)
+    if (path === '/catalog/admin/ensure-metafield-definitions' && req.method === 'POST') {
+      const auth = req.headers.get('Authorization') || '';
+      const expected = env.ADMIN_SYNC_TOKEN || env.ADMIN_KEY || '';
+      if (!expected || auth !== `Bearer ${expected}`) {
+        return jsonResponse({ ok: false, error: 'unauthorized' }, 401, cors);
+      }
+      const body = await req.json().catch(() => ({}));
+      const res = await ensureMetafieldDefinitions(env, {
+        dryRun: body.dryRun !== false
+      });
+      return jsonResponse(res, res.ok ? 200 : 400, cors);
     }
 
     // Public read-only API CORS check
