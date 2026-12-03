@@ -8037,6 +8037,19 @@
           "label": "Bundle Studio handoff route"
         }
       }
+    },
+    "sv_privilege_pass": {
+      "name": "SV Privilege 權益獨立頁 (L5@v01)",
+      "category": "Space Vanta",
+      "heading_label": "主舞台標題 (H1)",
+      "subtitle_label": "主舞台副標題",
+      "register_route_label": "免費註冊頁路由",
+      "login_route_label": "會員登入頁路由",
+      "bundles_route_label": "Bundle 組盒工作台路由",
+      "routines_route_label": "Scene 場景列表路由",
+      "mto_route_label": "MTO 客製工作台路由",
+      "lab_route_label": "質檢報告歸檔頁路由",
+      "legal_route_label": "營運主體與法律披露頁路由"
     }
   },
   "blocks": {

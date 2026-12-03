@@ -672,5 +672,19 @@
     "general": {
       "apply_common": "应用"
     }
+  },
+  "sv_privilege_pass": {
+    "breadcrumb_home": "Space Vanta",
+    "breadcrumb_current": "Privilege",
+    "deck_heading": "活跃 Privilege 机制卡片区",
+    "ledger_heading": "实付通行证流水账本",
+    "charter_heading": "透明规则与公平使用公约",
+    "guest_pill": "仅预览 · 需免费注册",
+    "member_pill": "会员已激活 · HMAC 验签通过",
+    "register_cta": "免费注册解锁 3 个试吃席位",
+    "open_bundle_cta": "前往 Bundle 预装第 6 格",
+    "handle_syncing": "仅预览 · 商品链接同步中",
+    "ca_gate_badge": "加拿大首月非食饮门控: edible=0",
+    "fallback_badge": "静默回退 · 静态规则模式"
   }
 }

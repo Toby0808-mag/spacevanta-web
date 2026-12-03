@@ -1,0 +1,24 @@
+{
+  "sections": {
+    "sv-privilege-pass": {
+      "type": "sv-privilege-pass",
+      "settings": {
+        "heading": "Preview Your Privilege Passbook — Unlock 3 Tasting Seats Free",
+        "subtitle": "Every specimen, lab report ID, and DDP freight threshold is 100% transparent before sign-up. Register free to claim 5+1 Bay 6 tasting seats, lower freight thresholds, and 3-stamp renewal.",
+        "register_route": "/user/signUp",
+        "login_route": "/user/signIn",
+        "bundles_route": "/pages/bundles",
+        "routines_route": "/pages/routines",
+        "mto_route": "/pages/mto",
+        "lab_route": "/pages/quality-lab-reports",
+        "legal_route": "/pages/policies-business-information-legal-documents"
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    }
+  },
+  "order": [
+    "sv-privilege-pass"
+  ]
+}

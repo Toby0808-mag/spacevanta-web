@@ -77,5 +77,8 @@ LINK|mto-A-wk-catalog|worker|catalog|DEFERRED|catalog|L3r2-A 过渡由统一 web
 LINK|mto-A-wk-mto-model|worker|mto-model|DEFERRED|mto-model|保持 deferred/mto-model/PROPOSAL.md 冻结原状，未经用户 DEFERRED_APPROVAL.md 严禁调用或施工
 LINK|mto-A-tpl-studio|page|web/templates/page.mto.json|LINKED|-|L3r2-A 一核三段主轴模版（sv-mto-studio：板块 1->2->3 强关联、三级动态槽位、Z1 零阻断提单）
 LINK|mto-A-scene01-corner|page|web/sections/sv-scene-routine/sv-scene-routine.html|LINKED|-|L3r2-A Scene 01 底部 Complete the Corner 冷态 2D 嵌入卡（SpaceVanta.models.mto.mountCornerCard，0 WebGL 直达 /pages/mto）
+LINK|priv-pass-tpl|page|web/templates/page.privilege.json|LINKED|-|sv-theme/privilege-pass 权益独立页模板（/{market}/pages/privilege · C-02 Split Passbook Vault + Bento Mechanism Deck · L5@v01）
+LINK|priv-pass-wk-promotion-v02|worker|promotion|DEFERRED|def-priv-pass-promotion-v02|L5@v01 §4.1：workers/promotion v02 上线切流前按 L-B (DEFERRED) 兼容回退态运行（3000ms 超时静默回退静态 Charter），上线后转 LINKED
+
 
 
