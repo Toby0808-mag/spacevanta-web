@@ -1,0 +1,261 @@
+{
+  "gate": "v1_comparison_and_e2e",
+  "date": "2026-12-03T15:33:33.796Z",
+  "static": {
+    "innerHTML": 0,
+    "strictHexCssViolations": 0,
+    "hardcodedPrices": 0,
+    "pass": true
+  },
+  "s0Purity": {
+    "s0": {
+      "webgl": 0,
+      "cls": 0,
+      "stage": "s0",
+      "glb": 0
+    },
+    "s3": {
+      "activeWebGL": 1,
+      "stage": "s3",
+      "glbLoaded": 5
+    },
+    "s4": {
+      "stage": "s0",
+      "activeWebGL": 0,
+      "focusedBack": true
+    },
+    "errs": [],
+    "pass": true
+  },
+  "variants": {
+    "float_a": {
+      "desktop": {
+        "viewport": [
+          1280,
+          800
+        ],
+        "scrollWidth": 1280,
+        "stage3dPx": [
+          620,
+          391
+        ],
+        "stage3dAreaPct": 23.7,
+        "stageColHeightVh": 50.9,
+        "panelHeightVh": 40.5,
+        "visibleSkuCardsNoScroll": 5,
+        "pickerRequiresHorizontalScroll": true,
+        "pointerTravelPx": 1340,
+        "z1CtaAboveFold": true,
+        "z1ZeroMotion": true,
+        "slotTruthListCount": 1,
+        "minBayTouchPx": 44,
+        "activeWebGL": 1,
+        "llmCallsCount": 0,
+        "allFitsEnvelope": true,
+        "brandProtectedCount": 9,
+        "wcRatio": 25.23,
+        "pureBlackPct": 0,
+        "errs": [],
+        "pass": true
+      },
+      "mobile": {
+        "viewport": [
+          375,
+          812
+        ],
+        "scrollWidth": 375,
+        "stage3dPx": [
+          359,
+          263
+        ],
+        "stage3dAreaPct": 31,
+        "stageColHeightVh": 38,
+        "panelHeightVh": 62,
+        "visibleSkuCardsNoScroll": 8,
+        "pickerRequiresHorizontalScroll": false,
+        "pointerTravelPx": 428,
+        "z1CtaAboveFold": true,
+        "z1ZeroMotion": true,
+        "slotTruthListCount": 1,
+        "minBayTouchPx": 44,
+        "activeWebGL": 1,
+        "llmCallsCount": 0,
+        "allFitsEnvelope": true,
+        "brandProtectedCount": 9,
+        "mobileExpandedPanelVh": 76,
+        "wcRatio": 11.438,
+        "pureBlackPct": 0,
+        "errs": [],
+        "pass": true
+      }
+    },
+    "float_b": {
+      "desktop": {
+        "viewport": [
+          1280,
+          800
+        ],
+        "scrollWidth": 1280,
+        "stage3dPx": [
+          760,
+          570
+        ],
+        "stage3dAreaPct": 42.3,
+        "stageColHeightVh": 89.9,
+        "panelHeightVh": 89.9,
+        "visibleSkuCardsNoScroll": 4,
+        "pickerRequiresHorizontalScroll": false,
+        "pointerTravelPx": 605,
+        "z1CtaAboveFold": true,
+        "z1ZeroMotion": true,
+        "slotTruthListCount": 1,
+        "minBayTouchPx": 44,
+        "activeWebGL": 1,
+        "llmCallsCount": 0,
+        "allFitsEnvelope": true,
+        "brandProtectedCount": 9,
+        "wcRatio": 15.042,
+        "pureBlackPct": 0,
+        "errs": [],
+        "pass": true
+      },
+      "mobile": {
+        "viewport": [
+          375,
+          812
+        ],
+        "scrollWidth": 375,
+        "stage3dPx": [
+          359,
+          263
+        ],
+        "stage3dAreaPct": 31,
+        "stageColHeightVh": 38,
+        "panelHeightVh": 62,
+        "visibleSkuCardsNoScroll": 0,
+        "pickerRequiresHorizontalScroll": false,
+        "pointerTravelPx": 429,
+        "z1CtaAboveFold": true,
+        "z1ZeroMotion": true,
+        "slotTruthListCount": 1,
+        "minBayTouchPx": 44,
+        "activeWebGL": 1,
+        "llmCallsCount": 0,
+        "allFitsEnvelope": true,
+        "brandProtectedCount": 9,
+        "mobileExpandedPanelVh": 76,
+        "wcRatio": 11.9,
+        "pureBlackPct": 0,
+        "errs": [],
+        "pass": true
+      }
+    }
+  },
+  "scopes": {
+    "single_pool": {
+      "poolTabs": 1,
+      "dietHidden": true,
+      "sceneHidden": true,
+      "jumpVisible": true,
+      "handoffUrl": "/pages/bundles?bays=P1-01%2CP1-02%2CP1-03%2CP1-04%2CP1-05R%2C&source=home-core-showcase&scope=cross_pool_plus_scene&layout=float_b",
+      "slots": [
+        "pool_1",
+        "pool_1",
+        "pool_1",
+        "pool_1",
+        "pool_1"
+      ],
+      "pass": true
+    },
+    "cross_pool_plus_scene": {
+      "capRes": {
+        "ok": false,
+        "reason": "cross_pool_limit"
+      },
+      "fitP5": {
+        "skuId": "P5-02R",
+        "appliedScale": 1,
+        "rawSizeMm": [
+          69.2,
+          15.8,
+          74
+        ],
+        "finalSizeMm": [
+          69.2,
+          15.8,
+          74
+        ],
+        "finalMinYMm": 0,
+        "finalMaxYMm": 15.8,
+        "fitsEnvelope": true,
+        "usedGlb": true
+      },
+      "fitP4": {
+        "skuId": "P4-01",
+        "appliedScale": 1,
+        "rawSizeMm": [
+          52,
+          23.2,
+          52
+        ],
+        "finalSizeMm": [
+          52,
+          23.2,
+          52
+        ],
+        "finalMinYMm": 0,
+        "finalMaxYMm": 23.2,
+        "fitsEnvelope": true,
+        "usedGlb": true
+      },
+      "conflictsBefore": 4,
+      "conflictsAfter": 0,
+      "engrave": "A. CHEN",
+      "pass": true
+    },
+    "ms_embedded": {
+      "ariaModal": "false",
+      "positionCss": "relative",
+      "addHidden": true,
+      "skuHidden": true,
+      "llmCallsCount": 0,
+      "activeWebGL": 1,
+      "pass": true
+    },
+    "compliance": {
+      "ca": {
+        "market": "ca",
+        "pools": [
+          "pool_4",
+          "pool_5"
+        ],
+        "slotPools": [
+          "pool_4",
+          "pool_4",
+          "pool_4",
+          "pool_5"
+        ],
+        "ctaDisabled": true
+      },
+      "warm": {
+        "season": "warm",
+        "bay3": {
+          "skuId": "P3-06",
+          "pool": "pool_3",
+          "swappedFromSku": "P3-03"
+        }
+      },
+      "pass": true
+    }
+  },
+  "decision": {
+    "winner": "float_b",
+    "loserSwitchableViaParam": "float_a",
+    "scorecard": {
+      "float_a": 3,
+      "float_b": 4
+    },
+    "summary": "Selected float_b as P2 default based on measured desktop ergonomics (3D stage area 42.3% vs 23.7%, visible SKU cards 4 vs 5, horizontal scroll false vs true, pointer travel 605px vs 1340px); loser remains live-switchable via layoutVariant parameter for L4 user override."
+  },
+  "verdict": "PASS"
+}

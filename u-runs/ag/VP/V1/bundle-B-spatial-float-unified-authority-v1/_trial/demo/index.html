@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-sv-dna="v1.2.1" data-catalog-adapter-seed="/web/public/sv-driver/catalog-adapter/catalog-bundle-seed.v1.json">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SpaceVanta · Bundle B · V1 Unified Spatial Float (Float-A vs Float-B)</title>
+  <link rel="stylesheet" href="/web/public/sv-dna/dna.css" />
+  <link rel="stylesheet" href="/u-runs/ag/VP/P1/bundle-B-cold2d-realcard-mapping-p1/_trial/cold2d/sv-bundle-cold2d-map.css" />
+  <link rel="stylesheet" href="../shell/sv-bundle-float-shell.css" />
+  <style>
+    html, body { margin: 0; padding: 0; background: var(--svd-paper); color: var(--svd-ink); overflow-x: clip; }
+    .sv-v1-wrap { max-width: 960px; min-height: 660px; margin: 0 auto; padding: var(--svd-s3); }
+    @media (max-width: 767px) { .sv-v1-wrap { padding: var(--svd-s2); } }
+  </style>
+</head>
+<body>
+  <main class="sv-v1-wrap" data-sv-v1-root></main>
+  <script src="/web/public/sv-driver/catalog-adapter/CatalogFeedAdapter.js"></script>
+  <script src="/u-runs/ag/VP/P1/bundle-B-cold2d-realcard-mapping-p1/_trial/cold2d/sv-bundle-cold2d-map.js"></script>
+  <script src="../shell/sv-bundle-stage-v1.bundle.js"></script>
+  <script src="../shell/sv-bundle-float-shell.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var qs = new URLSearchParams(location.search);
+      var P1 = '/u-runs/ag/VP/P1/bundle-B-cold2d-realcard-mapping-p1/_trial';
+      var host = document.querySelector('[data-sv-v1-root]');
+      var opts = {
+        permissionScope: qs.get('scope') || 'cross_pool_plus_scene',
+        layoutVariant: qs.get('layout') || 'float_b',
+        market: qs.get('market') || undefined,
+        season: qs.get('season') || undefined,
+        simulateEmptyHandle: qs.get('emptyHandle') === '1',
+        lod0Url: P1 + '/model/lod0/Child_Tray_B.glb',
+        lod1Url: P1 + '/model/lod1/Child_Tray_B_lod1.glb',
+        projection: { desktop: P1 + '/cold2d/bay-projection.desktop.json', mobile: P1 + '/cold2d/bay-projection.mobile.json' },
+        base: { desktop: P1 + '/cold2d/SV_COLD_B_4000K_empty_tray_6bay_desktop.webp', mobile: P1 + '/cold2d/SV_COLD_B_4000K_empty_tray_6bay_mobile.webp' },
+      };
+      if (qs.get('bays')) opts.slots = qs.get('bays').split(',').map(function (x) { return x || null; });
+      window.SVBundleFloatShell.mount(host, opts).then(function (h) {
+        window.__v1Handle = h;
+        if (qs.get('elevate') === '1' && !h.state.elevated) return h.elevate(0);
+      });
+    })();
+  </script>
+</body>
+</html>
