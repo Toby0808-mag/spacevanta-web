@@ -8,7 +8,7 @@
 | — | shipping-intelligence | LINKED | `001G-R39-FESTIVAL-POOL` | 线上运行；**受保护**（shipping details）| `sv_endpoint_shipping` |
 | — | bundle | LINKED | `BUNDLE-WORKER-010K` | 线上运行 | `sv_endpoint_bundle` |
 | — | mto-status | LINKED | `MTO-WORKER-014` | 线上运行；与 mto-model 的绑定已建，**开发与测试未开始** | `sv_endpoint_mto` |
-| **Privilege** | promotion | LINKED | 构建 `2026-10-30.5` | 抽奖主体已写，**阻塞：无法 open 点击抽奖** | `sv_endpoint_promotion` |
+| **Privilege** | promotion | LINKED | `promotion-r003`（v02 三源机制 + 防刷守卫 + 热插拔）| 施工与 R3 专项校准完结（`V-PR-01..15` 15/15 PASS，含独立页真机直连），待统一批审合入 | `sv_endpoint_promotion` |
 | **Season**（正式名 Festival）| market-festival | LINKED | `001-M8-PRODUCT-MARKS` | **开发阶段（前端+后端）**，施工团队按 TRACK 接手 | `sv_endpoint_market` |
 | — | catalog | **DEFERRED** | `CATALOG-WORKER-001`（草稿源码）| 未正式进入开发，施工方接手 | 暂无 |
 | — | mto-model | **DEFERRED** | 仅 Hello World | 想法刚起稿，是否有必要待你确认 | 暂无 |
@@ -31,10 +31,11 @@
 - 源码另读（控制台未见，用默认值）：`ALLOWED_ORIGINS`、`MAIL_FROM`、`MAIL_REPLY_TO`、`MAIL_NOTIFY_TO`、`MAIL_NOTIFY_CC`、`SITE_ORIGIN`、`STATUS_PATH`、`KEEP_PRODUCTS`、`DRAFT_*`、`FX_JSON`、`SHIP_QUOTE_URL` 等。
 - Cron：**每小时**（确认窗口：list_sent → archived → cancelled，一次半程提醒）。
 - D1 表：`mto_requests`、`mto_items`、`mto_events`、`mto_hooks`、`mto_rate`、`mto_catalog`。
-### promotion（Privilege）
-- 绑定：D1 `PRIVILEGE_DB` → `space-vanta-privilege`。
-- 密钥：`PROMOTION_TEST_KEY`、`SHOPLINE_ACCESS_TOKEN`、`SHOPLINE_APP_KEY`、`SHOPLINE_APP_SECRET`、`SHOPLINE_PROXY_APP_SE…`、`SHOPLINE_STOREFRONT_A…`（名字被截断）。可选变量 `PRIVILEGE_DEBUG_LOG`。
-- Cron：未确认。D1 表：`privilege_members`、`privilege_campaigns`、`privilege_prizes`、`privilege_draws`、`privilege_chances`、`privilege_chance_ledger`、`privilege_idempotency` 等。
+### promotion（Privilege v02 · `promotion-r003`）
+- 绑定：D1 `DB` → `sv_promotion_db`（零 KV）；服务绑定 `CATALOG` → `space-vanta-catalog`；服务绑定 `SHIPPING` → `space-vanta-shipping-intelligence`（只读）。被 `bundle` 通过服务绑定 `PROMOTION` 调用（受 `PROMOTION_V2_LIVE` 开关控制）。
+- 变量：`WORKER_VERSION=promotion-r003`、`SCHEMA_VERSION=0002`、`DEFAULT_MARKET=hk`、`DOWNSTREAM_TIMEOUT_MS=2800`、`ALLOWED_ORIGINS`。
+- 密钥（只写名）：`SHOPLINE_CUSTOMER_HMAC_SECRET`、`SHOPLINE_WEBHOOK_SECRET`、`PRIV_TOKEN_SIGNING_SECRET`、`PROMOTION_TEST_KEY`。
+- Cron：无。D1 表（`migrations/0001_init_promotion_v2.sql`）：`privilege_programs`、`privilege_member_wallets`、`privilege_redemption_ledger`、`privilege_email_leads`。
 ### market-festival（Season）
 - 绑定：D1 `Festival_DB` → `space-vanta-market-festival-db`；服务绑定 `SHIP` → shipping-intelligence。
 - 密钥：`ADMIN_KEY`、`SHOPLINE_ACCESS_TOKEN`、`SHOPLINE_APP_KEY`、`SHOPLINE_APP_SECRET`。可选变量 `SITE_ORIGIN`（默认 https://spacevanta.com）。
