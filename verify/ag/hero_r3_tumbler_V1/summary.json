@@ -1,0 +1,10 @@
+{
+  "wave": "Space 1 Wave 1B V1 Tumbler A/B Fusion (ag/hero-r3-wave1B-tumbler-v1)",
+  "allPass": true,
+  "gates": {
+    "Gate_1_2_Budget_ZeroChocoDrift_Khronos6": true,
+    "Gate_3_DualEngine_ABFusion_4BrewLevels_ZeroBlue": true,
+    "Gate_4_SFX3_5Faults_DirectionAFallback": true,
+    "Gate_5_DualViewport_CWV": true
+  }
+}

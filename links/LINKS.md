@@ -80,6 +80,8 @@ LINK|mto-A-scene01-corner|page|web/sections/sv-scene-routine/sv-scene-routine.ht
 LINK|hero-r3-tumbler-v01|model|https://assets.spacevanta.com/sv-model/product/p4-01/prod_scene_tumbler_v01.glb|LINKED|-|Wave 1B (L5@v01) 重度 r3 门面随行杯（P4-01，1=A 油画浮雕法线+清漆，零假刻度，clip_lid_peek，HS_TUMBLER_01..06，S0 冷图 web/public/sv-model/posters/prod_scene_tumbler_v01_s0.webp）
 LINK|hero-r3-choco-v01|model|https://assets.spacevanta.com/sv-model/product/p5-02r/prod_scene_choco_v01.glb|LINKED|-|Wave 1B (L5@v01) 重度 r3 门面巧礼盒（P5-02R/P5-02，12 颗独立水密 mesh_choco_01..12，clip_box_slide，HS_CHOCO_01..16，食物区 0.0% 蓝光，S0 冷图 web/public/sv-model/posters/prod_scene_choco_v01_s0.webp）
 LINK|hero-r3-sfx3-profiles|model|web/public/sv-driver/fx/model/profiles/prod-scene-choco-v01.json|LINKED|-|Wave 1B (L5@v01) SFX-3 外置光棚预设与配置（sv-fx-model.js v1.2.0 唯一主驱 + 4800K/4000K 预设 + 预留第 3 槽位 scene-bundle-hero-r3.slot.json，登记入 fx/REGISTRY.json）
+LINK|hero-r3-tumbler-v1-optical|model|web/public/sv-driver/fx/model/presets/optical-inner-gauge-ab-fusion.json|LINKED|-|Wave 1B V1 随行杯 A/B 双方向融合光学内胆刻度预设（sv-fx-model.js v1.3.0 createOpticalScaleFusion + 150/250/350/450 ml 内壁微雕刻度环，4800K 外壁 + 4000K 内胆 0.0% 蓝光）
+
 
 
 

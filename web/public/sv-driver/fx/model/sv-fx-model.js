@@ -15,7 +15,7 @@
 
   var SV = (global.SpaceVanta = global.SpaceVanta || {});
   SV.fx = SV.fx || {};
-  if (SV.fx.model && SV.fx.model.__version === '1.2.0') return;
+  if (SV.fx.model && SV.fx.model.__version === '1.3.0') return;
 
   var DEFAULT_TIMEOUT_MS = 3000;
   var profileCache = Object.create(null);
@@ -777,6 +777,7 @@
         profile: profile,
         marketGate: resolveHeroMarketGate(profile, cfg.market, cfg.season),
         elevation: cfg.sceneRoot ? createSinglePieceElevation(cfg.sceneRoot, cfg.presetObject) : null,
+        opticalFusion: cfg.sceneRoot ? createOpticalScaleFusion(cfg.sceneRoot, cfg.v1PresetObject || cfg.presetObject, { renderer: cfg.renderer, THREE: cfg.THREE, zone: zoneInfo.zone }) : null,
         monologue: cfg.monologueTargets ? createThreeBeatMonologue(cfg.monologueTargets, profile.monologue_timing) : null,
         bridgeDraft: function () { return bridgeRoutineDraft(profile.sku || 'P4-01'); },
         isDegraded: function () { return isDegraded; },
@@ -794,8 +795,155 @@
     });
   }
 
+  /* ---- Wave 1B V1 Optical Inner Gauge & A/B Fusion Controller (v1.3.0) ---- */
+  function createOpticalScaleFusion(sceneRoot, presetCfg, opts) {
+    var cfg = presetCfg || {};
+    var o = opts || {};
+    var cutCfg = cfg.opticalCutaway || {};
+    var auraCfg = cfg.meniscusAura || {};
+    var levels = Array.isArray(cfg.brewLevels) && cfg.brewLevels.length ? cfg.brewLevels : [
+      { ml: 150, oz: '5 oz', label: 'Espresso Flat White', yM: 0.0560, mesh: 'mesh_tumbler_scale_150', anchor: 'HS_TUMBLER_SCALE_01' },
+      { ml: 250, oz: '8.5 oz', label: 'Pour-Over Black', yM: 0.0800, mesh: 'mesh_tumbler_scale_250', anchor: 'HS_TUMBLER_SCALE_02' },
+      { ml: 350, oz: '12 oz', label: 'Iced Uji Matcha Latte', yM: 0.1040, mesh: 'mesh_tumbler_scale_350', anchor: 'HS_TUMBLER_SCALE_03' },
+      { ml: 450, oz: '15 oz', label: 'Full Cold Brew', yM: 0.1280, mesh: 'mesh_tumbler_scale_450', anchor: 'HS_TUMBLER_SCALE_04' }
+    ];
+    var clipTargets = Array.isArray(cutCfg.clipTargetMeshes) ? cutCfg.clipTargetMeshes : ['mesh_tumbler_outer_shell', 'mesh_tumbler_vacuum_gap'];
+    var THREE = o.THREE || global.__THREE || global.THREE || null;
+    var renderer = o.renderer || null;
+    var clipPlane = (THREE && typeof THREE.Plane === 'function') ? new THREE.Plane(new THREE.Vector3(-1, 0, 0), 1.0) : { constant: 1.0 };
+    var state = {
+      mode: 'A',
+      splitRatio: 0.0,
+      brewMl: 250,
+      brewOz: '8.5 oz',
+      brewLabel: 'Pour-Over Black',
+      meniscusY: 0.0800,
+      foodZoneBlueBleedPct: 0.0,
+      exteriorScaleLinesForbidden: true,
+      meniscusAuraActive: false,
+      transitionMs: 0,
+      fallback: 'none'
+    };
+
+    function findObj(name) {
+      return (sceneRoot && typeof sceneRoot.getObjectByName === 'function') ? sceneRoot.getObjectByName(name) : null;
+    }
+
+    function applyClipToTarget(name, enableClip, planeConstant, hidden) {
+      var obj = findObj(name);
+      if (!obj || typeof obj.traverse !== 'function') return false;
+      obj.visible = !hidden;
+      obj.traverse(function (n) {
+        if (!n || !n.isMesh || !n.material) return;
+        var mats = Array.isArray(n.material) ? n.material : [n.material];
+        mats.forEach(function (m) {
+          if (!m) return;
+          if (enableClip && THREE) {
+            clipPlane.constant = planeConstant;
+            m.clippingPlanes = [clipPlane];
+            m.clipShadows = true;
+            m.side = THREE.DoubleSide;
+          } else {
+            m.clippingPlanes = [];
+          }
+          m.needsUpdate = true;
+        });
+      });
+      return true;
+    }
+
+    function setFusionMode(mode, splitRatio) {
+      try {
+        var zInfo = resolveZoneIntensity(o.zone || 'Z3');
+        if (zInfo.zone === 'Z0' || zInfo.zone === 'Z1' || !isSwitchEnabled()) {
+          state.mode = 'A';
+          state.splitRatio = 0.0;
+          state.meniscusAuraActive = false;
+          state.fallback = 'direction_a_r1';
+          clipTargets.forEach(function (nm) { applyClipToTarget(nm, false, 1.0, false); });
+          return Object.assign({ ok: true }, state);
+        }
+        var outer = findObj('mesh_tumbler_outer_shell');
+        var gaugeAnchor = findObj('SVFX_tumbler_optical_gauge');
+        if (!outer || !gaugeAnchor) {
+          state.mode = 'A';
+          state.splitRatio = 0.0;
+          state.meniscusAuraActive = false;
+          state.fallback = 'direction_a_r1';
+          return Object.assign({ ok: false, fault: 'missing_v1_optical_anchor' }, state);
+        }
+
+        var m = String(mode || 'A').toUpperCase();
+        var ratio = (m === 'A') ? 0.0 : (m === 'B' ? 1.0 : Math.max(0.0, Math.min(1.0, typeof splitRatio === 'number' ? splitRatio : 0.5)));
+        var reduced = isReducedMotion() || detectCapabilityTier() === 'P-C' || Boolean(o.instant);
+        if (renderer) renderer.localClippingEnabled = (ratio > 0.0 && ratio < 1.0);
+
+        if (m === 'A' || ratio <= 0.001) {
+          clipTargets.forEach(function (nm) { applyClipToTarget(nm, false, 1.0, false); });
+        } else if (m === 'B' || ratio >= 0.999) {
+          clipTargets.forEach(function (nm) { applyClipToTarget(nm, false, -1.0, true); });
+        } else {
+          // Smooth vertical cutaway plane sweeping x from +0.045m (0% cut) to -0.045m (100% cut)
+          var xCut = 0.045 - ratio * 0.090;
+          clipTargets.forEach(function (nm) { applyClipToTarget(nm, true, xCut, false); });
+        }
+
+        state.mode = (m === 'B' || m === 'AB_SPLIT') ? m : 'A';
+        state.splitRatio = Number(ratio.toFixed(3));
+        state.transitionMs = reduced ? 0 : Number(cutCfg.transitionMs || 320);
+        state.meniscusAuraActive = (state.mode !== 'A' && zInfo.allowAura && !reduced);
+        state.fallback = 'none';
+        return Object.assign({ ok: true, seamCutLinePx: cutCfg.seamCutLinePx || 1.5, maxStagePct: auraCfg.maxStagePct || 16.0, maxViewportPct: auraCfg.maxViewportPct || 2.5 }, state);
+      } catch (_) {
+        state.mode = 'A';
+        state.splitRatio = 0.0;
+        state.meniscusAuraActive = false;
+        state.fallback = 'direction_a_r1';
+        return Object.assign({ ok: false, fault: 'optical_fusion_error' }, state);
+      }
+    }
+
+    function setBrewLevel(ml) {
+      try {
+        var num = Number(ml) || 250;
+        var chosen = levels[1];
+        for (var i = 0; i < levels.length; i++) {
+          if (Number(levels[i].ml) === num) { chosen = levels[i]; break; }
+        }
+        levels.forEach(function (lv) {
+          var ring = findObj(lv.mesh);
+          if (!ring || typeof ring.traverse !== 'function') return;
+          var active = (lv.ml === chosen.ml);
+          ring.traverse(function (n) {
+            if (n && n.isMesh && n.material && n.material.emissive) {
+              // Pure 4000K warm champagne glow on active ring only (0.0% blue bleed)
+              n.material.emissive.setRGB(active ? 0.24 : 0.0, active ? 0.16 : 0.0, active ? 0.06 : 0.0);
+            }
+          });
+        });
+        var gauge = findObj('SVFX_tumbler_optical_gauge');
+        if (gauge && gauge.position) gauge.position.y = chosen.yM;
+        state.brewMl = chosen.ml;
+        state.brewOz = chosen.oz;
+        state.brewLabel = chosen.label;
+        state.meniscusY = chosen.yM;
+        state.foodZoneBlueBleedPct = 0.0;
+        return Object.assign({ ok: true, activeScaleMesh: chosen.mesh, activeAnchor: chosen.anchor }, state);
+      } catch (_) {
+        return Object.assign({ ok: false, fault: 'brew_level_error' }, state);
+      }
+    }
+
+    return {
+      setFusionMode: setFusionMode,
+      setBrewLevel: setBrewLevel,
+      getState: function () { return Object.assign({}, state); },
+      resetToA: function () { return setFusionMode('A', 0.0); }
+    };
+  }
+
   var sfx3Api = Object.freeze({
-    __version: '1.2.0',
+    __version: '1.3.0',
     __masterDriver: 'sv-fx-model.js',
     detectCapabilityTier: detectCapabilityTier,
     isMotionReduced: isReducedMotion,
@@ -806,6 +954,7 @@
     createSinglePieceElevation: createSinglePieceElevation,
     createThreeBeatMonologue: createThreeBeatMonologue,
     createViewportFocusRelay: createViewportFocusRelay,
+    createOpticalScaleFusion: createOpticalScaleFusion,
     validateProfile: validateMtoProfile,
     fetchProfileWithTimeout: fetchProfileWithTimeout,
     bindStage: bindStage,
@@ -813,7 +962,7 @@
   });
 
   SV.fx.model = Object.freeze({
-    __version: '1.2.0',
+    __version: '1.3.0',
     isSwitchEnabled: isSwitchEnabled,
     isReducedMotion: isReducedMotion,
     detectCapabilityTier: detectCapabilityTier,
@@ -823,6 +972,7 @@
     createSinglePieceElevation: createSinglePieceElevation,
     createThreeBeatMonologue: createThreeBeatMonologue,
     createViewportFocusRelay: createViewportFocusRelay,
+    createOpticalScaleFusion: createOpticalScaleFusion,
     validateProfile: validateProfile,
     attach: attach,
     attachHeroR3: attachHeroR3,
@@ -842,4 +992,5 @@
 
   SV.sfx3 = sfx3Api;
 })(window);
+
 
