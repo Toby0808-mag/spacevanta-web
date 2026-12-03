@@ -197,16 +197,25 @@ export async function upsertShoplineProduct(env, rawProduct) {
   const formFactor = inferFormFactor(poolId, mf.form_factor || (existing && existing.form_factor));
   const dietTags = safeJsonParse(mf.diet_tags, null) || safeJsonParse(existing && existing.diet_tags, []);
   const edible = inferEdible(poolId, skuId, complianceExt);
-  const engraveEligible = poolId === 'pool_5' || poolId === 'mto_bespoke' || Boolean(complianceExt.engrave_eligible) || (existing ? existing.engrave_eligible : 0) ? 1 : 0;
+  const mfEngrave = mf.engrave_eligible === true || String(mf.engrave_eligible || '').toLowerCase() === 'true';
+  const engraveEligible = poolId === 'pool_5' || poolId === 'mto_bespoke' || mfEngrave || Boolean(complianceExt.engrave_eligible) || (existing ? existing.engrave_eligible : 0) ? 1 : 0;
 
   const isQuarantined = compliance.complianceStatus === 'quarantined';
-  const eligibleFlags = isQuarantined ? [] : inferEligibleFlags(poolId, mf.eligible);
+  const eligibleFlags = isQuarantined ? [] : inferEligibleFlags(poolId, mf.eligible ?? mf.eligible_flags);
   const active = isQuarantined ? 0 : (isActiveInput ? 1 : 0);
 
-  const labReportRef = complianceExt.lab_report_ref || (existing && existing.lab_report_ref) || `CNAS-2026-${skuId.replace(/[^A-Z0-9]/g, '')}`;
+  const labReportRef = mf.lab_report_ref || complianceExt.lab_report_ref || (existing && existing.lab_report_ref) || `CNAS-2026-${skuId.replace(/[^A-Z0-9]/g, '')}`;
   const mtoFeaturedSlot = complianceExt.mto_slot != null ? Number(complianceExt.mto_slot) : (existing ? existing.mto_featured_slot : null);
-  const textureThumbUrl = rawProduct.image?.src || (Array.isArray(rawProduct.images) && rawProduct.images[0]?.src) || (existing && existing.texture_thumb_url) || null;
-  const coldPosterKey = (existing && existing.cold_poster_key) || null;
+  const textureThumbUrl = rawProduct.featured_media?.src
+    || rawProduct.featured_media?.preview_image
+    || (Array.isArray(rawProduct.media) && (rawProduct.media[0]?.src || rawProduct.media[0]?.preview_image))
+    || rawProduct.image?.src
+    || (Array.isArray(rawProduct.images) && rawProduct.images[0]?.src)
+    || (existing && existing.texture_thumb_url)
+    || null;
+  const coldPosterKey = (mf.cold_poster_key != null && String(mf.cold_poster_key).trim() !== '' ? String(mf.cold_poster_key).trim() : null)
+    || (existing && existing.cold_poster_key)
+    || null;
   const maker = rawProduct.vendor || (existing && existing.maker) || 'Space Vanta Verified Workshop';
 
   await env.DB.prepare(
@@ -454,15 +463,26 @@ export async function upsertShoplineSceneCollection(env, rawCollection) {
 }
 
 /**
- * Fetch products/collections from Shopline Admin OpenAPI (when secrets are configured).
+ * Resolve Shopline store domain & Admin read-only token (supports both standard & legacy secret names).
+ */
+function getShoplineCreds(env) {
+  const token = env.SHOPLINE_ADMIN_ACCESS_TOKEN || env.SHOPLINE_ACCESS_TOKEN || '';
+  const domain = env.SHOPLINE_STORE_DOMAIN
+    || (env.SHOPLINE_HANDLE ? `${env.SHOPLINE_HANDLE}.myshopline.com` : '')
+    || (token ? 'space-206e.myshopline.com' : '');
+  return { domain, token };
+}
+
+/**
+ * Fetch from Shopline Admin OpenAPI v20260901 (returns { json, link }).
  */
 async function fetchFromShoplineAdmin(env, endpoint, params = {}) {
-  const domain = env.SHOPLINE_STORE_DOMAIN;
-  const token = env.SHOPLINE_ADMIN_ACCESS_TOKEN;
+  const { domain, token } = getShoplineCreds(env);
   if (!domain || !token) return null;
   const ver = env.SHOPLINE_API_VERSION || 'v20260901';
   const base = /^https?:\/\//i.test(domain) ? domain.replace(/\/+$/, '') : `https://${domain}`;
-  const u = new URL(`${base}/admin/openapi/${ver}/${endpoint}`);
+  const cleanEndpoint = String(endpoint).replace(/^\/+/, '');
+  const u = new URL(`${base}/admin/openapi/${ver}/${cleanEndpoint}`);
   for (const [k, v] of Object.entries(params)) {
     if (v != null && v !== '') u.searchParams.set(k, String(v));
   }
@@ -470,13 +490,67 @@ async function fetchFromShoplineAdmin(env, endpoint, params = {}) {
     method: 'GET',
     headers: {
       Authorization: `Bearer ${token}`,
-      'Content-Type': 'application/json; charset=utf-8'
+      'Content-Type': 'application/json; charset=utf-8',
+      Accept: 'application/json'
     }
   });
   if (!resp.ok) {
     throw new Error(`SHOPLINE_API_HTTP_${resp.status}`);
   }
-  return resp.json();
+  return {
+    json: await resp.json(),
+    link: resp.headers.get('link') || ''
+  };
+}
+
+function extractNextPageInfo(linkHeader) {
+  const m = /<([^>]*page_info=[^>]*)>;\s*rel="next"/i.exec(linkHeader || '');
+  if (!m) return null;
+  const pi = /[?&]page_info=([^&]+)/.exec(m[1]);
+  return pi ? decodeURIComponent(pi[1]) : null;
+}
+
+/**
+ * Paginate a Shopline Admin list endpoint respecting official max limit=50.
+ */
+async function fetchAllPaginated(env, endpoint, baseParams, extractArray, maxPages = 10) {
+  const items = [];
+  let pageInfo = null;
+  for (let page = 0; page < maxPages; page++) {
+    const params = pageInfo
+      ? { limit: 50, page_info: pageInfo }
+      : { ...baseParams, limit: 50 };
+    const res = await fetchFromShoplineAdmin(env, endpoint, params);
+    if (!res) break;
+    const batch = extractArray(res.json);
+    if (Array.isArray(batch) && batch.length > 0) {
+      items.push(...batch);
+    }
+    pageInfo = extractNextPageInfo(res.link);
+    if (!pageInfo || !batch || batch.length === 0) break;
+  }
+  return items;
+}
+
+/**
+ * Hydrate resource metafields (Shopline products.json & custom_collections.json omit metafields inline).
+ * Non-fatal: returns [] if scope/endpoint unavailable so sv_pool: tag fallback still works.
+ */
+async function hydrateResourceMetafields(env, resource, ownerId, namespace) {
+  if (!ownerId) return [];
+  const { token } = getShoplineCreds(env);
+  if (!token) return [];
+  try {
+    const res = await fetchFromShoplineAdmin(
+      env,
+      `${resource}/${encodeURIComponent(String(ownerId))}/metafields.json`,
+      { namespace, limit: 50 }
+    );
+    const list = res?.json?.metafields || res?.json?.data?.metafields || [];
+    return Array.isArray(list) ? list : [];
+  } catch {
+    return [];
+  }
 }
 
 /**
@@ -491,35 +565,59 @@ export async function runSyncBatch(env, { runType = 'manual', products = null, c
 
   let productList = Array.isArray(products) ? products : null;
   let collectionList = Array.isArray(collections) ? collections : null;
+  const fromLiveApi = productList === null || collectionList === null;
 
   if (productList === null) {
-    const res = await fetchFromShoplineAdmin(
+    productList = await fetchAllPaginated(
       env,
       'products/products.json',
-      reconcileFull ? { limit: 100 } : { limit: 100, updated_at_min: cursor }
+      reconcileFull ? {} : { updated_at_min: cursor },
+      (j) => j?.products || j?.data?.products || []
     );
-    productList = res ? (res.products || res.data?.products || []) : [];
   }
 
   if (collectionList === null) {
-    const res = await fetchFromShoplineAdmin(env, 'collections/custom_collections.json', { limit: 100 });
-    collectionList = res ? (res.custom_collections || res.data?.collections || []) : [];
+    try {
+      collectionList = await fetchAllPaginated(
+        env,
+        'products/custom_collections.json',
+        {},
+        (j) => j?.custom_collections || j?.collections || j?.data?.collections || [],
+        4
+      );
+    } catch {
+      collectionList = [];
+    }
   }
 
   const productResults = [];
   let quarantinedCount = 0;
   const seenShoplineIds = new Set();
+  // Cap per-run metafield subrequests to stay safely inside Cloudflare Workers subrequest limits
+  let mfFetchBudget = fromLiveApi ? 30 : 0;
 
   for (const p of productList) {
     if (p && p.id != null) seenShoplineIds.add(String(p.id));
-    const r = await upsertShoplineProduct(env, p);
+    let enriched = p;
+    if (fromLiveApi && p && !p.metafields && p.id != null && mfFetchBudget > 0) {
+      mfFetchBudget -= 1;
+      const mfs = await hydrateResourceMetafields(env, 'products', p.id, 'sv_catalog');
+      if (mfs.length > 0) enriched = { ...p, metafields: mfs };
+    }
+    const r = await upsertShoplineProduct(env, enriched);
     if (r.action === 'quarantined') quarantinedCount += 1;
     productResults.push(r);
   }
 
   const sceneResults = [];
   for (const c of collectionList) {
-    const r = await upsertShoplineSceneCollection(env, c);
+    let enriched = c;
+    if (fromLiveApi && c && !c.metafields && c.id != null && mfFetchBudget > 0) {
+      mfFetchBudget -= 1;
+      const mfs = await hydrateResourceMetafields(env, 'collections', c.id, 'sv_scene');
+      if (mfs.length > 0) enriched = { ...c, metafields: mfs };
+    }
+    const r = await upsertShoplineSceneCollection(env, enriched);
     sceneResults.push(r);
   }
 
@@ -596,7 +694,12 @@ export async function handleShoplineWebhookEvent(env, topic, payload) {
   }
 
   if (normTopic === 'products/create' || normTopic === 'products/update') {
-    const res = await upsertShoplineProduct(env, payload);
+    let enriched = payload;
+    if (payload && !payload.metafields && payload.id != null) {
+      const mfs = await hydrateResourceMetafields(env, 'products', payload.id, 'sv_catalog');
+      if (mfs.length > 0) enriched = { ...payload, metafields: mfs };
+    }
+    const res = await upsertShoplineProduct(env, enriched);
     await env.DB.prepare(
       `INSERT INTO catalog_sync_logs (run_type, processed_count, quarantined_count, details_json, created_at)
        VALUES (?, 1, ?, ?, ?)`
@@ -615,7 +718,12 @@ export async function handleShoplineWebhookEvent(env, topic, payload) {
   }
 
   if (normTopic === 'collections/create' || normTopic === 'collections/update') {
-    const res = await upsertShoplineSceneCollection(env, payload);
+    let enriched = payload;
+    if (payload && !payload.metafields && payload.id != null) {
+      const mfs = await hydrateResourceMetafields(env, 'collections', payload.id, 'sv_scene');
+      if (mfs.length > 0) enriched = { ...payload, metafields: mfs };
+    }
+    const res = await upsertShoplineSceneCollection(env, enriched);
     await env.DB.prepare(
       `INSERT INTO catalog_sync_logs (run_type, processed_count, quarantined_count, details_json, created_at)
        VALUES (?, 1, 0, ?, ?)`

@@ -147,7 +147,7 @@ export default {
       if (!env.DB) return jsonResponse({ ok: false, error: 'db_unavailable' }, 503, cors);
       const rawBody = await req.text();
       const sig = req.headers.get('X-Shopline-Hmac-Sha256') || req.headers.get('x-shopline-hmac-sha256') || '';
-      const valid = await verifyShoplineHmac(rawBody, sig, env.SHOPLINE_WEBHOOK_SECRET || '');
+      const valid = await verifyShoplineHmac(rawBody, sig, env.SHOPLINE_WEBHOOK_SECRET || env.SHOPLINE_APP_SECRET || '');
       if (!valid) {
         return jsonResponse({ ok: false, error: 'invalid_hmac_signature' }, 401, cors);
       }
@@ -166,7 +166,7 @@ export default {
     if (path === '/catalog/admin/sync-now' && req.method === 'POST') {
       if (!env.DB) return jsonResponse({ ok: false, error: 'db_unavailable' }, 503, cors);
       const auth = req.headers.get('Authorization') || '';
-      const expected = env.ADMIN_SYNC_TOKEN || '';
+      const expected = env.ADMIN_SYNC_TOKEN || env.ADMIN_KEY || '';
       if (!expected || auth !== `Bearer ${expected}`) {
         return jsonResponse({ ok: false, error: 'unauthorized' }, 401, cors);
       }

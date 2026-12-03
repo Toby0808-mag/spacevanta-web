@@ -152,45 +152,52 @@ chat_cf_upload_catalog_bundle_v02.zip
 
 ---
 
-## 五、Shopline 后台配套配置
+## 五、Shopline 后台配套配置（已核对 Shopline OpenAPI `v20260901` 与后台界面）
 
-### 5.1 商品元字段（Namespace: `sv_catalog`）
-运营上架新商品时按需填写，Worker 将在 15 分钟 Cron 或 Webhook 到达后自动识别入池并翻转 `checkout_ready: 0 → 1`：
+### 5.0 私有应用 IP 白名单（`Space Vanta Catalog` → 应用设置 → IP 白名单）
+Shopline 私有应用要求配置 IP 白名单。Cloudflare Workers 出站使用 Cloudflare 官方 22 条 CIDR（15 条 IPv4 + 7 条 IPv6，远低于 100 条上限），**直接整段复制粘贴**进 Shopline IP 白名单框即可（英文分号 `;` 分隔）：
 
-| Key | 类型 | 说明与示例 |
-|---|---|---|
-| `sku_code` | 单行文本 | 平台标准 SKU 编码，如 `P1-05R`、`P1-NEW-01`（若留空则回退读取首变体 SKU） |
-| `pool_id` | 单行文本 | 白名单：`pool_1` \| `pool_2` \| `pool_3` \| `pool_4` \| `pool_5` \| `mto_bespoke` \| `privilege_tasting` \| `none`（也支持商品 Tag `sv_pool:pool_1`） |
-| `eligible_flags` | JSON 数组 | 如 `["bundle","scene"]`、`["bundle","scene","mto_express"]`、`["privilege"]` |
-| `render_tier` | 单行文本 | `hero_glb` \| `auto_mproto` \| `cold_only`（未建模新品默认 `auto_mproto`） |
-| `form_factor` | 单行文本 | Wave 1A 全 7 类白名单：`pouch` \| `stick_box` \| `tin_jar` \| `craft_box` \| `flat_case` \| `cup` \| `tasting_sachet` |
-| `diet_tags` | JSON 数组 | 如 `["caffeine-free","zero-added-sugar","plant-based","nut-free"]` |
-| `glb_key` / `cold_poster_key` | 单行文本 | R2 资产相对路径（`hero_glb` 填写；`auto_mproto` 可留空自动装配） |
-| `lab_report_ref` | 单行文本 | 质检报告编号，如 `CNAS-2026-P105R` |
-| `compliance_ext` | JSON 对象 | 含配料/保质期/电池/食饮标记，用于 Compliance Sanitizer 自动审校（6 条禁限品红线违规将自动隔离至 `quarantined`） |
-| `engrave_eligible` | 布尔值 | 是否支持 48h 激光刻字 |
-| `season_warm_swap` | 单行文本 | 5–9 月热敏换品目标 SKU（种子已预置 `P3-03 -> P3-06`） |
+```text
+173.245.48.0/20;103.21.244.0/22;103.22.200.0/22;103.31.4.0/22;141.101.64.0/18;108.162.192.0/18;190.93.240.0/20;188.114.96.0/20;197.234.240.0/22;198.41.128.0/17;162.158.0.0/15;104.16.0.0/13;104.24.0.0/14;172.64.0.0/13;131.0.72.0/22;2400:cb00::/32;2606:4700::/32;2803:f800::/32;2405:b500::/32;2405:8100::/32;2a06:98c0::/29;2c0f:f248::/32
+```
 
-### 5.2 集合元字段（Namespace: `sv_scene`）
-| Key | 类型 | 说明与示例 |
-|---|---|---|
-| `enabled` | 布尔值 | `true` 时自动上架为 Scene 独立场景；改 `false` 即软下线 |
-| `anchor_pool` | 单行文本 | 锚定主池，如 `pool_4` |
-| `pain_point_tag` | 单行文本 | 场景痛点标签，如 `30cm Countertop Depth` |
-| `default_bay_skus` | JSON 数组 | 默认 5–6 个槽位 SKU，如 `["P4-06","P4-04","P4-05","P1-02","P5-05"]` |
-| `ca_nonfood_bays` | JSON 数组 | 加区首月非食饮替换槽位（纯食饮场景留空即在 `/en-ca/` 自动隐藏） |
-| `corner_mto` | JSON 对象 | 关联定制器角标，如 `{"sku":"MTO-CON-01","dim_d":30}` |
-| `markets_allowed` | JSON 数组 | 允许展示的市场，默认 `["us","gb","ca","hk","au","sg"]` |
-| `sort_order` | 整数 | 场景排序权重（越小越靠前） |
+### 5.1 商品元字段（设置 → 自定义数据 → 元字段 → **商品**，Namespace 固定填 `sv_catalog`）
+> 与 `L5_worker_catalog_v01.md` 及源码 1:1 对齐，仅需建 **7 个核心字段**（Shopline 界面中 JSON 数组与对象均选 **`JSON`** 类型）：
+
+| 命名空间和键 | Shopline 界面类型（API 类型） | 必填性 | 说明与填写示例 |
+|---|---|---|---|
+| `sv_catalog.pool_id` | **单行文本**（`single_line_text_field`） | **必建（主信标）** | `pool_1`..`pool_5` \| `mto_bespoke` \| `privilege_tasting` \| `none`（亦可兼容商品标签 `sv_pool:pool_1`） |
+| `sv_catalog.sku_code` | **单行文本**（`single_line_text_field`） | **必建** | 如 `P1-05R`、`P1-NEW-01`（留空回退读首变体 SKU；匹配种子后自动翻转 `checkout_ready: 0→1`） |
+| `sv_catalog.eligible` | **JSON**（`json`） | 选填 | 如 `["bundle","scene"]`、`["bundle","scene","mto_express"]`、`["privilege"]`（留空按 `pool_id` 自动推断；源码亦兼容 `eligible_flags`） |
+| `sv_catalog.form_factor` | **单行文本**（`single_line_text_field`） | 选填 | 7 类白名单：`pouch` \| `stick_box` \| `tin_jar` \| `craft_box` \| `flat_case` \| `cup` \| `tasting_sachet`（留空按池自动兜底） |
+| `sv_catalog.glb_key` | **单行文本**（`single_line_text_field`） | 选填 | R2 资产相对路径；非空自动标 `hero_3d`，留空自动标 `auto_mproto`（`mto_bespoke` 标 `proxy_pedestal`） |
+| `sv_catalog.diet_tags` | **JSON**（`json`） | 选填 | 如 `["caffeine-free","zero-added-sugar","plant-based","nut-free"]` |
+| `sv_catalog.compliance_ext` | **JSON**（`json`） | 选填 | 承载全部扩展合规与运营键：`{"lab_report_ref":"CNAS-2026-P105R","edible":true,"engrave_eligible":false,"season_swap_sku":"P3-06","mto_slot":1,"uk_zero_vat":true,"us_reroute_sku":"MTO-PANT-01","overlabel_img":"...","raw_pouch_img":"..."}` |
+
+### 5.2 商品分类元字段（设置 → 自定义数据 → 元字段 → **商品分类**，Namespace 固定填 `sv_scene`）
+> **5 个核心必建 + 5 个可选展示字段**（对应 Shopline「自定义商品分类 / Custom Collections」）：
+
+| 命名空间和键 | Shopline 界面类型（API 类型） | 必填性 | 说明与填写示例 |
+|---|---|---|---|
+| `sv_scene.enabled` | **真或假 / 布尔值**（`boolean`） | **必建** | `true` 自动上架为 Scene 独立场景；改 `false` 即软下线 |
+| `sv_scene.anchor_pool` | **单行文本**（`single_line_text_field`） | **必建** | 锚定主池：`pool_1`..`pool_5`（如 `pool_4`） |
+| `sv_scene.default_bay_skus` | **JSON**（`json`） | **必建** | 默认 5–6 槽 SKU 数组，如 `["P4-06","P4-04","P4-05","P1-02","P5-05"]` |
+| `sv_scene.ca_nonfood_bays` | **JSON**（`json`） | 选填 | 加区首月非食饮替补槽位数组（纯食饮场景留空即在 `/en-ca/` 自动隐藏） |
+| `sv_scene.corner_mto` | **JSON**（`json`） | 选填 | 场景底角定制大件挂点，如 `{"sku":"MTO-CON-01","dim_d":30}` |
+| `sv_scene.pain_point_tag` | **单行文本**（`single_line_text_field`） | 可选 | 场景痛点标签，如 `30cm Countertop Depth` |
+| `sv_scene.markets_allowed` | **JSON**（`json`） | 可选 | 允许站点数组，留空默认 `["us","gb","ca","hk","au","sg"]` |
+| `sv_scene.sort_order` | **整数**（`number_integer`） | 可选 | 排序权重（越小越靠前，留空默认 `50`） |
+| `sv_scene.hero_poster_key` | **单行文本**（`single_line_text_field`） | 可选 | 场景主图 R2 键（留空回退读分类封面图） |
+| `sv_scene.warm_poster_key` | **单行文本**（`single_line_text_field`） | 可选 | 5–9 月高温季替换海报 R2 键 |
 
 ### 5.3 Shopline Webhooks 登记清单
-统一使用 HMAC-SHA256 签名（请求头 `X-Shopline-Hmac-Sha256`，密钥与 Worker `SHOPLINE_WEBHOOK_SECRET` 一致）：
+统一使用 HMAC-SHA256 签名（请求头 `X-Shopline-Hmac-Sha256`，同时兼容 Base64 与 Hex；签名密钥在 Worker 侧可配 `SHOPLINE_WEBHOOK_SECRET` 或直接复用已配的 `SHOPLINE_APP_SECRET`）：
 
-| Webhook Topic | 目标 URL | 归属 Worker |
+| Webhook 事件（Shopline 后台中文名 / Topic） | 目标 URL | 归属 Worker |
 |---|---|---|
-| `products/create`、`products/update`、`products/delete` | `https://space-vanta-catalog.<您的域>/catalog/webhook/shopline` | `space-vanta-catalog` |
-| `collections/create`、`collections/update`、`collections/delete` | `https://space-vanta-catalog.<您的域>/catalog/webhook/shopline` | `space-vanta-catalog` |
-| `orders/paid` | `https://space-vanta-bundle.<您的域>/bundle/webhook/orders-paid` | `space-vanta-bundle`（仅扣含 `_sv_priv_seat_claim="1"` 试吃行，按 `order_id` 幂等） |
+| 商品创建 / 更新 / 删除（`products/create`、`products/update`、`products/delete`） | `https://space-vanta-catalog.huzetao.workers.dev/catalog/webhook/shopline` | `space-vanta-catalog`（到事件自动拉取该商品 `sv_catalog` 元字段并入库） |
+| 商品分类创建 / 更新 / 删除（`collections/create`、`collections/update`、`collections/delete`） | `https://space-vanta-catalog.huzetao.workers.dev/catalog/webhook/shopline` | `space-vanta-catalog`（到事件自动拉取该分类 `sv_scene` 元字段并入库） |
+| 订单支付成功（`orders/paid`） | `https://space-vanta-bundle.huzetao.workers.dev/bundle/webhook/orders-paid` | `space-vanta-bundle`（仅扣含 `_sv_priv_seat_claim="1"` 试吃行，按 `order_id` 幂等） |
 
 ### 5.4 Shopline Plan 1-A 折扣码核对清单
 请确认 Shopline 后台存在以下 4 条折扣规则，与 `bundle-r002` 输出完全对应：
