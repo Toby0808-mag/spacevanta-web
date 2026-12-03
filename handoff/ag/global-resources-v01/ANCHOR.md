@@ -28,10 +28,11 @@ PROGRESS:
 
 CONSTRAINTS:
 - 严格遵循 `AGENTS.md`、`docs/protocols/00_总协议_v3.0.md`、`contracts/GLOBAL_LAYER_CONTRACT.md`。
-- 不碰 Checkout；暂未打包 `v1-2-2.zip`（已就绪，待用户指令一键出包）。
+- 不碰 Checkout；**待 `spacevanta-theme-v1-2-2.zip` Shopline OS 3.0 实机上传通过后再合入 `main`**。
 
 BRANCH_OR_PATH:
-- 分支：`ag/global-resources-v01`（已全量拉齐 P0 + Batch 1/2/3 + Privilege + Bundle/MTO L5@v02 + Wave 1A/1B/1C + 3-Worker v03）
+- 分支：`ag/global-resources-v01`（已全量拉齐 P0 + Batch 1/2/3 + Privilege + Bundle/MTO L5@v02 + Wave 1A/1B/1C + 3-Worker v03，待实机通过后合入 `main`）
+- Drive 主题包：**`spacevanta-theme-v1-2-2.zip`**（ID: `1web83H9sgpGEePHOl8mfX5ZpRTe70iKe`，4.4 MB / 1,131 文件）
 - Drive 零重叠 R2 三分包：
   1. `r2-upload-product-px-final.zip`（`1oqTsPmESKOc30Lh8WS6q1kcJiOLGXtKd`，52 文件 / 48 GLB，纯 `product/`）
   2. `r2-upload-bundle-tray-L5v02.zip`（`17jAn8QBfEBq8RTPLHRQwFgrBrISVkdHH`，39 文件 / 10 GLB，纯 `assets/bundle/`）
@@ -39,6 +40,6 @@ BRANCH_OR_PATH:
 - Drive Worker 部署包：`cloudflare_3workers_privilege_deploy_pack.zip`（`1TZ3RfVOGD3iKxj2gBZ_EDSfnvr35TlA0`，60.6 KB）
 
 NEXT:
-1. 等待用户确认是否立即打包 `spacevanta-theme-v1-2-2.zip` 上传 Drive 并合入 `main`。
+1. 等待用户完成 `spacevanta-theme-v1-2-2.zip` Shopline OS 3.0 实机上传验证反馈，通过后执行合入 `main`。
 
-UPDATED: 2026-12-03 03:56
+UPDATED: 2026-12-03 04:01
