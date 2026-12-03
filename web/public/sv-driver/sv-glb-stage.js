@@ -1192,37 +1192,42 @@ export async function mountGlbStage(container, opts) {
           }
         };
 
+        const hydrateHeroInstance = (heroTemplate) => {
+          if (!heroTemplate || disposed || slot.gen !== myGen) return;
+          const inst = cloneAndFitSubGlb(heroTemplate, slot.dims);
+          const fallbackTex = buildWarmPaperNameplateTexture(item);
+          const hasMat = bindAutoLabelTexture(inst, fallbackTex);
+          const meta = {
+            bayIdx: i,
+            skuId: item.skuId || item.sku || item.id,
+            renderTier: 'hero_3d',
+            formFactor: assets.formFactor,
+            sourceGlb: assets.heroGlbUrl,
+            hasAutoLabelMat: hasMat,
+            hasTexture: hasMat ? Boolean(fallbackTex) : true,
+            isFallbackNameplate: hasMat ? true : false,
+            minY: 0.0
+          };
+          mountBundleSubInstance(slot, myGen, item, inst, meta);
+          if (hasMat && assets.thumbUrl) {
+            loadProductTexture(assets.thumbUrl, 3000).then((tex) => {
+              if (disposed || slot.gen !== myGen || !tex) return;
+              bindAutoLabelTexture(inst, tex);
+              meta.hasTexture = true;
+              meta.isFallbackNameplate = false;
+            });
+          }
+        };
+
         if (assets.renderTier === 'hero_3d' && assets.heroGlbUrl) {
           const cachedHero = subGlbTemplateCache.get(assets.heroGlbUrl);
           if (cachedHero) {
-            const inst = cloneAndFitSubGlb(cachedHero, slot.dims);
-            mountBundleSubInstance(slot, myGen, item, inst, {
-              bayIdx: i,
-              skuId: item.skuId || item.sku || item.id,
-              renderTier: 'hero_3d',
-              formFactor: assets.formFactor,
-              sourceGlb: assets.heroGlbUrl,
-              hasAutoLabelMat: false,
-              hasTexture: true,
-              isFallbackNameplate: false,
-              minY: 0.0
-            });
+            hydrateHeroInstance(cachedHero);
           } else {
             loadSubGlbTemplate(loader, assets.heroGlbUrl, 3000).then((tpl) => {
               if (disposed || slot.gen !== myGen) return;
               if (tpl) {
-                const inst = cloneAndFitSubGlb(tpl, slot.dims);
-                mountBundleSubInstance(slot, myGen, item, inst, {
-                  bayIdx: i,
-                  skuId: item.skuId || item.sku || item.id,
-                  renderTier: 'hero_3d',
-                  formFactor: assets.formFactor,
-                  sourceGlb: assets.heroGlbUrl,
-                  hasAutoLabelMat: false,
-                  hasTexture: true,
-                  isFallbackNameplate: false,
-                  minY: 0.0
-                });
+                hydrateHeroInstance(tpl);
               } else {
                 loadSubGlbTemplate(loader, assets.baseGlbUrl, 3000).then(hydrateAutoBase);
               }

@@ -1,0 +1,234 @@
+{
+  "gate": "Gate 6 (4-Market + /en-ca/ Exact 16 SKUs + Dual-Viewport CWV & Z1 Isolation)",
+  "markets": {
+    "ca": {
+      "market": "ca",
+      "totalCount": 16,
+      "edibleCount": 0,
+      "pool4Count": 9,
+      "pool5Count": 7,
+      "wave1cStatuses": [
+        {
+          "sku": "P1-07",
+          "present": false,
+          "renderTier": null,
+          "edible": null,
+          "glbKey": null
+        },
+        {
+          "sku": "P5-06",
+          "present": false,
+          "renderTier": null,
+          "edible": null,
+          "glbKey": null
+        },
+        {
+          "sku": "P3-04",
+          "present": false,
+          "renderTier": null,
+          "edible": null,
+          "glbKey": null
+        },
+        {
+          "sku": "P4-03",
+          "present": true,
+          "renderTier": "hero_3d",
+          "edible": false,
+          "glbKey": "sv-model/product/p4-03/SV_MPROTO_P4_03_lod2.glb"
+        },
+        {
+          "sku": "P4-09",
+          "present": true,
+          "renderTier": "hero_3d",
+          "edible": false,
+          "glbKey": "sv-model/product/p4-09/SV_MPROTO_P4_09_lod2.glb"
+        },
+        {
+          "sku": "P5-09",
+          "present": true,
+          "renderTier": "hero_3d",
+          "edible": false,
+          "glbKey": "sv-model/product/p5-09/SV_MPROTO_P5_09_lod2.glb"
+        }
+      ],
+      "edibleWave1cLeaked": 0
+    },
+    "us": {
+      "market": "us",
+      "totalCount": 45,
+      "edibleCount": 29,
+      "pool4Count": 9,
+      "pool5Count": 9,
+      "wave1cStatuses": [
+        {
+          "sku": "P1-07",
+          "present": true,
+          "renderTier": "hero_3d",
+          "edible": true,
+          "glbKey": "sv-model/product/p1-07/SV_MPROTO_P1_07_lod2.glb"
+        },
+        {
+          "sku": "P5-06",
+          "present": true,
+          "renderTier": "hero_3d",
+          "edible": true,
+          "glbKey": "sv-model/product/p5-06/SV_MPROTO_P5_06_lod2.glb"
+        },
+        {
+          "sku": "P3-04",
+          "present": true,
+          "renderTier": "hero_3d",
+          "edible": true,
+          "glbKey": "sv-model/product/p3-04/SV_MPROTO_P3_04_lod2.glb"
+        },
+        {
+          "sku": "P4-03",
+          "present": true,
+          "renderTier": "hero_3d",
+          "edible": false,
+          "glbKey": "sv-model/product/p4-03/SV_MPROTO_P4_03_lod2.glb"
+        },
+        {
+          "sku": "P4-09",
+          "present": true,
+          "renderTier": "hero_3d",
+          "edible": false,
+          "glbKey": "sv-model/product/p4-09/SV_MPROTO_P4_09_lod2.glb"
+        },
+        {
+          "sku": "P5-09",
+          "present": true,
+          "renderTier": "hero_3d",
+          "edible": false,
+          "glbKey": "sv-model/product/p5-09/SV_MPROTO_P5_09_lod2.glb"
+        }
+      ],
+      "edibleWave1cLeaked": 3
+    },
+    "gb": {
+      "market": "gb",
+      "totalCount": 45,
+      "edibleCount": 29,
+      "pool4Count": 9,
+      "pool5Count": 9,
+      "wave1cStatuses": [
+        {
+          "sku": "P1-07",
+          "present": true,
+          "renderTier": "hero_3d",
+          "edible": true,
+          "glbKey": "sv-model/product/p1-07/SV_MPROTO_P1_07_lod2.glb"
+        },
+        {
+          "sku": "P5-06",
+          "present": true,
+          "renderTier": "hero_3d",
+          "edible": true,
+          "glbKey": "sv-model/product/p5-06/SV_MPROTO_P5_06_lod2.glb"
+        },
+        {
+          "sku": "P3-04",
+          "present": true,
+          "renderTier": "hero_3d",
+          "edible": true,
+          "glbKey": "sv-model/product/p3-04/SV_MPROTO_P3_04_lod2.glb"
+        },
+        {
+          "sku": "P4-03",
+          "present": true,
+          "renderTier": "hero_3d",
+          "edible": false,
+          "glbKey": "sv-model/product/p4-03/SV_MPROTO_P4_03_lod2.glb"
+        },
+        {
+          "sku": "P4-09",
+          "present": true,
+          "renderTier": "hero_3d",
+          "edible": false,
+          "glbKey": "sv-model/product/p4-09/SV_MPROTO_P4_09_lod2.glb"
+        },
+        {
+          "sku": "P5-09",
+          "present": true,
+          "renderTier": "hero_3d",
+          "edible": false,
+          "glbKey": "sv-model/product/p5-09/SV_MPROTO_P5_09_lod2.glb"
+        }
+      ],
+      "edibleWave1cLeaked": 3
+    },
+    "hk": {
+      "market": "hk",
+      "totalCount": 45,
+      "edibleCount": 29,
+      "pool4Count": 9,
+      "pool5Count": 9,
+      "wave1cStatuses": [
+        {
+          "sku": "P1-07",
+          "present": true,
+          "renderTier": "hero_3d",
+          "edible": true,
+          "glbKey": "sv-model/product/p1-07/SV_MPROTO_P1_07_lod2.glb"
+        },
+        {
+          "sku": "P5-06",
+          "present": true,
+          "renderTier": "hero_3d",
+          "edible": true,
+          "glbKey": "sv-model/product/p5-06/SV_MPROTO_P5_06_lod2.glb"
+        },
+        {
+          "sku": "P3-04",
+          "present": true,
+          "renderTier": "hero_3d",
+          "edible": true,
+          "glbKey": "sv-model/product/p3-04/SV_MPROTO_P3_04_lod2.glb"
+        },
+        {
+          "sku": "P4-03",
+          "present": true,
+          "renderTier": "hero_3d",
+          "edible": false,
+          "glbKey": "sv-model/product/p4-03/SV_MPROTO_P4_03_lod2.glb"
+        },
+        {
+          "sku": "P4-09",
+          "present": true,
+          "renderTier": "hero_3d",
+          "edible": false,
+          "glbKey": "sv-model/product/p4-09/SV_MPROTO_P4_09_lod2.glb"
+        },
+        {
+          "sku": "P5-09",
+          "present": true,
+          "renderTier": "hero_3d",
+          "edible": false,
+          "glbKey": "sv-model/product/p5-09/SV_MPROTO_P5_09_lod2.glb"
+        }
+      ],
+      "edibleWave1cLeaked": 3
+    }
+  },
+  "viewports": {
+    "desktop_1440x900": {
+      "viewportWidth": 1440,
+      "scrollWidth": 1440,
+      "horizontalOverflowPx": 0,
+      "cls": 0,
+      "lcpMs": 76,
+      "z1Transition": "0s",
+      "z1Animation": "none"
+    },
+    "mobile_375x812": {
+      "viewportWidth": 375,
+      "scrollWidth": 375,
+      "horizontalOverflowPx": 0,
+      "cls": 0,
+      "lcpMs": 116,
+      "z1Transition": "0s",
+      "z1Animation": "none"
+    }
+  },
+  "pass": true
+}

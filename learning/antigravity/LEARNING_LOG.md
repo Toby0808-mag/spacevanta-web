@@ -37,6 +37,7 @@ REVIEW|2026-12-02 11:27|ag/sv-dna-global-kit-b-v02|d-01,sv-dna-global-kit,sv-tag
 REVIEW|2026-12-02 09:41|ag/bundle-B-L5v02|auto-mproto,bundle,catalog,glb,l5v02,sfx3|0
 REVIEW|2026-12-02 12:35|ag/mto-A-L5v02|catalog-adapter,l5v02,model-ecosystem,mto,sfx3|0
 REVIEW|2026-12-02 23:09|ag/mproto-wave1A-v01|bundle,catalog-adapter,cold-p2,glb,mproto,r1,wave1a|0
+REVIEW|2026-12-03 06:26|ag/mproto-wave1C-v01|ca-16sku,cold_p2,hero_3d,mproto,wave1c|0
 <!-- /REVIEWS -->
 
 ## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
@@ -69,6 +70,7 @@ TRY|T0025|2026-12-02 11:27|ag/sv-dna-global-kit-b-v02|PASS|d-01,sv-dna-global-ki
 TRY|T0026|2026-12-02 10:31|ag/bundle-B-L5v02|PASS|auto-mproto,bundle,catalog,glb,l5v02,sfx3|完成序列B L5@v02 + PATCH-v02.1 六大模块施工、L4_RESULT: PASS 与 L3r2-B 三端终态封板|39/39 GLB全过Gate A/B/C(Khronos 0 Err/0 Warn+水密+双引擎)；CatalogFeedAdapter 45 SKU+5套Auto基底<=8KB与2款盲插新SKU全绿；Spatial Atelier 1280px CLS=0.0001与375px 38vh/62vh CLS=0/INP=23.5ms；Add This Bundle 1ms异步+480ms封箱0deg超调+SFX-3 5/5故障静默退r1；获Gemini L4_RESULT: PASS定型L3r2-B并签发FINAL.md三端交付|相较L5@v01升级双轨Hero 3D+Auto M-Proto基底架构、外置SFX-3配置、Spatial Atelier去网格台面与38/62单拇指磁吸交互，并彻底清零生产innerHTML与CLS抖动
 TRY|T0027|2026-12-02 12:49|ag/mto-A-L5v02|PASS|catalog-adapter,fusion,l3r2-a,l5v02,model-ecosystem,mto,sfx3|MTO L3r2-A (L5@v02.1) final delivery rebase & shared-layer fusion with Bundle L3r2-B|Lossless 4-part rebase onto main (PR #61/#63/#65/#66): unified CatalogFeedAdapter v1.1.0, single master SFX-3 sv-fx-model.js v1.1.0, recompiled sv-glb-stage.bundle.js, r2/r1 manifest calibration, 100% coexistence + 20/20 dual-engine GLB pass.|-
 TRY|T0028|2026-12-02 23:26|ag/mproto-wave1A-v01|PASS|bundle,catalog-adapter,cold-p2,glb,mproto,r1,wave1a|按 L5_mproto_wave1A_v01_手册.md 完成空间 1 Wave 1A 全量 4 大任务组施工与 10 项硬闸实测|完成 5+1 套水密二流形动态基底(5576-7460 B <= 8192 B, MAT_AUTO_LABEL)与 6 款主力器物真立体化(216-452 tris, 14432-28908 B <= 32768 B, minY=0.0000m)；Khronos glTF-Validator 40/40 (0 Err/0 Warn/0 Hint)；7 张 4000-4200K Cold P2 RGBA WebP (borderA=0, whiteEdge=0%, black=0%, dE2000<=0.60)；CatalogFeedAdapter /en-ca/ 精确 16 款非食饮严筛(拦截 P5-02R/P5-06) + tasting_sachet 注册与 sv-glb-stage.bundle.js 重编；Three.js 40/40 + R3F 12/12 + 4 故障静默回退 + 144 帧闭盖 0° 零穿模 + 双视口 CLS=0/INP<1ms 全绿|-
+TRY|T0029|2026-12-03 06:39|ag/mproto-wave1C-v01|PASS|ca-16sku,cold_p2,hero_3d,mproto,wave1c|Space 1 Wave 1C 6 Bespoke Hero 3D Models + 6 Cold P2 WebPs + MAT_AUTO_LABEL hero_3d support (L5@v01)|Upgraded sv-glb-stage.js hydrateHeroInstance so hero_3d GLBs containing MAT_AUTO_LABEL (P5-06, P3-04) support blind-plug 1:1 texture injection and 404 warm-paper debossed nameplate fallback; 0.1mm non-coplanar joinery reveals keep multi-part P4-09/P5-09 100% watertight; 42/42 Khronos 0/0/0, 0 byte Wave 1A drift.|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）
@@ -87,4 +89,5 @@ SUCC|T0024|2026-12-02 09:40|cfops,l5v02,mto,request,sfx3|待 Gemini 复核 V1/P1
 SUCC|T0025|2026-12-02 11:27|d-01,sv-dna-global-kit,sv-tagcard|Merge Track 1 to main and execute Track 2/3/4 (global-cart, global-pdp, global-collection)
 SUCC|T0026|2026-12-02 10:31|auto-mproto,bundle,catalog,glb,l5v02,sfx3|L3r2-B (L5@v02) 三端终态封板合入 main，作为 ag/mto-A-L5v02 共享驱动层变基并流基准
 SUCC|T0028|2026-12-02 23:26|bundle,catalog-adapter,cold-p2,glb,mproto,r1,wave1a|合入 PR #73 (design/mproto-wave1A-v01-docs) 与本施工 PR，按 PR #72 CFOPS 上传 R2 并执行精确 URL Custom Purge，随后签发 FINAL.md 封板
+SUCC|T0029|2026-12-03 06:39|ca-16sku,cold_p2,hero_3d,mproto,wave1c|Await Gemini engineering L4 PASS sign-off and real-device iOS/Android check before merging Wave 1A -> Wave 1C; keep RESERVED_SLOT_3 paused until Wave 1C L4 PASS.
 <!-- /SUCCESS -->

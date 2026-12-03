@@ -1,0 +1,346 @@
+{
+  "totalGlbs": 42,
+  "passed": 42,
+  "totalErrors": 0,
+  "totalWarnings": 0,
+  "totalHints": 0,
+  "allZeroIssues": true,
+  "results": [
+    {
+      "file": "assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_craft_box.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 1
+    },
+    {
+      "file": "assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_flat_case.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 1
+    },
+    {
+      "file": "assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_pouch.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 1
+    },
+    {
+      "file": "assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_stick_box.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 1
+    },
+    {
+      "file": "assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_tasting_sachet.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 1
+    },
+    {
+      "file": "assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_tin_jar.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 1
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P1_01_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P1_02_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P1_05R_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P1_06_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P1_07_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P1_08_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P2_01_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P2_02_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P2_04R_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P2_08R_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P2_09_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_01_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_02_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_03_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_04_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 1
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_05_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_06_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_08_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_09R_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_01_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_02_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_03_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_04_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_05_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_06_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_07_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_08_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_09_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_01_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_02R_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_03R_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_04_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_05_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_06_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 1
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_08_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    },
+    {
+      "file": "assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_09_lod2.glb",
+      "valid": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numHints": 0,
+      "numInfos": 0
+    }
+  ]
+}

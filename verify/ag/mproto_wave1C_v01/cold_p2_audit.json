@@ -1,0 +1,79 @@
+{
+  "total": 6,
+  "passed": 6,
+  "lightingK": "4000-4200K",
+  "results": [
+    {
+      "sku": "P1-07",
+      "file": "SV_MPROTO_P1_07_cold_p2.webp",
+      "bytes": 3950,
+      "resolution": "320x320",
+      "borderAlphaMax": 0,
+      "edgeNearWhitePct": 0.0,
+      "pureBlackPct": 0.0,
+      "deltaE2000": 0.6236,
+      "opaquePixels": 35106,
+      "pass": true
+    },
+    {
+      "sku": "P5-06",
+      "file": "SV_MPROTO_P5_06_cold_p2.webp",
+      "bytes": 6194,
+      "resolution": "320x320",
+      "borderAlphaMax": 0,
+      "edgeNearWhitePct": 0.0,
+      "pureBlackPct": 0.0,
+      "deltaE2000": 0.114,
+      "opaquePixels": 36625,
+      "pass": true
+    },
+    {
+      "sku": "P3-04",
+      "file": "SV_MPROTO_P3_04_cold_p2.webp",
+      "bytes": 4218,
+      "resolution": "320x320",
+      "borderAlphaMax": 0,
+      "edgeNearWhitePct": 0.0,
+      "pureBlackPct": 0.0,
+      "deltaE2000": 0.0881,
+      "opaquePixels": 38339,
+      "pass": true
+    },
+    {
+      "sku": "P4-03",
+      "file": "SV_MPROTO_P4_03_cold_p2.webp",
+      "bytes": 5564,
+      "resolution": "320x320",
+      "borderAlphaMax": 0,
+      "edgeNearWhitePct": 0.0,
+      "pureBlackPct": 0.0,
+      "deltaE2000": 0.2564,
+      "opaquePixels": 25043,
+      "pass": true
+    },
+    {
+      "sku": "P4-09",
+      "file": "SV_MPROTO_P4_09_cold_p2.webp",
+      "bytes": 5790,
+      "resolution": "320x320",
+      "borderAlphaMax": 0,
+      "edgeNearWhitePct": 0.0,
+      "pureBlackPct": 0.0,
+      "deltaE2000": 0.0398,
+      "opaquePixels": 34839,
+      "pass": true
+    },
+    {
+      "sku": "P5-09",
+      "file": "SV_MPROTO_P5_09_cold_p2.webp",
+      "bytes": 6078,
+      "resolution": "320x320",
+      "borderAlphaMax": 0,
+      "edgeNearWhitePct": 0.0,
+      "pureBlackPct": 0.0,
+      "deltaE2000": 0.2012,
+      "opaquePixels": 38931,
+      "pass": true
+    }
+  ]
+}

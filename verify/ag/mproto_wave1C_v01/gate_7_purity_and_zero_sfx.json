@@ -1,0 +1,15 @@
+{
+  "gate": "Gate 7 (Purity, Zero New SFX, Zero Child_Tray_B / Checkout / protected-data Touch)",
+  "purity": {
+    "sfxFilesTouchedVsWave1A": 0,
+    "childTrayBTouched": 0,
+    "protectedOrCheckoutTouched": 0,
+    "squeezeHoneyHits": 0,
+    "soldByHits": 0,
+    "spaceExpressHits": 0,
+    "r2DevHits": 0,
+    "innerHtmlInStageJs": 0,
+    "externalCdnHits": 0
+  },
+  "pass": true
+}

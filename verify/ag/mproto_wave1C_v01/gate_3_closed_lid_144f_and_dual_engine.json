@@ -1,0 +1,164 @@
+{
+  "gate": "Gate 3 (Dual-Engine Three.js + R3F + 0-deg Closed-Lid 144-Frame Zero Clipping + Food 0% Blue Bleed)",
+  "threeJs": {
+    "threeLoad": [
+      {
+        "url": "/assets/3d/products/bundle_B_mproto/SV_MPROTO_P1_07_lod2.glb",
+        "ok": true,
+        "ms": 6.6,
+        "meshes": 4,
+        "triangles": 360,
+        "dimsMm": [
+          54,
+          54,
+          25.2
+        ],
+        "minY": 0,
+        "clearanceToLidMm": 3.3,
+        "hasAutoLabel": false,
+        "uvBounds": null
+      },
+      {
+        "url": "/assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_06_lod2.glb",
+        "ok": true,
+        "ms": 6.3,
+        "meshes": 4,
+        "triangles": 332,
+        "dimsMm": [
+          66,
+          78,
+          24.8
+        ],
+        "minY": 0,
+        "clearanceToLidMm": 3.7,
+        "hasAutoLabel": true,
+        "uvBounds": [
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "url": "/assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_04_lod2.glb",
+        "ok": true,
+        "ms": 5.1,
+        "meshes": 4,
+        "triangles": 268,
+        "dimsMm": [
+          68,
+          76,
+          23.6
+        ],
+        "minY": 0,
+        "clearanceToLidMm": 4.9,
+        "hasAutoLabel": true,
+        "uvBounds": [
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "url": "/assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_03_lod2.glb",
+        "ok": true,
+        "ms": 6.2,
+        "meshes": 6,
+        "triangles": 424,
+        "dimsMm": [
+          52,
+          80,
+          15.8
+        ],
+        "minY": 0,
+        "clearanceToLidMm": 12.7,
+        "hasAutoLabel": false,
+        "uvBounds": null
+      },
+      {
+        "url": "/assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_09_lod2.glb",
+        "ok": true,
+        "ms": 4.1,
+        "meshes": 4,
+        "triangles": 240,
+        "dimsMm": [
+          58,
+          80,
+          25
+        ],
+        "minY": 0,
+        "clearanceToLidMm": 3.5,
+        "hasAutoLabel": false,
+        "uvBounds": null
+      },
+      {
+        "url": "/assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_09_lod2.glb",
+        "ok": true,
+        "ms": 4.8,
+        "meshes": 3,
+        "triangles": 204,
+        "dimsMm": [
+          72,
+          76,
+          14.5
+        ],
+        "minY": 0,
+        "clearanceToLidMm": 14,
+        "hasAutoLabel": false,
+        "uvBounds": null
+      }
+    ],
+    "closedLid144Frames": {
+      "frames": 144,
+      "totalClipping": 0,
+      "minClearanceMm": 3.3,
+      "pass": true
+    },
+    "foodZoneBlueBleedPct": {
+      "SV_MPROTO_P1_07_lod2.glb": 0,
+      "SV_MPROTO_P5_06_lod2.glb": 0,
+      "SV_MPROTO_P3_04_lod2.glb": 0
+    }
+  },
+  "r3fDreiUseGLTF": [
+    {
+      "url": "/assets/3d/products/bundle_B_mproto/SV_MPROTO_P1_07_lod2.glb",
+      "ok": true,
+      "meshes": 4,
+      "ms": 151.6
+    },
+    {
+      "url": "/assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_06_lod2.glb",
+      "ok": true,
+      "meshes": 4,
+      "ms": 16.7
+    },
+    {
+      "url": "/assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_04_lod2.glb",
+      "ok": true,
+      "meshes": 4,
+      "ms": 10.5
+    },
+    {
+      "url": "/assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_03_lod2.glb",
+      "ok": true,
+      "meshes": 6,
+      "ms": 14.1
+    },
+    {
+      "url": "/assets/3d/products/bundle_B_mproto/SV_MPROTO_P4_09_lod2.glb",
+      "ok": true,
+      "meshes": 4,
+      "ms": 13
+    },
+    {
+      "url": "/assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_09_lod2.glb",
+      "ok": true,
+      "meshes": 3,
+      "ms": 10.1
+    }
+  ],
+  "pageErrors": [],
+  "pass": true
+}

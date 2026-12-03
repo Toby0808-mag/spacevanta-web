@@ -244,11 +244,11 @@
       "title": "Freeze-Dried Cold-Steep Oolong Tea Crystal Cups",
       "maker": "Fujian Leaf Guild",
       "eligible": true,
-      "renderTier": "auto_mproto",
-      "glbKey": null,
+      "renderTier": "hero_3d",
+      "glbKey": "sv-model/product/p1-07/SV_MPROTO_P1_07_lod2.glb",
       "formFactor": "tin_jar",
-      "textureThumbUrl": null,
-      "coldPosterKey": null,
+      "textureThumbUrl": "sv-model/product/p1-07/SV_MPROTO_P1_07_cold_p2.webp",
+      "coldPosterKey": "sv-model/product/p1-07/SV_MPROTO_P1_07_cold_p2.webp",
       "dietTags": [
         "nut-free",
         "zero-added-sugar",
@@ -740,11 +740,11 @@
       "title": "100% Single-Origin Freeze-Dried Fruit Crisps",
       "maker": "Shandong Orchard Freeze-Dry",
       "eligible": true,
-      "renderTier": "auto_mproto",
-      "glbKey": null,
+      "renderTier": "hero_3d",
+      "glbKey": "sv-model/product/p3-04/SV_MPROTO_P3_04_lod2.glb",
       "formFactor": "pouch",
-      "textureThumbUrl": null,
-      "coldPosterKey": null,
+      "textureThumbUrl": "sv-model/product/p3-04/SV_MPROTO_P3_04_cold_p2.webp",
+      "coldPosterKey": "sv-model/product/p3-04/SV_MPROTO_P3_04_cold_p2.webp",
       "dietTags": [
         "nut-free",
         "caffeine-free",
@@ -1004,11 +1004,11 @@
       "title": "Precision Stainless Kitchen & Herb Shears (SV Micro-Engraved)",
       "maker": "Yangjiang Steel Guild",
       "eligible": true,
-      "renderTier": "auto_mproto",
-      "glbKey": null,
+      "renderTier": "hero_3d",
+      "glbKey": "sv-model/product/p4-03/SV_MPROTO_P4_03_lod2.glb",
       "formFactor": "flat_case",
-      "textureThumbUrl": null,
-      "coldPosterKey": null,
+      "textureThumbUrl": "sv-model/product/p4-03/SV_MPROTO_P4_03_cold_p2.webp",
+      "coldPosterKey": "sv-model/product/p4-03/SV_MPROTO_P4_03_cold_p2.webp",
       "dietTags": [
         "nut-free",
         "caffeine-free",
@@ -1208,11 +1208,11 @@
       "title": "Minimalist Bamboo Desk Cable & Tea Organizer Box",
       "maker": "Anji Craft Guild",
       "eligible": true,
-      "renderTier": "auto_mproto",
-      "glbKey": null,
+      "renderTier": "hero_3d",
+      "glbKey": "sv-model/product/p4-09/SV_MPROTO_P4_09_lod2.glb",
       "formFactor": "craft_box",
-      "textureThumbUrl": null,
-      "coldPosterKey": null,
+      "textureThumbUrl": "sv-model/product/p4-09/SV_MPROTO_P4_09_cold_p2.webp",
+      "coldPosterKey": "sv-model/product/p4-09/SV_MPROTO_P4_09_cold_p2.webp",
       "dietTags": [
         "nut-free",
         "caffeine-free",
@@ -1410,11 +1410,11 @@
       "title": "48h Micro-Batch Fresh-Roasted Specialty Coffee Beans (Named Label)",
       "maker": "Shenzhen Micro-Roastery",
       "eligible": true,
-      "renderTier": "auto_mproto",
-      "glbKey": null,
+      "renderTier": "hero_3d",
+      "glbKey": "sv-model/product/p5-06/SV_MPROTO_P5_06_lod2.glb",
       "formFactor": "pouch",
-      "textureThumbUrl": null,
-      "coldPosterKey": null,
+      "textureThumbUrl": "sv-model/product/p5-06/SV_MPROTO_P5_06_cold_p2.webp",
+      "coldPosterKey": "sv-model/product/p5-06/SV_MPROTO_P5_06_cold_p2.webp",
       "dietTags": [
         "nut-free",
         "zero-added-sugar",
@@ -1510,11 +1510,11 @@
       "title": "12/16-Inch Modular Wire Shelf Solid Wood Lid Plate (Laser Mark)",
       "maker": "Pearl River Woodcraft",
       "eligible": true,
-      "renderTier": "auto_mproto",
-      "glbKey": null,
+      "renderTier": "hero_3d",
+      "glbKey": "sv-model/product/p5-09/SV_MPROTO_P5_09_lod2.glb",
       "formFactor": "flat_case",
-      "textureThumbUrl": null,
-      "coldPosterKey": null,
+      "textureThumbUrl": "sv-model/product/p5-09/SV_MPROTO_P5_09_cold_p2.webp",
+      "coldPosterKey": "sv-model/product/p5-09/SV_MPROTO_P5_09_cold_p2.webp",
       "dietTags": [
         "nut-free",
         "caffeine-free",
@@ -1563,6 +1563,22 @@
       "hk",
       "au",
       "sg"
+    ]
+  },
+  "wave1cL5": {
+    "l5Version": "L5@v01",
+    "branch": "ag/mproto-wave1C-v01",
+    "hero3dUpgradedSkus": [
+      "P1-07",
+      "P5-06",
+      "P3-04",
+      "P4-03",
+      "P4-09",
+      "P5-09"
+    ],
+    "autoLabelHeroSkus": [
+      "P5-06",
+      "P3-04"
     ]
   }
 }

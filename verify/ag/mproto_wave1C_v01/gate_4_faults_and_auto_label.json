@@ -1,0 +1,89 @@
+{
+  "gate": "Gate 4 (4-Class GLB Faults -> Cold P2 + MAT_AUTO_LABEL Blind-Plug & 404 Nameplate on P5-06/P3-04)",
+  "uncaughtPageErrors": [],
+  "results": {
+    "faults": {
+      "http404": {
+        "ok": false,
+        "fallback": "cold_p2",
+        "reason": "http_404",
+        "ms": 3
+      },
+      "http503": {
+        "ok": false,
+        "fallback": "cold_p2",
+        "reason": "http_503",
+        "ms": 6
+      },
+      "corruptBinary": {
+        "ok": false,
+        "fallback": "cold_p2",
+        "reason": "corrupt_binary",
+        "ms": 4
+      },
+      "timeout3000ms": {
+        "ok": false,
+        "fallback": "cold_p2",
+        "reason": "timeout_3000ms",
+        "ms": 3001
+      }
+    },
+    "blindPlugValid": [
+      {
+        "bayIdx": 0,
+        "skuId": "P5-06",
+        "renderTier": "hero_3d",
+        "formFactor": "pouch",
+        "sourceGlb": "/assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_06_lod2.glb",
+        "hasAutoLabelMat": true,
+        "hasTexture": true,
+        "isFallbackNameplate": false,
+        "minY": 0
+      },
+      {
+        "bayIdx": 1,
+        "skuId": "P3-04",
+        "renderTier": "hero_3d",
+        "formFactor": "pouch",
+        "sourceGlb": "/assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_04_lod2.glb",
+        "hasAutoLabelMat": true,
+        "hasTexture": true,
+        "isFallbackNameplate": false,
+        "minY": 0
+      },
+      null,
+      null,
+      null,
+      null
+    ],
+    "blindPlug404Fallback": [
+      {
+        "bayIdx": 0,
+        "skuId": "P5-06",
+        "renderTier": "hero_3d",
+        "formFactor": "pouch",
+        "sourceGlb": "/assets/3d/products/bundle_B_mproto/SV_MPROTO_P5_06_lod2.glb",
+        "hasAutoLabelMat": true,
+        "hasTexture": true,
+        "isFallbackNameplate": true,
+        "minY": 0
+      },
+      {
+        "bayIdx": 1,
+        "skuId": "P3-04",
+        "renderTier": "hero_3d",
+        "formFactor": "pouch",
+        "sourceGlb": "/assets/3d/products/bundle_B_mproto/SV_MPROTO_P3_04_lod2.glb",
+        "hasAutoLabelMat": true,
+        "hasTexture": true,
+        "isFallbackNameplate": true,
+        "minY": 0
+      },
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "pass": true
+}
