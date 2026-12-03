@@ -1,0 +1,67 @@
+{
+  "gate": "Gates 9 & 10 (Dual-Viewport CWV + S0 Zero-3D First Paint + Purity Audit)",
+  "viewports": {
+    "desktop_1440x900": {
+      "viewportWidth": 1440,
+      "scrollWidth": 1440,
+      "horizontalOverflowPx": 0,
+      "cls": 0,
+      "lcpMs": 76,
+      "s0Active3DCanvases": 0,
+      "s0Posters": [
+        {
+          "id": "poster-tumbler",
+          "complete": true,
+          "nw": 640,
+          "nh": 640
+        },
+        {
+          "id": "poster-choco",
+          "complete": true,
+          "nw": 640,
+          "nh": 640
+        }
+      ],
+      "pageErrors": []
+    },
+    "mobile_375x812": {
+      "viewportWidth": 375,
+      "scrollWidth": 375,
+      "horizontalOverflowPx": 0,
+      "cls": 0,
+      "lcpMs": 100,
+      "s0Active3DCanvases": 0,
+      "s0Posters": [
+        {
+          "id": "poster-tumbler",
+          "complete": true,
+          "nw": 640,
+          "nh": 640
+        },
+        {
+          "id": "poster-choco",
+          "complete": true,
+          "nw": 640,
+          "nh": 640
+        }
+      ],
+      "pageErrors": []
+    }
+  },
+  "webglFramePacing": {
+    "rendererBackend": "Headless Chromium ANGLE SwiftShader (software WebGL - real device iOS/Android GPU check required per 17 §5 T05)",
+    "framesSampled": 30,
+    "avgFrameMs": 18.63,
+    "estimatedFps": 53.7
+  },
+  "purity": {
+    "squeezeHoneyHits": 0,
+    "soldByHits": 0,
+    "spaceExpressHits": 0,
+    "r2DevHits": 0,
+    "innerHtmlHits": 0,
+    "externalCdnHits": 0,
+    "bareHexHitsInWeb": 0
+  },
+  "pass": true
+}

@@ -1,0 +1,731 @@
+{
+  "gate": "Gate B (Khronos glTF-Validator 0/0/0 + Watertight 2-Manifold + Anchors)",
+  "khronosSummary": {
+    "totalGlbs": 6,
+    "passed": 6,
+    "totalErrors": 0,
+    "totalWarnings": 0,
+    "totalHints": 0,
+    "results": [
+      {
+        "file": "assets/3d/products/sku_oil_coffee_tumbler/prod_scene_tumbler_v01.glb",
+        "valid": true,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numHints": 0,
+        "messages": [
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/8"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/9"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/10"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/11"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/12"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/13"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/14"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/15"
+          },
+          {
+            "code": "IMAGE_NPOT_DIMENSIONS",
+            "message": "Image has non-power-of-two dimensions: 384x384.",
+            "severity": 2,
+            "pointer": "/images/0"
+          },
+          {
+            "code": "IMAGE_NPOT_DIMENSIONS",
+            "message": "Image has non-power-of-two dimensions: 384x384.",
+            "severity": 2,
+            "pointer": "/images/1"
+          }
+        ]
+      },
+      {
+        "file": "assets/3d/products/sku_oil_coffee_tumbler/prod_scene_tumbler_v01_lod1.glb",
+        "valid": true,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numHints": 0,
+        "messages": [
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/8"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/9"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/10"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/11"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/12"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/13"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/14"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/15"
+          }
+        ]
+      },
+      {
+        "file": "assets/3d/products/sku_oil_coffee_tumbler/prod_scene_tumbler_v01_lod2.glb",
+        "valid": true,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numHints": 0,
+        "messages": [
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/8"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/9"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/10"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/11"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/12"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/13"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/14"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/15"
+          }
+        ]
+      },
+      {
+        "file": "assets/3d/products/sku_choco_gift_box/prod_scene_choco_v01.glb",
+        "valid": true,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numHints": 0,
+        "messages": [
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/4"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/6"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/8"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/10"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/12"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/14"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/16"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/18"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/20"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/22"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/24"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/26"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/28"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/29"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/30"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/31"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/32"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/33"
+          }
+        ]
+      },
+      {
+        "file": "assets/3d/products/sku_choco_gift_box/prod_scene_choco_v01_lod1.glb",
+        "valid": true,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numHints": 0,
+        "messages": [
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/4"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/6"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/8"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/10"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/12"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/14"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/16"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/18"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/20"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/22"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/24"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/26"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/28"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/29"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/30"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/31"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/32"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/33"
+          }
+        ]
+      },
+      {
+        "file": "assets/3d/products/sku_choco_gift_box/prod_scene_choco_v01_lod2.glb",
+        "valid": true,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numHints": 0,
+        "messages": [
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/4"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/6"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/8"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/10"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/12"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/14"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/16"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/18"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/20"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/22"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/24"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/26"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/28"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/29"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/30"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/31"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/32"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/33"
+          }
+        ]
+      }
+    ]
+  },
+  "watertightAndAnchors": [
+    {
+      "label": "tumbler_lod0",
+      "file": "assets/3d/products/sku_oil_coffee_tumbler/prod_scene_tumbler_v01.glb",
+      "meshCount": 6,
+      "allMeshesWatertight": true,
+      "totalNonManifold": 0,
+      "totalBoundary": 0,
+      "details": {
+        "requiredAnchors": [
+          "HS_TUMBLER_01",
+          "HS_TUMBLER_02",
+          "HS_TUMBLER_03",
+          "HS_TUMBLER_04",
+          "HS_TUMBLER_05",
+          "HS_TUMBLER_06",
+          "SVFX_tumbler_rim_aura",
+          "SVFX_stage_pedestal"
+        ],
+        "missingAnchors": [],
+        "animations": [
+          "clip_lid_peek"
+        ],
+        "hasClipLidPeek": true,
+        "hasFakeOuterScale": false,
+        "hasEmbeddedLights": false,
+        "extensionsUsed": [
+          "KHR_materials_clearcoat"
+        ],
+        "extensionsRequired": [],
+        "anchorAndPurityPass": true
+      }
+    },
+    {
+      "label": "tumbler_lod1",
+      "file": "assets/3d/products/sku_oil_coffee_tumbler/prod_scene_tumbler_v01_lod1.glb",
+      "meshCount": 6,
+      "allMeshesWatertight": true,
+      "totalNonManifold": 0,
+      "totalBoundary": 0,
+      "details": {
+        "requiredAnchors": [
+          "HS_TUMBLER_01",
+          "HS_TUMBLER_02",
+          "HS_TUMBLER_03",
+          "HS_TUMBLER_04",
+          "HS_TUMBLER_05",
+          "HS_TUMBLER_06",
+          "SVFX_tumbler_rim_aura",
+          "SVFX_stage_pedestal"
+        ],
+        "missingAnchors": [],
+        "animations": [
+          "clip_lid_peek"
+        ],
+        "hasClipLidPeek": true,
+        "hasFakeOuterScale": false,
+        "hasEmbeddedLights": false,
+        "extensionsUsed": [
+          "KHR_materials_clearcoat"
+        ],
+        "extensionsRequired": [],
+        "anchorAndPurityPass": true
+      }
+    },
+    {
+      "label": "tumbler_lod2",
+      "file": "assets/3d/products/sku_oil_coffee_tumbler/prod_scene_tumbler_v01_lod2.glb",
+      "meshCount": 6,
+      "allMeshesWatertight": true,
+      "totalNonManifold": 0,
+      "totalBoundary": 0,
+      "details": {
+        "requiredAnchors": [
+          "HS_TUMBLER_01",
+          "HS_TUMBLER_02",
+          "HS_TUMBLER_03",
+          "HS_TUMBLER_04",
+          "HS_TUMBLER_05",
+          "HS_TUMBLER_06",
+          "SVFX_tumbler_rim_aura",
+          "SVFX_stage_pedestal"
+        ],
+        "missingAnchors": [],
+        "animations": [
+          "clip_lid_peek"
+        ],
+        "hasClipLidPeek": true,
+        "hasFakeOuterScale": false,
+        "hasEmbeddedLights": false,
+        "extensionsUsed": [],
+        "extensionsRequired": [],
+        "anchorAndPurityPass": true
+      }
+    },
+    {
+      "label": "choco_lod0",
+      "file": "assets/3d/products/sku_choco_gift_box/prod_scene_choco_v01.glb",
+      "meshCount": 15,
+      "allMeshesWatertight": true,
+      "totalNonManifold": 0,
+      "totalBoundary": 0,
+      "details": {
+        "requiredAnchorsCount": 30,
+        "missingAnchors": [],
+        "animations": [
+          "clip_box_slide"
+        ],
+        "hasClipBoxSlide": true,
+        "independentPiecesCount": 12,
+        "all12PiecesWatertight": true,
+        "all12PiecesBottomPivotY0": true,
+        "woodSeamTranslation": [
+          0.0,
+          0.017,
+          0.0735
+        ],
+        "hasEmbeddedLights": false,
+        "extensionsUsed": [
+          "KHR_materials_clearcoat"
+        ],
+        "extensionsRequired": [],
+        "anchorAndPurityPass": true
+      }
+    },
+    {
+      "label": "choco_lod1",
+      "file": "assets/3d/products/sku_choco_gift_box/prod_scene_choco_v01_lod1.glb",
+      "meshCount": 15,
+      "allMeshesWatertight": true,
+      "totalNonManifold": 0,
+      "totalBoundary": 0,
+      "details": {
+        "requiredAnchorsCount": 30,
+        "missingAnchors": [],
+        "animations": [
+          "clip_box_slide"
+        ],
+        "hasClipBoxSlide": true,
+        "independentPiecesCount": 12,
+        "all12PiecesWatertight": true,
+        "all12PiecesBottomPivotY0": true,
+        "woodSeamTranslation": [
+          0.0,
+          0.017,
+          0.0735
+        ],
+        "hasEmbeddedLights": false,
+        "extensionsUsed": [
+          "KHR_materials_clearcoat"
+        ],
+        "extensionsRequired": [],
+        "anchorAndPurityPass": true
+      }
+    },
+    {
+      "label": "choco_lod2",
+      "file": "assets/3d/products/sku_choco_gift_box/prod_scene_choco_v01_lod2.glb",
+      "meshCount": 15,
+      "allMeshesWatertight": true,
+      "totalNonManifold": 0,
+      "totalBoundary": 0,
+      "details": {
+        "requiredAnchorsCount": 30,
+        "missingAnchors": [],
+        "animations": [
+          "clip_box_slide"
+        ],
+        "hasClipBoxSlide": true,
+        "independentPiecesCount": 12,
+        "all12PiecesWatertight": true,
+        "all12PiecesBottomPivotY0": true,
+        "woodSeamTranslation": [
+          0.0,
+          0.017,
+          0.0735
+        ],
+        "hasEmbeddedLights": false,
+        "extensionsUsed": [],
+        "extensionsRequired": [],
+        "anchorAndPurityPass": true
+      }
+    }
+  ],
+  "pass": true
+}

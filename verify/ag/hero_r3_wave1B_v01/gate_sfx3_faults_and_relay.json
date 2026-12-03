@@ -1,0 +1,118 @@
+{
+  "gate": "Gate 8 (5-Class SFX-3 Fault Injections F1-F5 + ViewportFocusRelay Reserved Slot 3)",
+  "uncaughtPageErrors": [],
+  "results": {
+    "F1_missingAnchor": {
+      "active": false,
+      "tier": "r1",
+      "reason": "missing_anchor:HS_TUMBLER_02",
+      "profile": null,
+      "fallback": "r1"
+    },
+    "F2_sha256Mismatch": {
+      "active": false,
+      "tier": "r1",
+      "reason": "sha256_mismatch",
+      "profile": null,
+      "fallback": "r1"
+    },
+    "F3_http404": {
+      "active": false,
+      "tier": "r1",
+      "reason": "http_404",
+      "profile": null,
+      "fallback": "r1"
+    },
+    "F3_http503": {
+      "active": false,
+      "tier": "r1",
+      "reason": "http_503",
+      "profile": null,
+      "fallback": "r1"
+    },
+    "F3_corruptJson": {
+      "active": false,
+      "tier": "r1",
+      "reason": "corrupt_profile",
+      "profile": null,
+      "fallback": "r1"
+    },
+    "F4_timeout3000ms": {
+      "result": {
+        "active": false,
+        "tier": "r1",
+        "reason": "timeout_3000ms",
+        "profile": null,
+        "fallback": "s0_poster"
+      },
+      "elapsedMs": 3002
+    },
+    "F5_webglContextLost": {
+      "attachedOkBeforeLoss": true,
+      "eventDefaultPrevented": true,
+      "isDegradedAfterLoss": true,
+      "fallbackPayload": {
+        "fault": "webgl_context_lost",
+        "fallback": "s0_poster",
+        "coldPoster": "web/public/sv-model/posters/prod_scene_tumbler_v01_s0.webp"
+      }
+    },
+    "viewportFocusRelay": {
+      "state": {
+        "maxHotPerScreen": 3,
+        "maxHotSiteWide": 4,
+        "activeHotCount": 3,
+        "activeIds": [
+          "extra_slot_5",
+          "extra_slot_4",
+          "prod_scene_choco_v01"
+        ],
+        "slots": [
+          {
+            "id": "scene_bundle_hero_r3",
+            "slotIndex": 3,
+            "status": "RESERVED_SLOT_3",
+            "active": false,
+            "autoDownload": false
+          },
+          {
+            "id": "prod_scene_tumbler_v01",
+            "slotIndex": 1,
+            "status": "ACTIVE",
+            "active": false,
+            "autoDownload": true
+          },
+          {
+            "id": "prod_scene_choco_v01",
+            "slotIndex": 2,
+            "status": "ACTIVE",
+            "active": true,
+            "autoDownload": true
+          },
+          {
+            "id": "extra_slot_4",
+            "slotIndex": 4,
+            "status": "ACTIVE",
+            "active": true,
+            "autoDownload": true
+          },
+          {
+            "id": "extra_slot_5",
+            "slotIndex": 5,
+            "status": "ACTIVE",
+            "active": true,
+            "autoDownload": true
+          }
+        ]
+      },
+      "reservedSlot3": {
+        "id": "scene_bundle_hero_r3",
+        "slotIndex": 3,
+        "status": "RESERVED_SLOT_3",
+        "active": false,
+        "autoDownload": false
+      }
+    }
+  },
+  "pass": true
+}
