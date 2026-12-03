@@ -50,11 +50,16 @@
         "mesh_tumbler_scale_450"
       ],
       "in_repo": true,
-      "sha256": "9c943819d0793ef77d6f3b09cc377502a6ff6f5c38d05941242fbc1e04661775",
-      "bytes": 6394768,
+      "sha256": "70f8561b7985f84951e655a5d3946df7f8ac36dca544aafa399cb411dbc2a6ed",
+      "bytes": 6425304,
       "triangles": 58404,
       "bboxMinY": 0,
-      "loadParseMs": 603.4
+      "bboxSize": [
+        0.114,
+        0.181,
+        0.0948
+      ],
+      "loadParseMs": 905.4
     },
     {
       "file": "prod_scene_tumbler_v01_lod1.glb",
@@ -76,11 +81,16 @@
         "clip_tumbler_lanyard_sway"
       ],
       "in_repo": true,
-      "sha256": "d4d7d6a83919cfc9d4ad70f4e167fe2a5040fe898fb5d905268ad470723be8f4",
-      "bytes": 733268,
+      "sha256": "45369d2bc2658dc049d53050846dfe493c8f4080b1fd87a73bfdcf5b231c013d",
+      "bytes": 738092,
       "triangles": 26200,
       "bboxMinY": 0,
-      "loadParseMs": 97.1
+      "bboxSize": [
+        0.114,
+        0.181,
+        0.0948
+      ],
+      "loadParseMs": 132.2
     },
     {
       "file": "prod_scene_tumbler_v01_lod2.glb",
@@ -93,7 +103,7 @@
       "key": "sv-model/product/p4-01/prod_scene_tumbler_v01_lod2.glb",
       "canonical_key": "sv-model/product/p4-01/prod_scene_tumbler_v01_lod2.glb",
       "compat_key": "product/prod_scene_tumbler_v01_lod2.glb",
-      "bundle_mproto_key": "sv-model/product/mproto/SV_MPROTO_P4_01_lod2.glb",
+      "bundle_mproto_key": "sv-model/product/p4-01/SV_MPROTO_P4_01_lod2.glb",
       "l5_budget_bytes": 358400,
       "r3_stage_aura_present": false,
       "animations": [
@@ -103,11 +113,16 @@
         "clip_tumbler_lanyard_sway"
       ],
       "in_repo": true,
-      "sha256": "fe83d1a984cc5f49bc79a399cbc7771b7d7dece8426904fc4831acd63d81a367",
-      "bytes": 153264,
+      "sha256": "d57be8534355cfaeb71f68e82c2e9ac70e175737260c2e8bd476293cddc4918c",
+      "bytes": 154212,
       "triangles": 13264,
       "bboxMinY": 0,
-      "loadParseMs": 42.4
+      "bboxSize": [
+        0.114,
+        0.181,
+        0.0948
+      ],
+      "loadParseMs": 46
     }
   ]
 }

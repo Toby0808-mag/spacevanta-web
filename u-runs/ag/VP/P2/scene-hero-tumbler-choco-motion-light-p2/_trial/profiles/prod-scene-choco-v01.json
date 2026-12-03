@@ -8,11 +8,11 @@
   "tier": "r3",
   "zone": "Z3",
   "intensity": "I3",
-  "model_sha256": "536226655dce472762381e265c03ae8b6090943b6855f5bf3722b92c3025c45f",
+  "model_sha256": "9a37fb2b5b384c4d7c1b1bf949c96368170358b1d28ada162b8c9436bdfd7c55",
   "lod_sha256": {
-    "lod0": "536226655dce472762381e265c03ae8b6090943b6855f5bf3722b92c3025c45f",
-    "lod1": "5c2f6b7f4116592230ea97bcde7f4df40431aaf425129878884cbe86dca6b4d0",
-    "lod2": "0d275d88ac7e821bdf6efad565f225e39e18f65fec7d1b1161c5d00c26b262cc"
+    "lod0": "9a37fb2b5b384c4d7c1b1bf949c96368170358b1d28ada162b8c9436bdfd7c55",
+    "lod1": "1830c21a4b3ed78dc5da5eff9121708bb656628c9f3a17c02445d51a8ff5aa9d",
+    "lod2": "f8021131f90030c10c99a26ec415de2c96abc41065fab24e8d904d9d5234ec10"
   },
   "preset_ref": "presets/warm-atelier-4000k-food.json",
   "cold_poster": "web/public/sv-model/posters/prod_scene_choco_v01_s0.webp",
@@ -258,8 +258,8 @@
   "model_bytes": 4731224,
   "lod_bytes": {
     "lod0": 4731224,
-    "lod1": 612792,
-    "lod2": 157204
+    "lod1": 597916,
+    "lod2": 111100
   },
   "lid_mechanism": "lift_off_tiandigai",
   "p2_lighting_calibration": {

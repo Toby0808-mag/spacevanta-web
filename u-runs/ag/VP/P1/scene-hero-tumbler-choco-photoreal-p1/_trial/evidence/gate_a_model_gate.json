@@ -4,8 +4,8 @@
   "files": [
     {
       "file": "SV_MPROTO_P4_01_lod2.glb",
-      "bytes": 153264,
-      "sha256": "fe83d1a984cc5f49bc79a399cbc7771b7d7dece8426904fc4831acd63d81a367",
+      "bytes": 154212,
+      "sha256": "d57be8534355cfaeb71f68e82c2e9ac70e175737260c2e8bd476293cddc4918c",
       "errors": [],
       "pass": true,
       "extensionsRequired": [
@@ -18,8 +18,8 @@
     },
     {
       "file": "SV_MPROTO_P5_02R_lod2.glb",
-      "bytes": 157204,
-      "sha256": "0d275d88ac7e821bdf6efad565f225e39e18f65fec7d1b1161c5d00c26b262cc",
+      "bytes": 111100,
+      "sha256": "f8021131f90030c10c99a26ec415de2c96abc41065fab24e8d904d9d5234ec10",
       "errors": [],
       "pass": true,
       "extensionsRequired": [
@@ -33,7 +33,7 @@
     {
       "file": "prod_scene_choco_v01.glb",
       "bytes": 4731224,
-      "sha256": "536226655dce472762381e265c03ae8b6090943b6855f5bf3722b92c3025c45f",
+      "sha256": "9a37fb2b5b384c4d7c1b1bf949c96368170358b1d28ada162b8c9436bdfd7c55",
       "errors": [],
       "pass": true,
       "extensionsRequired": [
@@ -46,8 +46,8 @@
     },
     {
       "file": "prod_scene_choco_v01_lod1.glb",
-      "bytes": 612792,
-      "sha256": "5c2f6b7f4116592230ea97bcde7f4df40431aaf425129878884cbe86dca6b4d0",
+      "bytes": 597916,
+      "sha256": "1830c21a4b3ed78dc5da5eff9121708bb656628c9f3a17c02445d51a8ff5aa9d",
       "errors": [],
       "pass": true,
       "extensionsRequired": [
@@ -60,8 +60,8 @@
     },
     {
       "file": "prod_scene_choco_v01_lod2.glb",
-      "bytes": 157204,
-      "sha256": "0d275d88ac7e821bdf6efad565f225e39e18f65fec7d1b1161c5d00c26b262cc",
+      "bytes": 111100,
+      "sha256": "f8021131f90030c10c99a26ec415de2c96abc41065fab24e8d904d9d5234ec10",
       "errors": [],
       "pass": true,
       "extensionsRequired": [
@@ -74,8 +74,8 @@
     },
     {
       "file": "prod_scene_tumbler_v01.glb",
-      "bytes": 6394768,
-      "sha256": "9c943819d0793ef77d6f3b09cc377502a6ff6f5c38d05941242fbc1e04661775",
+      "bytes": 6425304,
+      "sha256": "70f8561b7985f84951e655a5d3946df7f8ac36dca544aafa399cb411dbc2a6ed",
       "errors": [],
       "pass": true,
       "extensionsRequired": [
@@ -88,8 +88,8 @@
     },
     {
       "file": "prod_scene_tumbler_v01_lod1.glb",
-      "bytes": 733268,
-      "sha256": "d4d7d6a83919cfc9d4ad70f4e167fe2a5040fe898fb5d905268ad470723be8f4",
+      "bytes": 738092,
+      "sha256": "45369d2bc2658dc049d53050846dfe493c8f4080b1fd87a73bfdcf5b231c013d",
       "errors": [],
       "pass": true,
       "extensionsRequired": [
@@ -102,8 +102,8 @@
     },
     {
       "file": "prod_scene_tumbler_v01_lod2.glb",
-      "bytes": 153264,
-      "sha256": "fe83d1a984cc5f49bc79a399cbc7771b7d7dece8426904fc4831acd63d81a367",
+      "bytes": 154212,
+      "sha256": "d57be8534355cfaeb71f68e82c2e9ac70e175737260c2e8bd476293cddc4918c",
       "errors": [],
       "pass": true,
       "extensionsRequired": [

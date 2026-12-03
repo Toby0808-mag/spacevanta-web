@@ -52,11 +52,16 @@
         "clip_choco_stage_aura"
       ],
       "in_repo": true,
-      "sha256": "536226655dce472762381e265c03ae8b6090943b6855f5bf3722b92c3025c45f",
+      "sha256": "9a37fb2b5b384c4d7c1b1bf949c96368170358b1d28ada162b8c9436bdfd7c55",
       "bytes": 4731224,
       "triangles": 54578,
       "bboxMinY": 0,
-      "loadParseMs": 440.2
+      "bboxSize": [
+        0.4258,
+        0.044,
+        0.2366
+      ],
+      "loadParseMs": 575.8
     },
     {
       "file": "prod_scene_choco_v01_lod1.glb",
@@ -92,11 +97,16 @@
         "clip_choco_stage_aura"
       ],
       "in_repo": true,
-      "sha256": "5c2f6b7f4116592230ea97bcde7f4df40431aaf425129878884cbe86dca6b4d0",
-      "bytes": 612792,
-      "triangles": 36038,
+      "sha256": "1830c21a4b3ed78dc5da5eff9121708bb656628c9f3a17c02445d51a8ff5aa9d",
+      "bytes": 597916,
+      "triangles": 26294,
       "bboxMinY": 0,
-      "loadParseMs": 150.1
+      "bboxSize": [
+        0.4258,
+        0.044,
+        0.2366
+      ],
+      "loadParseMs": 238.3
     },
     {
       "file": "prod_scene_choco_v01_lod2.glb",
@@ -108,7 +118,10 @@
       "key": "sv-model/product/p5-02r/prod_scene_choco_v01_lod2.glb",
       "canonical_key": "sv-model/product/p5-02r/prod_scene_choco_v01_lod2.glb",
       "compat_key": "product/prod_scene_choco_v01_lod2.glb",
-      "bundle_mproto_key": "sv-model/product/mproto/SV_MPROTO_P5_02R_lod2.glb",
+      "bundle_mproto_key": "sv-model/product/p5-02r/SV_MPROTO_P5_02R_lod2.glb",
+      "bundle_slot_config": "compact_closed_rigid_box_no_plinth",
+      "plinth_stripped": true,
+      "unused_materials_count": 0,
       "l5_budget_bytes": 358400,
       "r3_stage_aura_present": false,
       "food_zone_blue_bleed_pct": 0.0,
@@ -133,11 +146,16 @@
         "clip_choco_stage_aura"
       ],
       "in_repo": true,
-      "sha256": "0d275d88ac7e821bdf6efad565f225e39e18f65fec7d1b1161c5d00c26b262cc",
-      "bytes": 157204,
-      "triangles": 24986,
+      "sha256": "f8021131f90030c10c99a26ec415de2c96abc41065fab24e8d904d9d5234ec10",
+      "bytes": 111100,
+      "triangles": 4142,
       "bboxMinY": 0,
-      "loadParseMs": 61
+      "bboxSize": [
+        0.219,
+        0.0405,
+        0.1705
+      ],
+      "loadParseMs": 71.3
     }
   ]
 }

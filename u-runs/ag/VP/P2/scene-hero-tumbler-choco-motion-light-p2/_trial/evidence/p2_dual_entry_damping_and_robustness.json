@@ -148,24 +148,24 @@
   "opticalDualEntry": {
     "tumbler": {
       "floating_before": {
-        "pureBlackPixels": 28512,
-        "pureBlackPct": 5.94,
+        "pureBlackPixels": 28606,
+        "pureBlackPct": 5.9596,
         "darkest2PctLuma": 0.0,
-        "restingWCRatio": 11.49,
+        "restingWCRatio": 12.42,
         "foodZoneBlueBleedPct": 0.0
       },
       "floating_after": {
         "pureBlackPixels": 0,
         "pureBlackPct": 0.0,
-        "darkest2PctLuma": 42.65,
-        "restingWCRatio": 10.67,
+        "darkest2PctLuma": 36.21,
+        "restingWCRatio": 11.65,
         "foodZoneBlueBleedPct": 0.0
       },
       "standard_after": {
         "pureBlackPixels": 0,
         "pureBlackPct": 0.0,
-        "darkest2PctLuma": 47.8,
-        "restingWCRatio": 10.28,
+        "darkest2PctLuma": 41.21,
+        "restingWCRatio": 11.28,
         "foodZoneBlueBleedPct": 0.0
       }
     },

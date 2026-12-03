@@ -3,13 +3,16 @@
   "totalErr": 0,
   "totalWarn": 0,
   "totalHint": 0,
+  "totalUnusedMats": 0,
   "results": [
     {
       "file": "SV_MPROTO_P4_01_lod2.glb",
-      "bytes": 153264,
+      "bytes": 154212,
       "errors": 0,
       "warnings": 0,
       "hints": 0,
+      "materialCount": 11,
+      "unusedMaterials": [],
       "extReq": [
         "KHR_draco_mesh_compression"
       ],
@@ -196,10 +199,12 @@
     },
     {
       "file": "SV_MPROTO_P5_02R_lod2.glb",
-      "bytes": 157204,
+      "bytes": 111100,
       "errors": 0,
       "warnings": 0,
       "hints": 0,
+      "materialCount": 4,
+      "unusedMaterials": [],
       "extReq": [
         "KHR_draco_mesh_compression"
       ],
@@ -435,18 +440,6 @@
           "message": "This object may be unused.",
           "severity": 2,
           "pointer": "/bufferViews/21"
-        },
-        {
-          "code": "UNUSED_OBJECT",
-          "message": "This object may be unused.",
-          "severity": 2,
-          "pointer": "/bufferViews/22"
-        },
-        {
-          "code": "UNUSED_OBJECT",
-          "message": "This object may be unused.",
-          "severity": 2,
-          "pointer": "/materials/5"
         }
       ]
     },
@@ -456,6 +449,8 @@
       "errors": 0,
       "warnings": 0,
       "hints": 0,
+      "materialCount": 6,
+      "unusedMaterials": [],
       "extReq": [
         "KHR_draco_mesh_compression"
       ],
@@ -469,12 +464,6 @@
           "message": "Cannot validate an extension as it is not supported by the validator: 'KHR_draco_mesh_compression'.",
           "severity": 2,
           "pointer": "/extensionsUsed/0"
-        },
-        {
-          "code": "NODE_EMPTY",
-          "message": "Empty node encountered.",
-          "severity": 2,
-          "pointer": "/nodes/17"
         },
         {
           "code": "NODE_EMPTY",
@@ -583,6 +572,12 @@
           "message": "Empty node encountered.",
           "severity": 2,
           "pointer": "/nodes/35"
+        },
+        {
+          "code": "NODE_EMPTY",
+          "message": "Empty node encountered.",
+          "severity": 2,
+          "pointer": "/nodes/36"
         },
         {
           "code": "UNUSED_OBJECT",
@@ -708,10 +703,12 @@
     },
     {
       "file": "prod_scene_choco_v01_lod1.glb",
-      "bytes": 612792,
+      "bytes": 597916,
       "errors": 0,
       "warnings": 0,
       "hints": 0,
+      "materialCount": 6,
+      "unusedMaterials": [],
       "extReq": [
         "KHR_draco_mesh_compression"
       ],
@@ -725,12 +722,6 @@
           "message": "Cannot validate an extension as it is not supported by the validator: 'KHR_draco_mesh_compression'.",
           "severity": 2,
           "pointer": "/extensionsUsed/0"
-        },
-        {
-          "code": "NODE_EMPTY",
-          "message": "Empty node encountered.",
-          "severity": 2,
-          "pointer": "/nodes/17"
         },
         {
           "code": "NODE_EMPTY",
@@ -839,6 +830,12 @@
           "message": "Empty node encountered.",
           "severity": 2,
           "pointer": "/nodes/35"
+        },
+        {
+          "code": "NODE_EMPTY",
+          "message": "Empty node encountered.",
+          "severity": 2,
+          "pointer": "/nodes/36"
         },
         {
           "code": "UNUSED_OBJECT",
@@ -964,10 +961,12 @@
     },
     {
       "file": "prod_scene_choco_v01_lod2.glb",
-      "bytes": 157204,
+      "bytes": 111100,
       "errors": 0,
       "warnings": 0,
       "hints": 0,
+      "materialCount": 4,
+      "unusedMaterials": [],
       "extReq": [
         "KHR_draco_mesh_compression"
       ],
@@ -1203,27 +1202,17 @@
           "message": "This object may be unused.",
           "severity": 2,
           "pointer": "/bufferViews/21"
-        },
-        {
-          "code": "UNUSED_OBJECT",
-          "message": "This object may be unused.",
-          "severity": 2,
-          "pointer": "/bufferViews/22"
-        },
-        {
-          "code": "UNUSED_OBJECT",
-          "message": "This object may be unused.",
-          "severity": 2,
-          "pointer": "/materials/5"
         }
       ]
     },
     {
       "file": "prod_scene_tumbler_v01.glb",
-      "bytes": 6394768,
+      "bytes": 6425304,
       "errors": 0,
       "warnings": 0,
       "hints": 0,
+      "materialCount": 11,
+      "unusedMaterials": [],
       "extReq": [
         "KHR_draco_mesh_compression"
       ],
@@ -1410,10 +1399,12 @@
     },
     {
       "file": "prod_scene_tumbler_v01_lod1.glb",
-      "bytes": 733268,
+      "bytes": 738092,
       "errors": 0,
       "warnings": 0,
       "hints": 0,
+      "materialCount": 11,
+      "unusedMaterials": [],
       "extReq": [
         "KHR_draco_mesh_compression"
       ],
@@ -1600,10 +1591,12 @@
     },
     {
       "file": "prod_scene_tumbler_v01_lod2.glb",
-      "bytes": 153264,
+      "bytes": 154212,
       "errors": 0,
       "warnings": 0,
       "hints": 0,
+      "materialCount": 11,
+      "unusedMaterials": [],
       "extReq": [
         "KHR_draco_mesh_compression"
       ],

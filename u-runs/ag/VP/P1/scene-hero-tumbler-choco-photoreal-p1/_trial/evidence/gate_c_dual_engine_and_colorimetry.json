@@ -3,11 +3,11 @@
   "threeGltfLoader": [
     {
       "url": "/p1_glbs/SV_MPROTO_P4_01_lod2.glb",
-      "loadParseMs": 365.4,
+      "loadParseMs": 370.8,
       "bboxMinY": 0,
       "bboxSize": [
         0.114,
-        0.18,
+        0.181,
         0.0948
       ],
       "triangles": 13264,
@@ -64,8 +64,8 @@
         }
       ],
       "file": "SV_MPROTO_P4_01_lod2.glb",
-      "bytes": 153264,
-      "sha256": "fe83d1a984cc5f49bc79a399cbc7771b7d7dece8426904fc4831acd63d81a367",
+      "bytes": 154212,
+      "sha256": "d57be8534355cfaeb71f68e82c2e9ac70e175737260c2e8bd476293cddc4918c",
       "loadUnder2500ms": true,
       "bboxMinYZero": true,
       "r3_stage_aura_present": false,
@@ -74,19 +74,18 @@
     },
     {
       "url": "/p1_glbs/SV_MPROTO_P5_02R_lod2.glb",
-      "loadParseMs": 173.2,
+      "loadParseMs": 73.4,
       "bboxMinY": 0,
       "bboxSize": [
-        0.4235,
-        0.044,
-        0.232
+        0.219,
+        0.0405,
+        0.1705
       ],
-      "triangles": 24986,
-      "nodeCount": 41,
+      "triangles": 4142,
+      "nodeCount": 40,
       "nodes": [
         "Scene",
         "choco_root",
-        "mesh_choco_plinth",
         "mesh_choco_box_base",
         "mesh_choco_gold_divider",
         "mesh_choco_truffle_cups",
@@ -145,8 +144,8 @@
         }
       ],
       "file": "SV_MPROTO_P5_02R_lod2.glb",
-      "bytes": 157204,
-      "sha256": "0d275d88ac7e821bdf6efad565f225e39e18f65fec7d1b1161c5d00c26b262cc",
+      "bytes": 111100,
+      "sha256": "f8021131f90030c10c99a26ec415de2c96abc41065fab24e8d904d9d5234ec10",
       "loadUnder2500ms": true,
       "bboxMinYZero": true,
       "r3_stage_aura_present": false,
@@ -155,7 +154,7 @@
     },
     {
       "url": "/p1_glbs/prod_scene_choco_v01.glb",
-      "loadParseMs": 440.2,
+      "loadParseMs": 575.8,
       "bboxMinY": 0,
       "bboxSize": [
         0.4258,
@@ -228,7 +227,7 @@
       ],
       "file": "prod_scene_choco_v01.glb",
       "bytes": 4731224,
-      "sha256": "536226655dce472762381e265c03ae8b6090943b6855f5bf3722b92c3025c45f",
+      "sha256": "9a37fb2b5b384c4d7c1b1bf949c96368170358b1d28ada162b8c9436bdfd7c55",
       "loadUnder2500ms": true,
       "bboxMinYZero": true,
       "r3_stage_aura_present": true,
@@ -237,14 +236,14 @@
     },
     {
       "url": "/p1_glbs/prod_scene_choco_v01_lod1.glb",
-      "loadParseMs": 150.1,
+      "loadParseMs": 238.3,
       "bboxMinY": 0,
       "bboxSize": [
         0.4258,
         0.044,
         0.2366
       ],
-      "triangles": 36038,
+      "triangles": 26294,
       "nodeCount": 42,
       "nodes": [
         "Scene",
@@ -309,8 +308,8 @@
         }
       ],
       "file": "prod_scene_choco_v01_lod1.glb",
-      "bytes": 612792,
-      "sha256": "5c2f6b7f4116592230ea97bcde7f4df40431aaf425129878884cbe86dca6b4d0",
+      "bytes": 597916,
+      "sha256": "1830c21a4b3ed78dc5da5eff9121708bb656628c9f3a17c02445d51a8ff5aa9d",
       "loadUnder2500ms": true,
       "bboxMinYZero": true,
       "r3_stage_aura_present": true,
@@ -319,19 +318,18 @@
     },
     {
       "url": "/p1_glbs/prod_scene_choco_v01_lod2.glb",
-      "loadParseMs": 61,
+      "loadParseMs": 71.3,
       "bboxMinY": 0,
       "bboxSize": [
-        0.4235,
-        0.044,
-        0.232
+        0.219,
+        0.0405,
+        0.1705
       ],
-      "triangles": 24986,
-      "nodeCount": 41,
+      "triangles": 4142,
+      "nodeCount": 40,
       "nodes": [
         "Scene",
         "choco_root",
-        "mesh_choco_plinth",
         "mesh_choco_box_base",
         "mesh_choco_gold_divider",
         "mesh_choco_truffle_cups",
@@ -390,8 +388,8 @@
         }
       ],
       "file": "prod_scene_choco_v01_lod2.glb",
-      "bytes": 157204,
-      "sha256": "0d275d88ac7e821bdf6efad565f225e39e18f65fec7d1b1161c5d00c26b262cc",
+      "bytes": 111100,
+      "sha256": "f8021131f90030c10c99a26ec415de2c96abc41065fab24e8d904d9d5234ec10",
       "loadUnder2500ms": true,
       "bboxMinYZero": true,
       "r3_stage_aura_present": false,
@@ -400,11 +398,11 @@
     },
     {
       "url": "/p1_glbs/prod_scene_tumbler_v01.glb",
-      "loadParseMs": 603.4,
+      "loadParseMs": 905.4,
       "bboxMinY": 0,
       "bboxSize": [
         0.114,
-        0.18,
+        0.181,
         0.0948
       ],
       "triangles": 58404,
@@ -461,8 +459,8 @@
         }
       ],
       "file": "prod_scene_tumbler_v01.glb",
-      "bytes": 6394768,
-      "sha256": "9c943819d0793ef77d6f3b09cc377502a6ff6f5c38d05941242fbc1e04661775",
+      "bytes": 6425304,
+      "sha256": "70f8561b7985f84951e655a5d3946df7f8ac36dca544aafa399cb411dbc2a6ed",
       "loadUnder2500ms": true,
       "bboxMinYZero": true,
       "r3_stage_aura_present": false,
@@ -471,11 +469,11 @@
     },
     {
       "url": "/p1_glbs/prod_scene_tumbler_v01_lod1.glb",
-      "loadParseMs": 97.1,
+      "loadParseMs": 132.2,
       "bboxMinY": 0,
       "bboxSize": [
         0.114,
-        0.18,
+        0.181,
         0.0948
       ],
       "triangles": 26200,
@@ -532,8 +530,8 @@
         }
       ],
       "file": "prod_scene_tumbler_v01_lod1.glb",
-      "bytes": 733268,
-      "sha256": "d4d7d6a83919cfc9d4ad70f4e167fe2a5040fe898fb5d905268ad470723be8f4",
+      "bytes": 738092,
+      "sha256": "45369d2bc2658dc049d53050846dfe493c8f4080b1fd87a73bfdcf5b231c013d",
       "loadUnder2500ms": true,
       "bboxMinYZero": true,
       "r3_stage_aura_present": false,
@@ -542,11 +540,11 @@
     },
     {
       "url": "/p1_glbs/prod_scene_tumbler_v01_lod2.glb",
-      "loadParseMs": 42.4,
+      "loadParseMs": 46,
       "bboxMinY": 0,
       "bboxSize": [
         0.114,
-        0.18,
+        0.181,
         0.0948
       ],
       "triangles": 13264,
@@ -603,8 +601,8 @@
         }
       ],
       "file": "prod_scene_tumbler_v01_lod2.glb",
-      "bytes": 153264,
-      "sha256": "fe83d1a984cc5f49bc79a399cbc7771b7d7dece8426904fc4831acd63d81a367",
+      "bytes": 154212,
+      "sha256": "d57be8534355cfaeb71f68e82c2e9ac70e175737260c2e8bd476293cddc4918c",
       "loadUnder2500ms": true,
       "bboxMinYZero": true,
       "r3_stage_aura_present": false,
@@ -618,7 +616,7 @@
       "url": "/p1_glbs/prod_scene_tumbler_v01.glb",
       "nodeCount": 31,
       "animCount": 4,
-      "elapsedMs": 689.9,
+      "elapsedMs": 1042.6,
       "file": "prod_scene_tumbler_v01.glb",
       "under2500ms": true
     },
@@ -627,7 +625,7 @@
       "url": "/p1_glbs/prod_scene_tumbler_v01_lod1.glb",
       "nodeCount": 31,
       "animCount": 4,
-      "elapsedMs": 224.7,
+      "elapsedMs": 249.6,
       "file": "prod_scene_tumbler_v01_lod1.glb",
       "under2500ms": true
     },
@@ -636,7 +634,7 @@
       "url": "/p1_glbs/prod_scene_tumbler_v01_lod2.glb",
       "nodeCount": 31,
       "animCount": 4,
-      "elapsedMs": 1210.4,
+      "elapsedMs": 150.7,
       "file": "prod_scene_tumbler_v01_lod2.glb",
       "under2500ms": true
     },
@@ -645,7 +643,7 @@
       "url": "/p1_glbs/prod_scene_choco_v01.glb",
       "nodeCount": 42,
       "animCount": 4,
-      "elapsedMs": 699,
+      "elapsedMs": 666.1,
       "file": "prod_scene_choco_v01.glb",
       "under2500ms": true
     },
@@ -654,105 +652,191 @@
       "url": "/p1_glbs/prod_scene_choco_v01_lod1.glb",
       "nodeCount": 42,
       "animCount": 4,
-      "elapsedMs": 1546.4,
+      "elapsedMs": 1995,
       "file": "prod_scene_choco_v01_lod1.glb",
       "under2500ms": true
     },
     {
       "ok": true,
       "url": "/p1_glbs/prod_scene_choco_v01_lod2.glb",
-      "nodeCount": 41,
+      "nodeCount": 40,
       "animCount": 4,
-      "elapsedMs": 114.7,
+      "elapsedMs": 127.5,
       "file": "prod_scene_choco_v01_lod2.glb",
       "under2500ms": true
     }
   ],
   "tumblerColorimetry": {
     "subjectMeanRgb3D": [
-      131.6,
-      137.6,
-      141.5
+      123.8,
+      130.3,
+      132.4
     ],
     "subjectMeanRgb2D": [
-      129.9,
-      138.1,
-      143.3
+      120.4,
+      127.4,
+      130.2
     ],
-    "subjectDeltaE2000": 1.042,
+    "subjectDeltaE2000": 1.19,
     "pureBlackPixels": 0,
     "pureBlackPct": 0.0,
     "regions": {
+      "lid_cream_clasp": {
+        "roi2d": [
+          155,
+          200,
+          765,
+          840
+        ],
+        "roi3d": [
+          132,
+          168,
+          755,
+          825
+        ],
+        "rgb3d": [
+          233.2,
+          230.4,
+          225.7
+        ],
+        "rgb2d": [
+          219.6,
+          215.7,
+          209.1
+        ],
+        "deltaE2000": 3.395
+      },
+      "lid_charcoal_body": {
+        "roi2d": [
+          215,
+          265,
+          650,
+          725
+        ],
+        "roi3d": [
+          185,
+          245,
+          655,
+          725
+        ],
+        "rgb3d": [
+          48.9,
+          47.4,
+          47.2
+        ],
+        "rgb2d": [
+          16.6,
+          17.6,
+          21.2
+        ],
+        "deltaE2000": 9.575
+      },
       "upper_cream_body": {
+        "roi2d": [
+          330,
+          410,
+          670,
+          880
+        ],
+        "roi3d": [
+          340,
+          420,
+          670,
+          880
+        ],
         "rgb3d": [
-          199.7,
-          192.5,
-          177.9
+          199.1,
+          192.0,
+          177.3
         ],
         "rgb2d": [
-          199.8,
-          192.6,
-          179.8
+          198.2,
+          191.1,
+          178.3
         ],
-        "deltaE2000": 0.813
+        "deltaE2000": 0.861
       },
-      "floral_mid_band": {
+      "floral_full_band": {
+        "roi2d": [
+          520,
+          800,
+          680,
+          910
+        ],
+        "roi3d": [
+          540,
+          815,
+          675,
+          900
+        ],
         "rgb3d": [
-          108.0,
-          136.8,
-          156.8
+          109.6,
+          135.3,
+          152.3
         ],
         "rgb2d": [
-          61.6,
-          114.5,
-          137.2
+          114.2,
+          136.5,
+          148.2
         ],
-        "deltaE2000": 11.087
+        "deltaE2000": 2.305
       },
-      "lid_top": {
+      "base_silicone_pad": {
+        "roi2d": [
+          845,
+          872,
+          730,
+          860
+        ],
+        "roi3d": [
+          826,
+          852,
+          735,
+          845
+        ],
         "rgb3d": [
-          50.2,
-          49.4,
-          51.6
+          34.9,
+          34.1,
+          34.2
         ],
         "rgb2d": [
-          225.9,
-          223.9,
-          220.6
+          4.5,
+          4.8,
+          6.1
         ],
-        "deltaE2000": 65.032
-      },
-      "lanyard_slate": {
-        "rgb3d": [
-          253.0,
-          251.0,
-          248.0
-        ],
-        "rgb2d": [
-          242.0,
-          241.3,
-          240.3
-        ],
-        "deltaE2000": 2.274
+        "deltaE2000": 7.386
       }
-    }
+    },
+    "previousLidTopDeltaE65RootCause": "Confirmed ROI coordinate misalignment + slight charcoal lightness lift: prior fixed probe (yf=0.16, xf=0.48) landed on the cream flip-clasp in 2D ([225.9,223.9,220.6]) vs dark lid shell in 3D ([50.2,49.4,51.6]) due to taller camera framing; recalibrated 1:1 framing, deepened obsidian lid/pad while keeping pureBlackPct=0.00%, and tuned floral_full_band warmth/chroma."
   },
   "chocoColorimetry": {
     "subjectMeanRgb3D": [
-      181.4,
-      168.5,
-      150.3
+      178.9,
+      168.1,
+      152.9
     ],
     "subjectMeanRgb2D": [
-      177.4,
-      162.4,
-      142.0
+      178.9,
+      168.3,
+      154.3
     ],
-    "subjectDeltaE2000": 1.998,
+    "subjectDeltaE2000": 0.471,
     "pureBlackPixels": 0,
     "pureBlackPct": 0.0,
     "regions": {
       "ivory_lid_top": {
+        "roi2d": [
+          420,
+          470,
+          410,
+          480
+        ],
+        "roi3d": [
+          420,
+          470,
+          410,
+          480
+        ],
         "rgb3d": [
           227.0,
           222.0,
@@ -763,33 +847,57 @@
           231.0,
           227.0
         ],
-        "deltaE2000": 3.1
+        "deltaE2000": 3.098
       },
       "ivory_box_front": {
+        "roi2d": [
+          660,
+          710,
+          680,
+          860
+        ],
+        "roi3d": [
+          660,
+          710,
+          680,
+          860
+        ],
         "rgb3d": [
-          222.6,
-          216.9,
-          206.2
+          220.3,
+          214.3,
+          203.1
         ],
         "rgb2d": [
-          197.6,
-          188.8,
-          182.7
+          228.9,
+          225.9,
+          221.8
         ],
-        "deltaE2000": 7.335
+        "deltaE2000": 4.199
       },
       "bonbon_field": {
+        "roi2d": [
+          340,
+          620,
+          660,
+          1120
+        ],
+        "roi3d": [
+          340,
+          620,
+          660,
+          1120
+        ],
         "rgb3d": [
-          210.7,
-          172.0,
-          135.7
+          200.4,
+          179.5,
+          148.7
         ],
         "rgb2d": [
-          205.6,
-          181.1,
-          124.5
+          172.1,
+          145.1,
+          107.7
         ],
-        "deltaE2000": 8.656
+        "deltaE2000": 10.279
       }
     },
     "foodZoneBlueBleedPixels": 0,
