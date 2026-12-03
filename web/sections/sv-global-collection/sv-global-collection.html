@@ -205,7 +205,7 @@
 {{#component "sv-cart/sv-cart-quick-select" /}}
 
 {{#var sv_col_js = "sv-global-collection/sv-global-collection.js" | asset_url() /}}
-{{#script sv_col_js /}}
+<script src="{{ sv_col_js }}" defer></script>
 
 {{#schema}}
 {

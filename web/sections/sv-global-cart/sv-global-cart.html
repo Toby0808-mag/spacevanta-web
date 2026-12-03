@@ -184,7 +184,7 @@
 {{#component "sv-cart/sv-cart-drawer" /}}
 
 {{#var sv_global_cart_js = "sv-global-cart/sv-global-cart.js" | asset_url() /}}
-{{#script sv_global_cart_js /}}
+<script src="{{ sv_global_cart_js }}" defer></script>
 
 {{#schema}}
 {

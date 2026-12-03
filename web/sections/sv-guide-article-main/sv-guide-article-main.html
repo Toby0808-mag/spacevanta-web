@@ -41,20 +41,20 @@
         Calibrated footprint measurements, zero-cord manual brewing essentials, and supplier-documented vessel materials verified for single-parcel DDP delivery by <span translate="no" class="notranslate">Space Vanta</span> (operated exclusively by Guangdong Kongjian Cross-Border E-Commerce Logistics Co., Ltd.).
       </p>
 
-      {{#unless article.title}}
+      {{#if !(article.title)}}
         <div class="sv-ga-preset-bar" role="group" aria-label="Preview Baseline Guide Presets" data-sv-ga-preset-bar>
           <span class="sv-ga-preset-label">Preview Guide:</span>
           <button type="button" class="sv-ga-preset-btn" data-sv-ga-preset="coffee-30cm" aria-pressed="true">01 · 30cm Narrow Coffee Bar</button>
           <button type="button" class="sv-ga-preset-btn" data-sv-ga-preset="matcha-30s" aria-pressed="false">02 · 30s Cold-Soluble Matcha</button>
           <button type="button" class="sv-ga-preset-btn" data-sv-ga-preset="savory-oats" aria-pressed="false">03 · Low-GI Savory Oats</button>
         </div>
-      {{/unless}}
+      {{/if}}
 
       <figure class="sv-ga-hero-media">
         <div class="sv-ga-hero-frame">
           <img
             class="sv-ga-hero-img"
-            src="{{#if article.image}}{{ article.image | img_url("1280x720") }}{{#else /}}{{ sv_ga_default_hero }}{{/if}}"
+            src="{{#if article.image}}{{ article.image | image_url(width = 1280) }}{{#else /}}{{ sv_ga_default_hero }}{{/if}}"
             alt="{{ article.title | default("Space Vanta 4000K warm studio compact daily routine specimen") }}"
             width="1280"
             height="720"

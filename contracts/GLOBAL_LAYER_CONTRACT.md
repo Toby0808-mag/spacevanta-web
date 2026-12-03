@@ -66,8 +66,10 @@
    - **严禁** `<img src="{{product.featured_image}}">`（对象输出破图）；必须使用 `{{#component "image" data=product.featured_media /}}` 或 `media.preview_image | image_url(width = 1200)`。
    - **严禁**直读 `product.variants`（Sline 中常为空）；必须使用 `{{#var variants = product | get_variants() /}}` 与 `variants | size()`。
    - **富文本描述**（`product.description` / `collection.description`）必须使用**三花括号** `{{{ ... }}}` 防 HTML 标签原文转义。
-4. **分支关键字**：
-   - 只用 `{{#if ...}}...{{#else /}}...{{/if}}` 或 `{{#else/}}`；**严禁** Liquid 风格的 `{{else}}` 或 `{% ... %}`。
+4. **分支与标签白名单红线（`tagParser doesn't exist` 实机沉淀）**：
+   - 只用 `{{#if ...}}...{{#else /}}...{{/if}}` 或 `{{#else/}}`；**严禁** Liquid 风格的 `{{else}}`、`{% ... %}`、`{{#unless}}...{{/unless}}`（Shopline Sline 无 `unless` tagParser，必须写为 `{{#if !(cond)}}...{{/if}}`）。
+   - **严禁 `{{#script ... /}}`**（Treat5 官方无 `script` tagParser，必须写为 `<script src="{{ ... }}" defer></script>`）。
+   - **严禁 Liquid 过滤器 `| img_url(...)`**（Treat5 官方过滤器为 `| image_url(width = 1280)`）；任何新模板合入前必须通过 Treat5 官方 Sline 标签与过滤器白名单扫描。
 5. **字符串与 `default()` 传参**：
    - 表达式内字符串**必须用双引号 `"..."`**，**严禁单引号 `'...'`** 与反斜杠转义。
    - 默认值**必须用函数调用** `| default("...")`，**严禁** Liquid 过滤参数 `| default: "..."`。

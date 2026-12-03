@@ -10,19 +10,20 @@ PROGRESS:
   - **Batch 1（4 模版）**：`ag/theme-scene-hub-v01`（`page.routines.json`）、`ag/theme-scene-detail-v01`（`page.routine-detail.json`）、`ag/theme-bundle-workspace-v01`（`page.bundles.json`）、`ag/theme-mto-v01`（`page.mto.json`）。
   - **Batch 2（4 模版）**：`ag/theme-lab-reports-v01`、`ag/theme-legal-disclosure-v01`、`ag/theme-ddp-guarantee-v01`、`ag/theme-contact-support-v01`。
   - **Batch 3（3 模版）**：`ag/theme-about-ecosystem-v01`、`ag/theme-mechanism-hub-v01`、`ag/theme-guide-article-v01`（`article.guide.json`）。
-- [已完成 · 全站 Shopline OS 3.0 静态门禁排雷]
-  - 自动捕获并修复 18 处 Sline 实机编译红线（`sv-tagcard.html` 11 处单引号、`sv-global-cart/collection/pdp.html` 6 处单引号、`sv-guide-article-main.html` 1 处 `{{else}}`、`sv-guide-routine-embed.html` 1 处单引号）。
-  - 全仓 51 个 SpaceVanta HTML `0` Sline 错误、32 个模版 `0` 缺失区块、65 个 JS `0` 语法错误、`0` 裸 hex。
+- [已完成 · Shopline OS 3.0 Sline 标签/过滤器白名单全量排雷（暂不打 `v1-2-2`）]
+  - 修复实机报错 `sv-guide-article-main.html:L44` `{{#unless article.title}}...{{/unless}}` -> `{{#if !(article.title)}}...{{/if}}`，同步将 L57 `| img_url("1280x720")` 改为 Sline 合法的 `| image_url(width = 1280)`。
+  - 按 Treat5 官方 Sline 标签白名单前瞻性拦截并修复 `sv-global-cart.html` / `sv-global-collection.html` / `sv-global-pdp.html` 中 3 处非法 `{{#script ... /}}` -> `<script src="{{ ... }}" defer></script>`。
+  - 已沉淀至 `contracts/GLOBAL_LAYER_CONTRACT.md` §4 与 `LEARNING_LOG.md`（`T0029`）；全站 51 个 SpaceVanta HTML 标签/过滤器/配对 100% 通过白名单模拟编译校验。
 
 CONSTRAINTS:
 - 严格遵循 `AGENTS.md`、`docs/protocols/00_总协议_v3.0.md`、`contracts/GLOBAL_LAYER_CONTRACT.md`。
-- 不碰 `workers/`（PR #68/#69/#70 另行审批）与 Checkout；不擅自合入 `main`。
+- 不碰 `workers/`（PR #68/#69/#70 另行审批）与 Checkout；不擅自合入 `main`；**本轮暂不打包 `v1-2-2`，保留 Drive 上现有 `spacevanta-theme-v1-2-1.zip` 不动**。
 
 BRANCH_OR_PATH:
-- 分支：`ag/global-resources-v01`（基于 `origin/main` `ad0c26b` 整合 14 条分支，待用户指令）
-- 最新 Drive 主题包：`spacevanta-theme-v1-2-1.zip`（ID: `1web83H9sgpGEePHOl8mfX5ZpRTe70iKe`，Parent: `0AGu6DP2umvJSUk9PVA`）
+- 分支：`ag/global-resources-v01`（已含全局层去重 + Sline 白名单修复，暂停待命）
+- 当前 Drive 主题包：`spacevanta-theme-v1-2-1.zip`（暂未升 `v1-2-2`），R2 独立上传包：`r2-upload-bundle-L5v02.zip`（`17jAn8QBfEBq8RTPLHRQwFgrBrISVkdHH`）& `r2-upload-mto-L5v02.zip`（`1k4vHs7gJpuib-CWXj90HPqCft-NzWjK7`）
 
 NEXT:
-1. 等待用户对整合后的 `spacevanta-theme-v1-2-1.zip` 做实机验收或下一步跑测/合入指令。
+1. 暂停等待其他模版与模型交付到位后，统一拉齐再打包 `spacevanta-theme-v1-2-2.zip`。
 
-UPDATED: 2026-12-02 14:56
+UPDATED: 2026-12-02 18:18

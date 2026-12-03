@@ -374,7 +374,7 @@
 </script>
 
 {{#var sv_pdp_js = "sv-global-pdp/sv-global-pdp.js" | asset_url() /}}
-{{#script sv_pdp_js /}}
+<script src="{{ sv_pdp_js }}" defer></script>
 
 {{#schema}}
 {
