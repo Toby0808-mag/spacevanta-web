@@ -36,6 +36,7 @@ REVIEW|2026-12-02 09:40|ag/mto-A-L5v02-requests|cfops,l5v02,mto,request,sfx3|0
 REVIEW|2026-12-02 11:27|ag/sv-dna-global-kit-b-v02|d-01,sv-dna-global-kit,sv-tagcard|0
 REVIEW|2026-12-02 09:41|ag/bundle-B-L5v02|auto-mproto,bundle,catalog,glb,l5v02,sfx3|0
 REVIEW|2026-12-02 12:35|ag/mto-A-L5v02|catalog-adapter,l5v02,model-ecosystem,mto,sfx3|0
+REVIEW|2026-12-03 01:28|ag/worker-promotion-privilege-v02|d1,privilege,promotion,sandbox,workers|0
 <!-- /REVIEWS -->
 
 ## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
@@ -67,6 +68,7 @@ TRY|T0024|2026-12-02 09:40|ag/mto-A-L5v02-requests|PASS|cfops,l5v02,mto,request,
 TRY|T0025|2026-12-02 11:27|ag/sv-dna-global-kit-b-v02|PASS|d-01,sv-dna-global-kit,sv-tagcard|Upgrade sv-dna-global-kit to B-gen L5@v02 (tokens 0.1.1, SV-TagCard, D-01 header/footer, C2 fx & CA switches)|Upgraded dna.tokens.css/primitives.css, added sv-tagcard.{css,js} & components/sv-driver/sv-tagcard.html, updated theme/i18n schemas, fixed D-01 footer entity & header 5-item nav + 3 currencies; Playwright & STRICT_HEX=1 gates PASS|-
 TRY|T0026|2026-12-02 10:31|ag/bundle-B-L5v02|PASS|auto-mproto,bundle,catalog,glb,l5v02,sfx3|完成序列B L5@v02 + PATCH-v02.1 六大模块施工、L4_RESULT: PASS 与 L3r2-B 三端终态封板|39/39 GLB全过Gate A/B/C(Khronos 0 Err/0 Warn+水密+双引擎)；CatalogFeedAdapter 45 SKU+5套Auto基底<=8KB与2款盲插新SKU全绿；Spatial Atelier 1280px CLS=0.0001与375px 38vh/62vh CLS=0/INP=23.5ms；Add This Bundle 1ms异步+480ms封箱0deg超调+SFX-3 5/5故障静默退r1；获Gemini L4_RESULT: PASS定型L3r2-B并签发FINAL.md三端交付|相较L5@v01升级双轨Hero 3D+Auto M-Proto基底架构、外置SFX-3配置、Spatial Atelier去网格台面与38/62单拇指磁吸交互，并彻底清零生产innerHTML与CLS抖动
 TRY|T0027|2026-12-02 12:49|ag/mto-A-L5v02|PASS|catalog-adapter,fusion,l3r2-a,l5v02,model-ecosystem,mto,sfx3|MTO L3r2-A (L5@v02.1) final delivery rebase & shared-layer fusion with Bundle L3r2-B|Lossless 4-part rebase onto main (PR #61/#63/#65/#66): unified CatalogFeedAdapter v1.1.0, single master SFX-3 sv-fx-model.js v1.1.0, recompiled sv-glb-stage.bundle.js, r2/r1 manifest calibration, 100% coexistence + 20/20 dual-engine GLB pass.|-
+TRY|T0028|2026-12-03 01:35|ag/worker-promotion-privilege-v02|PASS|d1,privilege,promotion,sandbox,workers|核验 promotion 基线、对齐 bundle 机制并完成 promotion v02 与三 Worker 联调 T07 沙盒实测|修复基线缺失 CORS 与首页留资验签阻塞，落地 PM-01/PM-02(L1 Sea&Air+L2 SV 承担快线)/PM-03(3章续席) 及 PromotionEntitlementPort 双向对齐；本地四 Worker 联调跑通 V-PR-01..12 全部 12/12 PASS 并如实记录 PM-01xPM-03 跨机制续席联动边界|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）
@@ -84,4 +86,5 @@ SUCC|T0023|2026-12-02 09:01|bundle,l5v02,requests,sfx3|待 Gemini 复核 V1/P1/P
 SUCC|T0024|2026-12-02 09:40|cfops,l5v02,mto,request,sfx3|待 Gemini 复核 V1/P1/P2（.review.md）且用户在 gov/ 落 .approval.md 并下达批准施工口令后启动 L5@v02 六大模块施工
 SUCC|T0025|2026-12-02 11:27|d-01,sv-dna-global-kit,sv-tagcard|Merge Track 1 to main and execute Track 2/3/4 (global-cart, global-pdp, global-collection)
 SUCC|T0026|2026-12-02 10:31|auto-mproto,bundle,catalog,glb,l5v02,sfx3|L3r2-B (L5@v02) 三端终态封板合入 main，作为 ag/mto-A-L5v02 共享驱动层变基并流基准
+SUCC|T0028|2026-12-03 01:35|d1,privilege,promotion,sandbox,workers|待用户统一批审三 Worker（catalog + bundle + promotion）后按顺序合入与部署
 <!-- /SUCCESS -->

@@ -31,15 +31,17 @@
 | GET `/market/active?market=us`（或 `path=`，可加 `country=`）| 当前节日数据；失败时前台整条不显示 |
 | GET `/market/calendar`、`/market/products` | 节日日历、节日商品 |
 | GET `/market/pool?country=US` | 节日商品池（**shipping 通过服务绑定读取**，前台不用）|
-## promotion（对外名 Privilege）
-前台正式入口是 **Shopline App Proxy**：`https://spacevanta.com/apps/privilege/<后缀>` → worker 的 `/api/promotion/proxy/<后缀>`（由 Shopline 签名并带顾客身份）。
-| 方法 后缀 | 说明 |
+## promotion（对外名 `Privilege` v02 · `promotion-r002`）
+- 主题端点配置键：`sv_endpoint_promotion`（`https://space-vanta-promotion.huzetao.workers.dev`）；品牌锁词：`Privilege`（全站不翻译，待用户 `gov/` 写入 `design/BRAND_TERMS.json` `confirmed`）。
+| 方法 路径 | 说明 |
 |---|---|
-| GET `member`（或空）| 当前会员与剩余抽奖次数 |
-| POST `draw`（或空）| 抽奖（注册用户免费 1 次，必中，概率由奖品权重决定）|
-| GET `ping`、`earn`、`rewards`、`campaign/<id>` | 连通检测、获取方式、奖励、活动 |
-| POST `reward/claim`、`reward/carted`、`earn/checkin` | 领奖、加购回报、签到 |
-**阻塞点：目前无法 open 点击抽奖**（原因待查，见 `workers/promotion/BRIEF.md`）。
+| GET `/privilege/hub?market={market}&season={auto\|off}` | 独立页与账户中心主接口（可选 Shopline HMAC 头 `X-SV-Customer-Id/Email/Ts/Sig` 或 `customerToken`；缺签/错签强制 `PREVIEW_GUEST`）；返回 `passbook`、`mechanisms[]`（`PM-01` 5+1 试吃 / `PM-02` Level 1 Sea&Air 降槛 + Level 2 快线 SV 承担 / `PM-03` 3 章续席）、`ledgerHistory[]`、`fairUseFaq[]`、`operatorDisclosure` |
+| POST `/privilege/preselect` | 会员预选试吃小样或激活快线席位（访客返回 `403 onlyPreview: true`），校验市场合规性并签发 `_sv_priv_token` |
+| POST `/privilege/freight-eval` | 联合只读 `env.SHIPPING` 实时返回访客原始门槛 vs 会员 Level 1 (`sea`/`air` 降槛) 及 Level 2 (`AUTO_ENROLLED` `$0` Co-Pay / `ROUTE_STANDARD_OPTIMAL`) |
+| POST `/api/promotion/proxy/earn/checkin` | 向下兼容首页 `home-privilege-faq` 邮箱留资（已修复 CORS，写入 `privilege_email_leads`，同邮箱注册自动归并） |
+| GET `/health`、`/api/promotion/health`、`/version` | 只读健康检查（D1 / `CATALOG` / `SHIPPING` 绑定）与版本 |
+- 内部 Service Binding 专用（公网 `403`）：`GET /internal/privilege/seat?customer_id=<id>&market=<mkt>`、`POST /internal/privilege/validate-bundle`、`POST /internal/privilege/deduct`。
+- 非公开 Webhook / 管理：`POST /privilege/webhook/orders-paid`、`POST /privilege/webhook/orders-cancelled`、`POST /privilege/webhook/customers-create`（均强制 `X-Shopline-Hmac-Sha256`）、`POST /privilege/admin/program`（请求头 `X-Promotion-Test-Key`）。
 ## catalog（DEFERRED，未开放；草稿源码里的计划路由）
 GET `/catalog/product`、`/catalog/products`、`/catalog/mto`、`/catalog/bundle-pool`、`/catalog/classes`（返回 `{air,mto,bundle,mtoCustomizable}`，可直接替代 shipping 现读的 `ship_classes`）。开放前不得被前台或其他 worker 调用。
 ## mto-model（DEFERRED）
