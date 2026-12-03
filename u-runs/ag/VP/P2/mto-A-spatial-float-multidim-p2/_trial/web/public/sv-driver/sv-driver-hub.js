@@ -399,7 +399,7 @@
 
   function mtoMarketPrefix(mkt) {
     var m = getMtoMarket(mkt);
-    return m && m !== 'hk' ? ('/en-' + m) : '/en-hk';
+    return m && m !== 'hk' ? ('/en-' + m) : '';
   }
 
   function makeBrandSpan(term) {
@@ -1292,15 +1292,31 @@
       if (!chk.ok) {
         engAlert.textContent = chk.message;
         engAlert.hidden = false;
+        session._lastEngKey = (item ? item.sku : '') + '|' + raw + '|1';
         if (session.stageHandle && typeof session.stageHandle.setMtoEngravePreview === 'function') {
           session.stageHandle.setMtoEngravePreview(raw, item, { blocked: true, reasonCode: chk.reason_code, focus: true });
         }
       } else {
         engAlert.hidden = true;
-        setMtoActiveProduct(snap.index, { engraveText: chk.sanitized });
-        if (session.stageHandle && typeof session.stageHandle.focusAnchor === 'function') {
-          session.stageHandle.focusAnchor('HS_ENGRAVE_ZONE');
+        // Fast-path partial sync: update active draftSpec, CTA Zero-Reset href, and 3D CanvasTexture directly (skip full overlay DOM rebuild)
+        mtoSelection.draftSpec = Object.assign({}, mtoSelection.draftSpec, { engraveText: chk.sanitized });
+        mtoSelection.updatedAt = Date.now();
+        if (homeZeroCta) {
+          homeZeroCta.href = buildMtoZeroResetUrl(mtoSelection, opts.routeMtoBase || '/pages/mto');
         }
+        session._lastEngKey = (item ? item.sku : '') + '|' + chk.sanitized + '|0';
+        if (session.stageHandle && typeof session.stageHandle.setMtoEngravePreview === 'function') {
+          session.stageHandle.setMtoEngravePreview(chk.sanitized, item, { blocked: false, focus: true });
+        }
+        // Keep background studio listeners synchronized without re-entering renderOverlay
+        var nextSnap = Object.assign({}, mtoSelection, { draftSpec: Object.assign({}, mtoSelection.draftSpec) });
+        mtoListeners.slice().forEach(function (fn) {
+          if (fn === renderOverlay) return;
+          try { fn(nextSnap); } catch (_) {}
+        });
+        try {
+          global.dispatchEvent(new CustomEvent('sv:mto:selection', { detail: nextSnap }));
+        } catch (_) {}
       }
       recordSyncLatency(performance.now() - t0, 'forward_engrave');
     });
@@ -1842,7 +1858,7 @@
       autoBaseUrl: function (formFactor) {
         var ff = String(formFactor || 'craft_box').trim().toLowerCase().replace(/-/g, '_');
         if (ff === 'cup') ff = 'tin_jar';
-        if (['pouch', 'stick_box', 'tin_jar', 'craft_box', 'flat_case'].indexOf(ff) === -1) ff = 'craft_box';
+        if (['pouch', 'stick_box', 'tin_jar', 'craft_box', 'flat_case', 'tasting_sachet'].indexOf(ff) === -1) ff = 'craft_box';
         return resolveR2('assets/bundle/B/mproto-base/SV_MPROTO_BASE_' + ff + '.glb');
       },
       coldUrl: function (index) {

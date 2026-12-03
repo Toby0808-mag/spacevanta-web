@@ -7,7 +7,7 @@
     "llmCalls": 0,
     "glbRequestsBeforeClick": 0
   },
-  "inpOpenMs": 38.1,
+  "inpOpenMs": 149.6,
   "desktopHomePreview": {
     "parentIsPortal": true,
     "portalIsBodyChild": true,
@@ -58,6 +58,86 @@
     "card02Active": true,
     "boundsActive": true,
     "card03Active": true,
+    "hotspotCentering": {
+      "dot02Offset": {
+        "dx": 0,
+        "dy": 0,
+        "transform": "matrix(1.12, 0, 0, 1.12, 0, 0)"
+      },
+      "dot03Offset": {
+        "dx": 0,
+        "dy": 0,
+        "transform": "matrix(1.12, 0, 0, 1.12, 0, 0)"
+      },
+      "centeredZeroDrift": true
+    },
+    "paletteContrastAAA": {
+      "spinePulseLabelColor": "rgb(37, 35, 33)",
+      "spinePulseLabelBg": "rgb(237, 243, 236)",
+      "spinePulsePass": true,
+      "labLinkColor": "rgb(37, 35, 33)",
+      "labLinkPass": true,
+      "pass": true
+    },
+    "hkMarketPrefixUnification": {
+      "hkLabUrl": "/pages/quality-lab-reports#CNAS-2026-P505",
+      "usLabUrl": "/en-us/pages/quality-lab-reports#CNAS-2026-P505",
+      "hkZeroUrl": "/pages/mto?slot=P5-05&unit=cm&zero_reset=1",
+      "pass": true
+    },
+    "crosslineAudit": {
+      "catalogValidFormsHasTastingSachet": true,
+      "tasteUsSku": "P3-01-TASTE",
+      "tasteUsForm": "tasting_sachet",
+      "tasteHkSku": "P3-01-TASTE",
+      "tasteCaBlockedNull": true,
+      "bundleAutoBaseUrlTastingSachet": "https://assets.spacevanta.com/assets/bundle/B/mproto-base/SV_MPROTO_BASE_tasting_sachet.glb",
+      "bundleAutoBaseUrlOk": true,
+      "stageAutoForms": [
+        "pouch",
+        "stick_box",
+        "tin_jar",
+        "craft_box",
+        "flat_case",
+        "tasting_sachet"
+      ],
+      "stageAutoFormsHasTastingSachet": true,
+      "nameplatePrivilegeTasting": {
+        "ok": true,
+        "width": 256,
+        "height": 256,
+        "cornerRgb": [
+          251,
+          247,
+          240
+        ],
+        "darkInkPixels": 2045
+      },
+      "aspectSafeLabelTexture": {
+        "ok": true,
+        "width": 256,
+        "height": 256,
+        "marginRgb": [
+          251,
+          247,
+          240
+        ],
+        "innerLeftRgb": [
+          210,
+          40,
+          40
+        ],
+        "centerRgb": [
+          210,
+          40,
+          40
+        ],
+        "marginIsWarmPaper": true,
+        "centerIsRed": true,
+        "innerLeftIsRedNoWingStretch": true
+      },
+      "pass": true
+    },
     "vis": {
       "engrave": {
         "text": "CORNER 30CM",
@@ -133,76 +213,102 @@
         "labArchiveUrl": "/en-gb/pages/quality-lab-reports#PONY-2026-MTO-CON01"
       }
     },
-    "maxSyncMs": 118.1,
-    "timingsCount": 17,
+    "maxForwardEngraveMs": 3.5,
+    "avgForwardEngraveMs": 0.78,
+    "engraveTimingsMs": [
+      3.5,
+      0.5,
+      0.2,
+      0.2,
+      0.2,
+      0.1
+    ],
+    "maxSyncMs": 9.2,
+    "timingsCount": 21,
     "syncTimingsMs": [
       {
         "tag": "render_overlay",
-        "ms": 2.1
-      },
-      {
-        "tag": "render_overlay",
-        "ms": 8.2
-      },
-      {
-        "tag": "satellite_tab",
-        "ms": 8.2
-      },
-      {
-        "tag": "render_overlay",
-        "ms": 117.7
-      },
-      {
-        "tag": "forward_engrave",
-        "ms": 118.1
-      },
-      {
-        "tag": "render_overlay",
-        "ms": 7
-      },
-      {
-        "tag": "unit_toggle",
-        "ms": 7
-      },
-      {
-        "tag": "render_overlay",
-        "ms": 2.3
-      },
-      {
-        "tag": "preset_click",
         "ms": 2.5
       },
       {
         "tag": "render_overlay",
-        "ms": 2.1
+        "ms": 9.2
       },
       {
-        "tag": "forward_dim_w",
-        "ms": 5.3
+        "tag": "satellite_tab",
+        "ms": 9.2
       },
       {
-        "tag": "render_overlay",
-        "ms": 1.9
-      },
-      {
-        "tag": "preset_click",
-        "ms": 2
+        "tag": "forward_engrave",
+        "ms": 3.5
       },
       {
         "tag": "render_overlay",
-        "ms": 0.6
+        "ms": 2.2
       },
       {
-        "tag": "reverse_hotspot_HS_FOOTPRINT_DIM",
+        "tag": "unit_toggle",
+        "ms": 2.2
+      },
+      {
+        "tag": "render_overlay",
         "ms": 2.6
       },
       {
+        "tag": "preset_click",
+        "ms": 2.7
+      },
+      {
         "tag": "render_overlay",
-        "ms": 1.3
+        "ms": 6.2
+      },
+      {
+        "tag": "forward_dim_w",
+        "ms": 7.6
+      },
+      {
+        "tag": "render_overlay",
+        "ms": 1.5
+      },
+      {
+        "tag": "preset_click",
+        "ms": 1.5
+      },
+      {
+        "tag": "forward_engrave",
+        "ms": 0.5
+      },
+      {
+        "tag": "forward_engrave",
+        "ms": 0.2
+      },
+      {
+        "tag": "forward_engrave",
+        "ms": 0.2
+      },
+      {
+        "tag": "forward_engrave",
+        "ms": 0.2
+      },
+      {
+        "tag": "forward_engrave",
+        "ms": 0.1
+      },
+      {
+        "tag": "render_overlay",
+        "ms": 0.4
+      },
+      {
+        "tag": "reverse_hotspot_HS_FOOTPRINT_DIM",
+        "ms": 6.7
+      },
+      {
+        "tag": "render_overlay",
+        "ms": 2.5
       },
       {
         "tag": "reverse_hotspot_HS_MATERIAL_PROOF",
-        "ms": 2.9
+        "ms": 4.4
       }
     ],
     "ctaHref": "/en-gb/pages/mto?slot=MTO-CON-01&engrave=CORNER+30CM&dim_w=85&dim_d=40&dim_h=88&unit=in&zero_reset=1",
@@ -231,6 +337,7 @@
   },
   "desktopStudioFull": {
     "labHref": "/en-gb/pages/quality-lab-reports#PONY-2026-MTO-CON01",
+    "labLinkColor": "rgb(37, 35, 33)",
     "def4AlertVisible": true,
     "routineSavedOk": true,
     "elecBlocked": true,
@@ -370,6 +477,19 @@
     "engraveRestored": "PANTRY BAY A",
     "cls": 0
   },
+  "homeShowcaseSinglePath": {
+    "deadTokensChecked": [
+      "openMtoShortInfo",
+      "sets[2]",
+      "/mto/request",
+      "collapseMto",
+      "persistMtoHandoff",
+      "refreshMtoDeck"
+    ],
+    "deadHits": [],
+    "routesToOpenSpatialFloat": true,
+    "pass": true
+  },
   "purityAudit": {
     "filesScanned": 10,
     "bareHexCount": 0,
@@ -384,6 +504,7 @@
     "pass": true
   },
   "sfx3FaultsPassed": true,
+  "crosslineRemediationPassed": true,
   "pageErrors": [],
   "overallPass": true
 }

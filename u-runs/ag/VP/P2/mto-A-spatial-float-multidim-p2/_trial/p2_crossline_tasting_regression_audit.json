@@ -1,0 +1,111 @@
+{
+  "auditName": "MTO_A_P1_P2_L4_Remediation_Crossline_Regression_Audit",
+  "crosslineTastingAndAspectSafe": {
+    "catalogValidFormsHasTastingSachet": true,
+    "tasteUsSku": "P3-01-TASTE",
+    "tasteUsForm": "tasting_sachet",
+    "tasteHkSku": "P3-01-TASTE",
+    "tasteCaBlockedNull": true,
+    "bundleAutoBaseUrlTastingSachet": "https://assets.spacevanta.com/assets/bundle/B/mproto-base/SV_MPROTO_BASE_tasting_sachet.glb",
+    "bundleAutoBaseUrlOk": true,
+    "stageAutoForms": [
+      "pouch",
+      "stick_box",
+      "tin_jar",
+      "craft_box",
+      "flat_case",
+      "tasting_sachet"
+    ],
+    "stageAutoFormsHasTastingSachet": true,
+    "nameplatePrivilegeTasting": {
+      "ok": true,
+      "width": 256,
+      "height": 256,
+      "cornerRgb": [
+        251,
+        247,
+        240
+      ],
+      "darkInkPixels": 2045
+    },
+    "aspectSafeLabelTexture": {
+      "ok": true,
+      "width": 256,
+      "height": 256,
+      "marginRgb": [
+        251,
+        247,
+        240
+      ],
+      "innerLeftRgb": [
+        210,
+        40,
+        40
+      ],
+      "centerRgb": [
+        210,
+        40,
+        40
+      ],
+      "marginIsWarmPaper": true,
+      "centerIsRed": true,
+      "innerLeftIsRedNoWingStretch": true
+    },
+    "pass": true
+  },
+  "paletteV121ContrastAAA": {
+    "spinePulseLabelColor": "rgb(37, 35, 33)",
+    "spinePulseLabelBg": "rgb(237, 243, 236)",
+    "spinePulsePass": true,
+    "labLinkColor": "rgb(37, 35, 33)",
+    "labLinkPass": true,
+    "pass": true
+  },
+  "hotspotActiveCentering": {
+    "dot02Offset": {
+      "dx": 0,
+      "dy": 0,
+      "transform": "matrix(1.12, 0, 0, 1.12, 0, 0)"
+    },
+    "dot03Offset": {
+      "dx": 0,
+      "dy": 0,
+      "transform": "matrix(1.12, 0, 0, 1.12, 0, 0)"
+    },
+    "centeredZeroDrift": true
+  },
+  "hkMarketPrefixUnification": {
+    "hkLabUrl": "/pages/quality-lab-reports#CNAS-2026-P505",
+    "usLabUrl": "/en-us/pages/quality-lab-reports#CNAS-2026-P505",
+    "hkZeroUrl": "/pages/mto?slot=P5-05&unit=cm&zero_reset=1",
+    "pass": true
+  },
+  "homeShowcaseSinglePathCleanup": {
+    "deadTokensChecked": [
+      "openMtoShortInfo",
+      "sets[2]",
+      "/mto/request",
+      "collapseMto",
+      "persistMtoHandoff",
+      "refreshMtoDeck"
+    ],
+    "deadHits": [],
+    "routesToOpenSpatialFloat": true,
+    "pass": true
+  },
+  "forwardEngraveLatency": {
+    "maxForwardEngraveMs": 3.5,
+    "avgForwardEngraveMs": 0.78,
+    "samplesMs": [
+      3.5,
+      0.5,
+      0.2,
+      0.2,
+      0.2,
+      0.1
+    ],
+    "budgetMs": 50.0,
+    "pass": true
+  },
+  "overallPass": true
+}

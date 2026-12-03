@@ -32,7 +32,7 @@
     },
     {
       "faultClass": "4_timeout_3000ms",
-      "elapsedMs": 3005,
+      "elapsedMs": 3001,
       "ok": false,
       "active": false,
       "fault": "timeout_3000ms",

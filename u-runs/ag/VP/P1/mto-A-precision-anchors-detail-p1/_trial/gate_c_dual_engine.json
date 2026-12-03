@@ -237,19 +237,19 @@
       "fault": "http_404",
       "fallbackOk": true,
       "reason": "HTTP_404",
-      "elapsedMs": 9
+      "elapsedMs": 83
     },
     {
       "fault": "http_503",
       "fallbackOk": true,
       "reason": "HTTP_503",
-      "elapsedMs": 5
+      "elapsedMs": 17
     },
     {
       "fault": "corrupt_glb",
       "fallbackOk": true,
       "reason": "Unexpected token 'N', \"NOT_A_VALI\"... is not valid JSON",
-      "elapsedMs": 8
+      "elapsedMs": 12
     },
     {
       "fault": "timeout_3000ms",

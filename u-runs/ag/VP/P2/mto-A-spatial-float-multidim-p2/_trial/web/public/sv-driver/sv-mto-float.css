@@ -209,7 +209,8 @@
 .sv-mto-float .sv-mto-hotspot-pin[aria-pressed="true"] .sv-mto-hotspot-pin__dot {
   background: var(--sv-seam, var(--svd-seam));
   color: var(--sv-paper, var(--svd-paper));
-  transform: translate(16px, -16px);
+  transform: scale(1.12);
+  box-shadow: 0 0 0 2px var(--sv-seam-aura, var(--svd-seam-aura));
 }
 
 .sv-mto-float .sv-mto-hotspot-pin:focus-visible .sv-mto-hotspot-pin__dot {
@@ -244,7 +245,10 @@
 }
 
 .sv-mto-float__spine.is-ack-pulse .sv-mto-float__spine-label {
-  color: var(--sv-seam, var(--svd-seam));
+  color: var(--sv-ink, var(--svd-ink));
+  background: var(--sv-sage-tint, var(--svd-sage-tint, var(--svd-paper-2)));
+  padding: 2px 8px;
+  border-radius: 999px;
 }
 
 /* 4-Satellite Switcher Strip */
@@ -546,8 +550,10 @@
   min-height: 38px;
   font-size: 12px;
   font-weight: 600;
-  color: var(--sv-seam, var(--svd-seam));
+  color: var(--sv-ink, var(--svd-ink));
   text-decoration: underline;
+  text-decoration-color: var(--sv-seam, var(--svd-seam));
+  text-underline-offset: 3px;
 }
 
 /* Buttons & Sticky Footer CTA */
