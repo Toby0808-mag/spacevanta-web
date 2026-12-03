@@ -566,7 +566,7 @@
       autoBaseUrl: function (formFactor) {
         var ff = String(formFactor || 'craft_box').trim().toLowerCase().replace(/-/g, '_');
         if (ff === 'cup') ff = 'tin_jar';
-        if (['pouch', 'stick_box', 'tin_jar', 'craft_box', 'flat_case'].indexOf(ff) === -1) ff = 'craft_box';
+        if (['pouch', 'stick_box', 'tin_jar', 'craft_box', 'flat_case', 'tasting_sachet'].indexOf(ff) === -1) ff = 'craft_box';
         return resolveR2('assets/bundle/B/mproto-base/SV_MPROTO_BASE_' + ff + '.glb');
       },
       coldUrl: function (index) {
@@ -666,6 +666,9 @@
             glbUrl: glbUrl,
             initialRotX: 0.16,
             initialRotY: 0.38,
+            skuId: skuId,
+            isFoodSku: /choco|p5-02|matcha/i.test(String(skuId || '')),
+            floatingStudio4100k: true,
             ariaLabel: 'SpaceVanta Scene 3D Product (' + skuId + ')'
           }, options || {}));
         }).catch(function () {
@@ -712,6 +715,8 @@
 
           var stageNode = document.createElement('div');
           stageNode.setAttribute('data-sv-promote-stage', '');
+          stageNode.setAttribute('translate', 'no');
+          stageNode.classList.add('notranslate');
           stageNode.style.width = '100%';
           stageNode.style.height = '100%';
           stageNode.style.background = 'transparent';
