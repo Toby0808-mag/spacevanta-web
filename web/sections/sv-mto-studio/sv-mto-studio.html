@@ -1,5 +1,7 @@
 {{#var sv_mto_studio_css = "sv-mto-studio/sv-mto-studio.css" | asset_url() /}}
 {{#stylesheet sv_mto_studio_css unique_key=sv_mto_studio_css preload=true rel="stylesheet" /}}
+{{#var sv_mto_float_css = "sv-driver/sv-mto-float.css" | asset_url() /}}
+{{#stylesheet sv_mto_float_css unique_key=sv_mto_float_css preload=true rel="stylesheet" /}}
 
 <section
   id="sv-mto-studio-{{ section.id }}"
@@ -146,6 +148,7 @@
           <h3 class="sv-ms__h3">Material &amp; Lab Certification</h3>
           <p class="sv-ms__anchor-desc" data-sv-ms-mat-summary></p>
           <ul class="sv-ms__proof-list" data-sv-ms-mat-standards></ul>
+          <a class="sv-ms__btn-link" data-sv-ms-lab-link href="/en-hk/pages/quality-lab-reports" target="_blank" rel="noopener">Inspect CNAS / PONY Lab Report Archive ↗</a>
         </article>
       </div>
 

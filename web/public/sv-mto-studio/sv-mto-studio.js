@@ -12,7 +12,8 @@
 
   var CM_PER_INCH = 2.54;
   var ROUTINE_STORAGE_KEY = 'sv_routine_draft_v1';
-  var STAGE_V02_SHA256 = 'f05f554b7c61c211ef8172a12373b060c392f6479c4b4f4dac846d4aa86c2a45';
+  var HANDOFF_STORAGE_KEY = 'sv_hcs_mto_draft';
+  var STAGE_V02_SHA256 = 'f9bab4d773f64398ee2916be2c003989a4ce06e78128f42717146784e81958d6';
 
   function round1(n) {
     return Math.round(Number(n) * 10) / 10;
@@ -88,6 +89,7 @@
     var dimHInput = root.querySelector('[data-sv-ms-dim-h]');
     var dimBoundsEl = root.querySelector('[data-sv-ms-dim-bounds]');
     var labIdEl = root.querySelector('[data-sv-ms-lab-id]');
+    var labLinkEl = root.querySelector('[data-sv-ms-lab-link]');
     var matSummaryEl = root.querySelector('[data-sv-ms-mat-summary]');
     var matStandardsEl = root.querySelector('[data-sv-ms-mat-standards]');
     var approvedListEl = root.querySelector('[data-sv-ms-approved-list]');
@@ -274,6 +276,11 @@
       // Anchor 3: Material Proof
       var mp = item.materialProof || { reportId: '', summary: '', standards: [] };
       if (labIdEl) labIdEl.textContent = mp.reportId || 'PENDING';
+      if (labLinkEl) {
+        labLinkEl.href = (cat && typeof cat.resolveLabArchiveUrl === 'function')
+          ? cat.resolveLabArchiveUrl(item, snap.market)
+          : (resolveMarketPrefix(snap.market) + '/pages/quality-lab-reports');
+      }
       if (matSummaryEl) matSummaryEl.textContent = mp.summary || '';
       clearAndAppendTextItems(matStandardsEl, mp.standards || []);
 
@@ -361,7 +368,22 @@
       });
     }
 
-    function promote3DStage() {
+    function promote3DStage(triggerEl) {
+      if (typeof mto.openSpatialFloat === 'function') {
+        if (stageStatusEl) stageStatusEl.textContent = 'Spatial 3D Calibration Studio active (studio_full · shared 1+4 engine).';
+        var sess = mto.openSpatialFloat({
+          authorityMode: 'studio_full',
+          triggerEl: triggerEl || promoteBtn || viewportEl,
+          market: currentMarket(),
+          adminOverrides: readAdminOverrides(),
+          externalSpineEl: spineEl,
+          externalSpineLowerEl: spineLowerEl,
+          onClose: function () {
+            if (stageStatusEl) stageStatusEl.textContent = 'Returned to S0 Cold 2D studio preview (0 WebGL). Click Inspect 3D anytime to re-open.';
+          }
+        });
+        return (sess && sess.ready) ? sess.ready : Promise.resolve(sess);
+      }
       if (!viewportEl || stageHandle) return Promise.resolve(stageHandle);
       var snap = mto.activeSelection;
       if (stageStatusEl) stageStatusEl.textContent = 'Loading calibrated 3D specimen stage...';
@@ -420,11 +442,11 @@
       });
     }
     if (promoteBtn) {
-      promoteBtn.addEventListener('click', promote3DStage);
+      promoteBtn.addEventListener('click', function () { promote3DStage(promoteBtn); });
     }
     if (viewportEl) {
       viewportEl.addEventListener('click', function () {
-        if (!stageHandle) promote3DStage();
+        promote3DStage(viewportEl);
       });
     }
 
@@ -450,14 +472,19 @@
     if (engraveInput) {
       engraveInput.addEventListener('input', function () {
         var snap = mto.activeSelection;
-        var spec = (snap.item && snap.item.engraveSpec) || { maxChars: 20, allowedPattern: '^[A-Za-z0-9 .&\'/-]*$' };
+        var spec = (snap.item && snap.item.engraveSpec) || { maxChars: 20 };
         var raw = engraveInput.value || '';
-        var re = new RegExp(spec.allowedPattern || '^[A-Za-z0-9 .&\'/-]*$');
-        if (!re.test(raw)) {
-          if (engraveErrorEl) {
-            engraveErrorEl.textContent = 'Only standard ASCII letters, numbers, spaces, and . & \' / - are supported for fiber laser engraving.';
-            engraveErrorEl.hidden = false;
+        if (cat && typeof cat.checkEngraveCompliance === 'function') {
+          var chk = cat.checkEngraveCompliance(raw, spec);
+          if (!chk.ok) {
+            if (engraveErrorEl) {
+              engraveErrorEl.textContent = chk.message;
+              engraveErrorEl.hidden = false;
+            }
+            return;
           }
+          if (engraveErrorEl) engraveErrorEl.hidden = true;
+          mto.setActiveProduct(snap.index, { engraveText: chk.sanitized });
           return;
         }
         if (engraveErrorEl) engraveErrorEl.hidden = true;
@@ -482,11 +509,21 @@
       if (inp) inp.addEventListener('change', onDimChange);
     });
 
-    // Bind Section 3 Track A Routine Box handoff (writes localStorage['sv_routine_draft_v1'])
+    // Bind Section 3 Track A Routine Box handoff (writes localStorage['sv_routine_draft_v1']; Defense #4 gated)
     if (addRoutineBtn) {
       addRoutineBtn.addEventListener('click', function () {
         var snap = mto.activeSelection;
         if (!snap.item || snap.item.track !== 'mto_express') return;
+        var engCheck = (cat && typeof cat.checkEngraveCompliance === 'function')
+          ? cat.checkEngraveCompliance((engraveInput && engraveInput.value) || snap.draftSpec.engraveText || '', snap.item.engraveSpec)
+          : { ok: true };
+        if (!engCheck.ok) {
+          if (routineFeedbackEl) {
+            routineFeedbackEl.textContent = engCheck.message;
+            routineFeedbackEl.hidden = false;
+          }
+          return;
+        }
         var routineSku = snap.item.routineSkuId || 'p5-anchor-tumbler';
         var written = false;
         try {
@@ -522,7 +559,7 @@
       });
     }
 
-    // Bind Section 3 Z1 Submit (0ms instant dispatch + 3-click idempotency lock + SFX-3 blueprint ack)
+    // Bind Section 3 Z1 Submit (0ms instant dispatch + 3-click idempotency lock + unified Defense #4 / compliance + dual-mount SFX-3 ack)
     if (formEl) {
       formEl.addEventListener('submit', function (ev) {
         ev.preventDefault();
@@ -542,11 +579,17 @@
         }
 
         var notes = String((notesInput && notesInput.value) || '').trim();
-        if (cat && typeof cat.checkCategoryCompliance === 'function') {
-          var preCheck = cat.checkCategoryCompliance(notes + ' ' + (snap.draftSpec.engraveText || ''), snap.market);
+        if (cat && typeof cat.checkMtoCompliance === 'function') {
+          var preCheck = cat.checkMtoCompliance({
+            sku: item.sku,
+            engraveText: (engraveInput && engraveInput.value) || snap.draftSpec.engraveText || '',
+            engraveSpec: item.engraveSpec,
+            notes: notes,
+            market: snap.market
+          });
           if (!preCheck.allowed) {
             if (formErrorEl) {
-              formErrorEl.textContent = 'Pre-screen compliance block: ' + preCheck.label + '. No request was submitted and $0 was charged.';
+              formErrorEl.textContent = 'Pre-screen compliance block (' + preCheck.reason_code + '): ' + preCheck.label + ' ($0 charged).';
               formErrorEl.hidden = false;
             }
             return;
@@ -589,12 +632,11 @@
             if (receiptEl) receiptEl.hidden = false;
             if (trackInput) trackInput.value = res.code;
             if (sfx3Handle && typeof sfx3Handle.triggerBlueprintAck === 'function') {
-              sfx3Handle.triggerBlueprintAck({ stageHandle: stageHandle, spineEl: spineEl });
-              sfx3Handle.triggerBlueprintAck({ spineEl: spineLowerEl });
+              sfx3Handle.triggerBlueprintAck({ stageHandle: stageHandle, spineEl: spineEl, spineLowerEl: spineLowerEl });
             } else if (SV.sfx3 && typeof SV.sfx3.bindStage === 'function') {
               var coldSfx = SV.sfx3.bindStage({ hostEl: viewportEl, expectedModelSha256: STAGE_V02_SHA256 });
               coldSfx.ready.then(function () {
-                coldSfx.triggerBlueprintAck({ spineEl: spineEl });
+                coldSfx.triggerBlueprintAck({ spineEl: spineEl, spineLowerEl: spineLowerEl });
               });
             }
           } else {
@@ -721,14 +763,32 @@
     // Subscribe to single reactive source of truth
     mto.subscribe(renderAll);
 
-    // Hydrate initial slot + optional URL query params (from Scene 01 Complete the Corner ?slot=...&dim_d=30)
+    // Hydrate initial slot + Zero-Reset URL params (from Home Spatial Float ?slot=...&engrave=...&dim_w=...&dim_d=...&dim_h=...&unit=...&zero_reset=1)
     var qs = new URLSearchParams((global.location && global.location.search) || '');
-    var urlSlot = qs.get('slot') || qs.get('sku') || '';
-    var urlDimD = parseFloat(qs.get('dim_d') || '');
+    var savedDraft = null;
+    if (qs.get('zero_reset') === '1') {
+      try {
+        var rawSaved = global.sessionStorage.getItem(HANDOFF_STORAGE_KEY);
+        if (rawSaved) savedDraft = JSON.parse(rawSaved);
+      } catch (_) {}
+    }
+    var urlSlot = qs.get('slot') || qs.get('sku') || (savedDraft && savedDraft.slot) || '';
+    var urlEngrave = qs.get('engrave') != null ? qs.get('engrave') : (savedDraft && savedDraft.engrave ? savedDraft.engrave : '');
+    var urlDimW = parseFloat(qs.get('dim_w') || (savedDraft && savedDraft.dim_w != null ? String(savedDraft.dim_w) : ''));
+    var urlDimD = parseFloat(qs.get('dim_d') || (savedDraft && savedDraft.dim_d != null ? String(savedDraft.dim_d) : ''));
+    var urlDimH = parseFloat(qs.get('dim_h') || (savedDraft && savedDraft.dim_h != null ? String(savedDraft.dim_h) : ''));
+    var urlUnit = qs.get('unit') || (savedDraft && savedDraft.unit) || '';
     var urlCode = qs.get('code') || '';
-    var initDraftPatch = isFinite(urlDimD) && urlDimD > 0 ? { dCm: urlDimD } : null;
 
-    var resolved = mto.setActiveProduct(urlSlot || 0, initDraftPatch, {
+    var initDraftPatch = {};
+    var hasPatch = false;
+    if (urlEngrave) { initDraftPatch.engraveText = String(urlEngrave).slice(0, 24); hasPatch = true; }
+    if (isFinite(urlDimW) && urlDimW > 0) { initDraftPatch.wCm = round1(urlDimW); hasPatch = true; }
+    if (isFinite(urlDimD) && urlDimD > 0) { initDraftPatch.dCm = round1(urlDimD); hasPatch = true; }
+    if (isFinite(urlDimH) && urlDimH > 0) { initDraftPatch.hCm = round1(urlDimH); hasPatch = true; }
+    if (urlUnit === 'in' || urlUnit === 'cm') { initDraftPatch.unit = urlUnit; hasPatch = true; }
+
+    var resolved = mto.setActiveProduct(urlSlot || 0, hasPatch ? initDraftPatch : null, {
       market: currentMarket(),
       adminOverrides: readAdminOverrides(),
       forceResolve: true

@@ -20,7 +20,7 @@
   'use strict';
 
   var SV = (global.SpaceVanta = global.SpaceVanta || {});
-  if (SV.catalog && SV.catalog.__version === '1.1.0') return;
+  if (SV.catalog && SV.catalog.__version === '1.2.0') return;
 
   // Single-line cutover target when workers/catalog graduates from DEFERRED -> LINKED:
   var CATALOG_WORKER_ENDPOINT = '';
@@ -31,19 +31,40 @@
     tin_jar: 'tin_jar',
     craft_box: 'craft_box',
     flat_case: 'flat_case',
+    tasting_sachet: 'tasting_sachet',
     cup: 'tin_jar'
   };
 
   var CA_ISOLATED_POOLS = { pool_1: true, pool_2: true, pool_3: true };
+  var CA_EDIBLE_POOL5_SKUS = { 'P5-02R': true, 'P5-06': true };
   var WARM_MONTHS = [5, 6, 7, 8, 9];
 
   var DEFAULT_POOLS = [
-    { id: 'pool_1', code: 'Pool 1', label: 'Specialty Coffee & Botanicals', edible: true },
-    { id: 'pool_2', code: 'Pool 2', label: 'High-Fiber Morning & Pantry', edible: true },
-    { id: 'pool_3', code: 'Pool 3', label: 'Clean Low-GI Snacks & Bites', edible: true },
-    { id: 'pool_4', code: 'Pool 4', label: 'Compact Desk & Ritual Vessels', edible: false },
-    { id: 'pool_5', code: 'Pool 5', label: '48h Laser Light-MTO Anchors', edible: false, laser48h: true }
+    { id: 'pool_1', code: 'Pool 1', label: 'Coffee & Tea Rituals', subtitle: 'Specialty espresso sticks, 3-second cold-brew crystals, zero-sugar matcha, and evening herbal teas.', edible: true },
+    { id: 'pool_2', code: 'Pool 2', label: 'Smart High-Fibre Breakfast', subtitle: 'Savory plant-protein oats, overnight chia mixes, oat bran, and low-GI coconut sugar.', edible: true },
+    { id: 'pool_3', code: 'Pool 3', label: 'Clean-Label Desk & Pantry Snacks', subtitle: 'Portion-controlled nut crisps, single-ingredient freeze-dried fruit, and nut-free roasted bites.', edible: true },
+    { id: 'pool_4', code: 'Pool 4', label: 'Compact Bar & Tabletop Tools', subtitle: 'No-drip syrup cruets, 0.1g timer scales, ceramic-lined tumblers, and 30cm bamboo organizers.', edible: false },
+    { id: 'pool_5', code: 'Pool 5', label: 'Custom & Gift Studio', subtitle: 'Laser-engraved tumblers, 48-hour fresh-roasted beans, custom-cut diatomite mats, and seasonal artisan gifts.', edible: false, laser48h: true }
   ];
+
+  var DEFAULT_TASTING_SLOT = {
+    id: 'p3-01-taste',
+    skuId: 'P3-01-TASTE',
+    pool: 'pool_3',
+    edible: true,
+    title: 'Privilege Complimentary Tasting — Matcha Nut Crisp (1 PC · 5.5g)',
+    maker: 'SpaceVanta Privilege Bay',
+    eligible: false,
+    renderTier: 'auto_mproto',
+    glbKey: null,
+    formFactor: 'tasting_sachet',
+    coldPosterKey: 'sv-model/assets/bundle/B/mproto-base/SV_MPROTO_TASTE_SACHET_cold_p2.webp',
+    dietTags: ['zero-added-sugar', 'plant-based'],
+    labReportRef: 'CNAS-2026-P301',
+    engraveEligible: false,
+    markets: ['us', 'gb', 'hk', 'au', 'sg']
+  };
+  var tastingSlotItem = null;
 
   // Compact SV-SPEC-04-v2.1 45-SKU baseline seed (hydrated/replaced seamlessly from catalog-bundle-seed.v1.json or live worker)
   var seedPools = DEFAULT_POOLS.slice();
@@ -113,10 +134,16 @@
     var diet = Array.isArray(raw.dietTags || raw.diet) ? (raw.dietTags || raw.diet).map(function (t) {
       return String(t).trim().toLowerCase().replace(/\s+/g, '-');
     }) : [];
+    var poolCode = String(raw.pool || 'pool_4');
+    var resolvedSku = skuId || id.toUpperCase();
+    var isEdible = typeof raw.edible === 'boolean'
+      ? raw.edible
+      : Boolean(CA_ISOLATED_POOLS[poolCode] || CA_EDIBLE_POOL5_SKUS[resolvedSku]);
     return {
       id: id,
-      skuId: skuId || id.toUpperCase(),
-      pool: String(raw.pool || 'pool_4'),
+      skuId: resolvedSku,
+      pool: poolCode,
+      edible: isEdible,
       title: String(raw.title || skuId || id),
       maker: String(raw.maker || 'SpaceVanta Verified Workshop'),
       eligible: raw.eligible !== false,
@@ -169,6 +196,9 @@
     if (!payload || !Array.isArray(payload.items)) return false;
     if (Array.isArray(payload.pools) && payload.pools.length) {
       seedPools = payload.pools.slice();
+    }
+    if (payload.tastingSlotDefault) {
+      tastingSlotItem = normalizeItem(payload.tastingSlotDefault);
     }
     seedItems = payload.items.map(normalizeItem).filter(Boolean);
     seedLoaded = true;
@@ -254,8 +284,12 @@
       if (seen[item.skuId]) return;
       // 2. Eligibility gate
       if (onlyEligible && !item.eligible) return;
-      // 3. Market gate (/en-ca/ isolates Pool 1-3 edible items, outputs Pool 4 + Pool 5 only)
-      if (mInfo.isCA && CA_ISOLATED_POOLS[item.pool]) return;
+      // 3. Market gate (/en-ca/ Phase 1 enforces strict item-level !item.edible && (pool_4 || pool_5) -> exact 16 non-food SKUs)
+      if (mInfo.isCA && isCaPhase1NonFoodOnly()) {
+        if (item.edible !== false || (item.pool !== 'pool_4' && item.pool !== 'pool_5')) return;
+      } else if (mInfo.isCA && CA_ISOLATED_POOLS[item.pool]) {
+        return;
+      }
       if (Array.isArray(item.markets) && item.markets.length && item.markets.indexOf(mInfo.code) === -1 && mInfo.code !== 'hk') {
         return;
       }
@@ -272,6 +306,18 @@
       out.push(item);
     });
     return out;
+  }
+
+  function isCaPhase1NonFoodOnly() {
+    var ds = getHostDataset();
+    if (ds.caPhase1NonfoodOnly === 'false' || global.SV_CA_PHASE1_NONFOOD_ONLY === false) return false;
+    return true;
+  }
+
+  function getTastingSachetItem(marketOverride) {
+    var mInfo = resolveMarket(marketOverride);
+    if (mInfo.isCA && isCaPhase1NonFoodOnly()) return null;
+    return tastingSlotItem || normalizeItem(DEFAULT_TASTING_SLOT);
   }
 
   function getVisiblePools(marketOverride) {
@@ -703,6 +749,162 @@
     return JSON.parse(JSON.stringify(obj));
   }
 
+  // Defense #4 Single-Source Engraving & Trademark / Profanity Pre-Screen (migrated & unified from legacy spine-studio)
+  var SAFE_ENGRAVE_RE = /^[A-Za-z0-9 .,:'&\/-]*$/;
+  var PROHIBITED_RE = /\b(nike|apple|louis\s*vuitton|gucci|rolex|chanel|supreme|hermes|prada|dior|disney|marvel|sanrio|adidas|balenciaga|cartier|tiffany|fuck|shit)\b/i;
+
+  function checkEngraveCompliance(text, engraveSpec) {
+    var raw = String(text == null ? '' : text);
+    var trimmed = raw.trim();
+    var spec = engraveSpec || {};
+    var maxChars = Number(spec.maxChars || 20);
+    if (!trimmed) {
+      return {
+        ok: true,
+        empty: true,
+        reason_code: '',
+        message: '',
+        sanitized: '',
+        length: 0,
+        maxChars: maxChars
+      };
+    }
+    var profMatch = PROHIBITED_RE.exec(trimmed);
+    if (profMatch) {
+      return {
+        ok: false,
+        empty: false,
+        reason_code: 'DEFENSE_4_PROHIBITED_TERM',
+        matchedToken: profMatch[0],
+        message: 'Blocked by Defense #4: third-party trademarks, luxury logos, or prohibited terms ("' + profMatch[0] + '") are declined.',
+        sanitized: '',
+        length: trimmed.length,
+        maxChars: maxChars
+      };
+    }
+    if (!SAFE_ENGRAVE_RE.test(trimmed)) {
+      return {
+        ok: false,
+        empty: false,
+        reason_code: 'ENGRAVE_UNSUPPORTED_CHAR',
+        matchedToken: '',
+        message: 'Only safe ASCII engraving characters (A-Z, 0-9, spaces, . , : \' & / -) are supported on the Dongguan laser bay.',
+        sanitized: trimmed.replace(/[^A-Za-z0-9 .,:'&\/-]/g, '').slice(0, maxChars),
+        length: trimmed.length,
+        maxChars: maxChars
+      };
+    }
+    if (trimmed.length > maxChars) {
+      return {
+        ok: false,
+        empty: false,
+        reason_code: 'ENGRAVE_MAX_CHARS',
+        matchedToken: '',
+        message: 'Exceeds safe zone limit (' + trimmed.length + ' / ' + maxChars + ' chars).',
+        sanitized: trimmed.slice(0, maxChars),
+        length: trimmed.length,
+        maxChars: maxChars
+      };
+    }
+    return {
+      ok: true,
+      empty: false,
+      reason_code: '',
+      message: 'Verified ASCII safe-zone engraving (' + trimmed.length + ' / ' + maxChars + ' chars).',
+      sanitized: trimmed,
+      length: trimmed.length,
+      maxChars: maxChars
+    };
+  }
+
+  function resolveLabArchiveUrl(itemOrReportId, market) {
+    var mkt = normalizeMtoMarket(market);
+    var reportId = '';
+    var archivePath = '/pages/quality-lab-reports';
+    if (typeof itemOrReportId === 'string') {
+      reportId = itemOrReportId.trim();
+    } else if (itemOrReportId && typeof itemOrReportId === 'object') {
+      var mp = itemOrReportId.materialProof || itemOrReportId;
+      reportId = String(mp.reportId || '').trim();
+      if (mp.labArchivePath) archivePath = String(mp.labArchivePath);
+    }
+    var prefix = mkt && mkt !== 'hk' ? ('/en-' + mkt) : '';
+    try {
+      var curPath = String((global.location && global.location.pathname) || '');
+      var mMatch = /^\/([a-z]{2}-[a-z]{2})(?=\/|$)/i.exec(curPath);
+      if (mMatch && !market) prefix = '/' + mMatch[1].toLowerCase();
+    } catch (_) {}
+    var hash = reportId ? ('#' + encodeURIComponent(reportId)) : '';
+    return prefix + archivePath + hash;
+  }
+
+  function checkMtoCompliance(input) {
+    var cfg = input || {};
+    var mkt = normalizeMtoMarket(cfg.market);
+    var engraveVal = cfg.engraveText != null ? cfg.engraveText : '';
+    var engraveCheck = checkEngraveCompliance(engraveVal, cfg.engraveSpec);
+    if (!engraveCheck.ok) {
+      return {
+        allowed: false,
+        market: mkt,
+        stage: 'engrave',
+        reason_code: engraveCheck.reason_code,
+        label: engraveCheck.message,
+        matchedToken: engraveCheck.matchedToken || '',
+        engrave: engraveCheck
+      };
+    }
+    // Check Defense #4 inside free-form notes/text too
+    var freeText = [cfg.text, cfg.notes, cfg.category, cfg.sku].filter(Boolean).join(' ').trim();
+    if (freeText) {
+      var freeProf = PROHIBITED_RE.exec(freeText);
+      if (freeProf) {
+        return {
+          allowed: false,
+          market: mkt,
+          stage: 'prohibited_term',
+          reason_code: 'DEFENSE_4_PROHIBITED_TERM',
+          matchedToken: freeProf[0],
+          label: 'Blocked by Defense #4: third-party trademark or prohibited term ("' + freeProf[0] + '") cannot be submitted.',
+          engrave: engraveCheck
+        };
+      }
+      var catCheck = checkCategoryCompliance(freeText, mkt);
+      if (!catCheck.allowed) {
+        return Object.assign({}, catCheck, {
+          stage: 'category_redline',
+          engrave: engraveCheck
+        });
+      }
+    }
+    // Market SKU auto-routing check (US /en-us/ MTO-CAB-01 -> MTO-PANT-01)
+    var reroutedSku = '';
+    if (cfg.sku) {
+      var rawSku = findRawBySku(cfg.sku);
+      if (rawSku && !isMarketCompliant(rawSku, mkt)) {
+        if (mkt === 'us' && rawSku.usMarketFallbackSku) {
+          reroutedSku = rawSku.usMarketFallbackSku;
+        } else {
+          return {
+            allowed: false,
+            market: mkt,
+            stage: 'market_sku_block',
+            reason_code: mkt === 'ca' ? 'CA_SIMA_ANTIDUMPING' : 'MARKET_COMPLIANCE_BLOCK',
+            label: 'SKU ' + rawSku.sku + ' is restricted in market ' + mkt.toUpperCase() + '.',
+            engrave: engraveCheck
+          };
+        }
+      }
+    }
+    return {
+      allowed: true,
+      market: mkt,
+      reason_code: reroutedSku ? 'US_ANTIDUMPING_AUTOROUTE' : '',
+      reroutedToSku: reroutedSku,
+      engrave: engraveCheck
+    };
+  }
+
   function checkCategoryCompliance(textOrCategory, market) {
     var mkt = normalizeMtoMarket(market);
     var hay = String(textOrCategory || '').trim().toLowerCase();
@@ -757,7 +959,7 @@
    */
   function getProxySpec(sku, expectedTrack, market, extraMeta) {
     var cleanSku = String(sku || 'MTO-CUSTOM-SPEC').trim().toUpperCase().slice(0, 32);
-    var compliance = checkCategoryCompliance(cleanSku + ' ' + String((extraMeta && extraMeta.title) || ''), market);
+    var compliance = checkMtoCompliance({ text: cleanSku + ' ' + String((extraMeta && extraMeta.title) || ''), market: market });
     if (!compliance.allowed) return null;
     var track = expectedTrack === 'mto_express' ? 'mto_express' : 'mto_bespoke';
     var isExpress = track === 'mto_express';
@@ -785,7 +987,7 @@
         enabled: true,
         zone: 'Calibrated specimen nameplate zone (up to 20 chars)',
         maxChars: 20,
-        allowedPattern: '^[A-Za-z0-9 .&\'/-]*$',
+        allowedPattern: '^[A-Za-z0-9 .,\'&/-]*$',
         placeholder: 'e.g. SPEC ' + cleanSku,
         method: 'Dongguan laser calibration verification'
       },
@@ -801,6 +1003,7 @@
       materialProof: {
         summary: 'Mounted on SV_MTO_PROXY_PEDESTAL · Full Prop 65 / ISO 17025 lab check assigned during 72h review',
         reportId: 'PENDING-72H-ENGINEERING-CHECK',
+        labArchivePath: '/pages/quality-lab-reports',
         standards: ['72h Manual Engineering Review Required', 'Prop 65 & Destination Customs Pre-Screened']
       },
       approvedScope: [
@@ -814,6 +1017,14 @@
     };
   }
 
+  function attachLabArchive(itemCopy, mkt) {
+    if (itemCopy && itemCopy.materialProof) {
+      itemCopy.materialProof.labArchivePath = itemCopy.materialProof.labArchivePath || '/pages/quality-lab-reports';
+      itemCopy.materialProof.labArchiveUrl = resolveLabArchiveUrl(itemCopy, mkt);
+    }
+    return itemCopy;
+  }
+
   function getBySku(sku, market, expectedTrack) {
     var mkt = normalizeMtoMarket(market);
     var raw = findRawBySku(sku);
@@ -823,7 +1034,7 @@
       if (mkt === 'us' && raw.usMarketFallbackSku) {
         var fb = findRawBySku(raw.usMarketFallbackSku);
         if (fb && isMarketCompliant(fb, mkt)) {
-          var copy = mtoClone(fb);
+          var copy = attachLabArchive(mtoClone(fb), mkt);
           copy.reroutedFromSku = raw.sku;
           copy.rerouteReason = 'US_ANTIDUMPING_ADD_CVD';
           return copy;
@@ -831,7 +1042,7 @@
       }
       return null;
     }
-    return mtoClone(raw);
+    return attachLabArchive(mtoClone(raw), mkt);
   }
 
   function queryMto(opts) {
@@ -843,11 +1054,13 @@
       return isMarketCompliant(it, mkt);
     }).sort(function (a, b) {
       return (a.mtoFeaturedSlot || 99) - (b.mtoFeaturedSlot || 99);
-    }).map(mtoClone);
+    }).map(function (it) {
+      return attachLabArchive(mtoClone(it), mkt);
+    });
 
     return {
       ok: true,
-      source: 'catalog-adapter-v1',
+      source: 'catalog-adapter-v1.2',
       deferredWorker: 'catalog',
       market: mkt,
       eligible: eligible,
@@ -858,12 +1071,20 @@
 
 
   var api = Object.freeze({
-    __version: '1.1.0',
+    __version: '1.2.0',
+    VALID_FORMS: Object.freeze(Object.assign({}, VALID_FORMS)),
+    SAFE_ENGRAVE_RE: SAFE_ENGRAVE_RE,
+    PROHIBITED_RE: PROHIBITED_RE,
     queryMto: queryMto,
     getBySku: getBySku,
     getProxySpec: getProxySpec,
+    getTastingSachetItem: getTastingSachetItem,
+    isCaPhase1NonFoodOnly: isCaPhase1NonFoodOnly,
     isMarketCompliant: isMarketCompliant,
     checkCategoryCompliance: checkCategoryCompliance,
+    checkEngraveCompliance: checkEngraveCompliance,
+    checkMtoCompliance: checkMtoCompliance,
+    resolveLabArchiveUrl: resolveLabArchiveUrl,
     getBlockedRules: function (market) {
       var mkt = normalizeMtoMarket(market);
       return BLOCKED_CATEGORIES.filter(function (r) { return r.markets.indexOf(mkt) >= 0; });
