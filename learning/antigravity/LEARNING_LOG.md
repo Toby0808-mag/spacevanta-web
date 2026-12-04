@@ -19,6 +19,7 @@ BASE|B011|shopline-sline,pdp,collection|Sline 商品图片用 {{#component "imag
 BASE|B012|threejs,bundle,mto|Child_Tray.glb D8 合批烘焙块为 d8_bay*_item_mat_mproto_*（bay_i_item_mount 同级子节点），替换实时商品卡时必须先测 Box3 再同时隐藏 mproto_* 与 d8_bay*_item_mat_mproto_* 防止双层穿模|来源：v14 GLB 节点树解剖 + Playwright 实测|实测
 BASE|B013|shopline-sline|Sline 过滤器 default(...) 内部严禁嵌套管道（如 default(vars ／ first()) 报 missing ',' separator），必须先用 {{#var fb = vars ／ first() /}} 抽出变量再写 default(fb)|来源：Shopline OS 3.0 v14-v15 实机编译|实测
 BASE|B014|softfx,sv-seam-field|SoftFX 1.0 sv-seam-field 不仅须在 sv-dna-head 挂载脚本，各区块边界节点还必须显式标注 data-sv-seam="primary/secondary/edge/progress"，且宿主严禁 overflow:hidden 裁切伪元素 ::after（bottom:0, z-index:3）并配合 MutationObserver 兼容编辑器异步重绘|来源：v16 SoftFX 实机未见根因排查 + Playwright 实测|实测
+BASE|B015|shopline-sline,head,editor|layout/theme.html <head> 内位于 {{#content "header" /}} 之前的挂载组件（如 sv-fx-mount.html）严禁输出 <div> 等 flow 元素，否则 HTML5 提前闭合 </head> 并将 Shopline 编辑器桥接脚本挤入 <body> 触发 Sline 编辑器加载失败/重定向；配置锚点改用 <meta id="..." data-* />，布尔默认用 default(true, allow_false = true)，判断用 {{#if a && b}} 非 != false，区块 {{#stylesheet}} 必须置顶|来源：v1-2-5 Shopline Sline 编辑器 Home 预览加载失败排查 + Playwright HTML5 实测|实测
 <!-- /BASELINE -->
 
 ## 2. 施工前已读 REVIEWS（REVIEW|时间|分支|标签|看到的失败条数）
@@ -43,6 +44,7 @@ REVIEW|2026-12-03 22:29|ag/bundle-B-L5v03|-|0
 REVIEW|2026-12-03 23:07|ag/mto-A-L5v03|crossline,glb,mto,p1,p2,sfx3,spatial-float,threejs|0
 REVIEW|2026-12-04 07:25|ag/sv-seam-field-A|sfx4,softfx,sv-seam-field|0
 REVIEW|2026-12-04 07:33|ag/sv-comp-fx-A|sfx2,softfx,sv-comp-fx|0
+REVIEW|2026-12-04 08:03|ag/fix-sline-head-fx-mount|editor,head,shopline-sline,softfx|0
 <!-- /REVIEWS -->
 
 ## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
@@ -81,6 +83,7 @@ TRY|T0031|2026-12-03 22:29|ag/bundle-B-L5v03|PASS|bundle,cold2d,l3r2-b,l5v03,ms-
 TRY|T0032|2026-12-03 23:13|ag/mto-A-L5v03|PASS|crossline,glb,mto,p1,p2,sfx3,spatial-float,threejs|Promote MTO Series A (L3r2-A L5@v03) P1+P2 upgrades with 2 L4 micro-calibrations & lossless Bundle B/Hero r3 shared-driver fusion|20/20 GLB Gate A/B/C PASS (SV_MOTHER_MTO_v01 immutable), 7/7 Cold 2D DeltaE<=0.30, unified SVRootPortal float-3d + 4-shell consolidation, mto-exit custom route preserved, lossless 3-way fusion with Bundle B L5@v03 (trayLodSha256/tasting_sachet) & PR #112 Tumbler/Choco (6-face IBL + sv-fx-model v1.3.1), rebuilt sv-glb-stage.bundle.js (709950B), Playwright coexistence overallPass=True (maxEngrave=2.1ms, maxSync=3.4ms, Bundle hot=True, pageErrors=0), 0 _trial|-
 TRY|T0033|2026-12-04 07:25|ag/sv-seam-field-A|PASS|sfx4,softfx,sv-seam-field|Ship SFX-4 VA-03 dual sub-engine global driver|Playwright 4x CPU 61.5fps, CLS=0, maxLongTaskMs=0ms, 11.62KB/10.15KB gz, Checkout CHECKOUT_ZERO_INJECTION, STRICT_HEX=1 0 hits|-
 TRY|T0034|2026-12-04 07:33|ag/sv-comp-fx-A|PASS|sfx2,softfx,sv-comp-fx|Ship SFX-2 VC-03R FSP Parcel + Origami Vision Space & Dialog|Playwright 4x CPU CLS=0, 13.88KB gz, FSP 78px/16px Z1 clearance, 0s numbers, Worker timeout silent hide, No-JS SEO PASS, Dialog 62.4fps & 32.57ms Esc exit|-
+TRY|T0035|2026-12-04 08:05|ag/fix-sline-head-fx-mount|PASS|editor,head,shopline-sline,softfx|Fix Shopline Sline Editor Home preview load/redirect failure|Replaced invalid <div id=sv-fx-config> inside <head> (which prematurely closed </head> before {{#content header}}) with valid <meta id=sv-fx-config>, switched to default(true, allow_false = true) & {{#if a && b}}, hoisted sv_mto_float_css stylesheet to top of home-core-showcase.html; Playwright desktop-iframe & mobile PASS with slHeaderScriptParent=HEAD, 0 errors, 0 redirects|Used <meta> metadata tag instead of <div> inside <head> and removed != false
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）
@@ -105,4 +108,5 @@ SUCC|T0031|2026-12-03 22:29|bundle,cold2d,l3r2-b,l5v03,ms-bus,p1,p2,threejs,v1,v
 SUCC|T0032|2026-12-03 23:13|crossline,glb,mto,p1,p2,sfx3,spatial-float,threejs|Sign FINAL.md, pass 3 CI gates, merge ag/mto-A-L5v03 to main, close sandbox PR #108, and complete Protocol 11 three-end delivery + R2 dual-prefix upload pack
 SUCC|T0033|2026-12-04 07:25|sfx4,softfx,sv-seam-field|Proceed to Order 2 ag/sv-comp-fx-A (SFX-2 FSP + Vision Space)
 SUCC|T0034|2026-12-04 07:33|sfx2,softfx,sv-comp-fx|Assemble final spacevanta-theme-v1-2-5.zip combining v1-2-4 + Bundle + 3D + MTO + SFX-4 + SFX-2
+SUCC|T0035|2026-12-04 08:05|editor,head,shopline-sline,softfx|Re-pack spacevanta-theme-v1-2-5.zip, update Drive in-place, and verify Shopline Sline Editor preview
 <!-- /SUCCESS -->

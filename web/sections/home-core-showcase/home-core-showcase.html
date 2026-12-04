@@ -2,10 +2,13 @@
 {{#stylesheet hcs_css_src unique_key=hcs_css_src preload=true rel="stylesheet" /}}
 {{#var hcs_cold2d_css = "sv-bundle-cold2d/sv-bundle-cold2d-map.css" | asset_url() /}}
 {{#stylesheet hcs_cold2d_css unique_key=hcs_cold2d_css preload=true rel="stylesheet" /}}
+{{#var sv_mto_float_css = "sv-driver/sv-mto-float.css" | asset_url() /}}
+{{#stylesheet sv_mto_float_css unique_key=sv_mto_float_css preload=true rel="stylesheet" /}}
 {{#var hcs_bundle_t1a_cold = "bundle-child-cold/SV_COLD_B_4000K_empty_tray_6bay_desktop.webp" | asset_url() /}}
 {{#var hcs_bundle_cold_mobile = "bundle-child-cold/SV_COLD_B_4000K_empty_tray_6bay_mobile.webp" | asset_url() /}}
 {{#var hcs_bundle_proj_desktop = "sv-bundle-cold2d/bay-projection.desktop.json" | asset_url() /}}
 {{#var hcs_bundle_proj_mobile = "sv-bundle-cold2d/bay-projection.mobile.json" | asset_url() /}}
+{{#var hcs_mto_cold_stage = "sv-model/mto/cold/SV_MTO_COLD_STAGE_v02.webp" | asset_url() /}}
 
 {{#var b1_p = section.settings.bundle_product_1 /}}
 {{#var b1_v = b1_p.selected_or_first_available_variant /}}
@@ -215,8 +218,6 @@
 
     <div class="sv-hcs-breath-spacer" data-sv-seam="secondary" aria-hidden="true"></div>
 
-    {{#var sv_mto_float_css = "sv-driver/sv-mto-float.css" | asset_url() /}}
-    {{#stylesheet sv_mto_float_css unique_key=sv_mto_float_css preload=true rel="stylesheet" /}}
     <div class="sv-hcs-mto" data-sv-mto data-sv-webgl="0">
       <div class="sv-hcs-mto-dormant" data-sv-mto-dormant>
         <div class="sv-hcs-mto-dormant__copy">
@@ -236,7 +237,7 @@
         >
           <img
             class="sv-hcs-mto-01map__cold"
-            src="{{ "sv-model/mto/cold/SV_MTO_COLD_STAGE_v02.webp" | asset_url() }}"
+            src="{{ hcs_mto_cold_stage }}"
             alt="SpaceVanta Made to Order 1+4 4000K studio calibration stage preview"
             loading="lazy"
             decoding="async"
