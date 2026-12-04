@@ -3,6 +3,7 @@ BASE_SHA: 24aad72824
 REDELIVERY: no
 
 ## 新增
+A|web/public/sv-bundle/sv-bundle-float-shell.css
 A|verify/ag/MODEL_DRIVER_LOCK_V126_VERIFY.md
 A|web/components/sv-dna-head.html
 A|web/public/sv-bundle/sv-bundle-p2-app.css

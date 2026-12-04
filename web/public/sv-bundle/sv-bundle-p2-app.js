@@ -399,7 +399,7 @@
     var stageCol = el('div', 'sv-vf-stage-col', { 'data-sv-stage-col': '' });
     var stageBar = el('div', 'sv-p2-stage-bar');
     var stageTip = el('span', 'sv-p2-stage-tip');
-    stageTip.textContent = 'Drag to orbit · Tap any bay for item card · Tap empty space or press Esc to exit';
+    stageTip.textContent = 'Click any bay for info · Drag 3D items to swap or pull out · Drag tray rim to tilt · Esc to exit';
     var resetCamBtn = el('button', 'sv-vf-btn sv-vf-btn--sm', { type: 'button', 'data-sv-reset-cam': '' });
     resetCamBtn.textContent = 'Reset View';
     stageBar.appendChild(stageTip); stageBar.appendChild(resetCamBtn);
@@ -473,7 +473,6 @@
     stageCol.appendChild(stageBar);
     stageCol.appendChild(frame3d);
     stageCol.appendChild(fallback2dWrap);
-    stageCol.appendChild(itemCard);
     stageCol.appendChild(removeDock);
 
     // Panel (Float-B default / Float-A switchable)
@@ -537,6 +536,7 @@
     body.appendChild(panel);
     floatEl.appendChild(topbar);
     floatEl.appendChild(body);
+    floatEl.appendChild(itemCard);
 
     // ---- 5s Undo Toast ----
     var undoToast = el('div', 'sv-p2-undo-toast', { 'data-sv-undo-toast': '', role: 'status', 'aria-live': 'polite', hidden: '' });
@@ -1091,11 +1091,11 @@
       removeDock.hidden = false;
       var activeItem = st.slots[st.activeBay];
       if (activeItem) {
-        removeDockTxt.textContent = 'Drag any Bay pill here · Right-click a 3D bay · or';
+        removeDockTxt.textContent = 'Drag any 3D item or Bay pill here to remove · or';
         removeDockQuickBtn.textContent = 'Remove Bay 0' + (st.activeBay + 1) + ' (' + activeItem.skuId + ') ×';
         removeDockQuickBtn.hidden = false;
       } else {
-        removeDockTxt.textContent = 'Drag any filled Bay pill here or tap × on a bay to remove';
+        removeDockTxt.textContent = 'Drag any 3D item or filled Bay pill here · or tap × to remove';
         removeDockQuickBtn.hidden = true;
       }
     }
@@ -1168,7 +1168,43 @@
         resolveGlbUrl: function (it) { return resolveLocalGlb(it, o.assetBase); },
         resolveFallbackGlbUrl: function (it) { return resolveFallbackBaseGlb(it, o.assetBase); },
         onBayFocus: function (info) { st.activeBay = info.bayIndex; openItemCard(info.bayIndex); renderPanel(); emitSnapshot(); },
-        onBayQuickRemove: function (info) { if (info && typeof info.bayIndex === 'number') removeItemFromBay(info.bayIndex, true); },
+        onBayQuickRemove: function (info) {
+          if (info && typeof info.bayIndex === 'number') {
+            removeItemFromBay(info.bayIndex, !info.alreadyAnimated);
+          }
+        },
+        onBaySwap: function (info) {
+          if (!info || typeof info.fromBay !== 'number' || typeof info.toBay !== 'number') return;
+          var tmp = st.slots[info.fromBay];
+          st.slots[info.fromBay] = st.slots[info.toBay];
+          st.slots[info.toBay] = tmp;
+          st.activeBay = info.toBay;
+          if (st.slots[5]) st.bay6Mode = 'T3-B';
+          else if (info.fromBay === 5 || info.toBay === 5) st.bay6Mode = 'T3-A';
+          renderPanel();
+          if (st.slots[info.toBay]) openItemCard(info.toBay);
+          else closeItemCard(false);
+          if (st.coldHandle) st.coldHandle.setSlots(st.slots.map(function (s) { return s ? s.skuId : null; }));
+          emitSnapshot();
+        },
+        onPullStateChange: function (info) {
+          if (!info) return;
+          removeDock.setAttribute('data-dragging', info.dragging ? 'true' : 'false');
+          removeDock.setAttribute('data-over', info.overRemoveZone ? 'true' : 'false');
+          if (info.dragging) {
+            var it = st.slots[info.bayIndex];
+            var nm = it ? it.skuId : ('Bay 0' + (info.bayIndex + 1));
+            if (info.overRemoveZone) {
+              removeDockTxt.textContent = 'Release now to remove ' + nm + ' ×';
+            } else if (info.targetBay >= 0 && info.targetBay !== info.bayIndex) {
+              removeDockTxt.textContent = 'Release to swap ' + nm + ' → Bay 0' + (info.targetBay + 1);
+            } else {
+              removeDockTxt.textContent = 'Drag to another bay to swap · or pull outside / drop here to remove ' + nm;
+            }
+          } else {
+            updateRemoveDock();
+          }
+        },
         onEmptyTap: function () { handleSafeEmptyBackdropTap(); },
         onCrestFocus: function () { closeItemCard(false); st.lidDeg = 0; lidBtn.textContent = 'Open Lid 72°'; emitSnapshot(); },
         onDropSkuToBay: function (ev) { var it = catalog.getById(ev.skuId, { season: st.season }); if (it) assignItemToBay(it, ev.bayIndex, true); },

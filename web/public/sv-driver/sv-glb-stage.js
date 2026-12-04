@@ -2365,9 +2365,9 @@ export async function mountGlbStage(container, opts) {
         return;
       }
 
-      // 2. Desktop Occupied Bundle bay: drag > 10px pulls the 3D card directly out of the bay (NO accidental tray rotation!)
+      // 2. Desktop Occupied Bundle bay: drag >= 6px pulls the 3D card directly out of the bay (NO accidental tray rotation!)
       if (kind === 'bundle' && pressBayIdx >= 0 && bundleBayMounts[pressBayIdx] && bundleBayMounts[pressBayIdx].liveCard) {
-        if (pullingBayIdx === -1 && disp > 10) {
+        if (pullingBayIdx === -1 && disp >= 6) {
           pullingBayIdx = pressBayIdx;
           canvas.style.cursor = 'grabbing';
           createPullGhost(lastSlotItems[pullingBayIdx], pullingBayIdx, e.clientX, e.clientY);
@@ -2397,14 +2397,19 @@ export async function mountGlbStage(container, opts) {
         return;
       }
 
-      // 3. Shell / empty bay / other models: clean 12px straight-line deadzone before rotating model
-      const dragThreshold = (pressBayIdx >= 0 || kind === 'mto') ? 12 : 8;
+      // 3. Shell / empty bay / other models: crisp orbit deadzone; Bundle yaw clamped to +-42 deg showcase cone
+      const dragThreshold = (pressBayIdx >= 0 || kind === 'mto') ? 10 : 7;
       if (disp > dragThreshold) {
         orbitDragging = true;
-        velRotY = dx * 0.010;
-        velRotX = dy * 0.007;
+        velRotY = dx * (kind === 'bundle' ? 0.0075 : 0.010);
+        velRotX = dy * 0.0065;
         targetRotY += velRotY;
-        targetRotX = Math.max(-0.35, Math.min(0.95, targetRotX + velRotX));
+        if (kind === 'bundle') {
+          targetRotY = Math.max(-0.733, Math.min(0.733, targetRotY));
+          targetRotX = Math.max(-0.14, Math.min(0.58, targetRotX + velRotX));
+        } else {
+          targetRotX = Math.max(-0.35, Math.min(0.95, targetRotX + velRotX));
+        }
       }
       return;
     }

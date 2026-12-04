@@ -230,31 +230,23 @@
   color: var(--svd-ink);
 }
 
-/* ---- Adjacent Concise Product Info Card inside 3D Space (Option 2, zero forced zoom) ---- */
+/* ---- Adjacent Concise Product Info Card inside 3D Space (Option 2, zero forced zoom, rock-steady tray) ---- */
 .sv-p2-item-card {
   position: absolute;
-  top: 56px;
-  left: var(--svd-s3);
-  z-index: 9;
-  width: min(288px, calc(100% - 24px));
-  max-height: calc(100% - 138px);
+  top: 108px;
+  left: 16px;
+  z-index: 30;
+  width: min(262px, calc(100% - 24px));
+  max-height: calc(100% - 196px);
   overflow-y: auto;
   display: grid;
-  gap: 9px;
-  padding: 12px 13px;
+  gap: 8px;
+  padding: 11px 12px;
   border-radius: var(--svd-r-md);
   border: 1px solid var(--svd-line);
   border-left: 3px solid var(--svd-seam);
-  background: color-mix(in srgb, var(--svd-paper) 96%, var(--svd-white));
+  background: color-mix(in srgb, var(--svd-paper) 97%, var(--svd-white));
   box-shadow: 0 12px 32px color-mix(in srgb, var(--svd-ink) 12%, transparent);
-}
-@media (min-width: 1200px) {
-  .sv-vf-stage-col .sv-vf-3d-frame {
-    transition: transform 220ms var(--svd-ease);
-  }
-  .sv-vf-stage-col[data-item-card-open="true"] .sv-vf-3d-frame {
-    transform: translateX(118px);
-  }
 }
 .sv-p2-item-card[hidden] { display: none; }
 .sv-p2-item-card__head {
@@ -523,22 +515,49 @@
 }
 
 @media (max-width: 767px) {
-  .sv-p2-stage-bar { top: 42px; left: 6px; right: 6px; }
+  .sv-p2-stage-bar { top: 42px; left: 8px; right: 8px; }
   .sv-p2-stage-tip { display: none; }
+  /* Keep 38vh top 3D tray 100% unobstructed on mobile: slide item card over bottom drawer */
   .sv-p2-item-card {
+    position: fixed;
     top: auto;
-    left: 8px;
-    right: 8px;
-    bottom: 6px;
-    width: auto;
-    max-height: 52%;
-    padding: 9px 10px;
-    gap: 6px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 75;
+    width: 100%;
+    max-width: 100vw;
+    max-height: 58vh;
+    border-left: 0;
+    border-top: 3px solid var(--svd-seam);
+    border-radius: var(--svd-r-lg) var(--svd-r-lg) 0 0;
+    padding: 12px 14px 16px;
+    gap: 8px;
+    box-shadow: 0 -10px 30px color-mix(in srgb, var(--svd-ink) 18%, transparent);
   }
+  .sv-p2-item-card__remove {
+    min-height: 44px;
+    flex: 1 1 auto;
+    font-size: 13px;
+  }
+  /* Hide desktop drag-only bottom dock inside 38vh mobile stage (use pill × & item card Remove instead) */
   .sv-p2-remove-dock {
-    bottom: 4px;
-    min-width: calc(100% - 16px);
-    padding: 5px 10px;
+    display: none;
+  }
+  .sv-vf-bay-pill-wrap .sv-vf-bay-pill {
+    padding-right: 26px;
+  }
+  .sv-vf-bay-pill__rm {
+    width: 22px;
+    height: 22px;
+    top: 4px;
+    right: 4px;
+    font-size: 13px;
+    opacity: 0.92;
+  }
+  .sv-p2-undo-toast {
+    bottom: 12px;
+    max-width: calc(100vw - 24px);
     font-size: 11px;
   }
   .sv-p2-desk-bays { grid-template-columns: repeat(2, minmax(0, 1fr)); }

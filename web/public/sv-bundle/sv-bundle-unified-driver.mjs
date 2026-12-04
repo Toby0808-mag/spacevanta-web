@@ -381,14 +381,29 @@ export async function mountUnifiedStage(host, opts = {}) {
   trayGroup.add(root);
   scene.add(trayGroup);
 
+  canvas.style.touchAction = 'none';
+
   const hinge = root.getObjectByName('lid_hinge');
   const crestAnchor = root.getObjectByName('HS_SV_CREST');
   const seamAnchor = root.getObjectByName('SVFX_seam_seal');
   const bays = [];
   const mounts = [];
+  const bayHitMeshes = [];
+  const hitGeo = new THREE.BoxGeometry(0.082, 0.032, 0.088);
+  const hitMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
   for (let i = 1; i <= 6; i++) {
-    bays.push(root.getObjectByName(`bay_${i}`));
-    mounts.push(root.getObjectByName(`bay_${i}_item_mount`));
+    const bNode = root.getObjectByName(`bay_${i}`);
+    const mNode = root.getObjectByName(`bay_${i}_item_mount`);
+    bays.push(bNode);
+    mounts.push(mNode);
+    if (bNode) {
+      const hm = new THREE.Mesh(hitGeo, hitMat);
+      hm.name = `sv_bay_hitbox_${i}`;
+      hm.position.set(0, 0.016, 0);
+      hm.userData.bayIndex = i - 1;
+      bNode.add(hm);
+      bayHitMeshes.push(hm);
+    }
   }
 
   // Bay rings: magnetic hover preview ring + lock pulse ring + conflict perimeter rings
@@ -398,9 +413,9 @@ export async function mountUnifiedStage(host, opts = {}) {
     const mesh = new THREE.Mesh(g, m); mesh.position.y = y;
     return mesh;
   };
-  const hoverRing = makeRing('#1D6BFF', 0.032, 0.037, 0.0085);
+  const hoverRing = makeRing('#1D6BFF', 0.032, 0.038, 0.0085);
   const pulseRing = makeRing('#1D6BFF', 0.030, 0.038, 0.0086);
-  const focusRing = makeRing('#1D6BFF', 0.037, 0.040, 0.0366);
+  const focusRing = makeRing('#1D6BFF', 0.037, 0.041, 0.0366);
   scene.add(hoverRing, pulseRing, focusRing);
 
   const conflictRings = [];
@@ -484,11 +499,22 @@ export async function mountUnifiedStage(host, opts = {}) {
     degrades: DEGRADE_LOG,
   };
 
+  // Showcase orbit cone: clamp yaw to +-42 deg around front view (no useless back-of-lid 360 spin)
+  // and keep pitch comfortably looking down into all 6 bays (12..62 deg)
+  const yawLimitRad = ((orbitCfg.yaw_max_deg != null ? orbitCfg.yaw_max_deg : 42) * Math.PI) / 180;
+  const minTheta = baseTheta - yawLimitRad;
+  const maxTheta = baseTheta + yawLimitRad;
+  const pitchMinClamp = Math.max(12, orbitCfg.pitch_min_deg != null ? orbitCfg.pitch_min_deg : 12);
+  const pitchMaxClamp = Math.min(62, orbitCfg.pitch_max_deg != null ? orbitCfg.pitch_max_deg : 62);
+
+  function clampTheta(v) {
+    return Math.max(minTheta, Math.min(maxTheta, v));
+  }
+
   function applyCamera() {
-    const pitchMin = orbitCfg.pitch_min_deg != null ? orbitCfg.pitch_min_deg : -18;
-    const pitchMax = orbitCfg.pitch_max_deg != null ? orbitCfg.pitch_max_deg : 58;
-    if (camState.elevDeg < pitchMin) { camState.elevDeg = pitchMin; telemetry.orbitPitchClamped = true; }
-    if (camState.elevDeg > pitchMax) { camState.elevDeg = pitchMax; telemetry.orbitPitchClamped = true; }
+    if (camState.elevDeg < pitchMinClamp) { camState.elevDeg = pitchMinClamp; telemetry.orbitPitchClamped = true; }
+    if (camState.elevDeg > pitchMaxClamp) { camState.elevDeg = pitchMaxClamp; telemetry.orbitPitchClamped = true; }
+    camState.theta = clampTheta(camState.theta);
     const elevRad = camState.elevDeg * Math.PI / 180;
     const cosE = Math.cos(elevRad);
     if (!camState.useDirectPos) {
@@ -545,8 +571,8 @@ export async function mountUnifiedStage(host, opts = {}) {
           if (tw.onDone) tw.onDone(now - tw.start);
         }
       }
-      // 2. Smooth orbit damping
-      const d = orbitCfg.damping || 0.14;
+      // 2. Smooth crisp orbit damping
+      const d = orbitCfg.damping || 0.18;
       if (!camState.useDirectPos) {
         camState.theta += (camState.tTheta - camState.theta) * d;
         camState.elevDeg += (camState.tElevDeg - camState.elevDeg) * d;
@@ -657,9 +683,14 @@ export async function mountUnifiedStage(host, opts = {}) {
     const liftM = (bf.item_lift_mm || 7.5) / 1000;
     focusedBay = idx;
     telemetry.lastFocusLiftMm = bf.item_lift_mm || 7.5;
+    renderNow();
+    // Instant 0ms UI feedback (Item Card + Bay Pill + Highlight) while 3D lift runs smoothly in parallel!
+    if (typeof opts.onBayFocus === 'function') {
+      opts.onBayFocus({ bayIndex: idx, item: currentSlots[idx], liftMm: telemetry.lastFocusLiftMm, zoomed: shouldZoom });
+    }
     const mount = mounts[idx];
     const tasks = [
-      addTween(shouldZoom ? (bf.dolly_ms || 380) : 200, (t) => {
+      addTween(shouldZoom ? (bf.dolly_ms || 380) : 160, (t) => {
         if (mount) mount.position.y = liftM * (1 - Math.pow(1 - t, 3));
       }),
     ];
@@ -673,9 +704,6 @@ export async function mountUnifiedStage(host, opts = {}) {
       }));
     }
     await Promise.all(tasks);
-    if (typeof opts.onBayFocus === 'function') {
-      opts.onBayFocus({ bayIndex: idx, item: currentSlots[idx], liftMm: telemetry.lastFocusLiftMm, zoomed: shouldZoom });
-    }
   }
 
   async function removeBayAnimated(bayIndex) {
@@ -809,11 +837,6 @@ export async function mountUnifiedStage(host, opts = {}) {
     const mount = mounts[fromBay];
     pullingBay = -1;
     if (action === 'remove' && mount) {
-      await addTween(yCfg.remove_exit_ms || 220, (t) => {
-        const s = Math.max(0.01, 1 - t);
-        mount.scale.setScalar(s);
-        mount.position.y = ((yCfg.pull_lift_mm || 22) / 1000) + 0.018 * t;
-      });
       mount.clear();
       mount.scale.setScalar(1);
       mount.position.set(0, 0, 0);
@@ -828,8 +851,28 @@ export async function mountUnifiedStage(host, opts = {}) {
       const tmp = currentSlots[fromBay];
       currentSlots[fromBay] = currentSlots[targetBay];
       currentSlots[targetBay] = tmp;
-      await syncSlots(currentSlots, opts.resolveGlbUrl);
-      await animateBayDrop(targetBay);
+      const tmpRep = autoFitReports[fromBay];
+      autoFitReports[fromBay] = autoFitReports[targetBay];
+      autoFitReports[targetBay] = tmpRep;
+      const mFrom = mounts[fromBay];
+      const mTo = mounts[targetBay];
+      // Fast 0ms in-place 3D mesh swap (zero GLB reload flicker!); only call syncSlots if Bay 06 T3-A state changed
+      const touchesBay6 = (fromBay === 5 || targetBay === 5) && (!currentSlots[5] || !tmp);
+      if (mFrom && mTo && !touchesBay6) {
+        const fromKids = mFrom.children.slice();
+        const toKids = mTo.children.slice();
+        fromKids.forEach((c) => mFrom.remove(c));
+        toKids.forEach((c) => mTo.remove(c));
+        toKids.forEach((c) => mFrom.add(c));
+        fromKids.forEach((c) => mTo.add(c));
+        mFrom.position.set(0, 0, 0); mFrom.rotation.set(0, 0, 0);
+        mTo.position.set(0, 0, 0); mTo.rotation.set(0, 0, 0);
+        applyPool5EngraveBadges();
+        renderNow();
+      } else {
+        await syncSlots(currentSlots, opts.resolveGlbUrl);
+      }
+      animateBayDrop(targetBay);
       return { action: 'swapped', fromBay, targetBay };
     }
     renderNow();
@@ -1012,14 +1055,55 @@ export async function mountUnifiedStage(host, opts = {}) {
     renderNow();
   }
 
-  // ---- Pointer / Orbit (12px deadzone) + Wheel / Pinch Zoom + Safe Empty-Tap Exit + Mobile Horizontal Swipe ----
+  // ---- Precision Bay Hitbox Picking + Direct 3D Grab/Swap/Pull-Out + Clamped Showcase Orbit + Mobile Swipe ----
   const rc = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
-  function raycastAt(clientX, clientY) {
+  const trayPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -0.028);
+  const planePt = new THREE.Vector3();
+
+  function setRayFromClient(clientX, clientY) {
     const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return false;
     ndc.x = ((clientX - rect.left) / rect.width) * 2 - 1;
     ndc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
     rc.setFromCamera(ndc, camera);
+    return true;
+  }
+
+  function projectToTrayPlane(clientX, clientY) {
+    if (!setRayFromClient(clientX, clientY)) return null;
+    return rc.ray.intersectPlane(trayPlane, planePt) ? planePt.clone() : null;
+  }
+
+  function findNearestBayAtClient(clientX, clientY, maxRadiusM = 0.068) {
+    if (lidDeg < 20) return -1;
+    const pt = projectToTrayPlane(clientX, clientY);
+    if (!pt) return -1;
+    let best = -1;
+    let bestDist = maxRadiusM;
+    const wp = new THREE.Vector3();
+    for (let i = 0; i < 6; i++) {
+      if (!bays[i]) continue;
+      bays[i].getWorldPosition(wp);
+      const d = Math.hypot(pt.x - wp.x, pt.z - wp.z);
+      if (d < bestDist) {
+        bestDist = d;
+        best = i;
+      }
+    }
+    return best;
+  }
+
+  function raycastAt(clientX, clientY) {
+    if (!setRayFromClient(clientX, clientY)) return null;
+    // 1. Test precision enlarged bay hitboxes FIRST when lid is open (ultra-responsive picking!)
+    if (lidDeg >= 20 && bayHitMeshes.length) {
+      const boxHits = rc.intersectObjects(bayHitMeshes, false);
+      if (boxHits.length > 0 && typeof boxHits[0].object.userData.bayIndex === 'number') {
+        return { type: 'bay', bayIndex: boxHits[0].object.userData.bayIndex };
+      }
+    }
+    // 2. Fallback to exact mesh hierarchy (crest, tray lid/rim)
     const hits = rc.intersectObjects(root.children, true);
     for (const h0 of hits) {
       let cur = h0.object;
@@ -1033,8 +1117,22 @@ export async function mountUnifiedStage(host, opts = {}) {
     return null;
   }
 
+  function isClientOverRemoveZone(clientX, clientY) {
+    if (typeof document === 'undefined' || typeof document.elementsFromPoint !== 'function') return false;
+    const els = document.elementsFromPoint(clientX, clientY);
+    for (let i = 0; i < els.length; i++) {
+      if (els[i] && typeof els[i].closest === 'function' && els[i].closest('[data-sv-dropzone="dont-want-it"]')) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   let ptrDown = null;
   let draggingOrbit = false;
+  let draggingItem = false;
+  let pullStartWorld = null;
+  let pullBayOrigin = null;
   let lastOrbitEndMs = 0;
   const activePointers = new Map();
   let lastPinchDist = 0;
@@ -1048,19 +1146,24 @@ export async function mountUnifiedStage(host, opts = {}) {
       lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
       lastOrbitEndMs = performance.now();
       ptrDown = null;
+      draggingItem = false;
       return;
     }
+    const hit = raycastAt(e.clientX, e.clientY);
     ptrDown = {
       id: e.pointerId,
       x: e.clientX,
       y: e.clientY,
       t: performance.now(),
-      hit: raycastAt(e.clientX, e.clientY),
+      hit,
       startTheta: camState.tTheta,
       startElev: camState.tElevDeg,
       isTouch: e.pointerType === 'touch' || mobile,
     };
     draggingOrbit = false;
+    draggingItem = false;
+    pullStartWorld = null;
+    pullBayOrigin = null;
   };
 
   const onPointerMove = (e) => {
@@ -1070,23 +1173,37 @@ export async function mountUnifiedStage(host, opts = {}) {
       const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
       if (lastPinchDist > 0) {
         const ratio = lastPinchDist / Math.max(10, d);
-        camState.tRadius = Math.max(baseR * (orbitCfg.zoom_min || 0.65), Math.min(baseR * (orbitCfg.zoom_max || 1.45), camState.tRadius * ratio));
+        camState.tRadius = Math.max(baseR * (orbitCfg.zoom_min || 0.72), Math.min(baseR * (orbitCfg.zoom_max || 1.35), camState.tRadius * ratio));
         lastOrbitEndMs = performance.now();
         kickLoop();
       }
       lastPinchDist = d;
       return;
     }
-    if (!ptrDown || e.pointerId !== ptrDown.id) return;
+
+    // Live desktop hover highlight & tactile cursor when not pressing
+    if (!ptrDown) {
+      if (e.pointerType !== 'touch' && !mobile && e.target === canvas) {
+        const hv = raycastAt(e.clientX, e.clientY);
+        if (hv && hv.type === 'bay') {
+          if (hoveredBay !== hv.bayIndex) previewHoverBay(hv.bayIndex);
+          canvas.style.cursor = currentSlots[hv.bayIndex] ? 'grab' : 'pointer';
+        } else {
+          if (hoveredBay !== -1) previewHoverBay(-1);
+          canvas.style.cursor = hv ? 'grab' : 'default';
+        }
+      }
+      return;
+    }
+
+    if (e.pointerId !== ptrDown.id) return;
     const dx = e.clientX - ptrDown.x, dy = e.clientY - ptrDown.y;
     const dist = Math.hypot(dx, dy);
-    const deadzone = orbitCfg.drag_deadzone_px || 12;
-    if (!draggingOrbit && dist < deadzone) return; // 12px straight-line anti-jitter deadzone!
 
-    // Mobile in-bay horizontal swipe quick-swap (>=28px and |dx| > 1.4*|dy| -> never steals vertical scroll!)
+    // 1. Mobile in-bay horizontal swipe quick-swap (>=24px & |dx| > 1.3*|dy|) — never conflicts with orbit!
     if (ptrDown.isTouch && ptrDown.hit && ptrDown.hit.type === 'bay') {
-      const minDx = yCfg.mobile_swipe_min_dx_px || 28;
-      const ratio = yCfg.mobile_swipe_ratio_x_over_y || 1.4;
+      const minDx = Math.min(24, yCfg.mobile_swipe_min_dx_px || 24);
+      const ratio = 1.3;
       if (Math.abs(dx) >= minDx && Math.abs(dx) > ratio * Math.abs(dy)) {
         const dir = dx > 0 ? 1 : -1;
         const bayIdx = ptrDown.hit.bayIndex;
@@ -1098,17 +1215,56 @@ export async function mountUnifiedStage(host, opts = {}) {
         if (typeof opts.onMobileSwipeBay === 'function') opts.onMobileSwipeBay({ bayIndex: bayIdx, dir });
         return;
       }
-      if (Math.abs(dy) > Math.abs(dx)) return; // vertical scroll wins
+      // On touch inside bay: small drag waits for tap or horizontal swipe; large vertical/diagonal drag orbits cleanly
+      if (dist < 18) return;
     }
+
+    // 2. Desktop direct 3D Grab → Drag-Swap / Drag-Out on FILLED bay (ultra-responsive 6px threshold!)
+    if (!ptrDown.isTouch && ptrDown.hit && ptrDown.hit.type === 'bay' && currentSlots[ptrDown.hit.bayIndex] && !draggingOrbit) {
+      if (!draggingItem && dist >= 6) {
+        draggingItem = true;
+        const fromIdx = ptrDown.hit.bayIndex;
+        startPullOut(fromIdx, Math.min(1, dist / 24));
+        pullStartWorld = projectToTrayPlane(e.clientX, e.clientY);
+        pullBayOrigin = bays[fromIdx] ? bays[fromIdx].getWorldPosition(new THREE.Vector3()) : new THREE.Vector3();
+        canvas.style.cursor = 'grabbing';
+        if (typeof opts.onPullStateChange === 'function') {
+          opts.onPullStateChange({ dragging: true, bayIndex: fromIdx, overRemoveZone: false, targetBay: -1 });
+        }
+      }
+      if (draggingItem) {
+        const curWorld = projectToTrayPlane(e.clientX, e.clientY);
+        const pullBayNode = bays[pullingBay];
+        if (curWorld && pullBayNode) {
+          const localPt = pullBayNode.worldToLocal(curWorld.clone());
+          movePullOut(Math.max(-0.24, Math.min(0.24, localPt.x)), Math.max(-0.22, Math.min(0.22, localPt.z)));
+        }
+        const rect = canvas.getBoundingClientRect();
+        const overRm = isClientOverRemoveZone(e.clientX, e.clientY)
+          || e.clientX < rect.left - 8 || e.clientX > rect.right + 8
+          || e.clientY < rect.top - 8 || e.clientY > rect.bottom + 8;
+        const hitMove = overRm ? null : raycastAt(e.clientX, e.clientY);
+        const overBay = overRm ? -1 : ((hitMove && hitMove.type === 'bay') ? hitMove.bayIndex : findNearestBayAtClient(e.clientX, e.clientY, 0.095));
+        previewHoverBay(overBay >= 0 && overBay !== pullingBay ? overBay : -1);
+        if (typeof opts.onPullStateChange === 'function') {
+          opts.onPullStateChange({ dragging: true, bayIndex: pullingBay, overRemoveZone: overRm, targetBay: overBay });
+        }
+        return;
+      }
+      return;
+    }
+
+    // 3. Clamped showcase orbit (+-42 deg yaw, 12..62 deg pitch) — crisp 8px threshold!
+    const deadzone = ptrDown.isTouch ? 10 : 8;
+    if (!draggingOrbit && dist < deadzone) return;
 
     draggingOrbit = true;
     lastOrbitEndMs = performance.now();
-    const pitchMin = orbitCfg.pitch_min_deg != null ? orbitCfg.pitch_min_deg : -18;
-    const pitchMax = orbitCfg.pitch_max_deg != null ? orbitCfg.pitch_max_deg : 58;
-    camState.tTheta = ptrDown.startTheta - dx * 0.008;
-    const rawElev = ptrDown.startElev + dy * 0.32;
-    if (rawElev < pitchMin || rawElev > pitchMax) telemetry.orbitPitchClamped = true;
-    camState.tElevDeg = Math.max(pitchMin, Math.min(pitchMax, rawElev));
+    canvas.style.cursor = 'grabbing';
+    camState.tTheta = clampTheta(ptrDown.startTheta - dx * 0.0065);
+    const rawElev = ptrDown.startElev + dy * 0.28;
+    if (rawElev < pitchMinClamp || rawElev > pitchMaxClamp) telemetry.orbitPitchClamped = true;
+    camState.tElevDeg = Math.max(pitchMinClamp, Math.min(pitchMaxClamp, rawElev));
     kickLoop();
   };
 
@@ -1119,20 +1275,65 @@ export async function mountUnifiedStage(host, opts = {}) {
     const dist = Math.hypot(dx, dy);
     const dur = performance.now() - ptrDown.t;
     const hit = ptrDown.hit;
-    const wasDrag = draggingOrbit;
-    ptrDown = null; draggingOrbit = false;
-    if (wasDrag) {
+    const isTouch = ptrDown.isTouch;
+    const wasOrbit = draggingOrbit;
+    const wasItemDrag = draggingItem;
+    ptrDown = null;
+    draggingOrbit = false;
+    draggingItem = false;
+    canvas.style.cursor = 'default';
+
+    // Complete direct 3D Grab → Swap or Pull-Out Remove!
+    if (wasItemDrag && pullingBay >= 0) {
+      const fromBay = pullingBay;
+      const rect = canvas.getBoundingClientRect();
+      const overRm = isClientOverRemoveZone(e.clientX, e.clientY)
+        || e.clientX < rect.left - 8 || e.clientX > rect.right + 8
+        || e.clientY < rect.top - 8 || e.clientY > rect.bottom + 8;
+      const hitDrop = overRm ? null : raycastAt(e.clientX, e.clientY);
+      const targetBay = overRm ? -1 : ((hitDrop && hitDrop.type === 'bay') ? hitDrop.bayIndex : findNearestBayAtClient(e.clientX, e.clientY, 0.095));
+      previewHoverBay(-1);
+      if (typeof opts.onPullStateChange === 'function') {
+        opts.onPullStateChange({ dragging: false, bayIndex: fromBay, overRemoveZone: false, targetBay: -1 });
+      }
+      if (overRm) {
+        const removedItem = currentSlots[fromBay];
+        finishPullOut('remove').then(() => {
+          if (typeof opts.onBayQuickRemove === 'function') {
+            opts.onBayQuickRemove({ bayIndex: fromBay, item: removedItem, alreadyAnimated: true });
+          }
+        });
+      } else if (targetBay >= 0 && targetBay !== fromBay) {
+        finishPullOut('swap', targetBay).then(() => {
+          if (typeof opts.onBaySwap === 'function') {
+            opts.onBaySwap({ fromBay, toBay: targetBay });
+          }
+        });
+      } else {
+        finishPullOut('cancel');
+      }
       lastOrbitEndMs = performance.now();
       return;
     }
-    if (dist > 0 && dist < (orbitCfg.drag_deadzone_px || 12)) telemetry.deadzoneIgnoredClicks++;
-    if (hit && hit.type === 'bay') {
+
+    if (wasOrbit) {
+      lastOrbitEndMs = performance.now();
+      return;
+    }
+
+    const tapMaxDist = isTouch ? 12 : 8;
+    if (dist > 0 && dist < tapMaxDist) telemetry.deadzoneIgnoredClicks++;
+    if (hit && hit.type === 'bay' && dist <= tapMaxDist) {
       focusBay(hit.bayIndex, { zoom: false });
-    } else if (hit && hit.type === 'crest') {
+    } else if (hit && hit.type === 'crest' && dist <= tapMaxDist) {
       focusCrest();
     } else if (!hit && dist <= 6 && dur <= 280 && (performance.now() - lastOrbitEndMs) > 320) {
       if (typeof opts.onEmptyTap === 'function') opts.onEmptyTap({ source: 'canvas_empty' });
     }
+  };
+
+  const onPointerLeave = () => {
+    if (!ptrDown && hoveredBay !== -1) previewHoverBay(-1);
   };
 
   const onContextMenu = (e) => {
@@ -1148,24 +1349,26 @@ export async function mountUnifiedStage(host, opts = {}) {
     bumpIdle();
     lastOrbitEndMs = performance.now();
     const factor = e.deltaY > 0 ? 1.07 : 0.93;
-    camState.tRadius = Math.max(baseR * (orbitCfg.zoom_min || 0.65), Math.min(baseR * (orbitCfg.zoom_max || 1.45), camState.tRadius * factor));
+    camState.tRadius = Math.max(baseR * (orbitCfg.zoom_min || 0.72), Math.min(baseR * (orbitCfg.zoom_max || 1.35), camState.tRadius * factor));
     kickLoop();
   };
 
-  // HTML5 drag-in over 3D canvas (raycast hover bay -> magnetic ring + resident yield-tilt!)
+  // HTML5 drag-in over 3D canvas: enlarged hitbox FIRST, then nearest-bay tray plane snap (never misses!)
   const onDragOver = (e) => {
     e.preventDefault();
     const hit = raycastAt(e.clientX, e.clientY);
-    previewHoverBay(hit && hit.type === 'bay' ? hit.bayIndex : -1);
+    const bIdx = (hit && hit.type === 'bay') ? hit.bayIndex : findNearestBayAtClient(e.clientX, e.clientY, 0.078);
+    previewHoverBay(bIdx);
   };
   const onDragLeave = () => previewHoverBay(-1);
   const onDrop = (e) => {
     e.preventDefault();
     const hit = raycastAt(e.clientX, e.clientY);
+    const bIdx = (hit && hit.type === 'bay') ? hit.bayIndex : findNearestBayAtClient(e.clientX, e.clientY, 0.078);
     const skuId = e.dataTransfer ? e.dataTransfer.getData('text/plain') : '';
     previewHoverBay(-1);
-    if (hit && hit.type === 'bay' && skuId && typeof opts.onDropSkuToBay === 'function') {
-      opts.onDropSkuToBay({ bayIndex: hit.bayIndex, skuId });
+    if (bIdx >= 0 && skuId && typeof opts.onDropSkuToBay === 'function') {
+      opts.onDropSkuToBay({ bayIndex: bIdx, skuId });
     }
   };
 
@@ -1177,6 +1380,7 @@ export async function mountUnifiedStage(host, opts = {}) {
   };
 
   canvas.addEventListener('pointerdown', onPointerDown);
+  canvas.addEventListener('pointerleave', onPointerLeave);
   window.addEventListener('pointermove', onPointerMove);
   window.addEventListener('pointerup', onPointerUp);
   canvas.addEventListener('contextmenu', onContextMenu);
@@ -1208,6 +1412,7 @@ export async function mountUnifiedStage(host, opts = {}) {
     tweens.length = 0;
     if (ro) ro.disconnect();
     canvas.removeEventListener('pointerdown', onPointerDown);
+    canvas.removeEventListener('pointerleave', onPointerLeave);
     window.removeEventListener('pointermove', onPointerMove);
     window.removeEventListener('pointerup', onPointerUp);
     canvas.removeEventListener('contextmenu', onContextMenu);
@@ -1260,12 +1465,10 @@ export async function mountUnifiedStage(host, opts = {}) {
     setBay6Mode,
     setPool5Engraving,
     setOrbit: (thetaDeg, elevDeg, zoom) => {
-      const pitchMin = orbitCfg.pitch_min_deg != null ? orbitCfg.pitch_min_deg : -18;
-      const pitchMax = orbitCfg.pitch_max_deg != null ? orbitCfg.pitch_max_deg : 58;
-      if (elevDeg < pitchMin || elevDeg > pitchMax) telemetry.orbitPitchClamped = true;
-      camState.theta = camState.tTheta = thetaDeg * Math.PI / 180;
-      camState.elevDeg = camState.tElevDeg = Math.max(pitchMin, Math.min(pitchMax, elevDeg));
-      if (zoom) camState.radius = camState.tRadius = Math.max(baseR * (orbitCfg.zoom_min || 0.65), Math.min(baseR * (orbitCfg.zoom_max || 1.45), baseR / zoom));
+      if (elevDeg < pitchMinClamp || elevDeg > pitchMaxClamp) telemetry.orbitPitchClamped = true;
+      camState.theta = camState.tTheta = clampTheta(thetaDeg * Math.PI / 180);
+      camState.elevDeg = camState.tElevDeg = Math.max(pitchMinClamp, Math.min(pitchMaxClamp, elevDeg));
+      if (zoom) camState.radius = camState.tRadius = Math.max(baseR * (orbitCfg.zoom_min || 0.72), Math.min(baseR * (orbitCfg.zoom_max || 1.35), baseR / zoom));
       renderNow();
       return { thetaDeg: +(camState.theta * 180 / Math.PI).toFixed(1), elevDeg: +camState.elevDeg.toFixed(1), radius: +camState.radius.toFixed(4) };
     },
@@ -1295,6 +1498,21 @@ export async function mountUnifiedStage(host, opts = {}) {
       lodKey,
       profileSha256: profile.model_sha256,
     }),
+    getBayScreenPositions: () => {
+      const rect = canvas.getBoundingClientRect();
+      const wp = new THREE.Vector3();
+      return bays.map((b, i) => {
+        if (!b || !rect.width || !rect.height) return null;
+        b.getWorldPosition(wp);
+        wp.y += 0.016;
+        wp.project(camera);
+        return {
+          bayIndex: i,
+          x: +(rect.left + (wp.x * 0.5 + 0.5) * rect.width).toFixed(1),
+          y: +(rect.top + (-wp.y * 0.5 + 0.5) * rect.height).toFixed(1),
+        };
+      });
+    },
     dispose,
   };
   ACTIVE = handle;

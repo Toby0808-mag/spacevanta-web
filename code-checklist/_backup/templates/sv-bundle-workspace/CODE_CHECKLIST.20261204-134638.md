@@ -1,22 +1,25 @@
-# Antigravity 代码清单：模板「home-core-showcase」内部代码
+# Antigravity 代码清单：模板「sv-bundle-workspace」内部代码
 
 PULLED_SHA: 24aad728244f3b1e2335250f294995fed0e81ab0
-UPDATED_AT: 2026-12-04 09:50
-UPDATED_BY:
+UPDATED_AT: 2026-12-04 11:02
+UPDATED_BY: ag/model-driver-lock-v126
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
 
 ## 1. 在途施工锁
 <!-- LOCKS -->
-LOCK|ag/model-driver-lock-v126|web/sections/home-core-showcase/home-core-showcase.html|24aad72824|2026-12-04 09:50|ACTIVE
+LOCK|ag/model-driver-lock-v126|web/sections/sv-bundle-workspace/sv-bundle-workspace.html|24aad72824|2026-12-04 09:50|DONE
 <!-- /LOCKS -->
 
 ## 2. 文件台账
 <!-- FILES -->
+FILE|web/sections/sv-bundle-workspace/sv-bundle-workspace.html|2facd3c3ca2f|708fc25|v1-2-7|ag
 <!-- /FILES -->
 
 ## 3. 变更记录
 <!-- CHANGES -->
+CHG|2026-12-04 09:52|ag/model-driver-lock-v126|v1-2-6|无文件变动
+CHG|2026-12-04 11:02|ag/model-driver-lock-v126|v1-2-7|A:web/sections/sv-bundle-workspace/sv-bundle-workspace.html
 <!-- /CHANGES -->
 
 ## 4. 拉取记录
