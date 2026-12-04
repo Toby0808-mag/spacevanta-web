@@ -1,6 +1,15 @@
+import catalog from "./catalog.js";
+import bundle from "./bundle.js";
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/catalog" || url.pathname.startsWith("/api/catalog/")) {
+      return catalog.fetch(request, env, ctx);
+    }
+    if (url.pathname === "/api/bundle" || url.pathname.startsWith("/api/bundle/")) {
+      return bundle.fetch(request, env, ctx);
+    }
     if (url.pathname === "/api/health") {
       return Response.json({ ok: true, service: "spacevanta-api", time: new Date().toISOString() });
     }
