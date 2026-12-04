@@ -1,8 +1,8 @@
 {{#var sv_ftr_css = "sv-global-footer/sv-global-footer.css" | asset_url() /}}
 {{#stylesheet sv_ftr_css unique_key=sv_ftr_css preload=true rel="stylesheet" /}}
 {{#var sv_ftr_js = "sv-global-footer/sv-global-footer.js" | asset_url() /}}
-{{#var email_addr = section.settings.support_email | default("support@spacevanta.com") /}}
-{{#var wa_url = section.settings.support_whatsapp_url | default("https://wa.me/") /}}
+{{#var email_addr = section.settings.support_email | default("customer_service_center@spacevanta.com") /}}
+{{#var wa_url = section.settings.support_whatsapp_url | default("https://wa.me/8613377730863") /}}
 
 <footer
   id="sv-global-footer"
@@ -34,6 +34,7 @@
         <a
           class="sv-ftr-btn sv-ftr-btn--primary"
           href="mailto:{{ email_addr }}"
+          aria-label="Email Our Team at customer_service_center@spacevanta.com"
           data-sv-support-channel="email"
         >Email Our Team</a>
         <a
@@ -41,6 +42,8 @@
           href="{{ wa_url }}"
           target="_blank"
           rel="noopener noreferrer"
+          title="WhatsApp +86 13377730863"
+          aria-label="WhatsApp Support (+86 13377730863)"
           data-sv-support-channel="whatsapp"
         >WhatsApp Support</a>
       </div>
@@ -176,12 +179,13 @@
       "type": "text",
       "id": "support_email",
       "label": "Direct Support Email",
-      "default": "support@spacevanta.com"
+      "default": "customer_service_center@spacevanta.com"
     },
     {
       "type": "url",
       "id": "support_whatsapp_url",
-      "label": "WhatsApp Direct Support URL"
+      "label": "WhatsApp Direct Support URL",
+      "default": "https://wa.me/8613377730863"
     }
   ],
   "presets": [
@@ -190,7 +194,8 @@
       "category": "Footer",
       "settings": {
         "allow_season_override": true,
-        "support_email": "support@spacevanta.com"
+        "support_email": "customer_service_center@spacevanta.com",
+        "support_whatsapp_url": "https://wa.me/8613377730863"
       }
     }
   ]

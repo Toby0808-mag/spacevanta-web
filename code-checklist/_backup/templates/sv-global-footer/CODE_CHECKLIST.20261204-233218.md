@@ -2,22 +2,26 @@
 
 PULLED_SHA: fe170eaa9f015c4d997c20fb01bec66abffdfa97
 UPDATED_AT: 2026-12-04 22:53
-UPDATED_BY:
+UPDATED_BY: ag/pool01-global-shell
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
 
 ## 1. 在途施工锁
 <!-- LOCKS -->
-LOCK|ag/pool01-global-shell|web/sections/sv-global-footer/|fe170eaa9f|2026-12-04 22:53|ACTIVE
-LOCK|ag/pool01-global-shell|web/public/sv-global-footer/|fe170eaa9f|2026-12-04 22:53|ACTIVE
+LOCK|ag/pool01-global-shell|web/sections/sv-global-footer/|fe170eaa9f|2026-12-04 22:53|DONE
+LOCK|ag/pool01-global-shell|web/public/sv-global-footer/|fe170eaa9f|2026-12-04 22:53|DONE
 <!-- /LOCKS -->
 
 ## 2. 文件台账
 <!-- FILES -->
+FILE|web/public/sv-global-footer/sv-global-footer.css|3a6329e2f7ef|04ca6a2|sv-theme/global-header-footer/A/X/L5@v01|ag
+FILE|web/public/sv-global-footer/sv-global-footer.js|0fabd250b24e|04ca6a2|sv-theme/global-header-footer/A/X/L5@v01|ag
+FILE|web/sections/sv-global-footer/sv-global-footer.html|a5677298bed2|04ca6a2|sv-theme/global-header-footer/A/X/L5@v01|ag
 <!-- /FILES -->
 
 ## 3. 变更记录
 <!-- CHANGES -->
+CHG|2026-12-04 22:53|ag/pool01-global-shell|sv-theme/global-header-footer/A/X/L5@v01|无文件变动
 <!-- /CHANGES -->
 
 ## 4. 拉取记录

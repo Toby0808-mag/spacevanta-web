@@ -1,7 +1,7 @@
 # Antigravity 代码清单：模板「global-header」内部代码
 
 PULLED_SHA: fe170eaa9f015c4d997c20fb01bec66abffdfa97
-UPDATED_AT: 2026-12-04 22:53
+UPDATED_AT: 2026-12-04 23:32
 UPDATED_BY: ag/pool01-global-shell
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
@@ -13,12 +13,13 @@ LOCK|ag/pool01-global-shell|web/sections/global-header/|fe170eaa9f|2026-12-04 22
 
 ## 2. 文件台账
 <!-- FILES -->
-FILE|web/sections/global-header/global-header.html|b7aeca36af27|04ca6a2|sv-theme/global-header-footer/A/X/L5@v01|ag
+FILE|web/sections/global-header/global-header.html|b7aeca36af27|80db051|sv-theme/global-header-footer/A/X/L5@v01|ag
 <!-- /FILES -->
 
 ## 3. 变更记录
 <!-- CHANGES -->
 CHG|2026-12-04 22:53|ag/pool01-global-shell|sv-theme/global-header-footer/A/X/L5@v01|无文件变动
+CHG|2026-12-04 23:32|ag/pool01-global-shell|sv-theme/global-header-footer/A/X/L5@v01|A:web/sections/global-header/global-header.html
 <!-- /CHANGES -->
 
 ## 4. 拉取记录

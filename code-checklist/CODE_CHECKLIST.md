@@ -1,24 +1,20 @@
 # Antigravity 代码清单：全局/驱动层共用代码
 
 PULLED_SHA: fe170eaa9f015c4d997c20fb01bec66abffdfa97
-UPDATED_AT: 2026-12-04 22:53
+UPDATED_AT: 2026-12-04 23:32
 UPDATED_BY: ag/pool01-global-shell
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
 
 ## 1. 在途施工锁
 <!-- LOCKS -->
-LOCK|ag/pool01-global-shell|web/components/sv-cart/|fe170eaa9f|2026-12-04 22:53|DONE
-LOCK|ag/pool01-global-shell|web/public/sv-cart/|fe170eaa9f|2026-12-04 22:53|DONE
-LOCK|ag/pool01-global-shell|web/public/sv-header/|fe170eaa9f|2026-12-04 22:53|DONE
-LOCK|ag/pool01-global-shell|web/sections/header-group.json|fe170eaa9f|2026-12-04 22:53|DONE
-LOCK|ag/pool01-global-shell|web/sections/footer-group.json|fe170eaa9f|2026-12-04 22:53|DONE
+LOCK|ag/pool01-global-shell|web/sections/footer-group.json|fe170eaa9f|2026-12-04 23:32|DONE
 <!-- /LOCKS -->
 
 ## 2. 文件台账
 <!-- FILES -->
 FILE|contracts/ENDPOINTS.md|e014d7491779|4427640|sv-theme/global-header-footer/A/X/L5@v01|cx
-FILE|web/components/sv-cart/sv-cart-drawer.html|59c88837d9ed|04ca6a2|sv-theme/global-header-footer/A/X/L5@v01|ag
+FILE|web/components/sv-cart/sv-cart-drawer.html|59c88837d9ed|80db051|sv-theme/global-header-footer/A/X/L5@v01|ag
 FILE|web/components/sv-dna-body.html|a6756e2a0374|24aad72|sv-theme/global-header-footer/A/X/L5@v01|ag
 FILE|web/i18n/en.schema.json|0fc636c84028|24aad72|sv-theme/global-header-footer/A/X/L5@v01|ag
 FILE|web/i18n/id.schema.json|c97a0562400c|24aad72|sv-theme/global-header-footer/A/X/L5@v01|ag
@@ -28,14 +24,14 @@ FILE|web/i18n/th.schema.json|9db3d3e59fd7|24aad72|sv-theme/global-header-footer/
 FILE|web/i18n/vi.schema.json|848cbf48da33|24aad72|sv-theme/global-header-footer/A/X/L5@v01|ag
 FILE|web/i18n/zh-hans-cn.schema.json|97244885cde3|24aad72|sv-theme/global-header-footer/A/X/L5@v01|ag
 FILE|web/i18n/zh-hant-tw.schema.json|c2865604c500|24aad72|sv-theme/global-header-footer/A/X/L5@v01|ag
-FILE|web/public/sv-cart/sv-cart.css|e22e246f07bb|04ca6a2|sv-theme/global-header-footer/A/X/L5@v01|ag
-FILE|web/public/sv-cart/sv-cart.js|6fbdfc47ffd3|04ca6a2|sv-theme/global-header-footer/A/X/L5@v01|ag
+FILE|web/public/sv-cart/sv-cart.css|e22e246f07bb|80db051|sv-theme/global-header-footer/A/X/L5@v01|ag
+FILE|web/public/sv-cart/sv-cart.js|6fbdfc47ffd3|80db051|sv-theme/global-header-footer/A/X/L5@v01|ag
 FILE|web/public/sv-dna/sv-core.js|fa4dd04cab53|24aad72|sv-theme/global-header-footer/A/X/L5@v01|ag
-FILE|web/public/sv-header/sv-header.css|b3c96a30dfcb|04ca6a2|sv-theme/global-header-footer/A/X/L5@v01|ag
-FILE|web/public/sv-header/sv-header.js|bd61a0af556a|04ca6a2|sv-theme/global-header-footer/A/X/L5@v01|ag
-FILE|web/public/sv-header/sv-logo-transparent.svg|7a004a6cd6ae|-|sv-theme/global-header-footer/A/X/L5@v01|ag
-FILE|web/sections/footer-group.json|445df4d59d3b|04ca6a2|sv-theme/global-header-footer/A/X/L5@v01|ag
-FILE|web/sections/header-group.json|007f74a9885e|04ca6a2|sv-theme/global-header-footer/A/X/L5@v01|ag
+FILE|web/public/sv-header/sv-header.css|b3c96a30dfcb|80db051|sv-theme/global-header-footer/A/X/L5@v01|ag
+FILE|web/public/sv-header/sv-header.js|bd61a0af556a|80db051|sv-theme/global-header-footer/A/X/L5@v01|ag
+FILE|web/public/sv-header/sv-logo-transparent.svg|7a004a6cd6ae|80db051|sv-theme/global-header-footer/A/X/L5@v01|ag
+FILE|web/sections/footer-group.json|9d30b3ddb86e|80db051|sv-theme/global-header-footer/A/X/L5@v01|ag
+FILE|web/sections/header-group.json|007f74a9885e|80db051|sv-theme/global-header-footer/A/X/L5@v01|ag
 FILE|web/theme.config.json|1419ac9718b8|24aad72|sv-theme/global-header-footer/A/X/L5@v01|ag
 FILE|web/theme.schema.json|b948d12edd07|24aad72|sv-theme/global-header-footer/A/X/L5@v01|ag
 FILE|workers/README.md|bf0b4b12515e|24aad72|sv-theme/global-header-footer/A/X/L5@v01|cx
@@ -54,11 +50,13 @@ FILE|workers/shipping-intelligence/src/index.js|a4cd4208bfde|24aad72|sv-theme/gl
 ## 3. 变更记录
 <!-- CHANGES -->
 CHG|2026-12-04 22:53|ag/pool01-global-shell|sv-theme/global-header-footer/A/X/L5@v01|无文件变动
+CHG|2026-12-04 23:32|ag/pool01-global-shell|sv-theme/global-header-footer/A/X/L5@v01|A:web/components/sv-cart/sv-cart-drawer.html A:web/public/sv-cart/sv-cart.css A:web/public/sv-cart/sv-cart.js A:web/public/sv-header/sv-header.css A:web/public/sv-header/sv-header.js A:web/public/sv-header/sv-logo-transparent.svg A:web/sections/footer-group.json A:web/sections/header-group.json
 <!-- /CHANGES -->
 
 ## 4. 拉取记录
 <!-- PULLS -->
 PULL|ag/pool01-global-shell|fe170eaa9f|2026-12-04 22:53|无重叠
+PULL|ag/pool01-global-shell|fe170eaa9f|2026-12-04 23:32|无重叠
 <!-- /PULLS -->
 
 ## 5. 依赖其他模板内部组件（DEP|被依赖模板|路径|被依赖方基线SHA|时间）
