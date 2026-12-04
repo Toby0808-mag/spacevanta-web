@@ -14,10 +14,12 @@ BASE|B005|sv-core|window.SpaceVanta：market/season/api/slots；失败静默回�
 
 ## 2. 施工前已读 REVIEWS（REVIEW|时间|分支|标签|看到的失败条数）
 <!-- REVIEWS -->
+REVIEW|2026-12-04 23:43|ag/p0-commerce-pool02-03-04|-|0
 <!-- /REVIEWS -->
 
 ## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
 <!-- TRIES -->
+TRY|T0001|2026-12-04 23:43|ag/p0-commerce-pool02-03-04|PASS|cart,collection,p0,pdp,pool02,pool03,pool04|Wave 1 P0 Commerce Loop L5@v01 + V1/P1/P2 hooks|Landed POOL-02 PDP, POOL-03 Collection, POOL-04 Cart per L5@v01 with zero bare hex, zero HK$, Edge DDP & SFX-2-FSP 3s abort silent hide, CA Month-1 gate, V1/P1/P2 slot reservations + Drive-synced upgrade requests; refined PDP desktop stage framing from live screenshot audit.|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）

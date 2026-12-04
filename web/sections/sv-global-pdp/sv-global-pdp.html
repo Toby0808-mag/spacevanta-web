@@ -1,0 +1,432 @@
+{{#var sv_pdp_css = "sv-global-pdp/sv-global-pdp.css" | asset_url() /}}
+{{#stylesheet sv_pdp_css unique_key=sv_pdp_css preload=true rel="stylesheet" /}}
+{{#var sv_pdp_js = "sv-global-pdp/sv-global-pdp.js" | asset_url() /}}
+
+{{#var pdp_variants = product | get_variants() /}}
+{{#var pdp_variants_count = pdp_variants | size() /}}
+{{#var pdp_first_fallback = pdp_variants | first() /}}
+{{#var current_variant = product.selected_or_first_available_variant | default(pdp_first_fallback) /}}
+{{#var pdp_price = current_variant.price | default(product.price) /}}
+{{#var support_email = section.settings.support_email | default("customer_service_center@spacevanta.com") /}}
+{{#var support_wa = section.settings.support_whatsapp_url | default("https://wa.me/8613377730863") /}}
+
+<section
+  id="sv-global-pdp-{{ section.id }}"
+  class="sv-pdp sv-shell"
+  data-sv-domain="commerce"
+  data-sv-blueprint="page-pdp"
+  data-sv-l5="L5@v01"
+  data-sv-fx-pdp-tier="off"
+  data-sv-product-id="{{ product.id }}"
+  data-sv-default-variant="{{ current_variant.id }}"
+  data-sv-default-market="{{ section.settings.default_market | default("US") }}"
+  data-sv-price-cents="{{ pdp_price | default(2200) }}"
+  data-sv-season-allow="{{ section.settings.allow_season_override | default(true) }}"
+>
+  <div class="sv-container sv-pdp__inner">
+    <nav class="sv-pdp-bc" aria-label="Breadcrumb">
+      <ol class="sv-pdp-bc__list">
+        <li><a class="sv-pdp-bc__link" href="{{ routes.root_url | default("/") }}">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li>
+          {{#if collection && collection.url}}
+            <a class="sv-pdp-bc__link" href="{{ collection.url }}">{{ collection.title }}</a>
+          {{#else /}}
+            <a class="sv-pdp-bc__link" href="/collections/all">Everyday Pantry &amp; Home</a>
+          {{/if}}
+        </li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">{{ product.title | default("Lab-Verified Single Item") }}</li>
+      </ol>
+    </nav>
+
+    <!-- Main 55 / 45 Editorial Decision Grid -->
+    <div class="sv-pdp-main">
+      <!-- Left 55%: Z2 I0 Four-State Warm-Studio Gallery -->
+      <div
+        class="sv-pdp-gallery"
+        data-sv-zone="Z2"
+        data-sv-intensity="I0"
+        data-sv-vp-slot="pdp-gallery-zoom"
+      >
+        <div class="sv-pdp-stage" data-sv-pdp-stage>
+          {{#for media in product.media | limit(4)}}
+            <figure
+              class="sv-pdp-stage__frame"
+              data-sv-stage-panel="{{ forloop.index0 }}"
+              {{#if forloop.index0 != 0}}hidden{{/if}}
+            >
+              {{#if forloop.index0 == 0}}
+                {{#component
+                  "image"
+                  data=media
+                  class="sv-pdp-stage__img"
+                  desktop_size="55%"
+                  mobile_size="100%"
+                  lazy=false
+                  fetchpriority="high"
+                /}}
+              {{#else /}}
+                {{#component
+                  "image"
+                  data=media
+                  class="sv-pdp-stage__img"
+                  desktop_size="55%"
+                  mobile_size="100%"
+                  lazy=true
+                /}}
+              {{/if}}
+              <figcaption class="sv-pdp-stage__cap" data-sv-stage-cap>
+                {{#if forloop.index0 == 0}}01 · Macro Texture (4000K Warm Studio)
+                {{#else if forloop.index0 == 1}}02 · 30-Second Daily Preparation
+                {{#else if forloop.index0 == 2}}03 · Factory-Sealed Origin Pouch
+                {{#else /}}04 · Dongguan English Compliance Over-Label
+                {{/if}}
+              </figcaption>
+            </figure>
+          {{#else /}}
+            <figure class="sv-pdp-stage__frame sv-pdp-stage__frame--fallback" data-sv-stage-panel="0">
+              {{#if product.featured_media}}
+                {{#component
+                  "image"
+                  data=product.featured_media
+                  class="sv-pdp-stage__img"
+                  desktop_size="55%"
+                  mobile_size="100%"
+                  lazy=false
+                  fetchpriority="high"
+                /}}
+              {{#else /}}
+                <div class="sv-pdp-specimen">
+                  <span class="sv-pdp-specimen__tag" data-sv-specimen-state>01 · Macro Texture</span>
+                  <strong class="sv-pdp-specimen__name">{{ product.title | default("Calibrated Pantry Specimen") }}</strong>
+                  <span class="sv-pdp-specimen__meta">CNAS / PONY Batch-Verified · Dongguan English Over-Labeled</span>
+                </div>
+              {{/if}}
+              <figcaption class="sv-pdp-stage__cap" data-sv-stage-cap>01 · Macro Texture (4000K Warm Studio)</figcaption>
+            </figure>
+          {{/for}}
+        </div>
+
+        <div class="sv-pdp-thumbs" role="group" aria-label="Four-state inspection views" data-sv-pdp-thumbs>
+          <button type="button" class="sv-pdp-thumb" data-sv-stage-btn="0" aria-pressed="true">01 · Macro Texture</button>
+          <button type="button" class="sv-pdp-thumb" data-sv-stage-btn="1" aria-pressed="false">02 · 30s Prep</button>
+          <button type="button" class="sv-pdp-thumb" data-sv-stage-btn="2" aria-pressed="false">03 · Original Pack</button>
+          <button type="button" class="sv-pdp-thumb" data-sv-stage-btn="3" aria-pressed="false">04 · EN Over-Label</button>
+        </div>
+      </div>
+
+      <!-- Right 45%: Z1 Zero-Animation Decision Stack -->
+      <div class="sv-pdp-info" data-sv-zone="Z1">
+        <div class="sv-pdp-trust-row">
+          <button
+            type="button"
+            class="sv-pdp-sage-pill"
+            data-sv-open-lab-drawer
+            data-sv-cert-id="{{ product.metafields.sv_qa.cert_id | default("CNAS / PONY Batch-Verified") }}"
+            data-sv-cert-summary="{{ product.metafields.sv_qa.cert_summary | default("Third-party microbiological, heavy-metal, and nutrition panel verification archived in Dongguan before dispatch.") }}"
+            data-sv-cert-pdf="{{ product.metafields.sv_qa.cert_pdf_url | default("") }}"
+          >
+            <span class="sv-pdp-sage-dot" aria-hidden="true"></span>
+            <span>Lab-Verified Clean Batch · {{ product.metafields.sv_qa.cert_id | default("Inspect Report") }}</span>
+          </button>
+          <span class="sv-pdp-maker">
+            {{ product.vendor | default("Partner Workshop") }} · Curated by <span translate="no" class="notranslate">Space Vanta</span>
+          </span>
+        </div>
+
+        <h1 class="sv-pdp-title" data-sv-slot="product_title">
+          {{ product.title | default("Lab-Verified Single Item") }}
+        </h1>
+
+        <div class="sv-pdp-price-block" data-sv-zone="Z1">
+          <p class="sv-pdp-price" data-sv-pdp-price data-sv-numeric>
+            {{#if pdp_price}}{{ pdp_price | money() }}{{#else /}}$22.00{{/if}}
+          </p>
+          <p class="sv-pdp-tax-note" data-sv-pdp-tax-note>
+            Priced &amp; billed in USD · Duties &amp; taxes included at checkout.
+          </p>
+        </div>
+
+        <!-- Edge DDP Passport (L-PDP-01 shipping-intelligence POST /quote; strictly hidden on timeout/empty; ZERO placeholder text) -->
+        <div
+          class="sv-pdp-ddp-card"
+          data-sv-ddp-passport
+          data-sv-vp-slot="pdp-ddp-timeline"
+          aria-live="polite"
+          hidden
+        >
+          <p class="sv-pdp-ddp-card__eyebrow">EDGE DDP PASSPORT</p>
+          <p class="sv-pdp-ddp-card__line" data-sv-ddp-summary></p>
+          <p class="sv-pdp-ddp-card__meta" data-sv-ddp-eta></p>
+        </div>
+
+        {{#if pdp_variants_count > 1}}
+          <div class="sv-pdp-variants">
+            <p class="sv-pdp-field-label">Select Option</p>
+            <div class="sv-pdp-pills" role="radiogroup" aria-label="Select product option">
+              {{#for variant in pdp_variants}}
+                <button
+                  type="button"
+                  class="sv-pdp-pill"
+                  role="radio"
+                  data-sv-variant-pill
+                  data-sv-variant-id="{{ variant.id }}"
+                  data-sv-variant-cents="{{ variant.price }}"
+                  data-sv-variant-sku="{{ variant.sku }}"
+                  aria-checked="{{#if variant.id == current_variant.id}}true{{#else /}}false{{/if}}"
+                  {{#if !(variant.available)}}disabled{{/if}}
+                >{{ variant.title }}</button>
+              {{/for}}
+            </div>
+          </div>
+        {{/if}}
+
+        {{#if product.metafields.sv_fulfillment.mode == "mto_express"}}
+          <div class="sv-pdp-engrave" data-sv-pdp-engrave>
+            <label class="sv-pdp-field-label" for="sv-pdp-engrave-{{ section.id }}">
+              Laser Engraving (Optional · 7-Day Express Custom · Max 16 chars)
+            </label>
+            <input
+              id="sv-pdp-engrave-{{ section.id }}"
+              type="text"
+              class="sv-pdp-engrave__input"
+              maxlength="16"
+              autocomplete="off"
+              placeholder="e.g. A. CHEN"
+              data-sv-pdp-engrave-input
+            />
+          </div>
+        {{/if}}
+
+        <!-- Z1 Transaction Controls: Absolute Zero Animation -->
+        <div class="sv-pdp-actions" data-sv-zone="Z1">
+          <div class="sv-pdp-stepper" role="group" aria-label="Quantity">
+            <button type="button" class="sv-pdp-stepper__btn" data-sv-qty-dec aria-label="Decrease quantity">&minus;</button>
+            <span class="sv-pdp-stepper__val" data-sv-qty-val data-sv-numeric aria-live="polite">1</span>
+            <button type="button" class="sv-pdp-stepper__btn" data-sv-qty-inc aria-label="Increase quantity">+</button>
+          </div>
+          <button
+            type="button"
+            class="sv-pdp-add-btn"
+            data-sv-pdp-add
+            data-sv-zone="Z1"
+            {{#if current_variant.id && !(current_variant.available)}}disabled{{/if}}
+          >{{#if current_variant.id && !(current_variant.available)}}Sold Out{{#else /}}Add to Everyday Box{{/if}}</button>
+        </div>
+        <p class="sv-pdp-add-feedback" data-sv-pdp-feedback role="status" aria-live="polite" hidden></p>
+
+        <!-- Quiet Bundle Nudge -->
+        <div class="sv-pdp-bundle-nudge" data-sv-depth="L2">
+          <div>
+            <p class="sv-pdp-bundle-nudge__title">Prefer 3–6 daily essentials in one parcel?</p>
+            <p class="sv-pdp-bundle-nudge__desc">
+              Save 5% on 3 pieces, 8% on 4–5 pieces, or 10% on a full 6-piece <span translate="no" class="notranslate">Bundle</span> box.
+            </p>
+          </div>
+          <a class="sv-pdp-bundle-nudge__link" href="/pages/bundles">Build Your Box &rarr;</a>
+        </div>
+
+        <!-- Specifications & Compliance Disclosures -->
+        <div class="sv-pdp-spec-card">
+          <h2 class="sv-pdp-spec-card__heading">Over-Labeling &amp; Dispatch Verification</h2>
+          <dl class="sv-pdp-spec-dl">
+            <div class="sv-pdp-spec-row">
+              <dt>Compliance Label</dt>
+              <dd>Checked &amp; English/EN-FR over-labeled in Dongguan before dispatch.</dd>
+            </div>
+            <div class="sv-pdp-spec-row">
+              <dt>Lab Documentation</dt>
+              <dd>
+                Batch report archived on file ·
+                <button type="button" class="sv-pdp-inline-btn" data-sv-open-lab-drawer>Open Summary</button>
+                or <a href="/pages/quality-lab-reports">Browse Lab Archive</a>.
+              </dd>
+            </div>
+            <div class="sv-pdp-spec-row">
+              <dt>Resolution Guarantee</dt>
+              <dd>Refund-First Guarantee on verified quality or transit damage — zero international returns.</dd>
+            </div>
+            <div class="sv-pdp-spec-row">
+              <dt>Human Support</dt>
+              <dd>
+                <a href="mailto:{{ support_email }}">{{ support_email }}</a> ·
+                <a href="{{ support_wa }}" target="_blank" rel="noopener noreferrer">WhatsApp +86 13377730863</a> (Mon–Sat, 12h reply).
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        {{#if product.description}}
+          <details class="sv-pdp-desc" open>
+            <summary class="sv-pdp-desc__sum">Ingredients, Sizing &amp; Provenance</summary>
+            <div class="sv-pdp-desc__body">{{{ product.description }}}</div>
+          </details>
+        {{/if}}
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Cross-Feed Band: Featured in These Routines & Bundles (L0 Subtle Linen) -->
+  <section
+    class="sv-pdp-crossfeed"
+    data-sv-depth="L0"
+    data-sv-vp-slot="pdp-routine-crossfeed"
+    aria-labelledby="sv-pdp-crossfeed-heading"
+  >
+    <div class="sv-container sv-pdp-crossfeed__inner">
+      <div class="sv-pdp-crossfeed__head">
+        <div>
+          <p class="sv-pdp-crossfeed__eyebrow">CURATED PAIRINGS · <span translate="no" class="notranslate">Scene</span> &amp; <span translate="no" class="notranslate">Bundle</span></p>
+          <h2 id="sv-pdp-crossfeed-heading" class="sv-pdp-crossfeed__title">
+            Featured in These Routines &amp; Bundles
+          </h2>
+        </div>
+        <div class="sv-pdp-crossfeed__actions">
+          <a class="sv-pdp-btn sv-pdp-btn--secondary" href="/pages/routines">Explore <span translate="no" class="notranslate">Scene</span> Routines</a>
+          <a class="sv-pdp-btn sv-pdp-btn--primary" href="/pages/bundles">Open <span translate="no" class="notranslate">Bundle</span> Workbench</a>
+        </div>
+      </div>
+
+      <div class="sv-pdp-crossfeed__grid">
+        <article class="sv-pdp-cf-card" data-sv-depth="L2">
+          <p class="sv-pdp-cf-card__tag"><span translate="no" class="notranslate">Scene</span> · 30cm Micro Coffee Bar</p>
+          <h3 class="sv-pdp-cf-card__title">Pair into a compact 30cm morning counter routine</h3>
+          <p class="sv-pdp-cf-card__desc">Ambient espresso strips, tangerine-peel drip bags, and calibrated tabletop vessels packed in one DDP box.</p>
+          <a class="sv-pdp-cf-card__link" href="/pages/routines#scene-30cm-coffee">Inspect Routine Set &rarr;</a>
+        </article>
+        <article class="sv-pdp-cf-card" data-sv-depth="L2">
+          <p class="sv-pdp-cf-card__tag"><span translate="no" class="notranslate">Bundle</span> · 3–6 Piece Box Builder</p>
+          <h3 class="sv-pdp-cf-card__title">Mix Pantry &amp; Vessels for 5%–10% Routine Saving</h3>
+          <p class="sv-pdp-cf-card__desc">Select any 3, 4–5, or 6 pieces across curated pools with live duty-paid fulfillment consolidation.</p>
+          <a class="sv-pdp-cf-card__link" href="/pages/bundles">Build Your Everyday Box &rarr;</a>
+        </article>
+        <article class="sv-pdp-cf-card" data-sv-depth="L2">
+          <p class="sv-pdp-cf-card__tag">Lab Archive · CNAS &amp; PONY</p>
+          <h3 class="sv-pdp-cf-card__title">Verify Batch Documentation &amp; EN Compliance Labels</h3>
+          <p class="sv-pdp-cf-card__desc">Read public third-party inspection summaries or message our Dongguan QC team directly for original PDFs.</p>
+          <a class="sv-pdp-cf-card__link" href="/pages/quality-lab-reports">View Lab Reports &amp; Quality &rarr;</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- In-Page Lab-Verified Summary Drawer -->
+  <div
+    id="sv-pdp-lab-drawer"
+    class="sv-pdp-modal-backdrop"
+    data-sv-pdp-lab-drawer
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="sv-pdp-lab-title"
+    hidden
+  >
+    <div class="sv-pdp-modal">
+      <div class="sv-pdp-modal__head">
+        <h2 id="sv-pdp-lab-title" class="sv-pdp-modal__title">Lab-Verified Batch Documentation</h2>
+        <button type="button" class="sv-pdp-modal__close" data-sv-close-lab-drawer aria-label="Close lab documentation drawer">&times;</button>
+      </div>
+      <div class="sv-pdp-modal__body">
+        <p class="sv-pdp-sage-pill sv-pdp-sage-pill--static" data-sv-lab-cert-label>
+          <span class="sv-pdp-sage-dot" aria-hidden="true"></span>
+          <span>{{ product.metafields.sv_qa.cert_id | default("CNAS / ISO 17025 / PONY Batch-Verified") }}</span>
+        </p>
+        <p class="sv-pdp-modal__summary" data-sv-lab-cert-summary>
+          {{ product.metafields.sv_qa.cert_summary | default("Third-party microbiological, heavy-metal, and nutrition panel verification archived in Dongguan before dispatch.") }}
+        </p>
+        <p class="sv-pdp-modal__note">
+          Every batch is reviewed against US FDA 21 CFR 101 / UK FSA / CA bilingual labeling checks at our Dongguan hub (Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd.) before parcel sealing.
+        </p>
+        <div class="sv-pdp-modal__links">
+          <a class="sv-pdp-btn sv-pdp-btn--primary" href="/pages/quality-lab-reports">Open Full Lab Archive</a>
+          <a class="sv-pdp-btn sv-pdp-btn--secondary" href="mailto:{{ support_email }}">Request Original PDF</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://spacevanta.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Everyday Pantry & Home", "item": "https://spacevanta.com/collections/all" },
+    { "@type": "ListItem", "position": 3, "name": "{{ product.title | default("Lab-Verified Single Item") }}" }
+  ]
+}
+</script>
+<script type="application/ld+json" data-sv-pdp-jsonld>
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "{{ product.title | default("Lab-Verified Single Item") }}",
+  "brand": {
+    "@type": "Brand",
+    "name": "{{ product.vendor | default("Space Vanta") }}"
+  },
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "seller": {
+      "@type": "Organization",
+      "name": "Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd."
+    }
+  }
+}
+</script>
+
+<script src="{{ sv_pdp_js }}" defer></script>
+
+{{#schema}}
+{
+  "name": "Space Vanta Global PDP (POOL-02 L5@v01)",
+  "tag": "div",
+  "class": "sv-global-pdp-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "allow_season_override",
+      "label": "Allow Seasonal E2 Seam Accent",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "default_market",
+      "label": "Default Market Code",
+      "default": "US",
+      "options": [
+        { "value": "US", "label": "US (USD)" },
+        { "value": "UK", "label": "UK (GBP)" },
+        { "value": "CA", "label": "CA (CAD)" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "support_email",
+      "label": "Official Support Email",
+      "default": "customer_service_center@spacevanta.com"
+    },
+    {
+      "type": "url",
+      "id": "support_whatsapp_url",
+      "label": "Official WhatsApp URL",
+      "default": "https://wa.me/8613377730863"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Space Vanta Global PDP",
+      "category": "Product",
+      "settings": {
+        "allow_season_override": true,
+        "default_market": "US",
+        "support_email": "customer_service_center@spacevanta.com",
+        "support_whatsapp_url": "https://wa.me/8613377730863"
+      }
+    }
+  ]
+}
+{{/schema}}

@@ -1,0 +1,189 @@
+{{#var sv_col_css = "sv-global-collection/sv-global-collection.css" | asset_url() /}}
+{{#stylesheet sv_col_css unique_key=sv_col_css preload=true rel="stylesheet" /}}
+{{#var sv_col_js = "sv-global-collection/sv-global-collection.js" | asset_url() /}}
+{{#var paginate = collection | get_product_pagination(24) /}}
+
+<section
+  id="sv-global-collection-{{ section.id }}"
+  class="sv-col sv-shell"
+  data-sv-domain="commerce"
+  data-sv-blueprint="page-collection"
+  data-sv-l5="L5@v01"
+  data-sv-col-handle="{{ collection.handle | default("all") }}"
+  data-sv-season-allow="{{ section.settings.allow_season_override | default(true) }}"
+>
+  <!-- Top L0 Linen Band -->
+  <header class="sv-col-hero" data-sv-depth="L0">
+    <div class="sv-container sv-col-hero__inner">
+      <nav class="sv-col-crumb" aria-label="Breadcrumb">
+        <a href="{{ routes.root_url | default("/") }}">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ collection.title | default("Everyday Pantry & Home") }}</span>
+      </nav>
+      <h1 class="sv-col-hero__title">Every Piece, Verified on Its Own.</h1>
+      <p class="sv-col-hero__sub">
+        Single-SKU essentials checked against accredited CNAS &amp; PONY lab documentation and English over-labeled at our Dongguan hub before dispatch.
+      </p>
+
+      {{#if section.settings.show_bundle_nudge != false}}
+      <div class="sv-col-nudge" data-sv-depth="L2">
+        <div>
+          <p class="sv-col-nudge__eyebrow">CONSOLIDATED ROUTINE SAVING · <span translate="no" class="notranslate">Bundle</span></p>
+          <p class="sv-col-nudge__copy" data-sv-col-bundle-copy>
+            Build a 3–6 piece everyday box for 5% off (3 items), 8% off (4–5 items), or 10% off (6 items) in one DDP parcel.
+          </p>
+        </div>
+        <a class="sv-col-btn sv-col-btn--primary" href="/pages/bundles">Open Box Builder &rarr;</a>
+      </div>
+      {{/if}}
+    </div>
+  </header>
+
+  <div class="sv-container sv-col-main">
+    <!-- Canada Month-1 Route Gate Banner (Auto-activated on /en-ca/ or CA market switch) -->
+    <div class="sv-col-ca-gate" data-sv-ca-gate role="status" hidden>
+      <strong>Canada Month-1 Route Gate:</strong>
+      <span>
+        Bar &amp; Tabletop (Pool 4) and Custom Gifts (Pool 5) are open now with GST &amp; duties included. Coffee, breakfasts &amp; snacks unlock once CFIA SFC importer registration is live.
+      </span>
+    </div>
+
+    <!-- 6 Category Tabs + 4 Dietary Pills + Catalog Adapter Mount Slot -->
+    <div
+      class="sv-col-controls"
+      data-sv-vp-slot="col-filter-drawer"
+      data-sv-catalog-adapter-slot="col-catalog-adapter"
+    >
+      <div class="sv-col-cats" role="tablist" aria-label="Shelf categories">
+        <button type="button" class="sv-col-tab" role="tab" data-sv-cat-tab="all" aria-selected="true">All</button>
+        <button type="button" class="sv-col-tab" role="tab" data-sv-cat-tab="pool_1" data-sv-ca-food aria-selected="false">Coffee &amp; Tea</button>
+        <button type="button" class="sv-col-tab" role="tab" data-sv-cat-tab="pool_2" data-sv-ca-food aria-selected="false">Quick Breakfasts</button>
+        <button type="button" class="sv-col-tab" role="tab" data-sv-cat-tab="pool_3" data-sv-ca-food aria-selected="false">Clean Snacks</button>
+        <button type="button" class="sv-col-tab" role="tab" data-sv-cat-tab="pool_4" aria-selected="false">Bar &amp; Tabletop</button>
+        <button type="button" class="sv-col-tab" role="tab" data-sv-cat-tab="pool_5" aria-selected="false">Custom Gifts (7-Day)</button>
+      </div>
+
+      <div class="sv-col-diet-row">
+        <div class="sv-col-diets" role="group" aria-label="Dietary & ingredient filters">
+          <button type="button" class="sv-col-pill" data-sv-diet-pill="nut-free" aria-pressed="false">Nut-Free</button>
+          <button type="button" class="sv-col-pill" data-sv-diet-pill="caffeine-free" aria-pressed="false">Caffeine-Free</button>
+          <button type="button" class="sv-col-pill" data-sv-diet-pill="zero-added-sugar" aria-pressed="false">0g Added Sugar</button>
+          <button type="button" class="sv-col-pill" data-sv-diet-pill="plant-based" aria-pressed="false">100% Plant-Based</button>
+        </div>
+        <span class="sv-col-count" data-sv-col-count aria-live="polite"></span>
+      </div>
+    </div>
+
+    <!-- 4-Col Desktop / 1-Col Mobile Product Grid -->
+    <div class="sv-col-grid" data-sv-col-grid data-sv-vp-slot="col-card-quicklook">
+      {{#if paginate.list}}
+        {{#for product in paginate.list}}
+          {{#var p_vars = product | get_variants() /}}
+          {{#var p_first = p_vars | first() /}}
+          {{#var p_price = p_first.price | default(product.price) /}}
+          {{#var p_pool = product.metafields.sv_fulfillment.pool | default("pool_1") /}}
+          <article
+            class="sv-col-card"
+            data-sv-col-card
+            data-sv-sku="{{ product.id }}"
+            data-sv-variant-id="{{ p_first.id | default(product.id) }}"
+            data-sv-pool="{{ p_pool }}"
+            data-sv-is-food="{{#if p_pool == "pool_4" || p_pool == "pool_5"}}false{{#else /}}true{{/if}}"
+            data-sv-diet-tags="{{ product.tags | join(",") }}"
+            data-sv-price-cents="{{ p_price | default(2200) }}"
+            data-sv-title="{{ product.title }}"
+            data-sv-vendor="{{ product.vendor | default("Partner Workshop") }}"
+          >
+            <a class="sv-col-card__media" href="{{ product.url }}">
+              {{#if product.featured_media}}
+                {{#component
+                  "image"
+                  data=product.featured_media
+                  class="sv-col-card__img"
+                  desktop_size="25%"
+                  mobile_size="100%"
+                  lazy=true
+                /}}
+              {{#else /}}
+                <span class="sv-col-card__placeholder">{{ product.title }}</span>
+              {{/if}}
+            </a>
+            <div class="sv-col-card__body">
+              <div class="sv-col-card__badges">
+                <span class="sv-col-badge sv-col-badge--sage">Lab-Verified</span>
+                {{#if product.metafields.sv_fulfillment.mode == "mto_express"}}
+                  <span class="sv-col-badge">7-Day <span translate="no" class="notranslate">MTO</span></span>
+                {{/if}}
+              </div>
+              <h2 class="sv-col-card__title">
+                <a href="{{ product.url }}">{{ product.title }}</a>
+              </h2>
+              <p class="sv-col-card__maker">{{ product.vendor | default("Space Vanta Partner") }}</p>
+              <div class="sv-col-card__foot" data-sv-zone="Z1">
+                <span class="sv-col-card__price" data-sv-col-price data-sv-numeric>{{ p_price | money() }}</span>
+                <button
+                  type="button"
+                  class="sv-col-card__add"
+                  data-sv-col-add
+                  {{#if !(product.available)}}disabled{{/if}}
+                  aria-label="Add {{ product.title }} to box"
+                >+ Add to Box</button>
+              </div>
+            </div>
+          </article>
+        {{/for}}
+      {{/if}}
+    </div>
+
+    <div class="sv-col-empty" data-sv-col-empty hidden>
+      <p class="sv-col-empty__title">No verified items match those active filters.</p>
+      <p class="sv-col-empty__sub">Clear a dietary filter or switch shelf categories to explore all curated items.</p>
+      <button type="button" class="sv-col-btn sv-col-btn--secondary" data-sv-col-reset>Reset Filters</button>
+    </div>
+
+    <div class="sv-col-ca-locked-notice" data-sv-col-ca-locked-empty hidden>
+      <p>Canada Month-1 currently shows Bar &amp; Tabletop (Pool 4) and Custom Gifts (Pool 5).</p>
+      <button type="button" class="sv-col-btn sv-col-btn--primary" data-sv-col-show-p45>Show Open Canadian Goods</button>
+    </div>
+  </div>
+</section>
+
+<script src="{{ sv_col_js }}" defer></script>
+
+{{#schema}}
+{
+  "name": "Space Vanta Global Collection (POOL-03 L5@v01)",
+  "tag": "div",
+  "class": "sv-global-collection-section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "desktop_columns",
+      "label": "Desktop Columns",
+      "default": "4",
+      "options": [
+        { "value": "3", "label": "3 Columns" },
+        { "value": "4", "label": "4 Columns (Recommended)" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_bundle_nudge",
+      "label": "Show Top Bundle Routine Saving Guide",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "allow_season_override",
+      "label": "Allow Seasonal E2 Seam Accent",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Space Vanta Global Collection",
+      "category": "Collection"
+    }
+  ]
+}
+{{/schema}}

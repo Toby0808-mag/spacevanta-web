@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "sv-global-collection": {
+      "type": "sv-global-collection",
+      "settings": {
+        "desktop_columns": "4",
+        "show_bundle_nudge": true,
+        "allow_season_override": true
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    }
+  },
+  "order": [
+    "sv-global-collection"
+  ]
+}

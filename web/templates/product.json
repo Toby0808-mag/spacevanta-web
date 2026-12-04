@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "sv-global-pdp": {
+      "type": "sv-global-pdp",
+      "settings": {
+        "allow_season_override": true,
+        "default_market": "US",
+        "support_email": "customer_service_center@spacevanta.com",
+        "support_whatsapp_url": "https://wa.me/8613377730863"
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    }
+  },
+  "order": [
+    "sv-global-pdp"
+  ]
+}
