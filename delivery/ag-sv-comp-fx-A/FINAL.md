@@ -8,7 +8,7 @@ L4_REF: design/softfx/sv-comp-fx/L4/L4_实际应用九维复核.md
 DRIVE_SYNCED: yes
 GEMINI_DRIVE_UPLOAD: TIMEOUT_FILES
 INCREMENT_ZIP: chat_increment_sv_comp_fx_A_L5v01.zip
-INCREMENT_SHA256: 0000000000000000000000000000000000000000000000000000000000000000
+INCREMENT_SHA256: f9be6a855368e03dc867df020c280b77a5c7de58a748b9869dfe444c98ac9f78
 
 ## 封板说明
 - **设计基线**：`sv-softfx/sv-comp-fx/A/X/L5@v01`（`SFX-2` 重做定型版 `VC-03R`，含白名单 `SFX-2-FSP` 与 `sv-vision-space`；前置设计 PR #117/#118 已落盘 `L4_RESULT: PASS`）。
