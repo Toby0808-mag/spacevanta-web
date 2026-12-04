@@ -8,7 +8,7 @@ L4_REF: design/softfx/sv-seam-field/L4/L4_实际应用九维复核.md
 DRIVE_SYNCED: yes
 GEMINI_DRIVE_UPLOAD: TIMEOUT_FILES
 INCREMENT_ZIP: chat_increment_sv_seam_field_A_L5v01.zip
-INCREMENT_SHA256: 292831169f2b17dcaae265e75d3f687cb3d0f74913ededb3ffc724cedeb7e5ad
+INCREMENT_SHA256: b236a4493a91c6b474f202e06bcada90a07189e4baba5ff62a4c098d9a8f6abf
 
 ## 封板说明
 - **设计基线**：`sv-softfx/sv-seam-field/A/X/L5@v01`（`SFX-4` · 选定变体 `VA-03` 同源微内核双子引擎；历史 `X/X/L5@v01` 原样封存不动；前置设计 PR #117 已落盘 `L4_RESULT: PASS`）。
