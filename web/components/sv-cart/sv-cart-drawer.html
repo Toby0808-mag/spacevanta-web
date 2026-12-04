@@ -25,8 +25,8 @@
     >×</button>
   </div>
 
-  <div class="sv-cart-drawer__progress" data-sv-progress-wrap="drawer" hidden>
-    <p class="sv-cart-drawer__progress-copy" data-sv-progress-copy="drawer"></p>
+  <div class="sv-fsp-host sv-cart-drawer__progress" data-sv-fx="fsp-seam" data-sv-zone="Z4" data-sv-progress-wrap="drawer" aria-live="polite" hidden>
+    <p class="sv-cart-drawer__progress-copy" data-sv-progress-copy="drawer" data-sv-numeric></p>
     <div class="sv-m02-track" aria-hidden="true">
       <span class="sv-m02-fill" data-sv-progress-fill="drawer"></span>
     </div>
@@ -42,7 +42,7 @@
     </div>
   </div>
 
-  <div class="sv-cart-drawer__foot" data-sv-drawer-foot>
+  <div class="sv-cart-drawer__foot" data-sv-drawer-foot data-sv-zone="Z1">
     <div class="sv-cart-drawer__ts3" data-sv-drawer-ts3>
       <div class="sv-cart-drawer__ts3-line1" data-sv-ts3-line1 hidden>
         <span class="sv-cart-ts3__seg" data-sv-slot="duty" hidden></span>
@@ -56,7 +56,7 @@
 
     <div class="sv-cart-drawer__subtotal">
       <span>Subtotal</span>
-      <strong data-sv-drawer-subtotal>HK$0.00</strong>
+      <strong data-sv-drawer-subtotal data-sv-numeric>HK$0.00</strong>
     </div>
 
     <form action="/cart" method="post" novalidate>

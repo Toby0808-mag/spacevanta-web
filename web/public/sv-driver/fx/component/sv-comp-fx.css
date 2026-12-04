@@ -1,0 +1,574 @@
+/* SpaceVanta SFX-2 Global Component Driver — sv-comp-fx (A / VC-03R · L5@v01)
+ * Modules: sv-fsp-seam (SFX-2-FSP Z4·I2 Parcel SV->Door) & sv-vision-space (Z3·I2/I3 Origami Vision Space)
+ * Pure PALETTE v1.2.1 & DNA tokens (zero bare hex values; metalRampGuard silver 82%-100% next to specular).
+ * CLS = 0; Rule 2-d numbers strictly 0ms; FSP stage <= 78px & >= 16px clearance from Z1.
+ */
+
+:root {
+  --svd-ease-nimble: cubic-bezier(0.22, 1.03, 0.36, 1);
+  --svd-ease-glide: cubic-bezier(0.26, 0.72, 0.24, 1);
+  --svd-ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   1. SFX-2-FSP: Free-Shipping Parcel Fulfillment Stage (Z4 · I2 · <= 78px)
+   ========================================================================== */
+[data-sv-fx="fsp-seam"],
+[data-sv-fx="sfx-2-fsp"] {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  margin-bottom: 16px;
+  padding: 10px 14px 12px;
+  max-height: 78px;
+  overflow: hidden;
+  background: var(--sv-paper, var(--svd-paper));
+  border-bottom: 1px solid var(--sv-line, var(--svd-line));
+  color: var(--sv-ink, var(--svd-ink));
+}
+
+[data-sv-fx="fsp-seam"][hidden],
+[data-sv-fx="sfx-2-fsp"][hidden],
+[data-sv-fx="fsp-seam"][data-sv-fsp-hidden="true"],
+[data-sv-fx="sfx-2-fsp"][data-sv-fsp-hidden="true"] {
+  display: none !important;
+}
+
+/* Rule 2-d: Zero transition / animation on all numbers, prices, diffs, counts */
+[data-sv-fx="fsp-seam"] [data-sv-numeric],
+[data-sv-fx="sfx-2-fsp"] [data-sv-numeric],
+[data-sv-fx="fsp-seam"] [data-sv-progress-copy],
+[data-sv-fx="sfx-2-fsp"] [data-sv-progress-copy] {
+  transition: none !important;
+  animation: none !important;
+}
+
+.sv-fsp-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--sv-ink, var(--svd-ink));
+}
+
+.sv-fsp-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+}
+
+/* Origin SV prism chamfer mark */
+.sv-fsp-origin {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--sv-paper, var(--svd-paper));
+  background: linear-gradient(
+    135deg,
+    var(--sv-gunmetal, var(--svd-gunmetal)) 0%,
+    var(--sv-slate, var(--svd-slate)) 60%,
+    var(--sv-pewter, var(--svd-pewter)) 82%,
+    var(--sv-silver, var(--svd-silver)) 92%,
+    var(--sv-specular, var(--svd-specular)) 100%
+  );
+  border-radius: 3px;
+  box-shadow: inset 0 -1px 0 0 var(--sv-seam-aura, var(--svd-seam-aura));
+  transition: transform 180ms var(--svd-ease-nimble);
+}
+
+.sv-fsp-origin[data-sv-pulse="true"] {
+  transform: scale(1.06);
+}
+
+/* Recessed fulfillment track */
+.sv-fsp-rail {
+  position: relative;
+  flex: 1 1 auto;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--sv-paper-subtle, var(--svd-paper-2));
+  border: 1px solid var(--sv-line, var(--svd-line));
+  overflow: visible;
+}
+
+/* Asymmetric comet fill (18% sharp head / 82% feathered aura tail) */
+.sv-fsp-comet {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  height: 6px;
+  width: 100%;
+  border-radius: 999px;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--sv-fsp-ratio, 0));
+  background: linear-gradient(
+    90deg,
+    var(--sv-seam-aura, var(--svd-seam-aura)) 0%,
+    var(--sv-seam-mid, var(--svd-seam-mid)) 48%,
+    var(--sv-seam, var(--svd-seam)) 82%,
+    var(--sv-seam, var(--svd-seam)) 100%
+  );
+  transition: transform 420ms var(--svd-ease-glide);
+  will-change: transform;
+}
+
+/* Tier 1 milestone marker (Sea / Pickup) */
+.sv-fsp-milestone {
+  position: absolute;
+  top: 50%;
+  left: var(--sv-fsp-tier1-pos, 52%);
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--sv-paper, var(--svd-paper));
+  border: 1.5px solid var(--sv-gunmetal, var(--svd-gunmetal));
+  box-shadow: 0 0 0 1px var(--sv-seam-aura, var(--svd-seam-aura));
+  z-index: 2;
+}
+
+.sv-fsp-milestone__label {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--sv-ink-muted, var(--svd-ink-muted));
+}
+
+.sv-fsp-milestone[data-sv-unlocked="true"] {
+  background: var(--sv-seam, var(--svd-seam));
+  border-color: var(--sv-gunmetal, var(--svd-gunmetal));
+  box-shadow: 0 0 0 2px var(--sv-seam-aura, var(--svd-seam-aura));
+}
+
+/* Tier 1 wave ridge single unlock burst (<= 540ms, non-looping) */
+.sv-fsp-wave {
+  position: absolute;
+  top: -8px;
+  left: var(--sv-fsp-tier1-pos, 52%);
+  width: 28px;
+  height: 20px;
+  transform: translateX(-50%) scale(0.6);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sv-fsp-stage[data-sv-tier1-burst="true"] .sv-fsp-wave {
+  animation: svFspWaveUnlock 520ms var(--svd-ease-nimble) 1 forwards;
+}
+
+@keyframes svFspWaveUnlock {
+  0%   { opacity: 0; transform: translateX(-50%) scale(0.65); }
+  45%  { opacity: 0.92; transform: translateX(-50%) scale(1.06); }
+  100% { opacity: 0; transform: translateX(-50%) scale(1.18); }
+}
+
+/* Isometric warm-paper + gunmetal parcel messenger */
+.sv-fsp-parcel {
+  position: absolute;
+  top: -12px;
+  left: 0;
+  width: 24px;
+  height: 22px;
+  pointer-events: none;
+  z-index: 3;
+  transform: translate3d(calc(var(--sv-fsp-parcel-x, 0%) - 12px), 0, 0);
+  transition: transform 460ms var(--svd-ease-glide);
+  will-change: transform;
+}
+
+.sv-fsp-stage[data-sv-tier1-burst="true"] .sv-fsp-parcel {
+  animation: svFspParcelFloat 520ms var(--svd-ease-nimble) 1;
+}
+
+.sv-fsp-stage[data-sv-tier2-burst="true"] .sv-fsp-parcel {
+  animation: svFspParcelAirLift 560ms var(--svd-ease-glide) 1 forwards;
+}
+
+@keyframes svFspParcelFloat {
+  0%   { margin-top: 0; }
+  40%  { margin-top: -2px; }
+  75%  { margin-top: 1px; }
+  100% { margin-top: 0; }
+}
+
+@keyframes svFspParcelAirLift {
+  0%   { filter: none; }
+  45%  { transform: translate3d(calc(var(--sv-fsp-parcel-x, 100%) - 14px), -4px, 0) rotate(-5.5deg); }
+  100% { transform: translate3d(calc(var(--sv-fsp-parcel-x, 100%) - 12px), 0, 0) rotate(0deg); }
+}
+
+/* Door destination frame (12deg inner reveal + seam-aura glow on Tier 2 unlock <= 580ms) */
+.sv-fsp-door {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 24px;
+  perspective: 180px;
+}
+
+.sv-fsp-door__frame {
+  position: relative;
+  width: 18px;
+  height: 22px;
+  border: 1.5px solid var(--sv-gunmetal, var(--svd-gunmetal));
+  border-bottom-width: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--sv-paper-subtle, var(--svd-paper-2));
+  overflow: hidden;
+}
+
+.sv-fsp-door__leaf {
+  position: absolute;
+  inset: 1px;
+  background: var(--sv-paper, var(--svd-paper));
+  border-right: 1px solid var(--sv-line, var(--svd-line));
+  transform-origin: 0 50%;
+  transform: rotateY(0deg);
+  transition: transform 540ms var(--svd-ease-settle), box-shadow 540ms var(--svd-ease-settle);
+}
+
+.sv-fsp-door[data-sv-unlocked="true"] .sv-fsp-door__leaf {
+  transform: rotateY(-12deg);
+  box-shadow: 3px 0 6px 0 var(--sv-seam-aura, var(--svd-seam-aura));
+}
+
+.sv-fsp-door__label {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 9px;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--sv-ink-muted, var(--svd-ink-muted));
+}
+
+/* ==========================================================================
+   2. SFX-2 Vision Space: Honest Space Vanta Copy + Wordless Origami Cycle
+   ========================================================================== */
+.sv-vision-host {
+  position: relative;
+  margin-top: var(--svd-s5, 24px);
+  padding: var(--svd-s5, 24px);
+  background: var(--sv-paper-subtle, var(--svd-paper-2));
+  border: 1px solid var(--sv-line, var(--svd-line));
+  border-radius: var(--svd-r-md, 10px);
+  color: var(--sv-ink, var(--svd-ink));
+}
+
+.sv-vision-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--svd-s5, 24px);
+  align-items: center;
+}
+
+@media (max-width: 767px) {
+  .sv-vision-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sv-vision-copy__eyebrow {
+  margin: 0 0 6px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sv-ink-soft, var(--svd-ink-soft));
+}
+
+.sv-vision-copy__title {
+  margin: 0 0 10px;
+  font-size: 20px;
+  line-height: 1.28;
+  font-weight: 600;
+  color: var(--sv-ink, var(--svd-ink));
+}
+
+.sv-vision-copy__desc {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--sv-ink-soft, var(--svd-ink-soft));
+}
+
+.sv-vision-copy__pillars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sv-vision-copy__pillars li {
+  padding: 4px 10px;
+  font-size: 12px;
+  color: var(--sv-ink, var(--svd-ink));
+  background: var(--sv-paper, var(--svd-paper));
+  border: 1px solid var(--sv-line, var(--svd-line));
+  border-radius: var(--svd-r-pill, 999px);
+}
+
+/* Reserve stage slot height before lazy-load to enforce CLS = 0 */
+[data-sv-vision-stage-slot] {
+  min-height: 224px;
+}
+
+/* Wordless origami visual stage (aria-hidden="true") */
+.sv-vision-stage {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 224px;
+  padding: 14px;
+  background: var(--sv-paper, var(--svd-paper));
+  border: 1px solid var(--sv-line, var(--svd-line));
+  border-radius: var(--svd-r-sm, 6px);
+  overflow: hidden;
+}
+
+.sv-vision-svg {
+  display: block;
+  width: 100%;
+  height: 148px;
+}
+
+.sv-vision-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.sv-vision-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sv-vision-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--sv-gunmetal, var(--svd-gunmetal));
+  background: var(--sv-paper, var(--svd-paper));
+  cursor: pointer;
+  transition: transform 180ms var(--svd-ease-nimble), background-color 180ms var(--svd-ease-settle);
+}
+
+.sv-vision-dot[aria-pressed="true"] {
+  background: var(--sv-seam, var(--svd-seam));
+  border-color: var(--sv-gunmetal, var(--svd-gunmetal));
+  box-shadow: 0 0 0 2px var(--sv-seam-aura, var(--svd-seam-aura));
+  transform: scale(1.15);
+}
+
+.sv-vision-dot:focus-visible,
+.sv-vision-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--svd-focus);
+}
+
+.sv-vision-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sv-vision-btn {
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--sv-ink, var(--svd-ink));
+  background: var(--sv-paper-subtle, var(--svd-paper-2));
+  border: 1px solid var(--sv-line, var(--svd-line));
+  border-radius: var(--svd-r-sm, 6px);
+  cursor: pointer;
+}
+
+/* Same-page <dialog> Spatial Ascension Atrium (Z3 · I3 on P-A, < 100ms exit) */
+.sv-vision-dialog {
+  width: min(920px, 94vw);
+  max-width: 920px;
+  padding: 0;
+  border: 1px solid var(--sv-line, var(--svd-line));
+  border-radius: var(--svd-r-lg, 16px);
+  background: var(--sv-paper, var(--svd-paper));
+  color: var(--sv-ink, var(--svd-ink));
+  overflow: hidden;
+  perspective: 960px;
+}
+
+.sv-vision-dialog::backdrop {
+  background: var(--svd-backdrop);
+}
+
+.sv-vision-dialog[open] {
+  animation: svVisionAscend 420ms var(--svd-ease-nimble) 1;
+}
+
+@keyframes svVisionAscend {
+  0%   { opacity: 0; transform: translate3d(0, 12px, -36px) scale(0.97); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.sv-vision-dialog__inner {
+  position: relative;
+  padding: 20px 24px 24px;
+}
+
+.sv-vision-dialog__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.sv-vision-dialog__brand {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--sv-ink, var(--svd-ink));
+}
+
+.sv-vision-dialog__close {
+  min-width: 36px;
+  min-height: 36px;
+  border: 1px solid var(--sv-line, var(--svd-line));
+  border-radius: var(--svd-r-sm, 6px);
+  background: var(--sv-paper-subtle, var(--svd-paper-2));
+  color: var(--sv-ink, var(--svd-ink));
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.sv-vision-dialog__stage {
+  position: relative;
+  min-height: 320px;
+  padding: 18px;
+  background: var(--sv-paper-subtle, var(--svd-paper-2));
+  border: 1px solid var(--sv-line, var(--svd-line));
+  border-radius: var(--svd-r-md, 10px);
+  overflow: hidden;
+}
+
+/* Bounded P-A r3 golden-ratio bi-harmonic skyline light layer (<=40% stage, <=20vh) */
+.sv-vision-skyline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34%;
+  max-height: 20vh;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--sv-seam-aura, var(--svd-seam-aura)) 38%,
+    var(--sv-specular, var(--svd-specular)) 62%,
+    transparent 100%
+  );
+  will-change: transform, opacity;
+}
+
+.sv-vision-dialog[data-sv-dialog-tier="r3"] .sv-vision-skyline {
+  opacity: 0.24;
+}
+
+.sv-vision-dialog__nodes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+@media (max-width: 639px) {
+  .sv-vision-dialog__nodes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.sv-vision-node-btn {
+  padding: 10px;
+  text-align: center;
+  background: var(--sv-paper, var(--svd-paper));
+  border: 1px solid var(--sv-line, var(--svd-line));
+  border-radius: var(--svd-r-sm, 6px);
+  color: var(--sv-ink, var(--svd-ink));
+  cursor: pointer;
+  transition: transform 220ms var(--svd-ease-nimble), border-color 220ms var(--svd-ease-settle);
+}
+
+.sv-vision-node-btn[aria-pressed="true"] {
+  border-color: var(--sv-gunmetal, var(--svd-gunmetal));
+  box-shadow: 0 0 0 2px var(--sv-seam-aura, var(--svd-seam-aura));
+  transform: scale(1.04);
+}
+
+.sv-vision-scrub {
+  width: 100%;
+  margin-top: 12px;
+  accent-color: var(--sv-seam, var(--svd-seam));
+}
+
+/* ==========================================================================
+   3. Tier r1 Lock (P-C) & Static / Reduced Motion
+   ========================================================================== */
+html[data-sv-cf-tier="r1"] .sv-fsp-wave,
+html[data-sv-cf-tier="r1"] .sv-vision-skyline {
+  display: none !important;
+}
+
+html[data-sv-cf-tier="r1"] .sv-fsp-comet,
+html[data-sv-cf-tier="r1"] .sv-fsp-parcel {
+  transition: transform 180ms linear !important;
+  animation: none !important;
+}
+
+html[data-sv-cf-tier="static"] .sv-fsp-comet,
+html[data-sv-cf-tier="static"] .sv-fsp-parcel,
+html[data-sv-cf-tier="static"] .sv-fsp-door__leaf,
+html[data-sv-cf-tier="static"] .sv-vision-dialog,
+html[data-sv-motion="off"] .sv-fsp-comet,
+html[data-sv-motion="off"] .sv-fsp-parcel,
+html[data-sv-motion="off"] .sv-fsp-door__leaf,
+html[data-sv-motion="off"] .sv-vision-dialog {
+  transition: none !important;
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-fsp-comet,
+  .sv-fsp-parcel,
+  .sv-fsp-wave,
+  .sv-fsp-door__leaf,
+  .sv-vision-dialog,
+  .sv-vision-node-btn {
+    transition: none !important;
+    animation: none !important;
+  }
+}
