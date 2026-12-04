@@ -1,0 +1,357 @@
+[
+  {
+    "results": [
+      {
+        "collection_id": "12277113324490119017931170",
+        "handle": "breakfast-drinks",
+        "title": "Breakfast & Drinks",
+        "kind": "custom",
+        "role": "category",
+        "products_count": 18,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12277113334745025330551170",
+        "handle": "snacks-treats",
+        "title": "Snacks & Treats",
+        "kind": "custom",
+        "role": "category",
+        "products_count": 23,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12277113348768932413361170",
+        "handle": "home-essentials",
+        "title": "Home Essentials",
+        "kind": "custom",
+        "role": "category",
+        "products_count": 18,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12277344843025327134701170",
+        "handle": "home-care",
+        "title": "Home Care",
+        "kind": "custom",
+        "role": "",
+        "products_count": 1,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12277344863558626243031170",
+        "handle": "home-appliances",
+        "title": "Home Appliances ",
+        "kind": "custom",
+        "role": "",
+        "products_count": 2,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12277344868728189809311170",
+        "handle": "mto-coffee-drinks",
+        "title": "Coffee & Drinks",
+        "kind": "custom",
+        "role": "",
+        "products_count": 3,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12277344875380355991731170",
+        "handle": "kitchen-beverage",
+        "title": "Kitchen & Beverage",
+        "kind": "custom",
+        "role": "",
+        "products_count": 1,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12277345943233544915681170",
+        "handle": "sleep-wellness",
+        "title": "Sleep & Wellness",
+        "kind": "custom",
+        "role": "",
+        "products_count": 1,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12277636697302512464261170",
+        "handle": "scene-better-breakfast-moments",
+        "title": "Better Breakfast Moments",
+        "kind": "custom",
+        "role": "",
+        "products_count": 4,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12277636742892415899931170",
+        "handle": "scene-better-everyday-oils",
+        "title": "Better Everyday Oils",
+        "kind": "custom",
+        "role": "",
+        "products_count": 3,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12277636759469311961031170",
+        "handle": "scene-cocoa-moment",
+        "title": "Cocoa Moment",
+        "kind": "custom",
+        "role": "",
+        "products_count": 6,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12277697814247571530271170",
+        "handle": "bundle-coffee-breakfast-rituals",
+        "title": "Coffee & Breakfast Rituals",
+        "kind": "custom",
+        "role": "",
+        "products_count": 8,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12277697834037472175321170",
+        "handle": "bundle-crafted-treats-wholesome-snacks",
+        "title": "Crafted Treats & Wholesome Snacks",
+        "kind": "custom",
+        "role": "",
+        "products_count": 10,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12277879576535574838081170",
+        "handle": "bundle-everyday-essentials",
+        "title": "Everyday Essentials",
+        "kind": "custom",
+        "role": "",
+        "products_count": 11,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12277881375067222901121170",
+        "handle": "mto-shipping-category",
+        "title": "MTO Shipping Category",
+        "kind": "custom",
+        "role": "",
+        "products_count": 10,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12277881386275074283091170",
+        "handle": "air-freight-only-category",
+        "title": "Air Freight Only Category",
+        "kind": "custom",
+        "role": "",
+        "products_count": 6,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12277911364983893584651170",
+        "handle": "pick-cocoa",
+        "title": "Cocoa",
+        "kind": "custom",
+        "role": "pick",
+        "products_count": 6,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12277927523557837434791170",
+        "handle": "pick-crisps-crunch",
+        "title": "Crisps & Crunch",
+        "kind": "custom",
+        "role": "pick",
+        "products_count": 7,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12277971042973476467451170",
+        "handle": "season-christmas-collection-pool",
+        "title": "Christmas Collection Pool",
+        "kind": "custom",
+        "role": "",
+        "products_count": 5,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12277971144729808131241170",
+        "handle": "mto-air-flown-fresh",
+        "title": "Air-Flown Fresh",
+        "kind": "custom",
+        "role": "",
+        "products_count": 2,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12278004104336520016291170",
+        "handle": "mto-snacks-sweets",
+        "title": "Snacks & Sweets",
+        "kind": "custom",
+        "role": "",
+        "products_count": 2,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12278004119018093959561170",
+        "handle": "season-back-to-school",
+        "title": "Back to School",
+        "kind": "custom",
+        "role": "",
+        "products_count": 0,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12278004138170460433031170",
+        "handle": "season-australia-day",
+        "title": "Australia Day",
+        "kind": "custom",
+        "role": "",
+        "products_count": 0,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12278004150867121959951170",
+        "handle": "season-lunar-new-year",
+        "title": "Lunar New Year",
+        "kind": "custom",
+        "role": "",
+        "products_count": 0,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12278004157705179648401170",
+        "handle": "season-valentine's-day",
+        "title": "Valentine's Day",
+        "kind": "custom",
+        "role": "",
+        "products_count": 0,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12278004164847072729241170",
+        "handle": "season-mother's-day",
+        "title": "Mother's Day",
+        "kind": "custom",
+        "role": "",
+        "products_count": 0,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12278004620369290883621170",
+        "handle": "season-hari-raya-puasa",
+        "title": "Hari Raya Puasa",
+        "kind": "custom",
+        "role": "",
+        "products_count": 0,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12278004657099985416951170",
+        "handle": "season-easter",
+        "title": "Easter",
+        "kind": "custom",
+        "role": "",
+        "products_count": 0,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12278004675411477812521170",
+        "handle": "season-hari-raya-haji",
+        "title": "Hari Raya Haji",
+        "kind": "custom",
+        "role": "",
+        "products_count": 0,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12278004748129971758581170",
+        "handle": "season-father's-day",
+        "title": "Father's Day",
+        "kind": "custom",
+        "role": "",
+        "products_count": 0,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12278004772834086778841170",
+        "handle": "season-mid-autumn",
+        "title": "Mid-Autumn",
+        "kind": "custom",
+        "role": "",
+        "products_count": 0,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12278004785638961338551170",
+        "handle": "season-thanksgiving",
+        "title": "Thanksgiving",
+        "kind": "custom",
+        "role": "",
+        "products_count": 0,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12278004804297406570311170",
+        "handle": "season-deepavali",
+        "title": "Deepavali",
+        "kind": "custom",
+        "role": "",
+        "products_count": 0,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12278004836498588330241170",
+        "handle": "season-halloween",
+        "title": "Halloween",
+        "kind": "custom",
+        "role": "",
+        "products_count": 0,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12278004846955827065111170",
+        "handle": "season-bonfire-night",
+        "title": "Bonfire Night",
+        "kind": "custom",
+        "role": "",
+        "products_count": 0,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12278004854835246559731170",
+        "handle": "season-black-friday",
+        "title": "Black Friday",
+        "kind": "custom",
+        "role": "",
+        "products_count": 0,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      },
+      {
+        "collection_id": "12278004880319334347471170",
+        "handle": "season-boxing-day",
+        "title": "Boxing Day",
+        "kind": "custom",
+        "role": "",
+        "products_count": 0,
+        "synced_at": "2026-12-03T02:30:06.230Z"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "served_by": "v3-prod",
+      "served_by_region": "APAC",
+      "served_by_colo": "NRT",
+      "served_by_primary": true,
+      "timings": {
+        "sql_duration_ms": 0.4164
+      },
+      "duration": 0.4164,
+      "changes": 0,
+      "last_row_id": 0,
+      "changed_db": false,
+      "size_after": 1265664,
+      "rows_read": 37,
+      "rows_written": 0,
+      "total_attempts": 1
+    }
+  }
+]

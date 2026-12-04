@@ -1,0 +1,39 @@
+[
+  {
+    "results": [
+      {
+        "cycle_id": "01",
+        "min_units": 3,
+        "percent": 3
+      },
+      {
+        "cycle_id": "01",
+        "min_units": 4,
+        "percent": 5
+      },
+      {
+        "cycle_id": "01",
+        "min_units": 6,
+        "percent": 7
+      }
+    ],
+    "success": true,
+    "meta": {
+      "served_by": "v3-prod",
+      "served_by_region": "APAC",
+      "served_by_colo": "ICN",
+      "served_by_primary": true,
+      "timings": {
+        "sql_duration_ms": 0.1351
+      },
+      "duration": 0.1351,
+      "changes": 0,
+      "last_row_id": 0,
+      "changed_db": false,
+      "size_after": 696320,
+      "rows_read": 3,
+      "rows_written": 0,
+      "total_attempts": 1
+    }
+  }
+]

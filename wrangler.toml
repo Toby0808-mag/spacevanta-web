@@ -1,0 +1,16 @@
+name = "spacevanta-api"
+main = "workers/index.js"
+compatibility_date = "2026-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "spacevanta-db"
+database_id = "9fef45b8-c049-4a6d-9730-abc20fbe65c8"
+
+[[kv_namespaces]]
+binding = "CACHE"
+id = "34471bc2d284afdcea9e596a6bc6f929"
+
+[[r2_buckets]]
+binding = "ASSETS"
+bucket_name = "spacevanta-assets"
