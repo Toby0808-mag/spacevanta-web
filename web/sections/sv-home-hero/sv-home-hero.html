@@ -1,0 +1,165 @@
+{{#var sv_he_css = "sv-home/sv-home-editorial.css" | asset_url() /}}
+{{#stylesheet sv_he_css unique_key=sv_he_css preload=true rel="stylesheet" /}}
+{{#var sv_he_js = "sv-home/sv-home-editorial.js" | asset_url() /}}
+{{#var sv_hero_img = "sv-home/sv-home-hero.webp" | asset_url() /}}
+{{#if section.settings.hero_image}}
+  {{#set sv_hero_img = section.settings.hero_image | image_url() /}}
+{{/if}}
+
+<section
+  id="sv-home-hero-{{ section.id }}"
+  class="sv-he-band sv-he-band--hero"
+  data-sv-domain="home"
+  data-sv-blueprint="home-hero"
+  data-sv-depth="L1"
+  data-sv-l5="L5@v01"
+>
+  <div class="sv-container">
+    <div class="sv-grid-55-45">
+      <div>
+        <p class="sv-he-eyebrow">
+          {{ section.settings.eyebrow | default("LAB-VERIFIED CURATION · ONE DDP PARCEL") }}
+        </p>
+        <h1 class="sv-he-h1">
+          {{ section.settings.heading | default("Thoughtful daily rituals, packed in one box.") }}
+        </h1>
+        <p
+          class="sv-he-lead"
+          data-sv-uk-copy="Specialty coffee, clean-label breakfasts, and compact bar tools—hand-checked by our team, lab-verified for purity, and delivered VAT &amp; duties paid to your door."
+        >
+          {{ section.settings.subhead | default("Specialty coffee, clean-label breakfasts, and compact bar tools—hand-checked by our team, lab-verified for purity, and delivered duties-paid to your door.") }}
+        </p>
+
+        <div class="sv-he-cta-row">
+          <a
+            class="sv-he-btn-primary"
+            href="{{ section.settings.cta_primary_target | default("/pages/routines") }}"
+            data-sv-market-route="{{ section.settings.cta_primary_target | default("/pages/routines") }}"
+          >
+            {{ section.settings.cta_primary_label | default("Explore Ready-Made Routines") }}
+          </a>
+          <a
+            class="sv-he-btn-secondary"
+            href="{{ section.settings.cta_secondary_target | default("/pages/bundles") }}"
+            data-sv-market-route="{{ section.settings.cta_secondary_target | default("/pages/bundles") }}"
+          >
+            {{ section.settings.cta_secondary_label | default("Build Your Own Box (Save 5–10%)") }}
+          </a>
+        </div>
+
+        <div class="sv-he-live-ddp" data-sv-home-ddp-live hidden></div>
+
+        <div class="sv-he-ca-note" data-sv-home-ca-note hidden>
+          Canada Month-1 Focus: Compact Bar &amp; Tabletop Tools and Custom Studio (<span translate="no" class="notranslate">MTO</span>) are open now—duties &amp; GST included in one parcel.
+        </div>
+      </div>
+
+      <div class="sv-he-hero-stage">
+        <div class="sv-he-hero-media">
+          <img
+            src="{{ sv_hero_img }}"
+            alt="Compact walnut and travertine coffee bar counter with Space Vanta modular six-bay ritual box, ceramic tumbler, and pour-over tools in 4000K morning daylight"
+            width="1200"
+            height="896"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <div class="sv-he-hero-float" data-sv-depth="L2">
+          <div class="sv-he-hero-float__meta">
+            <span class="sv-he-hero-float__title">
+              <span translate="no" class="notranslate">Space Vanta</span> · 6-Piece Everyday <span translate="no" class="notranslate">Bundle</span>
+            </span>
+            <span class="sv-he-hero-float__sub">Batch-matched CNAS &amp; PONY reports · Single DDP parcel</span>
+          </div>
+          <span class="sv-he-verified-pill">Lab-Verified</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sv-he-trust-strip" aria-label="Space Vanta Verification Guarantees">
+      <div class="sv-he-trust-item">
+        <span class="sv-he-trust-item__num">01 · PURITY</span>
+        <h2 class="sv-he-trust-item__title">Lab-Verified Purity</h2>
+        <p class="sv-he-trust-item__desc">Public CNAS &amp; PONY pesticide, heavy-metal &amp; nutrition reports.</p>
+      </div>
+      <div class="sv-he-trust-item">
+        <span class="sv-he-trust-item__num">02 · TRANSPARENCY</span>
+        <h2 class="sv-he-trust-item__title">Duties &amp; Taxes Included</h2>
+        <p class="sv-he-trust-item__desc" data-sv-uk-copy="VAT &amp; duties paid before dispatch—the price you see is the final price at your door.">The price you see is the final price at your door.</p>
+      </div>
+      <div class="sv-he-trust-item">
+        <span class="sv-he-trust-item__num">03 · CONSOLIDATION</span>
+        <h2 class="sv-he-trust-item__title">One Parcel, Less Waiting</h2>
+        <p class="sv-he-trust-item__desc">Regular sets ship together with one tracking number.</p>
+      </div>
+      <div class="sv-he-trust-item">
+        <span class="sv-he-trust-item__num">04 · GUARANTEE</span>
+        <h2 class="sv-he-trust-item__title">Hassle-Free Guarantee</h2>
+        <p class="sv-he-trust-item__desc">Quality issue? We cover the cost without return headaches.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="{{ sv_he_js }}" defer></script>
+
+{{#schema}}
+{
+  "name": "SV Home Hero (POOL-05 L5@v01)",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "LAB-VERIFIED CURATION · ONE DDP PARCEL"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Hero Heading (Unique H1)",
+      "default": "Thoughtful daily rituals, packed in one box."
+    },
+    {
+      "type": "textarea",
+      "id": "subhead",
+      "label": "Hero Subhead",
+      "default": "Specialty coffee, clean-label breakfasts, and compact bar tools—hand-checked by our team, lab-verified for purity, and delivered duties-paid to your door."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "4000K Editorial Hero Image"
+    },
+    {
+      "type": "text",
+      "id": "cta_primary_label",
+      "label": "Primary CTA Label",
+      "default": "Explore Ready-Made Routines"
+    },
+    {
+      "type": "text",
+      "id": "cta_primary_target",
+      "label": "Primary CTA Target",
+      "default": "/pages/routines"
+    },
+    {
+      "type": "text",
+      "id": "cta_secondary_label",
+      "label": "Secondary CTA Label",
+      "default": "Build Your Own Box (Save 5–10%)"
+    },
+    {
+      "type": "text",
+      "id": "cta_secondary_target",
+      "label": "Secondary CTA Target",
+      "default": "/pages/bundles"
+    }
+  ],
+  "presets": [
+    {
+      "name": "SV Home Hero (POOL-05)"
+    }
+  ]
+}
+{{/schema}}

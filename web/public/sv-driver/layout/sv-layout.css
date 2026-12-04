@@ -1,0 +1,125 @@
+/* Space Vanta — SV-Layout v1.0 & PALETTE v1.3.0 Sole Global Layout Driver (POOL-00 L5@v01)
+ * Path: web/public/sv-driver/layout/sv-layout.css
+ * RULE: Zero bare hex values. All colors via var(--svd-*) / var(--sv-*).
+ * RULE: Scoped under .sv-shell / [data-sv-domain] to avoid polluting third-party apps; NEVER load on /checkout*.
+ */
+
+.sv-shell,
+[data-sv-domain] {
+  --sv-max-width: 1400px;
+  --sv-grid-gap: 24px;
+  --sv-pad-desktop: 32px;
+  --sv-pad-mobile: 16px;
+  --sv-radius-btn: 6px;
+  --sv-radius-card: 10px;
+  background-color: var(--svd-paper, var(--sv-paper));
+  color: var(--svd-ink, var(--sv-ink));
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+.sv-shell *,
+.sv-shell *::before,
+.sv-shell *::after,
+[data-sv-domain] *,
+[data-sv-domain] *::before,
+[data-sv-domain] *::after {
+  box-sizing: border-box;
+}
+
+/* Depth Layers (Anti-Flatness System: L0 / L0-gunmetal / L1 / L2) */
+[data-sv-depth="L0"] {
+  background-color: var(--svd-paper-subtle, var(--sv-paper-subtle));
+  color: var(--svd-ink, var(--sv-ink));
+}
+
+[data-sv-depth="L0-gunmetal"] {
+  background-color: var(--svd-gunmetal, var(--sv-gunmetal));
+  color: var(--svd-paper, var(--sv-paper));
+}
+
+[data-sv-depth="L1"] {
+  background-color: var(--svd-paper, var(--sv-paper));
+  color: var(--svd-ink, var(--sv-ink));
+}
+
+[data-sv-depth="L2"] {
+  background: var(--sv-fx-warm-sheen);
+  border: 1px solid var(--svd-border-warm, var(--sv-border-warm));
+  border-radius: var(--sv-radius-card);
+  color: var(--svd-ink, var(--sv-ink));
+}
+
+/* Core Asymmetric Blueprints */
+.sv-container {
+  width: 100%;
+  max-width: var(--sv-max-width, 1400px);
+  margin-inline: auto;
+  padding-inline: var(--sv-pad-desktop, 32px);
+}
+
+.sv-grid-55-45 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--sv-grid-gap, 24px);
+  align-items: center;
+}
+
+.sv-grid-65-35 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  gap: var(--sv-grid-gap, 24px);
+  align-items: start;
+}
+
+/* Accessible Standard Links (Approved POOL-00 Specificity Guard: Zero 4.28:1 Seam-Blue Small Text,
+   while preserving solid/ghost button-styled <a> contrast such as .sv-hcs-cta-solid & .sv-vf-btn--primary) */
+:where([data-sv-domain]) a {
+  color: var(--svd-ink, var(--sv-ink));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+:where([data-sv-depth="L0-gunmetal"]) a {
+  color: var(--svd-paper, var(--sv-paper));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Mobile 375px Guard (Zero Horizontal Overflow) */
+@media (max-width: 767px) {
+  .sv-container {
+    padding-inline: var(--sv-pad-mobile, 16px);
+  }
+  .sv-grid-55-45,
+  .sv-grid-65-35 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+/* Z1 Transaction Zone Hard Lock: Absolute Zero Animation */
+[data-sv-zone="Z1"],
+[data-sv-zone="Z1"] * {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Reduced Motion & Kill-Switch Global Fallback */
+[data-sv-motion="off"] [data-sv-domain] *,
+[data-sv-motion="off"] [data-sv-domain] *::before,
+[data-sv-motion="off"] [data-sv-domain] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-sv-domain] *,
+  [data-sv-domain] *::before,
+  [data-sv-domain] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

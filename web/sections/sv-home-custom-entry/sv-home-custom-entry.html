@@ -1,0 +1,79 @@
+<section
+  id="sv-home-custom-entry-{{ section.id }}"
+  class="sv-he-band"
+  data-sv-domain="home"
+  data-sv-blueprint="home-custom-entry"
+  data-sv-depth="L1"
+  data-sv-l5="L5@v01"
+>
+  <div class="sv-container">
+    <div class="sv-he-custom-grid">
+      <article class="sv-he-entry-card" data-sv-depth="L2">
+        <div>
+          <p class="sv-he-eyebrow">
+            CUSTOM STUDIO · <span translate="no" class="notranslate">MTO</span>
+          </p>
+          <h2 class="sv-he-h2">Made to Order, Two Clear Tracks.</h2>
+          <p class="sv-he-entry-card__desc">
+            7-Day Express Custom gifts (engraved tumblers, 48h roasted beans, custom-cut diatomite mats) or Bespoke Space furniture with zero payment before quote approval.
+          </p>
+        </div>
+        <div class="sv-he-cta-row">
+          <a
+            class="sv-he-btn-primary"
+            href="{{ section.settings.mto_route | default("/pages/mto") }}"
+            data-sv-market-route="{{ section.settings.mto_route | default("/pages/mto") }}"
+          >
+            Explore Custom Studio
+          </a>
+        </div>
+      </article>
+
+      <article class="sv-he-entry-card" data-sv-depth="L2">
+        <div>
+          <p class="sv-he-eyebrow">
+            <span translate="no" class="notranslate">PRIVILEGE</span> · ZERO SUBSCRIPTION
+          </p>
+          <h2 class="sv-he-h2">Try Something New in Every Box, On Us.</h2>
+          <p class="sv-he-entry-card__desc">
+            Every <span translate="no" class="notranslate">Bundle</span> order unlocks a complimentary $0 new-arrival tasting pack tucked right inside your parcel—zero extra shipping.
+          </p>
+        </div>
+        <div class="sv-he-cta-row">
+          <a
+            class="sv-he-btn-secondary"
+            href="{{ section.settings.privilege_route | default("/pages/privilege") }}"
+            data-sv-market-route="{{ section.settings.privilege_route | default("/pages/privilege") }}"
+          >
+            See <span translate="no" class="notranslate">Privilege</span> Perks
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+{{#schema}}
+{
+  "name": "SV Home Custom & Privilege Entry (POOL-05 L5@v01)",
+  "settings": [
+    {
+      "type": "text",
+      "id": "mto_route",
+      "label": "Custom Studio Route",
+      "default": "/pages/mto"
+    },
+    {
+      "type": "text",
+      "id": "privilege_route",
+      "label": "Privilege Route",
+      "default": "/pages/privilege"
+    }
+  ],
+  "presets": [
+    {
+      "name": "SV Home Custom & Privilege Entry (POOL-05)"
+    }
+  ]
+}
+{{/schema}}

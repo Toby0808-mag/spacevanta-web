@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "sv-bundle-atelier-desk": {
+      "type": "sv-bundle-atelier-desk",
+      "settings": {
+        "heading": "Build Your Everyday Box in Under Two Minutes.",
+        "subtitle": "Choose 3 to 6 lab-verified essentials from our curated collections. Save 5% on 3 pieces, 8% on 4–5 pieces, or 10% on a full 6-piece box—packed by our team in one duties-paid parcel.",
+        "routines_route": "/pages/routines",
+        "lab_route": "/pages/quality-lab-reports"
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    }
+  },
+  "order": [
+    "sv-bundle-atelier-desk"
+  ]
+}

@@ -1,0 +1,118 @@
+{{#var sv_br_img_1 = "sv-home/sv-home-bridge-pouches.webp" | asset_url() /}}
+{{#if section.settings.card_1_image}}{{#set sv_br_img_1 = section.settings.card_1_image | image_url() /}}{{/if}}
+{{#var sv_br_img_2 = "sv-home/sv-home-bridge-packing.webp" | asset_url() /}}
+{{#if section.settings.card_2_image}}{{#set sv_br_img_2 = section.settings.card_2_image | image_url() /}}{{/if}}
+{{#var sv_br_img_3 = "sv-home/sv-home-bridge-lab.webp" | asset_url() /}}
+{{#if section.settings.card_3_image}}{{#set sv_br_img_3 = section.settings.card_3_image | image_url() /}}{{/if}}
+
+<section
+  id="sv-home-bridge-{{ section.id }}"
+  class="sv-he-band"
+  data-sv-domain="home"
+  data-sv-blueprint="home-bridge"
+  data-sv-depth="L0"
+  data-sv-l5="L5@v01"
+>
+  <div class="sv-container">
+    <div class="sv-he-section-head">
+      <div>
+        <p class="sv-he-eyebrow">
+          {{ section.settings.eyebrow | default("TRUST BRIDGE · REAL PEOPLE, REAL VERIFICATION") }}
+        </p>
+        <h2 class="sv-he-h2">
+          {{ section.settings.heading | default("How Every Box Leaves Our Facility.") }}
+        </h2>
+      </div>
+      <a href="/pages/how-routines-work" data-sv-market-route="/pages/how-routines-work">
+        Read how our fulfillment works
+      </a>
+    </div>
+
+    <div class="sv-he-bridge-grid">
+      <article class="sv-he-bridge-card">
+        <div class="sv-he-bridge-card__img">
+          <img
+            src="{{ sv_br_img_1 }}"
+            alt="Unretouched 4000K studio photograph of kraft coffee pouches, oat sachets, glass syrup cruet, and steel spoon on warm oat linen"
+            width="880"
+            height="657"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="sv-he-bridge-card__body">
+          <h3 class="sv-he-h3">1. Real Photos, Zero Filters</h3>
+          <p class="sv-he-bridge-card__desc">
+            What you see is the exact source pouch and tabletop tool we pack—no stock mockups, no heavy color grading.
+          </p>
+        </div>
+      </article>
+
+      <article class="sv-he-bridge-card">
+        <div class="sv-he-bridge-card__img">
+          <img
+            src="{{ sv_br_img_2 }}"
+            alt="Dongguan fulfillment inspection bench with matte charcoal six-compartment box, kraft tape, and neatly aligned pouches under 4000K daylight"
+            width="880"
+            height="657"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="sv-he-bridge-card__body">
+          <h3 class="sv-he-h3">2. Packed &amp; Labeled by Our Own Team</h3>
+          <p class="sv-he-bridge-card__desc">
+            Every item is hand-checked and English-labeled in-house for US FDA / UK / CA compliance before sealing.
+          </p>
+        </div>
+      </article>
+
+      <article class="sv-he-bridge-card">
+        <div class="sv-he-bridge-card__img">
+          <img
+            src="{{ sv_br_img_3 }}"
+            alt="Warm ivory archival laboratory inspection sheets with sage quality seal beside glass vials of roasted coffee beans and oat grains"
+            width="880"
+            height="657"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="sv-he-bridge-card__body">
+          <h3 class="sv-he-h3">3. Public Lab Reports, Not Just Claims</h3>
+          <p class="sv-he-bridge-card__desc">
+            Open the actual batch-matched CNAS &amp; PONY test PDFs right on the product page before you add to box.
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+{{#schema}}
+{
+  "name": "SV Home Trust Bridge (POOL-05 L5@v01)",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "TRUST BRIDGE · REAL PEOPLE, REAL VERIFICATION"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "How Every Box Leaves Our Facility."
+    },
+    { "type": "image_picker", "id": "card_1_image", "label": "Card 1 Photo (Real Pouches)" },
+    { "type": "image_picker", "id": "card_2_image", "label": "Card 2 Photo (Packing Bench)" },
+    { "type": "image_picker", "id": "card_3_image", "label": "Card 3 Photo (Lab Archive)" }
+  ],
+  "presets": [
+    {
+      "name": "SV Home Trust Bridge (POOL-05)"
+    }
+  ]
+}
+{{/schema}}

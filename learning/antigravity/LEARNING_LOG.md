@@ -14,12 +14,15 @@ BASE|B005|sv-core|window.SpaceVanta：market/season/api/slots；失败静默回�
 
 ## 2. 施工前已读 REVIEWS（REVIEW|时间|分支|标签|看到的失败条数）
 <!-- REVIEWS -->
+REVIEW|2026-12-04 14:48|ag/pool00-05-06-layout|bundle-workbench,css-tokens,pool00,pool05,pool06,shopline-syntax|0
 <!-- /REVIEWS -->
 
 ## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
 <!-- TRIES -->
+TRY|T0001|2026-12-04 14:55|ag/pool00-05-06-layout|PASS|bundle-workbench,css-tokens,pool00,pool05,pool06|Land POOL-00 (PALETTE v1.3.0 + sv-layout.css + V-A Option A), POOL-05 (5-Band Editorial Homepage), and POOL-06 (65/35 Bundle Workbench) per L5@v01|Passed Desktop 1440x900 & Mobile 375x812 Playwright E2E + visual audit: metal ratio 9.69%, zero pure-white containers, zero forbidden ERP strings, INP 43-67ms, CA Month-1 gate locked, 3000ms 3D silent fallback, Z1 zero-animation & triple-click idempotency lock, mobile eyebrow block-flow fix & 4000K photo fallback fix|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）
 <!-- SUCCESS -->
+SUCC|T0001|2026-12-04 14:55|bundle-workbench,css-tokens,pool00,pool05,pool06|Ready for POOL-01 global header/footer/cart drawer and dedicated 4-scope SFX runtime + 5 fault-injection pass upon user approval
 <!-- /SUCCESS -->

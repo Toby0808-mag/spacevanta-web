@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "sv-mto-spine-studio": {
+      "type": "sv-mto-spine-studio",
+      "settings": {
+        "heading": "Custom Studio. Feasibility-Reviewed Within Verified Tolerances.",
+        "subtitle": "Submit a technical & customs feasibility inquiry at $0 charged today. Our Dongguan engineering team reviews every dimension and engraving spec within 72 hours.",
+        "mto_slot_1_sku": "",
+        "mto_slot_2_sku": "",
+        "mto_slot_3_sku": "",
+        "mto_slot_4_sku": "",
+        "bundles_route": "/pages/bundles",
+        "lab_route": "/pages/quality-lab-reports"
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    }
+  },
+  "order": [
+    "sv-mto-spine-studio"
+  ]
+}

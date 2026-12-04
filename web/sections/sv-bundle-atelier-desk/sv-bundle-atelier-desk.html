@@ -1,0 +1,109 @@
+{{#var sv_b6_css = "sv-bundle/sv-bundle-pool06.css" | asset_url() /}}
+{{#stylesheet sv_b6_css unique_key=sv_b6_css preload=true rel="stylesheet" /}}
+{{#var sv_b6_profile = "sv-driver/fx/model/profiles/bundle-tray-b.json" | asset_url() /}}
+{{#var sv_b6_fallback = "bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_01.webp" | asset_url() /}}
+{{#var sv_b6_photo_hero = "sv-home/sv-home-hero.webp" | asset_url() /}}
+{{#var sv_b6_photo_p1 = "sv-home/sv-home-fusion-coffee.webp" | asset_url() /}}
+{{#var sv_b6_photo_p2 = "sv-home/sv-home-fusion-morning.webp" | asset_url() /}}
+{{#var sv_b6_photo_p3 = "sv-home/sv-pool-clean-snacks.webp" | asset_url() /}}
+{{#var sv_b6_photo_p4 = "sv-home/sv-home-bridge-pouches.webp" | asset_url() /}}
+{{#var sv_b6_photo_p5 = "sv-home/sv-pool-custom-gifts.webp" | asset_url() /}}
+{{#var sv_unified_js = "sv-bundle/sv-bundle-unified-driver.bundle.js" | asset_url() /}}
+{{#var sv_b6_js = "sv-bundle/sv-bundle-pool06.js" | asset_url() /}}
+
+<section
+  id="sv-bundle-atelier-desk-{{ section.id }}"
+  class="sv-b6-page"
+  data-sv-domain="standalone"
+  data-sv-blueprint="page-bundle"
+  data-sv-l5="L5@v01"
+>
+  <header class="sv-b6-intro" data-sv-depth="L0">
+    <div class="sv-container">
+      <div class="sv-b6-intro__row">
+        <div>
+          <p class="sv-b6-eyebrow">
+            <span translate="no" class="notranslate">Space Vanta</span> · Everyday <span translate="no" class="notranslate">Bundle</span> · One DDP Parcel
+          </p>
+          <h1 class="sv-b6-h1">
+            {{ section.settings.heading | default("Build Your Everyday Box in Under Two Minutes.") }}
+          </h1>
+          <p class="sv-b6-sub">
+            {{ section.settings.subtitle | default("Choose 3 to 6 lab-verified essentials from our curated collections. Save 5% on 3 pieces, 8% on 4–5 pieces, or 10% on a full 6-piece box—packed by our team in one duties-paid parcel.") }}
+          </p>
+        </div>
+
+        <nav class="sv-b6-intro__links" aria-label="Bundle Workbench References">
+          <a href="{{ section.settings.routines_route | default("/pages/routines") }}">
+            Shop by Routine
+          </a>
+          <a href="{{ section.settings.lab_route | default("/pages/quality-lab-reports") }}">
+            Lab Reports &amp; Quality
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <div class="sv-b6-main">
+    <div class="sv-container">
+      <div
+        data-sv-bundle-pool06-host
+        data-asset-base="https://assets.spacevanta.com"
+        data-profile-url="{{ sv_b6_profile }}"
+        data-fallback-poster-url="{{ sv_b6_fallback }}"
+        data-lab-route="{{ section.settings.lab_route | default("/pages/quality-lab-reports") }}"
+        data-photo-hero="{{ sv_b6_photo_hero }}"
+        data-photo-pool1="{{ sv_b6_photo_p1 }}"
+        data-photo-pool2="{{ sv_b6_photo_p2 }}"
+        data-photo-pool3="{{ sv_b6_photo_p3 }}"
+        data-photo-pool4="{{ sv_b6_photo_p4 }}"
+        data-photo-pool5="{{ sv_b6_photo_p5 }}"
+      >
+        <noscript>
+          <p class="sv-b6-sub">Enable JavaScript to curate your 3–6 piece <span translate="no" class="notranslate">Bundle</span> box.</p>
+        </noscript>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="{{ sv_unified_js }}" defer></script>
+<script src="{{ sv_b6_js }}" defer></script>
+
+{{#schema}}
+{
+  "name": "SV Bundle Workbench (POOL-06 L5@v01)",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading (Unique H1)",
+      "default": "Build Your Everyday Box in Under Two Minutes."
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Choose 3 to 6 lab-verified essentials from our curated collections. Save 5% on 3 pieces, 8% on 4–5 pieces, or 10% on a full 6-piece box—packed by our team in one duties-paid parcel."
+    },
+    {
+      "type": "text",
+      "id": "routines_route",
+      "label": "Shop by Routine Route",
+      "default": "/pages/routines"
+    },
+    {
+      "type": "text",
+      "id": "lab_route",
+      "label": "Lab Reports Route",
+      "default": "/pages/quality-lab-reports"
+    }
+  ],
+  "presets": [
+    {
+      "name": "SV Bundle Workbench (POOL-06)"
+    }
+  ]
+}
+{{/schema}}
