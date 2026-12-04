@@ -1,0 +1,115 @@
+{
+  "version": "v4.2",
+  "updated": "2026-12-04",
+  "installed_by": "user (确认已装：Node.js, Git, Playwright, glTF-Transform, glTF-Validator, Wrangler, Blender, KTX-Software)",
+  "rule": "表外工具视为不可用；agent 不得自行安装任何工具；所有 CLI 调用须落在 allowed_prefixes 内，且不得命中 forbidden_patterns。",
+  "tools": {
+    "T01": {
+      "name": "Node.js / npm / Git / bash 闸门脚本",
+      "allowed_prefixes": [
+        "node ",
+        "npm run ",
+        "npm test",
+        "npm ci",
+        "npx --no-install ",
+        "git ",
+        "bash scripts/",
+        "python3 scripts/",
+        "python3 -m py_compile "
+      ],
+      "forbidden_patterns": [
+        "npm (install|i) (-g|--global)",
+        "brew install",
+        "curl [^|]*\\|\\s*(sh|bash)",
+        "git push --force",
+        "git push .*main"
+      ],
+      "run_by": "agent"
+    },
+    "T03": {
+      "name": "glTF-Transform CLI / glTF-Validator",
+      "allowed_prefixes": [
+        "gltf-transform inspect ",
+        "gltf-transform validate ",
+        "gltf-transform optimize ",
+        "gltf-transform meshopt ",
+        "gltf-transform dedup ",
+        "gltf-transform prune ",
+        "gltf-validator "
+      ],
+      "forbidden_patterns": [
+        "gltf-transform .*https?://",
+        "gltf-transform .*--(upload|remote)"
+      ],
+      "run_by": "agent"
+    },
+    "T04": {
+      "name": "Playwright（桌面 Chromium/WebKit，本地或预览地址）",
+      "allowed_prefixes": [
+        "npx playwright test",
+        "npx playwright screenshot --",
+        "npx playwright show-report"
+      ],
+      "forbidden_patterns": [
+        "npx playwright install",
+        "https?://(www\\.)?spacevanta\\.com",
+        "https?://[^ ]*shopline[^ ]*"
+      ],
+      "allowed_hosts": [
+        "localhost",
+        "127.0.0.1",
+        "*.preview.local"
+      ],
+      "run_by": "agent"
+    },
+    "T05": {
+      "name": "设备矩阵（真机仅由用户执行）",
+      "allowed_prefixes": [],
+      "forbidden_patterns": [],
+      "run_by": "user"
+    },
+    "T07": {
+      "name": "Wrangler（仅本地沙盒，不连生产）",
+      "allowed_prefixes": [
+        "wrangler --version",
+        "wrangler dev --local",
+        "wrangler d1 execute --local",
+        "wrangler d1 migrations apply --local",
+        "wrangler kv:key (get|put|list|delete) --local",
+        "wrangler kv:namespace list"
+      ],
+      "forbidden_patterns": [
+        "wrangler login",
+        "wrangler deploy",
+        "wrangler publish",
+        "wrangler secret ",
+        "--remote",
+        "--env[ =](production|prod)",
+        "wrangler r2 object (put|delete)",
+        "wrangler pages deploy",
+        "wrangler whoami",
+        "wrangler (d1 execute|d1 migrations apply|kv:key|kv:bulk)(?!.*--local)"
+      ],
+      "run_by": "agent（本地）；deploy / D1 / KV / secret 写生产：user"
+    },
+    "T08": {
+      "name": "Blender（无头）与 KTX-Software（toktx）",
+      "allowed_prefixes": [
+        "/Applications/Blender.app/Contents/MacOS/Blender -b ",
+        "blender -b ",
+        "toktx "
+      ],
+      "forbidden_patterns": [
+        "Blender .*--python-expr .*(urllib|requests|socket)",
+        "toktx .*https?://"
+      ],
+      "run_by": "agent"
+    }
+  },
+  "global_forbidden": [
+    "对生产 D1 / KV / R2 的写操作（14 §2、17 tool-3）",
+    "wrangler login / deploy / secret（用户执行，14 §1）",
+    "运行时外链 CDN（17 tool-3）",
+    "r2.dev 作为生产 URL（12 §3）"
+  ]
+}
