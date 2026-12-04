@@ -82,3 +82,5 @@ LINK|mto-A-scene01-corner|page|web/sections/sv-scene-routine/sv-scene-routine.ht
 LINK|hero-r3-tumbler-p1p2|model|https://assets.spacevanta.com/product/oil-paintings-coffee-tumbler/prod_scene_tumbler_v01.glb|LINKED|-|P1+P2 终态门面 r3 咖啡杯（P4-01，lod0/1/2 + SV_MPROTO_P4_01_lod2 三路 R2 同步，Draco+2K PBR，DeltaE=1.190，Khronos 0/0/0）
 LINK|hero-r3-choco-p1p2|model|https://assets.spacevanta.com/product/handmade-filled-choco/prod_scene_choco_v01.glb|LINKED|-|P1+P2 终态门面 r3 夹心巧克力礼盒（P5-02R，lod0/1/2 + 紧凑闭合 SV_MPROTO_P5_02R_lod2 4142 tris 三路 R2 同步，DeltaE=0.471，0% 蓝光）
 LINK|hero-r3-sfx3-p1p2|model|web/public/sv-driver/fx/model/profiles/prod-scene-tumbler-v01.json|LINKED|-|P1+P2 门面双模型 SFX-3 外置 Profile 与 REGISTRY.json（sv-fx-model.js v1.3.1，lift_off_tiandigai 41mm 净空 + 4100K 双入口补光）
+LINK|sv-fsp-seam|worker|shipping-intelligence|LINKED|-|Read-only market currency & free-shipping thresholds for SFX-2-FSP
+LINK|sv-comp-fx|page|web/public/sv-driver/fx/component/sv-comp-fx.js|LINKED|-|SFX-2 Global Component Driver (Parcel FSP + Origami Vision Space)

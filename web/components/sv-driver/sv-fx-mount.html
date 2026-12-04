@@ -7,6 +7,7 @@
 {{#var sv_fx_pdp_tier = settings.sv_fx_pdp_tier | default("off") /}}
 {{#var sv_fx_adapter_desktop = "sv-driver/fx/page/adapters/desktop-ambient.js" | asset_url() /}}
 {{#var sv_fx_adapter_mobile = "sv-driver/fx/page/adapters/mobile-recess.js" | asset_url() /}}
+{{#var sv_fx_vision_scene = "sv-driver/fx/component/vision-origami-scene.js" | asset_url() /}}
 {{#var sv_fx_registry_url = "sv-driver/fx/REGISTRY.json" | asset_url() /}}
 <div
   id="sv-fx-config"
@@ -20,6 +21,7 @@
   data-sv-page-type="{{ request.page_type | default("page") }}"
   data-sv-adapter-desktop="{{ sv_fx_adapter_desktop }}"
   data-sv-adapter-mobile="{{ sv_fx_adapter_mobile }}"
+  data-sv-vision-scene="{{ sv_fx_vision_scene }}"
   data-sv-fx-registry="{{ sv_fx_registry_url }}"
   hidden
 ></div>
@@ -27,5 +29,10 @@
 {{#var sv_fx_page_css = "sv-driver/fx/page/sv-seam-field.css" | asset_url() /}}
 {{#stylesheet sv_fx_page_css unique_key=sv_fx_page_css rel="stylesheet" /}}
 <script src="{{ "sv-driver/fx/page/sv-seam-field.js" | asset_url() }}" defer></script>
+{{/if}}
+{{#if sv_fx_enabled != false && sv_fx_component != false}}
+{{#var sv_fx_comp_css = "sv-driver/fx/component/sv-comp-fx.css" | asset_url() /}}
+{{#stylesheet sv_fx_comp_css unique_key=sv_fx_comp_css rel="stylesheet" /}}
+<script src="{{ "sv-driver/fx/component/sv-comp-fx.js" | asset_url() }}" defer></script>
 {{/if}}
 {{/if}}

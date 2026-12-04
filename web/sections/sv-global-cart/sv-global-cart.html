@@ -27,8 +27,8 @@
 
     <div class="sv-cart-main" data-sv-cart-main {{#if !(cart.item_count)}}hidden{{/if}}>
       <div>
-        <div class="sv-cart-progress" data-sv-progress-wrap="page" hidden>
-          <p class="sv-cart-progress__copy" data-sv-progress-copy="page"></p>
+        <div class="sv-fsp-host sv-cart-progress" data-sv-fx="fsp-seam" data-sv-zone="Z4" data-sv-progress-wrap="page" aria-live="polite" hidden>
+          <p class="sv-cart-progress__copy" data-sv-progress-copy="page" data-sv-numeric></p>
           <div class="sv-m02-track" aria-hidden="true">
             <span class="sv-m02-fill" data-sv-progress-fill="page"></span>
           </div>
@@ -46,7 +46,7 @@
         </details>
       </div>
 
-      <aside class="sv-cart-summary" aria-label="Order Summary">
+      <aside class="sv-cart-summary" aria-label="Order Summary" data-sv-zone="Z1">
         <div class="sv-cart-ts3" data-sv-ts3>
           <div class="sv-cart-ts3__line1" data-sv-ts3-line1 hidden>
             <span class="sv-cart-ts3__seg" data-sv-slot="duty" hidden></span>
@@ -60,7 +60,7 @@
 
         <div class="sv-cart-summary__row">
           <span>Subtotal</span>
-          <strong data-sv-cart-subtotal>{{#if cart.total_price}}{{ cart.total_price | money() }}{{#else /}}HK$0.00{{/if}}</strong>
+          <strong data-sv-cart-subtotal data-sv-numeric>{{#if cart.total_price}}{{ cart.total_price | money() }}{{#else /}}HK$0.00{{/if}}</strong>
         </div>
 
         <form action="/cart" method="post" novalidate>
