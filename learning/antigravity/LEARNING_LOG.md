@@ -14,10 +14,12 @@ BASE|B005|sv-core|window.SpaceVanta：market/season/api/slots；失败静默回�
 
 ## 2. 施工前已读 REVIEWS（REVIEW|时间|分支|标签|看到的失败条数）
 <!-- REVIEWS -->
+REVIEW|2026-12-04 23:52|ag/p2-trust-pool10-11|-|0
 <!-- /REVIEWS -->
 
 ## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
 <!-- TRIES -->
+TRY|T0001|2026-12-04 23:52|ag/p2-trust-pool10-11|PASS|lab-archive,no-variant,p2,policy-hub,pool10,pool11|Wave 2 P2 Trust & Compliance L5@v01|Landed POOL-10 Lab Archive + POOL-11 Interconnected SEO Policy Family (7 standalone templates sharing sv-policy-hub NO_VARIANT) with zero bare hex, zero HK$, verbatim Dongguan legal disclosure (USCC 91441900MAD1567G0A + BRN 71506605 Stripe-only), L-POL-01 3s abort silent hide, unified email & WhatsApp +86 13377730863, and Drive-synced POOL-10 V1 request; caught flex button inline brand spacing via screenshot audit.|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）

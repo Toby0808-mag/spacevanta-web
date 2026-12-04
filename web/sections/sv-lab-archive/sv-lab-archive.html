@@ -1,0 +1,188 @@
+{{#var sv_la_css = "sv-lab-archive/sv-lab-archive.css" | asset_url() /}}
+{{#stylesheet sv_la_css unique_key=sv_la_css preload=true rel="stylesheet" /}}
+{{#var sv_la_js = "sv-lab-archive/sv-lab-archive.js" | asset_url() /}}
+{{#var support_email = section.settings.support_email | default("customer_service_center@spacevanta.com") /}}
+{{#var support_wa = section.settings.support_whatsapp_url | default("https://wa.me/8613377730863") /}}
+
+<section
+  id="sv-lab-archive-{{ section.id }}"
+  class="sv-la sv-shell"
+  data-sv-domain="standalone"
+  data-sv-blueprint="page-lab"
+  data-sv-l5="L5@v01"
+  data-sv-season-allow="{{ section.settings.allow_season_override | default(true) }}"
+>
+  <!-- Top L0 Dongguan QC & English Over-Labeling Verification Band -->
+  <header class="sv-la-hero" data-sv-depth="L0">
+    <div class="sv-container sv-la-hero__inner">
+      <nav class="sv-la-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Lab Reports &amp; Quality</span>
+      </nav>
+
+      <div class="sv-la-hero__split">
+        <div>
+          <p class="sv-la-sage-badge">
+            <span class="sv-la-sage-dot" aria-hidden="true"></span>
+            <span>CNAS · ISO 17025 · PONY PUBLIC ARCHIVE</span>
+          </p>
+          <h1 class="sv-la-hero__title">Verified Batch Documentation &amp; Compliance Archive.</h1>
+          <p class="sv-la-hero__sub">
+            Before every box leaves our Dongguan facility (<span translate="no" class="notranslate">Space Vanta</span> — Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd.), supplier third-party lab reports are matched to current inventory and English/EN-FR compliance over-labels are applied in-house.
+          </p>
+        </div>
+
+        <aside class="sv-la-qc-card" data-sv-depth="L2" aria-label="Request Original Chinese Lab Reports">
+          <p class="sv-la-qc-card__eyebrow">DIRECT HUB QC SUPPORT</p>
+          <p class="sv-la-qc-card__copy">
+            Need an unredacted Chinese original PDF certificate or destination FDA/UK allergen sheet? Message our Dongguan team (Mon–Sat, replies within 12 hours).
+          </p>
+          <div class="sv-la-qc-card__actions">
+            <a class="sv-la-btn sv-la-btn--primary" href="mailto:{{ support_email }}?subject=Lab%20Report%20PDF%20Request">Email QC Team</a>
+            <a
+              class="sv-la-btn sv-la-btn--secondary"
+              href="{{ support_wa }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="WhatsApp +86 13377730863"
+            >WhatsApp +86 13377730863</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <div class="sv-container sv-la-main">
+    <!-- 4 Category Tabs + Real-time Keyword Search (INP <= 200ms) + Reserved Lookup Slot -->
+    <div class="sv-la-controls" data-sv-vp-slot="lab-batch-lookup">
+      <div class="sv-la-tabs" role="tablist" aria-label="Lab archive categories">
+        <button type="button" class="sv-la-tab" role="tab" data-sv-la-cat="all" aria-selected="true">All Records</button>
+        <button type="button" class="sv-la-tab" role="tab" data-sv-la-cat="coffee-tea" aria-selected="false">Coffee &amp; Tea</button>
+        <button type="button" class="sv-la-tab" role="tab" data-sv-la-cat="breakfast-snacks" aria-selected="false">Breakfast &amp; Snacks</button>
+        <button type="button" class="sv-la-tab" role="tab" data-sv-la-cat="hardware-mto" aria-selected="false">Bar, Tabletop &amp; <span translate="no" class="notranslate">MTO</span></button>
+      </div>
+
+      <div class="sv-la-search-row">
+        <label class="sv-la-sr-only" for="sv-la-search-{{ section.id }}">Search by report ID, SKU, lab standard, or product</label>
+        <input
+          id="sv-la-search-{{ section.id }}"
+          type="search"
+          class="sv-la-search"
+          placeholder="Search SKU (P1-01, P2-04, P5-05), CNAS, ISO 17025, or ingredient..."
+          autocomplete="off"
+          data-sv-la-search
+        />
+        <span class="sv-la-count" data-sv-la-count aria-live="polite">6 verified reports</span>
+      </div>
+    </div>
+
+    <!-- 3-Col Desktop / 1-Col Mobile Archive Grid -->
+    <div class="sv-la-grid" data-sv-la-grid data-sv-vp-slot="lab-cert-preview"></div>
+
+    <div class="sv-la-empty" data-sv-la-empty hidden>
+      <p class="sv-la-empty__title">No matching lab records found.</p>
+      <p class="sv-la-empty__sub">Clear your search query or switch archive categories above.</p>
+      <button type="button" class="sv-la-btn sv-la-btn--secondary" data-sv-la-reset>Reset Search &amp; Category</button>
+    </div>
+
+    <!-- Reverse Funnel Conversion Band -->
+    <section class="sv-la-funnel" data-sv-depth="L2" aria-labelledby="sv-la-funnel-heading">
+      <div>
+        <p class="sv-la-qc-card__eyebrow">VERIFIED INGREDIENTS IN PRACTICE</p>
+        <h2 id="sv-la-funnel-heading" class="sv-la-funnel__title">Shop Lab-Verified Goods Across Bundles &amp; Single Pieces</h2>
+        <p class="sv-la-funnel__sub">
+          Pair verified pantry staples into a 3–6 piece <span translate="no" class="notranslate">Bundle</span> box or inspect <span translate="no" class="notranslate">Space Vanta</span> DDP duties &amp; entity disclosure.
+        </p>
+      </div>
+      <div class="sv-la-funnel__actions">
+        <a class="sv-la-btn sv-la-btn--primary" href="/pages/bundles"><span>Build Your Box (<span translate="no" class="notranslate">Bundle</span>)</span></a>
+        <a class="sv-la-btn sv-la-btn--secondary" href="/collections/all">Browse Single Pieces</a>
+        <a class="sv-la-btn sv-la-btn--secondary" href="/pages/contact">Contact Dongguan QC</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- Accessible In-Page PDF Summary Drawer -->
+  <div
+    id="sv-la-drawer-{{ section.id }}"
+    class="sv-la-drawer-backdrop"
+    data-sv-la-drawer
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="sv-la-drawer-title"
+    hidden
+  >
+    <div class="sv-la-drawer">
+      <div class="sv-la-drawer__head">
+        <h2 id="sv-la-drawer-title" class="sv-la-drawer__title" data-sv-la-d-title>Batch Inspection Summary</h2>
+        <button type="button" class="sv-la-drawer__close" data-sv-la-d-close aria-label="Close report summary drawer">&times;</button>
+      </div>
+      <div class="sv-la-drawer__body">
+        <p class="sv-la-sage-badge">
+          <span class="sv-la-sage-dot" aria-hidden="true"></span>
+          <span data-sv-la-d-cert>CNAS / PONY PASS</span>
+        </p>
+        <dl class="sv-la-dl">
+          <div class="sv-la-dl__row"><dt>SKU Reference</dt><dd data-sv-la-d-sku></dd></div>
+          <div class="sv-la-dl__row"><dt>Accredited Lab</dt><dd data-sv-la-d-lab></dd></div>
+          <div class="sv-la-dl__row"><dt>Inspection Scope</dt><dd data-sv-la-d-scope></dd></div>
+          <div class="sv-la-dl__row"><dt>Labeling Standard</dt><dd data-sv-la-d-label></dd></div>
+        </dl>
+        <p class="sv-la-drawer__findings" data-sv-la-d-findings></p>
+        <div class="sv-la-drawer__actions">
+          <a class="sv-la-btn sv-la-btn--primary" data-sv-la-d-pdf href="mailto:{{ support_email }}?subject=Lab%20PDF%20Copy" target="_blank" rel="noopener noreferrer">Download / Request Official PDF</a>
+          <a class="sv-la-btn sv-la-btn--secondary" href="/pages/bundles"><span>Add Tested Pool to&nbsp;<span translate="no" class="notranslate">Bundle</span></span></a>
+          <a class="sv-la-btn sv-la-btn--secondary" href="/collections/all">Shop Single Pieces</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://spacevanta.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Lab Reports & Quality", "item": "https://spacevanta.com/pages/quality-lab-reports" }
+  ]
+}
+</script>
+
+<script src="{{ sv_la_js }}" defer></script>
+
+{{#schema}}
+{
+  "name": "Space Vanta Lab Reports Archive (POOL-10 L5@v01)",
+  "tag": "div",
+  "class": "sv-lab-archive-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "allow_season_override",
+      "label": "Allow Seasonal E2 Seam Accent",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "support_email",
+      "label": "Official Support Email",
+      "default": "customer_service_center@spacevanta.com"
+    },
+    {
+      "type": "url",
+      "id": "support_whatsapp_url",
+      "label": "Official WhatsApp URL",
+      "default": "https://wa.me/8613377730863"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Space Vanta Lab Reports Archive",
+      "category": "Trust & Compliance"
+    }
+  ]
+}
+{{/schema}}
