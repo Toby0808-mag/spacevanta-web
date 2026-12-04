@@ -1,8 +1,0 @@
-{{#component "stylesheet" src="./breadcrumb.css" | asset_url() /}}
-
-<nav aria-label="{{ `general.breadcrumb.label` | t() }}">
-  <a class="breadcrumb {{props.class}}" href="{{props.href | default("javascript:;")}}">
-    {{#component "icons/arrow" class="breadcrumb__icon" /}}
-    <span class="breadcrumb__title body1">{{props.title}}</span>
-  </a>
-</nav>
