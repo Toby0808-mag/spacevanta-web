@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "sv-global-footer": {
+      "type": "sv-global-footer",
+      "settings": {
+        "allow_season_override": true,
+        "support_email": "support@spacevanta.com",
+        "support_whatsapp_url": "https://wa.me/"
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    }
+  },
+  "order": [
+    "sv-global-footer"
+  ]
+}

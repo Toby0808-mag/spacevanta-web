@@ -14,10 +14,12 @@ BASE|B005|sv-core|window.SpaceVanta：market/season/api/slots；失败静默回�
 
 ## 2. 施工前已读 REVIEWS（REVIEW|时间|分支|标签|看到的失败条数）
 <!-- REVIEWS -->
+REVIEW|2026-12-04 22:54|ag/pool01-global-shell|-|0
 <!-- /REVIEWS -->
 
 ## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
 <!-- TRIES -->
+TRY|T0001|2026-12-04 22:51|ag/pool01-global-shell|PASS|cart-drawer,compliance,footer,header,pool01,trilocale|POOL-01 Global Shell L5@v01|Delivered Header, Footer, and Cart Drawer per L5@v01 with zero bare hex, zero HK$/Sold-by/Mechanism leaks, verbatim Dongguan legal disclosure, persistent 375px DDP bar, L-SHELL-01/02/03 3s abort silent degradation, and V1 E1 mobile footer polish; caught & fixed state-init order bug in sv-cart.js and mobile payment badge wrap via live Playwright visual inspection.|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）

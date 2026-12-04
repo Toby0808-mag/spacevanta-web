@@ -1,0 +1,9 @@
+GENERATED_BY: antigravity
+UPLOADED_BY: antigravity
+DELIVERY_SCOPE: POOL-01 Global Shell (Global Header + Global Footer + Global Cart Drawer · L5@v01)
+L5_SOURCES:
+- sv-theme/global-header-footer/A/X/L5@v01
+EXTERNAL_REVIEW_STATUS: PENDING_NON_BLOCKING
+BRANCH: ag/pool01-global-shell
+THEME_PACKAGE: DEFERRED_UNTIL_ALL_TEMPLATES_COMPLETE
+TIMESTAMP: 2026-12-04T22:51:00Z

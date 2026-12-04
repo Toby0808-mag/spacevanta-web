@@ -1,0 +1,132 @@
+{{#var sv_cart_drawer_css = "sv-cart/sv-cart.css" | asset_url() /}}
+{{#stylesheet sv_cart_drawer_css unique_key=sv_cart_drawer_css preload=true rel="stylesheet" /}}
+{{#var sv_cart_drawer_js = "sv-cart/sv-cart.js" | asset_url() /}}
+
+<div
+  id="sv-cart-drawer"
+  class="sv-cd-backdrop sv-shell"
+  data-sv-cart-drawer
+  data-sv-domain="global-shell"
+  data-sv-blueprint="global-cart-drawer"
+  data-sv-l5="L5@v01"
+  data-sv-overlay-kind="ov-1b"
+  data-sv-delta="0"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="sv-cd-title"
+  hidden
+>
+  <div class="sv-cd-panel" data-sv-cart-panel>
+    <div class="sv-cd-head">
+      <h2 id="sv-cd-title" class="sv-cd-title">
+        Your Everyday Box (<span data-sv-cart-count data-sv-numeric>0</span>)
+      </h2>
+      <button
+        type="button"
+        class="sv-cd-close"
+        data-portal-close
+        aria-label="Close shopping cart drawer"
+      >&times;</button>
+    </div>
+
+    <!-- SFX-2-FSP Bright-Seam Progress Bar (L-SHELL-01 shipping-intelligence; hidden silently on timeout/empty) -->
+    <div
+      class="sv-cd-fsp sv-fsp-host"
+      data-sv-fx="fsp-seam"
+      data-sv-zone="Z4"
+      data-sv-progress-wrap="drawer"
+      aria-live="polite"
+      hidden
+    >
+      <p class="sv-cd-fsp__copy" data-sv-progress-copy="drawer" data-sv-numeric></p>
+      <div class="sv-cd-fsp__track sv-fsp-track" data-sv-fsp-track aria-hidden="true">
+        <span class="sv-cd-fsp__fill sv-fsp-track__fill" data-sv-progress-fill="drawer"></span>
+      </div>
+    </div>
+
+    <div class="sv-cd-body">
+      <p class="sv-cd-tax-hint" data-sv-cart-tax-hint>
+        Priced &amp; billed in USD · Duties &amp; taxes included at checkout.
+      </p>
+
+      <!-- Z1 Line Items: Absolute Zero Animation -->
+      <div class="sv-cd-items" data-sv-drawer-items data-sv-zone="Z1"></div>
+
+      <div class="sv-cd-empty" data-sv-drawer-empty hidden>
+        <p class="sv-cd-empty__title">Your box is currently empty.</p>
+        <p class="sv-cd-empty__sub">
+          Start with a ready-made <span translate="no" class="notranslate">Scene</span>, build a 3–6 piece <span translate="no" class="notranslate">Bundle</span>, or browse everyday pantry goods.
+        </p>
+        <a class="sv-cd-empty__cta" href="/collections/all" data-sv-route-key="route.collection_all">
+          Browse Everyday Goods
+        </a>
+      </div>
+
+      <!-- Fixed Slot 1: $0 Privilege Bonus Tasting Slot (L-SHELL-03 promotion Worker; hidden silently on timeout/ineligible/CA) -->
+      <div class="sv-cd-perk" data-sv-privilege-slot hidden>
+        <label class="sv-cd-perk__label">
+          <input type="checkbox" class="sv-cd-checkbox" data-sv-privilege-toggle />
+          <span class="sv-cd-perk__text">
+            <strong translate="no" class="notranslate">Privilege</strong>
+            <strong>Bonus Tasting Slot ($0):</strong>
+            <span data-sv-privilege-copy>Add 1 complimentary New-Arrival Tasting Pack inside your box (zero extra shipping).</span>
+          </span>
+        </label>
+      </div>
+
+      <!-- Fixed Slot 2: US-Only Air Co-Pay Option (Hidden outside US; never fabricates fees/ETAs) -->
+      <div class="sv-cd-option" data-sv-air-copay-slot hidden>
+        <label class="sv-cd-option__label">
+          <input type="checkbox" class="sv-cd-checkbox" data-sv-air-copay-toggle />
+          <span class="sv-cd-option__text">
+            <strong>Air Co-Pay Upgrade (US Only)</strong>
+            <span class="sv-cd-option__sub" data-sv-air-copay-meta>
+              Switch from standard DDP Sea shipping to faster Air dispatch.
+            </span>
+          </span>
+        </label>
+      </div>
+
+      <!-- Fixed Slot 3: Ship Together Default Consolidation Lock -->
+      <div class="sv-cd-option" data-sv-consolidation-slot hidden>
+        <label class="sv-cd-option__label">
+          <input type="checkbox" class="sv-cd-checkbox" data-sv-consolidation-toggle checked />
+          <span class="sv-cd-option__text">
+            <strong>Ship Together (Recommended)</strong>
+            <span class="sv-cd-option__sub">
+              Consolidate your items in one duties-paid parcel with one tracking number.
+            </span>
+          </span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Z1 Transaction Footer: Absolute Zero Animation · LOCK-Z0 Native Checkout untouched -->
+    <div class="sv-cd-foot" data-sv-drawer-foot data-sv-zone="Z1" hidden>
+      <div class="sv-cd-subtotal">
+        <span>Estimated Total (Duties Included)</span>
+        <strong data-sv-drawer-subtotal data-sv-numeric>$0.00</strong>
+      </div>
+
+      <form action="/cart" method="post" novalidate>
+        <button
+          type="submit"
+          name="checkout"
+          class="sv-cd-checkout-btn"
+          data-sv-zone="Z1"
+          data-sv-checkout-trigger="drawer"
+        >Proceed to Native Checkout</button>
+      </form>
+
+      <p class="sv-cd-foot-note">
+        Refund-First Guarantee on verified quality or transit damage. Operated by Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd.
+      </p>
+
+      <a class="sv-cd-full-link" href="/cart" data-sv-route-key="route.cart">
+        Open Full Cart
+      </a>
+    </div>
+  </div>
+</div>
+
+<script src="{{ sv_cart_drawer_js }}" defer></script>

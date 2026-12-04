@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "global-header": {
+      "type": "global-header",
+      "settings": {
+        "sticky_enabled": true,
+        "ddp_bar_enabled": true,
+        "season_allow_override": true,
+        "support_anchor": "#real-people"
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    }
+  },
+  "order": [
+    "global-header"
+  ]
+}
