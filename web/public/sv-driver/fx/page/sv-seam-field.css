@@ -1,0 +1,327 @@
+/* SpaceVanta SFX-4 Global Page Driver — sv-seam-field (A / VA-03 · L5@v01)
+ * Pure PALETTE v1.2.1 / DNA tokens (zero bare hex values; metalRampGuard silver 82%-100% next to specular).
+ * Compositor-only transform/opacity/mask; CLS = 0; Checkout physically excluded; Z1 strictly I0.
+ */
+
+:root {
+  /* Anti-stiff physical spring & damping motion curves (pre-aligned with P2 spec) */
+  --svd-ease-nimble: cubic-bezier(0.22, 1.03, 0.36, 1);
+  --svd-ease-glide: cubic-bezier(0.26, 0.72, 0.24, 1);
+  --svd-ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --sv-sf-peak: 1;
+  --sv-sf-scroll-ratio: 0;
+  --sv-sf-caustic-phase: 0;
+  --sv-sf-recess-x: 0px;
+  --sv-sf-recess-y: 0px;
+}
+
+/* Profile 4-Tier Weight Tokens (alpha / beta / gamma / delta) */
+html[data-sv-sf-profile="home_scene_season"] { --sv-sf-peak: 1; }
+html[data-sv-sf-profile="bundle_mto"]        { --sv-sf-peak: 0.85; }
+html[data-sv-sf-profile="pdp_collection"]    { --sv-sf-peak: 0.45; }
+html[data-sv-sf-profile="cart_checkout"]     { --sv-sf-peak: 0; }
+
+html[data-sv-sf-adapter="mobile"][data-sv-sf-profile="home_scene_season"] { --sv-sf-peak: 0.70; }
+html[data-sv-sf-adapter="mobile"][data-sv-sf-profile="bundle_mto"]        { --sv-sf-peak: 0.60; }
+html[data-sv-sf-adapter="mobile"][data-sv-sf-profile="pdp_collection"]    { --sv-sf-peak: 0.32; }
+html[data-sv-sf-adapter="mobile"][data-sv-sf-profile="cart_checkout"]     { --sv-sf-peak: 0; }
+
+/* ---- Z1 Conversion Zone Absolute I0 & Rule 2-d Zero-Animation Numbers ---- */
+[data-sv-zone="z1"],
+[data-sv-zone="Z1"] {
+  isolation: isolate;
+}
+
+[data-sv-zone="z1"] [data-sv-seam]::before,
+[data-sv-zone="z1"] [data-sv-seam]::after,
+[data-sv-zone="Z1"] [data-sv-seam]::before,
+[data-sv-zone="Z1"] [data-sv-seam]::after {
+  display: none !important;
+  opacity: 0 !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+[data-sv-zone="z1"] *,
+[data-sv-zone="Z1"] *,
+[data-sv-numeric],
+[data-sv-price],
+[data-sv-qty],
+[data-sv-cart-count],
+[data-sv-drawer-subtotal] {
+  transition-property: none !important;
+  transition-duration: 0s !important;
+  animation: none !important;
+}
+
+/* ---- Top 1px Passive Scroll Calibration Ruler ---- */
+.sv-sf-top-ruler {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  pointer-events: none;
+  z-index: 60;
+  background: var(--sv-line, var(--svd-line));
+  opacity: 0;
+  transition: opacity var(--svd-dur, 220ms) var(--svd-ease-settle);
+}
+
+html[data-sv-sf-active="true"]:not([data-sv-sf-profile="cart_checkout"]) .sv-sf-top-ruler {
+  opacity: calc(0.75 * var(--sv-sf-peak));
+}
+
+.sv-sf-top-ruler__fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--sv-sf-scroll-ratio, 0));
+  background: linear-gradient(
+    90deg,
+    var(--sv-seam-aura, var(--svd-seam-aura)) 0%,
+    var(--sv-seam, var(--svd-seam)) 82%,
+    var(--sv-seam, var(--svd-seam)) 100%
+  );
+  will-change: transform;
+}
+
+/* ---- Structural Seam Host Base (CLS = 0, pseudo-elements only) ---- */
+[data-sv-seam] {
+  position: relative;
+  --sv-seam-x: 50%;
+  --sv-seam-energy: 0;
+  --sv-seam-bevel: 0;
+  --sv-seam-detent: 0;
+  --sv-seam-in: 1;
+}
+
+/* Top structural 1px seam line + asymmetric comet envelope (18% sharp head / 82% feathered aura tail) */
+[data-sv-seam]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  pointer-events: none;
+  z-index: 2;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--sv-seam-in, 1));
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--sv-seam-aura, var(--svd-seam-aura)) calc(var(--sv-seam-x) - 18%),
+    var(--sv-seam, var(--svd-seam)) calc(var(--sv-seam-x) - 3%),
+    var(--sv-seam, var(--svd-seam)) calc(var(--sv-seam-x) + 1%),
+    transparent calc(var(--sv-seam-x) + 8%),
+    transparent 100%
+  );
+  opacity: calc(var(--sv-seam-energy, 0) * var(--sv-sf-peak));
+  transition:
+    transform var(--svd-dur, 220ms) var(--svd-ease-glide),
+    opacity var(--svd-dur, 220ms) var(--svd-ease-settle);
+}
+
+/* 160px metallic dwell bevel window (metalRampGuard: silver strictly 82%-100% next to specular; gunmetal seam backed by seam-aura) */
+[data-sv-seam]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: clamp(0px, calc(var(--sv-seam-x) - 80px), calc(100% - 160px));
+  width: min(160px, 100%);
+  height: 2px;
+  pointer-events: none;
+  z-index: 3;
+  opacity: calc(var(--sv-seam-bevel, 0) * var(--sv-sf-peak));
+  background: linear-gradient(
+    90deg,
+    var(--sv-gunmetal, var(--svd-gunmetal)) 0%,
+    var(--sv-slate, var(--svd-slate)) 42%,
+    var(--sv-steel, var(--svd-steel)) 68%,
+    var(--sv-pewter, var(--svd-pewter)) 82%,
+    var(--sv-silver, var(--svd-silver)) 92%,
+    var(--sv-specular, var(--svd-specular)) 100%
+  );
+  box-shadow: 0 1px 0 0 var(--sv-seam-aura, var(--svd-seam-aura));
+  transform: scaleX(calc(0.65 + 0.35 * var(--sv-seam-bevel, 0)));
+  transition:
+    opacity 260ms var(--svd-ease-settle),
+    transform 260ms var(--svd-ease-nimble);
+}
+
+/* Seam-In single viewport entrance draw */
+[data-sv-seam][data-sv-seam-entered="false"]::before {
+  transform: scaleX(0);
+  opacity: 0;
+}
+
+/* Optical scroll reading-band micro-detent (~260ms) */
+[data-sv-seam][data-sv-seam-detent="true"]::before {
+  opacity: calc(min(1, var(--sv-seam-energy, 0) + 0.55) * var(--sv-sf-peak));
+  transition: opacity 260ms var(--svd-ease-settle);
+}
+
+/* ---- Z2 PDP Value Zone: Default I0, Weak I1 only when sv_fx_pdp_tier="weak" ---- */
+html[data-sv-pdp-tier="off"] [data-sv-zone="z2"] [data-sv-seam]::before,
+html[data-sv-pdp-tier="off"] [data-sv-zone="z2"] [data-sv-seam]::after,
+html[data-sv-pdp-tier="off"] [data-sv-zone="Z2"] [data-sv-seam]::before,
+html[data-sv-pdp-tier="off"] [data-sv-zone="Z2"] [data-sv-seam]::after {
+  opacity: 0 !important;
+  transform: none !important;
+}
+
+html[data-sv-pdp-tier="weak"] [data-sv-zone="z2"] [data-sv-seam]:hover,
+html[data-sv-pdp-tier="weak"] [data-sv-zone="Z2"] [data-sv-seam]:hover {
+  transform: translateY(-2px) scale(1.01);
+  transition: transform 180ms var(--svd-ease-settle);
+}
+
+/* ---- Z3 Bounded Ambient Light Layer (Desktop r3 P-A only; <=40% stage, <=20% viewport) ---- */
+.sv-sf-z3-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+  border-radius: inherit;
+}
+
+.sv-sf-z3-light__band {
+  position: absolute;
+  top: 0;
+  left: 12%;
+  width: 38%;
+  height: 100%;
+  max-height: 20vh;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  background: linear-gradient(
+    112deg,
+    transparent 0%,
+    var(--sv-seam-aura, var(--svd-seam-aura)) 42%,
+    var(--sv-specular, var(--svd-specular)) 68%,
+    transparent 100%
+  );
+  mix-blend-mode: normal;
+  will-change: transform, opacity;
+  transition: opacity 320ms var(--svd-ease-settle);
+}
+
+html[data-sv-sf-tier="r3"][data-sv-sf-adapter="desktop"] .sv-sf-z3-light__band {
+  opacity: calc(0.22 * var(--sv-sf-peak));
+}
+
+/* ---- Mobile Z3 Pocket Diorama Recess (-Z inward 3-layer depth: 0px / -8px / -16px; 0 horizontal overflow) ---- */
+[data-sv-recess-host] {
+  position: relative;
+  overflow-x: clip;
+  perspective: 720px;
+  transform-style: flat;
+}
+
+.sv-sf-recess-frame {
+  position: relative;
+  background: var(--sv-paper, var(--svd-paper));
+  transform: translate3d(0, 0, 0);
+  overflow: hidden;
+}
+
+.sv-sf-recess-tray {
+  position: relative;
+  background: var(--sv-paper-subtle, var(--svd-paper-2));
+  border: 1px solid var(--sv-line, var(--svd-line));
+  transform: translate3d(calc(var(--sv-sf-recess-x, 0px) * 0.5), calc(var(--sv-sf-recess-y, 0px) * 0.5), 0);
+  transition: transform 180ms var(--svd-ease-settle);
+  will-change: transform;
+}
+
+.sv-sf-recess-groove {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  pointer-events: none;
+  background: linear-gradient(
+    45deg,
+    var(--sv-gunmetal, var(--svd-gunmetal)) 0%,
+    var(--sv-slate, var(--svd-slate)) 55%,
+    var(--sv-pewter, var(--svd-pewter)) 82%,
+    var(--sv-silver, var(--svd-silver)) 92%,
+    var(--sv-specular, var(--svd-specular)) 100%
+  );
+  box-shadow: inset 0 1px 0 0 var(--sv-seam-aura, var(--svd-seam-aura));
+  transform: translate3d(var(--sv-sf-recess-x, 0px), var(--sv-sf-recess-y, 0px), 0);
+  transition: transform 180ms var(--svd-ease-settle);
+}
+
+/* ---- Food & Beverage Color-Temp Isolation Window (0.0% Cold Blue Bleed) ---- */
+[data-sv-food-window] {
+  isolation: isolate;
+  position: relative;
+  z-index: 4;
+}
+
+[data-sv-food-window] .sv-sf-z3-light,
+[data-sv-food-window] .sv-sf-z3-light__band,
+[data-sv-food-window] [data-sv-seam]::before,
+[data-sv-food-window] [data-sv-seam]::after {
+  display: none !important;
+  opacity: 0 !important;
+}
+
+/* ---- Tier r1 Single-Property Baseline (P-C lock: no bevel, no parallax, no light layer) ---- */
+html[data-sv-sf-tier="r1"] [data-sv-seam]::after,
+html[data-sv-sf-tier="r1"] .sv-sf-z3-light,
+html[data-sv-sf-tier="r1"] .sv-sf-recess-groove {
+  display: none !important;
+}
+
+html[data-sv-sf-tier="r1"] .sv-sf-recess-tray {
+  transform: none !important;
+}
+
+html[data-sv-sf-tier="r1"] [data-sv-seam]::before {
+  transform: none !important;
+  transition: opacity 180ms linear !important;
+}
+
+/* ---- Static / Reduced Motion / Cart Quiet / Hotspot Yield ---- */
+html[data-sv-sf-tier="static"] .sv-sf-top-ruler,
+html[data-sv-sf-tier="static"] .sv-sf-z3-light,
+html[data-sv-sf-tier="static"] [data-sv-seam]::before,
+html[data-sv-sf-tier="static"] [data-sv-seam]::after,
+html[data-sv-sf-profile="cart_checkout"] .sv-sf-top-ruler,
+html[data-sv-sf-profile="cart_checkout"] .sv-sf-z3-light,
+html[data-sv-sf-profile="cart_checkout"] [data-sv-seam]::before,
+html[data-sv-sf-profile="cart_checkout"] [data-sv-seam]::after,
+html[data-sv-sf-yield="true"] [data-sv-seam]::before,
+html[data-sv-sf-yield="true"] [data-sv-seam]::after,
+html[data-sv-motion="off"] .sv-sf-top-ruler,
+html[data-sv-motion="off"] .sv-sf-z3-light,
+html[data-sv-motion="off"] [data-sv-seam]::before,
+html[data-sv-motion="off"] [data-sv-seam]::after {
+  opacity: 0 !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-sf-top-ruler,
+  .sv-sf-z3-light,
+  [data-sv-seam]::before,
+  [data-sv-seam]::after {
+    opacity: 0 !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  .sv-sf-recess-tray,
+  .sv-sf-recess-groove {
+    transform: none !important;
+    transition: none !important;
+  }
+}

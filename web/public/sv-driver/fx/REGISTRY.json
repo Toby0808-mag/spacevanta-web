@@ -76,18 +76,28 @@
     },
     {
       "id": "sv-seam-field",
-      "name": "Global SoftFX Seam Field & Tidal Haptics",
+      "name": "Global SoftFX Seam Field & Dual Sub-Engine (A / VA-03 · Desktop Ambient & Mobile Recess)",
       "scope": "SFX-4",
-      "tier": "r2",
+      "l5_version": "A/X/L5@v01",
+      "driver_version": "2.0.0-A-L5v01",
+      "tier": "r1 / r2 / r3",
       "zone": "Z3",
-      "intensity": "I2",
+      "intensity": "I3",
       "budget": {
-        "max_js_kb_gz": 12,
-        "lcp_delta_ms": 20,
-        "cls": 0
+        "max_js_kb_gz": 30,
+        "lcp_delta_ms": 100,
+        "cls": 0,
+        "max_long_task_ms": 50,
+        "aura_stage_max_pct": 40,
+        "aura_viewport_max_pct": 20
       },
-      "driver": "../sv-seam-field.js",
-      "degrade": "static_seam_border",
+      "driver": "page/sv-seam-field.js",
+      "stylesheet": "page/sv-seam-field.css",
+      "adapters": {
+        "desktop": "page/adapters/desktop-ambient.js",
+        "mobile": "page/adapters/mobile-recess.js"
+      },
+      "degrade": "r3 -> r2 -> r1 -> static",
       "status": "ACTIVE"
     },
     {

@@ -35,7 +35,7 @@ LINK|hcs-pg-bundle|page|{{ROUTE_BUNDLE_MASTER}}|DEFERRED|def-hcs-routes-01|待�
 LINK|hcs-pg-mto|page|{{ROUTE_MTO_MOTHER}}|DEFERRED|def-hcs-routes-01|待全站模版跑完统一绑定路由
 LINK|hcs-pg-shipping|page|{{ROUTE_SHIPPING_POLICY}}|DEFERRED|def-hcs-routes-01|待全站模版跑完统一绑定路由
 LINK|site-routes|page|-|DEFERRED|def-site-routes-01|站内固定路由表待统一开放；未开放前只保留安全占位，不伪造重定向
-LINK|sv-seam-field|page|web/public/sv-driver/sv-seam-field.js|LINKED|-|Global SoftFX 1.0 driver (Layer A V-03 + Layer B Tidal Haptics · 10 sections wired)
+LINK|sv-seam-field|page|web/public/sv-driver/fx/page/sv-seam-field.js|LINKED|-|SFX-4 Dual Sub-Engine Global Driver
 LINK|sc-wk-season|worker|market-festival|LINKED|-|Seasonal Capsule E2 令牌与 ?sv_season=off 熔断
 LINK|pf-wk-shipping|worker|shipping-intelligence|LINKED|-|Privilege & FAQ 履约规则同步（3s 静默降级）
 LINK|pdp-tpl-default|page|web/templates/product.json|LINKED|-|默认商品详情页模版 sv-global-pdp（旧占位已移除）

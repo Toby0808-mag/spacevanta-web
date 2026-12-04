@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "protocol": "docs/protocols/03_Gemini软特效设计协议_v2.0.md §3.2 & 17 §4 RES-08",
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-04",
   "effects": [
     {
       "id": "svfx-bundle-tray-b",
@@ -22,7 +22,21 @@
       "profile": "model/profiles/bundle-tray-b.json",
       "driver": "model/sv-fx-model.js",
       "degrade": "r1",
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "baseline_designation": "L3r2-B",
+      "l5_version": "L5@v03",
+      "profile_schema_version": "2.0.0",
+      "profile_sha256": "b84ad1b7dd90e620d2d739f149d98c1419dcc92f997001681f8436b4daeabbe2",
+      "model_sha256": "20a3ad113e9d833d1872565f35126d4ce53e7a5c2450f01f021ef5b6a5827e41",
+      "lod_sha256": {
+        "lod0": "20a3ad113e9d833d1872565f35126d4ce53e7a5c2450f01f021ef5b6a5827e41",
+        "lod1": "8bbc601e173a96de0735d9a5c362abe68a86eaa6b19e5732597ffda8bb150735",
+        "lod2": "034c3cf5ccff6778c33c3681a11470955d9701c2f86c088fa721030a54785c1c"
+      },
+      "tasting_sachet_sha256": "f08a311b61f39e3b4b9017bb2105bd8f5df6f828e2dafbd83ed4f2f7252c3dbf",
+      "smart_model_slot_id": "MS-BUNDLE-B-TRAY-01",
+      "default_layout_variant": "float_b",
+      "unified_driver": "../../sv-bundle/sv-bundle-unified-driver.bundle.js"
     },
     {
       "id": "svfx-mto-stage-v1c",
@@ -44,7 +58,21 @@
       "profile": "model/profiles/mto-stage-v1c.json",
       "driver": "model/sv-fx-model.js",
       "degrade": "r1",
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "l5_version": "L5@v03",
+      "profile_schema_version": "2.0.0",
+      "profile_sha256": "069e2641f57e3051c24a2facc47c520fa335fbd18c8895b7ae44d86eb9312448",
+      "model_sha256": "f9bab4d773f64398ee2916be2c003989a4ce06e78128f42717146784e81958d6",
+      "lod_sha256": {
+        "lod0": "f9bab4d773f64398ee2916be2c003989a4ce06e78128f42717146784e81958d6",
+        "lod1": "4f41cda326dbd3b2a96834a1070214c5d05124e665769c98c5fea288df3d385f",
+        "lod2": "c2e3fead8f1e58e802cbd6270f0be2e5a5a767bd6ef7c8f88997970f0ecc17c6"
+      },
+      "mount_nodes": [
+        "SVFX_pedestal_ack",
+        "SVFX_seam_spine_out"
+      ],
+      "smart_model_slot_id": "SMART_MODEL_SLOT_MTO_G0"
     },
     {
       "id": "sv-seam-field",

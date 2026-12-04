@@ -1,8 +1,8 @@
 # Antigravity 代码清单：全局/驱动层共用代码
 
-PULLED_SHA: 080421207fe85b9494112bf31c85e8ab8a43416f
-UPDATED_AT: 2026-12-03 23:07
-UPDATED_BY: ag/bundle-B-L5v03
+PULLED_SHA: 721d8d5b883739aa1ef8c9668ff728214454e914
+UPDATED_AT: 2026-12-04 07:25
+UPDATED_BY: ag/mto-A-L5v03
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
 
@@ -46,9 +46,11 @@ LOCK|ag/mto-A-L5v02|web/i18n/zh-hans-cn.schema.json|f42e910c46|2026-12-02 12:35|
 LOCK|ag/mto-A-L5v02|web/i18n/zh-hant-tw.schema.json|f42e910c46|2026-12-02 12:35|DONE
 LOCK|ag/scene-hero-tumbler-choco-p1p2|web/public/sv-driver/|113c9db1f6|2026-12-03 22:16|DONE
 LOCK|ag/bundle-B-L5v03|web/public/sv-driver/|b1da8e73fa|2026-12-03 22:29|DONE
-LOCK|ag/mto-A-L5v03|web/public/sv-driver/|080421207f|2026-12-03 23:07|ACTIVE
-LOCK|ag/mto-A-L5v03|web/public/sv-model/mto/|080421207f|2026-12-03 23:07|ACTIVE
-LOCK|ag/mto-A-L5v03|web/public/sv-home-core-showcase/|080421207f|2026-12-03 23:07|ACTIVE
+LOCK|ag/mto-A-L5v03|web/public/sv-driver/|080421207f|2026-12-03 23:07|DONE
+LOCK|ag/mto-A-L5v03|web/public/sv-model/mto/|080421207f|2026-12-03 23:07|DONE
+LOCK|ag/mto-A-L5v03|web/public/sv-home-core-showcase/|080421207f|2026-12-03 23:07|DONE
+LOCK|ag/sv-seam-field-A|web/public/sv-driver/|721d8d5b88|2026-12-04 07:25|ACTIVE
+LOCK|ag/sv-seam-field-A|web/components/|721d8d5b88|2026-12-04 07:25|ACTIVE
 <!-- /LOCKS -->
 
 ## 2. 文件台账
@@ -608,27 +610,28 @@ FILE|web/public/sv-dna/sv-tagcard.css|9a349c8cbade|564761f|L5@v03|ag
 FILE|web/public/sv-dna/sv-tagcard.js|232291264177|564761f|L5@v03|ag
 FILE|web/public/sv-driver/MtoGlobalDriver.js|4e99108a4754|ff92068|L5@v03|ag
 FILE|web/public/sv-driver/SVDriver.js|01bac91d20e9|14b73da|L5@v03|ag
-FILE|web/public/sv-driver/catalog-adapter/CatalogFeedAdapter.js|e71418e8cca6|5d502f4|L5@v03|ag
+FILE|web/public/sv-driver/catalog-adapter/CatalogFeedAdapter.js|288b309cbe05|5d502f4|L5@v03|ag
 FILE|web/public/sv-driver/catalog-adapter/catalog-bundle-seed.v1.json|1367c8fcecfe|bc4900c|L5@v03|ag
-FILE|web/public/sv-driver/catalog-adapter/catalog-mto-seed.v1.json|172abdee4581|5d502f4|L5@v03|ag
+FILE|web/public/sv-driver/catalog-adapter/catalog-mto-seed.v1.json|9ccebf0fbbeb|5d502f4|L5@v03|ag
 FILE|web/public/sv-driver/catalog-adapter/schema.v1.json|1ab13eed22a1|5d502f4|L5@v03|ag
-FILE|web/public/sv-driver/fx/REGISTRY.json|0c51d8cf059a|485af29|L5@v03|ag
+FILE|web/public/sv-driver/fx/REGISTRY.json|18622cb6ac57|485af29|L5@v03|ag
 FILE|web/public/sv-driver/fx/model/presets/natural-daylight-grazing-4800k.json|caeb7953c926|14b73da|L5@v03|ag
 FILE|web/public/sv-driver/fx/model/presets/optical-inner-gauge-ab-fusion.json|2fc24073dbd3|14b73da|L5@v03|ag
 FILE|web/public/sv-driver/fx/model/presets/warm-atelier-4000k-food.json|ddef2fd19031|14b73da|L5@v03|ag
 FILE|web/public/sv-driver/fx/model/profiles/bundle-tray-b.json|b84ad1b7dd90|485af29|L5@v03|ag
-FILE|web/public/sv-driver/fx/model/profiles/mto-stage-v1c.json|37b6c1440661|5d502f4|L5@v03|ag
+FILE|web/public/sv-driver/fx/model/profiles/mto-stage-v1c.json|069e2641f57e|5d502f4|L5@v03|ag
 FILE|web/public/sv-driver/fx/model/profiles/prod-scene-choco-v01.json|b1c2110f3878|14b73da|L5@v03|ag
 FILE|web/public/sv-driver/fx/model/profiles/prod-scene-tumbler-v01.json|d177a4737066|14b73da|L5@v03|ag
 FILE|web/public/sv-driver/fx/model/profiles/scene-bundle-hero-r3.slot.json|dfddc222eb71|14b73da|L5@v03|ag
-FILE|web/public/sv-driver/fx/model/sv-fx-model.js|71ba088807ce|14b73da|L5@v03|ag
+FILE|web/public/sv-driver/fx/model/sv-fx-model.js|ad1b2c3e8900|14b73da|L5@v03|ag
 FILE|web/public/sv-driver/fx/model/sv-sfx3-runtime.js|b63dab62c3e4|5d502f4|L5@v03|ag
-FILE|web/public/sv-driver/sv-driver-hub.js|f3f4ee03001a|485af29|L5@v03|ag
+FILE|web/public/sv-driver/sv-driver-hub.js|68c12ff6ec56|485af29|L5@v03|ag
 FILE|web/public/sv-driver/sv-driver-studio.js|3373597987ec|14b73da|L5@v03|ag
 FILE|web/public/sv-driver/sv-driver.css|4ab93cac6299|5d502f4|L5@v03|ag
-FILE|web/public/sv-driver/sv-glb-stage.bundle.js|af72f76f80e4|14b73da|L5@v03|ag
-FILE|web/public/sv-driver/sv-glb-stage.js|6553e26264e1|14b73da|L5@v03|ag
+FILE|web/public/sv-driver/sv-glb-stage.bundle.js|0d1aa78b4887|14b73da|L5@v03|ag
+FILE|web/public/sv-driver/sv-glb-stage.js|7fbb96cc23d9|14b73da|L5@v03|ag
 FILE|web/public/sv-driver/sv-motion.css|11447a717c16|98ab58e|L5@v03|ag
+FILE|web/public/sv-driver/sv-mto-float.css|81bd81268184|-|L5@v03|ag
 FILE|web/public/sv-driver/sv-seam-field.css|5d0068be23c9|673c834|L5@v03|ag
 FILE|web/public/sv-driver/sv-seam-field.js|39dcc107eb04|ce70ebd|L5@v03|ag
 FILE|web/public/sv-header/sv-header.css|78da16940a62|98ab58e|L5@v03|ag
@@ -640,15 +643,15 @@ FILE|web/public/sv-header/sv-ui-icons.svg|2261c7a72861|43f251e|L5@v03|ag
 FILE|web/public/sv-hero-bridge/sv-hero-bridge.css|1aa493104100|3baf736|L5@v03|ag
 FILE|web/public/sv-hero-bridge/sv-hero-bridge.js|85d41892c9b2|3baf736|L5@v03|ag
 FILE|web/public/sv-home-core-showcase/sv-home-core-showcase.css|5c7ad484c302|9f8d05b|L5@v03|ag
-FILE|web/public/sv-home-core-showcase/sv-home-core-showcase.js|f3ab8742e6b9|30ac649|L5@v03|ag
+FILE|web/public/sv-home-core-showcase/sv-home-core-showcase.js|1f21340ea403|30ac649|L5@v03|ag
 FILE|web/public/sv-model/mto.js|387fee2d04e1|5d502f4|L5@v03|ag
-FILE|web/public/sv-model/mto/cold/SV_MTO_COLD_CABINET_v02.webp|3120d042f496|5d502f4|L5@v03|ag
-FILE|web/public/sv-model/mto/cold/SV_MTO_COLD_CONSOLE_v02.webp|d5e873fdcfe7|5d502f4|L5@v03|ag
-FILE|web/public/sv-model/mto/cold/SV_MTO_COLD_P504_v02.webp|4b8cfd753951|5d502f4|L5@v03|ag
-FILE|web/public/sv-model/mto/cold/SV_MTO_COLD_P505_v02.webp|81a06955ad89|5d502f4|L5@v03|ag
-FILE|web/public/sv-model/mto/cold/SV_MTO_COLD_P508_v02.webp|f0803feb5a4f|5d502f4|L5@v03|ag
-FILE|web/public/sv-model/mto/cold/SV_MTO_COLD_PROXY_v02.webp|a80f9c1b84fe|5d502f4|L5@v03|ag
-FILE|web/public/sv-model/mto/cold/SV_MTO_COLD_STAGE_v02.webp|238c3d7bbdb4|5d502f4|L5@v03|ag
+FILE|web/public/sv-model/mto/cold/SV_MTO_COLD_CABINET_v02.webp|6661417cc1e8|5d502f4|L5@v03|ag
+FILE|web/public/sv-model/mto/cold/SV_MTO_COLD_CONSOLE_v02.webp|94c460465cd1|5d502f4|L5@v03|ag
+FILE|web/public/sv-model/mto/cold/SV_MTO_COLD_P504_v02.webp|ad9f157e2e1e|5d502f4|L5@v03|ag
+FILE|web/public/sv-model/mto/cold/SV_MTO_COLD_P505_v02.webp|2b46e414f20c|5d502f4|L5@v03|ag
+FILE|web/public/sv-model/mto/cold/SV_MTO_COLD_P508_v02.webp|4500cb22e9a2|5d502f4|L5@v03|ag
+FILE|web/public/sv-model/mto/cold/SV_MTO_COLD_PROXY_v02.webp|09053b281c94|5d502f4|L5@v03|ag
+FILE|web/public/sv-model/mto/cold/SV_MTO_COLD_STAGE_v02.webp|1db16d0a1a0c|5d502f4|L5@v03|ag
 FILE|web/public/sv-model/mto/smartModelMtoG0Contract.js|aff9e725f511|9b58719|L5@v03|ag
 FILE|web/public/sv-model/mto/sv-mto-template-refinement.css|e5bc3427f4cc|9b58719|L5@v03|ag
 FILE|web/public/sv-mto-showcase/SV_CHILD_COLD_MTO_V1C_01.webp|090b68d097d3|98ab58e|L5@v03|ag
@@ -697,20 +700,20 @@ FILE|workers/shipping-intelligence/src/index.js|a4cd4208bfde|feaccea|L5@v03|ag
 
 ## 3. 变更记录
 <!-- CHANGES -->
-CHG|2026-12-02 11:39|ag/bundle-B-L5v02|L5@v02|M:web/components/sv-dna-body.html M:web/components/sv-routine-fusion/sv-fusion-controls.html M:web/components/sv-routine-fusion/sv-fusion-tray.html A:web/public/bundle-mproto-cold/SV_MPROTO_P1_05R_cold_p2.webp A:web/public/bundle-mproto-cold/SV_MPROTO_P2_04R_cold_p2.webp A:web/public/bundle-mproto-cold/SV_MPROTO_P2_08R_cold_p2.webp A:web/public/bundle-mproto-cold/SV_MPROTO_P3_09R_cold_p2.webp A:web/public/bundle-mproto-cold/SV_MPROTO_P4_01_cold_p2.webp A:web/public/bundle-mproto-cold/SV_MPROTO_P5_02R_cold_p2.webp A:web/public/bundle-mproto-cold/SV_MPROTO_P5_03R_cold_p2.webp M:web/public/sv-driver/SVDriver.js A:web/public/sv-driver/catalog-adapter/CatalogFeedAdapter.js A:web/public/sv-driver/catalog-adapter/catalog-bundle-seed.v1.json A:web/public/sv-driver/catalog-adapter/schema.v1.json A:web/public/sv-driver/fx/REGISTRY.json A:web/public/sv-driver/fx/model/profiles/bundle-tray-b.json A:web/public/sv-driver/fx/model/sv-fx-model.js M:web/public/sv-driver/sv-driver-hub.js M:web/public/sv-driver/sv-glb-stage.bundle.js M:web/public/sv-driver/sv-glb-stage.js M:web/public/sv-routine-fusion/sv-fusion-controls.js M:web/public/sv-routine-fusion/sv-fusion-tray.js M:web/public/sv-routine-fusion/sv-routine-draft.js M:web/public/sv-routine-fusion/sv-routine-fusion.css M:web/public/sv-routine-fusion/sv-what-arrives.js
 CHG|2026-12-02 12:49|ag/mto-A-L5v02|L5@v02.1|M:web/components/sv-dna-body.html M:web/components/sv-dna-head.html M:web/i18n/en.schema.json M:web/i18n/id.schema.json M:web/i18n/ja.schema.json M:web/i18n/ms.schema.json M:web/i18n/th.schema.json M:web/i18n/vi.schema.json M:web/i18n/zh-hans-cn.schema.json M:web/i18n/zh-hant-tw.schema.json M:web/public/sv-dna/dna.tokens.css M:web/public/sv-dna/sv-core.js M:web/public/sv-driver/catalog-adapter/CatalogFeedAdapter.js A:web/public/sv-driver/catalog-adapter/catalog-mto-seed.v1.json M:web/public/sv-driver/catalog-adapter/schema.v1.json M:web/public/sv-driver/fx/REGISTRY.json A:web/public/sv-driver/fx/model/profiles/mto-stage-v1c.json M:web/public/sv-driver/fx/model/sv-fx-model.js M:web/public/sv-driver/sv-driver-hub.js M:web/public/sv-driver/sv-driver.css M:web/public/sv-driver/sv-glb-stage.bundle.js M:web/public/sv-driver/sv-glb-stage.js A:web/public/sv-model/mto.js A:web/public/sv-model/mto/cold/SV_MTO_COLD_CABINET_v02.webp A:web/public/sv-model/mto/cold/SV_MTO_COLD_CONSOLE_v02.webp A:web/public/sv-model/mto/cold/SV_MTO_COLD_P504_v02.webp A:web/public/sv-model/mto/cold/SV_MTO_COLD_P505_v02.webp A:web/public/sv-model/mto/cold/SV_MTO_COLD_P508_v02.webp A:web/public/sv-model/mto/cold/SV_MTO_COLD_PROXY_v02.webp A:web/public/sv-model/mto/cold/SV_MTO_COLD_STAGE_v02.webp
 CHG|2026-12-03 22:16|ag/scene-hero-tumbler-choco-p1p2|L5@v02+P1P2|M:web/public/sv-driver/SVDriver.js M:web/public/sv-driver/fx/REGISTRY.json M:web/public/sv-driver/fx/model/sv-fx-model.js M:web/public/sv-driver/sv-driver-hub.js M:web/public/sv-driver/sv-driver-studio.js M:web/public/sv-driver/sv-glb-stage.bundle.js M:web/public/sv-driver/sv-glb-stage.js
 CHG|2026-12-03 22:30|ag/bundle-B-L5v03|L5@v03|M:web/public/sv-driver/fx/REGISTRY.json M:web/public/sv-driver/fx/model/profiles/bundle-tray-b.json M:web/public/sv-driver/sv-driver-hub.js
 CHG|2026-12-03 22:31|ag/bundle-B-L5v03|L5@v03|A:web/public/sv-bundle-cold2d/bay-projection.desktop.json A:web/public/sv-bundle-cold2d/bay-projection.mobile.json A:web/public/sv-bundle-cold2d/sv-bundle-cold2d-map.css A:web/public/sv-bundle-cold2d/sv-bundle-cold2d-map.js A:web/public/sv-bundle/sv-bundle-float-shell.css A:web/public/sv-bundle/sv-bundle-float-shell.js A:web/public/sv-bundle/sv-bundle-p2-app.css A:web/public/sv-bundle/sv-bundle-p2-app.js A:web/public/sv-bundle/sv-bundle-unified-driver.bundle.js A:web/public/sv-bundle/sv-bundle-unified-driver.mjs M:web/public/sv-driver/fx/REGISTRY.json M:web/public/sv-driver/fx/model/profiles/bundle-tray-b.json M:web/public/sv-driver/sv-driver-hub.js
+CHG|2026-12-03 23:13|ag/mto-A-L5v03|L5@v03|M:web/public/sv-driver/catalog-adapter/CatalogFeedAdapter.js M:web/public/sv-driver/catalog-adapter/catalog-mto-seed.v1.json M:web/public/sv-driver/fx/REGISTRY.json M:web/public/sv-driver/fx/model/profiles/mto-stage-v1c.json M:web/public/sv-driver/fx/model/sv-fx-model.js M:web/public/sv-driver/sv-driver-hub.js M:web/public/sv-driver/sv-glb-stage.bundle.js M:web/public/sv-driver/sv-glb-stage.js M:web/public/sv-home-core-showcase/sv-home-core-showcase.js M:web/public/sv-model/mto/cold/SV_MTO_COLD_CABINET_v02.webp M:web/public/sv-model/mto/cold/SV_MTO_COLD_CONSOLE_v02.webp M:web/public/sv-model/mto/cold/SV_MTO_COLD_P504_v02.webp M:web/public/sv-model/mto/cold/SV_MTO_COLD_P505_v02.webp M:web/public/sv-model/mto/cold/SV_MTO_COLD_P508_v02.webp M:web/public/sv-model/mto/cold/SV_MTO_COLD_PROXY_v02.webp M:web/public/sv-model/mto/cold/SV_MTO_COLD_STAGE_v02.webp
 <!-- /CHANGES -->
 
 ## 4. 拉取记录
 <!-- PULLS -->
-PULL|ag/bundle-B-L5v02|577a506dcf|2026-12-02 11:39|重叠1个文件
 PULL|ag/mto-A-L5v02|f42e910c46|2026-12-02 12:35|重叠11个文件
 PULL|ag/scene-hero-tumbler-choco-p1p2|113c9db1f6|2026-12-03 22:16|重叠11个文件
 PULL|ag/bundle-B-L5v03|b1da8e73fa|2026-12-03 22:29|重叠13个文件
 PULL|ag/mto-A-L5v03|080421207f|2026-12-03 23:07|重叠3个文件
+PULL|ag/sv-seam-field-A|721d8d5b88|2026-12-04 07:25|重叠12个文件
 <!-- /PULLS -->
 
 ## 5. 依赖其他模板内部组件（DEP|被依赖模板|路径|被依赖方基线SHA|时间）
@@ -719,19 +722,28 @@ PULL|ag/mto-A-L5v03|080421207f|2026-12-03 23:07|重叠3个文件
 
 ## 6. 已保留的源实现（SRC|批次|分支|路径|修改前基线SHA|KEPT/HOLD；仅全局/驱动层）
 <!-- SOURCES -->
-SRC|20261203-221609_ag-scene-hero-tumbler-choco-p1p2|ag/scene-hero-tumbler-choco-p1p2|web/public/sv-driver/SVDriver.js|113c9db1f6|KEPT
-SRC|20261203-221609_ag-scene-hero-tumbler-choco-p1p2|ag/scene-hero-tumbler-choco-p1p2|web/public/sv-driver/fx/REGISTRY.json|113c9db1f6|KEPT
-SRC|20261203-221609_ag-scene-hero-tumbler-choco-p1p2|ag/scene-hero-tumbler-choco-p1p2|web/public/sv-driver/fx/model/sv-fx-model.js|113c9db1f6|KEPT
-SRC|20261203-221609_ag-scene-hero-tumbler-choco-p1p2|ag/scene-hero-tumbler-choco-p1p2|web/public/sv-driver/sv-driver-hub.js|113c9db1f6|KEPT
-SRC|20261203-221609_ag-scene-hero-tumbler-choco-p1p2|ag/scene-hero-tumbler-choco-p1p2|web/public/sv-driver/sv-driver-studio.js|113c9db1f6|KEPT
-SRC|20261203-221609_ag-scene-hero-tumbler-choco-p1p2|ag/scene-hero-tumbler-choco-p1p2|web/public/sv-driver/sv-glb-stage.bundle.js|113c9db1f6|KEPT
-SRC|20261203-221609_ag-scene-hero-tumbler-choco-p1p2|ag/scene-hero-tumbler-choco-p1p2|web/public/sv-driver/sv-glb-stage.js|113c9db1f6|KEPT
 SRC|20261203-223006_ag-bundle-B-L5v03|ag/bundle-B-L5v03|web/public/sv-driver/fx/REGISTRY.json|b1da8e73fa|KEPT
 SRC|20261203-223006_ag-bundle-B-L5v03|ag/bundle-B-L5v03|web/public/sv-driver/fx/model/profiles/bundle-tray-b.json|b1da8e73fa|KEPT
 SRC|20261203-223006_ag-bundle-B-L5v03|ag/bundle-B-L5v03|web/public/sv-driver/sv-driver-hub.js|b1da8e73fa|KEPT
 SRC|20261203-223122_ag-bundle-B-L5v03|ag/bundle-B-L5v03|web/public/sv-driver/fx/REGISTRY.json|b1da8e73fa|KEPT
 SRC|20261203-223122_ag-bundle-B-L5v03|ag/bundle-B-L5v03|web/public/sv-driver/fx/model/profiles/bundle-tray-b.json|b1da8e73fa|KEPT
 SRC|20261203-223122_ag-bundle-B-L5v03|ag/bundle-B-L5v03|web/public/sv-driver/sv-driver-hub.js|b1da8e73fa|KEPT
+SRC|20261203-231352_ag-mto-A-L5v03|ag/mto-A-L5v03|web/public/sv-driver/catalog-adapter/CatalogFeedAdapter.js|080421207f|KEPT
+SRC|20261203-231352_ag-mto-A-L5v03|ag/mto-A-L5v03|web/public/sv-driver/catalog-adapter/catalog-mto-seed.v1.json|080421207f|KEPT
+SRC|20261203-231352_ag-mto-A-L5v03|ag/mto-A-L5v03|web/public/sv-driver/fx/REGISTRY.json|080421207f|KEPT
+SRC|20261203-231352_ag-mto-A-L5v03|ag/mto-A-L5v03|web/public/sv-driver/fx/model/profiles/mto-stage-v1c.json|080421207f|KEPT
+SRC|20261203-231352_ag-mto-A-L5v03|ag/mto-A-L5v03|web/public/sv-driver/fx/model/sv-fx-model.js|080421207f|KEPT
+SRC|20261203-231352_ag-mto-A-L5v03|ag/mto-A-L5v03|web/public/sv-driver/sv-driver-hub.js|080421207f|KEPT
+SRC|20261203-231352_ag-mto-A-L5v03|ag/mto-A-L5v03|web/public/sv-driver/sv-glb-stage.bundle.js|080421207f|KEPT
+SRC|20261203-231352_ag-mto-A-L5v03|ag/mto-A-L5v03|web/public/sv-driver/sv-glb-stage.js|080421207f|KEPT
+SRC|20261203-231352_ag-mto-A-L5v03|ag/mto-A-L5v03|web/public/sv-home-core-showcase/sv-home-core-showcase.js|080421207f|KEPT
+SRC|20261203-231352_ag-mto-A-L5v03|ag/mto-A-L5v03|web/public/sv-model/mto/cold/SV_MTO_COLD_CABINET_v02.webp|080421207f|KEPT
+SRC|20261203-231352_ag-mto-A-L5v03|ag/mto-A-L5v03|web/public/sv-model/mto/cold/SV_MTO_COLD_CONSOLE_v02.webp|080421207f|KEPT
+SRC|20261203-231352_ag-mto-A-L5v03|ag/mto-A-L5v03|web/public/sv-model/mto/cold/SV_MTO_COLD_P504_v02.webp|080421207f|KEPT
+SRC|20261203-231352_ag-mto-A-L5v03|ag/mto-A-L5v03|web/public/sv-model/mto/cold/SV_MTO_COLD_P505_v02.webp|080421207f|KEPT
+SRC|20261203-231352_ag-mto-A-L5v03|ag/mto-A-L5v03|web/public/sv-model/mto/cold/SV_MTO_COLD_P508_v02.webp|080421207f|KEPT
+SRC|20261203-231352_ag-mto-A-L5v03|ag/mto-A-L5v03|web/public/sv-model/mto/cold/SV_MTO_COLD_PROXY_v02.webp|080421207f|KEPT
+SRC|20261203-231352_ag-mto-A-L5v03|ag/mto-A-L5v03|web/public/sv-model/mto/cold/SV_MTO_COLD_STAGE_v02.webp|080421207f|KEPT
 <!-- /SOURCES -->
 
 ## 7. 异常与人工备注
