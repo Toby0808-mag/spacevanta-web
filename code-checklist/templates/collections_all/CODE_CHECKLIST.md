@@ -1,7 +1,7 @@
 # Antigravity 代码清单：模板「collections_all」内部代码
 
 PULLED_SHA: fe170eaa9f015c4d997c20fb01bec66abffdfa97
-UPDATED_AT: 2026-12-04 23:43
+UPDATED_AT: 2026-12-04 23:54
 UPDATED_BY: ag/p0-commerce-pool02-03-04
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
@@ -13,12 +13,13 @@ LOCK|ag/p0-commerce-pool02-03-04|web/templates/collections_all.json|fe170eaa9f|2
 
 ## 2. 文件台账
 <!-- FILES -->
-FILE|web/templates/collections_all.json|ae96666b46ce|04ca6a2|L5@v01|ag
+FILE|web/templates/collections_all.json|ae96666b46ce|3672163|L5@v01|ag
 <!-- /FILES -->
 
 ## 3. 变更记录
 <!-- CHANGES -->
 CHG|2026-12-04 23:43|ag/p0-commerce-pool02-03-04|L5@v01|无文件变动
+CHG|2026-12-04 23:54|ag/p0-commerce-pool02-03-04|L5@v01|A:web/templates/collections_all.json
 <!-- /CHANGES -->
 
 ## 4. 拉取记录
