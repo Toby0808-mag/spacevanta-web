@@ -20,3 +20,10 @@
 - `INVALID_IN_HEAD`: `[]` (Shopline Sline Editor `<head>` compliance preserved).
 - Non-relative missing `asset_url()` refs: `0`.
 - `STRICT_HEX=1` in edited HTML/CSS: `0` raw hex hits.
+
+## 3. Bundle & Global Model-Tap Interaction Upgrade (`v1-2-7` Live-R2 Playwright Verified)
+1. **Standalone Non-3D Info & Direct Box Builder Desk**: Verified S0 (`activeWebGL: 0`) renders 6-bay strip with 1-click `×` remove buttons, inline 3-part product brief, Pool 1–5 + dietary filters, and Z1 `Add This Bundle` fully synced with 3D state.
+2. **Adjacent Concise Product Info Card (Zero Forced Camera Zoom)**: Selecting Bay 04 keeps the 6-bay panorama steady (`cameraPreset` stays `tray_view`), glides the 3D frame right (`translateX(118px)` on desktop >=1200px, zero overlap), and shows `01 · Ingredients & Allergens`, `02 · Key Highlights` (hardware vs edible guarded), `03 · Quick Overview`, `Remove from Bay ×`, and optional `Zoom Bay ↗`.
+3. **Single-Esc & Zero-Misclick Safe Exit**: Verified orbit dragging never exits (`still_in_3d_after_orbit: True`), single `Escape` press exits immediately (`exited_on_single_esc: True`), and short empty-backdrop tap (`<=6px`, `<=280ms`, `>320ms` after orbit/zoom) closes the card first then exits cleanly (`exited_on_empty_tap: True`).
+4. **Multi-Path Effortless Removal + Undo (Standalone + HCS)**: Verified 1-click `×` on Bay Pills (standalone 5→4→5 Undo PASS; HCS 6→5→6 Undo PASS), wide bottom-center remove dock with drag-over highlight, and right-click/Delete removal shortcuts.
+5. **Global Anti-Misclick Single-Tap Model Promotion (`SpaceVanta.bindSafeTapPromote`)**: Verified dragging >8px across S0 Cold 2D tray does NOT mis-open 3D (`False`), while a clean single tap directly on S0 Cold 2D tray body or HCS inline Scene 3D box immediately elevates into 3D (`True`), unified across Bundle, HCS Scene/Bundle/MTO, Hero Bridge, and MTO Studio (`0` page errors).

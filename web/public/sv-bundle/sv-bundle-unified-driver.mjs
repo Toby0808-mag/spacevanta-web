@@ -633,9 +633,17 @@ export async function mountUnifiedStage(host, opts = {}) {
     focusedBay = -1;
   }
 
-  async function focusBay(bayIndex) {
+  function clearBaySelection() {
+    resetFocusItemLift();
+    focusRing.material.opacity = 0;
+    activeBay = -1;
+    renderNow();
+  }
+
+  async function focusBay(bayIndex, focusOpts) {
     bumpIdle();
     const idx = Math.max(0, Math.min(5, bayIndex | 0));
+    const shouldZoom = Boolean(focusOpts && focusOpts.zoom === true);
     activeBay = idx;
     resetFocusItemLift();
     // Anti-penetration smart camera: if lid is closed, open to 72deg FIRST!
@@ -644,25 +652,55 @@ export async function mountUnifiedStage(host, opts = {}) {
     if (!bay) return;
     const wp = bay.getWorldPosition(new THREE.Vector3());
     focusRing.position.set(wp.x, 0.0366, wp.z);
-    focusRing.material.opacity = 0.65;
+    focusRing.material.opacity = 0.72;
     const bf = presets.bay_focus_offset || { position: [0.095, 0.175, 0.125], fov: 29, dolly_ms: 380, item_lift_mm: 7.5 };
     const liftM = (bf.item_lift_mm || 7.5) / 1000;
     focusedBay = idx;
     telemetry.lastFocusLiftMm = bf.item_lift_mm || 7.5;
     const mount = mounts[idx];
-    await Promise.all([
-      setCameraGoal({
+    const tasks = [
+      addTween(shouldZoom ? (bf.dolly_ms || 380) : 200, (t) => {
+        if (mount) mount.position.y = liftM * (1 - Math.pow(1 - t, 3));
+      }),
+    ];
+    if (shouldZoom) {
+      tasks.push(setCameraGoal({
         pos: [wp.x + bf.position[0], wp.y + bf.position[1], wp.z + bf.position[2]],
         target: [wp.x, wp.y + 0.015, wp.z],
         fov: bf.fov || 29,
         preset: `bay_${idx + 1}`,
         durMs: bf.dolly_ms || 380,
-      }),
-      addTween(bf.dolly_ms || 380, (t) => {
-        if (mount) mount.position.y = liftM * (1 - Math.pow(1 - t, 3));
-      }),
-    ]);
-    if (typeof opts.onBayFocus === 'function') opts.onBayFocus({ bayIndex: idx, item: currentSlots[idx], liftMm: telemetry.lastFocusLiftMm });
+      }));
+    }
+    await Promise.all(tasks);
+    if (typeof opts.onBayFocus === 'function') {
+      opts.onBayFocus({ bayIndex: idx, item: currentSlots[idx], liftMm: telemetry.lastFocusLiftMm, zoomed: shouldZoom });
+    }
+  }
+
+  async function removeBayAnimated(bayIndex) {
+    bumpIdle();
+    const idx = Math.max(0, Math.min(5, bayIndex | 0));
+    const mount = mounts[idx];
+    if (focusedBay === idx) {
+      focusRing.material.opacity = 0;
+      focusedBay = -1;
+    }
+    if (mount && mount.children.length > 0) {
+      await addTween(yCfg.remove_exit_ms || 220, (t) => {
+        const s = Math.max(0.01, 1 - t);
+        mount.scale.setScalar(s);
+        mount.position.y = 0.024 * t;
+      });
+      mount.clear();
+      mount.scale.setScalar(1);
+      mount.position.set(0, 0, 0);
+      mount.rotation.set(0, 0, 0);
+    }
+    currentSlots[idx] = null;
+    autoFitReports[idx] = null;
+    renderNow();
+    return { action: 'removed', bayIndex: idx };
   }
 
   async function focusCrest() {
@@ -679,6 +717,7 @@ export async function mountUnifiedStage(host, opts = {}) {
   async function resetCamera(durMs = 280) {
     bumpIdle();
     resetFocusItemLift();
+    focusRing.material.opacity = 0;
     await setCameraGoal({ pos: cf.position, target: cf.target, fov: cf.fov || 34, preset: 'tray_view', durMs });
   }
 
@@ -973,7 +1012,7 @@ export async function mountUnifiedStage(host, opts = {}) {
     renderNow();
   }
 
-  // ---- Pointer / Orbit (12px deadzone) + Wheel / Pinch Zoom + Mobile Horizontal Swipe ----
+  // ---- Pointer / Orbit (12px deadzone) + Wheel / Pinch Zoom + Safe Empty-Tap Exit + Mobile Horizontal Swipe ----
   const rc = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
   function raycastAt(clientX, clientY) {
@@ -990,24 +1029,37 @@ export async function mountUnifiedStage(host, opts = {}) {
         cur = cur.parent;
       }
     }
+    if (hits.length > 0) return { type: 'tray' };
     return null;
   }
 
   let ptrDown = null;
   let draggingOrbit = false;
+  let lastOrbitEndMs = 0;
   const activePointers = new Map();
   let lastPinchDist = 0;
 
   const onPointerDown = (e) => {
     bumpIdle();
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
     activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (activePointers.size === 2) {
       const pts = [...activePointers.values()];
       lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      lastOrbitEndMs = performance.now();
       ptrDown = null;
       return;
     }
-    ptrDown = { id: e.pointerId, x: e.clientX, y: e.clientY, hit: raycastAt(e.clientX, e.clientY), startTheta: camState.tTheta, startElev: camState.tElevDeg, isTouch: e.pointerType === 'touch' || mobile };
+    ptrDown = {
+      id: e.pointerId,
+      x: e.clientX,
+      y: e.clientY,
+      t: performance.now(),
+      hit: raycastAt(e.clientX, e.clientY),
+      startTheta: camState.tTheta,
+      startElev: camState.tElevDeg,
+      isTouch: e.pointerType === 'touch' || mobile,
+    };
     draggingOrbit = false;
   };
 
@@ -1019,6 +1071,7 @@ export async function mountUnifiedStage(host, opts = {}) {
       if (lastPinchDist > 0) {
         const ratio = lastPinchDist / Math.max(10, d);
         camState.tRadius = Math.max(baseR * (orbitCfg.zoom_min || 0.65), Math.min(baseR * (orbitCfg.zoom_max || 1.45), camState.tRadius * ratio));
+        lastOrbitEndMs = performance.now();
         kickLoop();
       }
       lastPinchDist = d;
@@ -1049,6 +1102,7 @@ export async function mountUnifiedStage(host, opts = {}) {
     }
 
     draggingOrbit = true;
+    lastOrbitEndMs = performance.now();
     const pitchMin = orbitCfg.pitch_min_deg != null ? orbitCfg.pitch_min_deg : -18;
     const pitchMax = orbitCfg.pitch_max_deg != null ? orbitCfg.pitch_max_deg : 58;
     camState.tTheta = ptrDown.startTheta - dx * 0.008;
@@ -1063,19 +1117,36 @@ export async function mountUnifiedStage(host, opts = {}) {
     if (!ptrDown || e.pointerId !== ptrDown.id) return;
     const dx = e.clientX - ptrDown.x, dy = e.clientY - ptrDown.y;
     const dist = Math.hypot(dx, dy);
+    const dur = performance.now() - ptrDown.t;
     const hit = ptrDown.hit;
     const wasDrag = draggingOrbit;
     ptrDown = null; draggingOrbit = false;
-    if (!wasDrag) {
-      if (dist > 0 && dist < (orbitCfg.drag_deadzone_px || 12)) telemetry.deadzoneIgnoredClicks++;
-      if (hit && hit.type === 'bay') focusBay(hit.bayIndex);
-      else if (hit && hit.type === 'crest') focusCrest();
+    if (wasDrag) {
+      lastOrbitEndMs = performance.now();
+      return;
+    }
+    if (dist > 0 && dist < (orbitCfg.drag_deadzone_px || 12)) telemetry.deadzoneIgnoredClicks++;
+    if (hit && hit.type === 'bay') {
+      focusBay(hit.bayIndex, { zoom: false });
+    } else if (hit && hit.type === 'crest') {
+      focusCrest();
+    } else if (!hit && dist <= 6 && dur <= 280 && (performance.now() - lastOrbitEndMs) > 320) {
+      if (typeof opts.onEmptyTap === 'function') opts.onEmptyTap({ source: 'canvas_empty' });
+    }
+  };
+
+  const onContextMenu = (e) => {
+    const hit = raycastAt(e.clientX, e.clientY);
+    if (hit && hit.type === 'bay' && currentSlots[hit.bayIndex] && typeof opts.onBayQuickRemove === 'function') {
+      e.preventDefault();
+      opts.onBayQuickRemove({ bayIndex: hit.bayIndex, item: currentSlots[hit.bayIndex] });
     }
   };
 
   const onWheel = (e) => {
     e.preventDefault();
     bumpIdle();
+    lastOrbitEndMs = performance.now();
     const factor = e.deltaY > 0 ? 1.07 : 0.93;
     camState.tRadius = Math.max(baseR * (orbitCfg.zoom_min || 0.65), Math.min(baseR * (orbitCfg.zoom_max || 1.45), camState.tRadius * factor));
     kickLoop();
@@ -1108,6 +1179,7 @@ export async function mountUnifiedStage(host, opts = {}) {
   canvas.addEventListener('pointerdown', onPointerDown);
   window.addEventListener('pointermove', onPointerMove);
   window.addEventListener('pointerup', onPointerUp);
+  canvas.addEventListener('contextmenu', onContextMenu);
   canvas.addEventListener('wheel', onWheel, { passive: false });
   canvas.addEventListener('dragover', onDragOver);
   canvas.addEventListener('dragleave', onDragLeave);
@@ -1138,6 +1210,7 @@ export async function mountUnifiedStage(host, opts = {}) {
     canvas.removeEventListener('pointerdown', onPointerDown);
     window.removeEventListener('pointermove', onPointerMove);
     window.removeEventListener('pointerup', onPointerUp);
+    canvas.removeEventListener('contextmenu', onContextMenu);
     canvas.removeEventListener('wheel', onWheel);
     canvas.removeEventListener('dragover', onDragOver);
     canvas.removeEventListener('dragleave', onDragLeave);
@@ -1166,8 +1239,13 @@ export async function mountUnifiedStage(host, opts = {}) {
     profile,
     syncSlots,
     focusBay,
+    selectBay: (idx) => focusBay(idx, { zoom: false }),
+    zoomToBay: (idx) => focusBay(idx, { zoom: true }),
+    clearBaySelection,
+    removeBayAnimated,
     focusCrest,
     resetCamera,
+    getLastOrbitEndMs: () => lastOrbitEndMs,
     setLid: (deg) => animateLid(deg, 240, true),
     toggleLid: () => animateLid(lidDeg > 30 ? 0 : 72, 240, true),
     previewHoverBay,

@@ -20,6 +20,7 @@ REVIEW|2026-12-04 09:50|ag/model-driver-lock-v126|global driver ownership (proto
 ## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
 <!-- TRIES -->
 TRY|T0001|2026-12-04 09:52|ag/model-driver-lock-v126|PASS|bundle-v1-float-b,hcs-bundle,mto-card-3d,scene-3d,sv-driver|Lock global 3D driver layer & fix all 4 model-layer issues for v1-2-6|Aligned Scene R2 subdirectory paths; fixed HCS bundle height:auto & click-to-promote; upgraded MTO center/satellites to upright 3D architectural specimen cards + global sv-mto-float.css; upgraded standalone /pages/bundles to V1-Float-B with R2 URLs, SVGlbStage non-clobber, fallback dedupe, and live Playwright WebGL verification (0 errors)|-
+TRY|T0002|2026-12-04 11:02|ag/model-driver-lock-v126|PASS|bundle-ux,item-card,quick-remove,safe-tap-promote,single-esc|Upgrade Bundle & global model-tap interaction mechanics for v1-2-7|Added S0 non-3D Direct Box Builder desk (SSOT), zero-zoom adjacent Product Info Card (Ingredients/Highlights/Overview + tray glide), single-Esc & post-orbit-guarded empty-tap exit, 1-click × bay removal + wide remove dock + 5s Undo (standalone + HCS), and global SpaceVanta.bindSafeTapPromote across all models|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）

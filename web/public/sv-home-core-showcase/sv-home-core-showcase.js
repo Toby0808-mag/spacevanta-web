@@ -169,6 +169,7 @@
   }
 
   var selectedBundleBayIdx = -1;
+  var lastHcsRemoved = null;
 
   function renderSlotDeck(opts) {
     var container = opts.container;
@@ -267,14 +268,33 @@
       nm.textContent = item ? item.title : "Empty Bay";
       pill.appendChild(nm);
 
+      if (item) {
+        var quickRm = document.createElement("button");
+        quickRm.type = "button";
+        quickRm.className = "sv-hcs-bay-pill__rm";
+        quickRm.setAttribute("data-sv-hcs-bay-rm", String(idx));
+        quickRm.setAttribute("aria-label", "Remove " + (item.title || "item") + " from BAY 0" + (idx + 1));
+        quickRm.title = "Remove from BAY 0" + (idx + 1);
+        quickRm.textContent = "×";
+        quickRm.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          var rt = item.title || ("BAY 0" + (idx + 1));
+          lastHcsRemoved = { idx: idx, item: item };
+          slots[idx] = null;
+          selectedBundleBayIdx = idx;
+          onChanged("Removed " + rt + " from BAY 0" + (idx + 1));
+        });
+        pill.appendChild(quickRm);
+      }
+
       traySlotsRow.appendChild(pill);
     });
 
     trayBarWrap.appendChild(traySlotsRow);
 
-    // Dedicated "Don't want it" drag-out + Live Worker Product Info Strip (100% textContent, zero innerHTML)
+    // Upgraded Remove Dock + Selected Item Info + 1-Click Undo (100% textContent, zero innerHTML)
     var removeZone = document.createElement("div");
-    removeZone.className = "sv-hcs-remove-zone" + (selectedBundleBayIdx >= 0 && slots[selectedBundleBayIdx] ? " is-active" : "");
+    removeZone.className = "sv-hcs-remove-zone" + ((selectedBundleBayIdx >= 0 && slots[selectedBundleBayIdx]) || lastHcsRemoved ? " is-active" : "");
     removeZone.setAttribute("data-sv-drop-remove", "true");
     var selItem = selectedBundleBayIdx >= 0 ? slots[selectedBundleBayIdx] : null;
     var rmText = document.createElement("div");
@@ -327,11 +347,31 @@
       rmBtn.type = "button";
       rmBtn.className = "sv-hcs-remove-zone__btn";
       rmBtn.setAttribute("data-sv-dont-want-btn", "");
-      rmBtn.textContent = "Don't want it ×";
+      rmBtn.textContent = "Remove BAY 0" + (selectedBundleBayIdx + 1) + " ×";
       rmActions.appendChild(rmBtn);
       removeZone.appendChild(rmActions);
+    } else if (lastHcsRemoved && lastHcsRemoved.item) {
+      rmText.textContent = "Removed " + (lastHcsRemoved.item.title || "item") + " from BAY 0" + (lastHcsRemoved.idx + 1) + " — pick a replacement below or restore:";
+      removeZone.appendChild(rmText);
+      var undoActions = document.createElement("div");
+      undoActions.className = "sv-hcs-remove-zone__actions";
+      var undoBtn = document.createElement("button");
+      undoBtn.type = "button";
+      undoBtn.className = "sv-hcs-remove-zone__undo";
+      undoBtn.setAttribute("data-sv-hcs-undo-btn", "");
+      undoBtn.textContent = "Undo Restore ↺";
+      undoBtn.addEventListener("click", function () {
+        if (!lastHcsRemoved) return;
+        var rec = lastHcsRemoved;
+        lastHcsRemoved = null;
+        slots[rec.idx] = rec.item;
+        selectedBundleBayIdx = rec.idx;
+        onChanged("Restored " + (rec.item.title || "item") + " into BAY 0" + (rec.idx + 1));
+      });
+      undoActions.appendChild(undoBtn);
+      removeZone.appendChild(undoActions);
     } else {
-      rmText.textContent = "Drag any item directly out of the 3D tray (or drop here) to remove — drag below cards straight into a 3D bay to add";
+      rmText.textContent = "Tap × on any bay pill above, or drag a bay pill / 3D item here to remove — drag cards below into a 3D bay to add";
       removeZone.appendChild(rmText);
     }
 
@@ -352,7 +392,9 @@
       try {
         var p = JSON.parse(raw);
         if (p.kind === "slot" && typeof p.fromIdx === "number" && slots[p.fromIdx]) {
-          var removedTitle = slots[p.fromIdx].title;
+          var removedItem = slots[p.fromIdx];
+          var removedTitle = removedItem.title;
+          lastHcsRemoved = { idx: p.fromIdx, item: removedItem };
           slots[p.fromIdx] = null;
           selectedBundleBayIdx = p.fromIdx;
           onChanged("Removed " + removedTitle + " from BAY 0" + (p.fromIdx + 1) + " — pick a replacement below");
@@ -363,8 +405,10 @@
     if (dwBtn) {
       dwBtn.addEventListener("click", function () {
         if (selectedBundleBayIdx >= 0 && slots[selectedBundleBayIdx]) {
-          var rt = slots[selectedBundleBayIdx].title;
+          var removedItem = slots[selectedBundleBayIdx];
+          var rt = removedItem.title;
           var clearedIdx = selectedBundleBayIdx;
+          lastHcsRemoved = { idx: clearedIdx, item: removedItem };
           slots[clearedIdx] = null;
           onChanged("Removed " + rt + " from BAY 0" + (clearedIdx + 1) + " — pick a replacement below");
         }
@@ -957,8 +1001,17 @@
       visualEl.style.position = "relative";
       stageBox = document.createElement("div");
       stageBox.setAttribute("data-sv-scene-3d-box", "true");
-      stageBox.style.cssText = "width:100%;height:100%;min-height:320px;";
+      stageBox.style.cssText = "width:100%;height:100%;min-height:320px;cursor:pointer;";
       visualEl.appendChild(stageBox);
+
+      if (window.SpaceVanta && typeof window.SpaceVanta.bindSafeTapPromote === "function") {
+        window.SpaceVanta.bindSafeTapPromote(stageBox, function () {
+          var cur = SCENE_PRODUCTS[activeSceneIdx] || SCENE_PRODUCTS[0];
+          if (models.scene && typeof models.scene.promoteModal === "function") {
+            models.scene.promoteModal(cur.sku, "SpaceVanta · " + cur.label, stageBox);
+          }
+        }, { maxMovePx: 8, maxDurationMs: 320 });
+      }
 
       var switcher = document.createElement("div");
       switcher.className = "sv-hcs-scene-dock";

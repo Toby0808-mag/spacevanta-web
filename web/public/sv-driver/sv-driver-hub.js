@@ -2113,10 +2113,109 @@
     })
   });
 
+  /**
+   * Global anti-misclick single-tap model promotion helper (applicable to ALL models:
+   * Bundle Cold2D, HCS Bundle Peek, HCS Scene inline 3D, Hero Bridge, MTO preview).
+   * Fires ONLY on an intentional primary tap:
+   *   - Primary pointer (left mouse / single touch), zero multi-touch
+   *   - Pointer displacement <= maxMovePx (default 8px — never fires on scroll or 3D orbit drag)
+   *   - Press duration <= maxDurationMs (default 380ms — never fires on long-press / text selection)
+   *   - Window scroll drift <= 4px (never fires during inertial scroll stop)
+   *   - Ignores inner buttons/links/inputs unless matched by opts.allowSelector
+   *   - 300ms cooldown throttle against double-firing
+   */
+  function bindSafeTapPromote(el, onPromote, opts) {
+    if (!el || typeof onPromote !== 'function') return function () {};
+    var cfg = opts || {};
+    var maxMove = typeof cfg.maxMovePx === 'number' ? cfg.maxMovePx : 8;
+    var maxDur = typeof cfg.maxDurationMs === 'number' ? cfg.maxDurationMs : 380;
+    var cooldownMs = typeof cfg.cooldownMs === 'number' ? cfg.cooldownMs : 300;
+    var ignoreSel = cfg.ignoreSelector || 'button, a, input, select, textarea, label, [data-sv-no-promote]';
+    var allowSel = cfg.allowSelector || '';
+
+    var down = null;
+    var activePointers = 0;
+    var lastFireAt = 0;
+
+    function isIgnoredTarget(target) {
+      if (!target || typeof target.closest !== 'function') return false;
+      if (allowSel && target.closest(allowSel)) return false;
+      var hit = target.closest(ignoreSel);
+      if (!hit || hit === el) return false;
+      return true;
+    }
+
+    function onPointerDown(e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      activePointers++;
+      if (activePointers > 1) { down = null; return; }
+      if (isIgnoredTarget(e.target)) { down = null; return; }
+      down = {
+        id: e.pointerId,
+        x: e.clientX,
+        y: e.clientY,
+        t: performance.now(),
+        scrollX: global.scrollX || 0,
+        scrollY: global.scrollY || 0,
+        target: e.target
+      };
+    }
+
+    function onPointerCancel() {
+      activePointers = Math.max(0, activePointers - 1);
+      down = null;
+    }
+
+    function onPointerUp(e) {
+      activePointers = Math.max(0, activePointers - 1);
+      if (!down || e.pointerId !== down.id) return;
+      var d = down;
+      down = null;
+      if (isIgnoredTarget(e.target)) return;
+      var dist = Math.hypot(e.clientX - d.x, e.clientY - d.y);
+      var dur = performance.now() - d.t;
+      var scrollDrift = Math.hypot((global.scrollX || 0) - d.scrollX, (global.scrollY || 0) - d.scrollY);
+      if (dist > maxMove || dur > maxDur || scrollDrift > 4) return;
+      var now = performance.now();
+      if (now - lastFireAt < cooldownMs) return;
+      lastFireAt = now;
+      if (typeof cfg.shouldPromote === 'function' && !cfg.shouldPromote(e, d)) return;
+      onPromote(e, d.target);
+    }
+
+    function onKeyDown(e) {
+      if (cfg.keyboard === false) return;
+      if (e.target !== el) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        var now = performance.now();
+        if (now - lastFireAt < cooldownMs) return;
+        lastFireAt = now;
+        e.preventDefault();
+        onPromote(e, el);
+      }
+    }
+
+    el.setAttribute('data-sv-tap-promote', 'ready');
+    el.addEventListener('pointerdown', onPointerDown);
+    el.addEventListener('pointerup', onPointerUp);
+    el.addEventListener('pointercancel', onPointerCancel);
+    el.addEventListener('keydown', onKeyDown);
+
+    return function unbind() {
+      el.removeEventListener('pointerdown', onPointerDown);
+      el.removeEventListener('pointerup', onPointerUp);
+      el.removeEventListener('pointercancel', onPointerCancel);
+      el.removeEventListener('keydown', onKeyDown);
+    };
+  }
+
+  SV.bindSafeTapPromote = bindSafeTapPromote;
+
   SV.models = Object.freeze({
-    __version: '1.6.0',
+    __version: '1.7.0',
     r2Root: getR2Root,
     resolveR2: resolveR2,
+    bindSafeTapPromote: bindSafeTapPromote,
     flags: getFlags,
     stats: function () {
       return {
