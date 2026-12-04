@@ -14,10 +14,12 @@ BASE|B005|sv-core|window.SpaceVanta：market/season/api/slots；失败静默回�
 
 ## 2. 施工前已读 REVIEWS（REVIEW|时间|分支|标签|看到的失败条数）
 <!-- REVIEWS -->
+REVIEW|2026-12-04 09:50|ag/model-driver-lock-v126|global driver ownership (protocol 12),reviewed b001-b005,sline <head> integrity,v4.2/v4.3 gates & tool_policy|0
 <!-- /REVIEWS -->
 
 ## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
 <!-- TRIES -->
+TRY|T0001|2026-12-04 09:52|ag/model-driver-lock-v126|PASS|bundle-v1-float-b,hcs-bundle,mto-card-3d,scene-3d,sv-driver|Lock global 3D driver layer & fix all 4 model-layer issues for v1-2-6|Aligned Scene R2 subdirectory paths; fixed HCS bundle height:auto & click-to-promote; upgraded MTO center/satellites to upright 3D architectural specimen cards + global sv-mto-float.css; upgraded standalone /pages/bundles to V1-Float-B with R2 URLs, SVGlbStage non-clobber, fallback dedupe, and live Playwright WebGL verification (0 errors)|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）

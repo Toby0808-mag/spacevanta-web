@@ -1,0 +1,183 @@
+{{#var sv_rf_css = "sv-routine-fusion/sv-routine-fusion.css" | asset_url() /}}
+{{#stylesheet sv_rf_css unique_key=sv_rf_css preload=true rel="stylesheet" /}}
+{{#var sv_bd_css = "sv-bundle-desk/sv-bundle-workspace.css" | asset_url() /}}
+{{#stylesheet sv_bd_css unique_key=sv_bd_css preload=true rel="stylesheet" /}}
+{{#var sv_cold2d_css = "sv-bundle-cold2d/sv-bundle-cold2d-map.css" | asset_url() /}}
+{{#stylesheet sv_cold2d_css unique_key=sv_cold2d_css preload=true rel="stylesheet" /}}
+{{#var sv_vf_css = "sv-bundle/sv-bundle-float-shell.css" | asset_url() /}}
+{{#stylesheet sv_vf_css unique_key=sv_vf_css preload=true rel="stylesheet" /}}
+{{#var sv_p2_css = "sv-bundle/sv-bundle-p2-app.css" | asset_url() /}}
+{{#stylesheet sv_p2_css unique_key=sv_p2_css preload=true rel="stylesheet" /}}
+{{#var sv_bd_base_d = "bundle-child-cold/SV_COLD_B_4000K_empty_tray_6bay_desktop.webp" | asset_url() /}}
+{{#var sv_bd_base_m = "bundle-child-cold/SV_COLD_B_4000K_empty_tray_6bay_mobile.webp" | asset_url() /}}
+{{#var sv_bd_proj_d = "sv-bundle-cold2d/bay-projection.desktop.json" | asset_url() /}}
+{{#var sv_bd_proj_m = "sv-bundle-cold2d/bay-projection.mobile.json" | asset_url() /}}
+{{#var sv_bd_profile = "sv-driver/fx/model/profiles/bundle-tray-b.json" | asset_url() /}}
+{{#var sv_cold2d_js = "sv-bundle-cold2d/sv-bundle-cold2d-map.js" | asset_url() /}}
+{{#var sv_unified_js = "sv-bundle/sv-bundle-unified-driver.bundle.js" | asset_url() /}}
+{{#var sv_p2_js = "sv-bundle/sv-bundle-p2-app.js" | asset_url() /}}
+
+<section
+  id="sv-bundle-atelier-desk-{{ section.id }}"
+  class="sv-bd-page sv-bd-page--v3"
+  data-sv-module="sv_bundle_atelier_desk_v01"
+  data-sv-l5="L5@v03"
+  data-sv-layout-variant="{{ section.settings.layout_variant | default("float_b") }}"
+  data-sv-permission-scope="cross_pool_plus_scene"
+  data-sv-view-mode="bundle_standalone"
+  data-sv-state="bundle_idle"
+  data-sv-mto-route="{{ section.settings.mto_route | default("/pages/mto") }}"
+  data-sv-lab-route="{{ section.settings.lab_route | default("/pages/quality-lab-reports") }}"
+  data-sv-routines-route="{{ section.settings.routines_route | default("/pages/routines") }}"
+>
+  <div class="sv-bd-inner">
+    <header class="sv-bd-masthead" data-sv-seam="primary">
+      <div class="sv-bd-masthead__row">
+        <div class="sv-bd-masthead__copy">
+          <div class="sv-bd-eyebrow-row">
+            <span class="sv-bd-ecosystem-slot" data-sv-ecosystem-slot>
+              <span translate="no" class="notranslate">SpaceVanta</span> · Series B Spatial Atelier · One DDP Parcel
+            </span>
+            <span class="sv-bd-chip sv-bd-chip--sage">3 Items 5% · 4–5 Items 8% · 6 Bays 10%</span>
+          </div>
+          <h1 class="sv-bd-h1">
+            {{ section.settings.heading | default("Build Your Everyday Box in Under Two Minutes.") }}
+          </h1>
+          <p class="sv-bd-sub">
+            {{ section.settings.subtitle | default("Pick 3 to 6 calibrated coffee, pantry, clean-snack, or compact vessel pieces. Save 5%, 8%, or 10% in one DDP consolidated parcel.") }}
+          </p>
+        </div>
+
+        <div class="sv-bd-masthead__links">
+          <a class="sv-bd-link" data-sv-bd-routines-link href="{{ section.settings.routines_route | default("/pages/routines") }}">
+            Browse Curated <span translate="no" class="notranslate">Scene</span> Routines
+          </a>
+          <a class="sv-bd-link" data-sv-bd-mto-link href="{{ section.settings.mto_route | default("/pages/mto") }}">
+            Custom <span translate="no" class="notranslate">MTO</span> Studio
+          </a>
+          <a class="sv-bd-link" data-sv-bd-lab-link href="{{ section.settings.lab_route | default("/pages/quality-lab-reports") }}">
+            View Lab Archive (CNAS / ISO 17025)
+          </a>
+        </div>
+      </div>
+
+      <div class="sv-bd-passport-wrap" data-sv-bd-passport-wrap>
+        {{#component "sv-routine-fusion/sv-ddp-passport" /}}
+      </div>
+    </header>
+
+    <div
+      class="sv-bd-p2-stage"
+      data-sv-seam="secondary"
+      data-sv-bundle-p2-host
+      data-layout-variant="{{ section.settings.layout_variant | default("float_b") }}"
+      data-permission-scope="cross_pool_plus_scene"
+      data-base-desktop="{{ sv_bd_base_d }}"
+      data-base-mobile="{{ sv_bd_base_m }}"
+      data-proj-desktop="{{ sv_bd_proj_d }}"
+      data-proj-mobile="{{ sv_bd_proj_m }}"
+      data-profile-url="{{ sv_bd_profile }}"
+      data-standalone-url="/pages/bundles"
+    >
+      <noscript>
+        <p class="sv-bd-sub">Enable JavaScript to inspect the interactive 6-Bay Series B <span translate="no" class="notranslate">Bundle</span> Tray.</p>
+      </noscript>
+    </div>
+
+    <footer class="sv-bd-operator-foot" data-sv-seam="edge">
+      <p class="sv-bd-operator-note">
+        Operated directly by Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (Dongguan, China). Hong Kong entity acts solely for Stripe payment processing.
+      </p>
+    </footer>
+  </div>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Build Your Everyday Box in Under Two Minutes.",
+    "description": "Curate 3 to 6 calibrated SpaceVanta coffee, pantry, clean-snack, or compact vessel items in one DDP parcel.",
+    "url": "https://spacevanta.com/pages/bundles",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "SpaceVanta",
+      "url": "https://spacevanta.com"
+    },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://spacevanta.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Bundle Workspace", "item": "https://spacevanta.com/pages/bundles" }
+      ]
+    }
+  }
+  </script>
+</section>
+
+<script src="{{ sv_cold2d_js }}" defer></script>
+<script src="{{ sv_unified_js }}" defer></script>
+<script src="{{ sv_p2_js }}" defer></script>
+
+{{#schema}}
+{
+  "name": "t:sections.sv_bundle_desk.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.sv_bundle_desk.heading_label",
+      "default": "Build Your Everyday Box in Under Two Minutes."
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "t:sections.sv_bundle_desk.subtitle_label",
+      "default": "Pick 3 to 6 calibrated coffee, pantry, clean-snack, or compact vessel pieces. Save 5%, 8%, or 10% in one DDP consolidated parcel."
+    },
+    {
+      "type": "select",
+      "id": "layout_variant",
+      "label": "Spatial Float Layout Variant",
+      "default": "float_b",
+      "options": [
+        { "value": "float_b", "label": "V1-Float-B · Side Unified Float Drawer (Default)" },
+        { "value": "float_a", "label": "V1-Float-A · Bottom Compact Float Dock" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "view_variant",
+      "label": "Tray Camera Angle",
+      "default": "three_quarter",
+      "options": [
+        { "value": "three_quarter", "label": "Three-Quarter Isometric (Default)" },
+        { "value": "top_ortho", "label": "Top-Down Archival Grid" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "mto_route",
+      "label": "MTO Studio Route",
+      "default": "/pages/mto"
+    },
+    {
+      "type": "text",
+      "id": "lab_route",
+      "label": "Lab Reports Route",
+      "default": "/pages/quality-lab-reports"
+    },
+    {
+      "type": "text",
+      "id": "routines_route",
+      "label": "Scene Routines Route",
+      "default": "/pages/routines"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.sv_bundle_desk.name",
+      "category": "t:sections.sv_bundle_desk.category"
+    }
+  ]
+}
+{{/schema}}

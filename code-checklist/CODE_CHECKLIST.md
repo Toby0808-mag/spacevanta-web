@@ -1,25 +1,72 @@
 # Antigravity 代码清单：全局/驱动层共用代码
 
-PULLED_SHA:
-UPDATED_AT:
-UPDATED_BY:
+PULLED_SHA: 24aad728244f3b1e2335250f294995fed0e81ab0
+UPDATED_AT: 2026-12-04 09:52
+UPDATED_BY: ag/model-driver-lock-v126
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
 
 ## 1. 在途施工锁
 <!-- LOCKS -->
+LOCK|ag/model-driver-lock-v126|web/components/sv-dna-head.html|24aad72824|2026-12-04 09:50|DONE
+LOCK|ag/model-driver-lock-v126|web/public/sv-driver/sv-driver-hub.js|24aad72824|2026-12-04 09:50|DONE
+LOCK|ag/model-driver-lock-v126|web/public/sv-driver/sv-glb-stage.js|24aad72824|2026-12-04 09:50|DONE
+LOCK|ag/model-driver-lock-v126|web/public/sv-driver/sv-glb-stage.bundle.js|24aad72824|2026-12-04 09:50|DONE
+LOCK|ag/model-driver-lock-v126|web/public/sv-driver/sv-mto-float.css|24aad72824|2026-12-04 09:50|DONE
+LOCK|ag/model-driver-lock-v126|web/public/sv-bundle/sv-bundle-unified-driver.mjs|24aad72824|2026-12-04 09:50|DONE
+LOCK|ag/model-driver-lock-v126|web/public/sv-bundle/sv-bundle-unified-driver.bundle.js|24aad72824|2026-12-04 09:50|DONE
+LOCK|ag/model-driver-lock-v126|web/public/sv-bundle/sv-bundle-p2-app.js|24aad72824|2026-12-04 09:50|DONE
+LOCK|ag/model-driver-lock-v126|web/public/sv-home-core-showcase/sv-home-core-showcase.css|24aad72824|2026-12-04 09:50|DONE
+LOCK|ag/model-driver-lock-v126|web/public/sv-home-core-showcase/sv-home-core-showcase.js|24aad72824|2026-12-04 09:50|DONE
+LOCK|ag/model-driver-lock-v126|web/public/sv-routine-fusion/sv-fusion-tray.js|24aad72824|2026-12-04 09:50|DONE
 <!-- /LOCKS -->
 
 ## 2. 文件台账
 <!-- FILES -->
+FILE|contracts/ENDPOINTS.md|e014d7491779|4427640|v1-2-6|cx
+FILE|web/components/sv-dna-body.html|a6756e2a0374|24aad72|v1-2-6|ag
+FILE|web/components/sv-dna-head.html|48c64e7f03c3|04ca6a2|v1-2-6|ag
+FILE|web/i18n/en.schema.json|0fc636c84028|24aad72|v1-2-6|ag
+FILE|web/i18n/id.schema.json|c97a0562400c|24aad72|v1-2-6|ag
+FILE|web/i18n/ja.schema.json|bbfc17ea436d|24aad72|v1-2-6|ag
+FILE|web/i18n/ms.schema.json|399603ac79f8|24aad72|v1-2-6|ag
+FILE|web/i18n/th.schema.json|9db3d3e59fd7|24aad72|v1-2-6|ag
+FILE|web/i18n/vi.schema.json|848cbf48da33|24aad72|v1-2-6|ag
+FILE|web/i18n/zh-hans-cn.schema.json|97244885cde3|24aad72|v1-2-6|ag
+FILE|web/i18n/zh-hant-tw.schema.json|c2865604c500|24aad72|v1-2-6|ag
+FILE|web/public/sv-bundle/sv-bundle-p2-app.js|d797526dedf0|04ca6a2|v1-2-6|ag
+FILE|web/public/sv-bundle/sv-bundle-unified-driver.bundle.js|34321125390b|04ca6a2|v1-2-6|ag
+FILE|web/public/sv-bundle/sv-bundle-unified-driver.mjs|5b519c0360a8|04ca6a2|v1-2-6|ag
+FILE|web/public/sv-dna/sv-core.js|fa4dd04cab53|24aad72|v1-2-6|ag
+FILE|web/public/sv-driver/sv-driver-hub.js|5d5affaffa59|04ca6a2|v1-2-6|ag
+FILE|web/public/sv-driver/sv-glb-stage.bundle.js|50078267fbea|04ca6a2|v1-2-6|ag
+FILE|web/public/sv-driver/sv-glb-stage.js|46e8040118fd|04ca6a2|v1-2-6|ag
+FILE|web/public/sv-driver/sv-mto-float.css|81bd81268184|04ca6a2|v1-2-6|ag
+FILE|web/public/sv-home-core-showcase/sv-home-core-showcase.css|54a106b27d04|04ca6a2|v1-2-6|ag
+FILE|web/public/sv-home-core-showcase/sv-home-core-showcase.js|5d13740b315f|04ca6a2|v1-2-6|ag
+FILE|web/public/sv-routine-fusion/sv-fusion-tray.js|78cebac94de7|04ca6a2|v1-2-6|ag
+FILE|web/theme.config.json|1419ac9718b8|24aad72|v1-2-6|ag
+FILE|web/theme.schema.json|b948d12edd07|24aad72|v1-2-6|ag
+FILE|workers/README.md|bf0b4b12515e|24aad72|v1-2-6|cx
+FILE|workers/REGISTRY.md|57ab5428a8c2|24aad72|v1-2-6|cx
+FILE|workers/bundle/src/index.js|c3bbc5cf6f56|24aad72|v1-2-6|cx
+FILE|workers/market-festival/BRIEF.md|4cfa24096200|24aad72|v1-2-6|cx
+FILE|workers/market-festival/src/index.js|eafb48e6490e|24aad72|v1-2-6|cx
+FILE|workers/mto-status/MAINTENANCE.md|74fd9d85e5f1|24aad72|v1-2-6|cx
+FILE|workers/mto-status/src/index.js|e3de1a1fd3dc|24aad72|v1-2-6|cx
+FILE|workers/promotion/BRIEF.md|18ff8297ed62|24aad72|v1-2-6|cx
+FILE|workers/promotion/src/index.js|66bc5e29c89f|24aad72|v1-2-6|cx
+FILE|workers/shipping-intelligence/src/index.js|a4cd4208bfde|24aad72|v1-2-6|cx
 <!-- /FILES -->
 
 ## 3. 变更记录
 <!-- CHANGES -->
+CHG|2026-12-04 09:52|ag/model-driver-lock-v126|v1-2-6|无文件变动
 <!-- /CHANGES -->
 
 ## 4. 拉取记录
 <!-- PULLS -->
+PULL|ag/model-driver-lock-v126|24aad72824|2026-12-04 09:50|无重叠
 <!-- /PULLS -->
 
 ## 5. 依赖其他模板内部组件（DEP|被依赖模板|路径|被依赖方基线SHA|时间）
