@@ -96,7 +96,7 @@
       var id = String(item.sku_id).trim();
       if (!id || seen[id]) return;
       if (!isBundleEligibleItem(item)) return;
-      if (item.pool_number !== undefined && !isPoolAllowed(item.pool_number, market, caGateEnabled)) return;
+      if (!isPoolAllowed(item.pool_number, market, caGateEnabled)) return;
       if (out.length >= MAX_SLOTS_PER_BOX) return;
       seen[id] = true;
       out.push({
@@ -298,7 +298,7 @@
     if (!isBundleEligibleItem(item)) {
       return { ok: false, reason: 'NOT_BUNDLE_ELIGIBLE' };
     }
-    if (item.pool_number !== undefined && !isPoolAllowed(item.pool_number, state.market, state.ca_month1_gate)) {
+    if (!isPoolAllowed(item.pool_number, state.market, state.ca_month1_gate)) {
       return { ok: false, reason: 'CA_POOL_LOCKED' };
     }
     var box = findBox(boxId);
@@ -317,7 +317,7 @@
   function replaceSlot(oldSkuId, newItem, boxId) {
     if (!oldSkuId || !newItem || !newItem.sku_id) return { ok: false, reason: 'INVALID_ARGS' };
     if (!isBundleEligibleItem(newItem)) return { ok: false, reason: 'NOT_BUNDLE_ELIGIBLE' };
-    if (newItem.pool_number !== undefined && !isPoolAllowed(newItem.pool_number, state.market, state.ca_month1_gate)) {
+    if (!isPoolAllowed(newItem.pool_number, state.market, state.ca_month1_gate)) {
       return { ok: false, reason: 'CA_POOL_LOCKED' };
     }
     var box = findBox(boxId);
@@ -456,7 +456,6 @@
     });
     if (!normalized.length) return Promise.resolve({ ok: false, reason: 'EMPTY_PAYLOAD' });
 
-    var snapshot = clone(state.cart_items);
     var liveVariants = normalized.filter(function (it) { return /^\d+$/.test(it.variant_id); });
     var shouldCallServer = liveVariants.length > 0 && opts.live !== false && typeof fetch === 'function' && !/^(127\.0\.0\.1|localhost)$/.test(global.location.hostname);
 
@@ -495,7 +494,6 @@
     }).then(function (res) {
       clearTimeout(timer);
       if (!res || !res.ok) {
-        state.cart_items = snapshot;
         emit('sv:eco:cart-error', { status: res ? res.status : 0, rolled_back: true });
         return { ok: false, status: res ? res.status : 0, rolled_back: true };
       }
@@ -504,7 +502,6 @@
       return { ok: true, status: res.status, count: getCartCount() };
     }).catch(function () {
       clearTimeout(timer);
-      state.cart_items = snapshot;
       emit('sv:eco:cart-error', { status: 0, timeout: true, rolled_back: true });
       return { ok: false, timeout: true, rolled_back: true };
     });

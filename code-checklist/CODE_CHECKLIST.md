@@ -1,7 +1,7 @@
 # Antigravity 代码清单：全局/驱动层共用代码
 
 PULLED_SHA: fe170eaa9f015c4d997c20fb01bec66abffdfa97
-UPDATED_AT: 2026-12-05 12:06
+UPDATED_AT: 2026-12-05 12:34
 UPDATED_BY: ag/theme-v2-clean
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
@@ -21,48 +21,49 @@ LOCK|ag/theme-v2-clean|web/sections/footer-group.json|fe170eaa9f|2026-12-05 06:2
 
 ## 2. 文件台账
 <!-- FILES -->
-FILE|contracts/ENDPOINTS.md|e014d7491779|4427640|L5@v01|cx
-FILE|web/components/sv-dna-body.html|91203dc9c5a9|b1165a8|L5@v01|ag
-FILE|web/components/sv-dna-head.html|24f3dc5d9a00|b1165a8|L5@v01|ag
-FILE|web/components/sv-fulfillment-tag.html|55a4288e5398|b1165a8|L5@v01|ag
-FILE|web/i18n/en.schema.json|0fc636c84028|24aad72|L5@v01|ag
-FILE|web/i18n/id.schema.json|c97a0562400c|24aad72|L5@v01|ag
-FILE|web/i18n/ja.schema.json|bbfc17ea436d|24aad72|L5@v01|ag
-FILE|web/i18n/ms.schema.json|399603ac79f8|24aad72|L5@v01|ag
-FILE|web/i18n/th.schema.json|9db3d3e59fd7|24aad72|L5@v01|ag
-FILE|web/i18n/vi.schema.json|848cbf48da33|24aad72|L5@v01|ag
-FILE|web/i18n/zh-hans-cn.schema.json|97244885cde3|24aad72|L5@v01|ag
-FILE|web/i18n/zh-hant-tw.schema.json|c2865604c500|24aad72|L5@v01|ag
-FILE|web/layout/theme.html|d48132e0526a|b1165a8|L5@v01|ag
-FILE|web/public/sv-core/sv-bedrock-v2.css|f265e5257fd3|b1165a8|L5@v01|ag
-FILE|web/public/sv-core/sv-eco-store.js|8eafc8488948|b1165a8|L5@v01|ag
-FILE|web/public/sv-core/sv-palette-v1.3.0.css|05416333d351|b1165a8|L5@v01|ag
-FILE|web/public/sv-dna/dna.css|9e1a52e67e59|b1165a8|L5@v01|ag
-FILE|web/public/sv-dna/sv-core.js|b2b0c7c51bb6|b1165a8|L5@v01|ag
-FILE|web/public/sv-driver/fx/REGISTRY.json|4cd7e378364f|b1165a8|L5@v01|ag
-FILE|web/public/sv-driver/fx/sv-fx-bedrock-v2.css|de7469d2e865|b1165a8|L5@v01|ag
-FILE|web/public/sv-driver/sv-driver-core.js|a34c5e32800a|b1165a8|L5@v01|ag
-FILE|web/sections/footer-group.json|c955585290b8|b1165a8|L5@v01|ag
-FILE|web/sections/header-group.json|f0c34a0536da|b1165a8|L5@v01|ag
-FILE|web/theme.config.json|c959ade1a023|b1165a8|L5@v01|ag
-FILE|web/theme.schema.json|16f0f2eff8db|b1165a8|L5@v01|ag
-FILE|workers/README.md|bf0b4b12515e|24aad72|L5@v01|cx
-FILE|workers/REGISTRY.md|57ab5428a8c2|24aad72|L5@v01|cx
-FILE|workers/bundle/src/index.js|c3bbc5cf6f56|24aad72|L5@v01|cx
-FILE|workers/index.js|5cdca308a2ae|b1a93cc|L5@v01|cx
-FILE|workers/market-festival/BRIEF.md|4cfa24096200|24aad72|L5@v01|cx
-FILE|workers/market-festival/src/index.js|eafb48e6490e|24aad72|L5@v01|cx
-FILE|workers/mto-status/MAINTENANCE.md|74fd9d85e5f1|24aad72|L5@v01|cx
-FILE|workers/mto-status/src/index.js|e3de1a1fd3dc|24aad72|L5@v01|cx
-FILE|workers/promotion/BRIEF.md|18ff8297ed62|24aad72|L5@v01|cx
-FILE|workers/promotion/src/index.js|66bc5e29c89f|24aad72|L5@v01|cx
-FILE|workers/shipping-intelligence/src/index.js|a4cd4208bfde|24aad72|L5@v01|cx
+FILE|contracts/ENDPOINTS.md|e014d7491779|4427640|L5@v02|cx
+FILE|web/components/sv-dna-body.html|91203dc9c5a9|c887ff8|L5@v02|ag
+FILE|web/components/sv-dna-head.html|24f3dc5d9a00|c887ff8|L5@v02|ag
+FILE|web/components/sv-fulfillment-tag.html|55a4288e5398|b1165a8|L5@v02|ag
+FILE|web/i18n/en.schema.json|0fc636c84028|24aad72|L5@v02|ag
+FILE|web/i18n/id.schema.json|c97a0562400c|24aad72|L5@v02|ag
+FILE|web/i18n/ja.schema.json|bbfc17ea436d|24aad72|L5@v02|ag
+FILE|web/i18n/ms.schema.json|399603ac79f8|24aad72|L5@v02|ag
+FILE|web/i18n/th.schema.json|9db3d3e59fd7|24aad72|L5@v02|ag
+FILE|web/i18n/vi.schema.json|848cbf48da33|24aad72|L5@v02|ag
+FILE|web/i18n/zh-hans-cn.schema.json|97244885cde3|24aad72|L5@v02|ag
+FILE|web/i18n/zh-hant-tw.schema.json|c2865604c500|24aad72|L5@v02|ag
+FILE|web/layout/theme.html|d48132e0526a|c887ff8|L5@v02|ag
+FILE|web/public/sv-core/sv-bedrock-v2.css|f265e5257fd3|c887ff8|L5@v02|ag
+FILE|web/public/sv-core/sv-eco-store.js|e417b457ffd7|c887ff8|L5@v02|ag
+FILE|web/public/sv-core/sv-palette-v1.3.0.css|05416333d351|c887ff8|L5@v02|ag
+FILE|web/public/sv-dna/dna.css|9e1a52e67e59|c887ff8|L5@v02|ag
+FILE|web/public/sv-dna/sv-core.js|b2b0c7c51bb6|c887ff8|L5@v02|ag
+FILE|web/public/sv-driver/fx/REGISTRY.json|4cd7e378364f|b1165a8|L5@v02|ag
+FILE|web/public/sv-driver/fx/sv-fx-bedrock-v2.css|de7469d2e865|c887ff8|L5@v02|ag
+FILE|web/public/sv-driver/sv-driver-core.js|1cf898fd6d57|c887ff8|L5@v02|ag
+FILE|web/sections/footer-group.json|c955585290b8|b1165a8|L5@v02|ag
+FILE|web/sections/header-group.json|f0c34a0536da|b1165a8|L5@v02|ag
+FILE|web/theme.config.json|c959ade1a023|c887ff8|L5@v02|ag
+FILE|web/theme.schema.json|16f0f2eff8db|c887ff8|L5@v02|ag
+FILE|workers/README.md|bf0b4b12515e|24aad72|L5@v02|cx
+FILE|workers/REGISTRY.md|57ab5428a8c2|24aad72|L5@v02|cx
+FILE|workers/bundle/src/index.js|c3bbc5cf6f56|24aad72|L5@v02|cx
+FILE|workers/index.js|5cdca308a2ae|b1a93cc|L5@v02|cx
+FILE|workers/market-festival/BRIEF.md|4cfa24096200|24aad72|L5@v02|cx
+FILE|workers/market-festival/src/index.js|eafb48e6490e|24aad72|L5@v02|cx
+FILE|workers/mto-status/MAINTENANCE.md|74fd9d85e5f1|24aad72|L5@v02|cx
+FILE|workers/mto-status/src/index.js|e3de1a1fd3dc|24aad72|L5@v02|cx
+FILE|workers/promotion/BRIEF.md|18ff8297ed62|24aad72|L5@v02|cx
+FILE|workers/promotion/src/index.js|66bc5e29c89f|24aad72|L5@v02|cx
+FILE|workers/shipping-intelligence/src/index.js|a4cd4208bfde|24aad72|L5@v02|cx
 <!-- /FILES -->
 
 ## 3. 变更记录
 <!-- CHANGES -->
 CHG|2026-12-05 06:41|ag/theme-v2-clean|L5@v01|M:web/components/sv-dna-body.html M:web/public/sv-dna/sv-core.js M:web/theme.config.json M:web/theme.schema.json
 CHG|2026-12-05 12:06|ag/theme-v2-clean|L5@v01|M:web/components/sv-dna-body.html A:web/components/sv-dna-head.html A:web/components/sv-fulfillment-tag.html A:web/layout/theme.html A:web/public/sv-core/sv-bedrock-v2.css A:web/public/sv-core/sv-eco-store.js A:web/public/sv-core/sv-palette-v1.3.0.css A:web/public/sv-dna/dna.css M:web/public/sv-dna/sv-core.js A:web/public/sv-driver/fx/REGISTRY.json A:web/public/sv-driver/fx/sv-fx-bedrock-v2.css A:web/public/sv-driver/sv-driver-core.js A:web/sections/footer-group.json A:web/sections/header-group.json M:web/theme.config.json M:web/theme.schema.json
+CHG|2026-12-05 12:34|ag/theme-v2-clean|L5@v02|M:web/components/sv-dna-body.html A:web/components/sv-dna-head.html A:web/components/sv-fulfillment-tag.html A:web/layout/theme.html A:web/public/sv-core/sv-bedrock-v2.css A:web/public/sv-core/sv-eco-store.js A:web/public/sv-core/sv-palette-v1.3.0.css A:web/public/sv-dna/dna.css M:web/public/sv-dna/sv-core.js A:web/public/sv-driver/fx/REGISTRY.json A:web/public/sv-driver/fx/sv-fx-bedrock-v2.css A:web/public/sv-driver/sv-driver-core.js A:web/sections/footer-group.json A:web/sections/header-group.json M:web/theme.config.json M:web/theme.schema.json
 <!-- /CHANGES -->
 
 ## 4. 拉取记录
@@ -84,6 +85,10 @@ SRC|20261205-120658_ag-theme-v2-clean|ag/theme-v2-clean|web/components/sv-dna-bo
 SRC|20261205-120658_ag-theme-v2-clean|ag/theme-v2-clean|web/public/sv-dna/sv-core.js|fe170eaa9f|KEPT
 SRC|20261205-120658_ag-theme-v2-clean|ag/theme-v2-clean|web/theme.config.json|fe170eaa9f|KEPT
 SRC|20261205-120658_ag-theme-v2-clean|ag/theme-v2-clean|web/theme.schema.json|fe170eaa9f|KEPT
+SRC|20261205-123433_ag-theme-v2-clean|ag/theme-v2-clean|web/components/sv-dna-body.html|fe170eaa9f|KEPT
+SRC|20261205-123433_ag-theme-v2-clean|ag/theme-v2-clean|web/public/sv-dna/sv-core.js|fe170eaa9f|KEPT
+SRC|20261205-123433_ag-theme-v2-clean|ag/theme-v2-clean|web/theme.config.json|fe170eaa9f|KEPT
+SRC|20261205-123433_ag-theme-v2-clean|ag/theme-v2-clean|web/theme.schema.json|fe170eaa9f|KEPT
 <!-- /SOURCES -->
 
 ## 7. 异常与人工备注

@@ -1243,6 +1243,22 @@
     });
   }
 
+  function normalizeShippingPayload(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    var ddpIncluded = raw.ddp_included === true || raw.dutiesTaxesIncluded === true;
+    if (!ddpIncluded) return null;
+    return Object.assign({}, raw, {
+      ddp_included: true,
+      eta_regular_days: raw.eta_regular_days || raw.etaText || (raw.standard && raw.standard.etaText) || '',
+      free_sea_threshold_minor: typeof raw.free_sea_threshold_minor === 'number'
+        ? raw.free_sea_threshold_minor
+        : (typeof raw.freeShippingThresholdMinor === 'number' ? raw.freeShippingThresholdMinor : undefined),
+      air_copay_minor: typeof raw.air_copay_minor === 'number'
+        ? raw.air_copay_minor
+        : (typeof raw.airUpgradeMinor === 'number' ? raw.airUpgradeMinor : undefined)
+    });
+  }
+
   function hydrateShipping(opts) {
     opts = opts || {};
     var host = document.querySelector('[data-sv-dna]');
@@ -1254,16 +1270,57 @@
     }
     var store = SV.ecoStore;
     var st = store ? store.getState() : { market: 'en-us' };
+    var meta = store ? store.getMarketMeta(st.market) : { code: 'us', currency: 'USD' };
     var summary = store ? store.getBoxSummary() : { subtotal_minor: 0, has_mto_express: false };
     var base = endpoint.replace(/\/+$/, '');
-    var url = opts.url || (base + '/v2/shipping/quote?market=' + encodeURIComponent(st.market) +
-      '&pre_discount_minor=' + encodeURIComponent(summary.subtotal_minor) +
-      '&has_mto_express=' + (summary.has_mto_express ? 'true' : 'false') +
-      '&has_mto_bespoke=false');
+    var timeoutMs = Math.min(HARD_TIMEOUT_MS, Number(opts.timeoutMs || HARD_TIMEOUT_MS));
 
-    return fetchJsonWithTimeout(url, Math.min(HARD_TIMEOUT_MS, Number(opts.timeoutMs || HARD_TIMEOUT_MS)))
-      .then(function (data) {
-        if (!data || typeof data !== 'object' || data.ddp_included !== true) {
+    var requestPromise;
+    if (opts.url) {
+      requestPromise = fetchJsonWithTimeout(opts.url, timeoutMs);
+    } else if (opts.method === 'GET') {
+      var getUrl = base + '/v2/shipping/quote?market=' + encodeURIComponent(st.market) +
+        '&pre_discount_minor=' + encodeURIComponent(summary.subtotal_minor) +
+        '&has_mto_express=' + (summary.has_mto_express ? 'true' : 'false') +
+        '&has_mto_bespoke=false';
+      requestPromise = fetchJsonWithTimeout(getUrl, timeoutMs);
+    } else {
+      /* Align with live shipping-intelligence Worker contract (POST /quote, contracts/ENDPOINTS.md) */
+      var postUrl = base + '/quote';
+      var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+      var timedOut = false;
+      var timer = setTimeout(function () { timedOut = true; if (ctl) ctl.abort(); }, timeoutMs);
+      requestPromise = fetch(postUrl, {
+        method: 'POST',
+        credentials: 'omit',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          country: (meta.code || 'us').toUpperCase(),
+          market: st.market,
+          currency: meta.currency || 'USD',
+          subtotalMinor: summary.subtotal_minor,
+          pre_discount_minor: summary.subtotal_minor,
+          has_mto_express: summary.has_mto_express,
+          has_mto_bespoke: false
+        }),
+        signal: ctl ? ctl.signal : undefined
+      }).then(function (res) {
+        clearTimeout(timer);
+        if (!res || !res.ok) throw new Error('HTTP_' + (res ? res.status : 0));
+        return res.json();
+      }).catch(function (err) {
+        clearTimeout(timer);
+        if (timedOut || (err && (err.name === 'AbortError' || err.name === 'TimeoutError'))) {
+          throw new Error('TIMEOUT_3000MS');
+        }
+        throw err;
+      });
+    }
+
+    return requestPromise
+      .then(function (raw) {
+        var data = normalizeShippingPayload(raw);
+        if (!data) {
           if (SV.ecoStore) SV.ecoStore.setShippingQuote(null);
           hideAllDynamicShipping();
           return { ok: false, reason: 'EMPTY_PAYLOAD', hidden: true };

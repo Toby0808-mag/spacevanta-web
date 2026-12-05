@@ -1,7 +1,7 @@
 # Antigravity 代码清单：模板「product」内部代码
 
 PULLED_SHA: fe170eaa9f015c4d997c20fb01bec66abffdfa97
-UPDATED_AT: 2026-12-05 12:06
+UPDATED_AT: 2026-12-05 12:34
 UPDATED_BY: ag/theme-v2-clean
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
@@ -13,13 +13,14 @@ LOCK|ag/theme-v2-clean|web/templates/product.json|fe170eaa9f|2026-12-05 06:28|DO
 
 ## 2. 文件台账
 <!-- FILES -->
-FILE|web/templates/product.json|cc0ef75028d7|b1165a8|L5@v01|ag
+FILE|web/templates/product.json|cc0ef75028d7|b1165a8|L5@v02|ag
 <!-- /FILES -->
 
 ## 3. 变更记录
 <!-- CHANGES -->
 CHG|2026-12-05 06:41|ag/theme-v2-clean|L5@v01|无文件变动
 CHG|2026-12-05 12:06|ag/theme-v2-clean|L5@v01|A:web/templates/product.json
+CHG|2026-12-05 12:34|ag/theme-v2-clean|L5@v02|A:web/templates/product.json
 <!-- /CHANGES -->
 
 ## 4. 拉取记录
