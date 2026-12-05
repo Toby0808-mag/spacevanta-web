@@ -1,0 +1,130 @@
+<script type="application/ld+json" data-sv-jsonld="organization">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Space Vanta",
+  "legalName": "Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd.",
+  "url": "{{ request.origin }}",
+  "email": "customer_service_center@spacevanta.com",
+  "telephone": "+86-133-7773-0863",
+  "taxID": "91441900MAD1567G0A",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Dongguan",
+    "addressRegion": "Guangdong",
+    "addressCountry": "CN"
+  },
+  "areaServed": ["US", "GB", "CA"],
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "contactType": "customer support",
+      "email": "customer_service_center@spacevanta.com",
+      "telephone": "+86-133-7773-0863",
+      "availableLanguage": ["en"]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json" data-sv-jsonld="breadcrumb">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Space Vanta",
+      "item": "{{ request.origin }}/"
+    }{{#if seo_page_kind == "bundle"}},
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Bundle Spatial Box Studio",
+      "item": "{{ canonical_url }}"
+    }{{#else if seo_page_kind == "mto" /}},
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "MTO Spatial Craft Studio",
+      "item": "{{ canonical_url }}"
+    }{{#else if seo_page_kind == "pdp" /}},
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "{{ seo_title | default("Curated Piece") }}",
+      "item": "{{ canonical_url }}"
+    }{{/if}}
+  ]
+}
+</script>
+<script type="application/ld+json" data-sv-jsonld="product-offer">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "{{ seo_title | default("Space Vanta Curated Tabletop & Pantry Box") }}",
+  "description": "{{ seo_description | default("Direct-curated pantry essentials and tabletop vessels with Dongguan batch inspection and DDP tax-included delivery.") }}",
+  "brand": {
+    "@type": "Brand",
+    "name": "Space Vanta"
+  },
+  "offers": {
+    "@type": "AggregateOffer",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "seller": {
+      "@type": "Organization",
+      "name": "Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd."
+    },
+    "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingDestination": [
+        { "@type": "DefinedRegion", "addressCountry": "US" },
+        { "@type": "DefinedRegion", "addressCountry": "GB" },
+        { "@type": "DefinedRegion", "addressCountry": "CA" }
+      ],
+      "deliveryTime": {
+        "@type": "ShippingDeliveryTime",
+        "handlingTime": {
+          "@type": "QuantitativeValue",
+          "minValue": 1,
+          "maxValue": 3,
+          "unitCode": "DAY"
+        }
+      }
+    }
+  }
+}
+</script>
+<script type="application/ld+json" data-sv-jsonld="faq">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are customs duties and import taxes included in Space Vanta orders?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Space Vanta ships Delivered Duty Paid (DDP) to the United States, United Kingdom, and Canada with live thresholds and estimated delivery windows updated dynamically by market."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Regular items and MTO items?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Regular items dispatch in 1-3 business days. MTO 7-Day Express light-customized pieces can pair inside your Bundle box, while MTO Bespoke pieces use an independent $0 deposit 72-hour confirmation flow."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which product pools are available in Canada during Month 1?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "During Canada Phase 1, Space Vanta ships non-food tabletop, ceramic, and craft pools (Pool 4 and Pool 5) priced in CAD with zero hidden duties."
+      }
+    }
+  ]
+}
+</script>

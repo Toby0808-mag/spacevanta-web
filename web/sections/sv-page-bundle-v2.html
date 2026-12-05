@@ -1,0 +1,75 @@
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-bundle.css" | asset_url() }}">
+<script defer src="{{ "sv-templates/sv-tpl-bundle.js" | asset_url() }}"></script>
+
+{{#component "sv-seo-head" seo_page_kind="bundle" seo_title=section.settings.seo_title_override seo_description=section.settings.seo_desc_override seo_title_override=section.settings.seo_title_override seo_desc_override=section.settings.seo_desc_override /}}
+
+<section
+  data-sv-section="sv-page-bundle-v2"
+  data-sv-template="bundle-studio-v2"
+  data-sv-layout="studio-3wing"
+  data-sv-variant="slice1-v2"
+  data-sv-depth="L1"
+  aria-label="Bundle Box Summary and 2D Parallel Selector"
+>
+  <div class="sv-editorial-band">
+    <div class="sv-bundle-quote-strip" data-sv-zone="Z1" data-sv-bundle-quote-strip>
+      Active Box #1: 0/6 pieces · Add 3+ pieces to unlock 5% / 8% / 10% Routine Savings
+    </div>
+
+    <div data-sv-fallback-only="true" aria-label="2D List View Parallel Catalog">
+      <h2 class="sv-section-h2">2D List View · <span translate="no" class="notranslate">Bundle</span> Box Catalog</h2>
+      <p class="sv-muted">Zero-WebGL parallel catalog synchronized with your active box, market currency, and Canada Month-1 rules.</p>
+      <div class="sv-bundle-2d-grid" data-sv-bundle-2d-grid></div>
+    </div>
+
+    <div class="sv-bundle-seo-desktop" aria-label="Bundle Rules and Fulfillment Standards">
+      <div>
+        <h3>3 / 4 / 6 Piece Routine Savings</h3>
+        <p>Unlock 5% off at 3 pieces, 8% off at 4 pieces, and 10% off at 6 pieces across eligible Regular and <span translate="no" class="notranslate">MTO</span> 7-Day pieces.</p>
+      </div>
+      <div>
+        <h3>Regular vs. <span translate="no" class="notranslate">MTO</span> Consolidation</h3>
+        <p>Regular pieces ship in 1–3 days; 7-Day Express light custom pieces can pair directly inside your box, while Bespoke builds stay on their own $0 deposit inquiry track.</p>
+      </div>
+      <div>
+        <h3>Canada Month-1 &amp; DDP Clarity</h3>
+        <p>Canada orders ship non-food Pool 4 &amp; Pool 5 pieces priced in CAD. Live DDP shipping thresholds update automatically via our shipping service.</p>
+      </div>
+    </div>
+
+    <details class="sv-seo-disclosure sv-bundle-seo-mobile">
+      <summary><span translate="no" class="notranslate">Bundle</span> Box Rules, Fulfillment Tags &amp; DDP FAQ</summary>
+      <div class="sv-muted">
+        <h3>3 / 4 / 6 Piece Routine Savings</h3>
+        <p>Unlock 5% off at 3 pieces, 8% off at 4 pieces, and 10% off at 6 pieces across eligible pieces.</p>
+        <h3>Canada Month-1 &amp; DDP Clarity</h3>
+        <p>Canada ships non-food Pool 4 &amp; Pool 5 tabletop and craft items priced in CAD with zero hidden duties.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+{{#schema}}
+{
+  "name": "SV Page Bundle Studio v2 (Stage 2)",
+  "settings": [
+    {
+      "type": "text",
+      "id": "seo_title_override",
+      "label": "Meta Title Override (Optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "seo_desc_override",
+      "label": "Meta Description Override (Optional)",
+      "default": ""
+    }
+  ],
+  "presets": [
+    {
+      "name": "SV Page Bundle Studio v2"
+    }
+  ]
+}
+{{/schema}}

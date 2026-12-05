@@ -1,0 +1,297 @@
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-home.css" | asset_url() }}">
+<script defer src="{{ "sv-templates/sv-tpl-home.js" | asset_url() }}"></script>
+
+{{#component "sv-seo-head" seo_page_kind="home" seo_title=section.settings.seo_title_override seo_description=section.settings.seo_desc_override seo_title_override=section.settings.seo_title_override seo_desc_override=section.settings.seo_desc_override /}}
+
+<div
+  data-sv-section="sv-page-home"
+  data-sv-template="home-v2"
+  data-sv-layout="editorial-flow"
+  data-sv-variant="lifestyle-v2"
+>
+  <section class="sv-home-hero" data-sv-depth="L1" aria-label="Featured Lifestyle Tabletop">
+    <div class="sv-editorial-band">
+      <div class="sv-home-hero__stage">
+        <div class="sv-home-hero__media">
+          {{#if section.settings.hero_image_url != ""}}
+            <img
+              src="{{ section.settings.hero_image_url }}"
+              alt="Sunlit 4000K Space Vanta tabletop stoneware and pantry living"
+              width="1440"
+              height="900"
+              fetchpriority="high"
+              decoding="async"
+            >
+          {{#else /}}
+            <svg viewBox="0 0 1200 750" role="img" aria-label="Sunlit 4000K Space Vanta ceramic vessels and warm oat tabletop">
+              <defs>
+                <linearGradient id="svSunWall" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="rgb(250, 245, 236)"/>
+                  <stop offset="55%" stop-color="rgb(237, 229, 216)"/>
+                  <stop offset="100%" stop-color="rgb(219, 207, 190)"/>
+                </linearGradient>
+                <linearGradient id="svTableWood" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="rgb(214, 198, 176)"/>
+                  <stop offset="100%" stop-color="rgb(184, 165, 142)"/>
+                </linearGradient>
+                <radialGradient id="svSunBeam" cx="25%" cy="18%" r="65%">
+                  <stop offset="0%" stop-color="rgba(255, 250, 240, 0.85)"/>
+                  <stop offset="100%" stop-color="rgba(255, 250, 240, 0)"/>
+                </radialGradient>
+              </defs>
+              <rect width="1200" height="750" fill="url(#svSunWall)"/>
+              <rect width="1200" height="750" fill="url(#svSunBeam)"/>
+              <polygon points="0,500 1200,475 1200,750 0,750" fill="url(#svTableWood)"/>
+              <ellipse cx="420" cy="545" rx="220" ry="34" fill="rgba(37, 35, 33, 0.08)"/>
+              <rect x="295" y="295" width="168" height="238" rx="22" fill="rgb(49, 53, 64)"/>
+              <rect x="308" y="305" width="142" height="26" rx="10" fill="rgb(219, 217, 218)"/>
+              <rect x="336" y="390" width="86" height="4" rx="2" fill="rgb(29, 107, 255)"/>
+              <ellipse cx="555" cy="495" rx="92" ry="52" fill="rgb(247, 241, 231)"/>
+              <ellipse cx="555" cy="472" rx="86" ry="24" fill="rgb(237, 229, 216)"/>
+              <rect x="665" y="360" width="148" height="175" rx="14" fill="rgb(242, 234, 222)" stroke="rgb(221, 211, 196)" stroke-width="2"/>
+              <rect x="688" y="405" width="102" height="58" rx="6" fill="rgb(250, 245, 236)"/>
+              <rect x="702" y="424" width="74" height="7" rx="3" fill="rgb(37, 35, 33)"/>
+              <rect x="702" y="440" width="52" height="5" rx="2" fill="rgb(94, 89, 84)"/>
+            </svg>
+          {{/if}}
+          <span class="sv-home-hero__caption">4000K Warm Tabletop · Direct From Dongguan</span>
+        </div>
+
+        <div class="sv-home-hero__card" data-sv-depth="L2-float">
+          <p class="sv-eyebrow"><span translate="no" class="notranslate">Space Vanta</span> · Tabletop &amp; Pantry</p>
+          <h1 class="sv-display-h1" data-sv-lcp="true">Curated Daily Pieces, Packed Transparently</h1>
+          <p class="sv-home-hero__lead">
+            Build your own 3D tabletop and pantry box with honest origin packaging, Dongguan batch verification, and tax-included delivery across the US, UK, and Canada.
+          </p>
+          <div class="sv-home-hero__ctas" data-sv-zone="Z1">
+            <a class="sv-btn sv-btn--solid" href="/pages/bundles">Build Your <span translate="no" class="notranslate">Bundle</span> Box</a>
+            <a class="sv-btn sv-btn--ghost" href="#sv-home-scenes">Explore <span translate="no" class="notranslate">Scene</span> Routines</a>
+          </div>
+          <div class="sv-home-hero__meta">
+            <span class="sv-verified-chip">Batch Verified</span>
+            <span>US · UK · CA</span>
+            <span hidden data-sv-shipping-dynamic="ddp-eta"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-sv-depth="L0" aria-label="Real Verification Bridge">
+    <div class="sv-editorial-band">
+      <div class="sv-home-bridge__head">
+        <div>
+          <p class="sv-eyebrow">Trust Before Selection</p>
+          <h2 class="sv-section-h2" data-sv-fx="typo-curtain">Three Things You See Before You Open the Box</h2>
+        </div>
+        <p class="sv-muted" data-sv-fx="typo-stagger">
+          Every shipment leaves our Dongguan facility with untouched manufacturer packs, clear English over-labels, and public batch test records.
+        </p>
+      </div>
+
+      <div class="sv-home-bridge__triptych">
+        <figure class="sv-editorial-figure">
+          <div class="sv-editorial-figure__art">
+            <svg viewBox="0 0 480 360" role="img" aria-label="Original manufacturer sealed pantry packaging">
+              <rect width="480" height="360" fill="rgb(247, 241, 231)"/>
+              <rect x="132" y="54" width="216" height="252" rx="18" fill="rgb(237, 229, 216)" stroke="rgb(221, 211, 196)" stroke-width="2"/>
+              <rect x="164" y="102" width="152" height="82" rx="8" fill="rgb(250, 245, 236)"/>
+              <rect x="184" y="128" width="112" height="10" rx="4" fill="rgb(37, 35, 33)"/>
+              <rect x="184" y="150" width="76" height="6" rx="3" fill="rgb(94, 89, 84)"/>
+            </svg>
+          </div>
+          <h3>01 · Original Factory Pack</h3>
+          <p>Zero mystery repackaging. We preserve the original sealed inner pouch and manufacturer date stamp.</p>
+        </figure>
+
+        <figure class="sv-editorial-figure sv-editorial-figure--offset">
+          <div class="sv-editorial-figure__art">
+            <svg viewBox="0 0 480 360" role="img" aria-label="Dongguan hand-applied English nutrition and compliance over-label">
+              <rect width="480" height="360" fill="rgb(242, 234, 222)"/>
+              <rect x="108" y="64" width="264" height="232" rx="14" fill="rgb(250, 245, 236)" stroke="rgb(221, 211, 196)" stroke-width="2"/>
+              <rect x="136" y="96" width="128" height="12" rx="4" fill="rgb(37, 35, 33)"/>
+              <rect x="136" y="124" width="208" height="6" rx="3" fill="rgb(94, 89, 84)"/>
+              <rect x="136" y="142" width="184" height="6" rx="3" fill="rgb(94, 89, 84)"/>
+              <rect x="136" y="160" width="196" height="6" rx="3" fill="rgb(94, 89, 84)"/>
+              <rect x="136" y="212" width="96" height="26" rx="13" fill="rgb(230, 240, 234)"/>
+            </svg>
+          </div>
+          <h3>02 · Dongguan English Over-Label</h3>
+          <p>Every ingredient line, allergen note, and storage instruction is checked and applied manually before dispatch.</p>
+        </figure>
+
+        <figure class="sv-editorial-figure">
+          <div class="sv-editorial-figure__art">
+            <svg viewBox="0 0 480 360" role="img" aria-label="Public CNAS and PONY batch laboratory verification archive">
+              <rect width="480" height="360" fill="rgb(247, 241, 231)"/>
+              <rect x="96" y="56" width="288" height="248" rx="14" fill="rgb(250, 245, 236)" stroke="rgb(221, 211, 196)" stroke-width="2"/>
+              <circle cx="152" cy="116" r="24" fill="rgb(230, 240, 234)"/>
+              <rect x="196" y="102" width="144" height="10" rx="4" fill="rgb(46, 90, 68)"/>
+              <rect x="196" y="122" width="108" height="6" rx="3" fill="rgb(94, 89, 84)"/>
+              <rect x="128" y="176" width="224" height="8" rx="3" fill="rgb(221, 211, 196)"/>
+              <rect x="128" y="202" width="186" height="8" rx="3" fill="rgb(221, 211, 196)"/>
+              <rect x="128" y="228" width="208" height="8" rx="3" fill="rgb(221, 211, 196)"/>
+            </svg>
+          </div>
+          <h3>03 · Public Batch Archive</h3>
+          <p>Inspect independent CNAS and PONY batch checks anytime on our <a href="/pages/quality-lab-reports">Lab Reports Archive</a>.</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="sv-home-scenes" data-sv-depth="L1" aria-label="Scene and Bundle Ecological Preview">
+    <div class="sv-editorial-band">
+      <p class="sv-eyebrow"><span translate="no" class="notranslate">Scene</span> × <span translate="no" class="notranslate">Bundle</span></p>
+      <h2 class="sv-section-h2" data-sv-fx="typo-curtain">Start From a Living Setup, Finish in Your 3D Box</h2>
+
+      <div class="sv-home-scene__tabs" role="tablist" aria-label="Tabletop scenes">
+        <button type="button" class="sv-scene-pill" role="tab" data-sv-home-scene-tab="morning-desk" aria-selected="true">Morning Pour-Over Desk</button>
+        <button type="button" class="sv-scene-pill" role="tab" data-sv-home-scene-tab="afternoon-matcha" aria-selected="false">Afternoon Matcha &amp; Pantry</button>
+        <button type="button" class="sv-scene-pill" role="tab" data-sv-home-scene-tab="evening-tabletop" aria-selected="false">Evening Tabletop Ritual</button>
+      </div>
+
+      <div class="sv-home-scene__grid">
+        <div class="sv-home-scene__visual">
+          <svg viewBox="0 0 800 500" role="img" aria-label="Interactive Space Vanta tabletop scene preview">
+            <rect width="800" height="500" fill="rgb(237, 229, 216)"/>
+            <rect x="0" y="340" width="800" height="160" fill="rgb(221, 211, 196)"/>
+            <rect x="120" y="170" width="160" height="190" rx="18" fill="rgb(49, 53, 64)"/>
+            <rect x="320" y="230" width="170" height="130" rx="16" fill="rgb(247, 241, 231)" stroke="rgb(221, 211, 196)" stroke-width="2"/>
+            <circle cx="595" cy="292" r="68" fill="rgb(250, 245, 236)" stroke="rgb(221, 211, 196)" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <div class="sv-home-scene__panel">
+          <p class="sv-eyebrow" data-sv-home-scene-accent>4000K Natural Desk Light</p>
+          <h3 class="sv-section-h2" data-sv-home-scene-title>Morning Pour-Over Desk</h3>
+          <p class="sv-muted" data-sv-home-scene-subtitle>Warm stoneware tumbler paired with daily roasted cacao nibs and desk-ready pantry staples.</p>
+          <p hidden data-sv-home-ca-notice class="sv-muted">Canada Month-1 Active: Non-food tabletop &amp; craft pieces (Pool 4 &amp; Pool 5) shown in CAD.</p>
+          <ul class="sv-scene-sku-list" data-sv-home-scene-list>
+            <li class="sv-scene-sku-row">
+              <span>Insulated Tabletop Tumbler (Pool 4)</span>
+              {{#component "sv-fulfillment-tag" fulfillment_type="regular" /}}
+            </li>
+            <li class="sv-scene-sku-row">
+              <span>Engraved Cedar Coaster Set (Pool 5)</span>
+              {{#component "sv-fulfillment-tag" fulfillment_type="mto_express" /}}
+            </li>
+            <li class="sv-scene-sku-row">
+              <span>Single-Origin Dark Cacao Bites (Pool 1)</span>
+              {{#component "sv-fulfillment-tag" fulfillment_type="regular" /}}
+            </li>
+          </ul>
+          <div data-sv-zone="Z1">
+            <a class="sv-btn sv-btn--solid" href="/pages/bundles?scene=morning-desk&amp;from=home" data-sv-home-scene-handoff>
+              Load <span translate="no" class="notranslate">Scene</span> into 3D <span translate="no" class="notranslate">Bundle</span> Box
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sv-home-gunmetal" data-sv-depth="L0-gunmetal" data-sv-surface="gunmetal" aria-label="DDP Delivery and Direct Support Guarantee">
+    <div class="sv-home-gunmetal__seam" aria-hidden="true"></div>
+    <div class="sv-editorial-band sv-home-gunmetal__layout">
+      <div>
+        <p class="sv-eyebrow">Delivered Duty Paid · Zero Surprise Fees</p>
+        <h2 class="sv-section-h2">Honest Customs, Instant Resolution</h2>
+        <p>
+          Every parcel ships DDP with duties and import taxes calculated upfront. If a vessel arrives damaged, we resolve or replace directly without forcing international return postage.
+        </p>
+      </div>
+      <ul class="sv-home-gunmetal__pillars">
+        <li>Live DDP thresholds &amp; arrival windows updated by market <span hidden data-sv-shipping-dynamic="ddp-eta"></span></li>
+        <li>Regular pieces (1–3 days) &amp; <span translate="no" class="notranslate">MTO</span> 7-Day custom pieces can consolidate in one box</li>
+        <li>Direct human support from our Dongguan desk via email or WhatsApp</li>
+      </ul>
+    </div>
+  </section>
+
+  <section data-sv-depth="L1" aria-label="MTO Craft Studio and Privilege Tasting">
+    <div class="sv-editorial-band">
+      <div class="sv-home-dual">
+        <div class="sv-home-dual__col">
+          <p class="sv-eyebrow"><span translate="no" class="notranslate">MTO</span> Craft Studio</p>
+          <h2 class="sv-section-h2">Light Engraving or Bespoke Tabletop Builds</h2>
+          <p class="sv-muted">
+            Pair 7-day light custom pieces inside your <span translate="no" class="notranslate">Bundle</span> box, or request a bespoke piece with $0 deposit and 72-hour confirmation.
+          </p>
+          <div>
+            <a class="sv-btn sv-btn--ghost" href="/pages/mto">Open <span translate="no" class="notranslate">MTO</span> Studio</a>
+          </div>
+        </div>
+
+        <div class="sv-home-dual__col">
+          <p class="sv-eyebrow"><span translate="no" class="notranslate">Privilege</span> &amp; <span translate="no" class="notranslate">Season</span></p>
+          <h2 class="sv-section-h2">Seasonal Tasting &amp; Member Restock</h2>
+          <p class="sv-muted">
+            Discover rotating seasonal releases and complimentary member tasting pairings designed to ride along with your next box.
+          </p>
+          <div>
+            <a class="sv-btn sv-btn--ghost" href="/pages/privilege">Visit <span translate="no" class="notranslate">Privilege</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sv-home-seo-desktop" aria-label="Space Vanta Standards Overview">
+        <div>
+          <h3>Direct Tabletop &amp; Pantry Curation</h3>
+          <p><span translate="no" class="notranslate">Space Vanta</span> curates daily vessels, cedar accessories, and specialty pantry staples directly from Dongguan with zero intermediary markups.</p>
+        </div>
+        <div>
+          <h3>Transparent Cross-Border Fulfillment</h3>
+          <p>Orders ship Delivered Duty Paid to the United States (USD), United Kingdom (GBP), and Canada (CAD, Month-1 non-food Pool 4 &amp; Pool 5).</p>
+        </div>
+        <div>
+          <h3>Verified Legal Entity &amp; Support</h3>
+          <p>Operated exclusively by Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (USCC: 91441900MAD1567G0A).</p>
+        </div>
+      </div>
+
+      <details class="sv-seo-disclosure sv-home-seo-mobile">
+        <summary>About <span translate="no" class="notranslate">Space Vanta</span> Standards, DDP &amp; Fulfillment</summary>
+        <div class="sv-muted">
+          <h3>Direct Tabletop &amp; Pantry Curation</h3>
+          <p><span translate="no" class="notranslate">Space Vanta</span> curates daily vessels, cedar accessories, and specialty pantry staples directly from Dongguan.</p>
+          <h3>Transparent Cross-Border Fulfillment</h3>
+          <p>Orders ship Delivered Duty Paid to the US (USD), UK (GBP), and Canada (CAD, Month-1 non-food Pool 4 &amp; Pool 5).</p>
+          <h3>Verified Legal Entity &amp; Support</h3>
+          <p>Operated exclusively by Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (USCC: 91441900MAD1567G0A).</p>
+        </div>
+      </details>
+    </div>
+  </section>
+</div>
+
+{{#schema}}
+{
+  "name": "SV Page Home Lifestyle (Stage 2)",
+  "settings": [
+    {
+      "type": "text",
+      "id": "hero_image_url",
+      "label": "Hero Lifestyle Image URL (4000K, Optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "seo_title_override",
+      "label": "Meta Title Override (Optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "seo_desc_override",
+      "label": "Meta Description Override (Optional)",
+      "default": ""
+    }
+  ],
+  "presets": [
+    {
+      "name": "SV Page Home Lifestyle"
+    }
+  ]
+}
+{{/schema}}
