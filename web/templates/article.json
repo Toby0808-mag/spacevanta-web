@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "sv-journal-article": {
+      "type": "sv-journal-article",
+      "settings": {
+        "allow_season_override": true
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    }
+  },
+  "order": [
+    "sv-journal-article"
+  ]
+}

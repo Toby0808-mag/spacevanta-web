@@ -1,0 +1,130 @@
+{{#var sv_ab_css = "sv-about-editorial/sv-about-editorial.css" | asset_url() /}}
+{{#stylesheet sv_ab_css unique_key=sv_ab_css preload=true rel="stylesheet" /}}
+{{#var sv_ab_js = "sv-about-editorial/sv-about-editorial.js" | asset_url() /}}
+{{#var support_email = section.settings.support_email | default("customer_service_center@spacevanta.com") /}}
+{{#var support_wa = section.settings.support_whatsapp_url | default("https://wa.me/8613377730863") /}}
+
+<section
+  id="sv-about-editorial-{{ section.id }}"
+  class="sv-ab sv-shell"
+  data-sv-domain="standalone"
+  data-sv-blueprint="page-editorial"
+  data-sv-l5="L5@v01"
+  data-sv-season-allow="{{ section.settings.allow_season_override | default(true) }}"
+>
+  <header class="sv-ab-hero" data-sv-depth="L0">
+    <div class="sv-container sv-ab-hero__inner">
+      <nav class="sv-ab-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">About <span translate="no" class="notranslate">Space Vanta</span></span>
+      </nav>
+      <p class="sv-ab-eyebrow">DONGGUAN CURATION, LAB CHECKS &amp; OVER-LABELING TEAM</p>
+      <h1 class="sv-ab-h1">Checked, English-Labeled, and Packed by Our Own Team.</h1>
+      <p class="sv-ab-lead">
+        <span translate="no" class="notranslate">Space Vanta</span> connects small-batch roasteries, clean-label breakfast makers, and precision steel workshops directly with international households — inspected and packed by our own operations crew inside Dongguan (Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd.).
+      </p>
+    </div>
+  </header>
+
+  <div class="sv-container sv-ab-story" data-sv-vp-slot="about-hub-timeline">
+    <article class="sv-ab-card" data-sv-depth="L2">
+      <p class="sv-ab-eyebrow">01 · ORIGIN SELECTION</p>
+      <h2>Accredited Partner Workshops Only</h2>
+      <p>
+        We source from makers with verifiable CNAS, ISO 17025, or PONY batch documentation — rejecting opaque middlemen, honey/high-risk animal exports, and unverified batteries.
+      </p>
+    </article>
+    <article class="sv-ab-card" data-sv-depth="L2">
+      <p class="sv-ab-eyebrow">02 · DONGGUAN HUB VERIFICATION</p>
+      <h2>In-House Compliance &amp; Consolidation</h2>
+      <p>
+        Every SKU arrives at our Dongguan hub (Room 5318, No. 38 Daxin Road, Nancheng) for lot matching, US FDA / UK FSA / CA English compliance over-labeling, and single-parcel DDP sealing.
+      </p>
+    </article>
+    <article class="sv-ab-card" data-sv-depth="L2">
+      <p class="sv-ab-eyebrow">03 · REAL ACCOUNTABILITY</p>
+      <h2>Refund-First Without Border Friction</h2>
+      <p>
+        If quality or transit condition ever falls short, message us with a delivery photo within 14 days for a direct refund — zero cross-border return parcels required.
+      </p>
+    </article>
+  </div>
+
+  <!-- Mid L0 Linen Band (#ecosystem): Relocated 5-Pillar Group Ecosystem -->
+  <section id="ecosystem" class="sv-ab-eco" data-sv-depth="L0" aria-labelledby="sv-ab-eco-heading">
+    <div class="sv-container sv-ab-eco__inner">
+      <div class="sv-ab-eco__head">
+        <p class="sv-ab-eyebrow">GROUP ARCHITECTURE · FIVE COORDINATED PILLARS</p>
+        <h2 id="sv-ab-eco-heading" class="sv-ab-h2"><span translate="no" class="notranslate">Space Vanta</span> Ecosystem</h2>
+        <p class="sv-ab-sub">
+          How our sourcing, cross-border DDP logistics, daily routines, digital verification tools, and supplier resilience operate under one accountable operator.
+        </p>
+      </div>
+
+      <div class="sv-ab-eco__grid">
+        <article class="sv-ab-pillar" data-sv-depth="L2">
+          <h3><span translate="no" class="notranslate">Space Vanta</span> (Storefront)</h3>
+          <p>Lab-verified pantry staples, everyday coffee rituals, compact hardware, and transparent DDP pricing in local currency.</p>
+        </article>
+        <article class="sv-ab-pillar" data-sv-depth="L2">
+          <h3><span translate="no" class="notranslate">Space Vanta</span> Express</h3>
+          <p>Dedicated Dongguan consolidation hub orchestrating pre-cleared sea and air DDP routes into US, UK, and Canada doors.</p>
+        </article>
+        <article class="sv-ab-pillar" data-sv-depth="L2">
+          <h3><span translate="no" class="notranslate">Space Vanta</span> Life</h3>
+          <p>Human-centric <span translate="no" class="notranslate">Scene</span> routines and <span translate="no" class="notranslate">Bundle</span> setups designed for 30cm home counters and calm daily habits.</p>
+        </article>
+        <article class="sv-ab-pillar" data-sv-depth="L2">
+          <h3><span translate="no" class="notranslate">Space Vanta</span> Tech</h3>
+          <p>Lightweight Edge tooling verifying DDP quotes, batch lab archives, and interactive <span translate="no" class="notranslate">Bundle</span> / <span translate="no" class="notranslate">MTO</span> configurators without page bloat.</p>
+        </article>
+        <article class="sv-ab-pillar" data-sv-depth="L2">
+          <h3><span translate="no" class="notranslate">Space Vanta</span> Capital</h3>
+          <p>Long-horizon workshop partnerships keeping clean-label small-lot makers funded cleanly with zero flash-sale discounting pressure.</p>
+        </article>
+      </div>
+
+      <div class="sv-ab-actions">
+        <a class="sv-ab-btn sv-ab-btn--primary" href="/pages/quality-lab-reports">Inspect Lab Archive</a>
+        <a class="sv-ab-btn sv-ab-btn--secondary" href="/pages/routines"><span>Explore <span translate="no" class="notranslate">Scene</span> Routines</span></a>
+        <a class="sv-ab-btn sv-ab-btn--secondary" href="/pages/bundles"><span>Build Your <span translate="no" class="notranslate">Bundle</span> Box</span></a>
+      </div>
+
+      <p class="sv-ab-contact-line">
+        Operated exclusively by <strong>Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd.</strong> (USCC: 91441900MAD1567G0A) ·
+        Support: <a href="mailto:{{ support_email }}">{{ support_email }}</a> ·
+        <a href="{{ support_wa }}" target="_blank" rel="noopener noreferrer">WhatsApp +86 13377730863</a> (Mon–Sat, 12h reply).
+      </p>
+    </div>
+  </section>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://spacevanta.com/" },
+    { "@type": "ListItem", "position": 2, "name": "About Space Vanta", "item": "https://spacevanta.com/pages/about" }
+  ]
+}
+</script>
+
+<script src="{{ sv_ab_js }}" defer></script>
+
+{{#schema}}
+{
+  "name": "Space Vanta About & Ecosystem (POOL-12 L5@v01)",
+  "tag": "div",
+  "class": "sv-about-editorial-section",
+  "settings": [
+    { "type": "checkbox", "id": "allow_season_override", "label": "Allow Seasonal E2 Seam Accent", "default": true },
+    { "type": "text", "id": "support_email", "label": "Official Support Email", "default": "customer_service_center@spacevanta.com" },
+    { "type": "url", "id": "support_whatsapp_url", "label": "Official WhatsApp URL", "default": "https://wa.me/8613377730863" }
+  ],
+  "presets": [
+    { "name": "Space Vanta About & Ecosystem", "category": "Editorial" }
+  ]
+}
+{{/schema}}

@@ -1,0 +1,98 @@
+{{#var sv_ss_css = "sv-system-search/sv-system-search.css" | asset_url() /}}
+{{#stylesheet sv_ss_css unique_key=sv_ss_css preload=true rel="stylesheet" /}}
+{{#var sv_ss_js = "sv-system-search/sv-system-search.js" | asset_url() /}}
+
+<section
+  id="sv-system-search-{{ section.id }}"
+  class="sv-sys-search sv-shell"
+  data-sv-domain="commerce"
+  data-sv-blueprint="page-system"
+  data-sv-l5="L5@v01"
+  data-sv-variant-policy="NO_VARIANT"
+>
+  <div class="sv-container sv-sys-search__inner">
+    <header class="sv-sys-head">
+      <nav class="sv-sys-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Search</span>
+      </nav>
+      <h1 class="sv-sys-h1">Search Lab-Verified Goods &amp; Routines</h1>
+      <form class="sv-sys-search-form" action="{{ routes.search_url | default("/search") }}" method="get" role="search">
+        <label class="sv-sys-sr-only" for="sv-sys-search-q-{{ section.id }}">Search items, routines, or batch reports</label>
+        <input
+          id="sv-sys-search-q-{{ section.id }}"
+          class="sv-sys-search-input"
+          type="search"
+          name="q"
+          value="{{ search.terms }}"
+          placeholder="Search espresso strips, barley tea, 30cm tray, MTO..."
+          autocomplete="off"
+        />
+        <button type="submit" class="sv-sys-btn sv-sys-btn--primary">Search Catalog</button>
+      </form>
+    </header>
+
+    {{#if search.performed}}
+      <div class="sv-sys-results">
+        {{#if search.results_count > 0}}
+          <p class="sv-sys-count">{{ search.results_count }} matches for &ldquo;{{ search.terms }}&rdquo;</p>
+          <div class="sv-sys-grid">
+            {{#for item in search.results}}
+              <article class="sv-sys-card">
+                <div class="sv-sys-card__badges">
+                  <span class="sv-sys-badge sv-sys-badge--sage">Lab-Verified</span>
+                  <span class="sv-sys-badge"><span translate="no" class="notranslate">Scene</span> / <span translate="no" class="notranslate">Bundle</span> Eligible</span>
+                </div>
+                <h2 class="sv-sys-card__title"><a href="{{ item.url }}">{{ item.title }}</a></h2>
+                {{#if item.price}}
+                  <p class="sv-sys-card__price" data-sv-sys-price data-sv-price-cents="{{ item.price }}" data-sv-numeric>{{ item.price | money() }}</p>
+                {{/if}}
+                <div class="sv-sys-card__foot">
+                  <a href="{{ item.url }}">View Item &rarr;</a>
+                  <a href="/pages/bundles"><span>Build <span translate="no" class="notranslate">Bundle</span></span></a>
+                </div>
+              </article>
+            {{/for}}
+          </div>
+        {{#else /}}
+          <div class="sv-sys-empty" data-sv-search-empty>
+            <h2>No direct matches found for &ldquo;{{ search.terms }}&rdquo;</h2>
+            <p>Explore ready-made routines, mix a 3–6 item box, or check lab batch records.</p>
+            <div class="sv-sys-actions">
+              <a class="sv-sys-btn sv-sys-btn--primary" href="/pages/routines"><span>Explore Ready-Made <span translate="no" class="notranslate">Routines</span></span></a>
+              <a class="sv-sys-btn sv-sys-btn--secondary" href="/pages/bundles"><span>Build Your <span translate="no" class="notranslate">Bundle</span> Box</span></a>
+              <a class="sv-sys-btn sv-sys-btn--secondary" href="/collections/all">Browse Single Pieces</a>
+            </div>
+          </div>
+        {{/if}}
+      </div>
+    {{#else /}}
+      <div class="sv-sys-empty">
+        <h2>Start from a Popular Routine or Category</h2>
+        <p>Every item across pantry, clean snacks, bar hardware, and custom studio carries Dongguan compliance labeling and batch lab documentation.</p>
+        <div class="sv-sys-actions">
+          <a class="sv-sys-btn sv-sys-btn--primary" href="/pages/routines"><span>Shop by <span translate="no" class="notranslate">Scene</span></span></a>
+          <a class="sv-sys-btn sv-sys-btn--secondary" href="/pages/bundles"><span>Build Your Box (<span translate="no" class="notranslate">Bundle</span>)</span></a>
+          <a class="sv-sys-btn sv-sys-btn--secondary" href="/collections/all">Browse All Goods</a>
+        </div>
+      </div>
+    {{/if}}
+  </div>
+</section>
+
+<script src="{{ sv_ss_js }}" defer></script>
+
+{{#schema}}
+{
+  "name": "Space Vanta Warm System Search (POOL-13 L5@v01 · NO_VARIANT)",
+  "tag": "div",
+  "class": "sv-system-search-section",
+  "settings": [
+    { "type": "checkbox", "id": "allow_season_override", "label": "Keep 0% metal/aura (fixed false)", "default": false }
+  ],
+  "presets": [
+    { "name": "Space Vanta System Search (NO_VARIANT)", "category": "System" }
+  ]
+}
+{{/schema}}

@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "sv-system-search": {
+      "type": "sv-system-search",
+      "settings": {
+        "allow_season_override": false
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    }
+  },
+  "order": [
+    "sv-system-search"
+  ]
+}

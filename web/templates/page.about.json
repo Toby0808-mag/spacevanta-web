@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "sv-about-editorial": {
+      "type": "sv-about-editorial",
+      "settings": {
+        "allow_season_override": true,
+        "support_email": "customer_service_center@spacevanta.com",
+        "support_whatsapp_url": "https://wa.me/8613377730863"
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    }
+  },
+  "order": [
+    "sv-about-editorial"
+  ]
+}

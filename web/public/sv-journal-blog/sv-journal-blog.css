@@ -1,0 +1,136 @@
+/* Space Vanta — POOL-12 Journal Blog Stylesheet (L5@v01) */
+.sv-jb {
+  background-color: var(--svd-paper, var(--sv-paper));
+  color: var(--svd-ink, var(--sv-ink));
+}
+
+.sv-jb-hero {
+  background-color: var(--svd-paper-subtle, var(--sv-paper-subtle));
+  border-bottom: 1px solid var(--svd-border-warm, var(--sv-border-warm));
+  padding-block: 28px 34px;
+}
+
+.sv-jb-hero__inner {
+  display: grid;
+  gap: 10px;
+}
+
+.sv-jb-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+}
+
+.sv-jb-eyebrow {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+}
+
+.sv-jb-h1 {
+  margin: 0;
+  font-size: clamp(26px, 2.8vw, 36px);
+  font-weight: 600;
+}
+
+.sv-jb-sub {
+  margin: 0;
+  max-width: 70ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+}
+
+.sv-jb-main {
+  padding-block: 28px 56px;
+  display: grid;
+  gap: 20px;
+}
+
+.sv-jb-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sv-jb-tab {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--svd-border-warm, var(--sv-border-warm));
+  background-color: var(--svd-surface-warm, var(--sv-surface-warm));
+  color: var(--svd-ink, var(--sv-ink));
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sv-jb-tab[aria-selected="true"] {
+  background-color: var(--svd-ink, var(--sv-ink));
+  border-color: var(--svd-ink, var(--sv-ink));
+  color: var(--svd-paper, var(--sv-paper));
+}
+
+.sv-jb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.sv-jb-card {
+  padding: 20px;
+  border-radius: var(--sv-radius-card, 12px);
+  border: 1px solid var(--svd-border-warm, var(--sv-border-warm));
+  background-color: var(--svd-surface-warm, var(--sv-surface-warm));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sv-jb-card[hidden] {
+  display: none !important;
+}
+
+.sv-jb-card__tag {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+}
+
+.sv-jb-card__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.sv-jb-card__desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+}
+
+.sv-jb-card__foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--svd-border-warm, var(--sv-border-warm));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 960px) {
+  .sv-jb-grid {
+    grid-template-columns: 1fr;
+  }
+}

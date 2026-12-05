@@ -14,12 +14,15 @@ BASE|B005|sv-core|window.SpaceVanta：market/season/api/slots；失败静默回�
 
 ## 2. 施工前已读 REVIEWS（REVIEW|时间|分支|标签|看到的失败条数）
 <!-- REVIEWS -->
+REVIEW|2026-12-05 00:04|ag/p3-brand-system-pool12-13|-|0
 <!-- /REVIEWS -->
 
 ## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
 <!-- TRIES -->
+TRY|T0001|2026-12-05 00:06|ag/p3-brand-system-pool12-13|PASS|about,journal,no-variant,p3,playwright,pool12,pool13,strict-hex,system-fallback|POOL-12 About/Journal L5@v01 + POOL-13 Warm-Oat Search/Account/404 L5@v01 NO_VARIANT|Desktop 1440px & Mobile 375px Playwright ALL_PASS (0 console/page errors, 51.03ms journal filter INP, 0 pure-white containers on Search/Account/404, 3000ms promotion timeout CALM_FALLBACK_OK); removed stray markdown backticks from sv-journal-article fallback prose|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）
 <!-- SUCCESS -->
+SUCC|T0001|2026-12-05 00:06|about,journal,no-variant,p3,playwright,pool12,pool13,strict-hex,system-fallback|P1 (POOL-07/08/09) or approved Stage 2 generative_ui/web-app-development upgrades
 <!-- /SUCCESS -->

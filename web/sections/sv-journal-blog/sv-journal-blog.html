@@ -1,0 +1,122 @@
+{{#var sv_jb_css = "sv-journal-blog/sv-journal-blog.css" | asset_url() /}}
+{{#stylesheet sv_jb_css unique_key=sv_jb_css preload=true rel="stylesheet" /}}
+{{#var sv_jb_js = "sv-journal-blog/sv-journal-blog.js" | asset_url() /}}
+
+<section
+  id="sv-journal-blog-{{ section.id }}"
+  class="sv-jb sv-shell"
+  data-sv-domain="standalone"
+  data-sv-blueprint="page-editorial"
+  data-sv-l5="L5@v01"
+  data-sv-season-allow="{{ section.settings.allow_season_override | default(true) }}"
+>
+  <header class="sv-jb-hero" data-sv-depth="L0">
+    <div class="sv-container sv-jb-hero__inner">
+      <nav class="sv-jb-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ blog.title | default("Journal & Brewing Guides") }}</span>
+      </nav>
+      <p class="sv-jb-eyebrow">PRACTICAL COUNTERTOP &amp; NUTRITION GUIDES</p>
+      <h1 class="sv-jb-h1">Journal &amp; Brewing Guides</h1>
+      <p class="sv-jb-sub">
+        Field-tested guides on organizing a 30cm home coffee corner, pouring cold-soluble espresso and matcha in 30 seconds, and stocking savory high-fibre mornings — paired directly with verified <span translate="no" class="notranslate">Scene</span> and <span translate="no" class="notranslate">Bundle</span> kits.
+      </p>
+    </div>
+  </header>
+
+  <div class="sv-container sv-jb-main">
+    <div class="sv-jb-tabs" role="tablist" aria-label="Guide topics">
+      <button type="button" class="sv-jb-tab" role="tab" data-sv-jb-filter="all" aria-selected="true">All Guides</button>
+      <button type="button" class="sv-jb-tab" role="tab" data-sv-jb-filter="countertop" aria-selected="false">30cm Countertop</button>
+      <button type="button" class="sv-jb-tab" role="tab" data-sv-jb-filter="drinks" aria-selected="false">30s Cold Drinks</button>
+      <button type="button" class="sv-jb-tab" role="tab" data-sv-jb-filter="nutrition" aria-selected="false">Savory &amp; High-Fibre</button>
+    </div>
+
+    <div class="sv-jb-grid" data-sv-jb-grid>
+      {{#if blog.articles}}
+        {{#for article in blog.articles}}
+          <article class="sv-jb-card" data-sv-depth="L2" data-sv-jb-card data-sv-jb-cat="countertop">
+            <p class="sv-jb-card__tag">GUIDE · {{ article.published_at | date("YYYY-MM-DD") }}</p>
+            <h2 class="sv-jb-card__title"><a href="{{ article.url }}">{{ article.title }}</a></h2>
+            <p class="sv-jb-card__desc">{{ article.excerpt_or_content | strip_html() | truncate(160) }}</p>
+            <div class="sv-jb-card__foot">
+              <a class="sv-jb-card__link" href="{{ article.url }}">Read Guide &rarr;</a>
+              <a class="sv-jb-card__link" href="/pages/bundles"><span>Build <span translate="no" class="notranslate">Bundle</span></span></a>
+            </div>
+          </article>
+        {{/for}}
+      {{/if}}
+
+      <!-- Three Always-Available L5 Editorial SEO Guides -->
+      <article class="sv-jb-card" data-sv-depth="L2" data-sv-jb-card data-sv-jb-cat="countertop">
+        <p class="sv-jb-card__tag">COUNTERTOP · 30CM SYSTEM</p>
+        <h2 class="sv-jb-card__title">
+          <a href="/blogs/journal/30cm-narrow-counter-coffee-corner">How to Organize a 30cm Narrow-Counter Coffee Corner (Without Clutter)</a>
+        </h2>
+        <p class="sv-jb-card__desc">
+          Replace bulky grinders and cord tangles with a single brushed tray, ambient espresso strips, drip pouches, and an insulated 316L tumbler.
+        </p>
+        <div class="sv-jb-card__foot">
+          <a class="sv-jb-card__link" href="/pages/routines#scene-30cm-coffee"><span>Shop 30cm <span translate="no" class="notranslate">Scene</span> Set &rarr;</span></a>
+          <a class="sv-jb-card__link" href="/pages/bundles"><span>Customize <span translate="no" class="notranslate">Bundle</span></span></a>
+        </div>
+      </article>
+
+      <article class="sv-jb-card" data-sv-depth="L2" data-sv-jb-card data-sv-jb-cat="drinks">
+        <p class="sv-jb-card__tag">30S BREW · ZERO ADDED SUGAR</p>
+        <h2 class="sv-jb-card__title">
+          <a href="/blogs/journal/30-second-cold-brew-and-matcha">30-Second Cold Brew &amp; Ceremonial Oat Drinks: Zero Machines Required</a>
+        </h2>
+        <p class="sv-jb-card__desc">
+          Why flash-concentrated espresso strips and nitrogen-sealed shade-grown tea powder dissolve cleanly in cold water and oat milk with 0g added sugar.
+        </p>
+        <div class="sv-jb-card__foot">
+          <a class="sv-jb-card__link" href="/pages/routines#scene-14day-morning"><span>Explore Morning <span translate="no" class="notranslate">Scene</span> &rarr;</span></a>
+          <a class="sv-jb-card__link" href="/pages/quality-lab-reports">Lab Reports</a>
+        </div>
+      </article>
+
+      <article class="sv-jb-card" data-sv-depth="L2" data-sv-jb-card data-sv-jb-cat="nutrition">
+        <p class="sv-jb-card__tag">CLEAN NUTRITION · SAVORY</p>
+        <h2 class="sv-jb-card__title">
+          <a href="/blogs/journal/savory-high-fibre-breakfast-habits">Savory High-Fibre Everyday Breakfasts: Moving Beyond Sugary Cereal</a>
+        </h2>
+        <p class="sv-jb-card__desc">
+          Build steady mid-morning focus using clean-label savory oat protein bowls and nut-free roasted grain pouches checked against CNAS &amp; PONY standards.
+        </p>
+        <div class="sv-jb-card__foot">
+          <a class="sv-jb-card__link" href="/pages/routines#scene-savory-fibre"><span>View Savory <span translate="no" class="notranslate">Scene</span> &rarr;</span></a>
+          <a class="sv-jb-card__link" href="/pages/bundles"><span>Mix 3–6 Piece <span translate="no" class="notranslate">Bundle</span></span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://spacevanta.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Journal & Brewing Guides", "item": "https://spacevanta.com/pages/journal" }
+  ]
+}
+</script>
+
+<script src="{{ sv_jb_js }}" defer></script>
+
+{{#schema}}
+{
+  "name": "Space Vanta Journal & Guides Blog (POOL-12 L5@v01)",
+  "tag": "div",
+  "class": "sv-journal-blog-section",
+  "settings": [
+    { "type": "checkbox", "id": "allow_season_override", "label": "Allow Seasonal E2 Seam Accent", "default": true }
+  ],
+  "presets": [
+    { "name": "Space Vanta Journal Blog", "category": "Editorial" }
+  ]
+}
+{{/schema}}

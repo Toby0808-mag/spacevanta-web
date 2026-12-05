@@ -9,3 +9,6 @@ LINK|promotion|worker|https://space-vanta-promotion.huzetao.workers.dev|LINKED|-
 LINK|mto-model|worker|-|DEFERRED|mto-model|未开放；mto-status 已预绑 MTO_MODEL，未使用；是否必要待你确认
 LINK|catalog|worker|-|DEFERRED|catalog|未开放；有草稿源码；目标=商品识别与归属的单一来源
 LINK|models-base|model|https://assets.spacevanta.com/m/bundle|LINKED|-|R2 sv-models 自定义域（旧前缀 m/）；新前缀布局见 12 §3，迁移走 CFOPS
+LINK|L-ED-01|page|/pages/routines|LINKED|-|POOL-12 About/Journal 文末双向内链输血 POOL-07 Scene
+LINK|L-ED-02|page|/pages/bundles|LINKED|-|POOL-12 Journal 指南文末直导 POOL-06 Bundle Studio
+LINK|L-ED-03|page|/pages/quality-lab-reports|LINKED|-|POOL-12 About/Journal 导流公开 CNAS/PONY 质检档案库

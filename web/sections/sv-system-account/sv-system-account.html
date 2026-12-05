@@ -1,0 +1,144 @@
+{{#var sv_acc_css = "sv-system-account/sv-system-account.css" | asset_url() /}}
+{{#stylesheet sv_acc_css unique_key=sv_acc_css preload=true rel="stylesheet" /}}
+{{#var sv_acc_js = "sv-system-account/sv-system-account.js" | asset_url() /}}
+{{#var support_email = section.settings.support_email | default("customer_service_center@spacevanta.com") /}}
+{{#var support_wa = section.settings.support_whatsapp_url | default("https://wa.me/8613377730863") /}}
+
+<section
+  id="sv-system-account-{{ section.id }}"
+  class="sv-sys-acc sv-shell"
+  data-sv-domain="commerce"
+  data-sv-blueprint="page-system"
+  data-sv-l5="L5@v01"
+  data-sv-variant-policy="NO_VARIANT"
+>
+  <div class="sv-container sv-sys-acc__inner">
+    <header class="sv-sys-acc-head">
+      <nav class="sv-sys-acc-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">My Space Vanta Account</span>
+      </nav>
+      <div class="sv-sys-acc-head__row">
+        <div>
+          <h1 class="sv-sys-acc-h1">
+            {{#if customer}}Welcome back, {{ customer.first_name | default(customer.name) | default("Member") }}{{#else /}}Your Routine &amp; Order Hub{{/if}}
+          </h1>
+          <p class="sv-sys-acc-sub">
+            Review your <span translate="no" class="notranslate">Privilege</span> tasting perks, reorder daily routines in 30 seconds, track <span translate="no" class="notranslate">MTO</span> custom requests, and view <span translate="no" class="notranslate">DDP</span> dispatches.
+          </p>
+        </div>
+        {{#if !(customer)}}
+          <a class="sv-sys-acc-btn sv-sys-acc-btn--secondary" href="{{ routes.account_login_url | default("/account/login") }}">Sign In to Order History</a>
+        {{/if}}
+      </div>
+    </header>
+
+    <!-- Pinned $0 Privilege Bonus Tasting Status (reads promotion Worker w/ 3000ms abort & calm fallback) -->
+    <div class="sv-sys-priv-banner" data-sv-acc-priv-banner>
+      <div class="sv-sys-priv-banner__copy">
+        <span class="sv-sys-sage-chip"><span translate="no" class="notranslate">Privilege</span> · $0 Tasting Status</span>
+        <p class="sv-sys-priv-banner__text" data-sv-acc-priv-text>
+          Qualified boxes can include 1 complimentary <span translate="no" class="notranslate">$0 Privilege</span> New-Arrival Tasting Pack inside your consolidated parcel.
+        </p>
+      </div>
+      <a class="sv-sys-acc-btn sv-sys-acc-btn--primary" href="/pages/privilege"><span>Open <span translate="no" class="notranslate">Privilege</span> Perks</span></a>
+    </div>
+
+    <div class="sv-sys-acc-grid">
+      <!-- 30-Second Routine Restock -->
+      <article class="sv-sys-acc-card sv-sys-acc-card--restock">
+        <p class="sv-sys-acc-eyebrow">ONE-CLICK POOL 1–3 REFILL</p>
+        <h2>30-Second Routine Restock</h2>
+        <p>
+          Running low on ambient espresso strips, buckwheat tea, or savory high-fibre oat cups? Jump straight into Pool 1–3 curated box builder with active Routine Saving intact.
+        </p>
+        <div class="sv-sys-acc-actions">
+          <a class="sv-sys-acc-btn sv-sys-acc-btn--primary" href="/pages/bundles?pool=pool_1&amp;restock=1"><span>Restock Pool 1–3 (<span translate="no" class="notranslate">Bundle</span>)</span></a>
+          <a class="sv-sys-acc-btn sv-sys-acc-btn--secondary" href="/pages/routines"><span>Reorder <span translate="no" class="notranslate">Scene</span> Set</span></a>
+        </div>
+      </article>
+
+      <!-- MTO Requests & Custom Studio Status -->
+      <article class="sv-sys-acc-card">
+        <p class="sv-sys-acc-eyebrow">CUSTOM STUDIO · <span translate="no" class="notranslate">MTO</span></p>
+        <h2><span translate="no" class="notranslate">MTO</span> Quotes &amp; Engraving Requests</h2>
+        <p>
+          Check laser-engraved 7-day Express fulfillment milestones or review open Bespoke Space architectural quote requests (zero fee until approved).
+        </p>
+        <div class="sv-sys-acc-actions">
+          <a class="sv-sys-acc-btn sv-sys-acc-btn--secondary" href="/pages/mto-status"><span>Track <span translate="no" class="notranslate">MTO</span> Status</span></a>
+          <a class="sv-sys-acc-btn sv-sys-acc-btn--secondary" href="/pages/made-to-order">Custom Studio</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- DDP Order History -->
+    <section class="sv-sys-acc-orders" aria-labelledby="sv-acc-orders-heading">
+      <h2 id="sv-acc-orders-heading" class="sv-sys-acc-h2">Consolidated <span translate="no" class="notranslate">DDP</span> Order History</h2>
+      {{#if customer && customer.orders_count > 0}}
+        <div class="sv-sys-table-wrap">
+          <table class="sv-sys-table">
+            <thead>
+              <tr>
+                <th scope="col">Order</th>
+                <th scope="col">Date</th>
+                <th scope="col">Payment / Duties</th>
+                <th scope="col">Fulfillment</th>
+                <th scope="col">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{#for order in customer.orders}}
+                <tr>
+                  <td><a href="{{ order.customer_url }}">{{ order.name }}</a></td>
+                  <td>{{ order.created_at | date("YYYY-MM-DD") }}</td>
+                  <td>{{ order.financial_status_label }} · DDP Paid</td>
+                  <td>{{ order.fulfillment_status_label }}</td>
+                  <td data-sv-acc-total data-sv-price-cents="{{ order.total_price }}">{{ order.total_price | money() }}</td>
+                </tr>
+              {{/for}}
+            </tbody>
+          </table>
+        </div>
+      {{#else /}}
+        <div class="sv-sys-acc-card">
+          <p>
+            {{#if customer}}You have no completed <span translate="no" class="notranslate">DDP</span> orders yet. Start with a 3–6 item routine box in local currency.{{#else /}}Sign in to inspect past <span translate="no" class="notranslate">DDP</span> tracking numbers and downloadable order summaries.{{/if}}
+          </p>
+        </div>
+      {{/if}}
+    </section>
+
+    <!-- Direct Dongguan Human Support -->
+    <aside class="sv-sys-acc-support" aria-label="Direct Human Support">
+      <div>
+        <p class="sv-sys-acc-eyebrow">DONGGUAN TEAM DIRECT</p>
+        <p class="sv-sys-acc-support__text">
+          Questions on order consolidation, 14-day photo refunds, or allergen over-labels? Message our team directly (Mon–Sat, replies within 12 hours).
+        </p>
+      </div>
+      <div class="sv-sys-acc-actions">
+        <a class="sv-sys-acc-btn sv-sys-acc-btn--primary" href="mailto:{{ support_email }}">{{ support_email }}</a>
+        <a class="sv-sys-acc-btn sv-sys-acc-btn--secondary" href="{{ support_wa }}" target="_blank" rel="noopener noreferrer">WhatsApp +86 13377730863</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<script src="{{ sv_acc_js }}" defer></script>
+
+{{#schema}}
+{
+  "name": "Space Vanta Warm Account Hub (POOL-13 L5@v01 · NO_VARIANT)",
+  "tag": "div",
+  "class": "sv-system-account-section",
+  "settings": [
+    { "type": "text", "id": "support_email", "label": "Official Support Email", "default": "customer_service_center@spacevanta.com" },
+    { "type": "url", "id": "support_whatsapp_url", "label": "Official WhatsApp URL", "default": "https://wa.me/8613377730863" }
+  ],
+  "presets": [
+    { "name": "Space Vanta Account Hub (NO_VARIANT)", "category": "Customer" }
+  ]
+}
+{{/schema}}

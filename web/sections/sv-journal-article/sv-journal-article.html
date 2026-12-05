@@ -1,0 +1,106 @@
+{{#var sv_ja_css = "sv-journal-article/sv-journal-article.css" | asset_url() /}}
+{{#stylesheet sv_ja_css unique_key=sv_ja_css preload=true rel="stylesheet" /}}
+{{#var sv_ja_js = "sv-journal-article/sv-journal-article.js" | asset_url() /}}
+
+<article
+  id="sv-journal-article-{{ section.id }}"
+  class="sv-ja sv-shell"
+  data-sv-domain="standalone"
+  data-sv-blueprint="page-editorial"
+  data-sv-l5="L5@v01"
+  data-sv-season-allow="{{ section.settings.allow_season_override | default(true) }}"
+>
+  <header class="sv-ja-hero" data-sv-depth="L0">
+    <div class="sv-container sv-ja-container">
+      <nav class="sv-ja-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ blog.url | default("/blogs/journal") }}">Journal &amp; Brewing Guides</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ article.title | default("30cm Narrow-Counter Coffee Corner") }}</span>
+      </nav>
+      <p class="sv-ja-eyebrow">PRACTICAL GUIDE · VERIFIED INGREDIENTS &amp; SETUP</p>
+      <h1 class="sv-ja-h1">{{ article.title | default("How to Organize a 30cm Narrow-Counter Coffee Corner") }}</h1>
+      <p class="sv-ja-meta">
+        By <span translate="no" class="notranslate">Space Vanta</span> Curation Desk · Lab-Verified Standards
+      </p>
+    </div>
+  </header>
+
+  <div class="sv-container sv-ja-container sv-ja-body" data-sv-vp-slot="journal-brew-calculator">
+    {{#if article.content}}
+      <div class="sv-ja-prose">{{{ article.content }}}</div>
+    {{#else /}}
+      <div class="sv-ja-prose">
+        <p>
+          Small urban countertops leave roughly 30cm beside the kettle or sink. Instead of crowded capsule docks or loud grinders, stack height vertically on one brushed steel tray and reach for nitrogen-flushed ambient espresso strips or clean drip pouches.
+        </p>
+        <h2>Step 1 · Anchor a 30cm Brushed Steel Tray</h2>
+        <p>
+          Group all daily preparation on one washable 304 stainless steel base tray (Pool 4) so crumbs and drips stay contained and wipes take ten seconds.
+        </p>
+        <h2>Step 2 · Pair Cold-Soluble &amp; Zero-Sugar Pouches</h2>
+        <p>
+          Keep a slim caddy stocked with ambient espresso concentrate strips (0g added sugar) and roasted grain teas inspected against CNAS and PONY batch documentation.
+        </p>
+      </div>
+    {{/if}}
+
+    <!-- End-of-Article Bidirectional Funnel Card (Scene + Bundle + Lab Reports) -->
+    <aside class="sv-ja-funnel" data-sv-depth="L2" aria-label="Related Routines and Box Builder">
+      <p class="sv-ja-eyebrow">PUT THIS GUIDE ON YOUR COUNTERTOP</p>
+      <h2 class="sv-ja-funnel__title">Take the Complete Routine or Swap Individual Pieces</h2>
+      <p class="sv-ja-funnel__copy">
+        Open the curated countertop <span translate="no" class="notranslate">Scene</span> set, mix 3–6 items for 5%–10% Routine Saving in <span translate="no" class="notranslate">Bundle</span>, or inspect public lab batches.
+      </p>
+      <div class="sv-ja-funnel__actions">
+        <a class="sv-ja-btn sv-ja-btn--primary" href="/pages/routines"><span>Shop This Routine (<span translate="no" class="notranslate">Scene</span>)</span></a>
+        <a class="sv-ja-btn sv-ja-btn--secondary" href="/pages/bundles"><span>Build Your Box (<span translate="no" class="notranslate">Bundle</span>)</span></a>
+        <a class="sv-ja-btn sv-ja-btn--secondary" href="/pages/quality-lab-reports">Inspect Lab Reports</a>
+      </div>
+    </aside>
+  </div>
+</article>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://spacevanta.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Journal & Brewing Guides", "item": "https://spacevanta.com/pages/journal" },
+    { "@type": "ListItem", "position": 3, "name": "{{ article.title | default("How to Organize a 30cm Narrow-Counter Coffee Corner") }}" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "{{ article.title | default("How to Organize a 30cm Narrow-Counter Coffee Corner") }}",
+  "author": {
+    "@type": "Organization",
+    "name": "Space Vanta"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd."
+  }
+}
+</script>
+
+<script src="{{ sv_ja_js }}" defer></script>
+
+{{#schema}}
+{
+  "name": "Space Vanta Journal Article (POOL-12 L5@v01)",
+  "tag": "div",
+  "class": "sv-journal-article-section",
+  "settings": [
+    { "type": "checkbox", "id": "allow_season_override", "label": "Allow Seasonal E2 Seam Accent", "default": true }
+  ],
+  "presets": [
+    { "name": "Space Vanta Journal Article", "category": "Editorial" }
+  ]
+}
+{{/schema}}
