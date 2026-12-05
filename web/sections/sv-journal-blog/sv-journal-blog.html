@@ -37,9 +37,9 @@
       {{#if blog.articles}}
         {{#for article in blog.articles}}
           <article class="sv-jb-card" data-sv-depth="L2" data-sv-jb-card data-sv-jb-cat="countertop">
-            <p class="sv-jb-card__tag">GUIDE · {{ article.published_at | date("YYYY-MM-DD") }}</p>
+            <p class="sv-jb-card__tag">GUIDE · {{ article.published_at | date(format = "%Y-%m-%d") }}</p>
             <h2 class="sv-jb-card__title"><a href="{{ article.url }}">{{ article.title }}</a></h2>
-            <p class="sv-jb-card__desc">{{ article.excerpt_or_content | strip_html() | truncate(160) }}</p>
+            <p class="sv-jb-card__desc">{{ article.excerpt_or_content | strip_html() }}</p>
             <div class="sv-jb-card__foot">
               <a class="sv-jb-card__link" href="{{ article.url }}">Read Guide &rarr;</a>
               <a class="sv-jb-card__link" href="/pages/bundles"><span>Build <span translate="no" class="notranslate">Bundle</span></span></a>
