@@ -1,0 +1,13 @@
+{
+  "name": "Header Group",
+  "type": "header",
+  "sections": {
+    "sv_shell_header": {
+      "type": "sv-shell-header",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sv_shell_header"
+  ]
+}

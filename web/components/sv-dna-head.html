@@ -1,0 +1,29 @@
+<link rel="canonical" href="{{ canonical_url }}">
+<link rel="alternate" hreflang="en-US" href="{{ request.origin }}/en-us{{ request.path }}">
+<link rel="alternate" hreflang="en-GB" href="{{ request.origin }}/en-gb{{ request.path }}">
+<link rel="alternate" hreflang="en-CA" href="{{ request.origin }}/en-ca{{ request.path }}">
+<link rel="alternate" hreflang="x-default" href="{{ canonical_url }}">
+
+<link rel="stylesheet" href="{{ "sv-dna/dna.css" | asset_url() }}">
+<link rel="stylesheet" href="{{ "sv-core/sv-palette-v1.3.0.css" | asset_url() }}">
+<link rel="stylesheet" href="{{ "sv-core/sv-bedrock-v2.css" | asset_url() }}">
+<link rel="stylesheet" href="{{ "sv-driver/fx/sv-fx-bedrock-v2.css" | asset_url() }}">
+
+<style>
+  @layer sv.tokens {
+    :root {
+      {{#if settings.sv_dna_paper.red}}
+        --sv-paper: rgb({{ settings.sv_dna_paper.red }}, {{ settings.sv_dna_paper.green }}, {{ settings.sv_dna_paper.blue }});
+        --svd-paper: rgb({{ settings.sv_dna_paper.red }}, {{ settings.sv_dna_paper.green }}, {{ settings.sv_dna_paper.blue }});
+      {{/if}}
+      {{#if settings.sv_dna_ink.red}}
+        --sv-ink: rgb({{ settings.sv_dna_ink.red }}, {{ settings.sv_dna_ink.green }}, {{ settings.sv_dna_ink.blue }});
+        --svd-ink: rgb({{ settings.sv_dna_ink.red }}, {{ settings.sv_dna_ink.green }}, {{ settings.sv_dna_ink.blue }});
+      {{/if}}
+      {{#if settings.sv_dna_seam.red}}
+        --sv-seam: rgb({{ settings.sv_dna_seam.red }}, {{ settings.sv_dna_seam.green }}, {{ settings.sv_dna_seam.blue }});
+        --svd-seam: rgb({{ settings.sv_dna_seam.red }}, {{ settings.sv_dna_seam.green }}, {{ settings.sv_dna_seam.blue }});
+      {{/if}}
+    }
+  }
+</style>

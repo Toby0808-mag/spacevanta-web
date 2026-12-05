@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="{{ request.locale.iso_code }}" data-sv-view-mode="3d" data-sv-fx-tier="r2">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }}{{#if current_page != 1}} — Page {{ current_page }}{{/if}}</title>
+    {{#if page_description}}
+      <meta name="description" content="{{ page_description }}">
+    {{/if}}
+    {{#component "sv-dna-head" /}}
+    {{#content "header" /}}
+  </head>
+  {{#var sv_shell = "shell-1-studio" /}}
+  {{#var sv_sector = "business" /}}
+  {{#var sv_layout = "studio-3wing" /}}
+  {{#var sv_template = "home" /}}
+  {{#var sv_variant = "default" /}}
+  {{#var sv_sub_layer = "" /}}
+  {{#var sv_trust_mode = "" /}}
+  {{#if request.page_type == "index"}}
+    {{#set sv_shell = "shell-1-studio" /}}
+    {{#set sv_sector = "business" /}}
+    {{#set sv_layout = "studio-3wing" /}}
+    {{#set sv_template = "home" /}}
+  {{#else if request.page_type == "product" /}}
+    {{#set sv_shell = "shell-2-commerce" /}}
+    {{#set sv_sector = "transaction" /}}
+    {{#set sv_layout = "commerce-split" /}}
+    {{#set sv_template = "product" /}}
+    {{#set sv_sub_layer = "4A" /}}
+  {{#else if request.page_type == "collection" || request.page_type == "search" || request.page_type == "customers/account" /}}
+    {{#set sv_shell = "shell-2-commerce" /}}
+    {{#set sv_sector = "functional" /}}
+    {{#set sv_layout = "commerce-split" /}}
+    {{#set sv_template = request.page_type /}}
+  {{#else if request.page_type == "cart" /}}
+    {{#set sv_shell = "shell-3-cart" /}}
+    {{#set sv_sector = "transaction" /}}
+    {{#set sv_layout = "commerce-split" /}}
+    {{#set sv_template = "cart" /}}
+    {{#set sv_sub_layer = "4B" /}}
+  {{#else if request.page_type == "page" /}}
+    {{#if page.handle == "bundles" || page.handle == "mto" || page.handle == "made-to-order" || page.handle == "routines" || page.handle == "scene" || page.handle == "privilege"}}
+      {{#set sv_shell = "shell-1-studio" /}}
+      {{#set sv_sector = "business" /}}
+      {{#set sv_layout = "studio-3wing" /}}
+      {{#set sv_template = page.handle /}}
+    {{#else if page.handle == "quality-lab-reports" /}}
+      {{#set sv_shell = "shell-4-trust" /}}
+      {{#set sv_sector = "trust" /}}
+      {{#set sv_layout = "editorial-flow" /}}
+      {{#set sv_template = "lab-reports" /}}
+      {{#set sv_trust_mode = "lab" /}}
+    {{#else /}}
+      {{#set sv_shell = "shell-4-trust" /}}
+      {{#set sv_sector = "trust" /}}
+      {{#set sv_layout = "policy-lite" /}}
+      {{#set sv_template = "trust-policy" /}}
+      {{#set sv_trust_mode = "policy-lite" /}}
+    {{/if}}
+  {{#else /}}
+    {{#set sv_shell = "shell-4-trust" /}}
+    {{#set sv_sector = "trust" /}}
+    {{#set sv_layout = "policy-lite" /}}
+    {{#set sv_template = "trust-policy" /}}
+    {{#set sv_trust_mode = "policy-lite" /}}
+  {{/if}}
+  <body
+    data-sv-v2-root=""
+    data-sv-page-type="{{ request.page_type }}"
+    data-sv-shell="{{ sv_shell }}"
+  >
+    <a class="sv-skip-link" href="#MainContent">Skip to content</a>
+
+    {{#component "sv-dna-body" /}}
+
+    {{#sections "header-group" /}}
+
+    <main
+      id="MainContent"
+      data-sv-sector="{{ sv_sector }}"
+      data-sv-layout="{{ sv_layout }}"
+      data-sv-template="{{ sv_template }}"
+      data-sv-variant="{{ sv_variant }}"
+      {{#if sv_sub_layer != ""}}data-sv-sub-layer="{{ sv_sub_layer }}"{{/if}}
+      {{#if sv_trust_mode != ""}}data-sv-trust-mode="{{ sv_trust_mode }}"{{/if}}
+    >
+      {{#content "layout" /}}
+    </main>
+
+    {{#sections "footer-group" /}}
+
+    {{#if request.page_type != "cart"}}
+      {{#section "sv-shell-cart-drawer" /}}
+    {{/if}}
+
+    {{#content "footer" /}}
+  </body>
+</html>

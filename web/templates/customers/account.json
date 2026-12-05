@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "commerce": {
+      "type": "sv-shell-commerce",
+      "settings": {
+        "commerce_mode": "account"
+      }
+    }
+  },
+  "order": [
+    "commerce"
+  ]
+}

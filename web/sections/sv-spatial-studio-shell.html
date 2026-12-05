@@ -1,0 +1,234 @@
+<section
+  class="sv-spatial-studio"
+  data-sv-section="sv-spatial-studio-shell"
+  data-sv-spatial-studio
+  data-sv-layout="studio-3wing"
+  data-sv-template="{{ section.settings.studio_mode }}"
+  data-sv-variant="default"
+  data-sv-studio-mode="{{ section.settings.studio_mode }}"
+  data-sv-right-collapsed="false"
+>
+  <aside
+    class="sv-studio-left-info"
+    data-sv-depth="L2-float"
+    data-sv-studio-left
+    data-sv-open="false"
+    aria-label="Selected Item Details"
+  >
+    <div class="sv-studio-topbar">
+      <strong data-sv-inspector-title>Selected Piece</strong>
+      <button type="button" class="sv-rail-collapse-btn" data-sv-inspector-close aria-label="Close item details">Close</button>
+    </div>
+    <p class="sv-muted" data-sv-inspector-subtitle>Select any piece inside the spatial stage to inspect specifications, packaging comparison, and batch details.</p>
+    <div>
+      {{#if section.settings.studio_mode == "mto"}}
+        {{#component "sv-fulfillment-tag" fulfillment_type="mto_express" /}}
+      {{#else /}}
+        {{#component "sv-fulfillment-tag" fulfillment_type="regular" /}}
+      {{/if}}
+    </div>
+    <p hidden data-sv-shipping-dynamic="ddp-eta" class="sv-muted"></p>
+  </aside>
+
+  <div class="sv-studio-center" data-sv-studio-center data-sv-3d-engaged="false">
+    <div class="sv-studio-topbar">
+      <div>
+        <h1 class="sv-display-h1" data-sv-lcp="true">
+          {{#if section.settings.studio_mode == "mto"}}
+            <span translate="no" class="notranslate">MTO</span> Spatial Craft Studio
+          {{#else if section.settings.studio_mode == "scene" /}}
+            <span translate="no" class="notranslate">Scene</span> Spatial Lookbook
+          {{#else if section.settings.studio_mode == "privilege" /}}
+            <span translate="no" class="notranslate">Privilege</span> Seasonal Tasting
+          {{#else if section.settings.studio_mode == "home" /}}
+            <span translate="no" class="notranslate">Space Vanta</span> Tabletop Living
+          {{#else /}}
+            <span translate="no" class="notranslate">Bundle</span> Spatial Box Studio
+          {{/if}}
+        </h1>
+      </div>
+      <div class="sv-header-actions">
+        <span class="sv-smart-slot-g0" data-sv-smart-slot="G-0" title="Reserved Smart Guide Slot" aria-hidden="true">G0</span>
+        <button type="button" class="sv-rail-collapse-btn" data-sv-3d-engage-btn aria-pressed="false">Interact with 3D Stage</button>
+        <button type="button" class="sv-rail-collapse-btn" data-sv-view-toggle aria-pressed="false">List View (2D)</button>
+      </div>
+    </div>
+
+    <div
+      class="sv-studio-stage-canvas sv-defer-render"
+      data-sv-stage="3d-primary"
+      data-sv-stage-id="studio-{{ section.settings.studio_mode }}"
+      data-sv-stage-state="idle"
+    >
+      <canvas aria-label="Interactive spatial 3D stage"></canvas>
+      <div hidden data-sv-stage-fallback class="sv-editorial-band">
+        <p class="sv-muted">Showing streamlined 2D catalog fallback.</p>
+      </div>
+    </div>
+
+    <div class="sv-studio-hotspots" aria-label="Spatial model interaction nodes">
+      <button
+        type="button"
+        class="sv-hotspot-chip"
+        data-sv-hotspot="HS_01"
+        data-sv-sku="SV-SLOT-01"
+        data-sv-title="Slot 01 · Signature Piece"
+        data-sv-subtitle="Inspect dimensions, origin pack vs. English over-label, and lab batch."
+        data-sv-fulfillment-type="regular"
+        data-sv-bundle-eligible="true"
+        aria-pressed="false"
+      >Slot 01</button>
+      <button
+        type="button"
+        class="sv-hotspot-chip"
+        data-sv-hotspot="HS_02"
+        data-sv-sku="SV-SLOT-02"
+        data-sv-title="Slot 02 · Express Custom"
+        data-sv-subtitle="7-day light customization eligible to ship inside your box."
+        data-sv-fulfillment-type="mto_express"
+        data-sv-bundle-eligible="true"
+        aria-pressed="false"
+      >Slot 02 · 7-Day</button>
+      <button
+        type="button"
+        class="sv-hotspot-chip"
+        data-sv-hotspot="HS_03"
+        data-sv-sku="SV-SLOT-03"
+        data-sv-title="Bespoke Craft Specification"
+        data-sv-subtitle="30-45d Sea DDP bespoke build with $0 deposit 72h confirmation."
+        data-sv-fulfillment-type="mto_bespoke"
+        data-sv-bundle-eligible="false"
+        aria-pressed="false"
+      >Bespoke Spec</button>
+    </div>
+
+    <div data-sv-fallback-only="true" class="sv-editorial-band">
+      <h2 class="sv-section-h2">2D Parallel Selector</h2>
+      <p class="sv-muted">Streamlined catalog flow synchronized with your active box and market selection.</p>
+    </div>
+  </div>
+
+  <aside
+    class="sv-studio-right-rail"
+    data-sv-studio-right
+    data-sv-sheet-state="collapsed"
+    aria-label="Quick Selection Rail"
+  >
+    <div class="sv-sheet-handle-bar">
+      <strong>Quick Selector</strong>
+      <button type="button" class="sv-rail-collapse-btn" data-sv-sheet-toggle aria-expanded="false">Expand</button>
+    </div>
+
+    <div class="sv-rail-header">
+      <strong class="sv-rail-title">Quick Rail</strong>
+      <button type="button" class="sv-rail-collapse-btn" data-sv-rail-collapse aria-expanded="true" aria-label="Collapse quick rail">Hide</button>
+    </div>
+
+    <div class="sv-rail-tabs" role="tablist">
+      {{#if section.settings.studio_mode == "mto"}}
+        <button type="button" class="sv-rail-tab" role="tab" data-sv-rail-tab="express" aria-selected="true">7-Day Express</button>
+        <button type="button" class="sv-rail-tab" role="tab" data-sv-rail-tab="bespoke" aria-selected="false">Bespoke Space</button>
+      {{#else /}}
+        <button type="button" class="sv-rail-tab" role="tab" data-sv-rail-tab="catalog" aria-selected="true">Catalog</button>
+        <button type="button" class="sv-rail-tab" role="tab" data-sv-rail-tab="scene" aria-selected="false">+ <span translate="no" class="notranslate">Scene</span></button>
+        <button type="button" class="sv-rail-tab" role="tab" data-sv-rail-tab="boxes" aria-selected="false">Boxes</button>
+      {{/if}}
+    </div>
+
+    <div class="sv-rail-body">
+      {{#if section.settings.studio_mode == "mto"}}
+        <div data-sv-rail-panel="express">
+          <div class="sv-rail-item">
+            {{#component "sv-fulfillment-tag" fulfillment_type="mto_express" /}}
+            <strong>7-Day Light Custom</strong>
+            <p class="sv-muted">Eligible to pair inside your <span translate="no" class="notranslate">Bundle</span> box.</p>
+          </div>
+        </div>
+        <div hidden data-sv-rail-panel="bespoke">
+          <div class="sv-rail-item">
+            {{#component "sv-fulfillment-tag" fulfillment_type="mto_bespoke" /}}
+            <strong>Bespoke Craft Inquiry</strong>
+            <p class="sv-muted">Independent 72h confirmation with $0 deposit.</p>
+          </div>
+        </div>
+      {{#else /}}
+        <div data-sv-rail-panel="catalog">
+          <div class="sv-rail-item">
+            {{#component "sv-fulfillment-tag" fulfillment_type="regular" /}}
+            <strong>Curated Pantry &amp; Tabletop</strong>
+            <p class="sv-muted">Dynamic catalog feed connects in Stage 2.</p>
+          </div>
+          <div class="sv-rail-item">
+            {{#component "sv-fulfillment-tag" fulfillment_type="mto_express" /}}
+            <strong>7-Day Express Custom</strong>
+            <p class="sv-muted">Ships together inside your box.</p>
+          </div>
+        </div>
+        <div hidden data-sv-rail-panel="scene">
+          <div class="sv-rail-item">
+            <strong>Add from <span translate="no" class="notranslate">Scene</span></strong>
+            <p class="sv-muted">Complete a tabletop setup directly in your box.</p>
+          </div>
+        </div>
+        <div hidden data-sv-rail-panel="boxes">
+          <div class="sv-rail-item">
+            <strong>Multi-Box Switcher</strong>
+            <p class="sv-muted">Manage Box #1 / Box #2 configurations.</p>
+          </div>
+        </div>
+      {{/if}}
+    </div>
+  </aside>
+</section>
+
+<div data-sv-depth="L0">
+  <div class="sv-editorial-band">
+    <div class="sv-editorial-asymmetric" data-sv-seo-longform="desktop-open">
+      <div>
+        <p class="sv-eyebrow" data-sv-fx="typo-curtain">Craft &amp; Transparency</p>
+        <h2 class="sv-section-h2" data-sv-fx="typo-curtain">Built for Daily Tabletop Rituals</h2>
+        <p class="sv-muted" data-sv-fx="typo-stagger">Every piece is inspected in Dongguan with transparent ingredient sourcing, English over-labeling, and tax-included delivery.</p>
+      </div>
+      <div class="sv-editorial-overlap__float" data-sv-depth="L2-float">
+        <p class="sv-eyebrow">Standards</p>
+        <p class="sv-muted">Batch lab reports and clear shipping duties are always one click away without interrupting your selection.</p>
+      </div>
+    </div>
+
+    <details class="sv-seo-disclosure">
+      <summary>Specifications, Clean Standards &amp; Delivery FAQs</summary>
+      <div class="sv-muted">
+        <h3>What Is Inside</h3>
+        <p>Direct-curated pantry essentials and tabletop vessels prepared for US, UK, and Canada delivery.</p>
+        <h3>Delivery &amp; Duties</h3>
+        <p>Live shipping thresholds and estimated arrival windows update dynamically by market.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+{{#schema}}
+{
+  "name": "SV Spatial Studio Shell (L5@v01)",
+  "settings": [
+    {
+      "type": "select",
+      "id": "studio_mode",
+      "label": "Studio Mode",
+      "default": "bundle",
+      "options": [
+        { "value": "home", "label": "Home Ecosystem" },
+        { "value": "bundle", "label": "Bundle Box Studio" },
+        { "value": "mto", "label": "MTO Craft Studio" },
+        { "value": "scene", "label": "Scene Lookbook" },
+        { "value": "privilege", "label": "Privilege Tasting" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "SV Spatial Studio Shell"
+    }
+  ]
+}
+{{/schema}}

@@ -1,0 +1,13 @@
+{{#if fulfillment_type == "mto_bespoke"}}
+  <span class="sv-fulfillment-tag sv-fulfillment-tag--mto-bespoke" data-sv-fulfillment-badge="mto_bespoke" title="30-45d Sea DDP · $0 Deposit Quote">
+    <span translate="no" class="notranslate">MTO</span> · Bespoke
+  </span>
+{{#else if fulfillment_type == "mto_express" /}}
+  <span class="sv-fulfillment-tag sv-fulfillment-tag--mto-express" data-sv-fulfillment-badge="mto_express" title="Made to order · Ships in box">
+    <span translate="no" class="notranslate">MTO</span> · 7-Day
+  </span>
+{{#else /}}
+  <span class="sv-fulfillment-tag sv-fulfillment-tag--regular" data-sv-fulfillment-badge="regular" title="Ships in 1-3 days">
+    Regular
+  </span>
+{{/if}}

@@ -44,51 +44,51 @@
         "color_cart_bubble_text": "#FFFFFF",
         "color_discount": "#1D6BFF",
         "color_image_background": "rgba(0,0,0,0)",
-        "color_image_loading_background": "#F3EFE8",
+        "color_image_loading_background": "#EDE5D8",
         "color_mask": "#252321",
-        "color_page_background": "#FBF7F0",
+        "color_page_background": "#F7F1E7",
         "color_sale": "#252321",
         "color_schemes": {
           "scheme-1": {
             "settings": {
-              "color_background": "#FBF7F0",
+              "color_background": "#F7F1E7",
               "color_button_background": "#252321",
               "color_button_secondary_background": "rgba(0,0,0,0)",
               "color_button_secondary_border": "#252321",
               "color_button_secondary_text": "#252321",
-              "color_button_text": "#FBF7F0",
-              "color_button_text_link": "#1D6BFF",
-              "color_entry_line": "#E4DDD0",
-              "color_light_text": "#6B655C",
+              "color_button_text": "#F7F1E7",
+              "color_button_text_link": "#252321",
+              "color_entry_line": "#DDD3C4",
+              "color_light_text": "#5E5954",
               "color_text": "#252321"
             }
           },
           "scheme-2": {
             "settings": {
-              "color_background": "#F3EFE8",
+              "color_background": "#EDE5D8",
               "color_button_background": "#252321",
               "color_button_secondary_background": "rgba(0,0,0,0)",
               "color_button_secondary_border": "#252321",
               "color_button_secondary_text": "#252321",
-              "color_button_text": "#FBF7F0",
-              "color_button_text_link": "#1D6BFF",
-              "color_entry_line": "#E4DDD0",
-              "color_light_text": "#6B655C",
+              "color_button_text": "#F7F1E7",
+              "color_button_text_link": "#252321",
+              "color_entry_line": "#DDD3C4",
+              "color_light_text": "#5E5954",
               "color_text": "#252321"
             }
           },
           "scheme-3": {
             "settings": {
-              "color_background": "#252321",
-              "color_button_background": "#FBF7F0",
+              "color_background": "#313540",
+              "color_button_background": "#F7F1E7",
               "color_button_secondary_background": "rgba(0,0,0,0)",
-              "color_button_secondary_border": "#FBF7F0",
-              "color_button_secondary_text": "#FBF7F0",
+              "color_button_secondary_border": "#F7F1E7",
+              "color_button_secondary_text": "#F7F1E7",
               "color_button_text": "#252321",
-              "color_button_text_link": "#8DB4FF",
-              "color_entry_line": "#E4DDD0",
-              "color_light_text": "#CFC8BC",
-              "color_text": "#FBF7F0"
+              "color_button_text_link": "#F7F1E7",
+              "color_entry_line": "#DDD3C4",
+              "color_light_text": "#DBD9DA",
+              "color_text": "#F7F1E7"
             }
           },
           "scheme-4": {
@@ -257,17 +257,30 @@
         "variant_selector_shadow_offset_x": 0,
         "variant_selector_shadow_offset_y": 4,
         "variant_selector_shadow_opacity": 0,
-        "sv_dna_paper": "#FBF7F0",
+        "sv_dna_paper": "#F7F1E7",
         "sv_dna_ink": "#252321",
         "sv_dna_seam": "#1D6BFF",
+        "sv_api_base": "",
         "sv_endpoint_market": "https://space-vanta-market-festival.huzetao.workers.dev",
+        "sv_endpoint_festival": "https://space-vanta-market-festival.huzetao.workers.dev",
         "sv_endpoint_shipping": "https://space-vanta-shipping-intelligence.huzetao.workers.dev",
         "sv_endpoint_bundle": "https://space-vanta-bundle.huzetao.workers.dev",
         "sv_endpoint_mto": "https://space-vanta-mto-status.huzetao.workers.dev",
+        "sv_endpoint_mto_status": "https://space-vanta-mto-status.huzetao.workers.dev",
         "sv_endpoint_promotion": "https://space-vanta-promotion.huzetao.workers.dev",
-        "sv_default_market": "hk",
+        "sv_endpoint_catalog": "",
+        "sv_endpoint_mto_model": "",
+        "sv_extra_workers_json": "{}",
+        "sv_worker_registry_url": "",
+        "sv_allowed_worker_origins": "https://api.spacevanta.com,https://assets.spacevanta.com,https://spacevanta.com,https://*.spacevanta.com,https://space-vanta-*.huzetao.workers.dev",
+        "sv_default_market": "us",
         "sv_season_enabled": true,
-        "sv_models_base": "https://assets.spacevanta.com/m/bundle"
+        "sv_season_override": "auto",
+        "sv_ca_phase1_nonfood_only": true,
+        "sv_fx_enabled": true,
+        "sv_models_base": "https://assets.spacevanta.com/",
+        "sv_manifest_url": "",
+        "sv_fx_profile_base": ""
       }
     }
   }

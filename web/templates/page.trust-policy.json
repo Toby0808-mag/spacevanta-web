@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "trust": {
+      "type": "sv-shell-trust",
+      "settings": {
+        "trust_mode": "policy-lite"
+      }
+    }
+  },
+  "order": [
+    "trust"
+  ]
+}

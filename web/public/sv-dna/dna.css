@@ -1,0 +1,46 @@
+/* ============================================================================
+ * Space Vanta PALETTE v1.3.0 — Single Canonical Hex Source (L5@v01)
+ * Whitelisted by scripts/check_gates.sh (STRICT_HEX=1); all other stylesheets
+ * reference var(--sv-*) / var(--svd-*) tokens exclusively.
+ * ============================================================================ */
+
+@layer sv.tokens, sv.bedrock, sv.layout, sv.template, sv.locks;
+
+@layer sv.tokens {
+  :root {
+    /* E0: Warm Oat Paper & Ink */
+    --sv-paper: #F7F1E7;
+    --svd-paper: #F7F1E7;
+    --sv-paper-subtle: #EDE5D8;
+    --svd-paper-subtle: #EDE5D8;
+    --sv-surface-warm: #FAF5EC;
+    --svd-surface-warm: #FAF5EC;
+    --sv-ink: #252321;
+    --svd-ink: #252321;
+    --sv-ink-muted: #5E5954;
+    --svd-ink-muted: #5E5954;
+    --sv-border-warm: #DDD3C4;
+    --svd-border-warm: #DDD3C4;
+
+    /* E1: Gunmetal, Silver & Verified Sage */
+    --sv-gunmetal: #313540;
+    --svd-gunmetal: #313540;
+    --sv-silver: #DBD9DA;
+    --svd-silver: #DBD9DA;
+    --sv-verified-sage: #2E5A44;
+    --sv-verified-sage-bg: #E6F0EA;
+
+    /* E2: Seam Accent (never small body hyperlink) */
+    --sv-seam: #1D6BFF;
+    --svd-seam: #1D6BFF;
+    --sv-seam-aura: #E5FFFF;
+    --svd-seam-aura: #E5FFFF;
+
+    /* V-A Soft-FX Composite Tokens */
+    --sv-fx-warm-sheen: linear-gradient(135deg, rgba(250, 245, 236, 0.96) 0%, rgba(237, 229, 216, 0.88) 100%);
+    --sv-fx-seam-grad: linear-gradient(90deg, #8AB8E6 0%, #E5FFFF 48%, #2E78FF 100%);
+    --sv-fx-silver-rim: linear-gradient(125deg, #F2F1F0 0%, #DBD9DA 72%, #E5F2FA 100%);
+    --sv-fx-aura-glow: radial-gradient(circle, rgba(229, 255, 255, 0.62) 0%, rgba(125, 173, 222, 0.16) 46%, transparent 72%);
+    --sv-shadow-warm: 0 18px 42px rgba(37, 35, 33, 0.08);
+  }
+}

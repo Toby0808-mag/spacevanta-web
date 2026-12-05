@@ -1,0 +1,13 @@
+{
+  "name": "Footer Group",
+  "type": "footer",
+  "sections": {
+    "sv_shell_footer": {
+      "type": "sv-shell-footer",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sv_shell_footer"
+  ]
+}

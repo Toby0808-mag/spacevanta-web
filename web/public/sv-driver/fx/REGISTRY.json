@@ -1,0 +1,90 @@
+{
+  "schema_version": "2.3.0",
+  "l5_version": "v01",
+  "target_path": "web/public/sv-driver/fx/REGISTRY.json",
+  "fixed_categories": [
+    "SFX-1",
+    "SFX-2",
+    "SFX-3",
+    "SFX-4"
+  ],
+  "r_series_governance": {
+    "M-P": "商品模型：热点细节 HS_<n> + 样式细节雕刻（既有两款定稿保持不变）；r1 基线 / r2 主力 / r3 精细",
+    "M-E": "业务生态模型：Bundle & MTO 均定位 r3（点击触感动效 + 空间直操；Stage 4 接真模型后深度研磨手感）",
+    "W": "网页模版私有布局排版动效（按板块/模版私有挂载，Trust/Cart 零私有动效）",
+    "F": "全局软特效与动效底座（SFX-1~4 统一调度，同类不得有第二套驱动）"
+  },
+  "entries": [
+    {
+      "id": "SFX-1-OPENING-SEAM",
+      "scope": "SFX-1",
+      "tier": "r2|r3",
+      "duration_ms_max": {
+        "desktop": 1800,
+        "mobile": 1200
+      },
+      "degrade": "skip_on_r1_and_reduced_motion",
+      "status": "BEDROCK_FROZEN"
+    },
+    {
+      "id": "SFX-2-WARM-SHEEN",
+      "scope": "SFX-2",
+      "tier": "r2|r3",
+      "cls": 0,
+      "props": [
+        "transform",
+        "opacity"
+      ],
+      "status": "BEDROCK_FROZEN"
+    },
+    {
+      "id": "SFX-2-FSP",
+      "scope": "SFX-2",
+      "tier": "r2|r3",
+      "sweep_max_ms": 600,
+      "z1_numbers_zero_motion": true,
+      "worker_timeout": "hidden",
+      "status": "BEDROCK_FROZEN"
+    },
+    {
+      "id": "SFX-2-TYPO-CURTAIN",
+      "scope": "SFX-2",
+      "layer": "W",
+      "tier": "r3",
+      "max_ms": 400,
+      "cls": 0,
+      "lcp_guard": true,
+      "status": "BEDROCK_FROZEN"
+    },
+    {
+      "id": "SFX-2-TYPO-SEAM",
+      "scope": "SFX-2",
+      "layer": "W",
+      "tier": "r3",
+      "max_ms": 300,
+      "cls": 0,
+      "status": "BEDROCK_FROZEN"
+    },
+    {
+      "id": "SFX-3-MODEL-FX",
+      "scope": "SFX-3",
+      "tier": "r2|r3",
+      "r2_bucket": "sv-models",
+      "cdn": "https://assets.spacevanta.com/",
+      "sha256_verify": true,
+      "timeout_ms": 3000,
+      "fault_fallback": "r1_or_2d_silent",
+      "status": "BEDROCK_FROZEN"
+    },
+    {
+      "id": "SFX-4-EDITORIAL-STAGGER",
+      "scope": "SFX-4",
+      "layer": "W",
+      "tier": "r3",
+      "step_ms": 60,
+      "once_only": true,
+      "cls": 0,
+      "status": "BEDROCK_FROZEN"
+    }
+  ]
+}
