@@ -1,0 +1,201 @@
+{{#var sv_prv_css = "sv-privilege-hub/sv-privilege-hub.css" | asset_url() /}}
+{{#stylesheet sv_prv_css unique_key=sv_prv_css preload=true rel="stylesheet" /}}
+{{#var sv_prv_js = "sv-privilege-hub/sv-privilege-hub.js" | asset_url() /}}
+{{#var img_hero = "sv-privilege-hub/sv-priv-hero.webp" | asset_url() /}}
+{{#var img_coffee = "sv-privilege-hub/sv-priv-coffee.webp" | asset_url() /}}
+{{#var img_matcha = "sv-privilege-hub/sv-priv-matcha.webp" | asset_url() /}}
+{{#var img_savory = "sv-privilege-hub/sv-priv-savory.webp" | asset_url() /}}
+{{#var support_email = section.settings.support_email | default("customer_service_center@spacevanta.com") /}}
+{{#var support_wa = section.settings.support_whatsapp_url | default("https://wa.me/8613377730863") /}}
+
+<section
+  id="sv-privilege-hub-{{ section.id }}"
+  class="sv-prv sv-shell"
+  data-sv-domain="standalone"
+  data-sv-blueprint="page-privilege"
+  data-sv-l5="L5@v01"
+  data-sv-season-allow="{{ section.settings.allow_season_override | default(true) }}"
+>
+  <!-- 1. Quiet-Luxury No-Subscription Hero (L1 + L2 Warm Pearl) -->
+  <header class="sv-prv-hero" data-sv-depth="L0">
+    <div class="sv-container sv-prv-hero__grid">
+      <div class="sv-prv-hero__copy">
+        <nav class="sv-prv-crumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page"><span translate="no" class="notranslate">Privilege</span></span>
+        </nav>
+        <p class="sv-prv-eyebrow">NO SUBSCRIPTION &middot; ZERO EXTRA FREIGHT &middot; INCLUDED WITH YOUR BOX</p>
+        <h1 class="sv-prv-h1"><span translate="no" class="notranslate">Privilege</span> — Try Something New in Every Box, On Us.</h1>
+        <p class="sv-prv-lead">
+          No paid membership tiers, no recurring auto-charges, and no separate shipping fee for complimentary samples. Pick one seasonal tasting specimen below and we seal it at $0 straight inside your consolidated <span translate="no" class="notranslate">Bundle</span> parcel with its handwritten Dongguan batch card.
+        </p>
+
+        <div class="sv-prv-live-banner" data-sv-prv-worker-banner>
+          <span class="sv-prv-sage-badge"><span translate="no" class="notranslate">Privilege</span> &middot; Active</span>
+          <p class="sv-prv-live-banner__text" data-sv-prv-worker-text>
+            1 complimentary $0 tasting specimen rides free inside any qualified US / UK / CA consolidated box.
+          </p>
+        </div>
+
+        <div class="sv-prv-hero__actions">
+          <a class="sv-prv-btn sv-prv-btn--primary" href="/pages/bundles" data-sv-prv-bundle-cta><span>Build Your <span translate="no" class="notranslate">Bundle</span> Box</span></a>
+          <a class="sv-prv-btn sv-prv-btn--secondary" href="/pages/routines"><span>Shop by <span translate="no" class="notranslate">Scene</span></span></a>
+        </div>
+      </div>
+
+      <div class="sv-prv-hero__media" data-sv-depth="L2">
+        <img
+          src="{{ img_hero }}"
+          alt="Complimentary Space Vanta tasting pouch and handwritten batch verification card"
+          width="800"
+          height="560"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <p class="sv-prv-hero__caption">
+          Real factory-sealed tasting pouch paired with a handwritten CNAS / PONY batch card — packed in Dongguan inside your main box.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Continuous --sv-fx-seam-grad Bright Azure Seam 3-Stage Privilege Axis -->
+  <section class="sv-container sv-prv-axis-wrap" data-sv-vp-slot="privilege-micro-lot-timeline" aria-labelledby="sv-prv-axis-heading">
+    <p class="sv-prv-eyebrow">THREE QUIET PERKS &middot; ZERO FINE PRINT</p>
+    <h2 id="sv-prv-axis-heading" class="sv-prv-h2">How <span translate="no" class="notranslate">Privilege</span> Works Inside Every Consolidated Parcel</h2>
+
+    <div class="sv-prv-axis">
+      <div class="sv-prv-seam-rail" aria-hidden="true"></div>
+      <ol class="sv-prv-axis__grid">
+        <li class="sv-prv-step" data-sv-depth="L2">
+          <span class="sv-prv-step__num">01</span>
+          <h3>$0 Bonus Tasting Slot</h3>
+          <p>
+            Every <span translate="no" class="notranslate">Bundle</span> order unlocks 1 complimentary new-arrival tasting pouch packed right inside your box — zero extra freight, zero duties added.
+          </p>
+        </li>
+        <li class="sv-prv-step" data-sv-depth="L2">
+          <span class="sv-prv-step__num">02</span>
+          <h3>Micro-Lot Early Access</h3>
+          <p>
+            Try small-batch seasonal roasts, first-harvest shade teas, and savory clean-label prototypes before full-size tins open to the storefront.
+          </p>
+        </li>
+        <li class="sv-prv-step" data-sv-depth="L2">
+          <span class="sv-prv-step__num">03</span>
+          <h3>30-Second Routine Restock</h3>
+          <p>
+            Running low on Pool 1–3 everyday staples? Jump straight back into your saved routine box with active 5%–10% Routine Saving intact.
+          </p>
+          <a class="sv-prv-inline-link" href="/pages/bundles?pool=pool_1&amp;restock=1"><span>Open 30-Second Pool 1–3 Restock &rarr;</span></a>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 3. Seasonal 3 Free Tasting Specimens Pre-Selection Wall -->
+  <section class="sv-container sv-prv-wall" data-sv-vp-slot="privilege-tasting-wheel-free-selector" aria-labelledby="sv-prv-wall-heading">
+    <div class="sv-prv-wall__head">
+      <div>
+        <p class="sv-prv-eyebrow">SEASONAL SPECIMEN WALL &middot; PICK 1 FREE WITH YOUR BOX</p>
+        <h2 id="sv-prv-wall-heading" class="sv-prv-h2">Pre-Select Your Complimentary $0 Tasting Specimen</h2>
+      </div>
+      <p class="sv-prv-selected-pill" data-sv-prv-selected-status aria-live="polite">
+        Selected for next box: <strong>Yirgacheffe Ambient Espresso Strip ($0)</strong>
+      </p>
+    </div>
+
+    <div class="sv-prv-grid" role="radiogroup" aria-label="Seasonal $0 tasting specimens">
+      <article class="sv-prv-card" data-sv-depth="L2" data-sv-prv-sample="CNAS-2026-ESP02" data-sv-selected="true">
+        <div class="sv-prv-card__media">
+          <img src="{{ img_coffee }}" alt="Yirgacheffe Ambient Espresso Strip tasting specimen" width="640" height="400" decoding="async" />
+        </div>
+        <div class="sv-prv-card__body">
+          <div class="sv-prv-card__badges">
+            <span class="sv-prv-sage-badge">Lab-Verified &middot; CNAS-2026-ESP02</span>
+            <span class="sv-prv-tag">0g Added Sugar &middot; Nut-Free</span>
+          </div>
+          <h3>Yirgacheffe Ambient Espresso Strip (2-Pack)</h3>
+          <p>Washed floral Ethiopian micro-lot flash-concentrated for 30-second cold water or oat-milk pours.</p>
+          <button type="button" class="sv-prv-select-btn" data-sv-prv-pick="CNAS-2026-ESP02" data-sv-prv-name="Yirgacheffe Ambient Espresso Strip ($0)" aria-pressed="true">
+            <span>Selected for My Box ($0)</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="sv-prv-card" data-sv-depth="L2" data-sv-prv-sample="PONY-2026-MAT04" data-sv-selected="false">
+        <div class="sv-prv-card__media">
+          <img src="{{ img_matcha }}" alt="Shade-Grown Ceremonial Matcha Sachet tasting specimen" width="640" height="400" decoding="async" />
+        </div>
+        <div class="sv-prv-card__body">
+          <div class="sv-prv-card__badges">
+            <span class="sv-prv-sage-badge">Lab-Verified &middot; PONY-2026-MAT04</span>
+            <span class="sv-prv-tag">100% Plant-Based &middot; Zero Sugar</span>
+          </div>
+          <h3>First-Harvest Shade Ceremonial Matcha (2-Sachet)</h3>
+          <p>Stone-milled umami shade leaves tested under PONY pesticide-free &amp; heavy-metal screening.</p>
+          <button type="button" class="sv-prv-select-btn" data-sv-prv-pick="PONY-2026-MAT04" data-sv-prv-name="Shade Ceremonial Matcha Sachet ($0)" aria-pressed="false">
+            <span>Pick This Specimen ($0)</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="sv-prv-card" data-sv-depth="L2" data-sv-prv-sample="CNAS-2026-OAT07" data-sv-selected="false">
+        <div class="sv-prv-card__media">
+          <img src="{{ img_savory }}" alt="Savory Black-Sesame High-Fibre Oat Cup tasting specimen" width="640" height="400" decoding="async" />
+        </div>
+        <div class="sv-prv-card__body">
+          <div class="sv-prv-card__badges">
+            <span class="sv-prv-sage-badge">Lab-Verified &middot; CNAS-2026-OAT07</span>
+            <span class="sv-prv-tag">Nut-Free &middot; Caffeine-Free</span>
+          </div>
+          <h3>Savory Black-Sesame High-Fibre Oat Cup</h3>
+          <p>Clean-label savory grain breakfast cup with zero refined sugar and Dongguan English allergen over-label.</p>
+          <button type="button" class="sv-prv-select-btn" data-sv-prv-pick="CNAS-2026-OAT07" data-sv-prv-name="Savory Black-Sesame Oat Cup ($0)" aria-pressed="false">
+            <span>Pick This Specimen ($0)</span>
+          </button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Bottom Dual Exits -->
+    <div class="sv-prv-bottom-cta" data-sv-depth="L0">
+      <div>
+        <h3>Ready to Seal Your Complimentary Specimen Inside Your Box?</h3>
+        <p>Carry your pre-selected $0 tasting specimen straight into a custom 3–6 piece box or ready-made countertop routine.</p>
+      </div>
+      <div class="sv-prv-bottom-cta__actions">
+        <a class="sv-prv-btn sv-prv-btn--primary" href="/pages/bundles?privilege_sample=CNAS-2026-ESP02" data-sv-prv-bundle-cta><span>Build Your Box (<span translate="no" class="notranslate">Bundle</span>)</span></a>
+        <a class="sv-prv-btn sv-prv-btn--secondary" href="/pages/routines"><span>Shop by Routine (<span translate="no" class="notranslate">Scene</span>)</span></a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="sv-container sv-prv-foot">
+    <p>
+      Operated exclusively by <strong>Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd.</strong> (USCC: 91441900MAD1567G0A) &middot;
+      Questions on allergens or <span translate="no" class="notranslate">Privilege</span> tasting lots?
+      <a href="mailto:{{ support_email }}">{{ support_email }}</a> &middot;
+      <a href="{{ support_wa }}" target="_blank" rel="noopener noreferrer">WhatsApp +86 13377730863</a> (Mon–Sat, 12h reply).
+    </p>
+  </footer>
+</section>
+
+<script src="{{ sv_prv_js }}" defer></script>
+
+{{#schema}}
+{
+  "name": "Space Vanta Privilege Quiet-Luxury Hub (POOL-09 L5@v01)",
+  "tag": "div",
+  "class": "sv-privilege-hub-section",
+  "settings": [
+    { "type": "checkbox", "id": "allow_season_override", "label": "Allow Seasonal E2 Seam Accent", "default": true },
+    { "type": "text", "id": "support_email", "label": "Official Support Email", "default": "customer_service_center@spacevanta.com" },
+    { "type": "url", "id": "support_whatsapp_url", "label": "Official WhatsApp URL", "default": "https://wa.me/8613377730863" }
+  ],
+  "presets": [
+    { "name": "Space Vanta Privilege Hub (POOL-09)", "category": "Privilege" }
+  ]
+}
+{{/schema}}

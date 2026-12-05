@@ -1,0 +1,266 @@
+{{#var sv_scn_css = "sv-scene-routines/sv-scene-routines.css" | asset_url() /}}
+{{#stylesheet sv_scn_css unique_key=sv_scn_css preload=true rel="stylesheet" /}}
+{{#var sv_scn_js = "sv-scene-routines/sv-scene-routines.js" | asset_url() /}}
+{{#var img_coffee = "sv-scene-routines/sv-scene-coffee.webp" | asset_url() /}}
+{{#var img_morning = "sv-scene-routines/sv-scene-morning.webp" | asset_url() /}}
+{{#var img_savory = "sv-scene-routines/sv-scene-savory.webp" | asset_url() /}}
+{{#var img_matcha = "sv-scene-routines/sv-scene-matcha.webp" | asset_url() /}}
+{{#var img_pouches = "sv-scene-routines/sv-scene-pouches.webp" | asset_url() /}}
+{{#var img_packing = "sv-scene-routines/sv-scene-packing.webp" | asset_url() /}}
+{{#var support_email = section.settings.support_email | default("customer_service_center@spacevanta.com") /}}
+{{#var support_wa = section.settings.support_whatsapp_url | default("https://wa.me/8613377730863") /}}
+
+<section
+  id="sv-scene-routines-{{ section.id }}"
+  class="sv-scn sv-shell"
+  data-sv-domain="standalone"
+  data-sv-blueprint="page-scene"
+  data-sv-l5="L5@v01"
+  data-sv-default-scene="{{ section.settings.default_scene | default('coffee-corner-30cm') }}"
+  data-sv-img-coffee="{{ img_coffee }}"
+  data-sv-img-morning="{{ img_morning }}"
+  data-sv-img-savory="{{ img_savory }}"
+  data-sv-img-matcha="{{ img_matcha }}"
+  data-sv-img-pouches="{{ img_pouches }}"
+  data-sv-img-packing="{{ img_packing }}"
+  data-sv-season-allow="{{ section.settings.allow_season_override | default(true) }}"
+>
+  <!-- Editorial Header + 4 Core Cold-Flow Scene Tabs -->
+  <header class="sv-scn-head" data-sv-depth="L0">
+    <div class="sv-container sv-scn-head__inner">
+      <nav class="sv-scn-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Ready-Made <span translate="no" class="notranslate">Scene</span> Routines</span>
+      </nav>
+      <p class="sv-scn-eyebrow">EDITORIAL LOOKBOOK · FOUR CALIBRATED COLD-FLOW ROUTINES</p>
+      <h1 class="sv-scn-h1">Shop by <span translate="no" class="notranslate">Scene</span>. Calibrated Once, Packed in One Box.</h1>
+      <p class="sv-scn-lead">
+        Four everyday countertop setups pairing lab-verified clean pantry staples with one 48-hour Dongguan in-house light-custom piece — duties included, ready as a full set or open for 2-piece swaps inside <span translate="no" class="notranslate">Bundle</span>.
+      </p>
+
+      <div class="sv-scn-tabs" role="tablist" aria-label="Select a Ready-Made Scene">
+        <button type="button" class="sv-scn-tab" role="tab" data-sv-scn-tab="coffee-corner-30cm" aria-selected="true">01 · 30cm Coffee Corner</button>
+        <button type="button" class="sv-scn-tab" role="tab" data-sv-scn-tab="14day-morning-box" aria-selected="false">02 · 14-Day Morning Box</button>
+        <button type="button" class="sv-scn-tab" role="tab" data-sv-scn-tab="savory-high-fibre" aria-selected="false">03 · Savory High-Fibre Box</button>
+        <button type="button" class="sv-scn-tab" role="tab" data-sv-scn-tab="home-iced-matcha" aria-selected="false">04 · Home Iced Matcha Bar</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. 16:9 Warm-Light Editorial Hero Lookbook (<= 3 Hotspots + Reserved 3D Stage Hook) -->
+  <div class="sv-container sv-scn-stage-wrap">
+    <div class="sv-scn-stage" data-sv-depth="L2" data-sv-vp-slot="scene-3d-lookbook-stage">
+      <div class="sv-scn-media">
+        <img
+          src="{{ img_coffee }}"
+          alt="30cm Narrow-Counter Coffee Corner warm-light setup"
+          width="1280"
+          height="720"
+          fetchpriority="high"
+          decoding="async"
+          class="sv-scn-hero-img"
+          data-sv-scn-hero-img
+        />
+
+        <!-- Lightweight <= 3 Interactive Hotspots -->
+        <div class="sv-scn-hotspots" data-sv-scn-hotspots aria-label="Interactive scene piece pins">
+          <button type="button" class="sv-scn-pin" style="left: 24%; top: 56%;" data-sv-scn-pin="0" aria-pressed="true" aria-label="Inspect piece 1">1</button>
+          <button type="button" class="sv-scn-pin" style="left: 52%; top: 44%;" data-sv-scn-pin="1" aria-pressed="false" aria-label="Inspect piece 2">2</button>
+          <button type="button" class="sv-scn-pin" style="left: 76%; top: 62%;" data-sv-scn-pin="2" aria-pressed="false" aria-label="Inspect piece 3">3</button>
+        </div>
+
+        <div class="sv-scn-3d-notice" data-sv-scn-3d-notice hidden role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="sv-scn-stage-bar">
+        <span class="sv-scn-sage-badge">CNAS &amp; PONY Batch Verified</span>
+        <button type="button" class="sv-scn-3d-btn" data-sv-scn-3d-toggle>Inspect in 3D Stage</button>
+      </div>
+
+      <!-- Active Hotspot Readout Strip (Calm Warm-Pearl Surface) -->
+      <div class="sv-scn-pin-card" data-sv-scn-pin-card>
+        <p class="sv-scn-pin-card__tag" data-sv-scn-pin-tag>PIN 01 · CNAS-2026-ESP01</p>
+        <h2 class="sv-scn-pin-card__title" data-sv-scn-pin-title>Ambient Flash-Concentrate Espresso Strips (14-Pack)</h2>
+        <p class="sv-scn-pin-card__copy" data-sv-scn-pin-copy>Zero added sugar; dissolves in cold water or oat milk in 30 seconds with Dongguan English nutrition over-label.</p>
+      </div>
+    </div>
+
+    <!-- 2. Three-Exit Decision Bar (Z1 ZERO-MOTION Zone) -->
+    <div class="sv-scn-decision" data-sv-depth="L2" data-sv-zone="Z1" aria-label="Routine purchase options">
+      <div class="sv-scn-decision__summary">
+        <div class="sv-scn-decision__meta">
+          <span class="sv-scn-pill" data-sv-scn-set-badge>4+1 Hybrid Set (4 Core + 1 Pool 5 48h Light Custom)</span>
+          <span class="sv-scn-uk-cap" data-sv-scn-uk-cap hidden>UK Duty-Free Cap Verified (&le; &pound;135)</span>
+        </div>
+        <h2 class="sv-scn-decision__title" data-sv-scn-title>30cm Compact Coffee Corner (5-Piece Set)</h2>
+        <p class="sv-scn-decision__price-row" data-sv-numeric>
+          <strong class="sv-scn-price" data-sv-scn-price>$116.00</strong>
+          <span class="sv-scn-saving" data-sv-scn-saving>Includes 8% Routine Saving &middot; Duties &amp; Taxes Included (DDP)</span>
+        </p>
+        <p class="sv-scn-mixed-hint" data-sv-scn-mixed-hint data-sv-hint-code="MixedMtoHintF2">
+          <strong>MixedMtoHintF2 &middot; Co-Ship Notice:</strong> Includes 1 Pool 5 48h light-custom piece (ships together in one consolidated DDP parcel within ~5–7 days, or select split-ship in Cart).
+        </p>
+      </div>
+
+      <div class="sv-scn-decision__actions">
+        <button type="button" class="sv-scn-btn sv-scn-btn--primary" data-sv-scn-add-set>
+          <span>Add Full 4+1 Set to Cart</span>
+        </button>
+        <a class="sv-scn-btn sv-scn-btn--secondary" href="/pages/bundles?scene=coffee-corner-30cm&amp;crossPoolLimit=2" data-sv-scn-customize-link>
+          <span>Customize in <span translate="no" class="notranslate">Bundle</span> (Swap up to 2)</span>
+        </a>
+        <a class="sv-scn-btn sv-scn-btn--ghost" href="#sv-scn-whats-inside">
+          <span>Shop Individual Pieces &darr;</span>
+        </a>
+      </div>
+
+      <p class="sv-scn-feedback" data-sv-scn-feedback hidden role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- 3. 55/45 What's Inside Unpacking List + Dual-State Origin vs. Dongguan Over-Label Transparency Drawer -->
+  <section id="sv-scn-whats-inside" class="sv-container sv-scn-unpack" aria-labelledby="sv-scn-unpack-heading">
+    <div class="sv-scn-unpack__left" data-sv-depth="L2">
+      <p class="sv-scn-eyebrow">WHAT&apos;S INSIDE &middot; SINGLE-PIECE TRANSPARENCY</p>
+      <h2 id="sv-scn-unpack-heading" class="sv-scn-h2">Every Piece in This <span translate="no" class="notranslate">Scene</span> — Take All 5 or Buy Singly</h2>
+      <ul class="sv-scn-piece-list" data-sv-scn-piece-list>
+        <li class="sv-scn-piece">
+          <div>
+            <span class="sv-scn-piece__pool">POOL 1 &middot; CORE</span>
+            <h3>Ambient Espresso Concentrate Strips (14-Pack)</h3>
+            <p>Batch CNAS-2026-ESP01 &middot; 0g Added Sugar &middot; Cold-Soluble</p>
+          </div>
+          <div class="sv-scn-piece__right">
+            <span class="sv-scn-piece__price" data-sv-numeric>$24.00</span>
+            <a href="/collections/all">Buy Single</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <aside class="sv-scn-unpack__right" data-sv-depth="L2" data-sv-vp-slot="scene-overlabel-compare" aria-label="Origin Pouch vs Dongguan Compliance Over-Label Drawer">
+      <p class="sv-scn-eyebrow">DUAL-STATE COMPLIANCE INSPECTOR</p>
+      <h2 class="sv-scn-h2">Original Pouch vs. Dongguan English Over-Label</h2>
+      <p class="sv-scn-unpack__sub">
+        Zero hidden re-bagging. Inspect how every sealed origin pouch arrives at our Dongguan hub and receives an FDA / UK FSA / CFIA English nutrition &amp; allergen compliance over-label before single-box DDP sealing.
+      </p>
+
+      <div class="sv-scn-drawer-toggle" role="tablist" aria-label="Compliance visual state">
+        <button type="button" class="sv-scn-drawer-tab" role="tab" data-sv-scn-label-mode="origin" aria-selected="true">Original Origin Pouch</button>
+        <button type="button" class="sv-scn-drawer-tab" role="tab" data-sv-scn-label-mode="overlabel" aria-selected="false">Dongguan English Over-Label</button>
+      </div>
+
+      <button type="button" class="sv-scn-drawer-expand" data-sv-scn-drawer-btn aria-expanded="true" aria-controls="sv-scn-label-drawer-panel-{{ section.id }}">
+        <span>Toggle Dual-State Transparency Drawer</span>
+      </button>
+
+      <div id="sv-scn-label-drawer-panel-{{ section.id }}" class="sv-scn-drawer-panel" data-sv-scn-label-drawer>
+        <div class="sv-scn-drawer-media">
+          <img src="{{ img_pouches }}" alt="Sealed original pouch prior to over-labeling" width="640" height="400" loading="lazy" decoding="async" data-sv-scn-drawer-img />
+        </div>
+        <div class="sv-scn-drawer-copy" data-sv-scn-drawer-copy>
+          <strong>Origin Factory Seal Intact:</strong> Nitrogen-flushed retail pouches arrive directly from CNAS / PONY audited makers with original production lot stamps left untouched.
+        </div>
+        <a class="sv-scn-drawer-link" href="/pages/quality-lab-reports">Inspect Public CNAS / PONY Lab Archive &rarr;</a>
+      </div>
+    </aside>
+  </section>
+
+  <!-- 4. Bottom Cross-Tier Heavy-MTO Funnel Band (Gunmetal L0 + 1.5px Bright Seam) -->
+  <section class="sv-scn-mto-band" data-sv-depth="L0-gunmetal" aria-labelledby="sv-scn-mto-heading">
+    <div class="sv-scn-seam-line" aria-hidden="true"></div>
+    <div class="sv-container sv-scn-mto-band__inner">
+      <div>
+        <p class="sv-scn-eyebrow sv-scn-eyebrow--inv">COMPLETE THE CORNER &middot; BESPOKE SPACE <span translate="no" class="notranslate">MTO</span></p>
+        <h2 id="sv-scn-mto-heading" class="sv-scn-h2 sv-scn-h2--inv">Need Custom Millimeter Countertop Shelving or a Sintered-Stone Bar?</h2>
+        <p class="sv-scn-mto-copy">
+          Extend your 30cm setup with 48h–7d laser-engraved Express pieces or 30–45 day Sea DDP Bespoke Space architecture — $0 charged today, zero fee until you approve your 72h engineering quote.
+        </p>
+      </div>
+      <div class="sv-scn-mto-actions">
+        <a class="sv-scn-btn sv-scn-btn--light" href="/pages/made-to-order"><span>Open Custom Studio (<span translate="no" class="notranslate">MTO</span>) &rarr;</span></a>
+        <a class="sv-scn-btn sv-scn-btn--outline-inv" href="mailto:{{ support_email }}">Ask Dongguan Team</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="sv-container sv-scn-foot">
+    <p>
+      Operated exclusively by <strong>Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd.</strong> (USCC: 91441900MAD1567G0A) &middot;
+      Direct team: <a href="mailto:{{ support_email }}">{{ support_email }}</a> &middot;
+      <a href="{{ support_wa }}" target="_blank" rel="noopener noreferrer">WhatsApp +86 13377730863</a> (Mon–Sat, replies within 12 hours).
+    </p>
+  </footer>
+</section>
+
+<!-- Structured Data: BreadcrumbList + Product/Offer + FAQPage (Zero Fake Ratings) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://spacevanta.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Ready-Made Scene Routines", "item": "https://spacevanta.com/pages/routines" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Space Vanta 30cm Compact Coffee Corner Routine (4+1 Hybrid Set)",
+  "brand": { "@type": "Brand", "name": "Space Vanta" },
+  "description": "Four lab-verified everyday coffee essentials plus one 48-hour Dongguan light-custom piece packed in one DDP box.",
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "price": "116.00",
+    "availability": "https://schema.org/InStock",
+    "url": "https://spacevanta.com/pages/routines"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I swap items inside a Ready-Made Scene routine?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Click Customize in Bundle to carry your chosen Scene into our 6-bay box builder and swap up to 2 pieces (crossPoolLimit = 2) while keeping Routine Saving intact."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are UK duties handled for full Scene sets?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "All UK Scene sets are calibrated at or under £135 to remain within UK low-value duty-free thresholds with DDP clearance included."
+      }
+    }
+  ]
+}
+</script>
+
+<script src="{{ sv_scn_js }}" defer></script>
+
+{{#schema}}
+{
+  "name": "Space Vanta Scene Routines Lookbook (POOL-07 L5@v01)",
+  "tag": "div",
+  "class": "sv-scene-routines-section",
+  "settings": [
+    { "type": "text", "id": "default_scene", "label": "Default Scene Handle", "default": "coffee-corner-30cm" },
+    { "type": "checkbox", "id": "allow_season_override", "label": "Allow Seasonal E2 Seam Accent", "default": true },
+    { "type": "text", "id": "support_email", "label": "Official Support Email", "default": "customer_service_center@spacevanta.com" },
+    { "type": "url", "id": "support_whatsapp_url", "label": "Official WhatsApp URL", "default": "https://wa.me/8613377730863" }
+  ],
+  "presets": [
+    { "name": "Space Vanta Scene Routines (POOL-07)", "category": "Routines" }
+  ]
+}
+{{/schema}}

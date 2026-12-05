@@ -1,0 +1,288 @@
+{{#var sv_mto_css = "sv-mto-dual-studio/sv-mto-dual-studio.css" | asset_url() /}}
+{{#stylesheet sv_mto_css unique_key=sv_mto_css preload=true rel="stylesheet" /}}
+{{#var sv_mto_js = "sv-mto-dual-studio/sv-mto-dual-studio.js" | asset_url() /}}
+{{#var img_express = "sv-mto-dual-studio/sv-mto-express.webp" | asset_url() /}}
+{{#var img_craft = "sv-mto-dual-studio/sv-mto-craft.webp" | asset_url() /}}
+{{#var img_lab = "sv-mto-dual-studio/sv-mto-lab.webp" | asset_url() /}}
+{{#var support_email = section.settings.support_email | default("customer_service_center@spacevanta.com") /}}
+{{#var support_wa = section.settings.support_whatsapp_url | default("https://wa.me/8613377730863") /}}
+
+<section
+  id="sv-mto-dual-studio-{{ section.id }}"
+  class="sv-mto sv-shell"
+  data-sv-domain="standalone"
+  data-sv-blueprint="page-mto"
+  data-sv-l5="L5@v01"
+  data-sv-mto-driver-compat="U1-mto-R1"
+  data-sv-season-allow="{{ section.settings.allow_season_override | default(true) }}"
+>
+  <header class="sv-mto-head" data-sv-depth="L0">
+    <div class="sv-container sv-mto-head__inner">
+      <nav class="sv-mto-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Custom Studio (<span translate="no" class="notranslate">MTO</span>)</span>
+      </nav>
+      <p class="sv-mto-eyebrow">DUAL-TRACK CUSTOMIZATION &middot; ZERO CHARGE UNTIL QUOTE APPROVED</p>
+      <h1 class="sv-mto-h1">Custom Studio (<span translate="no" class="notranslate">MTO</span>). Express Engraving &amp; Bespoke Space Architecture.</h1>
+      <p class="sv-mto-lead">
+        Two calibrated Dongguan tracks: 48h–7d in-house light customization that ships inside your everyday <span translate="no" class="notranslate">Bundle</span> box, and 30–45 day Sea DDP Bespoke Space custom stonework &amp; architectural cabinetry reviewed by human engineers before a single dollar is charged.
+      </p>
+
+      <div class="sv-mto-status-strip" data-sv-mto-worker-strip hidden>
+        <span class="sv-mto-sage-pill" data-sv-mto-worker-text>Live Dongguan Studio Queue Connected</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- TRACK A: 7-Day Express Custom (Upper L1 + L2 Warm Pearl Gallery) -->
+  <section class="sv-container sv-mto-track-a" aria-labelledby="sv-mto-track-a-heading">
+    <div class="sv-mto-section-head">
+      <div>
+        <p class="sv-mto-eyebrow">TRACK A &middot; POOL 5 IN-HOUSE 48H–7D LIGHT CUSTOM</p>
+        <h2 id="sv-mto-track-a-heading" class="sv-mto-h2">7-Day Express Custom &middot; Eligible for Consolidated Box Co-Shipping</h2>
+      </div>
+      <button type="button" class="sv-mto-btn sv-mto-btn--secondary" data-sv-mto-3d-btn>
+        <span>Launch <span translate="no" class="notranslate">MTO</span> 3D Preview</span>
+      </button>
+    </div>
+
+    <div class="sv-mto-3d-status" data-sv-mto-3d-status hidden role="status" aria-live="polite"></div>
+
+    <div class="sv-mto-coship-banner" data-sv-depth="L0" data-sv-hint-code="MixedMtoHintF2">
+      <strong>Co-Ship / Split-Ship Transparency:</strong> Track A pieces are finished inside our Dongguan studio within 48h–7 days and can mix into regular <span translate="no" class="notranslate">Bundle</span> boxes (ships together as one DDP parcel by default, or opt for split dispatch inside Cart).
+    </div>
+
+    <div class="sv-mto-express-grid" data-sv-vp-slot="mto-3d-dimension-preview">
+      <article class="sv-mto-card" data-sv-depth="L2">
+        <div class="sv-mto-card__media">
+          <img src="{{ img_express }}" alt="Laser-engraved 316L stainless thermal tumbler" width="640" height="400" fetchpriority="high" decoding="async" />
+        </div>
+        <div class="sv-mto-card__body">
+          <span class="sv-mto-tag">48H LASER STUDIO &middot; POOL 5</span>
+          <h3>Laser-Engraved 316L Thermal Tumbler</h3>
+          <p>Monogram initials or minimalist line mark etched permanently onto brushed 316L medical-grade steel.</p>
+          <label class="sv-mto-field">
+            <span>Engraving Text (max 14 chars)</span>
+            <input type="text" maxlength="14" value="SV · MORNING" data-sv-mto-spec="MTO-EXP-01" />
+          </label>
+          <div class="sv-mto-card__foot">
+            <strong data-sv-mto-price="38" data-sv-numeric>$38.00</strong>
+            <a class="sv-mto-btn sv-mto-btn--primary" href="/pages/bundles?pool=pool_5&amp;sku=MTO-EXP-01"><span>Add to <span translate="no" class="notranslate">Bundle</span></span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="sv-mto-card" data-sv-depth="L2">
+        <div class="sv-mto-card__media">
+          <img src="{{ img_craft }}" alt="Fresh-roasted micro-lot coffee tin with custom grind label" width="640" height="400" loading="lazy" decoding="async" />
+        </div>
+        <div class="sv-mto-card__body">
+          <span class="sv-mto-tag">72H ROASTERY &middot; POOL 5</span>
+          <h3>Fresh-Roasted Micro-Lot Tin (Custom Grind)</h3>
+          <p>Small-lot single-origin beans roasted to order, nitrogen-flushed, and stamped with your roast date &amp; grind spec.</p>
+          <label class="sv-mto-field">
+            <span>Grind Calibration</span>
+            <select data-sv-mto-spec="MTO-EXP-02">
+              <option value="whole-bean">Whole Bean</option>
+              <option value="pour-over">Medium-Fine (Pour-Over)</option>
+              <option value="cold-brew">Coarse (Cold Brew)</option>
+            </select>
+          </label>
+          <div class="sv-mto-card__foot">
+            <strong data-sv-mto-price="32" data-sv-numeric>$32.00</strong>
+            <a class="sv-mto-btn sv-mto-btn--primary" href="/pages/bundles?pool=pool_5&amp;sku=MTO-EXP-02"><span>Add to <span translate="no" class="notranslate">Bundle</span></span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="sv-mto-card" data-sv-depth="L2">
+        <div class="sv-mto-card__media">
+          <img src="{{ img_lab }}" alt="Custom-cut 30cm diatomite drying counter mat" width="640" height="400" loading="lazy" decoding="async" />
+        </div>
+        <div class="sv-mto-card__body">
+          <span class="sv-mto-tag">48H PRECISION CUT &middot; POOL 5</span>
+          <h3>Custom-Cut Diatomite Counter Mat</h3>
+          <p>Asbestos-free CNAS-tested mineral stone mat cut precisely to fit narrow urban coffee counters.</p>
+          <label class="sv-mto-field">
+            <span>Countertop Cut Size</span>
+            <select data-sv-mto-spec="MTO-EXP-03">
+              <option value="30x14cm">30cm &times; 14cm (Narrow Bar)</option>
+              <option value="45x18cm">45cm &times; 18cm (Double Kettle)</option>
+              <option value="60x20cm">60cm &times; 20cm (Full Corner)</option>
+            </select>
+          </label>
+          <div class="sv-mto-card__foot">
+            <strong data-sv-mto-price="28" data-sv-numeric>$28.00</strong>
+            <a class="sv-mto-btn sv-mto-btn--primary" href="/pages/bundles?pool=pool_5&amp;sku=MTO-EXP-03"><span>Add to <span translate="no" class="notranslate">Bundle</span></span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- TRACK B: Bespoke Space MTO (Lower L0-Gunmetal Architectural Spec Card + 1.5px Primary Seam) -->
+  <section class="sv-mto-track-b" data-sv-depth="L0-gunmetal" aria-labelledby="sv-mto-track-b-heading">
+    <div class="sv-mto-primary-seam" aria-hidden="true"></div>
+    <div class="sv-container sv-mto-track-b__inner">
+      <div class="sv-mto-track-b__head">
+        <div>
+          <p class="sv-mto-eyebrow sv-mto-eyebrow--inv">TRACK B &middot; 30–45 DAY SEA DDP ARCHITECTURAL <span translate="no" class="notranslate">MTO</span></p>
+          <h2 id="sv-mto-track-b-heading" class="sv-mto-h2 sv-mto-h2--inv">Bespoke Space <span translate="no" class="notranslate">MTO</span> &middot; Millimeter Stonework &amp; Millwork</h2>
+          <p class="sv-mto-inv-sub">
+            Zero standard home appliances. Exclusively architectural sintered-stone coffee bars, brushed 304 steel counter consoles, and market-cleared timber alcove joinery delivered duties-paid by sea.
+          </p>
+        </div>
+
+        <div class="sv-mto-market-tabs" role="tablist" aria-label="Tariff routing market preview">
+          <button type="button" class="sv-mto-mkt-btn" role="tab" data-sv-mto-mkt="US" aria-selected="true">US Tariff Route</button>
+          <button type="button" class="sv-mto-mkt-btn" role="tab" data-sv-mto-mkt="UK" aria-selected="false">UK 0% Duty Route</button>
+          <button type="button" class="sv-mto-mkt-btn" role="tab" data-sv-mto-mkt="CA" aria-selected="false">CA Tariff Route</button>
+        </div>
+      </div>
+
+      <!-- 3-Step $0 Pre-Charge Status Bar -->
+      <ol class="sv-mto-steps" aria-label="Three-step zero-precharge feasibility process">
+        <li class="sv-mto-step">
+          <span class="sv-mto-step__num">01</span>
+          <div>
+            <strong>Submit Dimensions ($0 Today)</strong>
+            <p>Share width, depth, finish, and destination postcode — no card authorization.</p>
+          </div>
+        </li>
+        <li class="sv-mto-step">
+          <span class="sv-mto-step__num">02</span>
+          <div>
+            <strong>72h Human Feasibility Quote + 1 Free Revision</strong>
+            <p>Dongguan engineers verify tolerances, HS tariff routing, and locked DDP sea freight.</p>
+          </div>
+        </li>
+        <li class="sv-mto-step">
+          <span class="sv-mto-step__num">03</span>
+          <div>
+            <strong>Zero Charge Until Approved</strong>
+            <p>Production starts only after you approve drawings &amp; landed DDP price.</p>
+          </div>
+        </li>
+      </ol>
+
+      <!-- Tariff-Routed Architectural Spec Matrix + Dimension Selector -->
+      <div class="sv-mto-arch-grid" data-sv-vp-slot="mto-tariff-route-matrix">
+        <div class="sv-mto-spec-card">
+          <p class="sv-mto-eyebrow sv-mto-eyebrow--inv">MARKET-CLEARED ELIGIBLE BUILDS (<span data-sv-mto-active-mkt>US</span>)</p>
+          <div class="sv-mto-tariff-highlight" data-sv-mto-tariff-highlight>
+            <strong>US Highlighted Track:</strong> Sintered Stone Counter Bars &amp; Compact Brushed-Steel Coffee Consoles (30–45d Sea DDP).
+          </div>
+
+          <table class="sv-mto-spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Architectural Build</th>
+                <th scope="col">Width Range</th>
+                <th scope="col">Depth</th>
+                <th scope="col">Market Tariff Status</th>
+              </tr>
+            </thead>
+            <tbody data-sv-mto-spec-tbody>
+              <tr>
+                <td>Sintered Stone Narrow Coffee Bar</td>
+                <td>60–140 cm</td>
+                <td>30–45 cm</td>
+                <td>Open &middot; Sea DDP Verified</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Hard Tariff-Blocked Interception Box -->
+          <div class="sv-mto-blocked-box" data-sv-mto-blocked-box>
+            <p class="sv-mto-blocked-box__title" data-sv-mto-blocked-title>Automatic High-Tariff Interception Active (US)</p>
+            <p class="sv-mto-blocked-box__copy" data-sv-mto-blocked-copy>
+              Bedroom furniture, full kitchen cabinetry, and mattresses are automatically blocked on US routes to prevent punitive AD/CVD tariffs.
+            </p>
+            <div class="sv-mto-blocked-pills" data-sv-mto-blocked-pills>
+              <button type="button" disabled data-sv-tariff-blocked="true">Bedroom Furniture (Blocked)</button>
+              <button type="button" disabled data-sv-tariff-blocked="true">Kitchen Cabinetry (Blocked)</button>
+              <button type="button" disabled data-sv-tariff-blocked="true">Mattresses (Blocked)</button>
+            </div>
+          </div>
+        </div>
+
+        <form class="sv-mto-quote-form" data-sv-mto-form>
+          <h3>Request $0 Feasibility Quote</h3>
+          <p class="sv-mto-quote-form__sub">Zero payment collected today. Direct Dongguan engineering review within 72 hours.</p>
+
+          <label class="sv-mto-inv-field">
+            <span>Architectural Category</span>
+            <select name="category" data-sv-mto-cat-select>
+              <option value="sintered-stone-bar">Sintered Stone Counter Bar</option>
+              <option value="alcove-cabinet">0% Duty Alcove Cabinet (UK Only)</option>
+              <option value="radiator-cover">0% Duty Radiator Cover (UK Only)</option>
+            </select>
+          </label>
+
+          <div class="sv-mto-dim-row">
+            <label class="sv-mto-inv-field">
+              <span>Width (cm)</span>
+              <input type="number" name="width_cm" min="30" max="240" value="90" required />
+            </label>
+            <label class="sv-mto-inv-field">
+              <span>Depth (cm)</span>
+              <input type="number" name="depth_cm" min="20" max="70" value="32" required />
+            </label>
+          </div>
+
+          <label class="sv-mto-inv-field">
+            <span>Primary Material Finish</span>
+            <select name="material">
+              <option value="sintered-stone-oat">Warm Oat Matte Sintered Stone (12mm)</option>
+              <option value="steel-304-brushed">Brushed 304 Stainless Steel</option>
+              <option value="birch-ply-matte">Matte Sealed Birch Architectural Panel</option>
+            </select>
+          </label>
+
+          <label class="sv-mto-inv-field">
+            <span>Contact Email or Postcode Note</span>
+            <input type="text" name="contact" placeholder="you@example.com · Postal code" required />
+          </label>
+
+          <button type="submit" class="sv-mto-btn sv-mto-btn--light sv-mto-btn--full">
+            <span>Submit $0 Feasibility Inquiry</span>
+          </button>
+
+          <p class="sv-mto-form-feedback" data-sv-mto-form-feedback hidden role="status" aria-live="polite"></p>
+
+          <div class="sv-mto-consultant">
+            Prefer direct drawings review? Email <a href="mailto:{{ support_email }}">{{ support_email }}</a> or
+            <a href="{{ support_wa }}" target="_blank" rel="noopener noreferrer">WhatsApp +86 13377730863</a> (Mon–Sat, 12h reply).
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="sv-container sv-mto-foot">
+    <p>
+      Operated exclusively by <strong>Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd.</strong> (USCC: 91441900MAD1567G0A) &middot;
+      <a href="/pages/mto-status">Track Existing <span translate="no" class="notranslate">MTO</span> Quote</a> &middot;
+      <a href="/pages/quality-lab-reports">Inspect Material Safety &amp; Lab Reports</a>
+    </p>
+  </footer>
+</section>
+
+<script src="{{ sv_mto_js }}" defer></script>
+
+{{#schema}}
+{
+  "name": "Space Vanta Custom Studio Dual-Track MTO (POOL-08 L5@v01)",
+  "tag": "div",
+  "class": "sv-mto-dual-studio-section",
+  "settings": [
+    { "type": "checkbox", "id": "allow_season_override", "label": "Allow Seasonal E2 Seam Accent", "default": true },
+    { "type": "text", "id": "support_email", "label": "Official Support Email", "default": "customer_service_center@spacevanta.com" },
+    { "type": "url", "id": "support_whatsapp_url", "label": "Official WhatsApp URL", "default": "https://wa.me/8613377730863" }
+  ],
+  "presets": [
+    { "name": "Space Vanta Custom Studio MTO (POOL-08)", "category": "Custom Studio" }
+  ]
+}
+{{/schema}}

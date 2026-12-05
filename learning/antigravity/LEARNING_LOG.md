@@ -14,12 +14,15 @@ BASE|B005|sv-core|window.SpaceVanta：market/season/api/slots；失败静默回�
 
 ## 2. 施工前已读 REVIEWS（REVIEW|时间|分支|标签|看到的失败条数）
 <!-- REVIEWS -->
+REVIEW|2026-12-05 01:05|ag/p1-core-pool07-08-09|-|0
 <!-- /REVIEWS -->
 
 ## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
 <!-- TRIES -->
+TRY|T0001|2026-12-05 01:05|ag/p1-core-pool07-08-09|PASS|mto,p1,playwright,pool07,pool08,pool09,privilege,scene,strict-hex,tariff-routing,uk-135-cap|P1 Core Business POOL-07 Scene / POOL-08 Custom Studio MTO / POOL-09 Privilege L5@v01 + Unified P1 Stage-2 Request|Desktop 1440px & Mobile 375px Playwright ALL_PASS (0 console/page errors, legacy 301 redirect PASS, UK <=£135 cap verified on all 4 scenes, US 3/CA 2 high-tariff blocks & UK 0% duty highlight verified, 3000ms mto-status & promotion timeouts PASS); moved POOL-07 stage bar outside 16:9 hero media so mobile hotspots 1/2/3 remain unobstructed|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）
 <!-- SUCCESS -->
+SUCC|T0001|2026-12-05 01:05|mto,p1,playwright,pool07,pool08,pool09,privilege,scene,strict-hex,tariff-routing,uk-135-cap|Gemini review of unified P0/P2/P3 + P1 requests -> Stage 2 upgrades or full Shopline theme packaging after user approval
 <!-- /SUCCESS -->
