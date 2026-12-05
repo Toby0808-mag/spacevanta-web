@@ -1,13 +1,25 @@
 /* ============================================================================
- * Space Vanta Theme v2.0 — Stage 2 Vertical Slice 1A: Home Template Controller
+ * Space Vanta Theme v2.0 — Stage 2 Slice 1.5: Home Template Controller
  * Path: web/public/sv-templates/sv-tpl-home.js
- * Mounts via frozen SVDriver.registerTemplate('home-v2') & SVEcoStore.registerSlice('homeScene').
+ * Zero edits to frozen Stage 1 bedrock:
+ *   - Uses SVDriver.registerTemplate('home-v2') & SVEcoStore.registerSlice('homeScene')
+ *   - Uses SVTemplateRuntime.fetchShippingV2 (GET /v2/shipping/quote w/ 300ms debounce + 15s cache)
+ *   - Uses human-friendly pool labels from copy-v2.json (zero forbidden POOL 1..5 strings)
+ *   - Never mutates Track A data-sv-seo-shell="isolated" nodes
  * ============================================================================ */
 (function (global) {
   'use strict';
 
   var pathname = (global.location && global.location.pathname) || '';
   if (/^(\/[a-z]{2,3}-[a-z]{2})?\/checkout(\/|$)/i.test(pathname)) return;
+
+  var POOL_LABELS = {
+    1: 'Coffee & Tea',
+    2: 'Quick Breakfasts',
+    3: 'Clean Snacks',
+    4: 'Bar & Tabletop',
+    5: 'Custom Gifts (7-Day)'
+  };
 
   var SCENES = {
     'morning-desk': {
@@ -79,6 +91,7 @@
   function bootHomeTemplate() {
     var d = global.SVDriver || (global.SpaceVanta && global.SpaceVanta.driver);
     var s = global.SVEcoStore || (global.SpaceVanta && global.SpaceVanta.ecoStore);
+    var rt = global.SVTemplateRuntime;
     if (!d || !s) return;
 
     s.registerSlice('homeScene', { activeSlug: 'morning-desk', handoffUrl: '/pages/bundles' }, function (prev, action) {
@@ -95,6 +108,11 @@
       mount: function (ctx) {
         syncSeoOverrides();
         var root = ctx.rootEl;
+        if (rt) {
+          rt.runPreflightBreaker();
+          rt.initDesktopWaveAndCopySettle(root);
+        }
+
         var tabs = root.querySelectorAll('[data-sv-home-scene-tab]');
         var titleEl = root.querySelector('[data-sv-home-scene-title]');
         var subEl = root.querySelector('[data-sv-home-scene-subtitle]');
@@ -128,7 +146,7 @@
               var li = document.createElement('li');
               li.className = 'sv-scene-sku-row';
               var name = document.createElement('span');
-              name.textContent = it.title + ' (Pool ' + it.pool_number + ')';
+              name.textContent = it.title + ' · ' + (POOL_LABELS[it.pool_number] || 'Curated');
               li.appendChild(name);
               li.appendChild(renderFulfillmentPill(it.fulfillment_type));
               return li;
@@ -145,6 +163,7 @@
 
         Array.prototype.forEach.call(tabs, function (btn) {
           btn.addEventListener('click', function () {
+            if (rt) rt.triggerTactile(btn, 'tap');
             var slug = btn.getAttribute('data-sv-home-scene-tab');
             s.dispatchSlice('homeScene', { type: 'SELECT_SCENE', slug: slug });
             renderActiveScene();
@@ -153,6 +172,7 @@
 
         if (handoffBtn) {
           handoffBtn.addEventListener('click', function () {
+            if (rt) rt.triggerTactile(handoffBtn, 'slot-drop');
             var info = renderActiveScene();
             s.setSceneSlug(info.scene.slug);
             info.items.forEach(function (it) { s.addSlot(it); });
@@ -163,7 +183,7 @@
         }
 
         renderActiveScene();
-        d.hydrateShipping();
+        if (rt) rt.fetchShippingV2();
       },
       onStoreUpdate: function () {
         var root = document.querySelector('[data-sv-template="home-v2"]');
