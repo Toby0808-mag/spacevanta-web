@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "commerce": {
+      "type": "sv-shell-commerce",
+      "settings": {
+        "commerce_mode": "pdp",
+        "fulfillment_type": "regular",
+        "bundle_eligible": true
+      }
+    }
+  },
+  "order": [
+    "commerce"
+  ]
+}

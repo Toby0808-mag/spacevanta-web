@@ -1,0 +1,101 @@
+<section class="sv-editorial-band" data-sv-section="sv-shell-commerce" data-sv-commerce-mode="{{ section.settings.commerce_mode }}" data-sv-depth="L1">
+  {{#if section.settings.commerce_mode == "pdp"}}
+    <div class="sv-editorial-asymmetric">
+      <div
+        class="sv-studio-stage-canvas sv-defer-render"
+        data-sv-stage="3d-primary"
+        data-sv-stage-id="pdp-mp-inspect"
+        data-sv-stage-state="idle"
+      >
+        <canvas aria-label="360 degree product specimen stage"></canvas>
+        <div hidden data-sv-stage-fallback>
+          <p class="sv-muted">Four-angle warm-light studio photography active.</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="sv-header-actions">
+          {{#component "sv-fulfillment-tag" fulfillment_type=section.settings.fulfillment_type /}}
+          <span class="sv-verified-chip">Batch Verified</span>
+        </div>
+        <h1 class="sv-display-h1" data-sv-lcp="true">{{ product.title | default("Curated Tabletop Specimen") }}</h1>
+        <p class="sv-muted">Single-piece inspection with transparent origin packaging, English over-label preview, and dynamic DDP duties.</p>
+
+        <div data-sv-zone="Z1">
+          <p><strong data-sv-price>$24.00</strong></p>
+          <p hidden data-sv-shipping-dynamic="ddp-eta" class="sv-muted"></p>
+
+          <div
+            data-sv-bundle-gate
+            data-sv-bundle-eligible="{{ section.settings.bundle_eligible }}"
+            data-sv-fulfillment-type="{{ section.settings.fulfillment_type }}"
+          >
+            <a class="sv-btn sv-btn--ghost" href="/pages/bundles">Add to Active <span translate="no" class="notranslate">Bundle</span> Box</a>
+          </div>
+
+          <button type="button" class="sv-btn sv-btn--solid" data-sv-cart-open>Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  {{#else if section.settings.commerce_mode == "search" /}}
+    <p class="sv-eyebrow">Search</p>
+    <h1 class="sv-display-h1" data-sv-lcp="true">Find Pantry &amp; Tabletop Pieces</h1>
+    <p class="sv-muted">Fast 2D catalog lookup with on-demand specimen inspection and market-aware availability.</p>
+  {{#else if section.settings.commerce_mode == "account" /}}
+    <p class="sv-eyebrow">Account &amp; Restock</p>
+    <h1 class="sv-display-h1" data-sv-lcp="true">30-Second Pantry Restock</h1>
+    <p class="sv-muted">Reload your previous box configuration directly into <span translate="no" class="notranslate">Bundle</span> or <span translate="no" class="notranslate">Privilege</span>.</p>
+    <a class="sv-btn sv-btn--solid" href="/pages/bundles">Return to <span translate="no" class="notranslate">Bundle</span> Studio</a>
+  {{#else /}}
+    <p class="sv-eyebrow">Catalog</p>
+    <h1 class="sv-display-h1" data-sv-lcp="true">All Curated Pieces</h1>
+    <p class="sv-muted">Fast 2D real-catalog browsing with dietary filters, Canada Phase-1 non-food gating, and on-demand 3D specimen inspection.</p>
+    <div class="sv-rail-item">
+      {{#component "sv-fulfillment-tag" fulfillment_type="regular" /}}
+      {{#component "sv-fulfillment-tag" fulfillment_type="mto_express" /}}
+      {{#component "sv-fulfillment-tag" fulfillment_type="mto_bespoke" /}}
+    </div>
+  {{/if}}
+</section>
+
+{{#schema}}
+{
+  "name": "SV Shell Commerce (L5@v01)",
+  "settings": [
+    {
+      "type": "select",
+      "id": "commerce_mode",
+      "label": "Commerce Mode",
+      "default": "collection",
+      "options": [
+        { "value": "collection", "label": "Collection" },
+        { "value": "pdp", "label": "PDP (Transaction 4A)" },
+        { "value": "search", "label": "Search" },
+        { "value": "account", "label": "Account & Restock" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "fulfillment_type",
+      "label": "Fulfillment Type (PDP Default)",
+      "default": "regular",
+      "options": [
+        { "value": "regular", "label": "Regular" },
+        { "value": "mto_express", "label": "MTO · 7-Day" },
+        { "value": "mto_bespoke", "label": "MTO · Bespoke" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "bundle_eligible",
+      "label": "Bundle Eligible (PDP Default)",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "SV Shell Commerce"
+    }
+  ]
+}
+{{/schema}}

@@ -1,0 +1,49 @@
+<dialog class="sv-cart-drawer" data-sv-cart-drawer data-sv-section="sv-shell-cart-drawer" aria-label="Cart Drawer">
+  <div class="sv-cart-drawer__inner">
+    <div class="sv-cart-drawer__head">
+      <h2 class="sv-section-h2">Your Cart</h2>
+      <button type="button" class="sv-btn sv-btn--ghost" data-sv-cart-close aria-label="Close Cart">Close</button>
+    </div>
+
+    <div class="sv-cart-drawer__body">
+      <div hidden data-sv-shipping-dynamic="fsp-track">
+        <p data-sv-fsp-label class="sv-muted"></p>
+        <div class="sv-fsp-track" aria-hidden="true">
+          <div class="sv-fsp-fill" style="transform: scaleX(0);"></div>
+        </div>
+      </div>
+
+      <p hidden data-sv-shipping-dynamic="air-copay" class="sv-muted"></p>
+
+      <div data-sv-cart-items>
+        <p class="sv-muted">Your box and individual items appear here once added.</p>
+      </div>
+
+      <div data-sv-bundle-gate data-sv-bundle-eligible="true" data-sv-fulfillment-type="regular">
+        <a class="sv-btn sv-btn--ghost" href="/pages/bundles">Edit in 3D <span translate="no" class="notranslate">Bundle</span> Box</a>
+      </div>
+    </div>
+
+    <div class="sv-cart-drawer__foot" data-sv-zone="Z1">
+      <div>
+        <span>Active Box: </span>
+        <strong data-sv-count data-sv-box-count>0/6</strong>
+        <span> · </span>
+        <strong data-sv-price data-sv-box-total>$0.00</strong>
+      </div>
+      <a class="sv-btn sv-btn--solid" href="/cart">Review Cart</a>
+    </div>
+  </div>
+</dialog>
+
+{{#schema}}
+{
+  "name": "SV Shell Cart Drawer (L5@v01)",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SV Shell Cart Drawer"
+    }
+  ]
+}
+{{/schema}}

@@ -4,9 +4,10 @@
    Config comes from <div data-sv-dna ...> rendered by components/sv-dna.html (Theme settings). */
 (function () {
   'use strict';
+  if (/^(\/[a-z]{2,3}-[a-z]{2})?\/checkout(\/|$)/i.test((window.location && window.location.pathname) || '')) return;
   var SV = (window.SpaceVanta = window.SpaceVanta || {});
   if (SV.core) return;
-  SV.core = '0.1.0';
+  SV.core = '0.2.0';
 
   function guard(fn, fallback) { return function () { try { return fn.apply(this, arguments); } catch (e) { return fallback; } }; }
   var store = {
@@ -25,8 +26,16 @@
   var host = document.querySelector('[data-sv-dna]');
   var ds = (host && host.dataset) || {};
   var cfg = SV.config = {
-    endpoints: { market: ds.endpointMarket || '', shipping: ds.endpointShipping || '', bundle: ds.endpointBundle || '', mto: ds.endpointMto || '', promotion: ds.endpointPromotion || '' },
-    defaultMarket: (ds.defaultMarket || 'hk').toLowerCase(),
+    endpoints: {
+      market: ds.endpointMarket || '',
+      shipping: ds.endpointShipping || '',
+      bundle: ds.endpointBundle || '',
+      mto: ds.endpointMto || '',
+      promotion: ds.endpointPromotion || '',
+      catalog: ds.endpointCatalog || ''
+    },
+    modelsBase: ds.modelsBase || 'https://assets.spacevanta.com/',
+    defaultMarket: (ds.defaultMarket || 'us').toLowerCase(),
     storeCountry: (ds.country || '').toUpperCase(),
     locale: ds.locale || '',
     pageType: ds.pageType || '',
@@ -34,10 +43,10 @@
     timeout: 3000
   };
 
-  /* ---- market: path key (hk root, /en-us/ ...) + delivery country (sv_ship_to > store country > market default) ---- */
-  var MARKETS = { hk: 'HK', ca: 'CA', gb: 'GB', us: 'US', au: 'AU', sg: 'SG' };
+  /* ---- market: path key (/en-us/, /en-gb/, /en-ca/) + delivery country ---- */
+  var MARKETS = { us: 'US', gb: 'GB', ca: 'CA', au: 'AU', sg: 'SG', hk: 'HK' };
   function pathKey() {
-    var m = /^\/[a-z]{2,3}-(hk|us|ca|gb|au|sg)(?=\/|$)/i.exec(location.pathname);
+    var m = /^\/[a-z]{2,3}-(us|gb|ca|au|sg|hk)(?=\/|$)/i.exec(location.pathname);
     return m ? m[1].toLowerCase() : '';
   }
   function savedCountry() {
@@ -50,7 +59,7 @@
   }
   var marketState = null;
   function computeMarket() {
-    var key = pathKey() || (MARKETS[cfg.defaultMarket] ? cfg.defaultMarket : 'hk');
+    var key = pathKey() || (MARKETS[cfg.defaultMarket] ? cfg.defaultMarket : 'us');
     var saved = savedCountry();
     var country = saved || cfg.storeCountry || MARKETS[key];
     return { key: key, country: country, source: saved ? 'saved' : (cfg.storeCountry ? 'store' : 'market') };

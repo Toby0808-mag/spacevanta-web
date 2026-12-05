@@ -6,11 +6,16 @@
   data-endpoint-bundle="{{ settings.sv_endpoint_bundle }}"
   data-endpoint-mto="{{ settings.sv_endpoint_mto }}"
   data-endpoint-promotion="{{ settings.sv_endpoint_promotion }}"
+  data-endpoint-catalog="{{ settings.sv_endpoint_catalog }}"
   data-models-base="{{ settings.sv_models_base }}"
   data-default-market="{{ settings.sv_default_market }}"
   data-season-enabled="{{ settings.sv_season_enabled }}"
+  data-ca-phase1-nonfood-only="{{ settings.sv_ca_phase1_nonfood_only }}"
+  data-fx-enabled="{{ settings.sv_fx_enabled }}"
   data-country="{{ localization.country.iso_code }}"
   data-locale="{{ request.locale.iso_code }}"
   data-page-type="{{ request.page_type }}"
 ></div>
-{{#component "script" src="sv-dna/sv-core.js" | asset_url() /}}
+<script defer src="{{ "sv-dna/sv-core.js" | asset_url() }}"></script>
+<script defer src="{{ "sv-core/sv-eco-store.js" | asset_url() }}"></script>
+<script defer src="{{ "sv-driver/sv-driver-core.js" | asset_url() }}"></script>

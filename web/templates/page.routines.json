@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "studio": {
+      "type": "sv-spatial-studio-shell",
+      "settings": {
+        "studio_mode": "scene"
+      }
+    },
+    "hud": {
+      "type": "sv-z1-hud",
+      "settings": {}
+    }
+  },
+  "order": [
+    "studio",
+    "hud"
+  ]
+}

@@ -1,0 +1,50 @@
+<section class="sv-editorial-band" data-sv-section="sv-shell-cart-page" data-sv-depth="L1">
+  <p class="sv-eyebrow">Cart Outpost</p>
+  <h1 class="sv-display-h1" data-sv-lcp="true">Review Your Box &amp; Items</h1>
+
+  <div hidden data-sv-shipping-dynamic="fsp-track">
+    <p data-sv-fsp-label class="sv-muted"></p>
+    <div class="sv-fsp-track" aria-hidden="true">
+      <div class="sv-fsp-fill" style="transform: scaleX(0);"></div>
+    </div>
+  </div>
+  <p hidden data-sv-shipping-dynamic="air-copay" class="sv-muted"></p>
+
+  <div class="sv-editorial-asymmetric">
+    <div>
+      <div data-sv-bundle-gate data-sv-bundle-eligible="true" data-sv-fulfillment-type="regular">
+        <h2 class="sv-section-h2"><span translate="no" class="notranslate">Bundle</span> Box Items</h2>
+        <p class="sv-muted">Bundle-eligible pieces unlock 5% / 8% / 10% routine savings and stay editable in 3D.</p>
+        <a class="sv-btn sv-btn--ghost" href="/pages/bundles">Edit in 3D Box</a>
+      </div>
+
+      <div data-sv-cart-standalone-group>
+        <h2 class="sv-section-h2">Standalone &amp; Bespoke Fulfillment</h2>
+        <p class="sv-muted">Independent single pieces and Bespoke <span translate="no" class="notranslate">MTO</span> inquiries stay separated from <span translate="no" class="notranslate">Bundle</span> box rules.</p>
+        <div data-sv-bundle-gate data-sv-bundle-eligible="false" data-sv-fulfillment-type="mto_bespoke">
+          <span>Should remain hidden for non-bundle bespoke items</span>
+        </div>
+      </div>
+    </div>
+
+    <aside data-sv-zone="Z1">
+      <h2 class="sv-section-h2">Summary</h2>
+      <p>Items in Active Box: <strong data-sv-count data-sv-box-count>0/6</strong></p>
+      <p>Estimated Total: <strong data-sv-price data-sv-box-total>$0.00</strong></p>
+      <p hidden data-sv-shipping-dynamic="ddp-eta" class="sv-muted"></p>
+      <a class="sv-btn sv-btn--solid" href="/checkout">Proceed to Checkout</a>
+    </aside>
+  </div>
+</section>
+
+{{#schema}}
+{
+  "name": "SV Shell Cart Page (L5@v01)",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SV Shell Cart Page"
+    }
+  ]
+}
+{{/schema}}

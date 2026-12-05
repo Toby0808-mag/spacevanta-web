@@ -1,0 +1,27 @@
+<div class="sv-editorial-band" data-sv-section="sv-fulfillment-tag">
+  {{#component "sv-fulfillment-tag" fulfillment_type=section.settings.fulfillment_type /}}
+</div>
+
+{{#schema}}
+{
+  "name": "SV Fulfillment Tag (L5@v01)",
+  "settings": [
+    {
+      "type": "select",
+      "id": "fulfillment_type",
+      "label": "Fulfillment Type",
+      "default": "regular",
+      "options": [
+        { "value": "regular", "label": "Regular" },
+        { "value": "mto_express", "label": "MTO · 7-Day" },
+        { "value": "mto_bespoke", "label": "MTO · Bespoke" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "SV Fulfillment Tag"
+    }
+  ]
+}
+{{/schema}}

@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "cart_outpost": {
+      "type": "sv-shell-cart-page",
+      "settings": {}
+    }
+  },
+  "order": [
+    "cart_outpost"
+  ]
+}

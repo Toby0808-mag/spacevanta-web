@@ -1,0 +1,45 @@
+<article class="sv-editorial-band" data-sv-section="sv-shell-trust" data-sv-depth="L1">
+  {{#if section.settings.trust_mode == "lab"}}
+    <p class="sv-eyebrow">Quality Archive</p>
+    <h1 class="sv-display-h1" data-sv-lcp="true">Public Lab Reports Archive</h1>
+    <p class="sv-muted">Independent CNAS and PONY batch verification records maintained by our Dongguan quality desk.</p>
+    <div>
+      <span class="sv-verified-chip">Verified Batch Archive</span>
+    </div>
+  {{#else /}}
+    <p class="sv-eyebrow">Compliance &amp; Policy</p>
+    <h1 class="sv-display-h1" data-sv-lcp="true">{{ page.title | default("Shipping, DDP & Legal Entity") }}</h1>
+    <p>
+      <span translate="no" class="notranslate">Space Vanta</span> is operated exclusively by Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (Dongguan, China · USCC: 91441900MAD1567G0A). Payment collection is facilitated via CHINA SHIPPING GROUPS LIMITED (Hong Kong) solely for Stripe payment processing.
+    </p>
+    <p class="sv-muted">
+      Policy documents use a static 760px reading layout with manual translation discipline and zero automated decorative motion.
+    </p>
+    <p>
+      Direct human support: <a href="mailto:customer_service_center@spacevanta.com">customer_service_center@spacevanta.com</a> · <a href="https://wa.me/8613377730863" rel="noopener noreferrer">WhatsApp +86 13377730863</a>
+    </p>
+  {{/if}}
+</article>
+
+{{#schema}}
+{
+  "name": "SV Shell Trust Archive (L5@v01)",
+  "settings": [
+    {
+      "type": "select",
+      "id": "trust_mode",
+      "label": "Trust Mode",
+      "default": "policy-lite",
+      "options": [
+        { "value": "policy-lite", "label": "Policy / Legal (760px Static)" },
+        { "value": "lab", "label": "Lab Reports Archive" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "SV Shell Trust Archive"
+    }
+  ]
+}
+{{/schema}}
