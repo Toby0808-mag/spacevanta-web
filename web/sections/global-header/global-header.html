@@ -1,0 +1,297 @@
+{{#var sv_hdr_css = "sv-header/sv-header.css" | asset_url() /}}
+{{#stylesheet sv_hdr_css unique_key=sv_hdr_css preload=true rel="stylesheet" /}}
+{{#var sv_hdr_logo = "sv-header/sv-logo-transparent.svg" | asset_url() /}}
+{{#var sv_hdr_js = "sv-header/sv-header.js" | asset_url() /}}
+
+<header
+  id="sv-global-header"
+  class="sv-hdr-wrap sv-shell"
+  data-sv-domain="global-shell"
+  data-sv-blueprint="global-header"
+  data-sv-l5="L5@v01"
+  data-sv-sticky="{{ section.settings.sticky_enabled | default(true) }}"
+  data-sv-season-allow="{{ section.settings.season_allow_override | default(true) }}"
+  data-scrolled="false"
+>
+  {{#if section.settings.ddp_bar_enabled != false}}
+  <div class="sv-hdr-ddp sv-ddp-topbar" data-sv-depth="L0-gunmetal" data-sv-surface="gunmetal" data-sv-ddp-bar>
+    <div class="sv-container sv-hdr-ddp__inner">
+      <p class="sv-hdr-ddp__text" data-sv-ddp-text>
+        Duties &amp; Taxes Included · Free Sea Shipping Over $55 · Consolidated Direct Parcel
+      </p>
+      <a
+        class="sv-hdr-ddp__help"
+        href="{{ section.settings.support_anchor | default("#real-people") }}"
+        data-sv-ddp-help
+      >Questions? Message our team</a>
+    </div>
+  </div>
+  {{/if}}
+
+  <div class="sv-hdr-main" data-sv-depth="L1" data-sv-header-main>
+    <div class="sv-container sv-hdr-main__inner">
+      <div class="sv-hdr-left">
+        <button
+          type="button"
+          class="sv-hdr-burger"
+          data-sv-mobile-menu-open
+          aria-controls="sv-hdr-mobile-drawer"
+          aria-expanded="false"
+          aria-label="Open navigation menu"
+        >
+          <span class="sv-hdr-burger__bars" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+        </button>
+
+        <a class="sv-hdr-logo" href="/" aria-label="Space Vanta Home" data-sv-home-link>
+          <img
+            class="sv-hdr-logo__svg"
+            src="{{ sv_hdr_logo }}"
+            alt="Space Vanta"
+            width="168"
+            height="32"
+            decoding="async"
+          />
+          <span class="sv-hdr-sr-only" translate="no">Space Vanta</span>
+        </a>
+      </div>
+
+      <nav class="sv-hdr-nav" aria-label="Primary Navigation">
+        <ul class="sv-hdr-nav__list" role="menubar">
+          <li class="sv-hdr-nav__item" data-sv-mega-item="routines">
+            <a
+              class="sv-hdr-nav__link"
+              href="/pages/routines"
+              data-sv-nav-link="/pages/routines"
+              aria-haspopup="true"
+              aria-expanded="false"
+            >Shop by Routine</a>
+            <div class="sv-hdr-mega" data-sv-mega-panel="routines" hidden>
+              <div class="sv-container sv-hdr-mega__grid">
+                <div class="sv-hdr-mega__col">
+                  <p class="sv-hdr-mega__eyebrow">FEATURED ROUTINES · <span translate="no" class="notranslate">Scene</span></p>
+                  <ul class="sv-hdr-mega__links">
+                    <li><a href="/pages/routines#scene-30cm-coffee" data-sv-route-link>30cm Micro Coffee Bar</a></li>
+                    <li><a href="/pages/routines#scene-14day-morning" data-sv-route-link>14-Day Morning Kit</a></li>
+                    <li><a href="/pages/routines#scene-savory-fibre" data-sv-route-link>Savory High-Fibre Box</a></li>
+                  </ul>
+                </div>
+                <div class="sv-hdr-mega__col sv-hdr-mega__card" data-sv-depth="L2">
+                  <p class="sv-hdr-mega__eyebrow">ONE DDP PARCEL</p>
+                  <p class="sv-hdr-mega__desc">Start from a tested daily routine or swap any piece into your own 3–6 piece box.</p>
+                  <a class="sv-hdr-mega__cta" href="/pages/routines" data-sv-route-link>Explore Ready-Made Routines</a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="sv-hdr-nav__item" data-sv-mega-item="bundles">
+            <a
+              class="sv-hdr-nav__link"
+              href="/pages/bundles"
+              data-sv-nav-link="/pages/bundles"
+              aria-haspopup="true"
+              aria-expanded="false"
+            >Build Your Box</a>
+            <div class="sv-hdr-mega" data-sv-mega-panel="bundles" hidden>
+              <div class="sv-container sv-hdr-mega__grid">
+                <div class="sv-hdr-mega__col">
+                  <p class="sv-hdr-mega__eyebrow">5 CURATED POOLS · <span translate="no" class="notranslate">Bundle</span></p>
+                  <ul class="sv-hdr-mega__links">
+                    <li><a href="/pages/bundles?pool=pool_1" data-sv-route-link data-sv-ca-pantry>Coffee &amp; Tea</a></li>
+                    <li><a href="/pages/bundles?pool=pool_2" data-sv-route-link data-sv-ca-pantry>Quick Breakfasts</a></li>
+                    <li><a href="/pages/bundles?pool=pool_3" data-sv-route-link data-sv-ca-pantry>Clean Snacks</a></li>
+                    <li><a href="/pages/bundles?pool=pool_4" data-sv-route-link>Bar &amp; Tabletop</a></li>
+                    <li><a href="/pages/bundles?pool=pool_5" data-sv-route-link>Custom Gifts (7-Day)</a></li>
+                  </ul>
+                </div>
+                <div class="sv-hdr-mega__col sv-hdr-mega__card" data-sv-depth="L2">
+                  <p class="sv-hdr-mega__eyebrow">ROUTINE SAVING · NO FLASH SALES</p>
+                  <p class="sv-hdr-mega__desc">Pick 3 pieces for 5% off, 4–5 pieces for 8% off, or 6 pieces for 10% off—packed in one duties-paid parcel.</p>
+                  <p class="sv-hdr-mega__ca-note" data-sv-header-ca-note hidden>Canada Month-1 Route Gate: Bar &amp; Tabletop and Custom Gifts open now.</p>
+                  <a class="sv-hdr-mega__cta" href="/pages/bundles" data-sv-route-link>Open Box Builder</a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="sv-hdr-nav__item" data-sv-mega-item="pantry">
+            <a
+              class="sv-hdr-nav__link"
+              href="/collections/all"
+              data-sv-nav-link="/collections/all"
+              aria-haspopup="true"
+              aria-expanded="false"
+            >Everyday Pantry &amp; Home</a>
+            <div class="sv-hdr-mega" data-sv-mega-panel="pantry" hidden>
+              <div class="sv-container sv-hdr-mega__grid">
+                <div class="sv-hdr-mega__col">
+                  <p class="sv-hdr-mega__eyebrow">SHOP BY CATEGORY</p>
+                  <ul class="sv-hdr-mega__links">
+                    <li><a href="/collections/all" data-sv-route-link>All Lab-Verified Goods</a></li>
+                    <li><a href="/collections/coffee-tea" data-sv-route-link data-sv-ca-pantry>Specialty Coffee &amp; Botanicals</a></li>
+                    <li><a href="/collections/breakfasts-snacks" data-sv-route-link data-sv-ca-pantry>Savory Breakfasts &amp; Clean Snacks</a></li>
+                    <li><a href="/collections/bar-tabletop" data-sv-route-link>Compact Bar &amp; Tabletop Tools</a></li>
+                  </ul>
+                </div>
+                <div class="sv-hdr-mega__col sv-hdr-mega__card" data-sv-depth="L2">
+                  <p class="sv-hdr-mega__eyebrow">LAB-VERIFIED STANDARDS</p>
+                  <p class="sv-hdr-mega__desc">Every SKU carries batch-matched CNAS &amp; PONY third-party reports and in-house English compliance labeling.</p>
+                  <a class="sv-hdr-mega__cta" href="/collections/all" data-sv-route-link>Browse Everyday Collection</a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="sv-hdr-nav__item" data-sv-mega-item="studio">
+            <a
+              class="sv-hdr-nav__link"
+              href="/pages/made-to-order"
+              data-sv-nav-link="/pages/made-to-order"
+              aria-haspopup="true"
+              aria-expanded="false"
+            >Custom Studio</a>
+            <div class="sv-hdr-mega" data-sv-mega-panel="studio" hidden>
+              <div class="sv-container sv-hdr-mega__grid">
+                <div class="sv-hdr-mega__col">
+                  <p class="sv-hdr-mega__eyebrow">TWO CLEAR TRACKS · <span translate="no" class="notranslate">MTO</span></p>
+                  <ul class="sv-hdr-mega__links">
+                    <li><a href="/pages/made-to-order#express-7day" data-sv-route-link>7-Day Express Custom Gifts</a></li>
+                    <li><a href="/pages/made-to-order#bespoke-space" data-sv-route-link>Bespoke Space Furniture (Zero Upfront Fee)</a></li>
+                    <li><a href="/pages/mto-status" data-sv-route-link>Track <span translate="no" class="notranslate">MTO</span> Request</a></li>
+                  </ul>
+                </div>
+                <div class="sv-hdr-mega__col sv-hdr-mega__card" data-sv-depth="L2">
+                  <p class="sv-hdr-mega__eyebrow">ZERO SURPRISE QUOTES</p>
+                  <p class="sv-hdr-mega__desc">Engraved tumblers and custom mats ship within 7 days; bespoke furniture requires zero payment until you approve your blueprint quote.</p>
+                  <a class="sv-hdr-mega__cta" href="/pages/made-to-order" data-sv-route-link>Enter Custom Studio</a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="sv-hdr-nav__item">
+            <a
+              class="sv-hdr-nav__link"
+              href="/pages/quality-lab-reports"
+              data-sv-nav-link="/pages/quality-lab-reports"
+            >
+              <span class="sv-hdr-sage-dot" aria-hidden="true"></span>
+              <span>Lab Reports &amp; Quality</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sv-hdr-tools">
+        <label class="sv-hdr-sr-only" for="sv-hdr-market-select">Select Delivery Market &amp; Currency</label>
+        <select
+          id="sv-hdr-market-select"
+          class="sv-hdr-market"
+          data-sv-market-select
+          aria-label="Select Delivery Market &amp; Currency"
+        >
+          <option value="US">US · US$</option>
+          <option value="UK">UK · £</option>
+          <option value="CA">CA · C$</option>
+        </select>
+
+        <button
+          type="button"
+          class="sv-hdr-cart-btn"
+          data-sv-open-cart-drawer
+          data-sv-zone="Z1"
+          aria-label="Open shopping cart drawer"
+        >
+          <span>Cart</span>
+          <span class="sv-hdr-cart-count" data-sv-cart-count data-sv-numeric>{{#if cart.item_count}}{{ cart.item_count }}{{#else /}}0{{/if}}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile 375px Navigation Drawer -->
+  <div id="sv-hdr-mobile-drawer" class="sv-hdr-mobile-backdrop" data-sv-mobile-drawer hidden>
+    <div class="sv-hdr-mobile-panel" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+      <div class="sv-hdr-mobile-panel__head">
+        <span class="sv-hdr-mobile-panel__brand" translate="no">Space Vanta</span>
+        <button type="button" class="sv-hdr-mobile-panel__close" data-sv-mobile-menu-close aria-label="Close menu">&times;</button>
+      </div>
+      <nav aria-label="Mobile Primary Navigation">
+        <ul class="sv-hdr-mobile-links">
+          <li><a href="/pages/routines" data-sv-route-link>Shop by Routine</a></li>
+          <li><a href="/pages/bundles" data-sv-route-link>Build Your Box</a></li>
+          <li><a href="/collections/all" data-sv-route-link>Everyday Pantry &amp; Home</a></li>
+          <li><a href="/pages/made-to-order" data-sv-route-link>Custom Studio</a></li>
+          <li>
+            <a href="/pages/quality-lab-reports" data-sv-route-link>
+              <span class="sv-hdr-sage-dot" aria-hidden="true"></span>
+              <span>Lab Reports &amp; Quality</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <div class="sv-hdr-mobile-panel__foot">
+        <label class="sv-hdr-mobile-panel__label" for="sv-hdr-mobile-market">Delivery Market &amp; Currency</label>
+        <select id="sv-hdr-mobile-market" class="sv-hdr-market sv-hdr-market--full" data-sv-market-select aria-label="Mobile Delivery Market &amp; Currency">
+          <option value="US">US · US$</option>
+          <option value="UK">UK · £</option>
+          <option value="CA">CA · C$</option>
+        </select>
+        <a class="sv-hdr-mobile-help" href="{{ section.settings.support_anchor | default("#real-people") }}" data-sv-mobile-help>
+          Questions? Message our team
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+{{#component "sv-cart/sv-cart-drawer" /}}
+
+<script src="{{ sv_hdr_js }}" defer></script>
+
+{{#schema}}
+{
+  "name": "Space Vanta Global Header (POOL-01 L5@v01)",
+  "tag": "div",
+  "class": "sv-global-header-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "sticky_enabled",
+      "label": "Enable Sticky Buyer Header",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "ddp_bar_enabled",
+      "label": "Show Persistent Gunmetal DDP Trust Bar",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "season_allow_override",
+      "label": "Allow Seasonal E2 Seam Override",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "support_anchor",
+      "label": "Real People Support Anchor",
+      "default": "#real-people"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Space Vanta Global Header",
+      "category": "Header",
+      "settings": {
+        "sticky_enabled": true,
+        "ddp_bar_enabled": true,
+        "season_allow_override": true
+      }
+    }
+  ]
+}
+{{/schema}}

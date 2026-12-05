@@ -1,0 +1,444 @@
+/* Space Vanta — POOL-01 Global Cart Drawer Stylesheet (L5@v01)
+ * Scope: data-sv-domain="global-shell" / data-sv-blueprint="global-cart-drawer"
+ * DNA Weight: 0% metal, 0% aura glow, 0 pure-white containers.
+ * Z1 Transaction Zone: Absolute zero animation on line items, prices, subtotal, and checkout button.
+ * RULE: Zero bare hex values anywhere in stylesheet.
+ */
+
+.sv-cd-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--svd-z-portal, 9000);
+  display: flex;
+  justify-content: flex-end;
+  background-color: var(--svd-backdrop, rgba(37, 35, 33, 0.42));
+  color: var(--svd-ink, var(--sv-ink));
+}
+
+.sv-cd-backdrop[hidden] {
+  display: none !important;
+}
+
+.sv-cd-panel {
+  width: min(420px, 100vw);
+  height: 100%;
+  background-color: var(--svd-paper, var(--sv-paper));
+  border-left: 1px solid var(--svd-border-warm, var(--sv-border-warm));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.sv-cd-head {
+  flex: 0 0 auto;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--svd-border-warm, var(--sv-border-warm));
+  background-color: var(--svd-paper, var(--sv-paper));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sv-cd-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--svd-ink, var(--sv-ink));
+}
+
+.sv-cd-close {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--svd-border-warm, var(--sv-border-warm));
+  border-radius: var(--sv-radius-btn, 6px);
+  background-color: var(--svd-surface-warm, var(--sv-surface-warm));
+  color: var(--svd-ink, var(--sv-ink));
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sv-cd-close:hover {
+  border-color: var(--svd-ink, var(--sv-ink));
+}
+
+/* SFX-2-FSP Bright-Seam Progress Bar (Z4; single-pass sweep <= 600ms; numerals stationary) */
+.sv-cd-fsp {
+  flex: 0 0 auto;
+  padding: 12px 20px 14px;
+  background-color: var(--svd-paper-subtle, var(--sv-paper-subtle));
+  border-bottom: 1px solid var(--svd-border-warm, var(--sv-border-warm));
+}
+
+.sv-cd-fsp[hidden] {
+  display: none !important;
+}
+
+.sv-cd-fsp__copy {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--svd-ink, var(--sv-ink));
+}
+
+.sv-cd-fsp__track {
+  position: relative;
+  height: 6px;
+  width: 100%;
+  border-radius: 999px;
+  background-color: var(--svd-border-warm, var(--sv-border-warm));
+  overflow: hidden;
+}
+
+.sv-cd-fsp__fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--sv-fx-seam-grad);
+  transition: width 260ms ease;
+}
+
+.sv-cd-fsp__track.sv-fsp-sweeping::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, var(--svd-seam-aura, var(--sv-seam-aura)) 50%, transparent 100%);
+  animation: svFspSweep 580ms ease-out 1;
+  pointer-events: none;
+}
+
+@keyframes svFspSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Drawer Body */
+.sv-cd-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sv-cd-tax-hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+}
+
+/* Z1 Line Items (Hard Zero Animation) */
+.sv-cd-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sv-cd-item {
+  background-color: var(--svd-surface-warm, var(--sv-surface-warm));
+  border: 1px solid var(--svd-border-warm, var(--sv-border-warm));
+  border-radius: 8px;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px 12px;
+  align-items: start;
+}
+
+.sv-cd-item__info {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.sv-cd-item__title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--svd-ink, var(--sv-ink));
+}
+
+.sv-cd-item__meta {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+}
+
+.sv-cd-item__chip {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 2px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--svd-border-warm, var(--sv-border-warm));
+  background-color: var(--svd-paper, var(--sv-paper));
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.sv-cd-item__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.sv-cd-item__price {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--svd-ink, var(--sv-ink));
+  font-variant-numeric: tabular-nums;
+}
+
+.sv-cd-item__ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sv-cd-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--svd-border-warm, var(--sv-border-warm));
+  border-radius: 6px;
+  background-color: var(--svd-paper, var(--sv-paper));
+}
+
+.sv-cd-stepper__btn {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  background: transparent;
+  color: var(--svd-ink, var(--sv-ink));
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sv-cd-stepper__val {
+  min-width: 22px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--svd-ink, var(--sv-ink));
+}
+
+.sv-cd-remove {
+  border: 0;
+  background: transparent;
+  padding: 2px 4px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.sv-cd-remove:hover {
+  color: var(--svd-ink, var(--sv-ink));
+}
+
+/* Empty State */
+.sv-cd-empty {
+  padding: 28px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--svd-border-warm, var(--sv-border-warm));
+  background-color: var(--svd-surface-warm, var(--sv-surface-warm));
+  text-align: center;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+
+.sv-cd-empty__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--svd-ink, var(--sv-ink));
+}
+
+.sv-cd-empty__sub {
+  margin: 0 0 6px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+}
+
+.sv-cd-empty__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: var(--sv-radius-btn, 6px);
+  background-color: var(--svd-ink, var(--sv-ink));
+  color: var(--svd-paper, var(--sv-paper));
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Fixed Slots: $0 Privilege Tasting, Air Co-Pay, Ship Together */
+.sv-cd-perk {
+  border: 1px dashed var(--svd-verified-sage, var(--sv-verified-sage));
+  background-color: var(--svd-verified-sage-bg, var(--sv-verified-sage-bg));
+  color: var(--svd-verified-sage, var(--sv-verified-sage));
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.sv-cd-option {
+  border: 1px solid var(--svd-border-warm, var(--sv-border-warm));
+  background-color: var(--svd-surface-warm, var(--sv-surface-warm));
+  color: var(--svd-ink, var(--sv-ink));
+  border-radius: 8px;
+  padding: 11px 12px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.sv-cd-perk__label,
+.sv-cd-option__label {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  cursor: pointer;
+}
+
+.sv-cd-checkbox {
+  margin-top: 2px;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  accent-color: var(--svd-ink, var(--sv-ink));
+  cursor: pointer;
+}
+
+.sv-cd-option__text {
+  display: grid;
+  gap: 2px;
+}
+
+.sv-cd-option__sub {
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+  font-size: 11px;
+}
+
+/* Z1 Transaction Footer */
+.sv-cd-foot {
+  flex: 0 0 auto;
+  padding: 16px 20px 18px;
+  border-top: 1px solid var(--svd-border-warm, var(--sv-border-warm));
+  background-color: var(--svd-paper, var(--sv-paper));
+  display: grid;
+  gap: 10px;
+}
+
+.sv-cd-subtotal {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--svd-ink, var(--sv-ink));
+}
+
+.sv-cd-subtotal strong {
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sv-cd-checkout-btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 16px;
+  border: 1px solid var(--svd-ink, var(--sv-ink));
+  border-radius: var(--sv-radius-btn, 6px);
+  background-color: var(--svd-ink, var(--sv-ink));
+  color: var(--svd-paper, var(--sv-paper));
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sv-cd-foot-note {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+}
+
+.sv-cd-full-link {
+  justify-self: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--svd-ink, var(--sv-ink));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Z1 Hard Lock: Absolute Zero Animation on Transaction Area */
+.sv-cd-backdrop [data-sv-zone="Z1"],
+.sv-cd-backdrop [data-sv-zone="Z1"] * {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Reduced Motion & Motion Kill Switch: Disable FSP Sweep & Transitions */
+@media (prefers-reduced-motion: reduce) {
+  .sv-cd-fsp__fill {
+    transition: none;
+  }
+  .sv-cd-fsp__track.sv-fsp-sweeping::after {
+    animation: none;
+    display: none;
+  }
+}
+
+[data-sv-motion="off"] .sv-cd-fsp__fill {
+  transition: none;
+}
+
+[data-sv-motion="off"] .sv-cd-fsp__track.sv-fsp-sweeping::after {
+  animation: none;
+  display: none;
+}
+
+.sv-cd-backdrop a:focus-visible,
+.sv-cd-backdrop button:focus-visible,
+.sv-cd-backdrop input:focus-visible {
+  outline: 2px solid var(--svd-ink, var(--sv-ink));
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .sv-cd-head,
+  .sv-cd-fsp,
+  .sv-cd-body,
+  .sv-cd-foot {
+    padding-inline: 16px;
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "sv-system-404": {
+      "type": "sv-system-404",
+      "settings": {
+        "support_email": "customer_service_center@spacevanta.com",
+        "support_whatsapp_url": "https://wa.me/8613377730863"
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    }
+  },
+  "order": [
+    "sv-system-404"
+  ]
+}

@@ -1,0 +1,32 @@
+<section
+  class="sv-legacy-redirect sv-shell"
+  data-sv-domain="standalone"
+  data-sv-blueprint="page-scene"
+  data-sv-deprecated="product-collection-scene-showcase"
+>
+  <link rel="canonical" href="https://spacevanta.com/pages/routines" />
+  <meta http-equiv="refresh" content="0;url=/pages/routines" />
+  <div class="sv-container" style="padding: 48px 16px; text-align: center;">
+    <p>Redirecting to our updated <span translate="no" class="notranslate">Scene</span> Routines lookbook&hellip;</p>
+    <p><a href="/pages/routines">Continue to Ready-Made Routines &rarr;</a></p>
+  </div>
+</section>
+<script>
+(function () {
+  try {
+    var p = window.location.pathname || '';
+    var prefix = p.indexOf('/en-gb') === 0 ? '/en-gb' : (p.indexOf('/en-ca') === 0 ? '/en-ca' : '');
+    window.location.replace(prefix + '/pages/routines' + (window.location.search || ''));
+  } catch (e) {}
+})();
+</script>
+
+{{#schema}}
+{
+  "name": "Deprecated Scene Showcase Redirect (301 to /pages/routines)",
+  "tag": "div",
+  "class": "sv-legacy-scene-redirect",
+  "settings": [],
+  "presets": []
+}
+{{/schema}}

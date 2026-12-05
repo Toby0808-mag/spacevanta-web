@@ -1,0 +1,127 @@
+{
+  "schema_version": "2.0.0",
+  "l5_version": "v02",
+  "supersedes": "sv-softfx/global-fx-palette/A/X/L5@v01/正式交付/SFX_REGISTRY_SEED.json",
+  "issued_at": "2026-12-05T11:55:00+09:00",
+  "activation_gate": "PENDING_REDO_BASE_v01_PASS",
+  "protocol_note": "严守软特效协议 03 §3.2 固定四类编号，不自创第五类；新增文案软特效合规挂入 SFX-2（组件级）与 SFX-4（页面级）",
+  "entries": [
+    {
+      "id": "SFX-2-FSP",
+      "scope": "SFX-2",
+      "tier": "r2|r3",
+      "domains": [
+        "global-shell",
+        "commerce",
+        "business-standalone"
+      ],
+      "budget": {
+        "duration_ms_max": 600,
+        "cls": 0,
+        "props": [
+          "transform",
+          "opacity"
+        ]
+      },
+      "degrade": {
+        "r1": "static_bar",
+        "reduced_motion": "static_bar",
+        "worker_timeout": "hidden"
+      },
+      "status": "ACTIVE_V1_CARRYOVER"
+    },
+    {
+      "id": "SFX-2-TYPO-CURTAIN",
+      "scope": "SFX-2",
+      "tier": "r3",
+      "domains": [
+        "business-standalone"
+      ],
+      "target": "专项业务独立页非首屏章节标题与副标题（严禁阻塞首屏 LCP H1 首次绘制）",
+      "budget": {
+        "duration_ms_max": 420,
+        "translate_y_px": 12,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "cls": 0,
+        "props": [
+          "transform",
+          "opacity"
+        ]
+      },
+      "degrade": {
+        "r2": "opacity_fade_240ms",
+        "r1": "static_instant",
+        "reduced_motion": "static_instant"
+      },
+      "forbidden_zones": [
+        "Z0",
+        "Z1",
+        "policy-lite",
+        "commerce"
+      ],
+      "status": "DORMANT_WAVE1_HOOK_ONLY"
+    },
+    {
+      "id": "SFX-2-TYPO-SEAM",
+      "scope": "SFX-2",
+      "tier": "r3",
+      "domains": [
+        "home",
+        "business-standalone"
+      ],
+      "target": "业务组场景/池 Tab 与核心利益短语底边 1.5px 亮澈蓝缝微光扫入",
+      "budget": {
+        "duration_ms_max": 320,
+        "cls": 0,
+        "props": [
+          "transform",
+          "opacity"
+        ]
+      },
+      "degrade": {
+        "r2": "static_underline",
+        "r1": "static_underline",
+        "reduced_motion": "static_underline"
+      },
+      "forbidden_zones": [
+        "Z0",
+        "Z1",
+        "policy-lite",
+        "body_prose_links"
+      ],
+      "status": "DORMANT_WAVE1_HOOK_ONLY"
+    },
+    {
+      "id": "SFX-4-EDITORIAL-STAGGER",
+      "scope": "SFX-4",
+      "tier": "r3",
+      "domains": [
+        "home",
+        "business-standalone"
+      ],
+      "target": "Home 章节过渡带与业务独立页拆箱/特权列表 60ms 错峰轻现（播完锁定不重播）",
+      "budget": {
+        "step_ms": 60,
+        "block_total_ms_max": 550,
+        "cls": 0,
+        "props": [
+          "transform",
+          "opacity"
+        ],
+        "js_extra_kb_gz_max": 4
+      },
+      "degrade": {
+        "r2": "block_fade_240ms",
+        "r1": "static_instant",
+        "reduced_motion": "static_instant"
+      },
+      "forbidden_zones": [
+        "Z0",
+        "Z1",
+        "policy-lite",
+        "commerce"
+      ],
+      "status": "DORMANT_WAVE1_HOOK_ONLY"
+    }
+  ]
+}

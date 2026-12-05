@@ -1,0 +1,251 @@
+/* Space Vanta · DNA kit v1.3.0 (POOL-00 L5@v01 · PALETTE v1.3.0 + V-A Warm Pearl & Bright Seam)
+   Global tokens (--svd-* & --sv-*) + shared primitives.
+   Rule: token definitions live ONLY in design/PALETTE.json and this file; all sections/components/3D
+   consume var(--svd-*) / var(--sv-*) exclusively, never hard-coded hex values. */
+:root {
+  /* E0 Locked Core Tokens (paper / paper-subtle / surface-warm / ink / ink-muted / seam-aura) */
+  --svd-paper: #F7F1E7;
+  --svd-paper-subtle: #EDE5D8;
+  --svd-paper-2: var(--svd-paper-subtle);
+  --svd-surface-warm: #FAF5EC;
+  --svd-white: var(--svd-surface-warm);
+  --svd-ink: #252321;
+  --svd-ink-muted: #5E5954;
+  --svd-ink-soft: var(--svd-ink-muted);
+  --svd-seam-aura: #E5FFFF;
+
+  /* E1 Tier-Adjustable Structural & Archive Tokens */
+  --svd-border-warm: #DDD3C4;
+  --svd-line: var(--svd-border-warm);
+  --svd-metal-recess: #1F222A;
+  --svd-deep-metal: #232833;
+  --svd-gunmetal: #313540;
+  --svd-gunmetal-mid: #4B4F5A;
+  --svd-slate: #5A606E;
+  --svd-steel: #8B929E;
+  --svd-pewter: #B7BCC4;
+  --svd-silver: #DBD9DA;
+  --svd-silver-light: #F2F1F0;
+  --svd-specular: var(--svd-silver-light);
+  --svd-verified-sage: #2E5A44;
+  --svd-verified-sage-bg: #E6F0EA;
+  --svd-sage-tint: var(--svd-verified-sage-bg);
+
+  /* E2 Season-Swappable Brand Seam Ramp (1-2px lines / progress / >=24px graphics ONLY; never small text links) */
+  --svd-seam-deep: #154BB8;
+  --svd-seam: #1D6BFF;
+  --svd-seam-mid: #7DADDE;
+  --svd-accent: #1D6BFF;
+
+  /* Translucent Surfaces */
+  --svd-backdrop: rgba(37, 35, 33, 0.42);
+  --svd-toast-bg: rgba(37, 35, 33, 0.94);
+
+  /* Soft FX V-A (Warm Pearl & Bright Seam · L5@v01) */
+  --sv-fx-seam-grad: linear-gradient(90deg, #8AB8E6 0%, #E5FFFF 48%, #2E78FF 100%);
+  --sv-fx-warm-sheen: linear-gradient(135deg, rgba(250, 245, 236, 0.92) 0%, rgba(237, 229, 216, 0.58) 100%);
+  --sv-fx-silver-rim: linear-gradient(125deg, #F2F1F0 0%, #DBD9DA 72%, #E5F2FA 100%);
+  --sv-fx-aura-glow: radial-gradient(circle, rgba(229, 255, 255, 0.70) 0%, rgba(125, 173, 222, 0.16) 48%, transparent 75%);
+
+  /* PALETTE v1.3.0 Design-Layer Aliases (--sv-*) */
+  --sv-paper: var(--svd-paper);
+  --sv-paper-subtle: var(--svd-paper-subtle);
+  --sv-surface-warm: var(--svd-surface-warm);
+  --sv-ink: var(--svd-ink);
+  --sv-ink-muted: var(--svd-ink-muted);
+  --sv-ink-soft: var(--svd-ink-muted);
+  --sv-border-warm: var(--svd-border-warm);
+  --sv-line: var(--svd-border-warm);
+  --sv-paper-line: var(--svd-border-warm);
+  --sv-metal-recess: var(--svd-metal-recess);
+  --sv-deep-metal: var(--svd-deep-metal);
+  --sv-gunmetal: var(--svd-gunmetal);
+  --sv-gunmetal-mid: var(--svd-gunmetal-mid);
+  --sv-slate: var(--svd-slate);
+  --sv-steel: var(--svd-steel);
+  --sv-pewter: var(--svd-pewter);
+  --sv-silver: var(--svd-silver);
+  --sv-silver-light: var(--svd-silver-light);
+  --sv-specular: var(--svd-silver-light);
+  --sv-verified-sage: var(--svd-verified-sage);
+  --sv-verified-sage-bg: var(--svd-verified-sage-bg);
+  --sv-sage-tint: var(--svd-verified-sage-bg);
+  --sv-seam-deep: var(--svd-seam-deep);
+  --sv-seam: var(--svd-seam);
+  --sv-seam-mid: var(--svd-seam-mid);
+  --sv-seam-aura: var(--svd-seam-aura);
+
+  /* E2 Seasonal Skin Tokens (graphics/lines only, contrast >= 3.0 on paper; never body text) */
+  --sv-season-accent: var(--svd-accent);
+  --sv-accent: var(--sv-season-accent);
+  --sv-season-icon: none;
+
+  /* Spacing / Shape / Motion / Focus */
+  --svd-s1: 4px;
+  --svd-s2: 8px;
+  --svd-s3: 12px;
+  --svd-s4: 16px;
+  --svd-s5: 24px;
+  --svd-s6: 40px;
+  --svd-s7: 64px;
+  --svd-r-sm: 6px;
+  --svd-r-md: 10px;
+  --svd-r-lg: 16px;
+  --svd-r-pill: 999px;
+  --svd-dur: 240ms;
+  --sv-dur: var(--svd-dur);
+  --svd-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --svd-focus: 0 0 0 2px var(--svd-paper), 0 0 0 4px var(--svd-seam);
+}
+
+/* E2 Season Kill Switch (?sv_season=off): lock E2 tokens ONLY; E0 remains immutable */
+[data-sv-season="off"] {
+  --sv-season-accent: var(--svd-seam);
+  --sv-accent: var(--svd-seam);
+  --sv-seam: var(--svd-seam);
+  --sv-season-icon: none;
+}
+
+/* Motion Kill Switch (?sv_motion=off) & OS Reduced Motion */
+[data-sv-motion="off"] {
+  --svd-dur: 0ms;
+  --sv-dur: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --svd-dur: 0ms;
+    --sv-dur: 0ms;
+  }
+}
+
+/* Universal HTML hidden safeguard: never let display:flex/inline-flex override [hidden] */
+[hidden] {
+  display: none !important;
+}
+
+/* Click Reliability Guard (L5@v02 §8 V-08 / V-13): prevent child elements from swallowing clicks */
+[data-action] * {
+  pointer-events: none;
+}
+
+/* Signature Brand Seam Primitives */
+@keyframes svd-seam-in {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.svd-seam {
+  display: block;
+  height: 2px;
+  background: var(--sv-fx-seam-grad);
+  transform-origin: left center;
+}
+
+.svd-seam-in {
+  animation: svd-seam-in var(--svd-dur) var(--svd-ease) both;
+}
+
+/* Shared Primitives (AAA ink/paper contrast; zero pure white; zero small-text seam blue) */
+.svd-card {
+  background: var(--svd-surface-warm);
+  border: 1px solid var(--svd-border-warm);
+  border-radius: var(--svd-r-md);
+  padding: var(--svd-s5);
+  color: var(--svd-ink);
+}
+
+.svd-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--svd-s2);
+  padding: var(--svd-s1) var(--svd-s3);
+  border-radius: var(--svd-r-pill);
+  border: 1px solid var(--svd-border-warm);
+  background: var(--svd-paper-subtle);
+  color: var(--svd-ink);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.svd-badge-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--svd-r-pill);
+  background: var(--svd-verified-sage-bg);
+  color: var(--svd-verified-sage);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.3;
+}
+
+.svd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--svd-s2);
+  min-height: 44px;
+  padding: 0 var(--svd-s5);
+  border-radius: var(--svd-r-sm);
+  border: 1px solid var(--svd-ink);
+  background: var(--svd-ink);
+  color: var(--svd-paper);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--svd-dur) var(--svd-ease), border-color var(--svd-dur) var(--svd-ease), box-shadow var(--svd-dur) var(--svd-ease);
+}
+
+.svd-btn:hover {
+  background: var(--svd-gunmetal);
+  border-color: var(--svd-seam);
+  box-shadow: inset 0 0 0 1px var(--svd-seam-aura);
+  color: var(--svd-paper);
+}
+
+.svd-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--svd-focus);
+}
+
+.svd-btn--ghost {
+  background: transparent;
+  color: var(--svd-ink);
+  border-color: var(--svd-border-warm);
+}
+
+.svd-btn--ghost:hover {
+  background: var(--svd-paper-subtle);
+  border-color: var(--svd-ink);
+  box-shadow: none;
+  color: var(--svd-ink);
+}
+
+.svd-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* SV Data Slot fallback-first rules */
+.svd-slot {
+  position: relative;
+}
+
+.svd-slot[data-sv-state="slot_degraded"] [data-sv-live] {
+  display: none !important;
+}
+
+.svd-slot[data-sv-state="slot_ready"] [data-sv-fallback] {
+  display: none !important;
+}
+
+.svd-slot[data-sv-state="slot_hidden"] {
+  display: none !important;
+}

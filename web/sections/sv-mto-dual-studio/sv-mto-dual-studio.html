@@ -1,0 +1,220 @@
+{{#var sv_mto_css = "sv-mto-dual-studio/sv-mto-dual-studio.css" | asset_url() /}}
+{{#stylesheet sv_mto_css unique_key=sv_mto_css preload=true rel="stylesheet" /}}
+{{#var sv_mto_js = "sv-mto-dual-studio/sv-mto-dual-studio.js" | asset_url() /}}
+{{#var support_email = section.settings.support_email | default("customer_service_center@spacevanta.com") /}}
+{{#var support_wa = section.settings.support_whatsapp_url | default("https://wa.me/8613377730863") /}}
+
+<section
+  id="sv-mto-dual-studio-{{ section.id }}"
+  class="sv-mto sv-shell"
+  data-sv-domain="business-standalone"
+  data-sv-blueprint="page-mto"
+  data-sv-l5="L5@v02-wave1"
+  data-sv-mto-driver-compat="U1-mto-R1"
+  data-sv-season-allow="{{ section.settings.allow_season_override | default(true) }}"
+>
+  <header class="sv-mto-head" data-sv-depth="L0">
+    <div class="sv-container sv-mto-head__inner">
+      <nav class="sv-mto-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Custom Studio (<span translate="no" class="notranslate">MTO</span>)</span>
+      </nav>
+      <p class="sv-mto-eyebrow">DUAL CUSTOMIZATION STUDIO &middot; ZERO CHARGE UNTIL QUOTE APPROVED</p>
+      <h1 class="sv-mto-h1" data-sv-lcp="true">Custom Studio (<span translate="no" class="notranslate">MTO</span>). Express Engraving &amp; Bespoke Space Architecture.</h1>
+      <p class="sv-mto-lead">
+        Two calibrated Dongguan workshops: 48h–7 day in-house light customization that ships inside your everyday <span translate="no" class="notranslate">Bundle</span> box, and 30–45 day Sea DDP Bespoke Space stonework &amp; architectural joinery reviewed by engineers before a single dollar is charged.
+      </p>
+
+      <div class="sv-mto-status-strip" data-sv-mto-worker-strip hidden>
+        <span class="sv-mto-sage-pill" data-sv-mto-worker-text>Live Dongguan Studio Queue Connected</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- EXPRESS STUDIO: 48H-7D Light Custom (Upper L1 + L2 Warm Pearl Gallery fed by CatalogFeedAdapter) -->
+  <section id="sv-mto-express" class="sv-container sv-mto-track-a" aria-labelledby="sv-mto-express-heading">
+    <div class="sv-mto-section-head">
+      <div>
+        <p class="sv-mto-eyebrow">EXPRESS STUDIO &middot; 48H–7 DAY CRAFT</p>
+        <h2 id="sv-mto-express-heading" class="sv-mto-h2" data-sv-fx="typo-curtain">7-Day Express Custom &middot; Eligible for Consolidated Box Co-Shipping</h2>
+      </div>
+      <button type="button" class="sv-mto-btn sv-mto-btn--secondary sv-btn--outline" data-sv-mto-3d-btn>
+        <span>Inspect <span translate="no" class="notranslate">MTO</span> Calibration Stage</span>
+      </button>
+    </div>
+
+    <div class="sv-mto-3d-status" data-sv-mto-3d-status hidden role="status" aria-live="polite"></div>
+
+    <div class="sv-mto-coship-banner" data-sv-depth="L0">
+      <strong>Co-Ship / Split-Ship Transparency:</strong> Express Studio pieces are finished inside our Dongguan workshop within 48h–7 days and can mix into everyday <span translate="no" class="notranslate">Bundle</span> boxes (ships together as one DDP parcel by default, or opt for split dispatch inside Cart).
+    </div>
+
+    <div class="sv-mto-express-grid" data-sv-mto-express-grid data-sv-vp-slot="mto-3d-dimension-preview"></div>
+  </section>
+
+  <!-- BESPOKE SPACE STUDIO: Lower L0-Gunmetal Architectural Blueprint + 1.5px Primary Seam -->
+  <section id="sv-mto-bespoke" class="sv-mto-track-b" data-sv-depth="L0-gunmetal" data-sv-surface="gunmetal" aria-labelledby="sv-mto-bespoke-heading">
+    <div class="sv-mto-primary-seam" aria-hidden="true"></div>
+    <div class="sv-container sv-mto-track-b__inner">
+      <div class="sv-mto-track-b__head">
+        <div>
+          <p class="sv-mto-eyebrow sv-mto-eyebrow--inv">BESPOKE SPACE STUDIO &middot; MADE TO MEASURE</p>
+          <h2 id="sv-mto-bespoke-heading" class="sv-mto-h2 sv-mto-h2--inv" data-sv-fx="typo-curtain">Architectural Fit, Quoted Transparently in 72 Hours.</h2>
+          <p class="sv-mto-inv-sub">
+            Zero standard home appliances. Exclusively architectural sintered-stone coffee bars, brushed 304 steel counter consoles, and market-cleared timber alcove joinery delivered duties-paid by sea.
+          </p>
+        </div>
+
+        <div class="sv-mto-market-tabs" role="tablist" aria-label="Tariff routing market preview">
+          <button type="button" class="sv-mto-mkt-btn" role="tab" data-sv-mto-mkt="US" data-sv-fx="typo-seam" aria-selected="true">US Tariff Route</button>
+          <button type="button" class="sv-mto-mkt-btn" role="tab" data-sv-mto-mkt="UK" data-sv-fx="typo-seam" aria-selected="false">UK 0% Duty Route</button>
+          <button type="button" class="sv-mto-mkt-btn" role="tab" data-sv-mto-mkt="CA" data-sv-fx="typo-seam" aria-selected="false">CA Tariff Route</button>
+        </div>
+      </div>
+
+      <!-- 3-Step $0 Pre-Charge Status Bar -->
+      <ol class="sv-mto-steps" aria-label="Three-step zero-precharge feasibility process">
+        <li class="sv-mto-step" data-sv-fx="typo-stagger" style="--sv-stagger-idx: 0">
+          <span class="sv-mto-step__num">01</span>
+          <div>
+            <strong>Submit Dimensions ($0 Today)</strong>
+            <p>Share width, depth, finish, and destination postcode — no card authorization.</p>
+          </div>
+        </li>
+        <li class="sv-mto-step" data-sv-fx="typo-stagger" style="--sv-stagger-idx: 1">
+          <span class="sv-mto-step__num">02</span>
+          <div>
+            <strong>72h Human Feasibility Quote + 1 Free Revision</strong>
+            <p>Dongguan engineers verify tolerances, HS tariff routing, and locked DDP sea freight.</p>
+          </div>
+        </li>
+        <li class="sv-mto-step" data-sv-fx="typo-stagger" style="--sv-stagger-idx: 2">
+          <span class="sv-mto-step__num">03</span>
+          <div>
+            <strong>Zero Charge Until Approved</strong>
+            <p>Production starts only after you approve drawings &amp; landed DDP price.</p>
+          </div>
+        </li>
+      </ol>
+
+      <!-- Tariff-Routed Architectural Spec Matrix + Dimension Selector -->
+      <div class="sv-mto-arch-grid" data-sv-vp-slot="mto-tariff-route-matrix">
+        <div class="sv-mto-spec-card">
+          <p class="sv-mto-eyebrow sv-mto-eyebrow--inv">MARKET-CLEARED ELIGIBLE BUILDS (<span data-sv-mto-active-mkt>US</span>)</p>
+          <div class="sv-mto-tariff-highlight" data-sv-mto-tariff-highlight>
+            <strong>US Highlighted Route:</strong> Sintered Stone Counter Bars &amp; Compact Brushed-Steel Coffee Consoles (30–45d Sea DDP).
+          </div>
+
+          <table class="sv-mto-spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Architectural Build</th>
+                <th scope="col">Width Range</th>
+                <th scope="col">Depth</th>
+                <th scope="col">Market Tariff Status</th>
+              </tr>
+            </thead>
+            <tbody data-sv-mto-spec-tbody>
+              <tr>
+                <td>Sintered Stone Narrow Coffee Bar</td>
+                <td>60–140 cm</td>
+                <td>30–45 cm</td>
+                <td>Open &middot; Sea DDP Verified</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Hard Tariff-Blocked Interception Box -->
+          <div class="sv-mto-blocked-box" data-sv-mto-blocked-box>
+            <p class="sv-mto-blocked-box__title" data-sv-mto-blocked-title>Automatic High-Tariff Interception Active (US)</p>
+            <p class="sv-mto-blocked-box__copy" data-sv-mto-blocked-copy>
+              Bedroom furniture, full kitchen cabinetry, and mattresses are automatically blocked on US routes to prevent punitive AD/CVD tariffs.
+            </p>
+            <div class="sv-mto-blocked-pills" data-sv-mto-blocked-pills>
+              <button type="button" disabled data-sv-tariff-blocked="true">Bedroom Furniture (Blocked)</button>
+              <button type="button" disabled data-sv-tariff-blocked="true">Kitchen Cabinetry (Blocked)</button>
+              <button type="button" disabled data-sv-tariff-blocked="true">Mattresses (Blocked)</button>
+            </div>
+          </div>
+        </div>
+
+        <form class="sv-mto-quote-form" data-sv-mto-form data-sv-zone="Z1">
+          <h3>Request $0 Feasibility Quote</h3>
+          <p class="sv-mto-quote-form__sub">Zero payment collected today. Direct Dongguan engineering review within 72 hours.</p>
+
+          <label class="sv-mto-inv-field">
+            <span>Architectural Category</span>
+            <select name="category" data-sv-mto-cat-select>
+              <option value="sintered-stone-bar">Sintered Stone Counter Bar</option>
+              <option value="alcove-cabinet">0% Duty Alcove Cabinet (UK Only)</option>
+              <option value="radiator-cover">0% Duty Radiator Cover (UK Only)</option>
+            </select>
+          </label>
+
+          <div class="sv-mto-dim-row">
+            <label class="sv-mto-inv-field">
+              <span>Width (cm)</span>
+              <input type="number" name="width_cm" min="30" max="240" value="90" required />
+            </label>
+            <label class="sv-mto-inv-field">
+              <span>Depth (cm)</span>
+              <input type="number" name="depth_cm" min="20" max="70" value="32" required />
+            </label>
+          </div>
+
+          <label class="sv-mto-inv-field">
+            <span>Primary Material Finish</span>
+            <select name="material">
+              <option value="sintered-stone-oat">Warm Oat Matte Sintered Stone (12mm)</option>
+              <option value="steel-304-brushed">Brushed 304 Stainless Steel</option>
+              <option value="birch-ply-matte">Matte Sealed Birch Architectural Panel</option>
+            </select>
+          </label>
+
+          <label class="sv-mto-inv-field">
+            <span>Contact Email or Postcode Note</span>
+            <input type="text" name="contact" placeholder="you@example.com · Postal code" required />
+          </label>
+
+          <button type="submit" class="sv-mto-btn sv-mto-btn--light sv-btn--on-dark sv-mto-btn--full">
+            <span>Submit $0 Feasibility Inquiry</span>
+          </button>
+
+          <p class="sv-mto-form-feedback" data-sv-mto-form-feedback hidden role="status" aria-live="polite"></p>
+
+          <div class="sv-mto-consultant">
+            Prefer direct drawings review? Email <a href="mailto:{{ support_email }}">{{ support_email }}</a> or
+            <a href="{{ support_wa }}" target="_blank" rel="noopener noreferrer">WhatsApp +86 13377730863</a> (Mon–Sat, 12h reply).
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="sv-container sv-mto-foot">
+    <p>
+      Operated exclusively by <strong>Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd.</strong> (USCC: 91441900MAD1567G0A) &middot;
+      <a href="/pages/mto-status">Track Existing <span translate="no" class="notranslate">MTO</span> Quote</a> &middot;
+      <a href="/pages/quality-lab-reports">Inspect Material Safety Records</a>
+    </p>
+  </footer>
+</section>
+
+<script src="{{ sv_mto_js }}" defer></script>
+
+{{#schema}}
+{
+  "name": "Space Vanta Custom Studio Dual-Track MTO (POOL-08 L5@v02)",
+  "tag": "div",
+  "class": "sv-mto-dual-studio-section",
+  "settings": [
+    { "type": "checkbox", "id": "allow_season_override", "label": "Allow Seasonal E2 Seam Accent", "default": true },
+    { "type": "text", "id": "support_email", "label": "Official Support Email", "default": "customer_service_center@spacevanta.com" },
+    { "type": "url", "id": "support_whatsapp_url", "label": "Official WhatsApp URL", "default": "https://wa.me/8613377730863" }
+  ],
+  "presets": [
+    { "name": "Space Vanta Custom Studio MTO (POOL-08)", "category": "Custom Studio" }
+  ]
+}
+{{/schema}}

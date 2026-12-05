@@ -1,0 +1,84 @@
+/* Space Vanta — POOL-13 Warm 404 Stylesheet (L5@v01 · NO_VARIANT · 0% Metal · 0% Aura) */
+.sv-sys-404 {
+  background-color: var(--svd-paper, var(--sv-paper));
+  color: var(--svd-ink, var(--sv-ink));
+  padding-block: 56px 72px;
+}
+
+.sv-sys-404__wrap {
+  display: grid;
+  place-items: center;
+}
+
+.sv-sys-404__card {
+  width: min(640px, 100%);
+  padding: 32px 28px;
+  border-radius: var(--sv-radius-card, 14px);
+  border: 1px solid var(--svd-border-warm, var(--sv-border-warm));
+  background-color: var(--svd-surface-warm, var(--sv-surface-warm));
+  text-align: center;
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+}
+
+.sv-sys-404__eyebrow {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+}
+
+.sv-sys-404__title {
+  margin: 0;
+  font-size: clamp(24px, 2.8vw, 34px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.sv-sys-404__desc {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+}
+
+.sv-sys-404__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.sv-sys-404__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: var(--sv-radius-btn, 6px);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sv-sys-404__btn--primary {
+  background-color: var(--svd-ink, var(--sv-ink));
+  color: var(--svd-paper, var(--sv-paper));
+  border: 1px solid var(--svd-ink, var(--sv-ink));
+}
+
+.sv-sys-404__btn--secondary {
+  background-color: var(--svd-paper, var(--sv-paper));
+  color: var(--svd-ink, var(--sv-ink));
+  border: 1px solid var(--svd-border-warm, var(--sv-border-warm));
+}
+
+.sv-sys-404__contact {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+}

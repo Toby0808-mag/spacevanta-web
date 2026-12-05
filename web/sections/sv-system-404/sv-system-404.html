@@ -1,0 +1,49 @@
+{{#var sv_404_css = "sv-system-404/sv-system-404.css" | asset_url() /}}
+{{#stylesheet sv_404_css unique_key=sv_404_css preload=true rel="stylesheet" /}}
+{{#var support_email = section.settings.support_email | default("customer_service_center@spacevanta.com") /}}
+{{#var support_wa = section.settings.support_whatsapp_url | default("https://wa.me/8613377730863") /}}
+
+<section
+  id="sv-system-404-{{ section.id }}"
+  class="sv-sys-404 sv-shell"
+  data-sv-domain="policy-lite"
+  data-sv-blueprint="page-system"
+  data-sv-l5="L5@v01"
+  data-sv-variant-policy="NO_VARIANT"
+>
+  <div class="sv-container sv-sys-404__wrap">
+    <div class="sv-sys-404__card">
+      <p class="sv-sys-404__eyebrow">PAGE NOT FOUND · 404</p>
+      <h1 class="sv-sys-404__title">That Shelf Moved or Returned to Archive.</h1>
+      <p class="sv-sys-404__desc">
+        Pick a verified starting point below — every routine and box ships duties-paid in your local storefront currency.
+      </p>
+
+      <div class="sv-sys-404__actions">
+        <a class="sv-sys-404__btn sv-sys-404__btn--primary sv-btn--solid" data-sv-btn="solid" href="/pages/routines">Explore Ready-Made Routines</a>
+        <a class="sv-sys-404__btn sv-sys-404__btn--secondary" href="/pages/bundles">Build Your Everyday Box</a>
+        <a class="sv-sys-404__btn sv-sys-404__btn--secondary" href="/pages/contact">Message Real Support</a>
+      </div>
+
+      <p class="sv-sys-404__contact">
+        Direct team: <a href="mailto:{{ support_email }}">{{ support_email }}</a> ·
+        <a href="{{ support_wa }}" target="_blank" rel="noopener noreferrer">WhatsApp +86 13377730863</a> (Mon–Sat, 12h reply).
+      </p>
+    </div>
+  </div>
+</section>
+
+{{#schema}}
+{
+  "name": "Space Vanta Warm 404 Recovery (POOL-13 L5@v01 · NO_VARIANT)",
+  "tag": "div",
+  "class": "sv-system-404-section",
+  "settings": [
+    { "type": "text", "id": "support_email", "label": "Official Support Email", "default": "customer_service_center@spacevanta.com" },
+    { "type": "url", "id": "support_whatsapp_url", "label": "Official WhatsApp URL", "default": "https://wa.me/8613377730863" }
+  ],
+  "presets": [
+    { "name": "Space Vanta Warm 404 (NO_VARIANT)", "category": "System" }
+  ]
+}
+{{/schema}}

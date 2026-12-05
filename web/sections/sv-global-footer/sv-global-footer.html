@@ -1,0 +1,203 @@
+{{#var sv_ftr_css = "sv-global-footer/sv-global-footer.css" | asset_url() /}}
+{{#stylesheet sv_ftr_css unique_key=sv_ftr_css preload=true rel="stylesheet" /}}
+{{#var sv_ftr_js = "sv-global-footer/sv-global-footer.js" | asset_url() /}}
+{{#var email_addr = section.settings.support_email | default("customer_service_center@spacevanta.com") /}}
+{{#var wa_url = section.settings.support_whatsapp_url | default("https://wa.me/8613377730863") /}}
+
+<footer
+  id="sv-global-footer"
+  class="sv-ftr sv-shell"
+  role="contentinfo"
+  data-sv-domain="global-shell"
+  data-sv-blueprint="global-footer"
+  data-sv-l5="L5@v01"
+  data-sv-season-allow="{{ section.settings.allow_season_override | default(true) }}"
+>
+  <div class="sv-container sv-ftr__inner">
+    <!-- Band 1: Real People Foreground Support Card (L2 Warm Surface) -->
+    <section
+      id="real-people"
+      class="sv-ftr-rp"
+      data-sv-depth="L2"
+      aria-labelledby="sv-ftr-rp-heading"
+    >
+      <div class="sv-ftr-rp__copy">
+        <p class="sv-ftr-eyebrow">REAL PEOPLE, REAL SERVICE</p>
+        <h2 id="sv-ftr-rp-heading" class="sv-ftr-rp__title" data-sv-ftr-rp-title>
+          Real People, Real Help.
+        </h2>
+        <p class="sv-ftr-rp__body" data-sv-ftr-rp-body>
+          Every box is checked, English-labeled, and packed by our own team before dispatch. Questions on allergens, custom engraving, or delivery? Email or WhatsApp us directly (Mon–Sat, replies within 12 hours).
+        </p>
+      </div>
+      <div class="sv-ftr-rp__actions">
+        <a
+          class="sv-ftr-btn sv-ftr-btn--primary"
+          href="mailto:{{ email_addr }}"
+          aria-label="Email Our Team at customer_service_center@spacevanta.com"
+          data-sv-support-channel="email"
+        >Email Our Team</a>
+        <a
+          class="sv-ftr-btn sv-ftr-btn--secondary"
+          href="{{ wa_url }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="WhatsApp +86 13377730863"
+          aria-label="WhatsApp Support (+86 13377730863)"
+          data-sv-support-channel="whatsapp"
+        >WhatsApp Support</a>
+      </div>
+    </section>
+
+    <!-- Band 2: 4-Column Buyer Navigation & Quiet Updates -->
+    <nav class="sv-ftr-cols" aria-label="Footer Navigation">
+      <div class="sv-ftr-col">
+        <h3 class="sv-ftr-col__heading">Shop &amp; Routines</h3>
+        <ul class="sv-ftr-col__list">
+          <li><a class="sv-ftr-col__link" href="/pages/routines">Shop by <span translate="no" class="notranslate">Scene</span></a></li>
+          <li><a class="sv-ftr-col__link" href="/pages/bundles">Build Your Box (<span translate="no" class="notranslate">Bundle</span>)</a></li>
+          <li><a class="sv-ftr-col__link" href="/collections/all">Everyday Pantry &amp; Home</a></li>
+          <li><a class="sv-ftr-col__link" href="/pages/made-to-order">Custom Studio (<span translate="no" class="notranslate">MTO</span>)</a></li>
+          <li><a class="sv-ftr-col__link" href="/pages/privilege"><span translate="no" class="notranslate">Privilege</span> Tasting Perks</a></li>
+        </ul>
+      </div>
+
+      <div class="sv-ftr-col">
+        <h3 class="sv-ftr-col__heading">Quality &amp; Help</h3>
+        <ul class="sv-ftr-col__list">
+          <li><a class="sv-ftr-col__link" href="/pages/quality-lab-reports">Lab Reports &amp; Quality</a></li>
+          <li><a class="sv-ftr-col__link" href="/pages/how-routines-work">How It Works &amp; Help</a></li>
+          <li><a class="sv-ftr-col__link" href="/pages/shipping-ddp-guarantee">Shipping &amp; DDP Duties</a></li>
+          <li><a class="sv-ftr-col__link" href="/pages/returns-refunds">Hassle-Free Guarantee</a></li>
+          <li><a class="sv-ftr-col__link" href="/pages/contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="sv-ftr-col">
+        <h3 class="sv-ftr-col__heading">About <span translate="no" class="notranslate">Space Vanta</span></h3>
+        <ul class="sv-ftr-col__list">
+          <li><a class="sv-ftr-col__link" href="/pages/about">Our Packing Team</a></li>
+          <li><a class="sv-ftr-col__link" href="/pages/about#ecosystem"><span translate="no" class="notranslate">Space Vanta</span> Ecosystem</a></li>
+          <li><a class="sv-ftr-col__link" href="/pages/journal">Journal &amp; Brewing Guides</a></li>
+          <li><a class="sv-ftr-col__link" href="/policies/privacy-policy">Privacy Policy</a></li>
+          <li><a class="sv-ftr-col__link" href="/policies/terms-of-service">Terms of Service</a></li>
+        </ul>
+      </div>
+
+      <div class="sv-ftr-col sv-ftr-col--updates">
+        <h3 class="sv-ftr-col__heading">Quiet Updates</h3>
+        <p class="sv-ftr-updates__desc">
+          No flash-sale spam. Only micro-lot roasts, new routines, and lab report updates.
+        </p>
+        <form class="sv-ftr-quiet-form" data-sv-ftr-quiet-form novalidate>
+          <label class="sv-ftr-sr-only" for="sv-ftr-quiet-email">Email address for quiet dispatch updates</label>
+          <input
+            id="sv-ftr-quiet-email"
+            class="sv-ftr-quiet-input"
+            type="email"
+            name="email"
+            autocomplete="email"
+            placeholder="you@domain.com"
+            data-sv-ftr-quiet-input
+            required
+          />
+          <button type="submit" class="sv-ftr-btn sv-ftr-btn--secondary sv-ftr-quiet-submit">
+            Join Dispatch List
+          </button>
+        </form>
+        <p class="sv-ftr-quiet-msg" data-sv-ftr-quiet-msg role="status" aria-live="polite" hidden></p>
+
+        <div class="sv-ftr-market-wrap">
+          <label class="sv-ftr-market-label" for="sv-ftr-market-select">Delivery Market &amp; Currency</label>
+          <select
+            id="sv-ftr-market-select"
+            class="sv-ftr-market-select"
+            data-sv-footer-market-select
+            aria-label="Footer Delivery Market &amp; Currency"
+          >
+            <option value="US">US · US$</option>
+            <option value="UK">UK · £</option>
+            <option value="CA">CA · C$</option>
+          </select>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Band 3: Mandatory Verbatim Legal Disclosure (D-01 Veto Gate) & Trilocale Currency Note -->
+    <div class="sv-ftr-legal">
+      <div class="sv-ftr-legal__text">
+        <p class="sv-ftr-legal__entity" data-sv-legal-verbatim><strong translate="no" class="notranslate">Space Vanta</strong> is operated exclusively by <strong>Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd.</strong> (Dongguan, China · USCC: 91441900MAD1567G0A). Payment collection is facilitated via CHINA SHIPPING GROUPS LIMITED (Hong Kong) solely for Stripe payment processing.</p>
+        <p class="sv-ftr-legal__currency" data-sv-footer-currency-note>
+          Priced &amp; billed in USD · Duties &amp; taxes included · Zero doorstep customs fees.
+        </p>
+      </div>
+
+      <div class="sv-ftr-payments" aria-label="Supported payment methods via Stripe">
+        <span class="sv-ftr-pay-badge sv-ftr-pay-badge--stripe">Stripe</span>
+        <span class="sv-ftr-pay-badge">VISA</span>
+        <span class="sv-ftr-pay-badge">MC</span>
+        <span class="sv-ftr-pay-badge">AMEX</span>
+        <span class="sv-ftr-pay-badge">Apple Pay</span>
+        <span class="sv-ftr-pay-badge">Google Pay</span>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Space Vanta",
+    "legalName": "Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd.",
+    "taxID": "91441900MAD1567G0A",
+    "url": "https://spacevanta.com",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer support",
+      "email": "{{ email_addr }}",
+      "availableLanguage": ["English"]
+    }
+  }
+  </script>
+</footer>
+
+<script src="{{ sv_ftr_js }}" defer></script>
+
+{{#schema}}
+{
+  "name": "Space Vanta Global Footer (POOL-01 L5@v01)",
+  "tag": "div",
+  "class": "sv-global-footer-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "allow_season_override",
+      "label": "Allow Optional Seasonal E2 Seam Accent",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "support_email",
+      "label": "Direct Support Email",
+      "default": "customer_service_center@spacevanta.com"
+    },
+    {
+      "type": "url",
+      "id": "support_whatsapp_url",
+      "label": "WhatsApp Direct Support URL",
+      "default": "https://wa.me/8613377730863"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Space Vanta Global Footer",
+      "category": "Footer",
+      "settings": {
+        "allow_season_override": true,
+        "support_email": "customer_service_center@spacevanta.com",
+        "support_whatsapp_url": "https://wa.me/8613377730863"
+      }
+    }
+  ]
+}
+{{/schema}}

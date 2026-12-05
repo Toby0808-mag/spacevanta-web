@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    {{#component "page-head" /}}
+
+    {{#component "theme-css-var" /}}
+    {{#component "stylesheet" src="base/index.css" | asset_url() preload=true /}}
+    {{#component "collection-scroll-restoration" /}}
+    {{#component "script" src="base/index.js" | asset_url() /}}
+
+    {{#if request.design_mode }}
+      {{#component "script" src="base/theme-editor.js" | asset_url() /}}
+    {{/if}}
+
+    {{#component "sv-dna-head" /}}
+
+    {{#content "header" /}}
+  </head>
+  {{#var sv_domain = "commerce" /}}
+  {{#var sv_blueprint = "page-commerce" /}}
+  {{#if request.page_type == "index"}}
+    {{#set sv_domain = "home" /}}
+    {{#set sv_blueprint = "home" /}}
+  {{#else if request.page_type == "product" /}}
+    {{#set sv_domain = "commerce" /}}
+    {{#set sv_blueprint = "page-pdp" /}}
+  {{#else if request.page_type == "collection" /}}
+    {{#set sv_domain = "commerce" /}}
+    {{#set sv_blueprint = "page-collection" /}}
+  {{#else if request.page_type == "cart" /}}
+    {{#set sv_domain = "commerce" /}}
+    {{#set sv_blueprint = "page-cart" /}}
+  {{#else if request.page_type == "search" || request.page_type == "404" || request.page_type == "customers/account" /}}
+    {{#set sv_domain = "policy-lite" /}}
+    {{#set sv_blueprint = "page-system" /}}
+  {{#else if request.page_type == "page" /}}
+    {{#if page.handle == "bundles"}}
+      {{#set sv_domain = "business-standalone" /}}
+      {{#set sv_blueprint = "page-bundle" /}}
+    {{#else if page.handle == "routines" || page.handle == "routine-detail" || page.handle == "scene" /}}
+      {{#set sv_domain = "business-standalone" /}}
+      {{#set sv_blueprint = "page-scene" /}}
+    {{#else if page.handle == "mto" || page.handle == "made-to-order" /}}
+      {{#set sv_domain = "business-standalone" /}}
+      {{#set sv_blueprint = "page-mto" /}}
+    {{#else if page.handle == "privilege" || page.handle == "MemberSystem" || page.handle == "membersystem" /}}
+      {{#set sv_domain = "business-standalone" /}}
+      {{#set sv_blueprint = "page-privilege" /}}
+    {{#else if page.handle == "quality-lab-reports" /}}
+      {{#set sv_domain = "policy-lite" /}}
+      {{#set sv_blueprint = "page-lab" /}}
+    {{#else /}}
+      {{#set sv_domain = "policy-lite" /}}
+      {{#set sv_blueprint = "page-policy" /}}
+    {{/if}}
+  {{/if}}
+  <body
+    class="color-scheme-1 body0 sv-shell"
+    data-page-type="{{ request.page_type }}"
+    data-sv-page-domain="{{ sv_domain }}"
+    data-sv-blueprint="{{ sv_blueprint }}"
+    data-cart-add-type="{{ settings.cart_add_type }}"
+    {{#if collection}}
+      data-page-collection-handle="{{{collection.handle | url_escape()}}}"
+      data-page-collection-title="{{{collection.title | url_escape()}}}"
+      data-page-collection-url="{{{collection.url | url_escape()}}}"
+    {{/if}}
+  >
+    {{#component "sv-dna-body" /}}
+
+    {{#sections "header-group" /}}
+
+    <main id="MainContent" class="sv-shell" data-sv-domain="{{ sv_domain }}" data-sv-blueprint="{{ sv_blueprint }}">
+      {{#content "layout" /}}
+    </main>
+
+    {{#sections "footer-group" /}}
+
+    {{#content "footer" /}}
+
+    {{#if settings.cart_add_type == "drawer" && request.page_type != "cart" }}
+      {{#component "cart/cart-drawer" /}}
+    {{/if}}
+
+    <script>
+      window.shopUrl = '{{ request.origin }}';
+      window.routes = {
+        cartAddUrl: '{{ routes.cart_add_url }}',
+        cartChangeUrl: '{{ routes.cart_change_url }}',
+        cartUpdateUrl: '{{ routes.cart_update_url }}',
+        cartUrl: '{{ routes.cart_url }}',
+        cartCountUrl: '{{ routes.cart_count_url }}',
+        predictiveSearchUrl: '{{ routes.predictive_search_url }}',
+        accountUrl: '{{ routes.account_url }}',
+        accountLoginUrl: '{{ routes.account_login_url }}',
+        addressUrl: '{{ routes.address_url }}',
+        cartDiscountCodeApplyUrl: '{{ routes.cart_discount_code_apply_url }}',
+        cartDiscountCodeRemoveUrl: '{{ routes.cart_discount_code_remove_url }}',
+        addressCountriesUrl: '{{ routes.address_countries_url }}',
+        addressCountryTemplateUrl: '{{ routes.address_country_template_url }}',
+        addressNextUrl: '{{ routes.address_next_url }}',
+      };
+    </script>
+  </body>
+</html>

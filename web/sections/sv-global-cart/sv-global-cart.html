@@ -1,0 +1,235 @@
+{{#var sv_cart_css = "sv-global-cart/sv-global-cart.css" | asset_url() /}}
+{{#stylesheet sv_cart_css unique_key=sv_cart_css preload=true rel="stylesheet" /}}
+{{#var sv_cart_js = "sv-global-cart/sv-global-cart.js" | asset_url() /}}
+{{#var support_email = section.settings.support_email | default("customer_service_center@spacevanta.com") /}}
+{{#var support_wa = section.settings.support_whatsapp_url | default("https://wa.me/8613377730863") /}}
+
+<section
+  id="sv-global-cart-{{ section.id }}"
+  class="sv-cp sv-shell"
+  data-sv-domain="commerce"
+  data-sv-blueprint="page-cart"
+  data-sv-l5="L5@v02-wave1"
+  data-sv-delta="0"
+>
+  <!-- Top Non-Gunmetal L0 Trilocale Tax-Included Strip -->
+  <div class="sv-cp-top-bar" data-sv-depth="L0">
+    <div class="sv-container sv-cp-top-bar__inner">
+      <p class="sv-cp-top-bar__text" data-sv-cp-tax-strip>
+        Priced &amp; billed in USD · Duties &amp; taxes included at checkout · Free Sea DDP over $55
+      </p>
+      <a class="sv-cp-top-bar__link" href="/collections/all">&larr; Continue Shopping</a>
+    </div>
+  </div>
+
+  <div class="sv-container sv-cp-inner">
+    <header class="sv-cp-head">
+      <div>
+        <h1 class="sv-cp-title">
+          Your Everyday Box (<span data-sv-cart-count data-sv-numeric>{{#if cart.item_count}}{{ cart.item_count }}{{#else /}}0{{/if}}</span>)
+        </h1>
+        <p class="sv-cp-sub" data-sv-cp-saving-hint>
+          Routine Saving applies automatically: 3 items 5% off · 4–5 items 8% off · 6+ items 10% off (shipping threshold counted on pre-discount subtotal).
+        </p>
+      </div>
+      <a class="sv-cp-btn sv-cp-btn--secondary" href="/pages/bundles">Adjust in Box Builder</a>
+    </header>
+
+    <!-- SFX-2-FSP Bright-Seam Progress Bar (Z4, L-CART-01; hidden silently on Worker timeout/empty) -->
+    <div
+      class="sv-cp-fsp sv-fsp-host"
+      data-sv-fx="fsp-seam"
+      data-sv-zone="Z4"
+      data-sv-progress-wrap="page"
+      data-sv-vp-slot="cart-fsp-milestone"
+      aria-live="polite"
+      hidden
+    >
+      <p class="sv-cp-fsp__copy" data-sv-progress-copy="page" data-sv-numeric></p>
+      <div class="sv-cp-fsp__track sv-fsp-track" data-sv-fsp-track aria-hidden="true">
+        <span class="sv-cp-fsp__fill sv-fsp-track__fill" data-sv-progress-fill="page"></span>
+      </div>
+    </div>
+
+    <!-- Main 2-Column Cart Grid -->
+    <div class="sv-cp-grid" data-sv-cp-main {{#if !(cart.item_count)}}hidden{{/if}}>
+      <!-- Left Column: Z1 Line Items (Zero Animation) + Note + Upsell Mount Slot -->
+      <div class="sv-cp-left">
+        <div class="sv-cp-items" data-sv-cp-items data-sv-zone="Z1"></div>
+
+        <details class="sv-cp-note">
+          <summary class="sv-cp-note__sum">Delivery or Gift Engraving Note (Optional)</summary>
+          <div class="sv-cp-note__body">
+            <label class="sv-cp-sr-only" for="sv-cp-note-{{ section.id }}">Order note</label>
+            <textarea
+              id="sv-cp-note-{{ section.id }}"
+              class="sv-cp-note__input"
+              rows="3"
+              placeholder="Add custom note or Dongguan hub instruction..."
+              data-sv-cp-note-input
+            >{{#if cart.note}}{{ cart.note }}{{/if}}</textarea>
+          </div>
+        </details>
+
+        <div class="sv-cp-upsell-slot" data-sv-vp-slot="cart-routine-upsell">
+          <p class="sv-cp-upsell-slot__title">Pair with a verified routine or single-piece essential</p>
+          <div class="sv-cp-upsell-slot__links">
+            <a href="/pages/routines">Browse <span translate="no" class="notranslate">Scene</span> Routines</a>
+            <a href="/pages/bundles">Open 6-Bay <span translate="no" class="notranslate">Bundle</span> Studio</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Z1 Transaction Summary & 4 Fixed Slots -->
+      <aside class="sv-cp-summary" aria-label="Order Summary" data-sv-depth="L2">
+        <h2 class="sv-cp-summary__heading">Parcel &amp; Settlement Summary</h2>
+
+        <!-- Slot 1: Local Currency Tax-Included Disclosure -->
+        <div class="sv-cp-slot">
+          <p class="sv-cp-slot__label">Local Currency &amp; Duties Included</p>
+          <p class="sv-cp-slot__desc" data-sv-cp-summary-tax>
+            Priced &amp; billed in USD · Duties &amp; taxes included at checkout. Zero doorstep customs fees.
+          </p>
+        </div>
+
+        <!-- Slot 2: Ship Together Consolidation Default Lock (Mixed Pantry + Express Custom ~7d Note) -->
+        <div class="sv-cp-slot" data-sv-cp-consolidation-slot>
+          <label class="sv-cp-check-row">
+            <input type="checkbox" class="sv-cp-checkbox" data-sv-cp-consolidation-toggle checked />
+            <span>
+              <strong>Ship Together (Default Consolidated Parcel)</strong>
+              <span class="sv-cp-slot__sub">
+                Consolidate everyday pantry items &amp; 7-day express custom gifts (~7d Dongguan studio prep) into one tracked DDP box, or uncheck to split-ship in-stock items earlier.
+              </span>
+            </span>
+          </label>
+        </div>
+
+        <!-- Slot 3: US-Only Air Co-Pay Option (Auto-waived >= $130; hidden on UK & CA) -->
+        <div class="sv-cp-slot" data-sv-cp-air-slot hidden>
+          <label class="sv-cp-check-row">
+            <input type="checkbox" class="sv-cp-checkbox" data-sv-cp-air-toggle />
+            <span>
+              <strong>Air Co-Pay Upgrade (US Only)</strong>
+              <span class="sv-cp-slot__sub" data-sv-cp-air-meta>
+                Sea DDP is free over $55. Orders at or above $130 qualify for automatic Air Co-Pay waiver when eligible.
+              </span>
+            </span>
+          </label>
+        </div>
+
+        <!-- Slot 4: $0 Privilege Bonus Tasting Slot (L-CART-02 promotion Worker; silently hidden on timeout/ineligible/CA) -->
+        <div class="sv-cp-slot sv-cp-slot--perk" data-sv-cp-privilege-slot hidden>
+          <label class="sv-cp-check-row">
+            <input type="checkbox" class="sv-cp-checkbox" data-sv-cp-privilege-toggle />
+            <span>
+              <strong translate="no" class="notranslate">Privilege</strong>
+              <strong>Bonus Tasting Slot ($0)</strong>
+              <span class="sv-cp-slot__sub" data-sv-cp-privilege-copy>
+                Include 1 complimentary New-Arrival Tasting Pack inside your consolidated box (zero extra shipping).
+              </span>
+            </span>
+          </label>
+        </div>
+
+        <!-- Z1 Zero-Animation Total & Native Checkout CTA (LOCK-Z0 untouched) -->
+        <div class="sv-cp-total-box" data-sv-zone="Z1">
+          <div class="sv-cp-total-row">
+            <span>Estimated Subtotal</span>
+            <strong data-sv-cp-subtotal data-sv-numeric>$0.00</strong>
+          </div>
+
+          <form action="/cart" method="post" novalidate>
+            <button
+              type="submit"
+              name="checkout"
+              class="sv-cp-checkout-btn"
+              data-sv-zone="Z1"
+              data-sv-checkout-trigger="page"
+            >Proceed to Native Checkout</button>
+          </form>
+
+          <p class="sv-cp-legal-note">
+            <strong translate="no" class="notranslate">Space Vanta</strong> is operated exclusively by Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (Dongguan, China · USCC: 91441900MAD1567G0A). Refund-First Guarantee applies to all orders.
+          </p>
+          <p class="sv-cp-support-note">
+            Questions? <a href="mailto:{{ support_email }}">{{ support_email }}</a> ·
+            <a href="{{ support_wa }}" target="_blank" rel="noopener noreferrer">WhatsApp +86 13377730863</a> (Mon–Sat, 12h reply).
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Empty State -->
+    <div class="sv-cp-empty" data-sv-cp-empty {{#if cart.item_count}}hidden{{/if}}>
+      <h2 class="sv-cp-empty__title">Your Everyday Box is currently empty.</h2>
+      <p class="sv-cp-empty__sub">
+        Start with a 30cm <span translate="no" class="notranslate">Scene</span> setup, mix 3–6 items in the <span translate="no" class="notranslate">Bundle</span> workbench, or browse lab-verified single pieces.
+      </p>
+      <div class="sv-cp-empty__actions">
+        <a class="sv-cp-btn sv-cp-btn--primary sv-btn--solid" data-sv-btn="solid" href="/pages/bundles">Build Your Box (Bundle)</a>
+        <a class="sv-cp-btn sv-cp-btn--secondary" href="/collections/all">Browse Single Pieces</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Safe SSR cart snapshot for first-paint hydration -->
+  <script type="application/json" data-sv-cp-ssr>
+  {
+    "item_count": {{#if cart.item_count}}{{ cart.item_count }}{{#else /}}0{{/if}},
+    "total_price": {{#if cart.total_price}}{{ cart.total_price }}{{#else /}}0{{/if}},
+    "items": [
+      {{#if cart.items}}
+        {{#for item in cart.items}}
+          {
+            "key": "{{ item.key | default(item.variant_id) }}",
+            "skuId": "{{ item.product_id }}",
+            "variantId": "{{ item.variant_id }}",
+            "title": "{{ item.product_title | default(item.title) }}",
+            "vendor": "{{ item.vendor | default("Space Vanta Partner") }}",
+            "variantTitle": "{{ item.variant_title | default("Standard") }}",
+            "unitPriceCents": {{ item.price | default(0) }},
+            "qty": {{ item.quantity | default(1) }}
+          }{{#if !(forloop.last)}},{{/if}}
+        {{/for}}
+      {{/if}}
+    ]
+  }
+  </script>
+</section>
+
+<script src="{{ sv_cart_js }}" defer></script>
+
+{{#schema}}
+{
+  "name": "Space Vanta Global Cart Page (POOL-04 L5@v01)",
+  "tag": "div",
+  "class": "sv-global-cart-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "allow_season_override",
+      "label": "Allow Seasonal Override (Cart keeps 0% metal/aura)",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "support_email",
+      "label": "Official Support Email",
+      "default": "customer_service_center@spacevanta.com"
+    },
+    {
+      "type": "url",
+      "id": "support_whatsapp_url",
+      "label": "Official WhatsApp URL",
+      "default": "https://wa.me/8613377730863"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Space Vanta Global Cart Page",
+      "category": "Cart"
+    }
+  ]
+}
+{{/schema}}

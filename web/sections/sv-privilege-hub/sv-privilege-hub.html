@@ -1,0 +1,114 @@
+{{#var sv_prv_css = "sv-privilege-hub/sv-privilege-hub.css" | asset_url() /}}
+{{#stylesheet sv_prv_css unique_key=sv_prv_css preload=true rel="stylesheet" /}}
+{{#var sv_prv_js = "sv-privilege-hub/sv-privilege-hub.js" | asset_url() /}}
+{{#var support_email = section.settings.support_email | default("customer_service_center@spacevanta.com") /}}
+{{#var support_wa = section.settings.support_whatsapp_url | default("https://wa.me/8613377730863") /}}
+
+<section
+  id="sv-privilege-hub-{{ section.id }}"
+  class="sv-prv sv-shell"
+  data-sv-domain="business-standalone"
+  data-sv-blueprint="page-privilege"
+  data-sv-l5="L5@v02-wave1"
+  data-sv-season-allow="{{ section.settings.allow_season_override | default(true) }}"
+>
+  <header class="sv-prv-hero" data-sv-depth="L0">
+    <div class="sv-container sv-prv-hero__inner">
+      <nav class="sv-prv-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page"><span translate="no" class="notranslate">Privilege</span></span>
+      </nav>
+      <p class="sv-prv-eyebrow">ZERO SUBSCRIPTION &middot; QUIET MEMBERSHIP BY DEFAULT</p>
+      <h1 class="sv-prv-h1" data-sv-lcp="true"><span translate="no" class="notranslate">Privilege</span>. Try Something New in Every Box, On Us.</h1>
+      <p class="sv-prv-lead">
+        No monthly fees, no points tiers, and no forced recurring charges. Every consolidated <span translate="no" class="notranslate">Bundle</span> order unlocks a complimentary $0 seasonal tasting specimen tucked right inside your DDP parcel.
+      </p>
+      <p class="sv-prv-worker-status" data-sv-prv-worker-text>
+        Zero-subscription active: pick your complimentary tasting specimen below and carry it into your box.
+      </p>
+    </div>
+  </header>
+
+  <!-- Continuous Bright-Seam 3-Node Privilege Axis -->
+  <section class="sv-container sv-prv-axis" aria-labelledby="sv-prv-axis-heading">
+    <p class="sv-prv-eyebrow">HOW <span translate="no" class="notranslate">PRIVILEGE</span> WORKS</p>
+    <h2 id="sv-prv-axis-heading" class="sv-prv-h2" data-sv-fx="typo-curtain">Three Quiet Perks Built Into Every Parcel</h2>
+    <div class="sv-prv-seam-rail" aria-hidden="true"></div>
+
+    <div class="sv-prv-axis-grid">
+      <article class="sv-prv-axis-node" data-sv-depth="L2" data-sv-fx="typo-stagger" style="--sv-stagger-idx: 0">
+        <span class="sv-prv-axis-num">01</span>
+        <h3>$0 Bonus Tasting Slot</h3>
+        <p>Select one complimentary seasonal coffee, matcha, or clean-snack specimen to ride free inside any 3–6 piece box—zero extra freight.</p>
+      </article>
+
+      <article class="sv-prv-axis-node" data-sv-depth="L2" data-sv-fx="typo-stagger" style="--sv-stagger-idx: 1">
+        <span class="sv-prv-axis-num">02</span>
+        <h3>Micro-Lot First Access</h3>
+        <p>Early access to small-batch seasonal roasts and limited porcelain vessels before general catalog release.</p>
+      </article>
+
+      <article class="sv-prv-axis-node" data-sv-depth="L2" data-sv-fx="typo-stagger" style="--sv-stagger-idx: 2">
+        <span class="sv-prv-axis-num">03</span>
+        <h3>30-Second Pantry Restock</h3>
+        <p>Running low on everyday coffee, tea, or breakfast staples? Jump straight back into your saved routine box with active 5%–10% Routine Saving intact.</p>
+        <a class="sv-prv-inline-link" href="/pages/bundles?pool=pool_1&amp;restock=1"><span>Open 30-Second Pantry Restock &rarr;</span></a>
+      </article>
+    </div>
+  </section>
+
+  <!-- Live Seasonal $0 Tasting Wall (Fed by CatalogFeedAdapter · Zero Corner Certification Stickers) -->
+  <section class="sv-container sv-prv-wall" aria-labelledby="sv-prv-wall-heading">
+    <div class="sv-prv-wall__head">
+      <div>
+        <p class="sv-prv-eyebrow">SEASONAL SPECIMEN WALL &middot; COMPLIMENTARY IN YOUR BOX</p>
+        <h2 id="sv-prv-wall-heading" class="sv-prv-h2" data-sv-fx="typo-curtain">Pick Your $0 Bonus Tasting Specimen</h2>
+      </div>
+      <p class="sv-prv-selected-status" data-sv-prv-selected-status aria-live="polite">
+        Select a seasonal specimen below to attach to your next box.
+      </p>
+    </div>
+
+    <div class="sv-prv-grid" data-sv-prv-grid></div>
+
+    <!-- Bottom Dual Exits (Z1 Zero-Animation Zone) -->
+    <div class="sv-prv-bottom-cta" data-sv-depth="L0" data-sv-zone="Z1">
+      <div>
+        <h3>Ready to Seal Your Complimentary Specimen Inside Your Box?</h3>
+        <p>Carry your pre-selected $0 tasting specimen straight into a custom 3–6 piece box or ready-made countertop routine.</p>
+      </div>
+      <div class="sv-prv-bottom-cta__actions">
+        <a class="sv-prv-btn sv-prv-btn--primary sv-btn--solid" data-sv-btn="solid" href="/pages/bundles?from=privilege" data-sv-prv-bundle-cta><span>Build Your Box (<span translate="no" class="notranslate">Bundle</span>)</span></a>
+        <a class="sv-prv-btn sv-prv-btn--secondary sv-btn--outline" href="/pages/routines"><span>Shop by Routine (<span translate="no" class="notranslate">Scene</span>)</span></a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="sv-container sv-prv-foot">
+    <p>
+      Operated exclusively by <strong>Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd.</strong> (USCC: 91441900MAD1567G0A) &middot;
+      Questions on allergens or <span translate="no" class="notranslate">Privilege</span> tasting lots?
+      <a href="mailto:{{ support_email }}">{{ support_email }}</a> &middot;
+      <a href="{{ support_wa }}" target="_blank" rel="noopener noreferrer">WhatsApp +86 13377730863</a> (Mon–Sat, 12h reply).
+    </p>
+  </footer>
+</section>
+
+<script src="{{ sv_prv_js }}" defer></script>
+
+{{#schema}}
+{
+  "name": "Space Vanta Privilege Quiet-Luxury Hub (POOL-09 L5@v02)",
+  "tag": "div",
+  "class": "sv-privilege-hub-section",
+  "settings": [
+    { "type": "checkbox", "id": "allow_season_override", "label": "Allow Seasonal E2 Seam Accent", "default": true },
+    { "type": "text", "id": "support_email", "label": "Official Support Email", "default": "customer_service_center@spacevanta.com" },
+    { "type": "url", "id": "support_whatsapp_url", "label": "Official WhatsApp URL", "default": "https://wa.me/8613377730863" }
+  ],
+  "presets": [
+    { "name": "Space Vanta Privilege Hub (POOL-09)", "category": "Privilege" }
+  ]
+}
+{{/schema}}

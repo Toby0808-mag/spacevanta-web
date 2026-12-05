@@ -1,0 +1,336 @@
+{{#var sv_pol_css = "sv-policy-hub/sv-policy-hub.css" | asset_url() /}}
+{{#stylesheet sv_pol_css unique_key=sv_pol_css preload=true rel="stylesheet" /}}
+{{#var sv_pol_js = "sv-policy-hub/sv-policy-hub.js" | asset_url() /}}
+{{#var role = section.settings.page_role | default("trust_overview") /}}
+{{#var support_email = section.settings.support_email | default("customer_service_center@spacevanta.com") /}}
+{{#var support_wa = section.settings.support_whatsapp_url | default("https://wa.me/8613377730863") /}}
+
+<section
+  id="sv-policy-hub-{{ section.id }}"
+  class="sv-pol sv-shell"
+  data-sv-domain="policy-lite"
+  data-sv-blueprint="page-policy"
+  data-sv-l5="L5@v02-wave1"
+  data-sv-variant-policy="NO_VARIANT"
+  data-sv-policy-role="{{ role }}"
+  data-sv-season-allow="{{ section.settings.allow_season_override | default(true) }}"
+>
+  <header class="sv-pol-hero" data-sv-depth="L0">
+    <div class="sv-container sv-pol-hero__inner">
+      <nav class="sv-pol-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/pages/trust">Trust &amp; Policy Hub</a>
+        {{#if role != "trust_overview"}}
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-sv-pol-crumb-label>{{ page.title | default(section.settings.heading) | default("Policy Record") }}</span>
+        {{/if}}
+      </nav>
+
+      <div class="sv-pol-lock-bar" translate="no">
+        <span class="sv-pol-sage-badge">Official Manual-Translation Lock · NO_VARIANT</span>
+        <span>
+          Legal &amp; DDP policy clauses are maintained in verified English — automated machine translation disabled.
+        </span>
+      </div>
+
+      <h1 class="sv-pol-h1" data-sv-pol-h1>
+        {{#if role == "shipping_ddp"}}Shipping, Duties-Paid (<span translate="no" class="notranslate">DDP</span>) &amp; Dispatch Policy
+        {{#else if role == "returns_guarantee" /}}Hassle-Free Guarantee &amp; Refund-First Policy
+        {{#else if role == "legal_entity" /}}Corporate &amp; Legal Entity Disclosure
+        {{#else if role == "contact" /}}Contact Us · Direct Dongguan Human Desk
+        {{#else if role == "routines_statement" /}}How <span translate="no" class="notranslate">Space Vanta</span> Routines, <span translate="no" class="notranslate">Bundle</span> &amp; <span translate="no" class="notranslate">MTO</span> Work
+        {{#else /}}Trust, Compliance &amp; Buyer Policies
+        {{/if}}
+      </h1>
+    </div>
+  </header>
+
+  <div class="sv-container sv-pol-layout">
+    <!-- Sticky Left Policy Family Directory -->
+    <aside class="sv-pol-sidebar" aria-label="Policy Family Navigation">
+      <p class="sv-pol-sidebar__eyebrow">POLICY FAMILY DIRECTORY</p>
+      <ul class="sv-pol-dir">
+        <li><a class="sv-pol-dir__link" href="/pages/trust" data-sv-pol-nav="trust_overview">Trust &amp; Policy Overview</a></li>
+        <li><a class="sv-pol-dir__link" href="/pages/shipping-ddp-guarantee" data-sv-pol-nav="shipping_ddp">Shipping &amp; DDP Duties</a></li>
+        <li><a class="sv-pol-dir__link" href="/pages/returns-refunds" data-sv-pol-nav="returns_guarantee">Hassle-Free Guarantee &amp; Refunds</a></li>
+        <li><a class="sv-pol-dir__link" href="/pages/legal-entity-disclosure" data-sv-pol-nav="legal_entity">Legal Entity &amp; Stripe Disclosure</a></li>
+        <li><a class="sv-pol-dir__link" href="/pages/how-routines-work" data-sv-pol-nav="routines_statement">How Routines, Bundle &amp; MTO Work</a></li>
+        <li><a class="sv-pol-dir__link" href="/pages/contact" data-sv-pol-nav="contact">Contact Human Support</a></li>
+        <li><a class="sv-pol-dir__link sv-pol-dir__link--sage" href="/pages/quality-lab-reports">Lab Reports &amp; Quality Archive &rarr;</a></li>
+      </ul>
+    </aside>
+
+    <!-- Right Warm-Ivory Reading Panel (Interconnected Policy Architecture) -->
+    <div class="sv-pol-content" data-sv-depth="L2">
+      <!-- Panel A: Shipping & DDP Duties (Trilocale Matrix + L-POL-01 live badge) -->
+      <article
+        id="policy-shipping-ddp"
+        class="sv-pol-panel"
+        data-sv-pol-section="shipping_ddp"
+        data-sv-primary="{{#if role == "shipping_ddp"}}true{{#else /}}false{{/if}}"
+      >
+        <div class="sv-pol-panel__head">
+          <h2>Delivered Duty Paid (<span translate="no" class="notranslate">DDP</span>) Schedule by Market</h2>
+          <span class="sv-pol-live-badge" data-sv-pol-shipping-live hidden></span>
+        </div>
+        <p class="sv-pol-lead">
+          All storefront prices are billed in your local market currency (USD, GBP, or CAD) with duties and import taxes calculated and paid upfront — zero surprise courier fees at your door.
+        </p>
+
+        <div class="sv-pol-table-wrap">
+          <table class="sv-pol-table">
+            <thead>
+              <tr>
+                <th scope="col">Market &amp; Currency</th>
+                <th scope="col">Primary Rail &amp; Lead Time</th>
+                <th scope="col">Free Threshold &amp; Rules</th>
+                <th scope="col">Customs &amp; Labeling</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>United States (USD $)</strong></td>
+                <td>Sea <span translate="no" class="notranslate">DDP</span>: 16–20 days<br />Optional Air Co-Pay</td>
+                <td>Free Sea <span translate="no" class="notranslate">DDP</span> at <strong>$55+</strong> (pre-discount)<br />Air Co-Pay automatically waived at <strong>$130+</strong></td>
+                <td>Duties included · US FDA 21 CFR 101 English over-labeled at Dongguan hub</td>
+              </tr>
+              <tr>
+                <td><strong>United Kingdom (GBP £)</strong></td>
+                <td>Direct Air <span translate="no" class="notranslate">DDP</span>: 6–10 days</td>
+                <td>Free Air <span translate="no" class="notranslate">DDP</span> at <strong>£45+</strong> (pre-discount)</td>
+                <td>VAT &amp; duties included · Orders &le; <strong>£135</strong> ship duty-free</td>
+              </tr>
+              <tr>
+                <td><strong>Canada (CAD C$)</strong></td>
+                <td>Hardware &amp; Studio Rail</td>
+                <td>Month-1 open exclusively for Bar &amp; Tabletop Tools and Custom Gifts (7-Day)</td>
+                <td>All duties &amp; GST included · Pantry unlocks post CFIA SFC completion</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="sv-pol-note">
+          <strong>Mixed Cart &amp; Express Custom Rules:</strong> Standard orders consolidate into one tracked <span translate="no" class="notranslate">DDP</span> parcel. 7-day express custom gifts complete in ~48h–7d at our Dongguan studio; keep <em>Ship Together</em> checked to save split customs handling, or opt to split-ship in-stock items earlier in Cart.
+        </p>
+      </article>
+
+      <!-- Panel B: Hassle-Free Guarantee & Returns -->
+      <article
+        id="policy-returns-guarantee"
+        class="sv-pol-panel"
+        data-sv-pol-section="returns_guarantee"
+        data-sv-primary="{{#if role == "returns_guarantee"}}true{{#else /}}false{{/if}}"
+      >
+        <h2>Hassle-Free Guarantee &amp; Refund-First Resolution</h2>
+        <div class="sv-pol-cards-2">
+          <div class="sv-pol-mini-card">
+            <h3>14-Day Photo-Verified Direct Refund</h3>
+            <p>
+              If any item arrives damaged, heat-compromised, inaccurate, or below verified quality standards, email or WhatsApp a photo within <strong>14 days of delivery</strong>. We issue a 100% refund or free replacement immediately — <strong>no cross-border return shipping required</strong>.
+            </p>
+          </div>
+          <div class="sv-pol-mini-card">
+            <h3><span translate="no" class="notranslate">MTO</span> Zero Upfront Payment Protection</h3>
+            <p>
+              Express Custom Gifts ship within 7 days after Dongguan engraving. For Bespoke Space architectural <span translate="no" class="notranslate">MTO</span> furniture requests, evaluation and 3D blueprint quoting require <strong>zero upfront fee</strong> until you explicitly approve the final quote.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Panel C: Mandatory Verbatim Legal Entity Disclosure (D-01 Veto Gate) -->
+      <article
+        id="policy-legal-entity"
+        class="sv-pol-panel"
+        data-sv-pol-section="legal_entity"
+        data-sv-primary="{{#if role == "legal_entity"}}true{{#else /}}false{{/if}}"
+      >
+        <h2>Corporate &amp; Legal Entity Disclosure</h2>
+        <div class="sv-pol-verbatim-box" translate="no">
+          <p data-sv-pol-legal-verbatim>Space Vanta is operated exclusively by Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (Dongguan, China · USCC: 91441900MAD1567G0A). Payment collection is facilitated via CHINA SHIPPING GROUPS LIMITED (Hong Kong) solely for Stripe payment processing.</p>
+        </div>
+
+        <dl class="sv-pol-dl">
+          <div class="sv-pol-dl__row">
+            <dt>Sole Operating &amp; Fulfillment Entity</dt>
+            <dd>
+              <strong>Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd.</strong> (广东空间跨境电商物流有限公司) ·
+              USCC: <code data-sv-pol-uscc>91441900MAD1567G0A</code>
+              <button type="button" class="sv-pol-copy-btn" data-sv-copy-uscc>Copy USCC</button>
+              <span class="sv-pol-copy-status" data-sv-copy-status role="status" aria-live="polite" hidden>Copied</span>
+            </dd>
+          </div>
+          <div class="sv-pol-dl__row">
+            <dt>Dongguan Inspection &amp; Dispatch Facility</dt>
+            <dd>Room 5318, No. 38 Daxin Road, Hadi, Nancheng Subdistrict, Dongguan, Guangdong, China</dd>
+          </div>
+          <div class="sv-pol-dl__row">
+            <dt>Stripe Card Processing Entity (Settlement Only)</dt>
+            <dd>CHINA SHIPPING GROUPS LIMITED (Hong Kong SAR · BRN: <code>71506605</code>) facilitates Stripe card collection only and does not operate inventory, curation, or customer service.</dd>
+          </div>
+        </dl>
+
+        {{#if section.settings.license_doc_url}}
+          <p class="sv-pol-note">
+            <a href="{{ section.settings.license_doc_url }}" target="_blank" rel="noopener noreferrer">Download Corporate Registration Record (PDF)</a>
+          </p>
+        {{/if}}
+      </article>
+
+      <!-- Panel D: How Routines, Bundle & MTO Work (Consolidated Legacy Statement) -->
+      <article
+        id="policy-routines-statement"
+        class="sv-pol-panel"
+        data-sv-pol-section="routines_statement"
+        data-sv-primary="{{#if role == "routines_statement"}}true{{#else /}}false{{/if}}"
+      >
+        <h2>How Routines (<span translate="no" class="notranslate">Scene</span>), <span translate="no" class="notranslate">Bundle</span> Boxes &amp; <span translate="no" class="notranslate">MTO</span> Work</h2>
+        <div class="sv-pol-cards-2">
+          <div class="sv-pol-mini-card">
+            <h3>3-to-6 Bay <span translate="no" class="notranslate">Bundle</span> Routine Saving</h3>
+            <p>
+              Select 3 items (5% off), 4–5 items (8% off), or 6 items (10% off) inside our interactive workbench. Free-shipping thresholds evaluate pre-discount value transparently.
+            </p>
+            <a href="/pages/bundles">Open <span translate="no" class="notranslate">Bundle</span> Workbench &rarr;</a>
+          </div>
+          <div class="sv-pol-mini-card">
+            <h3><span translate="no" class="notranslate">Scene</span> Sets &amp; <span translate="no" class="notranslate">MTO</span> Tracking</h3>
+            <p>
+              Take a pre-tested countertop <span translate="no" class="notranslate">Scene</span> set in one click, commission 7-day engraved gifts, or track bespoke architectural quotes live.
+            </p>
+            <a href="/pages/mto-status">Check <span translate="no" class="notranslate">MTO</span> Status &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Panel E: Direct Human Support Desk -->
+      <article
+        id="policy-contact"
+        class="sv-pol-panel"
+        data-sv-pol-section="contact"
+        data-sv-primary="{{#if role == "contact"}}true{{#else /}}false{{/if}}"
+      >
+        <h2>Human Support, Direct from Our Dongguan Team</h2>
+        <p class="sv-pol-lead">
+          No bots or outsourced ticket loops. Every question about allergens, batch certificates, custom engraving, or <span translate="no" class="notranslate">DDP</span> delivery reaches the team packing your box (Mon–Sat, replies within 12 hours).
+        </p>
+        <div class="sv-pol-contact-grid">
+          <div class="sv-pol-mini-card">
+            <h3>Official Support Email</h3>
+            <p><a href="mailto:{{ support_email }}">{{ support_email }}</a></p>
+            <p>For lab PDF requests, allergen verification, and Refund-First photo claims.</p>
+          </div>
+          <div class="sv-pol-mini-card">
+            <h3>Direct WhatsApp</h3>
+            <p><a href="{{ support_wa }}" target="_blank" rel="noopener noreferrer">+86 13377730863</a></p>
+            <p>Mon–Sat direct warehouse &amp; <span translate="no" class="notranslate">MTO</span> engraving confirmation line.</p>
+          </div>
+        </div>
+      </article>
+
+      {{#if section.settings.manual_policy_clauses}}
+        <article class="sv-pol-panel sv-pol-manual">
+          <h2>Additional Manual Policy Clauses</h2>
+          <div class="sv-pol-manual__body" translate="no">{{{ section.settings.manual_policy_clauses }}}</div>
+        </article>
+      {{/if}}
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://spacevanta.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Trust & Policy Hub", "item": "https://spacevanta.com/pages/trust" },
+    { "@type": "ListItem", "position": 3, "name": "{{ page.title | default(section.settings.heading) | default("Policy Record") }}" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "{{ page.title | default(section.settings.heading) | default("Space Vanta Trust & Policy Hub") }}",
+  "isPartOf": {
+    "@type": "WebPage",
+    "name": "Space Vanta Trust & Policy Hub",
+    "url": "https://spacevanta.com/pages/trust"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd.",
+    "taxID": "91441900MAD1567G0A"
+  }
+}
+</script>
+
+<script src="{{ sv_pol_js }}" defer></script>
+
+{{#schema}}
+{
+  "name": "Space Vanta Policy Hub (POOL-11 L5@v01 · NO_VARIANT)",
+  "tag": "div",
+  "class": "sv-policy-hub-section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "page_role",
+      "label": "Active Policy Page Role",
+      "default": "trust_overview",
+      "options": [
+        { "value": "trust_overview", "label": "Trust & Compliance Hub" },
+        { "value": "shipping_ddp", "label": "Shipping & DDP Duties" },
+        { "value": "returns_guarantee", "label": "Hassle-Free Guarantee & Refunds" },
+        { "value": "legal_entity", "label": "Legal Entity & Stripe Disclosure" },
+        { "value": "routines_statement", "label": "How Routines, Bundle & MTO Work" },
+        { "value": "contact", "label": "Contact Human Support" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Optional Override Heading",
+      "default": "Trust, Compliance & Buyer Policies"
+    },
+    {
+      "type": "checkbox",
+      "id": "allow_season_override",
+      "label": "Allow Seasonal E2 Seam Accent",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "support_email",
+      "label": "Official Support Email",
+      "default": "customer_service_center@spacevanta.com"
+    },
+    {
+      "type": "url",
+      "id": "support_whatsapp_url",
+      "label": "Official WhatsApp URL",
+      "default": "https://wa.me/8613377730863"
+    },
+    {
+      "type": "url",
+      "id": "license_doc_url",
+      "label": "Business Registration PDF URL"
+    },
+    {
+      "type": "richtext",
+      "id": "manual_policy_clauses",
+      "label": "Additional Manual Clauses (Protected From Machine Translation)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Space Vanta Policy Hub (NO_VARIANT)",
+      "category": "Trust & Compliance"
+    }
+  ]
+}
+{{/schema}}

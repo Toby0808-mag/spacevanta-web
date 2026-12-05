@@ -1,0 +1,182 @@
+/* Space Vanta — POOL-13 Account Hub Stylesheet (L5@v01 · NO_VARIANT · 0% Metal · 0% Aura) */
+.sv-sys-acc {
+  background-color: var(--svd-paper, var(--sv-paper));
+  color: var(--svd-ink, var(--sv-ink));
+  padding-block: 28px 56px;
+}
+
+.sv-sys-acc__inner {
+  display: grid;
+  gap: 20px;
+}
+
+.sv-sys-acc-crumb {
+  display: flex;
+  gap: 8px;
+  font-size: 13px;
+  margin-bottom: 10px;
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+}
+
+.sv-sys-acc-head__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 20px;
+}
+
+.sv-sys-acc-h1 {
+  margin: 0 0 6px;
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-weight: 600;
+}
+
+.sv-sys-acc-h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.sv-sys-acc-sub {
+  margin: 0;
+  max-width: 64ch;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+}
+
+.sv-sys-acc-eyebrow {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+}
+
+.sv-sys-priv-banner {
+  padding: 18px 20px;
+  border-radius: var(--sv-radius-card, 12px);
+  border: 1px dashed var(--svd-verified-sage, var(--sv-verified-sage));
+  background-color: var(--svd-verified-sage-bg, var(--sv-verified-sage-bg));
+  color: var(--svd-verified-sage, var(--sv-verified-sage));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+}
+
+.sv-sys-sage-chip {
+  display: inline-block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sv-sys-priv-banner__text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.sv-sys-acc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.sv-sys-acc-card,
+.sv-sys-acc-support {
+  padding: 20px;
+  border-radius: var(--sv-radius-card, 12px);
+  border: 1px solid var(--svd-border-warm, var(--sv-border-warm));
+  background-color: var(--svd-surface-warm, var(--sv-surface-warm));
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.sv-sys-acc-card h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.sv-sys-acc-card p,
+.sv-sys-acc-support__text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+}
+
+.sv-sys-acc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sv-sys-acc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: var(--sv-radius-btn, 6px);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sv-sys-acc-btn--primary {
+  background-color: var(--svd-ink, var(--sv-ink));
+  color: var(--svd-paper, var(--sv-paper));
+  border: 1px solid var(--svd-ink, var(--sv-ink));
+}
+
+.sv-sys-acc-btn--secondary {
+  background-color: var(--svd-paper, var(--sv-paper));
+  color: var(--svd-ink, var(--sv-ink));
+  border: 1px solid var(--svd-border-warm, var(--sv-border-warm));
+}
+
+.sv-sys-table-wrap {
+  overflow-x: auto;
+  border-radius: var(--sv-radius-card, 12px);
+  border: 1px solid var(--svd-border-warm, var(--sv-border-warm));
+  background-color: var(--svd-surface-warm, var(--sv-surface-warm));
+}
+
+.sv-sys-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.sv-sys-table th,
+.sv-sys-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--svd-border-warm, var(--sv-border-warm));
+}
+
+.sv-sys-table th {
+  background-color: var(--svd-paper-subtle, var(--sv-paper-subtle));
+  font-weight: 700;
+}
+
+.sv-sys-acc-support {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+}
+
+@media (max-width: 820px) {
+  .sv-sys-acc-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,439 @@
+{{#var sv_mto_studio_css = "sv-mto-studio/sv-mto-studio.css" | asset_url() /}}
+{{#stylesheet sv_mto_studio_css unique_key=sv_mto_studio_css preload=true rel="stylesheet" /}}
+{{#var sv_mto_spine_css = "sv-model/mto/sv-mto-spine-studio.css" | asset_url() /}}
+{{#stylesheet sv_mto_spine_css unique_key=sv_mto_spine_css preload=true rel="stylesheet" /}}
+
+<section
+  id="sv-mto-spine-studio-{{ section.id }}"
+  class="sv-ms sv-mto-spine" data-sv-domain="business-standalone" data-sv-blueprint="page-mto"
+  data-sv-module="sv_mto_spine_studio_v01"
+  data-sv-l5="L5@v01"
+  data-sv-variant-policy="NO_VARIANT"
+  data-sv-slot-1="{{ section.settings.mto_slot_1_sku | default("") }}"
+  data-sv-slot-2="{{ section.settings.mto_slot_2_sku | default("") }}"
+  data-sv-slot-3="{{ section.settings.mto_slot_3_sku | default("") }}"
+  data-sv-slot-4="{{ section.settings.mto_slot_4_sku | default("") }}"
+  data-sv-bundles-route="{{ section.settings.bundles_route | default("/pages/bundles") }}"
+  data-sv-lab-route="{{ section.settings.lab_route | default("/pages/quality-lab-reports") }}"
+>
+  <div class="sv-mto-spine__mobile-bar" data-sv-mto-mobile-bar role="status" aria-live="polite">
+    <span class="sv-mto-spine__mobile-kicker">Active Specimen:</span>
+    <strong class="sv-mto-spine__mobile-name" data-sv-mto-mobile-name>Yongkang Lead-Free Ceramic-Lined Tumbler</strong>
+  </div>
+
+  <div class="sv-ms__inner">
+    <header class="sv-ms__trust-bar" aria-label="Customization Governance and Non-Commitment Guarantees">
+      <div class="sv-ms__trust-top">
+        <span class="sv-ms__eyebrow">
+          <span translate="no" class="notranslate">SpaceVanta</span> · <span translate="no" class="notranslate">MTO</span> Engineering Studio
+        </span>
+        <h1 class="sv-ms__title">
+          {{ section.settings.heading | default("Custom Studio. Feasibility-Reviewed Within Verified Tolerances.") }}
+        </h1>
+        <p class="sv-ms__sub">
+          {{ section.settings.subtitle | default("Submit a technical & customs feasibility inquiry at $0 charged today. Our Dongguan engineering team reviews every dimension and engraving spec within 72 hours.") }}
+        </p>
+      </div>
+      <ul class="sv-ms__trust-pills" role="list">
+        <li class="sv-ms__trust-pill sv-ms__trust-pill--sage">$0 Charged on Submission</li>
+        <li class="sv-ms__trust-pill">Subject to 72h Engineering &amp; Tariff Feasibility Approval</li>
+        <li class="sv-ms__trust-pill">DDP Duties &amp; Taxes Included</li>
+        <li class="sv-ms__trust-pill" data-sv-ms-market-pill>Local Market Currency · Real Human Support</li>
+      </ul>
+      <p class="sv-mto-spine__operator-note">
+        Operated directly by Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (Dongguan, China). Hong Kong entity acts solely for Stripe payment processing.
+        <a class="sv-mto-spine__link" data-sv-mto-lab-link href="{{ section.settings.lab_route | default("/pages/quality-lab-reports") }}">View CNAS / ISO 17025 Lab Summary</a>
+      </p>
+    </header>
+
+    <div class="sv-ms__band sv-ms__band--stage" data-sv-ms-section="1" data-sv-seam="primary">
+      <div class="sv-ms__stage-head">
+        <div class="sv-ms__track-tag">Express Studio · 48h–7 Day Craft (Ships in <span translate="no" class="notranslate">Bundle</span>)</div>
+        <div class="sv-ms__track-tag sv-ms__track-tag--center">Section 01 · 1+4 Calibration Stage</div>
+        <div class="sv-ms__track-tag sv-ms__track-tag--right">Bespoke Space Studio · 30–45d Sea DDP</div>
+      </div>
+
+      <div class="sv-ms__stage-grid sv-mto-spine__stage-grid">
+        <div class="sv-ms__sat-col sv-mto-spine__sat-left" data-sv-ms-sat-left role="tablist" aria-label="Express Studio Light Customization Specimens">
+          <button type="button" class="sv-ms__sat-block" role="tab" aria-selected="true" data-sv-ms-slot="0"></button>
+          <button type="button" class="sv-ms__sat-block" role="tab" aria-selected="false" data-sv-ms-slot="1"></button>
+        </div>
+
+        <div class="sv-ms__center-col sv-mto-spine__center-col">
+          <div class="sv-ms__center-block" data-sv-ms-center-block>
+            <div class="sv-ms__stage-viewport" data-sv-ms-viewport data-sv-model-state="cold" data-sv-webgl="0">
+              <img
+                class="sv-ms__cold-poster"
+                data-sv-ms-cold-img
+                src="{{ "sv-model/mto/cold/SV_MTO_COLD_P505_v02.webp" | asset_url() }}"
+                alt="SpaceVanta Made to Order 4000K studio calibration specimen"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </div>
+
+            <div class="sv-ms__stage-bar">
+              <div class="sv-ms__stage-meta">
+                <span class="sv-ms__stage-sku" data-sv-ms-active-sku>Custom Piece</span>
+                <strong class="sv-ms__stage-name" data-sv-ms-active-title>Yongkang Lead-Free Ceramic-Lined Tumbler</strong>
+              </div>
+              <div class="sv-ms__stage-actions">
+                <button type="button" class="sv-ms__btn-ghost" data-sv-ms-toggle-spec aria-expanded="false">Spec Card</button>
+                <button type="button" class="sv-ms__btn-primary" data-sv-ms-promote-3d>Inspect 3D</button>
+              </div>
+            </div>
+
+            <div class="sv-ms__short-spec" data-sv-ms-short-spec hidden>
+              <p class="sv-ms__short-spec-line" data-sv-ms-short-origin></p>
+              <p class="sv-ms__short-spec-line" data-sv-ms-short-lead></p>
+              <p class="sv-ms__short-spec-line sv-ms__short-spec-line--note" data-sv-ms-short-source></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sv-ms__sat-col sv-mto-spine__sat-right" data-sv-ms-sat-right role="tablist" aria-label="Bespoke Space Architectural Specimens">
+          <button type="button" class="sv-ms__sat-block" role="tab" aria-selected="false" data-sv-ms-slot="2"></button>
+          <button type="button" class="sv-ms__sat-block" role="tab" aria-selected="false" data-sv-ms-slot="3"></button>
+        </div>
+      </div>
+
+      <p class="sv-ms__stage-note" data-sv-ms-stage-status aria-live="polite">
+        Cold 2D studio preview active (0 WebGL). Select any satellite block to synchronize Sections 01–03 within 120ms, or click Inspect 3D.
+      </p>
+    </div>
+
+    <div class="sv-ms__spine-bridge" data-sv-ms-spine aria-hidden="true">
+      <span class="sv-ms__spine-line"></span>
+      <span class="sv-ms__spine-node" data-sv-ms-spine-label>Seam Spine · Synced Specimen Bus ≤120ms</span>
+      <span class="sv-ms__spine-line"></span>
+    </div>
+
+    <div class="sv-ms__band sv-ms__band--blueprint" data-sv-ms-section="2" data-sv-seam="secondary">
+      <header class="sv-ms__band-head">
+        <div>
+          <span class="sv-ms__eyebrow">Section 02 · Same-Origin Engineering Verification Deck</span>
+          <h2 class="sv-ms__h2">Calibrated Engineering Anchors · <span data-sv-ms-s2-title>Yongkang Lead-Free Ceramic-Lined Tumbler</span></h2>
+        </div>
+        <div class="sv-ms__unit-switch" role="group" aria-label="Measurement Unit Toggle">
+          <button type="button" class="sv-ms__unit-btn" data-sv-ms-unit="cm" aria-pressed="true">cm</button>
+          <button type="button" class="sv-ms__unit-btn" data-sv-ms-unit="in" aria-pressed="false">inch</button>
+        </div>
+      </header>
+
+      <div class="sv-ms__deck-grid">
+        <article class="sv-ms__anchor-card" data-sv-ms-anchor-card="HS_ENGRAVE_ZONE" tabindex="0">
+          <div class="sv-ms__anchor-head">
+            <span class="sv-ms__anchor-code">01 · HS_ENGRAVE_ZONE</span>
+            <span class="sv-ms__seal">Verified Safe Zone</span>
+          </div>
+          <h3 class="sv-ms__h3">Engraving Zone &amp; Character Limit</h3>
+          <p class="sv-ms__anchor-desc" data-sv-ms-engrave-zone></p>
+          <p class="sv-ms__anchor-sub" data-sv-ms-engrave-method></p>
+          <label class="sv-ms__field">
+            <span class="sv-ms__field-label">Optional Engraving Draft (<span data-sv-ms-engrave-count>0 / 18</span>)</span>
+            <input type="text" class="sv-ms__input" data-sv-ms-engrave-input autocomplete="off" />
+          </label>
+          <p class="sv-ms__field-hint" data-sv-ms-engrave-error hidden role="alert"></p>
+        </article>
+
+        <article class="sv-ms__anchor-card" data-sv-ms-anchor-card="HS_FOOTPRINT_DIM" tabindex="0">
+          <div class="sv-ms__anchor-head">
+            <span class="sv-ms__anchor-code">02 · HS_FOOTPRINT_DIM</span>
+            <span class="sv-ms__seal" data-sv-ms-dim-range-badge>Approved Tolerance</span>
+          </div>
+          <h3 class="sv-ms__h3">Approved Dimensions (W × D × H)</h3>
+          <div class="sv-ms__presets" data-sv-ms-dim-presets></div>
+          <div class="sv-ms__dim-inputs">
+            <label class="sv-ms__field">
+              <span class="sv-ms__field-label">Width (<span data-sv-ms-unit-lbl>cm</span>)</span>
+              <input type="number" step="0.5" class="sv-ms__input" data-sv-ms-dim-w />
+            </label>
+            <label class="sv-ms__field">
+              <span class="sv-ms__field-label">Depth (<span data-sv-ms-unit-lbl>cm</span>)</span>
+              <input type="number" step="0.5" class="sv-ms__input" data-sv-ms-dim-d />
+            </label>
+            <label class="sv-ms__field">
+              <span class="sv-ms__field-label">Height (<span data-sv-ms-unit-lbl>cm</span>)</span>
+              <input type="number" step="0.5" class="sv-ms__input" data-sv-ms-dim-h />
+            </label>
+          </div>
+          <p class="sv-ms__anchor-sub" data-sv-ms-dim-bounds></p>
+        </article>
+
+        <article class="sv-ms__anchor-card" data-sv-ms-anchor-card="HS_MATERIAL_PROOF" tabindex="0">
+          <div class="sv-ms__anchor-head">
+            <span class="sv-ms__anchor-code">03 · HS_MATERIAL_PROOF</span>
+            <span class="sv-ms__seal" data-sv-ms-lab-id>CNAS-2026-MTO-P505</span>
+          </div>
+          <h3 class="sv-ms__h3">Material &amp; Lab Certification</h3>
+          <p class="sv-ms__anchor-desc" data-sv-ms-mat-summary></p>
+          <ul class="sv-ms__proof-list" data-sv-ms-mat-standards></ul>
+          <a class="sv-mto-spine__link" data-sv-mto-proof-link href="{{ section.settings.lab_route | default("/pages/quality-lab-reports") }}">Read Lab Certification PDF Summary</a>
+        </article>
+      </div>
+
+      <div class="sv-ms__boundaries" aria-label="Approved Feasibility Scope versus Declined Boundaries">
+        <div class="sv-ms__boundary-col sv-ms__boundary-col--approved">
+          <h3 class="sv-ms__boundary-title">Approved Feasibility Scope (Eligible for Review)</h3>
+          <ul class="sv-ms__boundary-list" data-sv-ms-approved-list></ul>
+        </div>
+        <div class="sv-ms__boundary-col sv-ms__boundary-col--declined">
+          <h3 class="sv-ms__boundary-title">Declined Boundaries (Cannot Be Produced)</h3>
+          <ul class="sv-ms__boundary-list" data-sv-ms-declined-list></ul>
+          <p class="sv-mto-spine__redline-note">
+            Standing redlines: third-party trademark / prohibited engravings, electrical / lithium-battery appliances (dishwashers, ice makers, mini washers), US bedroom wooden furniture &amp; mattresses, and CA upholstered seating are declined at $0.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sv-ms__spine-bridge sv-ms__spine-bridge--compact" data-sv-ms-spine-lower aria-hidden="true">
+      <span class="sv-ms__spine-line"></span>
+      <span class="sv-ms__spine-node">Draft Context Locked to Request &amp; Ruling Capsule</span>
+      <span class="sv-ms__spine-line"></span>
+    </div>
+
+    <div class="sv-ms__band sv-ms__band--capsule" data-sv-ms-section="3" data-sv-seam="edge">
+      <header class="sv-ms__band-head">
+        <div>
+          <span class="sv-ms__eyebrow">Section 03 · Bound Feasibility Request &amp; 3-Way Review Tracker</span>
+          <h2 class="sv-ms__h2">Request Feasibility Review ($0 Charged Today) or Check Ruling</h2>
+        </div>
+      </header>
+
+      <div class="sv-ms__capsule-grid">
+        <aside class="sv-ms__summary-card" aria-label="Bound Active Specimen Summary">
+          <div class="sv-ms__summary-media">
+            <img
+              class="sv-ms__summary-thumb"
+              data-sv-ms-s3-thumb
+              src="{{ "sv-model/mto/cold/SV_MTO_COLD_P505_v02.webp" | asset_url() }}"
+              alt="Selected custom specimen 3/4 preview"
+              decoding="async"
+            />
+          </div>
+          <div class="sv-ms__summary-body">
+            <span class="sv-ms__seal" data-sv-ms-s3-track>Express Studio · 48h–7 Day Craft</span>
+            <h3 class="sv-ms__h3" data-sv-ms-s3-title>Yongkang Lead-Free Ceramic-Lined Tumbler</h3>
+            <dl class="sv-ms__summary-dl">
+              <div>
+                <dt>Selected Piece</dt>
+                <dd data-sv-ms-s3-sku>Ceramic Tumbler</dd>
+              </div>
+              <div>
+                <dt>Calibrated Size</dt>
+                <dd data-sv-ms-s3-dims>8.2 × 8.2 × 15.6 cm</dd>
+              </div>
+              <div>
+                <dt>Engraving Draft</dt>
+                <dd data-sv-ms-s3-engrave>None (Standard Blank)</dd>
+              </div>
+              <div>
+                <dt>Lab Reference</dt>
+                <dd data-sv-ms-s3-lab>CNAS-2026-MTO-P505</dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+
+        <div class="sv-ms__action-panel">
+          <div class="sv-ms__track-a-box" data-sv-ms-track-a-box>
+            <div class="sv-ms__track-a-head">
+              <span class="sv-ms__seal">Express Studio Option · Safe-Zone Pre-Check Required</span>
+              <p class="sv-ms__track-a-copy">
+                Eligible for 48h–7d Dongguan hub laser engraving inside verified safe-zone limits and single-parcel DDP consolidation in your 6-bay <span translate="no" class="notranslate">Bundle</span> Routine Box. Out-of-template specs must use the Feasibility Review form below.
+              </p>
+            </div>
+            <div class="sv-ms__track-a-actions">
+              <button type="button" class="sv-ms__btn-primary" data-sv-ms-add-routine>Add to Routine Box (Ships Together in 1 DDP Parcel)</button>
+              <a class="sv-mto-spine__link" href="{{ section.settings.bundles_route | default("/pages/bundles") }}" data-sv-ms-open-bundles>Open <span translate="no" class="notranslate">Bundle</span> Studio →</a>
+            </div>
+            <p class="sv-ms__feedback" data-sv-ms-routine-feedback hidden aria-live="polite"></p>
+          </div>
+
+          <form class="sv-ms__form" data-sv-ms-form novalidate>
+            <h3 class="sv-ms__h3">72h Engineering &amp; Tariff Feasibility Inquiry ($0 Charged Today)</h3>
+
+            <div class="sv-ms__form-row">
+              <label class="sv-ms__field">
+                <span class="sv-ms__field-label">Your Email (for Engineering Ruling &amp; DDP Quote)</span>
+                <input type="email" required class="sv-ms__input" data-sv-ms-email placeholder="name@example.com" />
+              </label>
+              <label class="sv-ms__field sv-ms__field--qty">
+                <span class="sv-ms__field-label">Quantity</span>
+                <input type="number" min="1" max="50" value="1" class="sv-ms__input" data-sv-ms-qty />
+              </label>
+            </div>
+
+            <label class="sv-ms__field">
+              <span class="sv-ms__field-label">Engineering &amp; Placement Notes (Optional)</span>
+              <textarea rows="3" class="sv-ms__textarea" data-sv-ms-notes placeholder="Specify alcove clearance, wall-stud preference, or finish detail..."></textarea>
+            </label>
+
+            <input type="text" name="hp" tabindex="-1" autocomplete="off" class="sv-ms__hp" data-sv-ms-hp aria-hidden="true" />
+
+            <p class="sv-mto-spine__non-commit" data-sv-mto-non-commit>
+              Important: Submitting a customization request is a technical &amp; customs feasibility inquiry—not an order acceptance or production guarantee. Requests exceeding structural tolerances, craft limits, IP rules, or destination tariff laws will require adjustment or be declined at $0 cost.
+            </p>
+
+            <div class="sv-ms__z1-zone" data-sv-zone="Z1" data-sv-intensity="I0">
+              <button type="submit" class="sv-ms__z1-submit" data-sv-ms-submit>
+                Request Feasibility Review ($0 Charged Today)
+              </button>
+            </div>
+
+            <div class="sv-ms__receipt" data-sv-ms-receipt hidden role="status" aria-live="polite">
+              <div class="sv-ms__receipt-head">
+                <span class="sv-ms__seal" data-sv-mto-receipt-title>Feasibility Request Received — Pending Engineer Review ($0 Charged)</span>
+                <strong class="sv-ms__receipt-code" data-sv-ms-receipt-code></strong>
+              </div>
+              <p class="sv-ms__receipt-text" data-sv-ms-receipt-msg></p>
+            </div>
+
+            <p class="sv-ms__field-hint" data-sv-ms-form-error hidden role="alert"></p>
+          </form>
+
+          <div class="sv-ms__tracker" data-sv-ms-tracker>
+            <h3 class="sv-ms__h3">Check Request Status (Three-Way Transparent Ruling)</h3>
+            <div class="sv-ms__tracker-row">
+              <label class="sv-ms__sr-only" for="sv-ms-code-input-{{ section.id }}">Request Code SV-XXXX-XXXX</label>
+              <input
+                id="sv-ms-code-input-{{ section.id }}"
+                type="text"
+                class="sv-ms__input"
+                data-sv-ms-track-input
+                placeholder="Enter code (e.g. SV-XXXX-XXXX)"
+                autocomplete="off"
+              />
+              <button type="button" class="sv-ms__btn-ghost" data-sv-ms-track-btn>Check Request Status</button>
+            </div>
+
+            <div class="sv-ms__status-card" data-sv-ms-status-card hidden aria-live="polite">
+              <div class="sv-ms__status-head">
+                <strong data-sv-ms-status-code></strong>
+                <span class="sv-ms__seal" data-sv-ms-status-badge></span>
+              </div>
+              <ol class="sv-ms__rail" data-sv-ms-status-rail>
+                <li data-step="pending">Pending Feasibility Review ($0)</li>
+                <li data-step="ruling">Engineering Ruling: Feasible &amp; Quoted · Adjustment Needed · Declined — Cannot Produce</li>
+                <li data-step="approved">Client Confirmation &amp; Production (only after quote acceptance)</li>
+              </ol>
+              <p class="sv-ms__status-line" data-sv-ms-status-summary></p>
+              <p class="sv-ms__status-line" data-sv-ms-status-hold hidden></p>
+              <p class="sv-ms__status-line" data-sv-ms-status-reason hidden></p>
+              <div class="sv-ms__status-actions" data-sv-ms-status-actions hidden></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Custom Studio. Feasibility-Reviewed Within Verified Tolerances.",
+    "description": "Submit a $0 customization feasibility request reviewed by Dongguan engineers within 72 hours.",
+    "url": "https://spacevanta.com/pages/mto",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://spacevanta.com/" },
+        { "@type": "ListItem", "position": 2, "name": "MTO Studio", "item": "https://spacevanta.com/pages/mto" }
+      ]
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why might a customization request be declined?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Requests that exceed verified structural load tolerances, safe engraving zones, IP/trademark rules, or destination customs and anti-dumping regulations (such as electrical appliances, US bedroom wooden furniture, or CA upholstered seating) are declined honestly at $0 cost."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Am I charged when submitting a feasibility review request?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Submission is $0. Production only begins if engineers approve feasibility, issue a DDP quote, and you explicitly confirm payment within the dynamic quote hold window."
+        }
+      }
+    ]
+  }
+  </script>
+</section>
+
+{{#var sv_studio_js = "sv-mto-studio/sv-mto-studio.js" | asset_url() /}}
+{{#var sv_spine_js = "sv-model/mto/sv-mto-spine-studio.js" | asset_url() /}}
+<script src="{{ sv_studio_js }}" defer></script>
+<script src="{{ sv_spine_js }}" defer></script>
+
+{{#schema}}
+{
+  "name": "t:sections.sv_mto_spine.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.sv_mto_spine.heading_label",
+      "default": "Custom Studio. Feasibility-Reviewed Within Verified Tolerances."
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "t:sections.sv_mto_spine.subtitle_label",
+      "default": "Submit a technical & customs feasibility inquiry at $0 charged today. Our Dongguan engineering team reviews every dimension and engraving spec within 72 hours."
+    },
+    {
+      "type": "text",
+      "id": "mto_slot_1_sku",
+      "label": "t:sections.sv_mto_spine.slot_1_label",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "mto_slot_2_sku",
+      "label": "t:sections.sv_mto_spine.slot_2_label",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "mto_slot_3_sku",
+      "label": "t:sections.sv_mto_spine.slot_3_label",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "mto_slot_4_sku",
+      "label": "t:sections.sv_mto_spine.slot_4_label",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "bundles_route",
+      "label": "t:sections.sv_mto_spine.bundles_route_label",
+      "default": "/pages/bundles"
+    },
+    {
+      "type": "text",
+      "id": "lab_route",
+      "label": "t:sections.sv_mto_spine.lab_route_label",
+      "default": "/pages/quality-lab-reports"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.sv_mto_spine.name",
+      "category": "t:sections.sv_mto_spine.category"
+    }
+  ]
+}
+{{/schema}}

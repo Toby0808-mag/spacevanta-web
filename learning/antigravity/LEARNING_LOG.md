@@ -14,12 +14,15 @@ BASE|B005|sv-core|window.SpaceVanta：market/season/api/slots；失败静默回�
 
 ## 2. 施工前已读 REVIEWS（REVIEW|时间|分支|标签|看到的失败条数）
 <!-- REVIEWS -->
+REVIEW|2026-12-05 03:42|ag/redo-base-v01|catalog-adapter,shopline-syntax,sv-layout|0
 <!-- /REVIEWS -->
 
 ## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
 <!-- TRIES -->
+TRY|T0001|2026-12-05 03:49|ag/redo-base-v01|PASS|catalog-adapter,shopline-syntax,sv-layout|Wave 1 REDO-BASE-v01 P0清零与五域及r3静默预埋|清理R-01~R-05(45/45独立SKU图、10.91~13.94:1 AAA对比、护卫sv-dna-head空RGB与policy-lite 760px隔离、catalog三态静默降级)|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）
 <!-- SUCCESS -->
+SUCC|T0001|2026-12-05 03:49|catalog-adapter,shopline-syntax,sv-layout|待Gemini REDO_BASE_v01=PASS后开启Wave 2 L5@v02 r3排版微动效
 <!-- /SUCCESS -->

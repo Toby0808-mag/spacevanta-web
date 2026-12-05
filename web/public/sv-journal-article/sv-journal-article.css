@@ -1,0 +1,121 @@
+/* Space Vanta — POOL-12 Journal Article Stylesheet (L5@v01) */
+.sv-ja {
+  background-color: var(--svd-paper, var(--sv-paper));
+  color: var(--svd-ink, var(--sv-ink));
+}
+
+.sv-ja-container {
+  max-width: 78ch;
+  margin-inline: auto;
+}
+
+.sv-ja-hero {
+  background-color: var(--svd-paper-subtle, var(--sv-paper-subtle));
+  border-bottom: 1px solid var(--svd-border-warm, var(--sv-border-warm));
+  padding-block: 28px 34px;
+}
+
+.sv-ja-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  margin-bottom: 12px;
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+}
+
+.sv-ja-eyebrow {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+}
+
+.sv-ja-h1 {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 2.8vw, 36px);
+  font-weight: 600;
+  line-height: 1.18;
+}
+
+.sv-ja-meta {
+  margin: 0;
+  font-size: 13px;
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+}
+
+.sv-ja-body {
+  padding-block: 28px 56px;
+  display: grid;
+  gap: 28px;
+}
+
+.sv-ja-prose {
+  font-size: 16px;
+  line-height: 1.72;
+  color: var(--svd-ink, var(--sv-ink));
+}
+
+.sv-ja-prose h2 {
+  margin: 24px 0 8px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.sv-ja-prose p {
+  margin: 0 0 14px;
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+}
+
+.sv-ja-funnel {
+  padding: 22px 24px;
+  border-radius: var(--sv-radius-card, 12px);
+  border: 1px solid var(--svd-border-warm, var(--sv-border-warm));
+  background-color: var(--svd-surface-warm, var(--sv-surface-warm));
+  display: grid;
+  gap: 12px;
+}
+
+.sv-ja-funnel__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.sv-ja-funnel__copy {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+}
+
+.sv-ja-funnel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sv-ja-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: var(--sv-radius-btn, 6px);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sv-ja-btn--primary {
+  background-color: var(--svd-ink, var(--sv-ink));
+  color: var(--svd-paper, var(--sv-paper));
+  border: 1px solid var(--svd-ink, var(--sv-ink));
+}
+
+.sv-ja-btn--secondary {
+  background-color: var(--svd-paper, var(--sv-paper));
+  color: var(--svd-ink, var(--sv-ink));
+  border: 1px solid var(--svd-border-warm, var(--sv-border-warm));
+}

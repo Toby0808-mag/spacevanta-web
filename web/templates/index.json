@@ -1,0 +1,67 @@
+{
+  "sections": {
+    "sv-home-hero": {
+      "type": "sv-home-hero",
+      "settings": {
+        "eyebrow": "CURATED DAILY PANTRY & TABLETOP · ONE DDP PARCEL",
+        "heading": "Thoughtful daily rituals, packed in one box.",
+        "subhead": "Specialty coffee, clean-label breakfasts, and compact bar tools—hand-checked by our Dongguan team and delivered duties-paid to your door.",
+        "cta_primary_label": "Shop by Routine",
+        "cta_primary_target": "/pages/routines",
+        "cta_secondary_label": "Build Your Own Box (Save 5–10%)",
+        "cta_secondary_target": "/pages/bundles"
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    },
+    "sv-home-bridge": {
+      "type": "sv-home-bridge",
+      "settings": {
+        "eyebrow": "INSIDE OUR DONGGUAN STUDIO · REAL PEOPLE, REAL PACKING",
+        "heading": "How Every Box Leaves Our Facility."
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    },
+    "sv-home-fusion": {
+      "type": "sv-home-fusion",
+      "settings": {
+        "heading": "Start with a Tested Routine—or Swap Any Piece."
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    },
+    "sv-home-craft-band": {
+      "type": "sv-home-craft-band",
+      "settings": {
+        "eyebrow": "TRANSPARENT DDP FULFILLMENT & DIRECT DISPATCH",
+        "heading": "Why Every Parcel Arrives Duties-Paid, With Zero Surprise Fees.",
+        "cta_label": "Browse Batch Records",
+        "cta_target": "/pages/quality-lab-reports"
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    },
+    "sv-home-custom-entry": {
+      "type": "sv-home-custom-entry",
+      "settings": {
+        "mto_route": "/pages/made-to-order?track=express&from=home",
+        "privilege_route": "/pages/privilege"
+      },
+      "disabled": false,
+      "blocks": {},
+      "custom_css": []
+    }
+  },
+  "order": [
+    "sv-home-hero",
+    "sv-home-bridge",
+    "sv-home-fusion",
+    "sv-home-craft-band",
+    "sv-home-custom-entry"
+  ]
+}

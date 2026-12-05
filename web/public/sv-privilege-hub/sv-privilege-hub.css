@@ -1,0 +1,415 @@
+/* POOL-09 Privilege Quiet-Luxury Hub (L5@v01 · PALETTE v1.3.0 · Zero Bare Hex) */
+.sv-prv {
+  background-color: var(--svd-paper, var(--sv-paper));
+  color: var(--svd-ink, var(--sv-ink));
+}
+
+.sv-prv-hero {
+  padding: 40px 0 44px;
+  border-bottom: 1px solid var(--svd-border-warm, var(--sv-border-warm));
+}
+
+.sv-prv-hero__grid,
+.sv-prv-axis-wrap,
+.sv-prv-wall,
+.sv-prv-foot {
+  max-width: var(--sv-max-width, 1400px);
+  margin: 0 auto;
+  padding-left: var(--sv-pad-desktop, 32px);
+  padding-right: var(--sv-pad-desktop, 32px);
+}
+
+.sv-prv-hero__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.sv-prv-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+  margin-bottom: 14px;
+}
+
+.sv-prv-eyebrow {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+}
+
+.sv-prv-h1 {
+  margin: 0 0 14px;
+  font-size: clamp(28px, 3.6vw, 44px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.sv-prv-h2 {
+  margin: 0 0 10px;
+  font-size: clamp(20px, 2.3vw, 28px);
+  line-height: 1.24;
+}
+
+.sv-prv-lead {
+  margin: 0 0 20px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+}
+
+.sv-prv-live-banner {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--svd-verified-sage-bg, var(--sv-verified-sage-bg));
+  border: 1px dashed var(--svd-verified-sage, var(--sv-verified-sage));
+  margin-bottom: 20px;
+}
+
+.sv-prv-live-banner__text {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--svd-ink, var(--sv-ink));
+}
+
+.sv-prv-sage-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--svd-verified-sage-bg, var(--sv-verified-sage-bg));
+  color: var(--svd-verified-sage, var(--sv-verified-sage));
+  border: 1px solid var(--svd-verified-sage, var(--sv-verified-sage));
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sv-prv-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sv-prv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  border-radius: var(--sv-radius-btn, 6px);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid var(--svd-border-warm, var(--sv-border-warm));
+}
+
+.sv-prv-btn--primary {
+  background: var(--svd-ink, var(--sv-ink));
+  border-color: var(--svd-ink, var(--sv-ink));
+  color: var(--svd-paper, var(--sv-paper));
+}
+
+.sv-prv-btn--secondary {
+  background: var(--svd-surface-warm, var(--sv-surface-warm));
+  color: var(--svd-ink, var(--sv-ink));
+}
+
+.sv-prv-hero__media {
+  padding: 14px;
+}
+
+.sv-prv-hero__media img {
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+.sv-prv-hero__caption {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+}
+
+/* Continuous Bright Azure Seam 3-Stage Axis */
+.sv-prv-axis-wrap {
+  padding-top: 40px;
+  padding-bottom: 16px;
+}
+
+.sv-prv-axis {
+  position: relative;
+  margin-top: 22px;
+  padding-top: 18px;
+}
+
+.sv-prv-seam-rail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--sv-fx-seam-grad);
+}
+
+.sv-prv-axis__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.sv-prv-step {
+  padding: 20px;
+}
+
+.sv-prv-step__num {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--svd-verified-sage, var(--sv-verified-sage));
+}
+
+.sv-prv-step h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.sv-prv-step p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+}
+
+.sv-prv-inline-link {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Seasonal Specimen Pre-Selection Wall */
+.sv-prv-wall {
+  padding-top: 32px;
+  padding-bottom: 40px;
+}
+
+.sv-prv-wall__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.sv-prv-selected-pill {
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--svd-paper-subtle, var(--sv-paper-subtle));
+  border: 1px solid var(--svd-border-warm, var(--sv-border-warm));
+  font-size: 13px;
+}
+
+.sv-prv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.sv-prv-card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.sv-prv-card[data-sv-selected="true"] {
+  border-color: var(--svd-ink, var(--sv-ink));
+}
+
+.sv-prv-card__media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--svd-paper-subtle, var(--sv-paper-subtle));
+  border-bottom: 1px solid var(--svd-border-warm, var(--sv-border-warm));
+}
+
+.sv-prv-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sv-prv-card__body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.sv-prv-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sv-prv-tag {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--svd-paper-subtle, var(--sv-paper-subtle));
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sv-prv-card__body h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.sv-prv-card__body p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+}
+
+.sv-prv-select-btn {
+  margin-top: auto;
+  appearance: none;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--sv-radius-btn, 6px);
+  border: 1px solid var(--svd-border-warm, var(--sv-border-warm));
+  background: var(--svd-surface-warm, var(--sv-surface-warm));
+  color: var(--svd-ink, var(--sv-ink));
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sv-prv-select-btn[aria-pressed="true"] {
+  background: var(--svd-ink, var(--sv-ink));
+  border-color: var(--svd-ink, var(--sv-ink));
+  color: var(--svd-paper, var(--sv-paper));
+}
+
+.sv-prv-bottom-cta {
+  padding: 24px;
+  border-radius: 10px;
+  border: 1px solid var(--svd-border-warm, var(--sv-border-warm));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.sv-prv-bottom-cta h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.sv-prv-bottom-cta p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+}
+
+.sv-prv-bottom-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sv-prv-foot {
+  padding-top: 8px;
+  padding-bottom: 36px;
+  font-size: 13px;
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+}
+
+@media (max-width: 960px) {
+  .sv-prv-hero__grid,
+  .sv-prv-axis-wrap,
+  .sv-prv-wall,
+  .sv-prv-foot {
+    padding-left: var(--sv-pad-mobile, 16px);
+    padding-right: var(--sv-pad-mobile, 16px);
+  }
+  .sv-prv-hero__grid,
+  .sv-prv-axis__grid,
+  .sv-prv-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Wave 1 Continuous Bright-Seam Privilege Axis & Clean Specimen Cards (Zero bare hex) ---- */
+.sv-prv-seam-rail {
+  height: 1.5px;
+  width: 100%;
+  margin: 14px 0 20px;
+  background: var(--sv-fx-seam-grad);
+}
+
+.sv-prv-axis-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sv-prv-axis-node {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sv-prv-axis-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+}
+
+.sv-prv-card__meta {
+  margin: 6px 0 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: var(--svd-ink-muted, var(--sv-ink-muted));
+}
+
+.sv-prv-card__z1 {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sv-prv-card__price {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--svd-ink, var(--sv-ink));
+}
+
+@media (max-width: 767px) {
+  .sv-prv-axis-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

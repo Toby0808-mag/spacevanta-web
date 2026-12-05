@@ -1,0 +1,350 @@
+/* Space Vanta — SV-Layout v1.1 & PALETTE v1.3.0 Sole Global Layout Driver (POOL-00 L5@v02)
+ * Path: web/public/sv-driver/layout/sv-layout.css
+ * RULE: Zero bare hex values. All colors via var(--svd-*) / var(--sv-*).
+ * RULE: Scoped under .sv-shell / [data-sv-domain] to avoid polluting third-party apps; NEVER load on /checkout*.
+ * Wave 1: AAA contrast isolation for solid dark CTA buttons & gunmetal topbar (beats Shopline base a:not(.button)),
+ *         five-domain CSS scale tokens, policy-lite 0% metal/0% aura/0 motion lock, and Z1 zero-animation lock.
+ */
+
+.sv-shell,
+[data-sv-domain] {
+  --sv-max-width: 1400px;
+  --sv-container-max: 1400px;
+  --sv-grid-gap: 24px;
+  --sv-pad-desktop: 32px;
+  --sv-pad-mobile: 16px;
+  --sv-radius-btn: 6px;
+  --sv-radius-card: 10px;
+  background-color: var(--svd-paper, var(--sv-paper));
+  color: var(--svd-ink, var(--sv-ink));
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+.sv-shell *,
+.sv-shell *::before,
+.sv-shell *::after,
+[data-sv-domain] *,
+[data-sv-domain] *::before,
+[data-sv-domain] *::after {
+  box-sizing: border-box;
+}
+
+/* Depth Layers (Anti-Flatness System: L0 / L0-gunmetal / L1 / L2) */
+[data-sv-depth="L0"] {
+  background-color: var(--svd-paper-subtle, var(--sv-paper-subtle));
+  color: var(--svd-ink, var(--sv-ink));
+}
+
+[data-sv-depth="L0-gunmetal"],
+[data-sv-surface="gunmetal"] {
+  background-color: var(--svd-gunmetal, var(--sv-gunmetal));
+  color: var(--svd-paper, var(--sv-paper));
+}
+
+[data-sv-depth="L1"] {
+  background-color: var(--svd-paper, var(--sv-paper));
+  color: var(--svd-ink, var(--sv-ink));
+}
+
+[data-sv-depth="L2"] {
+  background: var(--sv-fx-warm-sheen);
+  border: 1px solid var(--svd-border-warm, var(--sv-border-warm));
+  border-radius: var(--sv-radius-card);
+  color: var(--svd-ink, var(--sv-ink));
+}
+
+/* Core Asymmetric Blueprints */
+.sv-container {
+  width: 100%;
+  max-width: var(--sv-container-max, var(--sv-max-width, 1400px));
+  margin-inline: auto;
+  padding-inline: var(--sv-pad-desktop, 32px);
+}
+
+.sv-grid-55-45 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--sv-grid-gap, 24px);
+  align-items: center;
+}
+
+.sv-grid-65-35 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  gap: var(--sv-grid-gap, 24px);
+  align-items: start;
+}
+
+/* 1. Low-Specificity Standard Prose Links (Zero 4.28:1 small seam-blue links; never overrides solid buttons) */
+:where([data-sv-domain]) a {
+  color: var(--svd-ink, var(--sv-ink));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 2. P0 R-04 Contrast Guard: Solid Dark CTA Buttons (Beats Shopline base a:not(.button) -> >=14.1:1 AAA) */
+[data-sv-domain] .sv-btn--solid,
+[data-sv-domain] a.sv-btn--solid,
+[data-sv-domain] a.sv-btn--solid:link,
+[data-sv-domain] a.sv-btn--solid:visited,
+[data-sv-domain] button.sv-btn--solid,
+[data-sv-domain] [data-sv-btn="solid"],
+[data-sv-domain] a[data-sv-btn="solid"],
+[data-sv-domain] .sv-he-btn-primary,
+[data-sv-domain] a.sv-he-btn-primary,
+[data-sv-domain] a.sv-he-btn-primary:link,
+[data-sv-domain] a.sv-he-btn-primary:visited,
+[data-sv-domain] .sv-hcs-cta-solid,
+[data-sv-domain] a.sv-hcs-cta-solid,
+[data-sv-domain] .sv-vf-btn--primary,
+[data-sv-domain] a.sv-vf-btn--primary,
+[data-sv-domain] .sv-mto-btn--primary,
+[data-sv-domain] a.sv-mto-btn--primary,
+[data-sv-domain] .sv-scn-btn--primary,
+[data-sv-domain] a.sv-scn-btn--primary,
+[data-sv-domain] .sv-col-btn--primary,
+[data-sv-domain] a.sv-col-btn--primary,
+[data-sv-domain] .sv-pdp-btn--primary,
+[data-sv-domain] a.sv-pdp-btn--primary,
+[data-sv-domain] .sv-pdp-add-btn,
+[data-sv-domain] .sv-crt-btn--primary,
+[data-sv-domain] a.sv-crt-btn--primary,
+[data-sv-domain] .sv-cp-btn--primary,
+[data-sv-domain] a.sv-cp-btn--primary,
+[data-sv-domain] .sv-prv-btn--primary,
+[data-sv-domain] a.sv-prv-btn--primary,
+[data-sv-domain] .sv-la-btn--primary,
+[data-sv-domain] a.sv-la-btn--primary,
+[data-sv-domain] .sv-sys-acc-btn--primary,
+[data-sv-domain] a.sv-sys-acc-btn--primary,
+[data-sv-domain] .sv-sys-404__btn--primary,
+[data-sv-domain] a.sv-sys-404__btn--primary,
+[data-sv-domain] .sv-sys-btn--primary,
+[data-sv-domain] a.sv-sys-btn--primary,
+[data-sv-domain] .sv-ab-btn--primary,
+[data-sv-domain] a.sv-ab-btn--primary,
+[data-sv-domain] .sv-ja-btn--primary,
+[data-sv-domain] a.sv-ja-btn--primary,
+[data-sv-domain] .sv-act--a1,
+[data-sv-domain] a.sv-act--a1,
+[data-sv-domain] .sv-b6-cta,
+[data-sv-domain] .sv-hdr-mega__cta,
+[data-sv-domain] a.sv-hdr-mega__cta {
+  background-color: var(--svd-ink, var(--sv-ink));
+  color: var(--svd-paper, var(--sv-paper)) !important;
+  text-decoration: none !important;
+  border: 1px solid var(--svd-ink, var(--sv-ink));
+}
+
+[data-sv-domain] .sv-btn--solid *,
+[data-sv-domain] [data-sv-btn="solid"] *,
+[data-sv-domain] .sv-he-btn-primary *,
+[data-sv-domain] .sv-mto-btn--primary *,
+[data-sv-domain] .sv-scn-btn--primary *,
+[data-sv-domain] .sv-col-btn--primary *,
+[data-sv-domain] .sv-pdp-btn--primary *,
+[data-sv-domain] .sv-pdp-add-btn *,
+[data-sv-domain] .sv-cp-btn--primary *,
+[data-sv-domain] .sv-prv-btn--primary *,
+[data-sv-domain] .sv-la-btn--primary *,
+[data-sv-domain] .sv-sys-acc-btn--primary *,
+[data-sv-domain] .sv-sys-404__btn--primary *,
+[data-sv-domain] .sv-sys-btn--primary *,
+[data-sv-domain] .sv-ab-btn--primary *,
+[data-sv-domain] .sv-ja-btn--primary *,
+[data-sv-domain] .sv-hcs-cta-solid *,
+[data-sv-domain] .sv-vf-btn--primary *,
+[data-sv-domain] .sv-act--a1 *,
+[data-sv-domain] .sv-b6-cta *,
+[data-sv-domain] .sv-hdr-mega__cta * {
+  color: var(--svd-paper, var(--sv-paper)) !important;
+}
+
+[data-sv-domain] .sv-btn--solid:hover,
+[data-sv-domain] a.sv-btn--solid:hover,
+[data-sv-domain] [data-sv-btn="solid"]:hover,
+[data-sv-domain] .sv-he-btn-primary:hover,
+[data-sv-domain] a.sv-he-btn-primary:hover,
+[data-sv-domain] .sv-hcs-cta-solid:hover,
+[data-sv-domain] .sv-vf-btn--primary:hover,
+[data-sv-domain] .sv-mto-btn--primary:hover,
+[data-sv-domain] a.sv-mto-btn--primary:hover,
+[data-sv-domain] .sv-scn-btn--primary:hover,
+[data-sv-domain] a.sv-scn-btn--primary:hover,
+[data-sv-domain] .sv-col-btn--primary:hover,
+[data-sv-domain] a.sv-col-btn--primary:hover,
+[data-sv-domain] .sv-pdp-btn--primary:hover,
+[data-sv-domain] .sv-pdp-add-btn:hover,
+[data-sv-domain] .sv-cp-btn--primary:hover,
+[data-sv-domain] .sv-prv-btn--primary:hover,
+[data-sv-domain] .sv-la-btn--primary:hover,
+[data-sv-domain] .sv-sys-acc-btn--primary:hover,
+[data-sv-domain] .sv-sys-404__btn--primary:hover,
+[data-sv-domain] .sv-sys-btn--primary:hover,
+[data-sv-domain] .sv-ab-btn--primary:hover,
+[data-sv-domain] .sv-ja-btn--primary:hover,
+[data-sv-domain] .sv-act--a1:hover,
+[data-sv-domain] .sv-b6-cta:hover,
+[data-sv-domain] .sv-hdr-mega__cta:hover {
+  background-color: var(--svd-gunmetal, var(--sv-gunmetal));
+  color: var(--svd-paper, var(--sv-paper)) !important;
+  border-color: var(--sv-season-accent, var(--svd-seam));
+}
+
+/* Outline CTA Buttons on Light Paper */
+[data-sv-domain] .sv-btn--outline,
+[data-sv-domain] a.sv-btn--outline,
+[data-sv-domain] .sv-he-btn-secondary,
+[data-sv-domain] a.sv-he-btn-secondary {
+  background-color: var(--svd-surface-warm, var(--sv-surface-warm));
+  color: var(--svd-ink, var(--sv-ink)) !important;
+  text-decoration: none !important;
+  border: 1px solid var(--svd-border-warm, var(--sv-border-warm));
+}
+
+[data-sv-domain] .sv-btn--outline:hover,
+[data-sv-domain] a.sv-btn--outline:hover,
+[data-sv-domain] .sv-he-btn-secondary:hover,
+[data-sv-domain] a.sv-he-btn-secondary:hover {
+  background-color: var(--svd-paper-subtle, var(--sv-paper-subtle));
+  color: var(--svd-ink, var(--sv-ink)) !important;
+  border-color: var(--svd-ink, var(--sv-ink));
+}
+
+/* Gunmetal Surfaces & Persistent DDP Topbar Link Contrast Lock (>=10.90:1 AAA) */
+[data-sv-surface="gunmetal"],
+[data-sv-surface="gunmetal"] a,
+[data-sv-surface="gunmetal"] a:link,
+[data-sv-surface="gunmetal"] a:visited,
+[data-sv-depth="L0-gunmetal"],
+[data-sv-depth="L0-gunmetal"] a,
+[data-sv-depth="L0-gunmetal"] a:link,
+[data-sv-depth="L0-gunmetal"] a:visited,
+.sv-ddp-topbar,
+.sv-ddp-topbar a,
+.sv-ddp-topbar a:link,
+.sv-ddp-topbar a:visited,
+.sv-hdr-ddp,
+.sv-hdr-ddp a,
+.sv-hdr-ddp a:link,
+.sv-hdr-ddp a:visited {
+  background-color: var(--svd-gunmetal, var(--sv-gunmetal));
+  color: var(--svd-paper, var(--sv-paper)) !important;
+}
+
+/* Light Paper CTA Buttons Placed Inside Gunmetal Bands (Inverted AAA) */
+[data-sv-depth="L0-gunmetal"] a.sv-he-btn-on-dark,
+[data-sv-depth="L0-gunmetal"] .sv-he-btn-on-dark,
+[data-sv-depth="L0-gunmetal"] a.sv-mto-btn--light,
+[data-sv-depth="L0-gunmetal"] .sv-mto-btn--light,
+[data-sv-surface="gunmetal"] a.sv-btn--on-dark,
+[data-sv-surface="gunmetal"] .sv-btn--on-dark {
+  background-color: var(--svd-paper, var(--sv-paper)) !important;
+  color: var(--svd-ink, var(--sv-ink)) !important;
+  text-decoration: none !important;
+  border: 1px solid var(--svd-paper, var(--sv-paper));
+}
+
+[data-sv-depth="L0-gunmetal"] .sv-he-btn-on-dark *,
+[data-sv-depth="L0-gunmetal"] .sv-mto-btn--light *,
+[data-sv-surface="gunmetal"] .sv-btn--on-dark * {
+  color: var(--svd-ink, var(--sv-ink)) !important;
+}
+
+/* 3. SV-Layout v1.1 Five-Domain Scale Tokens */
+[data-sv-domain="global-shell"] {
+  --sv-container-max: 1400px;
+}
+
+[data-sv-domain="home"] {
+  --sv-container-max: 1320px;
+  --sv-section-gap: clamp(3.5rem, 6vw, 5.5rem);
+  --sv-metal-cap: 14%;
+}
+
+[data-sv-domain="business-standalone"] {
+  --sv-container-max: 1360px;
+  --sv-section-gap: clamp(2.75rem, 4.5vw, 4.25rem);
+  --sv-workbench-gutter: clamp(1.25rem, 2.5vw, 2.25rem);
+}
+
+[data-sv-domain="commerce"] {
+  --sv-container-max: 1280px;
+  --sv-section-gap: clamp(2rem, 3.5vw, 3.25rem);
+}
+
+/* 4. policy-lite De-Emphasized Pure Static Domain (0% metal, 0% aura, 0 animation, 65-72ch reading width) */
+main[data-sv-domain="policy-lite"],
+section[data-sv-domain="policy-lite"],
+article[data-sv-domain="policy-lite"] {
+  --sv-container-max: 760px;
+  --sv-section-gap: 2rem;
+  background-color: var(--svd-paper, var(--sv-paper));
+  color: var(--svd-ink, var(--sv-ink));
+}
+
+main[data-sv-domain="policy-lite"] .sv-container,
+section[data-sv-domain="policy-lite"] .sv-container,
+article[data-sv-domain="policy-lite"] .sv-container {
+  max-width: 760px;
+}
+
+main[data-sv-domain="policy-lite"] *,
+main[data-sv-domain="policy-lite"] *::before,
+main[data-sv-domain="policy-lite"] *::after,
+section[data-sv-domain="policy-lite"] *,
+section[data-sv-domain="policy-lite"] *::before,
+section[data-sv-domain="policy-lite"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+main[data-sv-domain="policy-lite"] [data-sv-depth="L0-gunmetal"],
+section[data-sv-domain="policy-lite"] [data-sv-depth="L0-gunmetal"] {
+  background-color: var(--svd-paper-subtle, var(--sv-paper-subtle));
+  color: var(--svd-ink, var(--sv-ink));
+}
+
+/* Mobile 375px Guard (Zero Horizontal Overflow) */
+@media (max-width: 767px) {
+  .sv-container {
+    padding-inline: var(--sv-pad-mobile, 16px);
+  }
+  .sv-grid-55-45,
+  .sv-grid-65-35 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+/* 5. Z1 Transaction Zone Hard Lock: Absolute Zero Animation */
+[data-sv-zone="Z1"],
+[data-sv-zone="Z1"] *,
+[data-sv-zone="Z1"] [data-sv-price],
+[data-sv-zone="Z1"] [data-sv-saving],
+[data-sv-zone="Z1"] [data-sv-count],
+[data-sv-zone="Z1"] button,
+[data-sv-zone="Z1"] a {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Reduced Motion & Kill-Switch Global Fallback */
+[data-sv-motion="off"] [data-sv-domain] *,
+[data-sv-motion="off"] [data-sv-domain] *::before,
+[data-sv-motion="off"] [data-sv-domain] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-sv-domain] *,
+  [data-sv-domain] *::before,
+  [data-sv-domain] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

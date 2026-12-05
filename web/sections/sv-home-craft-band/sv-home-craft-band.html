@@ -1,0 +1,77 @@
+<section
+  id="sv-home-craft-band-{{ section.id }}"
+  class="sv-he-band sv-he-band--craft"
+  data-sv-domain="home"
+  data-sv-blueprint="home-craft-band"
+  data-sv-depth="L0-gunmetal"
+  data-sv-surface="gunmetal"
+  data-sv-l5="L5@v02-wave1"
+>
+  <div class="sv-container">
+    <div class="sv-he-craft-inner">
+      <div>
+        <p class="sv-he-eyebrow">
+          {{ section.settings.eyebrow | default("TRANSPARENT DDP FULFILLMENT & DIRECT DISPATCH") }}
+        </p>
+        <h2 class="sv-he-h2">
+          {{ section.settings.heading | default("Why Every Parcel Arrives Duties-Paid, With Zero Surprise Fees.") }}
+        </h2>
+        <p class="sv-he-lead">
+          {{ section.settings.desc | default("We handle export compliance, English over-labeling, and duties-paid customs clearance directly through our Dongguan fulfillment team—with batch records open to inspect anytime.") }}
+        </p>
+      </div>
+      <div>
+        <a
+          class="sv-he-btn-on-dark sv-btn--on-dark"
+          href="{{ section.settings.cta_target | default("/pages/quality-lab-reports") }}"
+          data-sv-market-route="{{ section.settings.cta_target | default("/pages/quality-lab-reports") }}"
+        >
+          {{ section.settings.cta_label | default("Browse Batch Records") }}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{#schema}}
+{
+  "name": "SV Home Craft Band (POOL-05 L5@v02)",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "TRANSPARENT DDP FULFILLMENT & DIRECT DISPATCH"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Why Every Parcel Arrives Duties-Paid, With Zero Surprise Fees."
+    },
+    {
+      "type": "textarea",
+      "id": "desc",
+      "label": "Description",
+      "default": "We handle export compliance, English over-labeling, and duties-paid customs clearance directly through our Dongguan fulfillment team—with batch records open to inspect anytime."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA Label",
+      "default": "Browse Batch Records"
+    },
+    {
+      "type": "text",
+      "id": "cta_target",
+      "label": "CTA Target",
+      "default": "/pages/quality-lab-reports"
+    }
+  ],
+  "presets": [
+    {
+      "name": "SV Home Craft Band (POOL-05)"
+    }
+  ]
+}
+{{/schema}}

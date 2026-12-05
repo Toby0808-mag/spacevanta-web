@@ -1,0 +1,114 @@
+{{#var sv_unified_js = "sv-bundle/sv-bundle-unified-driver.bundle.js" | asset_url() /}}
+{{#var sv_b6_profile = "sv-driver/fx/model/profiles/bundle-tray-b.json" | asset_url() /}}
+{{#var sv_b6_fallback = "bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_01.webp" | asset_url() /}}
+
+<section
+  id="sv-home-fusion-{{ section.id }}"
+  class="sv-he-band"
+  data-sv-domain="home"
+  data-sv-blueprint="home-fusion"
+  data-sv-depth="L1"
+  data-sv-home-fusion
+  data-asset-base="https://assets.spacevanta.com"
+  data-profile-url="{{ sv_b6_profile }}"
+  data-fallback-poster-url="{{ sv_b6_fallback }}"
+  data-sv-l5="L5@v02-wave1"
+>
+  <div class="sv-container">
+    <div class="sv-he-section-head">
+      <div>
+        <p class="sv-he-eyebrow">
+          START WITH A CURATED ROUTINE · SWAP ANY PIECE
+        </p>
+        <h2 class="sv-he-h2">
+          {{ section.settings.heading | default("Start with a Tested Routine—or Swap Any Piece.") }}
+        </h2>
+      </div>
+      <div class="sv-he-fusion-mode-row">
+        <button type="button" class="sv-he-tab sv-he-tab--mini" data-sv-fusion-view="cards" aria-pressed="true">
+          Interactive SKU Deck
+        </button>
+        <button type="button" class="sv-he-tab sv-he-tab--mini" data-sv-fusion-view="3d" aria-pressed="false">
+          Interactive 3D Box Preview
+        </button>
+      </div>
+    </div>
+
+    <div class="sv-he-tabs" role="tablist" aria-label="Featured Daily Routines">
+      <button type="button" class="sv-he-tab" role="tab" aria-selected="true" tabindex="0" data-sv-fusion-tab="scene-30cm-coffee" data-sv-fx="typo-seam">
+        30cm Micro Coffee Bar
+      </button>
+      <button type="button" class="sv-he-tab" role="tab" aria-selected="false" tabindex="-1" data-sv-fusion-tab="scene-14day-morning" data-sv-fx="typo-seam">
+        14-Day Morning Kit
+      </button>
+      <button type="button" class="sv-he-tab" role="tab" aria-selected="false" tabindex="-1" data-sv-fusion-tab="scene-savory-fibre" data-sv-fx="typo-seam">
+        Savory High-Fibre Box
+      </button>
+    </div>
+
+    <div class="sv-he-fusion-workbench" data-sv-depth="L2" data-sv-fusion-workbench>
+      <div class="sv-he-fusion-stage">
+        <div class="sv-he-fusion-deck" data-sv-fusion-deck aria-live="polite"></div>
+
+        <div class="sv-he-fusion-3d" data-sv-fusion-3d hidden>
+          <div class="sv-he-fusion-3d__canvas" data-sv-fusion-3d-canvas></div>
+          <div class="sv-he-fusion-3d__fallback" data-sv-fusion-3d-fallback hidden>
+            <img src="{{ sv_b6_fallback }}" alt="Space Vanta modular six-compartment warm-paper tray specimen" width="800" height="600" loading="lazy" decoding="async" />
+            <p class="sv-he-fusion-3d__note" data-sv-fusion-3d-note>Interactive 3D tray resting in warm-paper studio preview.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sv-he-fusion-summary">
+        <span class="sv-he-fusion-badge" data-sv-fusion-badge>Ready-to-Brew Routine · Includes 1 Express Custom Piece</span>
+        <h3 class="sv-he-h3" data-sv-fusion-title>A Quiet-Luxury Coffee Bar in Just 30cm of Counter Space.</h3>
+        <p class="sv-he-fusion-desc" data-sv-fusion-desc>
+          Designed for narrow NYC, London, and Toronto apartment counters. Swap any item live on the left before opening the full six-slot workbench.
+        </p>
+
+        <div class="sv-he-fusion-live-note" data-sv-fusion-status aria-live="polite"></div>
+
+        <div class="sv-he-cta-row" data-sv-zone="Z1">
+          <a
+            class="sv-he-btn-primary sv-btn--solid"
+            data-sv-btn="solid"
+            data-sv-fusion-explore
+            href="/pages/routines?scene=scene-30cm-coffee&amp;from=home"
+            data-sv-market-route="/pages/routines?scene=scene-30cm-coffee&amp;from=home"
+          >
+            Explore Full Routine
+          </a>
+          <a
+            class="sv-he-btn-secondary sv-btn--outline"
+            data-sv-fusion-bundle-link
+            href="/pages/bundles?scene=scene-30cm-coffee&amp;from=home"
+            data-sv-market-route="/pages/bundles?scene=scene-30cm-coffee&amp;from=home"
+          >
+            Swap Items in <span translate="no" class="notranslate">Bundle</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="{{ sv_unified_js }}" defer></script>
+
+{{#schema}}
+{
+  "name": "SV Home Scene x Bundle Fusion (POOL-05 L5@v02)",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Start with a Tested Routine—or Swap Any Piece."
+    }
+  ],
+  "presets": [
+    {
+      "name": "SV Home Scene x Bundle Fusion (POOL-05)"
+    }
+  ]
+}
+{{/schema}}
