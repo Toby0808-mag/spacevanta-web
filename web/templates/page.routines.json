@@ -1,9 +1,10 @@
 {
   "sections": {
-    "studio": {
-      "type": "sv-spatial-studio-shell",
+    "scene_v2": {
+      "type": "sv-page-scene-v2",
       "settings": {
-        "studio_mode": "scene"
+        "seo_title_override": "",
+        "seo_desc_override": ""
       }
     },
     "hud": {
@@ -12,7 +13,7 @@
     }
   },
   "order": [
-    "studio",
+    "scene_v2",
     "hud"
   ]
 }

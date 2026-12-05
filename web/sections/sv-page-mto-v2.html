@@ -1,0 +1,141 @@
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-wave.css" | asset_url() }}">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-mto.css" | asset_url() }}">
+<script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
+<script defer src="{{ "sv-templates/sv-tpl-mto.js" | asset_url() }}"></script>
+
+<div
+  data-sv-section="sv-page-mto-v2"
+  data-sv-template="mto-v2"
+  data-sv-sector="business"
+  data-sv-layout="studio-3wing"
+  data-sv-r-level="Lv.5_PEAK"
+  data-sv-model-tier="M-E r3"
+>
+  <div data-sv-seo-shell="isolated">
+    {{#component "sv-seo-head" seo_page_kind="mto" seo_title=section.settings.seo_title_override seo_description=section.settings.seo_desc_override seo_title_override=section.settings.seo_title_override seo_desc_override=section.settings.seo_desc_override /}}
+  </div>
+
+  <section class="sv-mto-studio sv-wave-scene sv-mobile-stage-clearance" data-sv-depth="L1" aria-label="Made-to-Order Craft Studio">
+    <div class="sv-mto-shell">
+      <div class="sv-mto-header" data-sv-seo-shell="isolated">
+        <p class="sv-mto-kicker">MADE-TO-ORDER CRAFT STUDIO · 7-DAY EXPRESS &amp; BESPOKE SPACES</p>
+        <h1 class="sv-mto-h1 sv-copy-reveal is-settled">Express Engraving &amp; Made-to-Measure Spaces</h1>
+        <p class="sv-mto-lead">Pair 7-day light custom pieces inside your Bundle box, or request a bespoke made-to-measure piece with $0 deposit and 72-hour human engineer confirmation.</p>
+      </div>
+
+      <ol class="sv-mto-preauth-bar" data-sv-z-zone="Z1" aria-label="Three-Step Zero-Deposit Pre-Authorization">
+        <li class="is-active"><strong>1. $0 Pre-Auth Request</strong><span>Zero charge on submission</span></li>
+        <li><strong>2. 72h Human Engineer Review</strong><span>Dongguan craft spec &amp; tolerance check</span></li>
+        <li><strong>3. Approve &amp; Craft</strong><span>Zero payment until you approve drawings</span></li>
+      </ol>
+
+      <div class="sv-mto-grid">
+        <aside class="sv-mto-info-wing" data-sv-mto-info-wing hidden aria-label="Material and Safety Specification">
+          <div class="sv-mto-wing-head">
+            <strong data-sv-mto-part-name>Solid Kiln-Dried Cedar</strong>
+            <button type="button" class="sv-mto-close-btn" data-sv-mto-close-info>Close</button>
+          </div>
+          <p class="sv-mto-wing-copy" data-sv-mto-part-copy>Food-contact safe oil finish, laser-engraved to 0.2mm tolerance, inspected in Dongguan before dispatch.</p>
+          <div data-sv-mto-part-tag>
+            {{#component "sv-fulfillment-tag" fulfillment_type="mto_express" /}}
+          </div>
+        </aside>
+
+        <div
+          class="sv-mto-stage sv-wave-z0"
+          data-sv-spatial-portal="true"
+          data-sv-mto-stage
+          data-sv-mobile-fov="36"
+          data-sv-mobile-fill="82%"
+          data-sv-mobile-dpr-cap="1.5"
+          data-sv-mobile-priority="P1"
+        >
+          <svg viewBox="0 0 960 600" role="img" aria-label="Frameless 4000K Made-to-Order spatial workbench">
+            <defs>
+              <linearGradient id="svMtoWall" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="rgb(248, 243, 234)"/>
+                <stop offset="100%" stop-color="rgb(225, 215, 198)"/>
+              </linearGradient>
+            </defs>
+            <rect width="960" height="600" fill="url(#svMtoWall)"/>
+            <rect y="395" width="960" height="205" fill="rgb(206, 191, 170)"/>
+            <rect x="275" y="150" width="410" height="265" rx="18" fill="rgb(44, 53, 69)"/>
+            <rect x="305" y="180" width="165" height="205" rx="10" fill="rgb(237, 229, 215)"/>
+            <rect x="490" y="180" width="165" height="205" rx="10" fill="rgb(214, 198, 175)"/>
+            <rect x="315" y="278" width="330" height="4" rx="2" fill="rgb(37, 99, 235)"/>
+          </svg>
+          <button type="button" class="sv-mto-hotspot sv-wave-z1 sv-tactile-target" data-sv-mto-part="finish" style="left: 40%; top: 44%;">Finish</button>
+          <button type="button" class="sv-mto-hotspot sv-wave-z1 sv-tactile-target" data-sv-mto-part="joinery" style="left: 61%; top: 52%;">Joinery</button>
+          <span class="sv-mto-stage-pill" data-sv-mto-manifest-status>M-E r3 Spatial Workbench · On-Demand RAF</span>
+        </div>
+
+        <aside class="sv-mto-rail sv-wave-z2" aria-label="Custom Configuration Rail">
+          <div class="sv-mto-mode-tabs" role="tablist">
+            <button type="button" class="sv-mto-mode-btn sv-tactile-target is-active" role="tab" aria-selected="true" data-sv-mto-mode="express">7-Day Express Custom</button>
+            <button type="button" class="sv-mto-mode-btn sv-tactile-target" role="tab" aria-selected="false" data-sv-mto-mode="bespoke">Bespoke Space (30–45d)</button>
+          </div>
+
+          <div class="sv-mto-panel" data-sv-mto-panel="express">
+            <div class="sv-mto-panel-tag">
+              {{#component "sv-fulfillment-tag" fulfillment_type="mto_express" /}}
+            </div>
+            <label class="sv-mto-field">
+              <span>Engraving Text (max 24 chars)</span>
+              <input type="text" maxlength="24" value="SPACE VANTA 01" data-sv-mto-engraving>
+            </label>
+            <p class="sv-mto-note">Ships consolidated in your active Bundle box within 7 days.</p>
+            <button type="button" class="sv-mto-cta-primary sv-tactile-target" data-sv-mto-add-express>Add 7-Day Custom Piece to Box · $22.00</button>
+          </div>
+
+          <div class="sv-mto-panel" data-sv-mto-panel="bespoke" hidden>
+            <div class="sv-mto-panel-tag">
+              {{#component "sv-fulfillment-tag" fulfillment_type="mto_bespoke" /}}
+            </div>
+            <label class="sv-mto-field">
+              <span>Bespoke Category</span>
+              <select data-sv-mto-category>
+                <option value="niche_cabinet">Wall Niche Display Cabinet</option>
+                <option value="kitchen_joinery">Kitchen Cabinetry &amp; Heavy Joinery</option>
+                <option value="stoneware_tray">Architectural Stoneware Serving Tray</option>
+              </select>
+            </label>
+            <div class="sv-mto-dims">
+              <label class="sv-mto-field"><span>Width (cm)</span><input type="number" min="20" max="240" value="80" data-sv-mto-w></label>
+              <label class="sv-mto-field"><span>Depth (cm)</span><input type="number" min="15" max="90" value="32" data-sv-mto-d></label>
+            </div>
+
+            <div class="sv-mto-uk-highlight" data-sv-mto-uk-highlight hidden>
+              <strong>UK 0% Duty Advantage:</strong> Wall Niche Display Cabinets qualify for 0% UK customs duty with transparent DDP delivery.
+            </div>
+            <div class="sv-mto-tariff-block" data-sv-mto-tariff-block hidden>
+              <strong>High-Tariff Category Blocked for This Market:</strong> Heavy cabinetry &amp; joinery carries elevated import duties in US/CA and is paused to protect transparent DDP pricing. Please select Stoneware Serving Tray or switch to UK.
+            </div>
+
+            <p class="sv-mto-quote-result" data-sv-mto-quote-result>Submit $0 quote check for 72h engineer confirmation (standalone order, not bundle-box eligible).</p>
+            <button type="button" class="sv-mto-cta-primary sv-tactile-target" data-sv-mto-quote-btn>Run $0 Pre-Auth Quote Check</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sv-mto-seo-band" data-sv-seo-shell="isolated" aria-label="Made-to-Order Assurance">
+    <div class="sv-mto-shell">
+      <details class="sv-seo-fold" open>
+        <summary>Made-to-Order Engineering, $0 Pre-Auth &amp; Tariff Compliance</summary>
+        <p>Every Space Vanta custom piece is engineered and inspected by our Dongguan craft team under Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (USCC: 91441900MAD1567G0A). Bespoke pieces are fulfilled independently with zero charge until you approve engineering drawings.</p>
+      </details>
+    </div>
+  </section>
+</div>
+
+{{#schema}}
+{
+  "name": "SV Page MTO v2",
+  "settings": [
+    { "type": "text", "id": "seo_title_override", "label": "SEO Title Override", "default": "" },
+    { "type": "text", "id": "seo_desc_override", "label": "SEO Description Override", "default": "" }
+  ],
+  "presets": [{ "name": "SV Page MTO v2" }]
+}
+{{/schema}}

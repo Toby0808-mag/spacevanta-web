@@ -1,7 +1,7 @@
 # Antigravity 代码清单：模板「sv-page-bundle-v2.html」内部代码
 
 PULLED_SHA: 3898a6072571faaebd96bd6e186c513f179a8ad7
-UPDATED_AT: 2026-12-05 13:51
+UPDATED_AT: 2026-12-05 14:46
 UPDATED_BY: ag/theme-v2-stage2
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
@@ -13,13 +13,14 @@ LOCK|ag/theme-v2-stage2|web/sections/sv-page-bundle-v2.html|3898a60725|2026-12-0
 
 ## 2. 文件台账
 <!-- FILES -->
-FILE|web/sections/sv-page-bundle-v2.html|030355a772e8|41c7ed3|L2@stage2-slice1-5|ag
+FILE|web/sections/sv-page-bundle-v2.html|030355a772e8|538670c|L2@stage2-slice2|ag
 <!-- /FILES -->
 
 ## 3. 变更记录
 <!-- CHANGES -->
 CHG|2026-12-05 12:43|ag/theme-v2-stage2|L1@stage2-slice1|无文件变动
 CHG|2026-12-05 13:51|ag/theme-v2-stage2|L2@stage2-slice1-5|A:web/sections/sv-page-bundle-v2.html
+CHG|2026-12-05 14:46|ag/theme-v2-stage2|L2@stage2-slice2|A:web/sections/sv-page-bundle-v2.html
 <!-- /CHANGES -->
 
 ## 4. 拉取记录

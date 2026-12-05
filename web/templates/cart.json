@@ -1,11 +1,14 @@
 {
   "sections": {
-    "cart_outpost": {
-      "type": "sv-shell-cart-page",
-      "settings": {}
+    "cart_v2": {
+      "type": "sv-page-cart-v2",
+      "settings": {
+        "seo_title_override": "",
+        "seo_desc_override": ""
+      }
     }
   },
   "order": [
-    "cart_outpost"
+    "cart_v2"
   ]
 }

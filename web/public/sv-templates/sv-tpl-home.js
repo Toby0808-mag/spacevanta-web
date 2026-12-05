@@ -89,6 +89,8 @@
   }
 
   function bootHomeTemplate() {
+    var homeRoot = document.querySelector('[data-sv-template="home-v2"]');
+    if (homeRoot) document.documentElement.setAttribute('data-sv-r-level', 'Lv.4_STEADY_WAVE');
     var d = global.SVDriver || (global.SpaceVanta && global.SpaceVanta.driver);
     var s = global.SVEcoStore || (global.SpaceVanta && global.SpaceVanta.ecoStore);
     var rt = global.SVTemplateRuntime;
@@ -183,6 +185,7 @@
         }
 
         renderActiveScene();
+        document.documentElement.setAttribute('data-sv-r-level', 'Lv.4_STEADY_WAVE');
         if (rt) rt.fetchShippingV2();
       },
       onStoreUpdate: function () {

@@ -14,7 +14,7 @@
 
   var pathname = (global.location && global.location.pathname) || '';
   if (/^(\/[a-z]{2,3}-[a-z]{2})?\/checkout(\/|$)/i.test(pathname)) return;
-  if (global.SVTemplateRuntime && global.SVTemplateRuntime.version === '1.5.0') return;
+  if (global.SVTemplateRuntime && global.SVTemplateRuntime.version === '1.6.0') return;
 
   var SHIPPING_DEBOUNCE_MS = 300;
   var SHIPPING_CACHE_TTL_MS = 15000;
@@ -189,6 +189,39 @@
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: payload || {}
+    });
+  }
+
+  function fetchMtoQuoteCheckV2(payload) {
+    var d = getDriver();
+    if (!d) return Promise.resolve({ ok: false, reason: 'NO_DRIVER', data: null });
+    return d.fetchWorker('mto', '/v2/mto/quote-check', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: payload || {}
+    });
+  }
+
+  function fetchMtoManifestV2(modelId) {
+    var d = getDriver();
+    if (!d) return Promise.resolve({ ok: false, deferred: true, reason: 'NO_DRIVER', data: null });
+    return d.fetchWorker('mto', '/v2/mto-model/manifest', {
+      method: 'GET',
+      query: modelId ? { model_id: String(modelId) } : {}
+    }).then(function (res) {
+      if (!res || !res.ok) return { ok: false, deferred: true, reason: (res && res.reason) || 'DEFERRED', data: null };
+      return res;
+    }).catch(function () {
+      return { ok: false, deferred: true, reason: 'DEFERRED_TIMEOUT', data: null };
+    });
+  }
+
+  function fetchPrivilegeSamplesV2(market) {
+    var d = getDriver();
+    if (!d) return Promise.resolve({ ok: false, reason: 'NO_DRIVER', data: null });
+    return d.fetchWorker('privilege', '/v2/privilege/samples', {
+      method: 'GET',
+      query: { market: String(market || 'en-us') }
     });
   }
 
@@ -389,13 +422,16 @@
   }
 
   global.SVTemplateRuntime = {
-    version: '1.5.0',
+    version: '1.6.0',
     SHIPPING_DEBOUNCE_MS: SHIPPING_DEBOUNCE_MS,
     SHIPPING_CACHE_TTL_MS: SHIPPING_CACHE_TTL_MS,
     DESKTOP_RAF_IDLE_MS: DESKTOP_RAF_IDLE_MS,
     fetchShippingV2: fetchShippingV2,
     fetchCatalogV2: fetchCatalogV2,
     fetchBundleQuoteV2: fetchBundleQuoteV2,
+    fetchMtoQuoteCheckV2: fetchMtoQuoteCheckV2,
+    fetchMtoManifestV2: fetchMtoManifestV2,
+    fetchPrivilegeSamplesV2: fetchPrivilegeSamplesV2,
     createOnDemandRenderer: createOnDemandRenderer,
     initDesktopWaveAndCopySettle: initDesktopWaveAndCopySettle,
     triggerTactile: triggerTactile,

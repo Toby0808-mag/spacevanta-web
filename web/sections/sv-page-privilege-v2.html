@@ -1,0 +1,103 @@
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-wave.css" | asset_url() }}">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-privilege.css" | asset_url() }}">
+<script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
+<script defer src="{{ "sv-templates/sv-tpl-privilege.js" | asset_url() }}"></script>
+
+<div
+  data-sv-section="sv-page-privilege-v2"
+  data-sv-template="privilege-v2"
+  data-sv-sector="business"
+  data-sv-layout="editorial-flow"
+  data-sv-r-level="Lv.5_PEAK"
+>
+  <div data-sv-seo-shell="isolated">
+    {{#component "sv-seo-head" seo_page_kind="privilege" seo_title=section.settings.seo_title_override seo_description=section.settings.seo_desc_override seo_title_override=section.settings.seo_title_override seo_desc_override=section.settings.seo_desc_override /}}
+  </div>
+
+  <section class="sv-priv-hero sv-wave-scene" data-sv-depth="L1" aria-label="Space Vanta Privilege">
+    <div class="sv-priv-shell">
+      <div class="sv-priv-hero-grid">
+        <div class="sv-priv-visual sv-wave-z0" data-sv-spatial-portal="true">
+          <svg viewBox="0 0 960 620" role="img" aria-label="4000K seasonal tasting sampler vessels on warm stone">
+            <defs>
+              <linearGradient id="svPrivBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="rgb(249, 244, 236)"/>
+                <stop offset="100%" stop-color="rgb(225, 214, 198)"/>
+              </linearGradient>
+            </defs>
+            <rect width="960" height="620" fill="url(#svPrivBg)"/>
+            <rect y="400" width="960" height="220" fill="rgb(209, 194, 173)"/>
+            <circle cx="290" cy="360" r="88" fill="rgb(241, 236, 227)" stroke="rgb(203, 194, 181)" stroke-width="2"/>
+            <circle cx="485" cy="340" r="96" fill="rgb(44, 53, 69)"/>
+            <rect x="445" y="336" width="80" height="4" rx="2" fill="rgb(37, 99, 235)"/>
+            <circle cx="680" cy="365" r="82" fill="rgb(235, 227, 214)" stroke="rgb(203, 194, 181)" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <div class="sv-priv-hero-card sv-wave-z2" data-sv-seo-shell="isolated">
+          <p class="sv-priv-kicker"><span translate="no" class="notranslate">Privilege</span> · ZERO SUBSCRIPTION · ZERO EXTRA SHIPPING</p>
+          <h1 class="sv-priv-h1 sv-copy-reveal is-settled">Try Something New in Every Box, On Us.</h1>
+          <p class="sv-priv-lead">Enjoy a $0.00 seasonal tasting slot, micro-lot first access, and 30-second pantry restock with every routine box—no membership fees, ever.</p>
+          <div class="sv-priv-hero-meta" data-sv-z-zone="Z1">
+            <strong>$0.00 Included</strong>
+            <span data-sv-shipping-dynamic="ddp-eta" hidden></span>
+          </div>
+          <a class="sv-priv-cta-z1" data-sv-z-zone="Z1" href="#sv-privilege-samples">Select Your $0.00 Tasting Sample</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sv-priv-axis-band" data-sv-seo-shell="isolated" aria-label="Three Privilege Pillars">
+    <div class="sv-priv-shell">
+      <div class="sv-priv-axis">
+        <article class="sv-priv-pillar sv-copy-reveal is-settled" style="transition-delay: 0ms;">
+          <span class="sv-priv-step">01</span>
+          <h2>$0.00 Bonus Tasting Slot</h2>
+          <p>Pre-select one seasonal micro-lot pouch to ride along inside your routine box with zero extra freight.</p>
+        </article>
+        <article class="sv-priv-pillar sv-copy-reveal is-settled" style="transition-delay: 60ms;">
+          <span class="sv-priv-step">02</span>
+          <h2>Micro-Lot First Access</h2>
+          <p>Early access to small-batch harvests and kiln-fired stoneware editions before general catalog release.</p>
+        </article>
+        <article class="sv-priv-pillar sv-copy-reveal is-settled" style="transition-delay: 120ms;">
+          <span class="sv-priv-step">03</span>
+          <h2>30-Second Pantry Restock</h2>
+          <p>Reorder your exact past box with one tap—no subscriptions, no auto-billing, no lock-in.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="sv-privilege-samples" class="sv-priv-samples-band" aria-label="Seasonal Zero-Dollar Tasting Wall">
+    <div class="sv-priv-shell">
+      <div class="sv-priv-samples-head" data-sv-seo-shell="isolated">
+        <p class="sv-priv-kicker">THIS SEASON'S <span translate="no" class="notranslate">Privilege</span> TASTING WALL</p>
+        <h2>Choose 1 Complimentary Sample for Your Active Box</h2>
+        <p class="sv-priv-selected-banner" data-sv-priv-selected>Selected sample syncs automatically to Bundle Studio &amp; Cart.</p>
+      </div>
+      <div class="sv-priv-sample-grid" data-sv-priv-grid></div>
+    </div>
+  </section>
+
+  <section class="sv-priv-seo-band" data-sv-seo-shell="isolated" aria-label="Privilege Terms">
+    <div class="sv-priv-shell">
+      <details class="sv-seo-fold" open>
+        <summary>How <span translate="no" class="notranslate">Privilege</span> Works with DDP Consolidation</summary>
+        <p><span translate="no" class="notranslate">Privilege</span> complimentary tasting slots ship consolidated inside your Space Vanta box from Dongguan under Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (USCC: 91441900MAD1567G0A) with zero subscription fees and zero extra shipping charges.</p>
+      </details>
+    </div>
+  </section>
+</div>
+
+{{#schema}}
+{
+  "name": "SV Page Privilege v2",
+  "settings": [
+    { "type": "text", "id": "seo_title_override", "label": "SEO Title Override", "default": "" },
+    { "type": "text", "id": "seo_desc_override", "label": "SEO Description Override", "default": "" }
+  ],
+  "presets": [{ "name": "SV Page Privilege v2" }]
+}
+{{/schema}}

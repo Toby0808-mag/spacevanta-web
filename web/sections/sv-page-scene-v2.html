@@ -1,0 +1,138 @@
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-wave.css" | asset_url() }}">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-scene.css" | asset_url() }}">
+<script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
+<script defer src="{{ "sv-templates/sv-tpl-scene.js" | asset_url() }}"></script>
+
+<div
+  data-sv-section="sv-page-scene-v2"
+  data-sv-template="scene-v2"
+  data-sv-sector="business"
+  data-sv-layout="editorial-flow"
+  data-sv-r-level="Lv.5_PEAK"
+>
+  <div data-sv-seo-shell="isolated">
+    {{#component "sv-seo-head" seo_page_kind="scene" seo_title=section.settings.seo_title_override seo_description=section.settings.seo_desc_override seo_title_override=section.settings.seo_title_override seo_desc_override=section.settings.seo_desc_override /}}
+  </div>
+
+  <section class="sv-scene-hero sv-wave-scene" data-sv-depth="L1" aria-label="Curated Daily Routines">
+    <div class="sv-scene-shell">
+      <div class="sv-scene-header" data-sv-seo-shell="isolated">
+        <p class="sv-scene-kicker">CURATED DAILY ROUTINES · DUTIES-PAID ONE PARCEL</p>
+        <h1 class="sv-scene-h1 sv-copy-reveal is-settled">Start with a Curated Routine—or Swap Any Piece.</h1>
+        <p class="sv-scene-lead">Explore 4000K tabletop setups curated by our Dongguan team. Inspect original packaging and English over-labels before loading into your box.</p>
+      </div>
+
+      <div class="sv-scene-tabs" role="tablist" aria-label="Routine Presets">
+        <button type="button" class="sv-scene-tab sv-tactile-target is-active" role="tab" aria-selected="true" data-sv-scene-preset="morning-desk">Morning Pour-Over Desk</button>
+        <button type="button" class="sv-scene-tab sv-tactile-target" role="tab" aria-selected="false" data-sv-scene-preset="afternoon-matcha">Afternoon Matcha &amp; Pantry</button>
+        <button type="button" class="sv-scene-tab sv-tactile-target" role="tab" aria-selected="false" data-sv-scene-preset="evening-tabletop">Evening Tabletop Ritual</button>
+      </div>
+
+      <div class="sv-scene-stage-grid">
+        <div
+          class="sv-scene-canvas sv-wave-z0"
+          data-sv-spatial-portal="true"
+          data-sv-mobile-fov="38"
+          data-sv-mobile-fill="75%"
+          data-sv-mobile-priority="P2"
+        >
+          <svg viewBox="0 0 1280 720" role="img" aria-label="16:9 4000K lifestyle tabletop routine showcase">
+            <defs>
+              <linearGradient id="svSceneBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="rgb(249, 244, 236)"/>
+                <stop offset="60%" stop-color="rgb(236, 227, 213)"/>
+                <stop offset="100%" stop-color="rgb(218, 206, 188)"/>
+              </linearGradient>
+              <linearGradient id="svSceneTable" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="rgb(214, 198, 176)"/>
+                <stop offset="100%" stop-color="rgb(183, 164, 140)"/>
+              </linearGradient>
+            </defs>
+            <rect width="1280" height="720" fill="url(#svSceneBg)"/>
+            <rect y="455" width="1280" height="265" fill="url(#svSceneTable)"/>
+            <ellipse cx="370" cy="510" rx="140" ry="30" fill="rgba(45, 55, 72, 0.14)"/>
+            <rect x="295" y="255" width="150" height="245" rx="22" fill="rgb(43, 52, 68)"/>
+            <rect x="315" y="275" width="110" height="22" rx="10" fill="rgb(225, 221, 213)"/>
+            <rect x="335" y="340" width="70" height="5" rx="2.5" fill="rgb(37, 99, 235)"/>
+            <ellipse cx="645" cy="495" rx="108" ry="64" fill="rgb(242, 237, 228)"/>
+            <ellipse cx="645" cy="462" rx="100" ry="22" fill="rgb(228, 220, 207)"/>
+            <rect x="820" y="310" width="155" height="190" rx="16" fill="rgb(238, 232, 222)" stroke="rgb(206, 197, 184)" stroke-width="2"/>
+            <rect x="852" y="380" width="90" height="10" rx="5" fill="rgb(55, 65, 81)"/>
+            <rect x="866" y="402" width="62" height="7" rx="3.5" fill="rgb(112, 118, 128)"/>
+          </svg>
+
+          <button type="button" class="sv-scene-hotspot sv-wave-z1 sv-tactile-target is-selected" data-sv-scene-hotspot="0" style="left: 29%; top: 52%;" aria-label="Inspect Tumbler">01</button>
+          <button type="button" class="sv-scene-hotspot sv-wave-z1 sv-tactile-target" data-sv-scene-hotspot="1" style="left: 50%; top: 64%;" aria-label="Inspect Coaster Set">02</button>
+          <button type="button" class="sv-scene-hotspot sv-wave-z1 sv-tactile-target" data-sv-scene-hotspot="2" style="left: 70%; top: 56%;" aria-label="Inspect Pantry Pack">03</button>
+        </div>
+
+        <aside class="sv-scene-drawer sv-wave-z2" data-sv-scene-drawer aria-label="Packaging & Label Inspector">
+          <div class="sv-scene-drawer__head">
+            <span class="sv-scene-drawer__eyebrow" data-sv-scene-hs-pool>Bar &amp; Tabletop</span>
+            <h2 class="sv-scene-drawer__title" data-sv-scene-hs-title>Insulated Tabletop Tumbler</h2>
+            <div data-sv-scene-hs-tag>
+              {{#component "sv-fulfillment-tag" fulfillment_type="regular" /}}
+            </div>
+          </div>
+
+          <div class="sv-scene-pack-toggle" role="group" aria-label="Packaging Perspective">
+            <button type="button" class="sv-scene-pack-btn is-active" data-sv-pack-mode="original">Original Pack</button>
+            <button type="button" class="sv-scene-pack-btn" data-sv-pack-mode="overlabel">Dongguan English Over-Label</button>
+          </div>
+
+          <div class="sv-scene-pack-card" data-sv-pack-summary>
+            <strong>Original Factory Pack:</strong> Sealed 304 brushed stoneware-matte vessel with batch lot stamp inspected in Dongguan before consolidation.
+          </div>
+
+          <ul class="sv-scene-item-list" data-sv-scene-items></ul>
+
+          <p class="sv-scene-market-note" data-sv-scene-uk-guard hidden>UK Duty-Free Safe Routine: Net value verified under £135 threshold.</p>
+          <p class="sv-scene-market-note" data-sv-scene-ca-guard hidden>Canada Month-1 Selection: Compact Bar Tools &amp; 7-Day Custom Studio open now. Food &amp; beverage items unlock after CFIA onboarding.</p>
+        </aside>
+      </div>
+
+      <div class="sv-scene-decision-bar" data-sv-z-zone="Z1" aria-label="Routine Three-Exit Decision Bar">
+        <div class="sv-scene-decision-meta">
+          <strong data-sv-scene-total>$66.00</strong>
+          <span data-sv-shipping-dynamic="ddp-eta" hidden></span>
+        </div>
+        <div class="sv-scene-decision-actions">
+          <button type="button" class="sv-btn-z1-primary" data-sv-scene-add-all>Add Entire Routine to Box</button>
+          <a class="sv-btn-z1-secondary" href="/pages/bundles" data-sv-scene-open-bundle>Swap in 3D Bundle Studio</a>
+          <a class="sv-btn-z1-ghost" href="/collections/all" data-sv-scene-shop-single>Shop Individual Pieces</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sv-scene-mto-funnel" data-sv-seo-shell="isolated" aria-label="Bespoke Made-to-Order Studio">
+    <div class="sv-scene-shell sv-scene-mto-funnel__inner">
+      <div>
+        <p class="sv-scene-funnel-kicker">MADE-TO-ORDER ARCHITECTURAL CRAFT</p>
+        <h2>Need Made-to-Measure Cabinetry or Heavy Custom Joinery?</h2>
+        <p>Step into our Made-to-Order Studio for $0 deposit custom inquiries with 72-hour human engineer confirmation.</p>
+      </div>
+      <a class="sv-btn-funnel" href="/pages/made-to-order">Explore Custom Studio</a>
+    </div>
+  </section>
+
+  <section class="sv-scene-seo-band" data-sv-seo-shell="isolated" aria-label="Routine Guide">
+    <div class="sv-scene-shell">
+      <details class="sv-seo-fold" open>
+        <summary>How Space Vanta Routines Consolidate in One DDP Parcel</summary>
+        <p>Every routine combines daily pantry staples, compact bar tools, and optional 7-day engraved gifts in a single duties-paid shipment from Dongguan, China, operated exclusively by Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (USCC: 91441900MAD1567G0A).</p>
+      </details>
+    </div>
+  </section>
+</div>
+
+{{#schema}}
+{
+  "name": "SV Page Scene v2",
+  "settings": [
+    { "type": "text", "id": "seo_title_override", "label": "SEO Title Override", "default": "" },
+    { "type": "text", "id": "seo_desc_override", "label": "SEO Description Override", "default": "" }
+  ],
+  "presets": [{ "name": "SV Page Scene v2" }]
+}
+{{/schema}}
