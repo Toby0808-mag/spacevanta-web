@@ -50,7 +50,8 @@
         data-sv-vp-slot="pdp-gallery-zoom"
       >
         <div class="sv-pdp-stage" data-sv-pdp-stage>
-          {{#for media in product.media | limit(4)}}
+          {{#var pdp_top_media = product.media | slice(0, len = 4) /}}
+          {{#for media in pdp_top_media}}
             <figure
               class="sv-pdp-stage__frame"
               data-sv-stage-panel="{{ forloop.index0 }}"
