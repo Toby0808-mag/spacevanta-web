@@ -1,42 +1,46 @@
 /* Space Vanta Theme v2.0 — Global Soft-FX & Motion Bedrock (SFX-1 ~ SFX-4 · L5@v01)
  * Pure transform / opacity compositor motion, CLS = 0; Z0/Z1/Trust/reduced-motion permanently silent.
  */
-[data-sv-fx] { opacity: 1; transform: none; }
+@layer sv.tokens, sv.bedrock, sv.layout, sv.template, sv.locks;
 
-@media (prefers-reduced-motion: no-preference) {
-  /* SFX-1 Global Non-Blocking Opening Seam (<=1.8s Desktop / <=1.2s Mobile, skipped on r1) */
-  html:not([data-sv-fx-tier="r1"]) .sv-sfx1-seam {
-    display: block;
-    height: 2px;
-    background: var(--sv-fx-seam-grad);
-    transform-origin: center;
-    animation: svSfx1Draw 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  @keyframes svSfx1Draw { from { transform: scaleX(0); opacity: 0.4; } to { transform: scaleX(1); opacity: 1; } }
+@layer sv.bedrock {
+  [data-sv-fx] { opacity: 1; transform: none; }
 
-  /* SFX-2-FSP Blue Seam Free-Shipping / Routine Progress Track (track only; Z1 numbers stay static) */
-  .sv-fsp-track { position: relative; height: 5px; background: var(--sv-border-warm); border-radius: 99px; overflow: hidden; }
-  .sv-fsp-fill { height: 100%; background: var(--sv-fx-seam-grad); transform-origin: left center; transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1); }
-  .sv-fsp-track.is-sweeping::after {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(90deg, transparent 0%, var(--sv-seam-aura) 50%, transparent 100%);
-    animation: svFspSweep 560ms ease-out 1;
-  }
-  @keyframes svFspSweep { from { transform: translate3d(-100%, 0, 0); } to { transform: translate3d(100%, 0, 0); } }
+  @media (prefers-reduced-motion: no-preference) {
+    /* SFX-1 Global Non-Blocking Opening Seam (<=1.8s Desktop / <=1.2s Mobile, skipped on r1) */
+    html:not([data-sv-fx-tier="r1"]) .sv-sfx1-seam {
+      display: block;
+      height: 2px;
+      background: var(--sv-fx-seam-grad);
+      transform-origin: center;
+      animation: svSfx1Draw 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes svSfx1Draw { from { transform: scaleX(0); opacity: 0.4; } to { transform: scaleX(1); opacity: 1; } }
 
-  /* Template-Private Typography Motion (W): r3 translate+fade, r2 fade-only, r1 static */
-  html[data-sv-fx-tier="r3"] [data-sv-sector="business"] [data-sv-fx="typo-curtain"]:not([data-sv-lcp="true"]):not(.is-revealed),
-  html[data-sv-fx-tier="r3"] [data-sv-sector="business"] [data-sv-fx="typo-stagger"]:not([data-sv-lcp="true"]):not(.is-revealed) {
-    opacity: 0; transform: translate3d(0, 12px, 0);
+    /* SFX-2-FSP Blue Seam Free-Shipping / Routine Progress Track (track only; Z1 numbers stay static) */
+    .sv-fsp-track { position: relative; height: 5px; background: var(--sv-border-warm); border-radius: 99px; overflow: hidden; }
+    .sv-fsp-fill { height: 100%; background: var(--sv-fx-seam-grad); transform-origin: left center; transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .sv-fsp-track.is-sweeping::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent 0%, var(--sv-seam-aura) 50%, transparent 100%);
+      animation: svFspSweep 560ms ease-out 1;
+    }
+    @keyframes svFspSweep { from { transform: translate3d(-100%, 0, 0); } to { transform: translate3d(100%, 0, 0); } }
+
+    /* Template-Private Typography Motion (W): r3 translate+fade, r2 fade-only, r1 static */
+    html[data-sv-fx-tier="r3"] [data-sv-sector="business"] [data-sv-fx="typo-curtain"]:not([data-sv-lcp="true"]):not(.is-revealed),
+    html[data-sv-fx-tier="r3"] [data-sv-sector="business"] [data-sv-fx="typo-stagger"]:not([data-sv-lcp="true"]):not(.is-revealed) {
+      opacity: 0; transform: translate3d(0, 12px, 0);
+    }
+    html[data-sv-fx-tier="r3"] [data-sv-fx="typo-curtain"].is-revealed,
+    html[data-sv-fx-tier="r3"] [data-sv-fx="typo-stagger"].is-revealed {
+      opacity: 1; transform: translate3d(0, 0, 0);
+      transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1), opacity 340ms ease-out;
+      transition-delay: calc(var(--sv-stagger-idx, 0) * 60ms);
+    }
+    html[data-sv-fx-tier="r2"] [data-sv-sector="business"] [data-sv-fx="typo-curtain"]:not([data-sv-lcp="true"]):not(.is-revealed),
+    html[data-sv-fx-tier="r2"] [data-sv-sector="business"] [data-sv-fx="typo-stagger"]:not([data-sv-lcp="true"]):not(.is-revealed) { opacity: 0; }
+    html[data-sv-fx-tier="r2"] [data-sv-fx="typo-curtain"].is-revealed,
+    html[data-sv-fx-tier="r2"] [data-sv-fx="typo-stagger"].is-revealed { opacity: 1; transition: opacity 220ms ease-out; }
   }
-  html[data-sv-fx-tier="r3"] [data-sv-fx="typo-curtain"].is-revealed,
-  html[data-sv-fx-tier="r3"] [data-sv-fx="typo-stagger"].is-revealed {
-    opacity: 1; transform: translate3d(0, 0, 0);
-    transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1), opacity 340ms ease-out;
-    transition-delay: calc(var(--sv-stagger-idx, 0) * 60ms);
-  }
-  html[data-sv-fx-tier="r2"] [data-sv-sector="business"] [data-sv-fx="typo-curtain"]:not([data-sv-lcp="true"]):not(.is-revealed),
-  html[data-sv-fx-tier="r2"] [data-sv-sector="business"] [data-sv-fx="typo-stagger"]:not([data-sv-lcp="true"]):not(.is-revealed) { opacity: 0; }
-  html[data-sv-fx-tier="r2"] [data-sv-fx="typo-curtain"].is-revealed,
-  html[data-sv-fx-tier="r2"] [data-sv-fx="typo-stagger"].is-revealed { opacity: 1; transition: opacity 220ms ease-out; }
 }

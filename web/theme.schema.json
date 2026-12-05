@@ -2154,9 +2154,23 @@
         },
         {
           "type": "text",
+          "id": "sv_api_base",
+          "label": "Unified API Base URL (Optional)",
+          "info": "Optional base origin (e.g. https://api.spacevanta.com) used when relative paths or unified gateway routes are configured.",
+          "default": ""
+        },
+        {
+          "type": "text",
           "id": "sv_endpoint_market",
           "label": "t:settings_schema.sv_dna.settings.sv_endpoint_market.label",
           "info": "t:settings_schema.sv_dna.settings.sv_endpoint_market.info",
+          "default": "https://space-vanta-market-festival.huzetao.workers.dev"
+        },
+        {
+          "type": "text",
+          "id": "sv_endpoint_festival",
+          "label": "Festival / Season Worker Endpoint (L-FEST-01)",
+          "info": "Read-only Season / Festival Worker URL (aliases sv_endpoint_market).",
           "default": "https://space-vanta-market-festival.huzetao.workers.dev"
         },
         {
@@ -2182,6 +2196,13 @@
         },
         {
           "type": "text",
+          "id": "sv_endpoint_mto_status",
+          "label": "MTO Status Worker Endpoint (L-MTO-01)",
+          "info": "Canonical MTO status Worker URL (aliases sv_endpoint_mto).",
+          "default": "https://space-vanta-mto-status.huzetao.workers.dev"
+        },
+        {
+          "type": "text",
           "id": "sv_endpoint_promotion",
           "label": "t:settings_schema.sv_dna.settings.sv_endpoint_promotion.label",
           "info": "t:settings_schema.sv_dna.settings.sv_endpoint_promotion.info",
@@ -2190,9 +2211,37 @@
         {
           "type": "text",
           "id": "sv_endpoint_catalog",
-          "label": "Catalog Worker Endpoint (Stage 2 L-B)",
+          "label": "Catalog Worker Endpoint (Stage 2 L-CATALOG-01)",
           "info": "Leave empty until Codex opens catalog Worker in Stage 2; silent fallback when empty or >3000ms.",
           "default": ""
+        },
+        {
+          "type": "text",
+          "id": "sv_endpoint_mto_model",
+          "label": "MTO Model Worker Endpoint (Deferred L-MTO-MODEL-01)",
+          "info": "Leave empty until approved and deployed; silent UNLINKED fallback when empty.",
+          "default": ""
+        },
+        {
+          "type": "textarea",
+          "id": "sv_extra_workers_json",
+          "label": "Future Arbitrary Workers JSON Map",
+          "info": "Zero-code JSON map of arbitrary workerKey -> URL or {url, timeoutMs, method}. Malformed JSON silently falls back to {}.",
+          "default": "{}"
+        },
+        {
+          "type": "text",
+          "id": "sv_worker_registry_url",
+          "label": "Remote Read-Only Worker Registry URL (Optional)",
+          "info": "Optional read-only JSON registry URL (2000ms hard timeout, silent skip on error).",
+          "default": ""
+        },
+        {
+          "type": "text",
+          "id": "sv_allowed_worker_origins",
+          "label": "Trusted Worker Origin Whitelist",
+          "info": "Comma-separated HTTPS origins/wildcards. Same-origin paths allowed; *.r2.dev, javascript:, data:, and untrusted domains are permanently blocked.",
+          "default": "https://api.spacevanta.com,https://assets.spacevanta.com,https://spacevanta.com,https://*.spacevanta.com,https://space-vanta-*.huzetao.workers.dev"
         },
         {
           "type": "text",
@@ -2200,6 +2249,20 @@
           "label": "t:settings_schema.sv_dna.settings.sv_models_base.label",
           "info": "t:settings_schema.sv_dna.settings.sv_models_base.info",
           "default": "https://assets.spacevanta.com/"
+        },
+        {
+          "type": "text",
+          "id": "sv_manifest_url",
+          "label": "Custom MODEL_MANIFEST.json URL (Optional)",
+          "info": "Optional explicit R2 custom-domain path to MODEL_MANIFEST.json (never r2.dev).",
+          "default": ""
+        },
+        {
+          "type": "text",
+          "id": "sv_fx_profile_base",
+          "label": "Model FX Profile Base URL (Optional)",
+          "info": "Optional custom-domain base URL for per-model FX profile JSON files.",
+          "default": ""
         },
         {
           "type": "select",
@@ -2226,6 +2289,22 @@
           "id": "sv_season_enabled",
           "label": "t:settings_schema.sv_dna.settings.sv_season_enabled.label",
           "default": true
+        },
+        {
+          "type": "select",
+          "id": "sv_season_override",
+          "label": "Season Override",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Auto (Follow Worker)"
+            },
+            {
+              "value": "off",
+              "label": "Off (Force Disabled)"
+            }
+          ]
         },
         {
           "type": "checkbox",

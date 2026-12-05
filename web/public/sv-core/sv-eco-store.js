@@ -192,6 +192,10 @@
   var state = loadPersistedState();
 
   function clone(obj) {
+    if (obj === null || typeof obj !== 'object') return obj;
+    if (typeof global.structuredClone === 'function') {
+      return safe(function () { return global.structuredClone(obj); }, safe(function () { return JSON.parse(JSON.stringify(obj)); }, obj));
+    }
     return safe(function () { return JSON.parse(JSON.stringify(obj)); }, obj);
   }
 
@@ -524,6 +528,97 @@
     return params.length ? '?' + params.join('&') : '';
   }
 
+  /* ---- H-05: Namespace-Isolated Branch Template State Slices ---- */
+  var PROTECTED_SLICE_NAMESPACES = Object.create(null);
+  [
+    'boxes', 'market', 'currency', 'viewMode', 'view_mode', 'caGate',
+    'ca_month1_gate', 'shipping', 'shipping_quote', 'cart', 'cart_items',
+    'singleItems', 'privilegeSample', 'selected_privilege_tasting_sku',
+    'active_box_id', 'active_scene_slug', 'mto_draft_spec', 'inspected_item',
+    'schema_version'
+  ].forEach(function (k) { PROTECTED_SLICE_NAMESPACES[k] = true; });
+
+  var slices = Object.create(null);
+
+  function registerSlice(namespace, initialState, reducerFn) {
+    var ns = String(namespace || '').trim();
+    if (!ns || !/^[a-zA-Z0-9_-]{1,48}$/.test(ns)) {
+      return { ok: false, reason: 'INVALID_NAMESPACE' };
+    }
+    if (PROTECTED_SLICE_NAMESPACES[ns]) {
+      return { ok: false, reason: 'PROTECTED_NAMESPACE' };
+    }
+    if (slices[ns]) {
+      return { ok: false, reason: 'DUPLICATE_SLICE' };
+    }
+    if (reducerFn !== undefined && typeof reducerFn !== 'function') {
+      return { ok: false, reason: 'INVALID_REDUCER' };
+    }
+    var defaultReducer = function (prev, action) {
+      if (action && action.payload && typeof action.payload === 'object' && prev && typeof prev === 'object') {
+        return Object.assign({}, prev, action.payload);
+      }
+      return prev;
+    };
+    slices[ns] = {
+      state: clone(initialState === undefined ? {} : initialState),
+      reducer: reducerFn || defaultReducer,
+      listeners: []
+    };
+    return { ok: true, namespace: ns };
+  }
+
+  function getSlice(namespace) {
+    var ns = String(namespace || '').trim();
+    if (!slices[ns]) return null;
+    return clone(slices[ns].state);
+  }
+
+  function dispatchSlice(namespace, action) {
+    var ns = String(namespace || '').trim();
+    var entry = slices[ns];
+    if (!entry) return null;
+    var prev = clone(entry.state);
+    var next = prev;
+    var errored = false;
+    try {
+      var reduced = entry.reducer(prev, action || {});
+      if (reduced !== undefined) next = clone(reduced);
+    } catch (e) {
+      errored = true;
+      next = prev;
+    }
+    if (errored) return clone(entry.state);
+    entry.state = next;
+    var snapshot = clone(entry.state);
+    entry.listeners.slice().forEach(function (fn) {
+      safe(function () { fn(clone(snapshot), action || {}); }, undefined);
+    });
+    emit('sv:eco:slice', { namespace: ns, action: action || {}, state: snapshot });
+    return clone(snapshot);
+  }
+
+  function subscribeSlice(namespace, listenerFn) {
+    var ns = String(namespace || '').trim();
+    var entry = slices[ns];
+    if (!entry || typeof listenerFn !== 'function') return function () {};
+    entry.listeners.push(listenerFn);
+    var active = true;
+    return function () {
+      if (!active) return;
+      active = false;
+      var idx = entry.listeners.indexOf(listenerFn);
+      if (idx !== -1) entry.listeners.splice(idx, 1);
+    };
+  }
+
+  function unregisterSlice(namespace) {
+    var ns = String(namespace || '').trim();
+    if (!slices[ns]) return false;
+    delete slices[ns];
+    return true;
+  }
+
   global.addEventListener('storage', function (e) {
     if (e && e.key === STORAGE_KEY) {
       state = loadPersistedState();
@@ -535,7 +630,7 @@
   syncDocumentAttributes();
 
   SV.ecoStore = global.SVEcoStore = {
-    version: '2.0.0',
+    version: '2.1.0',
     MARKETS: MARKETS,
     getState: getState,
     getMarketMeta: getMarketMeta,
@@ -560,6 +655,11 @@
     setShippingQuote: setShippingQuote,
     addToCart: addToCart,
     getCartCount: getCartCount,
-    toHandoffQuery: toHandoffQuery
+    toHandoffQuery: toHandoffQuery,
+    registerSlice: registerSlice,
+    getSlice: getSlice,
+    dispatchSlice: dispatchSlice,
+    subscribeSlice: subscribeSlice,
+    unregisterSlice: unregisterSlice
   };
 })(window);

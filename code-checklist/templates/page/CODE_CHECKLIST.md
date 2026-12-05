@@ -1,7 +1,7 @@
 # Antigravity 代码清单：模板「page」内部代码
 
 PULLED_SHA: fe170eaa9f015c4d997c20fb01bec66abffdfa97
-UPDATED_AT: 2026-12-05 06:41
+UPDATED_AT: 2026-12-05 12:06
 UPDATED_BY: ag/theme-v2-clean
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
@@ -13,17 +13,18 @@ LOCK|ag/theme-v2-clean|web/templates/page.bundles.json|fe170eaa9f|2026-12-05 06:
 
 ## 2. 文件台账
 <!-- FILES -->
-FILE|web/templates/page.bundles.json|4f2b7d074d50|04ca6a2|L5@v01|ag
-FILE|web/templates/page.lab-reports.json|57fba871ae18|-|L5@v01|ag
-FILE|web/templates/page.mto.json|1d18c65aa69c|04ca6a2|L5@v01|ag
-FILE|web/templates/page.privilege.json|c8d44c5517c1|-|L5@v01|ag
-FILE|web/templates/page.routines.json|f6d04df9cc81|04ca6a2|L5@v01|ag
-FILE|web/templates/page.trust-policy.json|52b6131d5f67|-|L5@v01|ag
+FILE|web/templates/page.bundles.json|4f2b7d074d50|b1165a8|L5@v01|ag
+FILE|web/templates/page.lab-reports.json|57fba871ae18|b1165a8|L5@v01|ag
+FILE|web/templates/page.mto.json|1d18c65aa69c|b1165a8|L5@v01|ag
+FILE|web/templates/page.privilege.json|c8d44c5517c1|b1165a8|L5@v01|ag
+FILE|web/templates/page.routines.json|f6d04df9cc81|b1165a8|L5@v01|ag
+FILE|web/templates/page.trust-policy.json|52b6131d5f67|b1165a8|L5@v01|ag
 <!-- /FILES -->
 
 ## 3. 变更记录
 <!-- CHANGES -->
 CHG|2026-12-05 06:41|ag/theme-v2-clean|L5@v01|无文件变动
+CHG|2026-12-05 12:06|ag/theme-v2-clean|L5@v01|A:web/templates/page.bundles.json A:web/templates/page.lab-reports.json A:web/templates/page.mto.json A:web/templates/page.privilege.json A:web/templates/page.routines.json A:web/templates/page.trust-policy.json
 <!-- /CHANGES -->
 
 ## 4. 拉取记录

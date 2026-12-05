@@ -260,17 +260,27 @@
         "sv_dna_paper": "#F7F1E7",
         "sv_dna_ink": "#252321",
         "sv_dna_seam": "#1D6BFF",
+        "sv_api_base": "",
         "sv_endpoint_market": "https://space-vanta-market-festival.huzetao.workers.dev",
+        "sv_endpoint_festival": "https://space-vanta-market-festival.huzetao.workers.dev",
         "sv_endpoint_shipping": "https://space-vanta-shipping-intelligence.huzetao.workers.dev",
         "sv_endpoint_bundle": "https://space-vanta-bundle.huzetao.workers.dev",
         "sv_endpoint_mto": "https://space-vanta-mto-status.huzetao.workers.dev",
+        "sv_endpoint_mto_status": "https://space-vanta-mto-status.huzetao.workers.dev",
         "sv_endpoint_promotion": "https://space-vanta-promotion.huzetao.workers.dev",
         "sv_endpoint_catalog": "",
+        "sv_endpoint_mto_model": "",
+        "sv_extra_workers_json": "{}",
+        "sv_worker_registry_url": "",
+        "sv_allowed_worker_origins": "https://api.spacevanta.com,https://assets.spacevanta.com,https://spacevanta.com,https://*.spacevanta.com,https://space-vanta-*.huzetao.workers.dev",
         "sv_default_market": "us",
         "sv_season_enabled": true,
+        "sv_season_override": "auto",
         "sv_ca_phase1_nonfood_only": true,
         "sv_fx_enabled": true,
-        "sv_models_base": "https://assets.spacevanta.com/"
+        "sv_models_base": "https://assets.spacevanta.com/",
+        "sv_manifest_url": "",
+        "sv_fx_profile_base": ""
       }
     }
   }

@@ -20,9 +20,11 @@ REVIEW|2026-12-05 06:28|ag/theme-v2-clean|3d-driver,bedrock,seo,shopline-syntax,
 ## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
 <!-- TRIES -->
 TRY|T0001|2026-12-05 06:41|ag/theme-v2-clean|PASS|3d-driver,bedrock,seo,shopline-syntax,softfx,theme-v2|Theme v2.0 Stage 1 Clean-Slate Bedrock (L5@v01)|46-file clean OS 3.0 chassis (96.2% leaner than v1-3-2), zero bare hex outside sv-dna/dna.css, AAA 13.94:1 CTA & 10.91:1 gunmetal, 3-wing Desktop & 375px Tri-State Sheet with pan-y anti-scroll-jacking, native dialog overscroll-behavior:contain drawer, 5-class R2 fault fallback & dynamic shipping timeout hidden — 100% Playwright PASS|-
+TRY|T0002|2026-12-05 12:06|ag/theme-v2-clean|PASS|3d-driver,bedrock,css-layers,stress-test,theme-v2,worker-registry|Stage 1 Stress-Test Hardening Patch H-01~H-05|Caught two real edge cases during Playwright stress testing: (1) loadR2Model default stub profile_sha256 caused false SHA256_MISMATCH when manifestUrl was passed without profileUrl (fixed by defaulting stub model_sha256 to empty string); (2) scoping mobile .sv-studio-stage-canvas min-height:40vh to studio-3wing shifted PDP mobile 10_pdp_4a_mobile_375x812.png by 35px (fixed by keeping shared stage canvas responsive height unscoped in @layer sv.layout). Re-ran Stress-A~E: 5/5 PASS, 0 page errors, 0/14 screenshot pixel drift (0.0000%)|Fixed before freeze
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）
 <!-- SUCCESS -->
 SUCC|T0001|2026-12-05 06:41|3d-driver,bedrock,seo,shopline-syntax,softfx,theme-v2|Stage 2 vertical slice (Home + Bundle real R2 spatial interaction & fixed SEO) after Gemini STAGE1_BEDROCK=PASS
+SUCC|T0002|2026-12-05 12:06|3d-driver,bedrock,css-layers,stress-test,theme-v2,worker-registry|H-01 dynamic Worker registry + H-02/H-03 4K-12K progressive loader & WebGPU-ready backend + H-04 5-layer CSS isolation + H-05 store slices & template plugins verified 100% PASS with 0-pixel visual regression; ready for STRESS_PASS & BEDROCK_FROZEN
 <!-- /SUCCESS -->

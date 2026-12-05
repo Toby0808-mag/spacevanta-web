@@ -26,20 +26,29 @@
   var host = document.querySelector('[data-sv-dna]');
   var ds = (host && host.dataset) || {};
   var cfg = SV.config = {
+    apiBase: ds.apiBase || '',
     endpoints: {
-      market: ds.endpointMarket || '',
+      market: ds.endpointMarket || ds.endpointFestival || '',
+      festival: ds.endpointFestival || ds.endpointMarket || '',
       shipping: ds.endpointShipping || '',
       bundle: ds.endpointBundle || '',
-      mto: ds.endpointMto || '',
+      mto: ds.endpointMto || ds.endpointMtoStatus || '',
+      mto_status: ds.endpointMtoStatus || ds.endpointMto || '',
       promotion: ds.endpointPromotion || '',
-      catalog: ds.endpointCatalog || ''
+      catalog: ds.endpointCatalog || '',
+      mto_model: ds.endpointMtoModel || ''
     },
+    workerRegistryUrl: ds.workerRegistryUrl || '',
+    allowedWorkerOrigins: ds.allowedWorkerOrigins || '',
     modelsBase: ds.modelsBase || 'https://assets.spacevanta.com/',
+    manifestUrl: ds.manifestUrl || '',
+    fxProfileBase: ds.fxProfileBase || '',
     defaultMarket: (ds.defaultMarket || 'us').toLowerCase(),
     storeCountry: (ds.country || '').toUpperCase(),
     locale: ds.locale || '',
     pageType: ds.pageType || '',
-    seasonEnabled: ds.seasonEnabled !== 'false',
+    seasonEnabled: ds.seasonEnabled !== 'false' && (ds.seasonOverride || 'auto').toLowerCase() !== 'off',
+    seasonOverride: (ds.seasonOverride || 'auto').toLowerCase(),
     timeout: 3000
   };
 

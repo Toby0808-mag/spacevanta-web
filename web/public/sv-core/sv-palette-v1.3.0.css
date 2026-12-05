@@ -4,48 +4,52 @@
  * literals appear outside sv-dna/dna.css while remaining 100% standalone-safe.
  * ============================================================================ */
 
-:root {
-  /* E0: Warm Oat Paper & Ink */
-  --sv-paper: rgb(247, 241, 231);
-  --svd-paper: rgb(247, 241, 231);
-  --sv-paper-subtle: rgb(237, 229, 216);
-  --svd-paper-subtle: rgb(237, 229, 216);
-  --sv-surface-warm: rgb(250, 245, 236);
-  --svd-surface-warm: rgb(250, 245, 236);
-  --sv-ink: rgb(37, 35, 33);
-  --svd-ink: rgb(37, 35, 33);
-  --sv-ink-muted: rgb(94, 89, 84);
-  --svd-ink-muted: rgb(94, 89, 84);
-  --sv-border-warm: rgb(221, 211, 196);
-  --svd-border-warm: rgb(221, 211, 196);
+@layer sv.tokens, sv.bedrock, sv.layout, sv.template, sv.locks;
 
-  /* E1: Gunmetal, Silver & Verified Sage */
-  --sv-gunmetal: rgb(49, 53, 64);
-  --svd-gunmetal: rgb(49, 53, 64);
-  --sv-silver: rgb(219, 217, 218);
-  --svd-silver: rgb(219, 217, 218);
-  --sv-verified-sage: rgb(46, 90, 68);
-  --sv-verified-sage-bg: rgb(230, 240, 234);
+@layer sv.tokens {
+  :root {
+    /* E0: Warm Oat Paper & Ink */
+    --sv-paper: rgb(247, 241, 231);
+    --svd-paper: rgb(247, 241, 231);
+    --sv-paper-subtle: rgb(237, 229, 216);
+    --svd-paper-subtle: rgb(237, 229, 216);
+    --sv-surface-warm: rgb(250, 245, 236);
+    --svd-surface-warm: rgb(250, 245, 236);
+    --sv-ink: rgb(37, 35, 33);
+    --svd-ink: rgb(37, 35, 33);
+    --sv-ink-muted: rgb(94, 89, 84);
+    --svd-ink-muted: rgb(94, 89, 84);
+    --sv-border-warm: rgb(221, 211, 196);
+    --svd-border-warm: rgb(221, 211, 196);
 
-  /* E2: Seam Accent (never small body hyperlink) */
-  --sv-seam: rgb(29, 107, 255);
-  --svd-seam: rgb(29, 107, 255);
-  --sv-seam-aura: rgb(229, 255, 255);
-  --svd-seam-aura: rgb(229, 255, 255);
+    /* E1: Gunmetal, Silver & Verified Sage */
+    --sv-gunmetal: rgb(49, 53, 64);
+    --svd-gunmetal: rgb(49, 53, 64);
+    --sv-silver: rgb(219, 217, 218);
+    --svd-silver: rgb(219, 217, 218);
+    --sv-verified-sage: rgb(46, 90, 68);
+    --sv-verified-sage-bg: rgb(230, 240, 234);
 
-  /* V-A Soft-FX Composite Tokens */
-  --sv-fx-warm-sheen: linear-gradient(135deg, rgba(250, 245, 236, 0.96) 0%, rgba(237, 229, 216, 0.88) 100%);
-  --sv-fx-seam-grad: linear-gradient(90deg, rgb(138, 184, 230) 0%, rgb(229, 255, 255) 48%, rgb(46, 120, 255) 100%);
-  --sv-fx-silver-rim: linear-gradient(125deg, rgb(242, 241, 240) 0%, rgb(219, 217, 218) 72%, rgb(229, 242, 250) 100%);
-  --sv-fx-aura-glow: radial-gradient(circle, rgba(229, 255, 255, 0.62) 0%, rgba(125, 173, 222, 0.16) 46%, transparent 72%);
-  --sv-shadow-warm: 0 18px 42px rgba(37, 35, 33, 0.08);
-  --sv-backdrop-scrim: rgba(37, 35, 33, 0.36);
+    /* E2: Seam Accent (never small body hyperlink) */
+    --sv-seam: rgb(29, 107, 255);
+    --svd-seam: rgb(29, 107, 255);
+    --sv-seam-aura: rgb(229, 255, 255);
+    --svd-seam-aura: rgb(229, 255, 255);
 
-  /* Anti-Flatness Lifestyle Spacing & Radius Scale */
-  --sv-space-section: clamp(3rem, 7vw, 6rem);
-  --sv-space-block: clamp(1.5rem, 3vw, 2.75rem);
-  --sv-radius-sm: 6px;
-  --sv-radius-md: 12px;
-  --sv-radius-lg: 16px;
-  --sv-hud-h: 62px;
+    /* V-A Soft-FX Composite Tokens */
+    --sv-fx-warm-sheen: linear-gradient(135deg, rgba(250, 245, 236, 0.96) 0%, rgba(237, 229, 216, 0.88) 100%);
+    --sv-fx-seam-grad: linear-gradient(90deg, rgb(138, 184, 230) 0%, rgb(229, 255, 255) 48%, rgb(46, 120, 255) 100%);
+    --sv-fx-silver-rim: linear-gradient(125deg, rgb(242, 241, 240) 0%, rgb(219, 217, 218) 72%, rgb(229, 242, 250) 100%);
+    --sv-fx-aura-glow: radial-gradient(circle, rgba(229, 255, 255, 0.62) 0%, rgba(125, 173, 222, 0.16) 46%, transparent 72%);
+    --sv-shadow-warm: 0 18px 42px rgba(37, 35, 33, 0.08);
+    --sv-backdrop-scrim: rgba(37, 35, 33, 0.36);
+
+    /* Anti-Flatness Lifestyle Spacing & Radius Scale */
+    --sv-space-section: clamp(3rem, 7vw, 6rem);
+    --sv-space-block: clamp(1.5rem, 3vw, 2.75rem);
+    --sv-radius-sm: 6px;
+    --sv-radius-md: 12px;
+    --sv-radius-lg: 16px;
+    --sv-hud-h: 62px;
+  }
 }
