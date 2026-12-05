@@ -1,15 +1,16 @@
 {
   "sections": {
-    "commerce": {
-      "type": "sv-shell-commerce",
+    "pdp_v2": {
+      "type": "sv-page-pdp-v2",
       "settings": {
-        "commerce_mode": "pdp",
         "fulfillment_type": "regular",
-        "bundle_eligible": true
+        "bundle_eligible": true,
+        "seo_title_override": "",
+        "seo_desc_override": ""
       }
     }
   },
   "order": [
-    "commerce"
+    "pdp_v2"
   ]
 }

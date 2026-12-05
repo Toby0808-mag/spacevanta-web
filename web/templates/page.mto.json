@@ -6,6 +6,13 @@
         "studio_mode": "mto"
       }
     },
+    "mto_v2": {
+      "type": "sv-page-mto-v2",
+      "settings": {
+        "seo_title_override": "",
+        "seo_desc_override": ""
+      }
+    },
     "hud": {
       "type": "sv-z1-hud",
       "settings": {}
@@ -13,6 +20,7 @@
   },
   "order": [
     "studio",
+    "mto_v2",
     "hud"
   ]
 }

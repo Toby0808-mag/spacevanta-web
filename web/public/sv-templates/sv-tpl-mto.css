@@ -1,0 +1,286 @@
+/* ============================================================================
+ * Space Vanta Theme v2.0 — Stage 2 Slice 2: MTO v2 Styles (POOL-08)
+ * 100% inside @layer sv.template | zero important overrides | zero bare Hex
+ * ============================================================================ */
+@layer sv.template {
+  [data-sv-template="mto-v2"] {
+    background: var(--sv-paper);
+    color: var(--sv-ink);
+  }
+
+  .sv-mto-shell {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .sv-mto-studio {
+    padding: 32px 0 44px;
+  }
+
+  .sv-mto-header {
+    max-width: 760px;
+    margin-bottom: 20px;
+  }
+
+  .sv-mto-kicker {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sv-ink-muted);
+    margin: 0 0 8px;
+  }
+
+  .sv-mto-h1 {
+    font-size: clamp(28px, 3.5vw, 42px);
+    line-height: 1.12;
+    margin: 0 0 10px;
+  }
+
+  .sv-mto-lead {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--sv-ink-muted);
+    margin: 0;
+  }
+
+  .sv-mto-preauth-bar {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 22px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .sv-mto-preauth-bar li {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--sv-border-warm);
+    background: var(--sv-surface-warm);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 12px;
+  }
+
+  .sv-mto-preauth-bar li.is-active {
+    border-color: var(--sv-seam);
+  }
+
+  .sv-mto-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(320px, 0.9fr);
+    gap: 20px;
+    align-items: start;
+    position: relative;
+  }
+
+  .sv-mto-info-wing {
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    z-index: 6;
+    width: 280px;
+    background: var(--sv-surface-warm);
+    border: 1px solid var(--sv-border-warm);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 12px 28px rgba(37, 35, 33, 0.12);
+  }
+
+  .sv-mto-wing-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .sv-mto-close-btn {
+    border: 1px solid var(--sv-border-warm);
+    background: var(--sv-paper);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 11px;
+    cursor: pointer;
+  }
+
+  .sv-mto-wing-copy {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--sv-ink-muted);
+    margin: 0 0 10px;
+  }
+
+  .sv-mto-stage {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--sv-border-warm);
+    background: var(--sv-paper-subtle);
+    aspect-ratio: 16 / 10;
+    touch-action: pan-y;
+  }
+
+  .sv-mto-stage svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .sv-mto-hotspot {
+    position: absolute;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--sv-surface-warm);
+    background: var(--sv-ink);
+    color: var(--sv-surface-warm);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+  }
+
+  .sv-mto-stage-pill {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--sv-surface-warm);
+    border: 1px solid var(--sv-border-warm);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .sv-mto-rail {
+    background: var(--sv-surface-warm);
+    border: 1px solid var(--sv-border-warm);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .sv-mto-mode-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .sv-mto-mode-btn {
+    padding: 9px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--sv-border-warm);
+    background: var(--sv-paper);
+    color: var(--sv-ink);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .sv-mto-mode-btn.is-active {
+    background: var(--sv-ink);
+    color: var(--sv-surface-warm);
+    border-color: var(--sv-ink);
+  }
+
+  .sv-mto-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .sv-mto-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .sv-mto-field input,
+  .sv-mto-field select {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--sv-border-warm);
+    background: var(--sv-paper);
+    color: var(--sv-ink);
+    font-size: 13px;
+  }
+
+  .sv-mto-dims {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .sv-mto-uk-highlight,
+  .sv-mto-tariff-block {
+    padding: 11px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .sv-mto-uk-highlight {
+    background: var(--sv-paper-subtle);
+    border-left: 3px solid var(--sv-seam);
+  }
+
+  .sv-mto-tariff-block {
+    background: var(--sv-paper-subtle);
+    border-left: 3px solid var(--sv-ink);
+  }
+
+  .sv-mto-note,
+  .sv-mto-quote-result {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--sv-ink-muted);
+  }
+
+  .sv-mto-cta-primary {
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: none;
+    background: var(--sv-ink);
+    color: var(--sv-surface-warm);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .sv-mto-cta-primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .sv-mto-seo-band {
+    padding: 0 0 44px;
+  }
+
+  @media (max-width: 959px) {
+    .sv-display-h1 {
+      font-size: clamp(26px, 7.5vw, 36px);
+      overflow-wrap: break-word;
+      max-width: 100%;
+    }
+
+    .sv-mto-shell {
+      padding: 0 16px;
+    }
+
+    .sv-mto-preauth-bar,
+    .sv-mto-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .sv-mto-info-wing {
+      position: static;
+      width: auto;
+    }
+  }
+}

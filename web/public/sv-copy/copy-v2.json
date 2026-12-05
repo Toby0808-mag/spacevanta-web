@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.0.0",
+  "target_code_path": "web/public/sv-copy/copy-v2.json",
+  "issued_at": "2026-12-05T22:24:00+09:00",
+  "split_ratio": "80% Code-Source Fixed / 15% Worker Dynamic / 5% Admin Meta Override",
+  "brand_terms_notranslate": [
+    "SpaceVanta",
+    "Space Vanta",
+    "Bundle",
+    "MTO",
+    "Scene",
+    "Privilege",
+    "Season"
+  ],
+  "cert_mentions_max_per_viewport": 2,
+  "forbidden_strings": [
+    "T5 Cold-Traffic",
+    "4+1 Hybrid",
+    "TRACK A",
+    "TRACK B",
+    "POOL 1",
+    "POOL 2",
+    "POOL 3",
+    "POOL 4",
+    "POOL 5",
+    "MEGA SALE",
+    "FLASH DEAL",
+    "Sold by Hong Kong",
+    "HK$",
+    "HKD",
+    "Mechanism"
+  ],
+  "fixed_copy_en_us": {
+    "global": {
+      "ddp_fallback_shell": "Duties & Taxes Included · Consolidated Direct Parcel",
+      "nav": [
+        "Shop by Routine",
+        "Build Your Box",
+        "Everyday Pantry & Home",
+        "Custom Studio",
+        "Lab Reports & Quality"
+      ],
+      "fulfillment_tags": {
+        "regular": {
+          "label": "Regular",
+          "hint": "Ships in 1–3 days"
+        },
+        "mto_express": {
+          "label": "MTO · 7-Day",
+          "hint": "Made to order · Ships in box"
+        },
+        "mto_bespoke": {
+          "label": "MTO · Bespoke",
+          "hint": "30–45d Sea DDP · $0 Deposit"
+        }
+      },
+      "sole_operator_verbatim": "Space Vanta is operated exclusively by Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (Dongguan, China · USCC: 91441900MAD1567G0A). Payment collection is facilitated via CHINA SHIPPING GROUPS LIMITED (Hong Kong) solely for Stripe payment processing.",
+      "real_people_support": "Real People, Real Help. Every box is checked, English-labeled, and packed by our Dongguan team. Email customer_service_center@spacevanta.com or WhatsApp +86 13377730863 (Mon–Sat, replies within 12h)."
+    },
+    "home": {
+      "r_level": "Lv.4_STEADY_WAVE",
+      "eyebrow": "CURATED DAILY PANTRY & TABLETOP · ONE DDP PARCEL",
+      "h1": "Thoughtful daily rituals, packed in one box.",
+      "subhead": "Specialty coffee, clean-label breakfasts, and compact bar tools—hand-checked by our Dongguan team and delivered duties-paid to your door.",
+      "cta_primary": "Shop by Routine",
+      "cta_secondary": "Build Your Own Box (Save 5–10%)",
+      "trust_strip": [
+        {
+          "num": "01",
+          "title": "Batch-Tested Quality",
+          "desc": "Independent CNAS & PONY reports open to inspect by batch."
+        },
+        {
+          "num": "02",
+          "title": "Duties & Taxes Included",
+          "desc": "The price you see is the final price at your door."
+        },
+        {
+          "num": "03",
+          "title": "One Parcel, Less Waiting",
+          "desc": "Everyday sets ship together under one tracking number."
+        },
+        {
+          "num": "04",
+          "title": "Hassle-Free Guarantee",
+          "desc": "Verified quality or transit issue? Direct refund without return headaches."
+        }
+      ],
+      "fusion_h2": "Start with a Curated Routine—or Swap Any Piece.",
+      "craft_band_h2": "Checked by Hand. Labeled in English. Verified by Batch."
+    },
+    "bundle": {
+      "r_level": "Lv.5_PEAK",
+      "h1": "Build Your Everyday Box in Under Two Minutes.",
+      "guide": "Drop 3 to 6 curated essentials into the 3D tray. Save 5% on 3 pieces, 8% on 4–5 pieces, or 10% on a full 6-piece box—packed in one duties-paid parcel.",
+      "pools": [
+        "Coffee & Tea",
+        "Quick Breakfasts",
+        "Clean Snacks",
+        "Bar & Tabletop",
+        "Custom Gifts (7-Day)"
+      ],
+      "dietary": [
+        "Nut-Free",
+        "Caffeine-Free",
+        "0g Added Sugar",
+        "100% Plant-Based"
+      ],
+      "ca_gate_notice": "Canada Month-1 Selection: Compact Bar Tools & 7-Day Custom Studio are open now. Pantry & beverage pools unlock once CFIA food onboarding completes.",
+      "co_ship_hint": "Co-Ship Transparency: 7-Day Express Custom pieces finish in our Dongguan studio within 48h–7 days and ship together in one DDP parcel by default (or opt for split dispatch in Cart)."
+    },
+    "mto": {
+      "r_level": "Lv.5_PEAK",
+      "h1": "Custom Studio: Express Engraving & Made-to-Measure Spaces.",
+      "bespoke_steps": [
+        "01 Submit Dimensions ($0 Deposit)",
+        "02 Human Engineer Quote in 72h (1 Free Revision)",
+        "03 Craft & Sea DDP Only After Written Approval"
+      ]
+    },
+    "scene": {
+      "r_level": "Lv.5_PEAK",
+      "h1": "Shop by Scene. Calibrated Once, Packed in One Box.",
+      "drawer_labels": {
+        "origin": "Original Source Pack",
+        "overlabel": "Dongguan English Over-Label"
+      }
+    },
+    "privilege": {
+      "r_level": "Lv.5_PEAK",
+      "h1": "Try Something New in Every Box, On Us.",
+      "perks": [
+        "01 $0 Bonus Tasting Slot",
+        "02 Micro-Lot First Access",
+        "03 30-Second Pantry Restock"
+      ]
+    },
+    "pdp": {
+      "r_level": "Lv.2_RESTRAINED",
+      "bundle_gate_cta": "Drop Into Your Active Box (Save 5%–10% + Consolidated DDP)",
+      "bundle_gate_condition": "Render ONLY when catalog item bundle_eligible === true"
+    },
+    "cart": {
+      "r_level": "Lv.0_ABSOLUTE_STILL",
+      "h1": "Your Ecological Parcels & Everyday Boxes",
+      "ship_together": "Ship Together in One DDP Parcel (Recommended)",
+      "z0_notice": "Native Shopline Checkout (Zero Custom Scripts)"
+    },
+    "trust": {
+      "r_level": "Lv.0_ABSOLUTE_STILL",
+      "policy_lock": "Manual-Translation Lock (NO_VARIANT): Legal and DDP clauses are maintained in verified English. Automated machine translation is disabled."
+    }
+  },
+  "locale_spelling_overrides": {
+    "en-gb": {
+      "flavor": "flavour",
+      "fiber": "fibre",
+      "customize": "customise",
+      "labeled": "labelled",
+      "currency": "GBP (£)",
+      "duty_note": "VAT & Duties Included (0% customs duty under £135)"
+    },
+    "en-ca": {
+      "flavor": "flavour",
+      "fiber": "fibre",
+      "customize": "customize",
+      "labeled": "labelled",
+      "currency": "CAD (C$)",
+      "duty_note": "All Duties & GST Included (Month-1 Pool 4+5)"
+    }
+  },
+  "dynamic_worker_fields_never_hardcoded": [
+    "catalog: sku_id, title, subtitle_sensory, primary_image_url, packaging_compare, price_minor, formatted_price, available, fulfillment_type, bundle_eligible, lab_batch_id, model_id_v03",
+    "shipping-intelligence: free_sea_threshold_minor, free_air_threshold_minor, air_copay_minor, eta_regular_days, eta_consolidated_days, uk_duty_free_cap_minor",
+    "bundle: deduped_slots, discount_pct, pre_discount_minor, save_minor, final_minor",
+    "promotion: 当季 $0 tasting pool SKU list",
+    "market-festival: seam_hex_e2"
+  ]
+}

@@ -1,0 +1,139 @@
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-wave.css" | asset_url() }}">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-pdp.css" | asset_url() }}">
+<script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
+<script defer src="{{ "sv-templates/sv-tpl-pdp.js" | asset_url() }}"></script>
+
+<div
+  data-sv-section="sv-page-pdp-v2"
+  data-sv-template="pdp-v2"
+  data-sv-sector="transaction"
+  data-sv-layout="commerce-split"
+  data-sv-r-level="Lv.2_RESTRAINED"
+  data-sv-bundle-eligible="{{ section.settings.bundle_eligible | default(true) }}"
+>
+  <div data-sv-seo-shell="isolated">
+    {{#component "sv-seo-head" seo_page_kind="product" seo_title=section.settings.seo_title_override seo_description=section.settings.seo_desc_override seo_title_override=section.settings.seo_title_override seo_desc_override=section.settings.seo_desc_override /}}
+  </div>
+
+  <section class="sv-pdp-main" data-sv-depth="L1" aria-label="Product Verification">
+    <div class="sv-pdp-shell">
+      <div class="sv-pdp-split">
+        <div
+          class="sv-pdp-media"
+          data-sv-spatial-portal="true"
+          data-sv-mobile-fov="36"
+          data-sv-mobile-priority="P3"
+        >
+          <div class="sv-pdp-media-tabs" role="tablist">
+            <button type="button" class="sv-pdp-tab is-active" role="tab" aria-selected="true" data-sv-pdp-view="gallery">4000K Gallery &amp; Label Slider</button>
+            <button type="button" class="sv-pdp-tab" role="tab" aria-selected="false" data-sv-pdp-view="mp3d">3D Engraving Inspector (M-P)</button>
+          </div>
+
+          <div class="sv-pdp-stage" data-sv-pdp-panel="gallery">
+            <div class="sv-pdp-compare" data-sv-pdp-compare>
+              <div class="sv-pdp-compare__before">
+                <span class="sv-pdp-compare-tag">Original Factory Pack</span>
+                <svg viewBox="0 0 800 520" role="img" aria-label="Original product packaging">
+                  <rect width="800" height="520" fill="rgb(245, 240, 231)"/>
+                  <rect x="275" y="95" width="250" height="330" rx="26" fill="rgb(44, 53, 69)"/>
+                  <rect x="315" y="135" width="170" height="24" rx="10" fill="rgb(225, 220, 211)"/>
+                  <rect x="345" y="230" width="110" height="5" rx="2.5" fill="rgb(37, 99, 235)"/>
+                </svg>
+              </div>
+              <div class="sv-pdp-compare__after" data-sv-pdp-after style="clip-path: inset(0 0 0 50%);">
+                <span class="sv-pdp-compare-tag">Dongguan English Over-Label</span>
+                <svg viewBox="0 0 800 520" role="img" aria-label="Dongguan English over-label verification">
+                  <rect width="800" height="520" fill="rgb(237, 229, 216)"/>
+                  <rect x="275" y="95" width="250" height="330" rx="26" fill="rgb(241, 236, 227)" stroke="rgb(198, 189, 176)" stroke-width="2"/>
+                  <rect x="310" y="155" width="180" height="14" rx="6" fill="rgb(44, 53, 69)"/>
+                  <rect x="310" y="185" width="150" height="9" rx="4" fill="rgb(107, 114, 128)"/>
+                  <rect x="310" y="206" width="165" height="9" rx="4" fill="rgb(107, 114, 128)"/>
+                  <rect x="310" y="245" width="120" height="26" rx="8" fill="rgb(219, 234, 254)"/>
+                </svg>
+              </div>
+            </div>
+            <label class="sv-pdp-slider-wrap">
+              <span>Slide to compare Original Pack vs. Dongguan English Over-Label</span>
+              <input type="range" min="0" max="100" value="50" data-sv-pdp-slider aria-label="Original pack to English over-label comparison slider">
+            </label>
+          </div>
+
+          <div class="sv-pdp-stage sv-pdp-mp3d" data-sv-pdp-panel="mp3d" hidden>
+            <svg viewBox="0 0 800 520" role="img" aria-label="R2 M-P 3D Engraving Inspector">
+              <rect width="800" height="520" fill="rgb(244, 239, 230)"/>
+              <rect x="270" y="85" width="260" height="350" rx="28" fill="rgb(44, 53, 69)"/>
+              <rect x="310" y="125" width="180" height="26" rx="10" fill="rgb(228, 222, 212)"/>
+              <rect x="340" y="235" width="120" height="5" rx="2.5" fill="rgb(37, 99, 235)"/>
+            </svg>
+            <button type="button" class="sv-pdp-hs" data-sv-pdp-hs="HS_01" style="left: 42%; top: 28%;">HS_01</button>
+            <button type="button" class="sv-pdp-hs" data-sv-pdp-hs="HS_02" style="left: 58%; top: 46%;">HS_02</button>
+            <button type="button" class="sv-pdp-hs" data-sv-pdp-hs="HS_03" style="left: 44%; top: 64%;">HS_03</button>
+            <button type="button" class="sv-pdp-hs" data-sv-pdp-hs="HS_04" style="left: 56%; top: 76%;">HS_04</button>
+            <p class="sv-pdp-hs-readout" data-sv-pdp-hs-readout>HS_01 · Brushed 304 stainless rim, laser-calibrated 0.2mm tolerance.</p>
+          </div>
+        </div>
+
+        <div class="sv-pdp-info" data-sv-seo-shell="isolated">
+          <div class="sv-pdp-tag-row">
+            {{#component "sv-fulfillment-tag" fulfillment_type=section.settings.fulfillment_type /}}
+            <span class="sv-pdp-cert-pill">CNAS Batch-Tested</span>
+          </div>
+
+          <h1 class="sv-pdp-h1 sv-copy-reveal is-settled" data-sv-pdp-title>Insulated Tabletop Tumbler</h1>
+          <p class="sv-pdp-price" data-sv-z-zone="Z1" data-sv-pdp-price>$28.00</p>
+          <p class="sv-pdp-desc">Double-wall 304 stoneware-matte tabletop tumbler crafted for daily pour-over rituals. Hand-inspected and labeled in English by our Dongguan team.</p>
+
+          <div class="sv-pdp-ddp-passport" data-sv-shipping-dynamic="ddp-eta" hidden></div>
+
+          <div class="sv-pdp-actions" data-sv-z-zone="Z1">
+            <button type="button" class="sv-pdp-cta-primary" data-sv-pdp-add-cart>Add to Cart</button>
+            <div class="sv-pdp-bundle-gate" data-sv-pdp-bundle-gate>
+              <button type="button" class="sv-pdp-cta-secondary" data-sv-pdp-drop-box>Drop Into Your Active Box (Save 5–10%)</button>
+            </div>
+          </div>
+
+          <details class="sv-pdp-lab-drawer">
+            <summary>Batch Lab Reports &amp; Dongguan Inspection Log</summary>
+            <p>Independent CNAS &amp; PONY food-contact migration reports archived by lot number. Operated exclusively by Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (USCC: 91441900MAD1567G0A).</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sv-pdp-scene-feed" data-sv-pdp-scene-feed data-sv-seo-shell="isolated" aria-label="Featured in Curated Routines">
+    <div class="sv-pdp-shell sv-pdp-scene-feed__inner">
+      <div>
+        <p class="sv-pdp-feed-kicker">FEATURED IN CURATED ROUTINES</p>
+        <h2>Pair This Piece in Morning Pour-Over Desk &amp; Save 5–10%</h2>
+      </div>
+      <a class="sv-pdp-cta-secondary" href="/pages/routines">View Curated Routine</a>
+    </div>
+  </section>
+
+  <section class="sv-pdp-seo-band" data-sv-seo-shell="isolated" aria-label="Product Compliance">
+    <div class="sv-pdp-shell">
+      <details class="sv-seo-fold" open>
+        <summary>Duties-Paid Shipping &amp; Direct Resolution Guarantee</summary>
+        <p>Every Space Vanta order ships Delivered Duty Paid (DDP) from Dongguan with zero surprise customs bills at your door and direct refund resolution on verified transit issues.</p>
+      </details>
+    </div>
+  </section>
+</div>
+
+{{#schema}}
+{
+  "name": "SV Page PDP v2",
+  "settings": [
+    { "type": "select", "id": "fulfillment_type", "label": "Fulfillment Type", "default": "regular", "options": [
+      { "value": "regular", "label": "Regular" },
+      { "value": "mto_express", "label": "MTO · 7-Day" },
+      { "value": "mto_bespoke", "label": "MTO · Bespoke" }
+    ]},
+    { "type": "checkbox", "id": "bundle_eligible", "label": "Bundle Eligible", "default": true },
+    { "type": "text", "id": "seo_title_override", "label": "SEO Title Override", "default": "" },
+    { "type": "text", "id": "seo_desc_override", "label": "SEO Description Override", "default": "" }
+  ],
+  "presets": [{ "name": "SV Page PDP v2" }]
+}
+{{/schema}}

@@ -1,0 +1,180 @@
+/* ============================================================================
+ * Space Vanta Theme v2.0 — Stage 2 Vertical Slice 1B: Bundle Spatial Studio v2
+ * Path: web/public/sv-templates/sv-tpl-bundle.css
+ * Strict Discipline:
+ *   - 100% scoped inside @layer sv.template (zero important overrides, zero bedrock edits)
+ *   - Zero bare Hex literals (PALETTE v1.3.0 var(--sv-*) & sRGB rgb()/rgba() only)
+ *   - Enhances frozen sv-spatial-studio-shell (3-wing Desktop & 375px Tri-State)
+ * ============================================================================ */
+
+@layer sv.template {
+  .sv-bundle-pool-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--sv-border-warm);
+  }
+
+  .sv-pool-chip {
+    min-height: 30px;
+    padding: 3px 10px;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 99px;
+    border: 1px solid var(--sv-border-warm);
+    background: var(--sv-paper);
+    color: var(--sv-ink);
+    cursor: pointer;
+  }
+
+  .sv-pool-chip[aria-pressed="true"] {
+    background: var(--sv-ink);
+    border-color: var(--sv-ink);
+    color: var(--sv-paper);
+  }
+
+  .sv-pool-chip[disabled] {
+    opacity: 0.45;
+    cursor: not-allowed;
+    text-decoration: line-through;
+  }
+
+  .sv-bundle-ca-banner {
+    padding: 8px 10px;
+    border-radius: var(--sv-radius-sm);
+    background: var(--sv-paper-subtle);
+    border-left: 3px solid var(--sv-gunmetal);
+    font-size: 12px;
+    color: var(--sv-ink);
+  }
+
+  .sv-bundle-catalog-row {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--sv-border-warm);
+    display: grid;
+    gap: 6px;
+  }
+
+  .sv-bundle-catalog-row:last-child {
+    border-bottom: none;
+  }
+
+  .sv-bundle-catalog-row__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .sv-bundle-catalog-row__actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .sv-bundle-mini-btn {
+    min-height: 30px;
+    padding: 3px 10px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: var(--sv-radius-sm);
+    border: 1px solid var(--sv-ink);
+    background: var(--sv-paper);
+    color: var(--sv-ink);
+    cursor: pointer;
+  }
+
+  .sv-bundle-mini-btn[data-sv-in-box="true"] {
+    background: var(--sv-gunmetal);
+    border-color: var(--sv-gunmetal);
+    color: var(--sv-paper);
+  }
+
+  .sv-bundle-pack-toggle {
+    display: flex;
+    gap: 6px;
+    margin-block: 10px;
+  }
+
+  .sv-bundle-quote-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: var(--sv-radius-sm);
+    background: var(--sv-surface-warm);
+    border: 1px solid var(--sv-border-warm);
+    font-size: 12px;
+  }
+
+  .sv-bundle-box-list {
+    display: grid;
+    gap: 8px;
+  }
+
+  .sv-bundle-box-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: var(--sv-radius-sm);
+    border: 1px solid var(--sv-border-warm);
+    background: var(--sv-paper);
+    font-size: 12px;
+  }
+
+  .sv-bundle-box-row[data-sv-active-box="true"] {
+    border-color: var(--sv-ink);
+    background: var(--sv-paper-subtle);
+  }
+
+  /* 2D Minimal Parallel Selector Grid (visible when html[data-sv-view-mode="2d"]) */
+  [data-sv-template="bundle-studio-v2"] .sv-bundle-2d-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 2.5vw, 28px);
+    padding-block: 24px;
+  }
+
+  [data-sv-template="bundle-studio-v2"] .sv-bundle-2d-card {
+    padding: 18px;
+    border-radius: var(--sv-radius-md);
+    background: var(--sv-surface-warm);
+    border: 1px solid var(--sv-border-warm);
+    display: grid;
+    gap: 10px;
+    align-content: start;
+  }
+
+  [data-sv-template="bundle-studio-v2"] .sv-bundle-seo-desktop {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(18px, 3vw, 32px);
+    padding-block: 24px 0;
+  }
+
+  [data-sv-template="bundle-studio-v2"] .sv-bundle-seo-mobile {
+    display: none;
+  }
+
+  @media (max-width: 959px) {
+    [data-sv-template="bundle-studio-v2"] .sv-bundle-2d-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    [data-sv-template="bundle-studio-v2"] .sv-bundle-seo-desktop {
+      display: none;
+    }
+
+    [data-sv-template="bundle-studio-v2"] .sv-bundle-seo-mobile {
+      display: block;
+    }
+  }
+}

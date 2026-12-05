@@ -1,0 +1,81 @@
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-wave.css" | asset_url() }}">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-bundle.css" | asset_url() }}">
+<script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
+<script defer src="{{ "sv-templates/sv-tpl-bundle.js" | asset_url() }}"></script>
+
+<section
+  class="sv-mobile-stage-clearance"
+  data-sv-section="sv-page-bundle-v2"
+  data-sv-template="bundle-studio-v2"
+  data-sv-layout="studio-3wing"
+  data-sv-variant="slice1-5-formal"
+  data-sv-r-level="Lv.5_PEAK"
+  data-sv-depth="L1"
+  aria-label="Bundle Box Summary and 2D Parallel Selector"
+>
+  <div class="sv-editorial-band">
+    <div class="sv-bundle-quote-strip sv-wave-zpin" data-sv-zone="Z1" data-sv-bundle-quote-strip>
+      Active Box #1: 0/6 pieces · Drop 3 to 6 curated essentials into the 3D tray. Save 5% on 3 pieces, 8% on 4–5 pieces, or 10% on a full 6-piece box.
+    </div>
+
+    <div data-sv-spatial-portal="true" data-sv-fallback-only="true" aria-label="2D List View Parallel Catalog">
+      <h2 class="sv-section-h2">2D List View · <span translate="no" class="notranslate">Bundle</span> Box Catalog</h2>
+      <p class="sv-muted">Zero-WebGL parallel catalog synchronized with your active box, market currency, and Canada Month-1 selection.</p>
+      <div class="sv-bundle-2d-grid" data-sv-bundle-2d-grid></div>
+    </div>
+
+    <div data-sv-seo-shell="isolated">
+      {{#component "sv-seo-head" seo_page_kind="bundle" seo_title=section.settings.seo_title_override seo_description=section.settings.seo_desc_override seo_title_override=section.settings.seo_title_override seo_desc_override=section.settings.seo_desc_override /}}
+
+      <div class="sv-bundle-seo-desktop" aria-label="Bundle Rules and Fulfillment Standards">
+        <div>
+          <h3>Save 5% / 8% / 10% in One Duties-Paid Parcel</h3>
+          <p>Drop 3 to 6 curated essentials into the 3D tray. Save 5% on 3 pieces, 8% on 4–5 pieces, or 10% on a full 6-piece box—packed in one duties-paid parcel.</p>
+        </div>
+        <div>
+          <h3>Co-Ship Transparency</h3>
+          <p>7-Day Express Custom pieces finish in our Dongguan studio within 48h–7 days and ship together in one DDP parcel by default (or opt for split dispatch in Cart).</p>
+        </div>
+        <div>
+          <h3>Canada Month-1 Selection</h3>
+          <p>Compact Bar Tools &amp; 7-Day Custom Studio are open now in CAD. Pantry &amp; beverage selections unlock once CFIA food onboarding completes.</p>
+        </div>
+      </div>
+
+      <details class="sv-seo-disclosure sv-bundle-seo-mobile">
+        <summary><span translate="no" class="notranslate">Bundle</span> Box Rules, Co-Ship Transparency &amp; DDP FAQ</summary>
+        <div class="sv-muted">
+          <h3>Save 5% / 8% / 10% in One Duties-Paid Parcel</h3>
+          <p>Drop 3 to 6 curated essentials into the 3D tray. Save 5% on 3 pieces, 8% on 4–5 pieces, or 10% on a full 6-piece box.</p>
+          <h3>Co-Ship Transparency</h3>
+          <p>7-Day Express Custom pieces finish in our Dongguan studio within 48h–7 days and ship together in one DDP parcel by default.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+{{#schema}}
+{
+  "name": "SV Page Bundle Studio v2 (Stage 2 Slice 1.5)",
+  "settings": [
+    {
+      "type": "text",
+      "id": "seo_title_override",
+      "label": "Meta Title Override (Optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "seo_desc_override",
+      "label": "Meta Description Override (Optional)",
+      "default": ""
+    }
+  ],
+  "presets": [
+    {
+      "name": "SV Page Bundle Studio v2"
+    }
+  ]
+}
+{{/schema}}

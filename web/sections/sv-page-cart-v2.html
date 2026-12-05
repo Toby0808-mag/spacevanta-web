@@ -1,0 +1,115 @@
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-cart.css" | asset_url() }}">
+<script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
+<script defer src="{{ "sv-templates/sv-tpl-cart.js" | asset_url() }}"></script>
+
+<div
+  data-sv-section="sv-page-cart-v2"
+  data-sv-template="cart-v2"
+  data-sv-sector="transaction"
+  data-sv-layout="cart-outpost"
+  data-sv-r-level="Lv.0_ABSOLUTE_STILL"
+  data-sv-webgl-budget="0"
+  data-sv-metal-pct="0"
+>
+  <div data-sv-seo-shell="isolated">
+    {{#component "sv-seo-head" seo_page_kind="cart" seo_title=section.settings.seo_title_override seo_description=section.settings.seo_desc_override seo_title_override=section.settings.seo_title_override seo_desc_override=section.settings.seo_desc_override /}}
+  </div>
+
+  <section class="sv-cart-main" data-sv-depth="L1" aria-label="Ecological Parcel Review">
+    <div class="sv-cart-shell">
+      <div class="sv-cart-header" data-sv-seo-shell="isolated">
+        <p class="sv-cart-kicker">CHECKOUT OUTPOST · ZERO-DISTRACTION PARCEL VERIFICATION</p>
+        <h1 class="sv-cart-h1">Your Duties-Paid Parcel Summary</h1>
+      </div>
+
+      <div class="sv-cart-fsp-card" data-sv-shipping-dynamic="fsp-track" hidden>
+        <div class="sv-cart-fsp-head">
+          <span data-sv-fsp-label>Calculating Free Sea DDP progress...</span>
+          <span data-sv-shipping-dynamic="air-copay" hidden></span>
+        </div>
+        <div class="sv-fsp-track" aria-hidden="true"><div class="sv-fsp-fill"></div></div>
+      </div>
+
+      <div class="sv-cart-uk-ruler" data-sv-cart-uk-ruler hidden>
+        <div class="sv-cart-uk-head">
+          <strong>UK £135 Duty-Free Safety Ruler</strong>
+          <span data-sv-cart-uk-status>Safe under £135 threshold</span>
+        </div>
+        <div class="sv-cart-uk-bar"><div class="sv-cart-uk-fill" data-sv-cart-uk-fill></div></div>
+      </div>
+
+      <div class="sv-cart-layout">
+        <div class="sv-cart-groups">
+          <article class="sv-cart-group" data-sv-cart-box-group>
+            <div class="sv-cart-group-head">
+              <div>
+                <h2>Box #1 · Active Routine Box</h2>
+                <div class="sv-cart-mini-slots" data-sv-cart-mini-slots aria-label="6-Slot Box Indicator"></div>
+              </div>
+              <a class="sv-cart-edit-3d" href="/pages/bundles" data-sv-cart-edit-3d>Edit in 3D Box</a>
+            </div>
+            <ul class="sv-cart-items" data-sv-cart-box-items></ul>
+            <div class="sv-cart-z4-dock" data-sv-cart-z4-dock hidden>
+              <span>Add 1 more eligible piece to unlock 5% Bundle Box savings.</span>
+              <a href="/pages/bundles">+ Add Piece</a>
+            </div>
+          </article>
+
+          <article class="sv-cart-group" data-sv-cart-standalone-group>
+            <div class="sv-cart-group-head">
+              <div>
+                <h2>Independent Fulfillment Group</h2>
+                <p class="sv-cart-subnote">Standalone &amp; Bespoke items ship independently (not eligible for 3D Box editing).</p>
+              </div>
+            </div>
+            <ul class="sv-cart-items" data-sv-cart-standalone-items></ul>
+          </article>
+
+          <article class="sv-cart-group" data-sv-cart-timeline>
+            <h2>DDP Dispatch &amp; Consolidation Timeline</h2>
+            <ol class="sv-cart-timeline-list">
+              <li><strong>Regular Pantry &amp; Tabletop (1–3 days):</strong> Hand-checked &amp; English-labeled in Dongguan.</li>
+              <li><strong>Express Custom (7 days):</strong> Consolidates in the same Box #1 parcel under one tracking number.</li>
+              <li><strong>Bespoke Made-to-Order (30–45 days):</strong> Ships in an independent crated DDP parcel.</li>
+            </ol>
+          </article>
+
+          <article class="sv-cart-group" data-sv-cart-privilege>
+            <h2><span translate="no" class="notranslate">Privilege</span> $0.00 Seasonal Tasting Slot</h2>
+            <div class="sv-cart-priv-wall" data-sv-cart-priv-wall></div>
+          </article>
+        </div>
+
+        <aside class="sv-cart-summary" data-sv-z-zone="Z1" aria-label="Order Total and Native Checkout">
+          <h2>Order Summary</h2>
+          <div class="sv-cart-row"><span>Subtotal</span><strong data-sv-cart-subtotal>$0.00</strong></div>
+          <div class="sv-cart-row"><span>Bundle Savings</span><strong data-sv-cart-discount>$0.00</strong></div>
+          <div class="sv-cart-row"><span>Final Total</span><strong data-sv-cart-total>$0.00</strong></div>
+          <p class="sv-cart-ddp-line" data-sv-shipping-dynamic="ddp-eta" hidden></p>
+          <a class="sv-cart-checkout-btn" href="/checkout" data-sv-z-zone="Z1">Proceed to Secure Checkout</a>
+          <p class="sv-cart-legal">Operated exclusively by Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (USCC: 91441900MAD1567G0A).</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sv-cart-seo-band" data-sv-seo-shell="isolated" aria-label="Checkout Transparency">
+    <div class="sv-cart-shell">
+      <details class="sv-seo-fold" open>
+        <summary>Transparent Delivered Duty Paid Checkout</summary>
+        <p>All duties and taxes are calculated transparently before dispatch. Clicking checkout transitions directly into native encrypted checkout with zero alterations.</p>
+      </details>
+    </div>
+  </section>
+</div>
+
+{{#schema}}
+{
+  "name": "SV Page Cart v2",
+  "settings": [
+    { "type": "text", "id": "seo_title_override", "label": "SEO Title Override", "default": "" },
+    { "type": "text", "id": "seo_desc_override", "label": "SEO Description Override", "default": "" }
+  ],
+  "presets": [{ "name": "SV Page Cart v2" }]
+}
+{{/schema}}
