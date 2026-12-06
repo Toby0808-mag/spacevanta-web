@@ -1,0 +1,48 @@
+{
+  "_说明": "序列 B L3r2-B L5@v03 Child_Tray_B (LOD2 唯一实体源模型精雕扩容，45°外倒角 + 五阶拉丝 0.38->0.24 + 无底座折纸 SV Crest + 暖纸 01-06 压印 + SVFX_seam_seal & SVFX_ms_dock)",
+  "protocol": "docs/protocols/12_模型资产与全局驱动层协议_v1.0.md §1",
+  "models_base": "https://assets.spacevanta.com/",
+  "series": "B",
+  "l5": "L5@v03",
+  "request": "requests/P1/bundle-B-cold2d-realcard-mapping-p1.request.md",
+  "models": [
+    {
+      "file": "Child_Tray_B_lod2.glb",
+      "id": "Child_Tray_B_lod2",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "sv-model/assets/bundle/B/lod2/Child_Tray_B_lod2.glb",
+      "sha256": "034c3cf5ccff6778c33c3681a11470955d9701c2f86c088fa721030a54785c1c",
+      "bytes": 49360,
+      "l5_budget_bytes": 307200,
+      "triangles": 808,
+      "triangle_budget": {
+        "min": 0,
+        "max": 1500
+      },
+      "materials": 10,
+      "materials_max": 12,
+      "bakedDummyMeshes": 0,
+      "bayClearanceMm": [
+        80,
+        86,
+        28.5
+      ],
+      "safetyMarginMm": 2,
+      "sfxAnchors": [
+        "SVFX_seam_seal",
+        "HS_SV_CREST",
+        "HS_BAY_GRID"
+      ],
+      "nonVisualNodes": [
+        "SVFX_ms_dock"
+      ],
+      "animations": 0,
+      "contactShadow": "baked_T2-B",
+      "description": "r1 fallback tier",
+      "generator": "deterministic procedural GLB builder (L3r2-B L5@v03)",
+      "in_repo": true,
+      "status": "IN_MAIN_REGISTERED"
+    }
+  ]
+}

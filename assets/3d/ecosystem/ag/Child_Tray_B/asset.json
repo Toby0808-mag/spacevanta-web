@@ -1,0 +1,96 @@
+{
+  "id": "Child_Tray_B",
+  "baselineDesignation": "L3r2-B",
+  "activeTier": "r2",
+  "series": "B",
+  "l5Version": "L5@v03",
+  "owner": "Antigravity",
+  "role": "Unique Physical Source Model (LOD0 desktop + LOD1 mobile + LOD2 r1 fallback) + 2D Precision Map",
+  "motherRootRef": "Bundle_MOTHER.glb",
+  "singleLayerClearanceMm": {
+    "width": 80.0,
+    "depth": 86.0,
+    "height": 28.5,
+    "safetyMargin": 2.0
+  },
+  "bakedDummyMeshes": 0,
+  "nonManifoldHalfEdges": 0,
+  "materialsCount": 11,
+  "hotspots": [
+    "HS_BAY_GRID",
+    "HS_SV_CREST"
+  ],
+  "clips": [
+    "clip_lid_toggle",
+    "clip_slot_add",
+    "clip_slot_swap",
+    "clip_slot_remove"
+  ],
+  "p2CriticalDamping": {
+    "zeta": 1.0,
+    "omega": 8.5,
+    "overshootDeg": 0.0,
+    "slotMinYMm": 0.0
+  },
+  "adoptedFourTracks": {
+    "V1-T1": "T1-A (3/4 isometric RGBA WebP, beta=0.32, CIEDE2000=0.05)",
+    "V1-T2": "Responsive (>=768px T2-A 512px PCF soft shadow; <768px T2-B baked contact AO)",
+    "V1-T3": "T3-A primary (+$0 Privilege) + hover/click/6th-item/market-gated T3-B (Worker placeholders only)",
+    "V1-T4": "Responsive (>=768px T4-A 2-col drawer; <=767px T4-B compact vertical stack)"
+  },
+  "lods": {
+    "lod0": {
+      "file": "lod0/Child_Tray_B.glb",
+      "r2Key": "sv-model/assets/bundle/B/lod0/Child_Tray_B.glb",
+      "bytes": 436964,
+      "sha256": "20a3ad113e9d833d1872565f35126d4ce53e7a5c2450f01f021ef5b6a5827e41",
+      "triangles": 9533,
+      "materials": 11
+    },
+    "lod1": {
+      "file": "lod1/Child_Tray_B_lod1.glb",
+      "r2Key": "sv-model/assets/bundle/B/lod1/Child_Tray_B_lod1.glb",
+      "bytes": 110356,
+      "sha256": "8bbc601e173a96de0735d9a5c362abe68a86eaa6b19e5732597ffda8bb150735",
+      "triangles": 1678,
+      "materials": 11
+    },
+    "lod2": {
+      "file": "lod2/Child_Tray_B_lod2.glb",
+      "r2Key": "sv-model/assets/bundle/B/lod2/Child_Tray_B_lod2.glb",
+      "bytes": 49360,
+      "sha256": "034c3cf5ccff6778c33c3681a11470955d9701c2f86c088fa721030a54785c1c",
+      "triangles": 808,
+      "materials": 10
+    }
+  },
+  "poster": {
+    "file": "poster_child_tray_B_t1a.webp",
+    "bytes": 35594,
+    "sha256": "afcbfb007e291ca2182d267cce859df037184c5687ae1de6221a047d9dbf0036"
+  },
+  "sfxAnchors": [
+    "SVFX_seam_seal",
+    "HS_SV_CREST",
+    "HS_BAY_GRID"
+  ],
+  "sfxProfile": "web/public/sv-driver/fx/model/profiles/bundle-tray-b.json",
+  "brushedRoughnessRange": [
+    0.38,
+    0.24
+  ],
+  "innerPaperRoughness": 0.88,
+  "adoptedLayout": "V1-Float-B",
+  "smartModelSlotId": "MS-BUNDLE-B-TRAY-01",
+  "nonVisualNodes": [
+    "SVFX_ms_dock"
+  ],
+  "tastingSachet": {
+    "file": "mproto-base/SV_MPROTO_BASE_tasting_sachet.glb",
+    "r2Key": "sv-model/assets/bundle/B/mproto-base/SV_MPROTO_BASE_tasting_sachet.glb",
+    "bytes": 13176,
+    "sha256": "f08a311b61f39e3b4b9017bb2105bd8f5df6f828e2dafbd83ed4f2f7252c3dbf",
+    "triangles": 600,
+    "materials": 2
+  }
+}
