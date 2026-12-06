@@ -1,0 +1,258 @@
+{
+  "schema_version": "2.0.0",
+  "effect_id": "svfx-bundle-tray-b",
+  "scope": "SFX-3",
+  "model_id": "Child_Tray_B",
+  "l5_version": "L5@v03",
+  "model_sha256": "20a3ad113e9d833d1872565f35126d4ce53e7a5c2450f01f021ef5b6a5827e41",
+  "lod_sha256": {
+    "lod0": "20a3ad113e9d833d1872565f35126d4ce53e7a5c2450f01f021ef5b6a5827e41",
+    "lod1": "8bbc601e173a96de0735d9a5c362abe68a86eaa6b19e5732597ffda8bb150735",
+    "lod2": "034c3cf5ccff6778c33c3681a11470955d9701c2f86c088fa721030a54785c1c"
+  },
+  "tasting_sachet_sha256": "f08a311b61f39e3b4b9017bb2105bd8f5df6f828e2dafbd83ed4f2f7252c3dbf",
+  "required_anchors": [
+    "SVFX_seam_seal",
+    "HS_SV_CREST",
+    "HS_BAY_GRID"
+  ],
+  "optional_anchors": [
+    "SVFX_ms_dock"
+  ],
+  "zone": "Z3",
+  "intensity": "I3",
+  "dna_guard": {
+    "tier": "bundle_mto",
+    "metal_ratio_pct": [
+      15,
+      16
+    ],
+    "seam_beta": 0.4,
+    "aura_viewport_max_pct": 2.0,
+    "warm_cool_ratio_min": 2.51,
+    "pure_black_pct": 0.0,
+    "tokens": {
+      "paper": "--svd-paper",
+      "gunmetal": "--svd-gunmetal",
+      "seam": "--svd-seam",
+      "seam_aura": "--svd-seam-aura",
+      "sage_tint": "--sv-sage-tint"
+    }
+  },
+  "studio_rig": {
+    "color_temp_k": 4100,
+    "cold_base_color_temp_k": 4000,
+    "food_zone_blue_bleed": 0.0,
+    "camera_frame": {
+      "preset": "tray_view",
+      "aspect": "16:10",
+      "headroom": 0.2,
+      "output_aspect": "4:3",
+      "position": [
+        0.33,
+        0.3,
+        0.37
+      ],
+      "target": [
+        0.0,
+        0.026,
+        -0.008
+      ],
+      "fov": 34,
+      "lid_deg": 72
+    },
+    "camera_presets": {
+      "tray_view": {
+        "position": [
+          0.33,
+          0.3,
+          0.37
+        ],
+        "target": [
+          0.0,
+          0.026,
+          -0.008
+        ],
+        "fov": 34
+      },
+      "sv_crest": {
+        "position": [
+          0.042,
+          0.215,
+          0.078
+        ],
+        "target": [
+          0.0,
+          0.043,
+          0.0
+        ],
+        "fov": 28,
+        "elevation_deg": 70
+      },
+      "bay_focus_offset": {
+        "position": [
+          0.095,
+          0.175,
+          0.125
+        ],
+        "fov": 29,
+        "dolly_ms": 380,
+        "item_lift_mm": 7.5
+      }
+    },
+    "desktop_shadow": {
+      "profile": "T2-A",
+      "min_viewport_px": 768,
+      "shadow_map_px": 512,
+      "type": "PCFShadowMap"
+    },
+    "mobile_shadow": {
+      "profile": "T2-B",
+      "max_viewport_px": 767,
+      "shadow_map_enabled": false,
+      "baked_contact_ao": true
+    }
+  },
+  "z_axis_float": {
+    "s1_pre_lift_ms": 75,
+    "s1_scale": 1.02,
+    "s1_seam_px": 2,
+    "s2_elevate_ms": 240,
+    "s4_demote_ms": 120,
+    "s5_idle_dispose_ms": 60000,
+    "geometry_drift_max": 2,
+    "default_layout_variant": "float_b"
+  },
+  "y_axis_physics": {
+    "drop_snap_ms": 280,
+    "rebound_mm": 1.4,
+    "floor_min_y_m": 0.0,
+    "bay_lock_pulse_ms": 180,
+    "hover_yield_tilt_deg": 10.0,
+    "pull_lift_mm": 22.0,
+    "pull_forward_tilt_deg_range": [
+      8.0,
+      14.0
+    ],
+    "pull_forward_tilt_default_deg": 11.0,
+    "remove_exit_ms": 220,
+    "mobile_swipe_min_dx_px": 28,
+    "mobile_swipe_ratio_x_over_y": 1.4,
+    "haptic_vibrate_ms": 8,
+    "cross_pool_reject_shake_ms": 220
+  },
+  "orbit_controls": {
+    "azimuth_deg": [
+      0,
+      360
+    ],
+    "pitch_min_deg": -18,
+    "pitch_max_deg": 58,
+    "zoom_min": 0.65,
+    "zoom_max": 1.45,
+    "drag_deadzone_px": 12,
+    "damping": 0.14
+  },
+  "c1_welcome_open": {
+    "duration_ms": 240,
+    "from_deg": 12,
+    "to_deg": 72,
+    "focus_bay_index": 5,
+    "reduced_motion_ms": 0
+  },
+  "c2_interaction": {
+    "slot_focus_zoom_deg": 4,
+    "tap_to_snap_ms": 280,
+    "rebound_mm": 1.4,
+    "floor_min_y_m": 0.0,
+    "bay_lock_pulse": {
+      "duration_ms": 180,
+      "primary_token": "--sv-sage-tint",
+      "accent_token": "--svd-seam",
+      "haptic_vibrate_ms": 8
+    }
+  },
+  "seal_ceremony": {
+    "total_duration_ms": 480,
+    "cart_dispatch_ms": 0,
+    "idempotency_lock_ms": 280,
+    "z1_cta_motion": "NONE",
+    "z1_price_motion": "NONE",
+    "reduced_motion_ms": 0,
+    "stages": [
+      {
+        "name": "bay_settle_lock",
+        "start_ms": 0,
+        "end_ms": 120,
+        "sink_mm": 1.0
+      },
+      {
+        "name": "lid_critical_close",
+        "start_ms": 120,
+        "end_ms": 340,
+        "from_deg": 72,
+        "to_deg": 0,
+        "zeta": 1.0,
+        "omega": 8.5,
+        "max_overshoot_deg": 0.0
+      },
+      {
+        "name": "miter_seam_sweep",
+        "start_ms": 340,
+        "end_ms": 480,
+        "anchor": "SVFX_seam_seal",
+        "seam_token": "--svd-seam",
+        "aura_token": "--svd-seam-aura",
+        "crest_glint_anchor": "HS_SV_CREST",
+        "single_pass": true
+      }
+    ]
+  },
+  "hotspots": {
+    "HS_BAY_GRID": {
+      "title": "6-Bay Precision Clearance Grid",
+      "summary": "Single-layer 80 x 86 x 28.5 mm warm cotton-paper bays for 100% honest workshop inner pouches."
+    },
+    "HS_SV_CREST": {
+      "title": "Origami SV Lab Seal",
+      "summary": "Signifies CNAS / ISO 17025 lab verification, English over-stickering, and single DDP parcel dispatch."
+    },
+    "SVFX_seam_seal": {
+      "title": "45-Deg Mitered Quality Seal",
+      "summary": "One-pass seam inspection sweep confirming parcel calibration."
+    },
+    "SVFX_ms_dock": {
+      "title": "M-S Deterministic Bus Dock",
+      "summary": "Non-visual hook for sv:bundle:cmd and sv:bundle:state_snapshot (llmCallsCount === 0)."
+    }
+  },
+  "ms_bus": {
+    "schema_version": "1.0.0",
+    "inbound_event": "sv:bundle:cmd",
+    "outbound_event": "sv:bundle:state_snapshot",
+    "llm_calls_count": 0,
+    "commands": [
+      "focus_bay",
+      "focus_crest",
+      "set_lid",
+      "preview_swap",
+      "highlight_conflicts",
+      "set_bay6_mode",
+      "set_permission_scope",
+      "trigger_seal",
+      "promote_float",
+      "demote_cold"
+    ]
+  },
+  "degrade": {
+    "fallback_tier": "r1",
+    "timeout_ms": 3000,
+    "fault_policies": {
+      "missing_anchor": "silent_r1",
+      "sha256_mismatch": "silent_r1",
+      "corrupt_profile": "silent_r1",
+      "resource_timeout": "silent_r1",
+      "webgl_context_lost": "silent_r1"
+    }
+  }
+}
