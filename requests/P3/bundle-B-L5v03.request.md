@@ -7,7 +7,7 @@ TARGET: Bundle B L5v03 driver/runtime + 4 个 GLB 的旁路候选
 BASELINE_SCORE: 95/100（基线报告 `verify/ag/VERIFY_bundle_B_L5v03.md`）
 TARGET_SCORE: 95-120
 EST_MSGS_CODEX: 35
-DRIVE_SYNCED: no (engineering/model packages provided as conversation ZIP attachments; no Drive writeback performed)
+DRIVE_SYNCED: yes (review-only package uploaded to L5v03/Codex_P3_R1_REVIEW_ONLY; metadata in delivery/cx-p3-bundle-B-v2-hardening/交付元数据/UPLOAD_SOURCE.md)
 SHA256: 78e474aa5dc60f930fa6a23d1abd7ceaaabb2f5ece164a56d436178c30b96b8c
 STATEMENT: 本提交不改 L5，不改原文件，不写正式目录；仅在 p3/、requests/P3/、verify/cx/ 和 delivery/cx-p3-bundle-B-v2-hardening/ 输出补丁、模型旁路候选与验收资料。
 

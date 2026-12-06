@@ -25,6 +25,8 @@ Chrome `158.0.0.0`; mobile viewport `375×812`, DPR `1.5`, CPU throttle `1×`; d
 
 ## Explicitly not performed
 
+- `CMD: google_drive_upload_file` — uploaded review-only ZIP to the L5v03 `Codex_P3_R1_REVIEW_ONLY` folder; Drive file ID `1wng3vnsRuKZMZe53dzsihdFgQtutU7xB`; final SHA-256 is recorded in `交付元数据/UPLOAD_SOURCE.md`.
+- `CMD: google_drive_get_file_metadata + google_drive_list_folder` — verified the final archive title, ZIP MIME type, and review-only destination parent after the last in-place update.
 - No production directory write, merge, deployment, or direct model replacement.
 - No `MODEL_MANIFEST.json` update.
 - No KTX2 output, because the current bundle runtime has no connected KTX2 loader/transcoder.

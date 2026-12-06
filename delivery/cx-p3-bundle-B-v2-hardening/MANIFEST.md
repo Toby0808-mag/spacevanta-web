@@ -16,6 +16,8 @@
 - `p3/bundle-B-L5v03/assets/*_P3.glb` (4 non-quantized sidecar candidates)
 - `requests/P3/bundle-B-L5v03.request.md`
 - `verify/cx/P3_VERIFY.md` and `verify/cx/screenshots/*`
-- `delivery/cx-p3-bundle-B-v2-hardening/{MANIFEST.md,TOOL_LOG.md}`
+- `delivery/cx-p3-bundle-B-v2-hardening/{MANIFEST.md,TOOL_LOG.md,交付元数据/UPLOAD_SOURCE.md}`
 
-Gemini review: pending. No Gemini connector is available in this session and target score is not met. Do not treat this delivery as an application approval.
+Drive upload: `cx-p3-bundle-B-L5v03-P3-R1-review-only.zip` in `sv-models/生态业务模型/bundle/B/V1/L5@v03/Codex_P3_R1_REVIEW_ONLY/` (folder `1Va07d-Ctd18nSYC17N9Y6vlMJH35NcgC`); upload record is `交付元数据/UPLOAD_SOURCE.md`.
+
+Gemini review: pending. No Gemini connector is available in this session and target score is not met. Chat endpoint pending. Do not treat this delivery as an application approval.
