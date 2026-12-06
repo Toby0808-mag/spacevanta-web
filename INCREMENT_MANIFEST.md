@@ -1,55 +1,45 @@
-# 增量清单 · Theme v2 · GitHub 版
+# 增量清单 · check_gates 替换包（v4.4）
 
-BASE: gov/v42（协议 v4.2 正式版）· HEAD: gov/v42 + theme-v2 增量
+BASE: gov/v42 + Theme v2 增量（GitHub 版）· HEAD: gov/v42 + theme + check_gates v4.4
 
-新增 19 / 替换 2 / 删除 0
+新增 4 / 替换 1 / 删除 2
 
-## 一、新增（NEW）
-- `design/theme/theme-v2-pre-stage4-calibration/README_DOC1_PALETTE2_DOC3_HANDOFF.md`  sha256=902ff9f4a0147e2d…
-- `design/theme/theme-v2-pre-stage4-calibration/SHA256SUMS.txt`  sha256=469858205072eccd…
-- `design/theme/theme-v2-pre-stage4-calibration/doc1-web-baseline/01_SpaceVanta_Theme_v2_Web_Architecture_Baseline_v2.0.md`  sha256=a6a8135795f51784…
-- `design/theme/theme-v2-pre-stage4-calibration/doc1-web-baseline/BRAND_TERMS_v2.0.json`  sha256=2f0271b40649fb52…
-- `design/theme/theme-v2-pre-stage4-calibration/doc1-web-baseline/STAGE3_REAUDIT_CHECKLIST_v2.0.md`  sha256=e08f9a6e30c91db5…
-- `design/theme/theme-v2-pre-stage4-calibration/doc1-web-baseline/WAVE_IMPACT_AND_TYPO_POLICY_v2.0.json`  sha256=cc9ee9673e0d1c56…
-- `design/theme/theme-v2-pre-stage4-calibration/doc3-antigravity-skills/ANTIGRAVITY_SKILLS_INSTALL_ORDER.md`  sha256=00edc3bbae5d24bb…
-- `design/theme/theme-v2-pre-stage4-calibration/doc3-antigravity-skills/skills/sv-3d-ecosystem-ascension/SKILL.md`  sha256=81ced984e6ac2919…
-- `design/theme/theme-v2-pre-stage4-calibration/doc3-antigravity-skills/skills/sv-3d-product-r2-and-gates/SKILL.md`  sha256=ef326eb178aa513a…
-- `design/theme/theme-v2-pre-stage4-calibration/doc3-antigravity-skills/skills/sv-palette-v2-and-softfx/SKILL.md`  sha256=d5c7ec74d25cc8d9…
-- `design/theme/theme-v2-pre-stage4-calibration/doc3-antigravity-skills/skills/sv-web-wave-architecture/SKILL.md`  sha256=6bfe4e807d765ac2…
-- `design/theme/theme-v2-pre-stage4-calibration/palette-v2/02_SpaceVanta_PALETTE_v2.0_Charter_And_Spec.md`  sha256=8ebed26a52e10ae3…
-- `design/theme/theme-v2-pre-stage4-calibration/palette-v2/PALETTE_v2.0.json`  sha256=c3b704e6847e8ef0…
-- `design/theme/theme-v2-pre-stage4-calibration/palette-v2/sv-palette-v2-ext.css`  sha256=a83a11e437d82e0d…
-- `design/theme/theme-v2-pre-stage4-calibration/交付元数据/UPLOAD_SOURCE.md`  sha256=99a5ebf7c1e2a224…
-- `.agent/skills/sv-web-wave-architecture/SKILL.md`  sha256=6bfe4e807d765ac2…
-- `.agent/skills/sv-palette-v2-and-softfx/SKILL.md`  sha256=d5c7ec74d25cc8d9…
-- `.agent/skills/sv-3d-ecosystem-ascension/SKILL.md`  sha256=81ced984e6ac2919…
-- `.agent/skills/sv-3d-product-r2-and-gates/SKILL.md`  sha256=ef326eb178aa513a…
+## 一、替换（REPLACE）
+- `scripts/check_gates.sh`  sha256=c13114e5b1ee406ee8e468d7aa75e1fbe186593d59c39f50fedcf76ffc9c070e  （hex 旧 WARN 块 → `hex_gate.py` 硬拦截；STRICT_HEX 废除）
 
-## 二、替换（REPLACE）
-- `design/theme/README.md`  旧 → 新：占位说明改为索引
-- `design/BRAND_TERMS.json`  旧 → 新：v1 词表 → v2.0 LOCKED（键名变更，见下）
+## 二、新增（NEW）
+- `scripts/hex_gate.py`  sha256=c36c3046b9c19b95a11d075612c4e87539f9543c5d51bf6d659897142748727b  （白名单 hex 闸门：代码路径零裸 hex、零纯白、零 HK$；调色板源只能用 PALETTE_v*.json 登记的 hex）
+- `docs/brand/_deprecated/SpaceVanta_DNA搭配色与全局色调搭配_v1.0.md`  sha256=fa35b5d23d2f254aff42c87f2180aff312f85603a1bbf0c15d085ac4df21159b  （由原位置移入留档）
+- `docs/brand/_deprecated/SpaceVanta_DNA与全局色调_延伸差异化_v1.1.md`  sha256=b8456e0c488fd3499dea199442277ff151ebdf5d72d3c3f89a40547a236d6f43  （由原位置移入留档）
+- `docs/brand/_deprecated/README.md`  sha256=3d7cadbcee0ee4edb53b6b37c331bfb7981b6253ef3e282b14a8d21b27a39fb4  （废除说明与替代关系）
 
 ## 三、删除（DELETE）
-- 无。
+- `docs/brand/SpaceVanta_DNA搭配色与全局色调搭配_v1.0.md`（已移入 `_deprecated/`，原位置删除）
+- `docs/brand/SpaceVanta_DNA与全局色调_延伸差异化_v1.1.md`（已移入 `_deprecated/`，原位置删除）
 
-## 四、未改动但需注意（不在本增量内）
-- `design/README.md`：仍写"PALETTE.json 由你提供后放入此处"。与 PALETTE_v2.0.json 并存，建议下次同步说明（非阻塞）。
-- `web/theme.config.json`、`web/theme.schema.json`：与本包无直接关系，未改动。
-- 协议正文（00–24）：未改动，本包不引入新规则。
-
-## 五、落点与分支路由（check_gates.sh 实际权限）
+## 四、分支路由（check_gates.sh 实际权限）
 | 文件 | 分支 | 角色 | 依据 |
 |---|---|---|---|
-| `design/theme/**`（含 README 与节点目录） | `design/*` | design（Gemini 设计区同步） | allowed(): design → `design/*`, `docs/brand/*` |
-| `design/BRAND_TERMS.json` | `gov/*` | gov（用户） | allowed(): gov → `design/BRAND_TERMS.json` |
-| `.agent/skills/**` | `gov/*` | gov（用户安插） | allowed(): gov → `.agent/*`；ag 无权写 `.agent/` |
+| `scripts/check_gates.sh`、`scripts/hex_gate.py` | `gov/*` | gov（用户） | allowed(): gov → `scripts/*` |
+| `docs/brand/**` | `gov/*` 或 `design/*` | gov / design | gov → `docs/*`；design → `docs/brand/*` |
 
-## 六、键名变更（BRAND_TERMS）
-- 旧：`business_terms` / `proposed_by_claude_pending_user_confirm` / `confirmed`
-- 新：`business_and_mechanism_terms`（含 Privilege、Season、Routine Saving、Lab-Verified）/ `policy_translation_rule` / `legal_operator_verbatim` / `payment_collector_only_verbatim`
-- 仓库内未发现脚本读取该文件（已 grep scripts/、.github/、.agent/、.cursor/）；仅文档（10 §5、17 RES-02、01 L5）引用路径。
+## 五、行为变化（需知）
+- 旧：代码路径新增 hex 仅 WARN（STRICT_HEX=1 才失败）。新：代码路径新增 hex 一律 FAIL。
+- 旧：`web/public/sv-dna/dna.css` 豁免。新：豁免已删除（DNA 废除，无此文件）。
+- 新：`design/`、`docs/`、`.agent/`、`scripts/` 不检查 hex（文档与设计侧可描述色值）；调色板源文件（PALETTE_v*.json、sv-palette*.css）只允许 PALETTE_v*.json 登记过的 hex。
+- 新：`#FFF`/`#FFFFFF` 在代码路径与调色板源中硬拦截；`HK$` 在代码路径硬拦截。
+- 注意：仓库内已有旧代码中的 hex 不会被追溯（只检查本次新增行）。若要全量清理，需单独立项。
 
-## 七、完整性与注意
-- 节点 `SHA256SUMS.txt` 已重算（含更新后的 UPLOAD_SOURCE）。
-- 包内 `hex`（PALETTE 文件与文件 1/doc3 的示例）会触发 check_gates.sh 的 hex 警告（默认仅 WARN，`STRICT_HEX=1` 才失败）；PALETTE 源文件为合法来源。
-- `UPLOADED_BY` 原为占位，本次填为 `user`（依据：UPLOAD_METHOD=ZIP_BY_USER，由用户上传）；若实际为其他人，请改后再交付。
+## 六、已验证的本地用例（hex_gate.py，临时仓库）
+| 用例 | 路径 | 新增内容 | 结果 |
+|---|---|---|---|
+| H1 | web/x.css | `color: #252321;` | FAIL（裸 hex） |
+| H2 | web/x.css | `color: var(--sv-ink);` | OK |
+| H3 | 调色板 css | `#123456`（未登记） | FAIL（未登记 hex） |
+| H4 | 调色板 css | `#5A544E`（已登记） | OK |
+| H5 | web/x.js | `"#FFFFFF"` | FAIL（裸 hex + 纯白） |
+| H6 | docs/x.md | `#FFFFFF`（文档示例） | OK |
+| H7 | web/x.js | `"HK$100"` | FAIL（HK$） |
+| H8 | 调色板 css | `#FFF` | FAIL（纯白 + 未登记） |
+
+未在真实 CI 上运行；CI 结果以 GitHub PR 为准。

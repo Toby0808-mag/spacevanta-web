@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SpaceVanta 闸门 v4.3（v4.3：P3 精密化加固闸、工具调用政策闸；v4.0：Codex 角色 cx/，Cursor 暂停；v4.2：POSS 延伸闸门，申报与实际 diff 双重核对）：路径所有权 + L5 不可变 + 受保护前缀 + 各类记录闸。
+# SpaceVanta 闸门 v4.4（v4.4：hex 闸门改为 PALETTE 白名单 + 纯白/HK$ 硬拦截；v4.3：P3 精密化加固闸、工具调用政策闸；v4.0：Codex 角色 cx/，Cursor 暂停；v4.2：POSS 延伸闸门，申报与实际 diff 双重核对）：路径所有权 + L5 不可变 + 受保护前缀 + 各类记录闸。
 # 用法：scripts/check_gates.sh <base-ref> [head-ref] [branch-name]
 set -u
 git(){ command git -c core.quotepath=false "$@"; }   # 中文文件名不被转义成 \346… 形式
@@ -84,15 +84,8 @@ while IFS=$'\t' read -r st f g; do
   fi
 done < <(git diff --name-status -M "$BASE...$HEAD")
 
-# hex 提示（默认警告；STRICT_HEX=1 则失败）
-if [ "$ROLE" = ag ] || [ "$ROLE" = cx ]; then
-  hits=$(git diff -U0 "$BASE...$HEAD" -- 'web/sections/**' 'web/components/**' 'web/blocks/**' 'web/public/**/*.css' ':!web/public/sv-dna/dna.css' \
-    | grep -E '^\+[^+]' | grep -Ei '#[0-9a-f]{6}\b|#[0-9a-f]{3}\b' | head -5 || true)
-  if [ -n "$hits" ]; then
-    echo "WARN: 新增行出现 hex（应改用 var(--svd-*)）："; echo "$hits"
-    [ "${STRICT_HEX:-0}" = 1 ] && fail=1
-  fi
-fi
+# hex / 纯白 / HK$ 闸门（v4.4，scripts/hex_gate.py）：代码路径零裸 hex；调色板源只能用 PALETTE_v*.json 已登记的 hex；旧 STRICT_HEX 开关已废除
+python3 "$D/hex_gate.py" "$BASE" "$HEAD" || fail=1
 
 # 申请 / 可能性请求 / 后端批准 / 受保护源数据
 python3 "$D/request_check.py" check "$BASE" "$HEAD" "$BRANCH" || fail=1
