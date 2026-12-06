@@ -10,13 +10,13 @@
 
 ## Commands and instrumentation
 
-- `node --check` — source module, bundled runtime, and application JS syntax checks.
-- `gltf-transform dedup <input> <temp>` — deduplicate repeated GLB resources.
-- `gltf-transform prune <temp> <output> --keep-leaves true` — prune while preserving empty leaf nodes that are functional anchors.
-- `gltf-transform validate <output>` — 4/4 outputs: 0 errors, warnings, infos, hints.
+- `CMD: node --check ...` — source module, bundled runtime, and application JS syntax checks.
+- `CMD: gltf-transform dedup <input> <temp>` — deduplicate repeated GLB resources.
+- `CMD: gltf-transform prune <temp> <output> --keep-leaves true` — prune while preserving empty leaf nodes that are functional anchors.
+- `CMD: gltf-transform validate <output>` — 4/4 outputs: 0 errors, warnings, infos, hints.
 - Small GLB JSON-chunk comparison — node name/count check: LOD0 28/28, LOD1 29/29, LOD2 29/29, sachet 3/3; scene bounding boxes unchanged.
-- `shasum -a 256` — patch and GLB checksum listing.
-- Chrome DevTools MCP — mobile budget fallback, desktop RAF diagnostic, steady-state PerformanceObserver Long Task window, layout-shift observer, console and network requests, screenshots.
+- `CMD: shasum -a 256 <patch-or-asset>` — patch and GLB checksum listing.
+- `CMD: Chrome DevTools MCP` — mobile budget fallback, desktop RAF diagnostic, steady-state PerformanceObserver Long Task window, layout-shift observer, console and network requests, screenshots.
 - Playwright Chromium launch was attempted earlier and exited unexpectedly; DevTools MCP used for local browser observation. This is not an additional performance environment.
 
 ## Performance environment fields
