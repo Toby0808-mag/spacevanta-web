@@ -6,6 +6,13 @@
         "studio_mode": "bundle"
       }
     },
+    "bundle_v2": {
+      "type": "sv-page-bundle-v2",
+      "settings": {
+        "seo_title_override": "",
+        "seo_desc_override": ""
+      }
+    },
     "hud": {
       "type": "sv-z1-hud",
       "settings": {}
@@ -13,6 +20,7 @@
   },
   "order": [
     "studio",
+    "bundle_v2",
     "hud"
   ]
 }

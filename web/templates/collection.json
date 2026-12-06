@@ -1,13 +1,14 @@
 {
   "sections": {
-    "commerce": {
-      "type": "sv-shell-commerce",
+    "collection_v2": {
+      "type": "sv-page-collection-v2",
       "settings": {
-        "commerce_mode": "collection"
+        "seo_title_override": "",
+        "seo_desc_override": ""
       }
     }
   },
   "order": [
-    "commerce"
+    "collection_v2"
   ]
 }

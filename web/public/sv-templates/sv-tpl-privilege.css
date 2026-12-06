@@ -1,0 +1,229 @@
+/* ============================================================================
+ * Space Vanta Theme v2.0 — Stage 2 Slice 2: Privilege v2 Styles (POOL-09)
+ * 100% inside @layer sv.template | zero important overrides | zero bare Hex
+ * ============================================================================ */
+@layer sv.template {
+  [data-sv-template="privilege-v2"] {
+    background: var(--sv-paper);
+    color: var(--sv-ink);
+  }
+
+  .sv-priv-shell {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .sv-priv-hero {
+    padding: 36px 0 40px;
+  }
+
+  .sv-priv-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.95fr);
+    gap: 24px;
+    align-items: center;
+  }
+
+  .sv-priv-visual {
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--sv-border-warm);
+    background: var(--sv-paper-subtle);
+  }
+
+  .sv-priv-visual svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .sv-priv-hero-card {
+    background: var(--sv-surface-warm);
+    border: 1px solid var(--sv-border-warm);
+    border-radius: 18px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .sv-priv-kicker {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sv-ink-muted);
+    margin: 0;
+  }
+
+  .sv-priv-h1 {
+    font-size: clamp(28px, 3.4vw, 42px);
+    line-height: 1.12;
+    margin: 0;
+  }
+
+  .sv-priv-lead {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--sv-ink-muted);
+    margin: 0;
+  }
+
+  .sv-priv-hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+  }
+
+  .sv-priv-cta-z1 {
+    display: inline-block;
+    text-align: center;
+    padding: 12px 20px;
+    border-radius: 10px;
+    background: var(--sv-ink);
+    color: var(--sv-surface-warm);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: none;
+  }
+
+  .sv-priv-axis-band {
+    padding: 16px 0 36px;
+  }
+
+  .sv-priv-axis {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    border-top: 2px solid var(--sv-seam);
+    padding-top: 22px;
+  }
+
+  .sv-priv-pillar {
+    background: var(--sv-surface-warm);
+    border: 1px solid var(--sv-border-warm);
+    border-radius: 14px;
+    padding: 18px;
+  }
+
+  .sv-priv-step {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--sv-seam);
+    margin-bottom: 6px;
+  }
+
+  .sv-priv-pillar h2 {
+    font-size: 17px;
+    margin: 0 0 8px;
+  }
+
+  .sv-priv-pillar p {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--sv-ink-muted);
+    margin: 0;
+  }
+
+  .sv-priv-samples-band {
+    padding: 16px 0 40px;
+  }
+
+  .sv-priv-samples-head {
+    margin-bottom: 18px;
+  }
+
+  .sv-priv-samples-head h2 {
+    margin: 6px 0 8px;
+    font-size: 26px;
+  }
+
+  .sv-priv-selected-banner {
+    margin: 0;
+    font-size: 13px;
+    color: var(--sv-ink-muted);
+  }
+
+  .sv-priv-sample-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .sv-priv-sample-card {
+    background: var(--sv-surface-warm);
+    border: 1px solid var(--sv-border-warm);
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .sv-priv-sample-card.is-picked {
+    border-color: var(--sv-seam);
+  }
+
+  .sv-priv-sample-thumb {
+    height: 120px;
+    border-radius: 10px;
+    background: var(--sv-paper-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: var(--sv-ink-muted);
+  }
+
+  .sv-priv-sample-card h3 {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  .sv-priv-sample-card p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--sv-ink-muted);
+    line-height: 1.5;
+  }
+
+  .sv-priv-sample-foot {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 8px;
+    border-top: 1px solid var(--sv-border-warm);
+  }
+
+  .sv-priv-pick-btn {
+    padding: 9px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--sv-border-warm);
+    background: var(--sv-ink);
+    color: var(--sv-surface-warm);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: none;
+  }
+
+  .sv-priv-seo-band {
+    padding: 0 0 44px;
+  }
+
+  @media (max-width: 959px) {
+    .sv-priv-shell {
+      padding: 0 16px;
+    }
+
+    .sv-priv-hero-grid,
+    .sv-priv-axis,
+    .sv-priv-sample-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

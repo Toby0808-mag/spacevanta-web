@@ -1,0 +1,13 @@
+<div
+  hidden
+  data-sv-seo-head
+  data-sv-seo-page-kind="{{ seo_page_kind | default("home") }}"
+  data-sv-seo-canonical="{{ canonical_url }}"
+  data-sv-seo-title-override="{{ seo_title_override }}"
+  data-sv-seo-desc-override="{{ seo_desc_override }}"
+  data-sv-hreflang-us="{{ request.origin }}/en-us{{ request.path }}"
+  data-sv-hreflang-gb="{{ request.origin }}/en-gb{{ request.path }}"
+  data-sv-hreflang-ca="{{ request.origin }}/en-ca{{ request.path }}"
+  data-sv-hreflang-default="{{ canonical_url }}"
+></div>
+{{#component "sv-seo-jsonld" seo_page_kind=seo_page_kind seo_title=seo_title seo_description=seo_description /}}

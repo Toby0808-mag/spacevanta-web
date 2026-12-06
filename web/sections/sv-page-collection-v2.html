@@ -1,0 +1,91 @@
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-wave.css" | asset_url() }}">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-collection.css" | asset_url() }}">
+<script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
+<script defer src="{{ "sv-templates/sv-tpl-collection.js" | asset_url() }}"></script>
+
+<div
+  data-sv-section="sv-page-collection-v2"
+  data-sv-template="collection-v2"
+  data-sv-sector="functional"
+  data-sv-layout="commerce-split"
+  data-sv-r-level="Lv.3_LIGHT"
+>
+  <div data-sv-seo-shell="isolated">
+    {{#component "sv-seo-head" seo_page_kind="collection" seo_title=section.settings.seo_title_override seo_description=section.settings.seo_desc_override seo_title_override=section.settings.seo_title_override seo_desc_override=section.settings.seo_desc_override /}}
+  </div>
+
+  <section class="sv-col-main" data-sv-depth="L1" aria-label="Curated Catalog">
+    <div class="sv-col-shell">
+      <div class="sv-col-hint-bar" data-sv-seo-shell="isolated">
+        <span><strong>Quiet Box Savings:</strong> Combine 3+ eligible pieces in Bundle Studio to unlock 5–10% off under one DDP parcel.</span>
+        <a href="/pages/bundles">Open Bundle Studio</a>
+      </div>
+
+      <div class="sv-col-header" data-sv-seo-shell="isolated">
+        <p class="sv-col-kicker">SPACE VANTA CATALOG · 2D FAST GRID · ON-DEMAND 3D INSPECT</p>
+        <h1 class="sv-col-h1 sv-copy-reveal is-settled">Everyday Pantry, Tabletop &amp; 7-Day Custom Craft</h1>
+      </div>
+
+      <div class="sv-col-ca-banner" data-sv-col-ca-banner hidden>
+        Canada Month-1 Selection: Compact Bar Tools &amp; 7-Day Custom Studio are open now. Pantry &amp; beverage pools unlock once CFIA food onboarding completes.
+      </div>
+
+      <div class="sv-col-filters" aria-label="Catalog Filters">
+        <div class="sv-col-filter-row" role="tablist" aria-label="Category">
+          <button type="button" class="sv-col-pill is-active" data-sv-col-pool="all">All Essentials</button>
+          <button type="button" class="sv-col-pill" data-sv-col-pool="1">Coffee &amp; Tea</button>
+          <button type="button" class="sv-col-pill" data-sv-col-pool="2">Quick Breakfasts</button>
+          <button type="button" class="sv-col-pill" data-sv-col-pool="3">Clean Snacks</button>
+          <button type="button" class="sv-col-pill" data-sv-col-pool="4">Bar &amp; Tabletop</button>
+          <button type="button" class="sv-col-pill" data-sv-col-pool="5">Custom Gifts (7-Day)</button>
+        </div>
+
+        <div class="sv-col-filter-row" role="group" aria-label="Dietary Filters">
+          <button type="button" class="sv-col-diet" data-sv-col-diet="nut_free">Nut-Free</button>
+          <button type="button" class="sv-col-diet" data-sv-col-diet="caffeine_free">Caffeine-Free</button>
+          <button type="button" class="sv-col-diet" data-sv-col-diet="zero_added_sugar">0g Added Sugar</button>
+          <button type="button" class="sv-col-diet" data-sv-col-diet="plant_based">100% Plant-Based</button>
+        </div>
+      </div>
+
+      <div class="sv-col-grid" data-sv-col-grid></div>
+    </div>
+  </section>
+
+  <dialog class="sv-col-inspect-dialog" data-sv-col-dialog aria-label="Single-Instance 3D Engraving Inspector">
+    <div class="sv-col-dialog-inner" data-sv-spatial-portal="true">
+      <div class="sv-col-dialog-head">
+        <strong data-sv-col-dialog-title>3D Engraving Inspector</strong>
+        <button type="button" class="sv-col-dialog-close" data-sv-col-dialog-close>Close</button>
+      </div>
+      <div class="sv-col-dialog-stage">
+        <svg viewBox="0 0 640 360" role="img" aria-label="On-demand single-instance 3D engraving inspector">
+          <rect width="640" height="360" fill="rgb(245, 240, 231)"/>
+          <rect x="210" y="55" width="220" height="250" rx="22" fill="rgb(44, 53, 69)"/>
+          <rect x="260" y="175" width="120" height="4" rx="2" fill="rgb(37, 99, 235)"/>
+        </svg>
+      </div>
+      <p class="sv-col-dialog-note">Single-instance lazy 3D inspector (zero batch WebGL contexts in catalog grid).</p>
+    </div>
+  </dialog>
+
+  <section class="sv-col-seo-band" data-sv-seo-shell="isolated" aria-label="Catalog Guide">
+    <div class="sv-col-shell">
+      <details class="sv-seo-fold" open>
+        <summary>Dongguan Hand-Checked Catalog &amp; English Allergen Labeling</summary>
+        <p>Every item in the Space Vanta catalog is curated, inspected, and labeled in English by Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (USCC: 91441900MAD1567G0A) for Delivered Duty Paid arrival across US, UK, and Canada.</p>
+      </details>
+    </div>
+  </section>
+</div>
+
+{{#schema}}
+{
+  "name": "SV Page Collection v2",
+  "settings": [
+    { "type": "text", "id": "seo_title_override", "label": "SEO Title Override", "default": "" },
+    { "type": "text", "id": "seo_desc_override", "label": "SEO Description Override", "default": "" }
+  ],
+  "presets": [{ "name": "SV Page Collection v2" }]
+}
+{{/schema}}
