@@ -21,27 +21,36 @@
       slug: 'morning-desk',
       title: 'Morning Pour-Over Desk',
       items: [
-        { sku_id: 'SV-P4-TUMBLER', title: 'Insulated Tabletop Tumbler', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 2800, orig: 'Sealed 304 brushed stoneware-matte vessel with batch lot stamp inspected in Dongguan.', overlabel: 'Hand-applied English care & food-contact compliance label (FDA / LFGB verified).' },
-        { sku_id: 'SV-P5-COASTER', title: 'Engraved Cedar Coaster Set', pool_number: 5, fulfillment_type: 'mto_express', bundle_eligible: true, price_minor: 2200, orig: 'Natural aromatic cedar coasters in kraft inner sleeve.', overlabel: '7-Day Express Custom engraving QA slip + English material disclosure.' },
-        { sku_id: 'SV-P1-CHOCO', title: 'Single-Origin Dark Cacao Bites', pool_number: 1, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 1600, orig: 'Nitrogen-flushed foil pouch from origin roastery.', overlabel: 'Dongguan hand-applied English ingredient, allergen & nutrition facts over-label.' }
+        { product_id: '16077903942110866329511170', sku_id: '16077903942110866329511170', title: 'Oil Painting Insulated Coffee Tumbler – 480ml', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: 2800, image: 'https://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=2048&h=2048', orig: 'Sealed 304 insulated tumbler with oil-painting matte finish inspected in Dongguan.', overlabel: 'Hand-applied English care & food-contact compliance label (FDA / LFGB verified).' },
+        { product_id: '16077807139069899588741170', sku_id: '16077807139069899588741170', title: 'Blue Rhapsody Ethiopian Gesha Coffee', pool_number: 1, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: 2400, image: 'https://img.myshopline.com/image/store/1781249818214/img-mw7fwhns-3b814138.png?w=2048&h=2048', orig: 'Nitrogen-flushed specialty roast pouch.', overlabel: 'Dongguan hand-applied English ingredient, roast batch & nutrition facts over-label.' },
+        { product_id: '16077342851613744237041170', sku_id: '16077342851613744237041170', title: 'Manual Coffee Grinder — 40 Grind Settings', pool_number: 5, fulfillment_type: 'mto_express', bundle_eligible: true, freight_discount_eligible: true, price_minor: 4200, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=2048&h=2048', orig: 'Precision 40-step burr grinder in protective inner box.', overlabel: '7-Day Express Custom QA slip + English burr calibration guide.' }
       ]
     },
     'afternoon-matcha': {
       slug: 'afternoon-matcha',
       title: 'Afternoon Matcha & Pantry',
       items: [
-        { sku_id: 'SV-P4-BOWL', title: 'Matte Oat Ceramic Tea Bowl', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 3200, orig: 'Kiln-fired stoneware vessel packed in molded pulp.', overlabel: 'Lead-free glaze lab batch code + English care over-label.' },
-        { sku_id: 'SV-P2-OOLONG', title: 'High-Mountain Oolong Loose Leaf', pool_number: 2, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 1900, orig: 'Vacuum-sealed tea caddy from high-elevation harvest.', overlabel: 'English brewing guide, harvest batch ID & allergen-free disclosure.' },
-        { sku_id: 'SV-P3-SESAME', title: 'Stone-Ground Black Sesame Paste', pool_number: 3, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 1800, orig: 'Tamper-sealed glass jar with protective sleeve.', overlabel: 'Full English nutrition panel + sesame allergen highlight.' }
+        { product_id: '16077873110712459007351170', sku_id: '16077873110712459007351170', title: 'Matcha Nut Crisps', pool_number: 3, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: 1800, image: 'https://img.myshopline.com/image/store/1781249818214/img-mwdnrrsu-7112b88d.png?w=2048&h=2048', orig: 'Individually wrapped crisp pouch.', overlabel: 'English allergen disclosure & nutrition panel.' },
+        { product_id: '16077709396489066329681170', sku_id: '16077709396489066329681170', title: 'Multi-Fruit Oat Clusters (Portion Packs)', pool_number: 2, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: 1800, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvygoydz-8a22f03c.png?w=2048&h=2048', orig: 'Portion-sealed breakfast oat packs.', overlabel: 'Full English nutrition facts + oat allergen label.' },
+        { product_id: '16076490009290942769341170', sku_id: '16076490009290942769341170', title: 'Black Sesame Snack Balls 200 g', pool_number: 3, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: 1700, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvz1qwn9-5ddd09a8.png?w=2048&h=2048', orig: 'Tamper-sealed pantry jar.', overlabel: 'English sesame allergen highlight & batch code.' }
       ]
     },
     'evening-tabletop': {
       slug: 'evening-tabletop',
       title: 'Evening Tabletop Ritual',
       items: [
-        { sku_id: 'SV-P4-TUMBLER', title: 'Insulated Tabletop Tumbler', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 2800, orig: 'Sealed 304 brushed stoneware-matte vessel.', overlabel: 'English food-contact verification label.' },
-        { sku_id: 'SV-P4-BOWL', title: 'Matte Oat Ceramic Tea Bowl', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 3200, orig: 'Kiln-fired stoneware bowl in molded pulp.', overlabel: 'Lead-free glaze lab batch code + English care label.' },
-        { sku_id: 'SV-P5-COASTER', title: 'Engraved Cedar Coaster Set', pool_number: 5, fulfillment_type: 'mto_express', bundle_eligible: true, price_minor: 2200, orig: 'Natural cedar coasters in kraft inner sleeve.', overlabel: '7-Day Express Custom engraving QA slip.' }
+        { product_id: '16077605699530158264661170', sku_id: '16077605699530158264661170', title: 'Sea Salt & Black Pepper Grinder Set', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: 2600, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvyqdf0f-bb4d901e.png?w=2048&h=2048', orig: 'Ceramic-core tabletop spice grinders.', overlabel: 'English care & food-contact verification label.' },
+        { product_id: '16077903942110866329511170', sku_id: '16077903942110866329511170', title: 'Oil Painting Insulated Coffee Tumbler – 480ml', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: 2800, image: 'https://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=2048&h=2048', orig: 'Sealed 304 insulated tumbler.', overlabel: 'English food-contact verification label.' },
+        { product_id: '16077342851613744237041170', sku_id: '16077342851613744237041170', title: 'Manual Coffee Grinder — 40 Grind Settings', pool_number: 5, fulfillment_type: 'mto_express', bundle_eligible: true, freight_discount_eligible: true, price_minor: 4200, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=2048&h=2048', orig: 'Precision 40-step burr grinder.', overlabel: '7-Day Express Custom QA slip.' }
+      ]
+    },
+    'scene-cocoa-moment': {
+      slug: 'scene-cocoa-moment',
+      title: 'Cocoa Moment',
+      items: [
+        { product_id: '16075695105851478577721170', sku_id: '16075695105851478577721170', title: 'Handmade Filled Chocolate Gift Box (16 pieces)', pool_number: 5, fulfillment_type: 'air_only', bundle_eligible: true, freight_discount_eligible: false, price_minor: 3400, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvz06zqu-aa8962cc.png?w=2048&h=2048', orig: 'Temperature-protected artisan 16-piece chocolate gift box (Air Only · Hero 3D model ready).', overlabel: 'Dongguan English allergen & cacao origin over-label · Eligible for 5–10% Box product savings; ships independently by Air DDP.' },
+        { product_id: '16077872741237729594831170', sku_id: '16077872741237729594831170', title: '100% Dark Chocolate', pool_number: 5, fulfillment_type: 'air_only', bundle_eligible: true, freight_discount_eligible: false, price_minor: 1600, image: 'https://img.myshopline.com/image/store/1781249818214/img-mwdi4fw8-d2766f87.png?w=2048&h=2048', orig: 'Zero-sugar 100% single-origin dark chocolate bar (Air Only).', overlabel: 'English cacao percentage & allergen disclosure · Counts toward 5–10% Box savings, excluded from Sea freight credit.' },
+        { product_id: '16077903942110866329511170', sku_id: '16077903942110866329511170', title: 'Oil Painting Insulated Coffee Tumbler – 480ml', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: 2800, image: 'https://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=2048&h=2048', orig: 'Sealed 304 insulated tumbler (Hero 3D model ready · sea-eligible).', overlabel: 'English food-contact label · Eligible for both 5–10% Box savings & R47 Sea Freight Credit.' }
       ]
     }
   };
@@ -113,8 +122,18 @@
       var poolEl = root.querySelector('[data-sv-scene-hs-pool]');
       var titleEl = root.querySelector('[data-sv-scene-hs-title]');
       var packEl = root.querySelector('[data-sv-pack-summary]');
+      var heroImg = root.querySelector('[data-sv-scene-hero-img]');
+      var tagWrap = root.querySelector('[data-sv-scene-hs-tag]');
       if (poolEl && activeItem) poolEl.textContent = POOL_LABELS[activeItem.pool_number] || 'Tabletop';
       if (titleEl && activeItem) titleEl.textContent = activeItem.title;
+      if (heroImg && activeItem && activeItem.image) {
+        heroImg.src = activeItem.image;
+        heroImg.alt = activeItem.title;
+      }
+      if (tagWrap && activeItem && rt && typeof rt.renderFulfillmentBadge === 'function') {
+        tagWrap.innerHTML = '';
+        tagWrap.appendChild(rt.renderFulfillmentBadge(activeItem.fulfillment_type));
+      }
       if (packEl && activeItem) {
         packEl.textContent = slice.packMode === 'overlabel' ? activeItem.overlabel : activeItem.orig;
       }

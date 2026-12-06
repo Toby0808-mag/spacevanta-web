@@ -26,26 +26,36 @@
 
   var DIETARY_TAGS = ['Nut-Free', 'Caffeine-Free', '0g Added Sugar', '100% Plant-Based'];
 
-  /* Stage 2 fallback catalog seed used ONLY when catalog Worker is UNLINKED */
+  /* Stage 3 real Shopline 2048x2048 catalog (Bundle uses lightweight procedural card / M-Proto base, zero M-P Hero 3D) */
   var FALLBACK_POOL_ITEMS = [
-    { sku_id: 'SV-P1-CHOCO', title: 'Single-Origin Dark Cacao Bites', pool_number: 1, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 1600, dietary: ['Nut-Free', '0g Added Sugar', '100% Plant-Based'], lab_batch_id: 'DG-2612-A01' },
-    { sku_id: 'SV-P2-OOLONG', title: 'High-Mountain Oolong Loose Leaf', pool_number: 2, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 1900, dietary: ['Nut-Free', '0g Added Sugar', '100% Plant-Based'], lab_batch_id: 'DG-2612-B04' },
-    { sku_id: 'SV-P3-SESAME', title: 'Stone-Ground Black Sesame Paste', pool_number: 3, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 1800, dietary: ['Caffeine-Free', '0g Added Sugar', '100% Plant-Based'], lab_batch_id: 'DG-2612-C02' },
-    { sku_id: 'SV-P4-TUMBLER', title: 'Insulated Tabletop Tumbler', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 2800, dietary: ['Nut-Free', 'Caffeine-Free'], lab_batch_id: 'DG-2612-D09' },
-    { sku_id: 'SV-P4-BOWL', title: 'Matte Oat Ceramic Tea Bowl', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 3200, dietary: ['Nut-Free', 'Caffeine-Free'], lab_batch_id: 'DG-2612-D12' },
-    { sku_id: 'SV-P5-COASTER', title: 'Engraved Cedar Coaster Set', pool_number: 5, fulfillment_type: 'mto_express', bundle_eligible: true, price_minor: 2200, dietary: ['Nut-Free', 'Caffeine-Free'], lab_batch_id: 'DG-2612-E03' },
-    { sku_id: 'SV-P5-TRAY', title: 'Custom Initials Serving Tray', pool_number: 5, fulfillment_type: 'mto_express', bundle_eligible: true, price_minor: 3600, dietary: ['Nut-Free', 'Caffeine-Free'], lab_batch_id: 'DG-2612-E07' }
+    { product_id: '16077807139069899588741170', sku_id: '16077807139069899588741170', title: 'Blue Rhapsody Ethiopian Gesha Coffee', pool_number: 1, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: 2400, image: 'https://img.myshopline.com/image/store/1781249818214/img-mw7fwhns-3b814138.png?w=2048&h=2048', dietary: ['Nut-Free', '0g Added Sugar', '100% Plant-Based'], lab_batch_id: 'DG-2612-A01' },
+    { product_id: '16077709396489066329681170', sku_id: '16077709396489066329681170', title: 'Multi-Fruit Oat Clusters (Portion Packs)', pool_number: 2, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: 1800, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvygoydz-8a22f03c.png?w=2048&h=2048', dietary: ['Caffeine-Free', '100% Plant-Based'], lab_batch_id: 'DG-2612-B04' },
+    { product_id: '16077873110712459007351170', sku_id: '16077873110712459007351170', title: 'Matcha Nut Crisps', pool_number: 3, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: 1800, image: 'https://img.myshopline.com/image/store/1781249818214/img-mwdnrrsu-7112b88d.png?w=2048&h=2048', dietary: ['100% Plant-Based'], lab_batch_id: 'DG-2612-C02' },
+    { product_id: '16077903942110866329511170', sku_id: '16077903942110866329511170', title: 'Oil Painting Insulated Coffee Tumbler – 480ml', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: 2800, image: 'https://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=2048&h=2048', dietary: ['Nut-Free', 'Caffeine-Free'], lab_batch_id: 'DG-2612-D09' },
+    { product_id: '16077605699530158264661170', sku_id: '16077605699530158264661170', title: 'Sea Salt & Black Pepper Grinder Set', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: 2600, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvyqdf0f-bb4d901e.png?w=2048&h=2048', dietary: ['Nut-Free', 'Caffeine-Free'], lab_batch_id: 'DG-2612-D12' },
+    { product_id: '16077342851613744237041170', sku_id: '16077342851613744237041170', title: 'Manual Coffee Grinder — 40 Grind Settings', pool_number: 5, fulfillment_type: 'mto_express', bundle_eligible: true, freight_discount_eligible: true, price_minor: 4200, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=2048&h=2048', dietary: ['Nut-Free', 'Caffeine-Free'], lab_batch_id: 'DG-2612-E03' },
+    { product_id: '16077872741237729594831170', sku_id: '16077872741237729594831170', title: '100% Dark Chocolate', pool_number: 5, fulfillment_type: 'air_only', bundle_eligible: true, freight_discount_eligible: false, price_minor: 1600, image: 'https://img.myshopline.com/image/store/1781249818214/img-mwdi4fw8-d2766f87.png?w=2048&h=2048', dietary: ['Nut-Free', '0g Added Sugar', '100% Plant-Based'], lab_batch_id: 'DG-2612-E08' },
+    { product_id: '16075695105851478577721170', sku_id: '16075695105851478577721170', title: 'Handmade Filled Chocolate Gift Box (16 pieces)', pool_number: 5, fulfillment_type: 'air_only', bundle_eligible: true, freight_discount_eligible: false, price_minor: 3400, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvz06zqu-aa8962cc.png?w=2048&h=2048', dietary: ['Caffeine-Free'], lab_batch_id: 'DG-2612-E09' }
   ];
 
   var SCENE_PRESETS = {
-    'morning-desk': ['SV-P4-TUMBLER', 'SV-P5-COASTER', 'SV-P1-CHOCO'],
-    'afternoon-matcha': ['SV-P4-BOWL', 'SV-P5-TRAY', 'SV-P2-OOLONG'],
-    'evening-tabletop': ['SV-P4-TUMBLER', 'SV-P5-TRAY', 'SV-P3-SESAME']
+    'morning-desk': ['16077903942110866329511170', '16077807139069899588741170', '16077342851613744237041170'],
+    'afternoon-matcha': ['16077873110712459007351170', '16077709396489066329681170', '16077605699530158264661170'],
+    'evening-tabletop': ['16077903942110866329511170', '16077605699530158264661170', '16077342851613744237041170'],
+    'scene-cocoa-moment': ['16075695105851478577721170', '16077872741237729594831170', '16077903942110866329511170']
   };
 
   function makeFulfillmentBadge(ft) {
+    if (global.SVTemplateRuntime && typeof global.SVTemplateRuntime.renderFulfillmentBadge === 'function') {
+      return global.SVTemplateRuntime.renderFulfillmentBadge(ft);
+    }
     var span = document.createElement('span');
-    if (ft === 'mto_express') {
+    if (ft === 'air_only') {
+      span.className = 'sv-fulfillment-tag sv-fulfillment-tag--air-only';
+      span.setAttribute('data-sv-fulfillment-badge', 'air_only');
+      span.title = 'Ships independently by Air DDP';
+      span.textContent = 'Air Only';
+    } else if (ft === 'mto_express') {
       span.className = 'sv-fulfillment-tag sv-fulfillment-tag--mto-express';
       span.setAttribute('data-sv-fulfillment-badge', 'mto_express');
       span.textContent = 'MTO · 7-Day';
@@ -505,8 +515,28 @@
           requestBundleQuote();
         }
 
+        function getActiveSlots() {
+          var ab = typeof s.getActiveBox === 'function' ? s.getActiveBox() : null;
+          if (ab && Array.isArray(ab.slots)) return ab.slots;
+          var st = s.getState();
+          return (st && st.boxes && st.boxes[0] && st.boxes[0].slots) || [];
+        }
+
+        function updateDualDiscountNote() {
+          var bRoot = document.querySelector('[data-sv-template="bundle-studio-v2"]');
+          if (!bRoot || !rt || typeof rt.evaluateDualDiscount !== 'function') return;
+          var dualEl = bRoot.querySelector('[data-sv-bundle-dual-discount]');
+          if (!dualEl) return;
+          var dd = rt.evaluateDualDiscount(getActiveSlots());
+          dualEl.hidden = !dd.hasAirOnlyDecoupling;
+          if (dd.hasAirOnlyDecoupling) {
+            dualEl.textContent = 'Dual-Discount Rule (' + dd.productEligibleCount + ' pcs toward 5–10% Box savings · ' + dd.freightEligibleCount + ' sea-eligible pcs toward R47 Sea Credit): ' + dd.decouplingNotice;
+          }
+        }
+
         enhanceLeftInspector();
         renderAll();
+        updateDualDiscountNote();
         if (rt) rt.fetchShippingV2();
         d.loadR2Model({
           stageId: 'studio-bundle',
@@ -522,6 +552,16 @@
           strip.textContent = 'Active ' + summary.label + ': ' + summary.count + '/' + summary.max_slots +
             ' pieces · ' + (summary.discount_percent > 0 ? (summary.discount_percent + '% Routine Savings unlocked') : 'Drop 3 to 6 curated essentials into the 3D tray (Save 5%–10%)') +
             ' · Est. ' + summary.formatted_total;
+        }
+        var dualEl = root.querySelector('[data-sv-bundle-dual-discount]');
+        if (dualEl && rt && typeof rt.evaluateDualDiscount === 'function') {
+          var ab = typeof s.getActiveBox === 'function' ? s.getActiveBox() : null;
+          var activeSlots = (ab && ab.slots) || ((s.getState().boxes && s.getState().boxes[0] && s.getState().boxes[0].slots) || []);
+          var dd = rt.evaluateDualDiscount(activeSlots);
+          dualEl.hidden = !dd.hasAirOnlyDecoupling;
+          if (dd.hasAirOnlyDecoupling) {
+            dualEl.textContent = 'Dual-Discount Rule (' + dd.productEligibleCount + ' pcs toward 5–10% Box savings · ' + dd.freightEligibleCount + ' sea-eligible pcs toward R47 Sea Credit): ' + dd.decouplingNotice;
+          }
         }
       }
     });

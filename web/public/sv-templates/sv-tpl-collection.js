@@ -17,12 +17,12 @@
   };
 
   var DEFAULT_ITEMS = [
-    { sku_id: 'SV-P1-CHOCO', title: 'Single-Origin Dark Cacao Bites', pool_number: 1, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 1600, dietary: ['nut_free', 'zero_added_sugar', 'plant_based'] },
-    { sku_id: 'SV-P2-OOLONG', title: 'High-Mountain Oolong Loose Leaf', pool_number: 2, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 1900, dietary: ['nut_free', 'zero_added_sugar', 'plant_based'] },
-    { sku_id: 'SV-P3-SESAME', title: 'Stone-Ground Black Sesame Paste', pool_number: 3, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 1800, dietary: ['caffeine_free', 'zero_added_sugar', 'plant_based'] },
-    { sku_id: 'SV-P4-TUMBLER', title: 'Insulated Tabletop Tumbler', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 2800, dietary: ['nut_free', 'caffeine_free', 'zero_added_sugar', 'plant_based'] },
-    { sku_id: 'SV-P4-BOWL', title: 'Matte Oat Ceramic Tea Bowl', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 3200, dietary: ['nut_free', 'caffeine_free', 'zero_added_sugar', 'plant_based'] },
-    { sku_id: 'SV-P5-COASTER', title: 'Engraved Cedar Coaster Set', pool_number: 5, fulfillment_type: 'mto_express', bundle_eligible: true, price_minor: 2200, dietary: ['nut_free', 'caffeine_free', 'zero_added_sugar', 'plant_based'] }
+    { product_id: '16077807139069899588741170', sku_id: '16077807139069899588741170', title: 'Blue Rhapsody Ethiopian Gesha Coffee', pool_number: 1, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: 2400, image: 'https://img.myshopline.com/image/store/1781249818214/img-mw7fwhns-3b814138.png?w=2048&h=2048', dietary: ['nut_free', 'zero_added_sugar', 'plant_based'] },
+    { product_id: '16077709396489066329681170', sku_id: '16077709396489066329681170', title: 'Multi-Fruit Oat Clusters (Portion Packs)', pool_number: 2, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: 1800, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvygoydz-8a22f03c.png?w=2048&h=2048', dietary: ['caffeine_free', 'plant_based'] },
+    { product_id: '16077873110712459007351170', sku_id: '16077873110712459007351170', title: 'Matcha Nut Crisps', pool_number: 3, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: 1800, image: 'https://img.myshopline.com/image/store/1781249818214/img-mwdnrrsu-7112b88d.png?w=2048&h=2048', dietary: ['plant_based'] },
+    { product_id: '16077903942110866329511170', sku_id: '16077903942110866329511170', title: 'Oil Painting Insulated Coffee Tumbler – 480ml', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: 2800, image: 'https://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=2048&h=2048', dietary: ['nut_free', 'caffeine_free', 'zero_added_sugar', 'plant_based'] },
+    { product_id: '16077342851613744237041170', sku_id: '16077342851613744237041170', title: 'Manual Coffee Grinder — 40 Grind Settings', pool_number: 5, fulfillment_type: 'mto_express', bundle_eligible: true, freight_discount_eligible: true, price_minor: 4200, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=2048&h=2048', dietary: ['nut_free', 'caffeine_free', 'zero_added_sugar', 'plant_based'] },
+    { product_id: '16077872741237729594831170', sku_id: '16077872741237729594831170', title: '100% Dark Chocolate', pool_number: 5, fulfillment_type: 'air_only', bundle_eligible: true, freight_discount_eligible: false, price_minor: 1600, image: 'https://img.myshopline.com/image/store/1781249818214/img-mwdi4fw8-d2766f87.png?w=2048&h=2048', dietary: ['nut_free', 'zero_added_sugar', 'plant_based'] }
   ];
 
   function bootCollectionTemplate() {
@@ -85,21 +85,25 @@
       if (!grid) return;
       grid.innerHTML = '';
 
-      filtered.forEach(function (it) {
+      filtered.forEach(function (it, idx) {
         var card = document.createElement('article');
         card.className = 'sv-col-card';
         card.setAttribute('data-sv-col-sku', it.sku_id);
 
         var thumb = document.createElement('div');
         thumb.className = 'sv-col-card-thumb';
-        thumb.textContent = '4000K Pure 2D Studio View';
+        var img = document.createElement('img');
+        img.className = 'sv-real-photo';
+        img.src = it.image || (DEFAULT_ITEMS[idx % DEFAULT_ITEMS.length].image);
+        img.alt = it.title;
+        img.loading = 'lazy';
+        thumb.appendChild(img);
 
         var meta = document.createElement('div');
         meta.className = 'sv-col-card-meta';
-        var tag = document.createElement('span');
-        tag.className = 'sv-fulfillment-tag';
-        tag.setAttribute('data-sv-fulfillment-tag', it.fulfillment_type || 'regular');
-        tag.textContent = it.fulfillment_type === 'mto_express' ? 'MTO · 7-Day' : 'Regular';
+        var tag = (rt && typeof rt.renderFulfillmentBadge === 'function')
+          ? rt.renderFulfillmentBadge(it.fulfillment_type || 'regular')
+          : document.createElement('span');
         var poolLbl = document.createElement('span');
         poolLbl.textContent = POOL_LABELS[it.pool_number] || 'Tabletop';
         meta.appendChild(tag);

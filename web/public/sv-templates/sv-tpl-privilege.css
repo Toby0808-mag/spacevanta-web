@@ -30,11 +30,15 @@
     overflow: hidden;
     border: 1px solid var(--sv-border-warm);
     background: var(--sv-paper-subtle);
+    aspect-ratio: 4 / 3;
+    max-height: 460px;
   }
 
-  .sv-priv-visual svg {
+  .sv-priv-visual svg,
+  .sv-priv-visual img {
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
     display: block;
   }
 

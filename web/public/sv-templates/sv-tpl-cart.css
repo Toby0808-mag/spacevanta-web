@@ -336,6 +336,34 @@
     white-space: nowrap;
   }
 
+  .sv-cart-item-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sv-cart-thumb {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    object-fit: cover;
+    background: var(--sv-paper-subtle);
+    mix-blend-mode: multiply;
+    filter: brightness(0.985) sepia(0.03);
+    flex-shrink: 0;
+  }
+
+  .sv-cart-dual-note {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border-left: 3px solid var(--sv-seam);
+    background: var(--sv-paper-subtle);
+    color: var(--sv-ink-muted);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
   .sv-cart-seo-band {
     padding: 0 0 44px;
   }

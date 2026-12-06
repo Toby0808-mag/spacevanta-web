@@ -89,6 +89,27 @@
           });
         });
 
+        var hasCompare = false;
+        try {
+          var qsp = new URLSearchParams(global.location.search || '');
+          hasCompare = qsp.get('has_compare') === 'true';
+        } catch (e) {}
+        var seqEl = root.querySelector('[data-sv-pdp-seq-gallery]');
+        var cmpWrap = root.querySelector('[data-sv-pdp-compare-wrap]');
+        if (seqEl) seqEl.hidden = hasCompare;
+        if (cmpWrap) cmpWrap.hidden = !hasCompare;
+
+        var mainImg = root.querySelector('[data-sv-pdp-main-img]');
+        Array.prototype.forEach.call(root.querySelectorAll('[data-sv-pdp-thumb]'), function (btn) {
+          btn.addEventListener('click', function () {
+            var src = btn.getAttribute('data-sv-pdp-thumb');
+            if (mainImg && src) mainImg.src = src;
+            Array.prototype.forEach.call(root.querySelectorAll('[data-sv-pdp-thumb]'), function (b) {
+              b.classList.toggle('is-active', b === btn);
+            });
+          });
+        });
+
         var slider = root.querySelector('[data-sv-pdp-slider]');
         var after = root.querySelector('[data-sv-pdp-after]');
         if (slider && after) {
@@ -110,11 +131,13 @@
           dropBtn.addEventListener('click', function () {
             if (!eligible) return;
             s.addSlot({
-              sku_id: 'SV-P4-TUMBLER',
-              title: 'Insulated Tabletop Tumbler',
+              product_id: '16077903942110866329511170',
+              sku_id: '16077903942110866329511170',
+              title: 'Oil Painting Insulated Coffee Tumbler – 480ml',
               pool_number: 4,
               fulfillment_type: 'regular',
               bundle_eligible: true,
+              freight_discount_eligible: true,
               price_minor: 2800
             });
             if (rt) rt.fetchShippingV2();

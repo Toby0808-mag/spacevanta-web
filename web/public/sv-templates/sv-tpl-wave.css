@@ -159,4 +159,26 @@
     letter-spacing: 0.03em;
     white-space: nowrap;
   }
+
+  /* Stage 3 Real 2048x2048 Photo Frame (warm 4000K blend, strictly 0px pure white) */
+  .sv-real-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    mix-blend-mode: multiply;
+    filter: brightness(0.985) contrast(1.02) sepia(0.03);
+  }
+
+  .sv-dual-discount-note,
+  .sv-carrier-resolution-note {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--sv-border-warm);
+    border-left: 3px solid var(--sv-seam);
+    background: var(--sv-surface-warm);
+    color: var(--sv-ink-muted);
+    font-size: 12px;
+    line-height: 1.5;
+  }
 }

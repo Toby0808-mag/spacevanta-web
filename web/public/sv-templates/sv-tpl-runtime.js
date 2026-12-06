@@ -14,7 +14,7 @@
 
   var pathname = (global.location && global.location.pathname) || '';
   if (/^(\/[a-z]{2,3}-[a-z]{2})?\/checkout(\/|$)/i.test(pathname)) return;
-  if (global.SVTemplateRuntime && global.SVTemplateRuntime.version === '1.7.0') return;
+  if (global.SVTemplateRuntime && global.SVTemplateRuntime.version === '1.8.0') return;
 
   var SHIPPING_DEBOUNCE_MS = 300;
   var SHIPPING_CACHE_TTL_MS = 15000;
@@ -77,7 +77,7 @@
   }
 
   /* --------------------------------------------------------------------------
-   * 0b. 4th Fulfillment Tag Helper (Air Only + Regular / MTO · 7-Day / Bespoke)
+   * 0b. 4th Fulfillment Tag Helper & Dual-Discount Decoupling Evaluator
    * -------------------------------------------------------------------------- */
   function normalizeFulfillmentType(raw) {
     var v = String(raw || 'regular').toLowerCase().replace(/[\s-]+/g, '_');
@@ -111,9 +111,66 @@
     return span;
   }
 
+  var KNOWN_AIR_ONLY_IDS = {
+    '16077872741237729594831170': true,
+    '16075695105851478577721170': true,
+    '16077872915372480988191170': true
+  };
+
+  var KNOWN_PRODUCT_IMAGES = {
+    '16077903942110866329511170': 'https://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=2048&h=2048',
+    '16077807139069899588741170': 'https://img.myshopline.com/image/store/1781249818214/img-mw7fwhns-3b814138.png?w=2048&h=2048',
+    '16077709827590704380401170': 'https://img.myshopline.com/image/store/1781249818214/img-mvyi9jtp-19bc292c.png?w=2048&h=2048',
+    '16077709396489066329681170': 'https://img.myshopline.com/image/store/1781249818214/img-mvygoydz-8a22f03c.png?w=2048&h=2048',
+    '16077873110712459007351170': 'https://img.myshopline.com/image/store/1781249818214/img-mwdnrrsu-7112b88d.png?w=2048&h=2048',
+    '16077605699530158264661170': 'https://img.myshopline.com/image/store/1781249818214/img-mvyqdf0f-bb4d901e.png?w=2048&h=2048',
+    '16077342851613744237041170': 'https://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=2048&h=2048',
+    '16077872741237729594831170': 'https://img.myshopline.com/image/store/1781249818214/img-mwdi4fw8-d2766f87.png?w=2048&h=2048',
+    '16075695105851478577721170': 'https://img.myshopline.com/image/store/1781249818214/img-mvz06zqu-aa8962cc.png?w=2048&h=2048'
+  };
+
+  function resolveItemFulfillment(it) {
+    var pid = String((it && (it.product_id || it.sku_id || it.skuId)) || '');
+    if (KNOWN_AIR_ONLY_IDS[pid]) return 'air_only';
+    return normalizeFulfillmentType(it && (it.fulfillment_type || it.fulfillmentType));
+  }
+
+  function resolveItemImage(it) {
+    if (it && it.image) return it.image;
+    var pid = String((it && (it.product_id || it.sku_id || it.skuId)) || '');
+    return KNOWN_PRODUCT_IMAGES[pid] || '';
+  }
+
+  function evaluateDualDiscount(items) {
+    var list = Array.isArray(items) ? items : [];
+    var productEligibleCount = 0;
+    var freightEligibleCount = 0;
+    var airOnlyCount = 0;
+    list.forEach(function (it) {
+      var qty = Math.max(1, Number(it.qty || it.quantity || 1));
+      var ft = resolveItemFulfillment(it);
+      var bElig = it.bundle_eligible !== false;
+      var fElig = bElig && ft !== 'air_only' && it.freight_discount_eligible !== false;
+      if (bElig) productEligibleCount += qty;
+      if (fElig) freightEligibleCount += qty;
+      if (ft === 'air_only') airOnlyCount += qty;
+    });
+    var productDiscountPct = productEligibleCount >= 6 ? 10 : (productEligibleCount >= 4 ? 8 : (productEligibleCount >= 3 ? 5 : 0));
+    return {
+      productEligibleCount: productEligibleCount,
+      freightEligibleCount: freightEligibleCount,
+      airOnlyCount: airOnlyCount,
+      productDiscountPct: productDiscountPct,
+      hasAirOnlyDecoupling: airOnlyCount > 0,
+      decouplingNotice: airOnlyCount > 0
+        ? 'Air Only items count toward 5–10% Box product savings, but ship independently by Air DDP and do not count toward Sea Freight Credit (sea-eligible pieces in the same box still qualify when reaching 4–6 pcs).'
+        : ''
+    };
+  }
+
   /* --------------------------------------------------------------------------
-   * 1. Shipping R46 Adapter: POST /quote (nested groups) + GET /v2/shipping/quote
-   *    fallback + GET /product-shipping-guidance (300ms debounce + 15s cache)
+   * 1. Shipping R47 Adapter: POST /quote (nested groups + combine + itemQuantities)
+   *    + bundleSeaPerk.applied + notices.carrierRestrictionResolution
    * -------------------------------------------------------------------------- */
   function hideDynamicShipping() {
     Array.prototype.forEach.call(document.querySelectorAll('[data-sv-shipping-dynamic]'), function (el) {
@@ -131,7 +188,9 @@
     var market = s ? s.getState().market : 'en-us';
     var fmt = function (minor) { return s ? s.formatMoney(minor, market) : ''; };
     var eta = data.eta_regular_days || data.etaText || '';
+    var r47Perk = data.bundleSeaPerk || null;
     var seaPromo = data.bundle_sea_promo || data.bundleSeaPromo || null;
+    var carrierRes = data.notices && data.notices.carrierRestrictionResolution;
 
     Array.prototype.forEach.call(nodes, function (el) {
       var slotType = el.getAttribute('data-sv-shipping-dynamic');
@@ -154,10 +213,23 @@
         el.textContent = 'Optional Air Upgrade: +' + fmt(data.air_copay_minor);
         el.hidden = false;
       } else if (slotType === 'bundle-sea-promo') {
-        /* Strictly dynamic: render ONLY when Worker returns active promo fields; never hardcode thresholds */
-        if (seaPromo && seaPromo.active === true && (seaPromo.label || typeof seaPromo.credit_minor === 'number' || seaPromo.free_base_sea === true)) {
+        /* R47 priority: bundleSeaPerk.applied -> fallback bundle_sea_promo.active */
+        if (r47Perk && r47Perk.applied === true) {
+          var r47Label = r47Perk.label || (r47Perk.freeBaseSea
+            ? 'Bundle Sea Freight Perk: Free Base Sea DDP applied'
+            : ('Bundle Sea Freight Perk: -' + fmt(r47Perk.creditMinor || r47Perk.credit_minor || 0) + ' applied'));
+          el.textContent = r47Label;
+          el.hidden = false;
+        } else if (seaPromo && seaPromo.active === true && (seaPromo.label || typeof seaPromo.credit_minor === 'number' || seaPromo.free_base_sea === true)) {
           var promoText = seaPromo.label || (seaPromo.free_base_sea ? 'Bundle Sea Freight Credit: Free Base Sea DDP applied' : ('Bundle Sea Freight Credit: -' + fmt(seaPromo.credit_minor)));
           el.textContent = promoText;
+          el.hidden = false;
+        } else {
+          el.hidden = true;
+        }
+      } else if (slotType === 'carrier-resolution') {
+        if (carrierRes && (typeof carrierRes === 'string' || carrierRes.summary || carrierRes.message)) {
+          el.textContent = typeof carrierRes === 'string' ? carrierRes : (carrierRes.summary || carrierRes.message);
           el.hidden = false;
         } else {
           el.hidden = true;
@@ -168,32 +240,56 @@
     });
   }
 
+  function getActiveBoxSlots(s) {
+    if (!s) return [];
+    if (typeof s.getActiveBox === 'function') {
+      var ab = s.getActiveBox();
+      if (ab && Array.isArray(ab.slots)) return ab.slots;
+    }
+    var st = typeof s.getState === 'function' ? s.getState() : null;
+    if (st && Array.isArray(st.boxes) && st.boxes[0] && Array.isArray(st.boxes[0].slots)) {
+      return st.boxes[0].slots;
+    }
+    return (st && Array.isArray(st.slots)) ? st.slots : [];
+  }
+
   function buildR46QuotePayload(opts) {
     opts = opts || {};
     var s = getStore();
-    var st = s ? s.getState() : { market: 'en-us', slots: [] };
+    var st = s ? s.getState() : { market: 'en-us' };
     var market = String(opts.market || st.market || 'en-us').toLowerCase();
-    var slots = Array.isArray(opts.items) ? opts.items : (Array.isArray(st.slots) ? st.slots : []);
+    var slots = Array.isArray(opts.items) ? opts.items : getActiveBoxSlots(s);
     var groups = { regular: [], special: [], onDemand: [] };
+    var itemQuantities = [];
 
     slots.forEach(function (it) {
       var ft = normalizeFulfillmentType(it.fulfillment_type || it.fulfillmentType);
+      var pid = String(it.product_id || it.sku_id || it.skuId || 'SV-ITEM');
+      var qty = Math.max(1, Number(it.qty || it.quantity || 1));
       var entry = {
-        skuId: it.sku_id || it.skuId || 'SV-ITEM',
-        qty: Number(it.qty || 1),
+        skuId: pid,
+        product_id: pid,
+        qty: qty,
         unitPriceMinor: Number(it.price_minor || it.unitPriceCents || 0),
-        bundleEligible: it.bundle_eligible !== false
+        bundleEligible: it.bundle_eligible !== false,
+        freightDiscountEligible: ft !== 'air_only' && it.freight_discount_eligible !== false
       };
+      itemQuantities.push({ product_id: pid, quantity: qty });
       if (ft === 'air_only') groups.special.push(entry);
       else if (ft === 'mto_express' || ft === 'mto_bespoke') groups.onDemand.push(entry);
       else groups.regular.push(entry);
     });
 
+    var markers = Array.isArray(opts.markers) ? opts.markers : [];
+    var combineFlag = opts.combine !== undefined ? !!opts.combine : (markers.indexOf(CHECKOUT_MARKER_IDS.combine) !== -1 || true);
+
     return {
       country: opts.country || MARKET_TO_COUNTRY[market] || 'US',
       currency: opts.currency || MARKET_TO_CURRENCY[market] || 'USD',
+      combine: combineFlag,
+      itemQuantities: itemQuantities,
       groups: groups,
-      markers: Array.isArray(opts.markers) ? opts.markers : []
+      markers: markers
     };
   }
 
@@ -726,12 +822,15 @@
   else document.addEventListener('DOMContentLoaded', bindMarketHeaderSync);
 
   global.SVTemplateRuntime = {
-    version: '1.7.0',
+    version: '1.8.0',
     SHIPPING_DEBOUNCE_MS: SHIPPING_DEBOUNCE_MS,
     SHIPPING_CACHE_TTL_MS: SHIPPING_CACHE_TTL_MS,
     DESKTOP_RAF_IDLE_MS: DESKTOP_RAF_IDLE_MS,
     CHECKOUT_MARKER_IDS: CHECKOUT_MARKER_IDS,
     buildR46QuotePayload: buildR46QuotePayload,
+    evaluateDualDiscount: evaluateDualDiscount,
+    resolveItemFulfillment: resolveItemFulfillment,
+    resolveItemImage: resolveItemImage,
     fetchShippingV2: fetchShippingV2,
     fetchProductShippingGuidance: fetchProductShippingGuidance,
     fetchCatalogBundlePool: fetchCatalogBundlePool,

@@ -9,9 +9,9 @@
   if (/^(\/[a-z]{2,3}-[a-z]{2})?\/checkout(\/|$)/i.test(pathname)) return;
 
   var DEFAULT_SAMPLES = [
-    { sample_id: 'SV-PRIV-01', title: 'Yunnan Honey-Process Micro-Lot (25g)', notes: 'Floral stone-fruit roast, single pour-over pouch.', tag: 'Regular' },
-    { sample_id: 'SV-PRIV-02', title: 'Alishan High-Mountain Oolong Sachet', notes: 'Clean roasted orchid aroma, zero added sugar.', tag: 'Regular' },
-    { sample_id: 'SV-PRIV-03', title: 'Stone-Milled Matcha Tasting Tin (15g)', notes: 'First-harvest Uji shade-grown cultivar.', tag: 'Regular' }
+    { sample_id: 'SV-PRIV-01', title: 'Blue Rhapsody Ethiopian Gesha Coffee (25g)', notes: 'Floral stone-fruit roast, single pour-over pouch.', tag: 'Regular', image: 'https://img.myshopline.com/image/store/1781249818214/img-mw7fwhns-3b814138.png?w=2048&h=2048' },
+    { sample_id: 'SV-PRIV-02', title: 'Aged Chenpi Coffee Dark Roast Sachet', notes: 'Clean citrus-peel dark roast aroma, zero added sugar.', tag: 'Regular', image: 'https://img.myshopline.com/image/store/1781249818214/img-mvyi9jtp-19bc292c.png?w=2048&h=2048' },
+    { sample_id: 'SV-PRIV-03', title: 'Matcha Nut Crisps Tasting Pouch', notes: 'First-harvest matcha crisp sampler paired with your box.', tag: 'Regular', image: 'https://img.myshopline.com/image/store/1781249818214/img-mwdnrrsu-7112b88d.png?w=2048&h=2048' }
   ];
 
   function bootPrivilegeTemplate() {
@@ -46,14 +46,19 @@
       if (!grid) return;
 
       grid.innerHTML = '';
-      slice.samples.forEach(function (sample) {
+      slice.samples.forEach(function (sample, idx) {
         var picked = sample.sample_id === slice.selectedSampleId;
         var card = document.createElement('article');
         card.className = 'sv-priv-sample-card' + (picked ? ' is-picked' : '');
 
         var thumb = document.createElement('div');
         thumb.className = 'sv-priv-sample-thumb';
-        thumb.textContent = '4000K Seasonal Tasting Slot';
+        var img = document.createElement('img');
+        img.className = 'sv-real-photo';
+        img.src = sample.image || (DEFAULT_SAMPLES[idx % DEFAULT_SAMPLES.length].image);
+        img.alt = sample.title;
+        img.loading = 'lazy';
+        thumb.appendChild(img);
 
         var h3 = document.createElement('h3');
         h3.textContent = sample.title;

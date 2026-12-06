@@ -103,9 +103,13 @@
         markers: { combine: false, regAir: false, mtoAir: false, seaCarrier: '' }
       };
 
-      var boxItems = Array.isArray(st.slots) && st.slots.length ? st.slots : [
-        { sku_id: 'SV-P4-TUMBLER', title: 'Insulated Tabletop Tumbler', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 2800 },
-        { sku_id: 'SV-P5-COASTER', title: 'Engraved Cedar Coaster Set', pool_number: 5, fulfillment_type: 'mto_express', bundle_eligible: true, price_minor: 2200 }
+      var ab = typeof s.getActiveBox === 'function' ? s.getActiveBox() : null;
+      var liveSlots = (ab && Array.isArray(ab.slots) && ab.slots.length)
+        ? ab.slots
+        : ((st.boxes && st.boxes[0] && Array.isArray(st.boxes[0].slots) && st.boxes[0].slots.length) ? st.boxes[0].slots : []);
+      var boxItems = liveSlots.length ? liveSlots : [
+        { product_id: '16077903942110866329511170', sku_id: '16077903942110866329511170', title: 'Oil Painting Insulated Coffee Tumbler – 480ml', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: 2800, image: 'https://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=2048&h=2048' },
+        { product_id: '16077872741237729594831170', sku_id: '16077872741237729594831170', title: '100% Dark Chocolate', pool_number: 5, fulfillment_type: 'air_only', bundle_eligible: true, freight_discount_eligible: false, price_minor: 1600, image: 'https://img.myshopline.com/image/store/1781249818214/img-mwdi4fw8-d2766f87.png?w=2048&h=2048' }
       ];
 
       var boxEligible = boxItems.every(function (it) { return it.bundle_eligible !== false; });
@@ -125,17 +129,38 @@
       var z4Dock = root.querySelector('[data-sv-cart-z4-dock]');
       if (z4Dock) z4Dock.hidden = !(boxEligible && boxItems.length < 3);
 
+      var dualNoteEl = root.querySelector('[data-sv-cart-dual-discount]');
+      if (dualNoteEl && rt && typeof rt.evaluateDualDiscount === 'function') {
+        var dd = rt.evaluateDualDiscount(boxItems);
+        dualNoteEl.hidden = !dd.hasAirOnlyDecoupling;
+        if (dd.hasAirOnlyDecoupling) {
+          dualNoteEl.textContent = 'Box Savings (' + dd.productEligibleCount + ' pcs eligible for 5–10% product discount · ' + dd.freightEligibleCount + ' sea-eligible pcs for R47 Sea Credit): ' + dd.decouplingNotice;
+        }
+      }
+
       var boxList = root.querySelector('[data-sv-cart-box-items]');
       if (boxList) {
         boxList.innerHTML = '';
         boxItems.forEach(function (it) {
           var li = document.createElement('li');
           li.className = 'sv-cart-item-row';
-          var left = document.createElement('span');
-          left.textContent = it.title + ' ';
-          if (rt && typeof rt.renderFulfillmentBadge === 'function') {
-            left.appendChild(rt.renderFulfillmentBadge(it.fulfillment_type));
+          var left = document.createElement('div');
+          left.className = 'sv-cart-item-left';
+          var imgUrl = (rt && typeof rt.resolveItemImage === 'function') ? rt.resolveItemImage(it) : it.image;
+          if (imgUrl) {
+            var img = document.createElement('img');
+            img.className = 'sv-cart-thumb';
+            img.src = imgUrl;
+            img.alt = it.title;
+            left.appendChild(img);
           }
+          var txt = document.createElement('span');
+          txt.textContent = it.title + ' ';
+          if (rt && typeof rt.renderFulfillmentBadge === 'function') {
+            var resolvedFt = (typeof rt.resolveItemFulfillment === 'function') ? rt.resolveItemFulfillment(it) : it.fulfillment_type;
+            txt.appendChild(rt.renderFulfillmentBadge(resolvedFt));
+          }
+          left.appendChild(txt);
           var right = document.createElement('strong');
           right.textContent = s.formatMoney(it.price_minor, st.market);
           li.appendChild(left);

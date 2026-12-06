@@ -20,6 +20,7 @@
         <div class="sv-home-hero__media sv-wave-z0" data-sv-spatial-portal="true">
           {{#if section.settings.hero_image_url != ""}}
             <img
+              class="sv-real-photo"
               src="{{ section.settings.hero_image_url }}"
               alt="Sunlit 4000K Space Vanta tabletop stoneware and pantry living"
               width="1440"
@@ -28,36 +29,15 @@
               decoding="async"
             >
           {{#else /}}
-            <svg viewBox="0 0 1200 750" role="img" aria-label="Sunlit 4000K Space Vanta ceramic vessels and warm oat tabletop">
-              <defs>
-                <linearGradient id="svSunWall" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="rgb(250, 245, 236)"/>
-                  <stop offset="55%" stop-color="rgb(237, 229, 216)"/>
-                  <stop offset="100%" stop-color="rgb(219, 207, 190)"/>
-                </linearGradient>
-                <linearGradient id="svTableWood" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="rgb(214, 198, 176)"/>
-                  <stop offset="100%" stop-color="rgb(184, 165, 142)"/>
-                </linearGradient>
-                <radialGradient id="svSunBeam" cx="25%" cy="18%" r="65%">
-                  <stop offset="0%" stop-color="rgba(255, 250, 240, 0.85)"/>
-                  <stop offset="100%" stop-color="rgba(255, 250, 240, 0)"/>
-                </radialGradient>
-              </defs>
-              <rect width="1200" height="750" fill="url(#svSunWall)"/>
-              <rect width="1200" height="750" fill="url(#svSunBeam)"/>
-              <polygon points="0,500 1200,475 1200,750 0,750" fill="url(#svTableWood)"/>
-              <ellipse cx="420" cy="545" rx="220" ry="34" fill="rgba(37, 35, 33, 0.08)"/>
-              <rect x="295" y="295" width="168" height="238" rx="22" fill="rgb(49, 53, 64)"/>
-              <rect x="308" y="305" width="142" height="26" rx="10" fill="rgb(219, 217, 218)"/>
-              <rect x="336" y="390" width="86" height="4" rx="2" fill="rgb(29, 107, 255)"/>
-              <ellipse cx="555" cy="495" rx="92" ry="52" fill="rgb(247, 241, 231)"/>
-              <ellipse cx="555" cy="472" rx="86" ry="24" fill="rgb(237, 229, 216)"/>
-              <rect x="665" y="360" width="148" height="175" rx="14" fill="rgb(242, 234, 222)" stroke="rgb(221, 211, 196)" stroke-width="2"/>
-              <rect x="688" y="405" width="102" height="58" rx="6" fill="rgb(250, 245, 236)"/>
-              <rect x="702" y="424" width="74" height="7" rx="3" fill="rgb(37, 35, 33)"/>
-              <rect x="702" y="440" width="52" height="5" rx="2" fill="rgb(94, 89, 84)"/>
-            </svg>
+            <img
+              class="sv-real-photo"
+              src="https://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=2048&h=2048"
+              alt="Oil Painting Insulated Coffee Tumbler 480ml on 4000K warm tabletop"
+              width="1440"
+              height="900"
+              fetchpriority="high"
+              decoding="async"
+            >
           {{/if}}
           <span class="sv-home-hero__caption">4000K Warm Tabletop · Direct From Dongguan</span>
         </div>

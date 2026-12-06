@@ -62,6 +62,34 @@
     padding: 14px;
   }
 
+  .sv-pdp-seq-hero {
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 800 / 520;
+    background: var(--sv-paper-subtle);
+  }
+
+  .sv-pdp-seq-thumbs {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .sv-pdp-thumb {
+    border-radius: 10px;
+    overflow: hidden;
+    height: 76px;
+    padding: 0;
+    border: 1.5px solid var(--sv-border-warm);
+    background: var(--sv-paper-subtle);
+    cursor: pointer;
+  }
+
+  .sv-pdp-thumb.is-active {
+    border-color: var(--sv-seam);
+  }
+
   .sv-pdp-compare {
     position: relative;
     border-radius: 12px;
