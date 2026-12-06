@@ -285,10 +285,28 @@
           });
           frag.appendChild(dietBar);
 
+          var DIET_LABEL_TO_SLUG = {
+            'Nut-Free': 'nut_free',
+            'Caffeine-Free': 'caffeine_free',
+            '0g Added Sugar': 'zero_added_sugar',
+            '100% Plant-Based': 'plant_based'
+          };
           var filtered = catalogItems.filter(function (it) {
-            if (!s.isPoolAllowed(it.pool_number, st.market)) return false;
+            if (isCa) {
+              if (rt && typeof rt.isCaMonth1Allowed === 'function') {
+                if (!rt.isCaMonth1Allowed(it)) return false;
+              } else if (it.ca_month1_food_lock === true || !s.isPoolAllowed(it.pool_number, st.market)) {
+                return false;
+              }
+            } else if (!s.isPoolAllowed(it.pool_number, st.market)) {
+              return false;
+            }
             if (sl.activePool !== 'all' && String(it.pool_number) !== sl.activePool) return false;
-            if (sl.activeDietary && Array.isArray(it.dietary) && it.dietary.indexOf(sl.activeDietary) === -1) return false;
+            if (sl.activeDietary) {
+              var wantSlug = DIET_LABEL_TO_SLUG[sl.activeDietary] || sl.activeDietary;
+              var tags = Array.isArray(it.dietary_tags) && it.dietary_tags.length ? it.dietary_tags : (Array.isArray(it.dietary) ? it.dietary : []);
+              if (tags.indexOf(sl.activeDietary) === -1 && tags.indexOf(wantSlug) === -1) return false;
+            }
             return true;
           });
 

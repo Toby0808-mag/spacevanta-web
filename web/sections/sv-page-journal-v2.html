@@ -1,0 +1,91 @@
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-peripheral.css" | asset_url() }}">
+<script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
+<script defer src="{{ "sv-templates/sv-tpl-peripheral.js" | asset_url() }}"></script>
+
+<div
+  data-sv-section="sv-page-journal-v2"
+  data-sv-template="journal-v2"
+  data-sv-sector="trust"
+  data-sv-r-level="Lv.1_EDITORIAL_CALM"
+>
+  <div data-sv-seo-shell="isolated">
+    {{#component "sv-seo-head" seo_page_kind="journal" seo_title=section.settings.seo_title_override seo_description=section.settings.seo_desc_override /}}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "/" },
+              { "@type": "ListItem", "position": 2, "name": "Journal", "item": "/blogs/journal" }
+            ]
+          },
+          {
+            "@type": "Article",
+            "headline": "30cm Narrow Countertop Coffee Setup, 30-Second Brew Rituals & Savory High-Fiber Pantry Guides",
+            "author": { "@type": "Organization", "name": "Space Vanta" },
+            "publisher": { "@type": "Organization", "name": "Space Vanta" }
+          }
+        ]
+      }
+    </script>
+  </div>
+
+  <div class="sv-periph-shell" data-sv-seo-shell="isolated">
+    <p class="sv-periph-kicker">SPACE VANTA JOURNAL · DESKTOP PANTRY &amp; TABLETOP GUIDES</p>
+    <h1 class="sv-periph-h1">Practical Guides for Compact Counters &amp; Daily Rituals</h1>
+    <p class="sv-periph-lead">
+      Three field-tested guides designed for apartment counters, busy weekday mornings, and clean-label snacking—linked directly to curated <span translate="no" class="notranslate">Scene</span> presets and <span translate="no" class="notranslate">Bundle</span> boxes.
+    </p>
+
+    <div class="sv-journal-grid">
+      <article class="sv-journal-card">
+        <p class="sv-periph-kicker">GUIDE 01 · 30CM NARROW COUNTERTOP</p>
+        <h2>Designing a Complete Pour-Over Coffee Station on a 30cm Narrow Counter</h2>
+        <p>
+          Pair a vertical 40-setting manual burr grinder, a tailored water-repellent bar runner, and compact stoneware vessels to keep clutter off tight urban counters while preserving 4000K morning workflow calm.
+        </p>
+        <div class="sv-journal-links">
+          <a href="/pages/routines">Shop Morning <span translate="no" class="notranslate">Scene</span></a>
+          <a href="/pages/bundles">Load into <span translate="no" class="notranslate">Bundle</span></a>
+        </div>
+      </article>
+
+      <article class="sv-journal-card">
+        <p class="sv-periph-kicker">GUIDE 02 · 30-SECOND BREW RITUAL</p>
+        <h2>The 30-Second Weekday Coffee &amp; Tea Routine Without Compromise</h2>
+        <p>
+          How single-origin Ethiopian Gesha drip bags, aged Chenpi dark roast sachets, and portion-packed oat clusters turn rushed mornings into a repeatable, zero-added-sugar ritual.
+        </p>
+        <div class="sv-journal-links">
+          <a href="/pages/routines">View <span translate="no" class="notranslate">Scene</span> Routines</a>
+          <a href="/pages/bundles">Customize in <span translate="no" class="notranslate">Bundle</span></a>
+        </div>
+      </article>
+
+      <article class="sv-journal-card">
+        <p class="sv-periph-kicker">GUIDE 03 · SAVORY HIGH-FIBER PANTRY</p>
+        <h2>Savory, High-Fiber Desk Snacks That Actually Hold Through the Afternoon</h2>
+        <p>
+          Skip sugar spikes with 100% plant-based oat bran sachets, black sesame snack balls, and matcha nut crisps—batch-tested under CNAS/PONY standards and consolidated into one DDP parcel.
+        </p>
+        <div class="sv-journal-links">
+          <a href="/pages/routines">Explore Afternoon <span translate="no" class="notranslate">Scene</span></a>
+          <a href="/pages/bundles">Build 3–6 pc <span translate="no" class="notranslate">Bundle</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+
+{{#schema}}
+{
+  "name": "SV Page Journal v2 (POOL-12)",
+  "settings": [
+    { "type": "text", "id": "seo_title_override", "label": "SEO Title Override", "default": "" },
+    { "type": "text", "id": "seo_desc_override", "label": "SEO Description Override", "default": "" }
+  ],
+  "presets": [{ "name": "SV Page Journal v2" }]
+}
+{{/schema}}

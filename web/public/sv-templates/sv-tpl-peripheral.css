@@ -1,0 +1,482 @@
+/* ============================================================================
+ * Space Vanta Theme v2.0 — Stage 3 Final Closeout: Peripheral Pages (POOL-10..13)
+ * Path: web/public/sv-templates/sv-tpl-peripheral.css
+ * Strict rules:
+ *   - 100% inside @layer sv.template
+ *   - ZERO bare Hex, ZERO !important, ZERO pure white
+ *   - POOL-10 Lab Reports: Lv.0 silent, 0% 3D, sage verification accent
+ *   - POOL-11 Trust/Policy: Lv.0 absolute silent, 760px narrow column, 0 motion
+ *   - POOL-12 About/Journal: editorial long-form, 0% 3D
+ *   - POOL-13 System (Search/Account/404): functional warm oat, 0% metal/glow
+ * ============================================================================ */
+@layer sv.template {
+  [data-sv-template="lab-reports-v2"],
+  [data-sv-template="trust-policy-v2"],
+  [data-sv-template="about-v2"],
+  [data-sv-template="journal-v2"],
+  [data-sv-template="system-v2"] {
+    background: var(--sv-paper);
+    color: var(--sv-ink);
+    padding: 36px 0 64px;
+  }
+
+  .sv-periph-shell {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .sv-periph-shell--narrow {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .sv-periph-kicker {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sv-ink-muted);
+    margin: 0 0 8px;
+  }
+
+  .sv-periph-h1 {
+    font-size: clamp(28px, 3.4vw, 42px);
+    line-height: 1.15;
+    margin: 0 0 12px;
+  }
+
+  .sv-periph-lead {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--sv-ink-muted);
+    margin: 0 0 24px;
+    max-width: 68ch;
+  }
+
+  .sv-periph-card {
+    background: var(--sv-surface-warm);
+    border: 1px solid var(--sv-border-warm);
+    border-radius: 14px;
+    padding: 20px 22px;
+  }
+
+  .sv-periph-notice {
+    background: var(--sv-paper-subtle);
+    border: 1px solid var(--sv-border-warm);
+    border-left: 3px solid var(--sv-verified-sage);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 24px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ---------------- POOL-10: Lab Reports ---------------- */
+  .sv-lab-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+
+  .sv-lab-search {
+    flex: 1 1 280px;
+    max-width: 420px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--sv-border-warm);
+    background: var(--sv-surface-warm);
+    color: var(--sv-ink);
+    font-size: 14px;
+    appearance: none;
+  }
+
+  .sv-lab-search:focus {
+    outline: 2px solid var(--sv-seam);
+    outline-offset: 2px;
+  }
+
+  .sv-lab-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .sv-lab-chip {
+    padding: 8px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--sv-border-warm);
+    background: var(--sv-surface-warm);
+    color: var(--sv-ink);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .sv-lab-chip.is-active {
+    background: var(--sv-ink);
+    color: var(--sv-surface-warm);
+    border-color: var(--sv-ink);
+  }
+
+  .sv-lab-count {
+    font-size: 13px;
+    color: var(--sv-ink-muted);
+    margin: 0 0 14px;
+  }
+
+  .sv-lab-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .sv-lab-row {
+    background: var(--sv-surface-warm);
+    border: 1px solid var(--sv-border-warm);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .sv-lab-row__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .sv-lab-batch-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--sv-verified-bg);
+    color: var(--sv-verified-sage);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .sv-lab-row h2 {
+    font-size: 16px;
+    margin: 0;
+    line-height: 1.35;
+  }
+
+  .sv-lab-std {
+    font-size: 13px;
+    color: var(--sv-ink-muted);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .sv-lab-row__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--sv-border-warm);
+    font-size: 12px;
+    color: var(--sv-ink-muted);
+  }
+
+  .sv-lab-verify-btn {
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--sv-verified-sage);
+    background: var(--sv-verified-bg);
+    color: var(--sv-verified-sage);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .sv-lab-drawer {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: min(440px, calc(100vw - 32px));
+    background: var(--sv-surface-warm);
+    border: 2px solid var(--sv-verified-sage);
+    border-radius: 16px;
+    padding: 20px;
+    z-index: 40;
+    box-shadow: 0 18px 40px rgba(37, 35, 33, 0.16);
+  }
+
+  .sv-lab-drawer[hidden] {
+    display: none;
+  }
+
+  .sv-lab-drawer__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .sv-lab-drawer__close {
+    border: 1px solid var(--sv-border-warm);
+    background: var(--sv-paper);
+    color: var(--sv-ink);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  /* ---------------- POOL-11: Trust / Policy (760px Silent) ---------------- */
+  [data-sv-template="trust-policy-v2"] * {
+    transition: none;
+    animation: none;
+  }
+
+  .sv-policy-lock-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .sv-policy-lock-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--sv-paper-subtle);
+    border: 1px solid var(--sv-border-warm);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--sv-ink-muted);
+  }
+
+  .sv-policy-section {
+    margin-bottom: 28px;
+  }
+
+  .sv-policy-section h2 {
+    font-size: 20px;
+    margin: 0 0 10px;
+  }
+
+  .sv-policy-section p,
+  .sv-policy-section li {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--sv-ink-muted);
+  }
+
+  .sv-policy-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--sv-border-warm);
+    border-radius: 12px;
+    background: var(--sv-surface-warm);
+  }
+
+  .sv-policy-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: left;
+  }
+
+  .sv-policy-table th,
+  .sv-policy-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--sv-border-warm);
+    vertical-align: top;
+  }
+
+  .sv-policy-table th {
+    background: var(--sv-paper-subtle);
+    color: var(--sv-ink);
+    font-weight: 700;
+  }
+
+  .sv-policy-contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  /* ---------------- POOL-12: About & Journal ---------------- */
+  .sv-about-steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0 28px;
+  }
+
+  .sv-about-step {
+    background: var(--sv-surface-warm);
+    border: 1px solid var(--sv-border-warm);
+    border-radius: 12px;
+    padding: 16px;
+  }
+
+  .sv-about-step__num {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--sv-seam);
+    margin-bottom: 6px;
+  }
+
+  .sv-about-step h3 {
+    font-size: 15px;
+    margin: 0 0 6px;
+  }
+
+  .sv-about-step p {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--sv-ink-muted);
+    margin: 0;
+  }
+
+  .sv-journal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+
+  .sv-journal-card {
+    background: var(--sv-surface-warm);
+    border: 1px solid var(--sv-border-warm);
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .sv-journal-card h2 {
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 0;
+  }
+
+  .sv-journal-card p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--sv-ink-muted);
+    margin: 0;
+  }
+
+  .sv-journal-links {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--sv-border-warm);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .sv-journal-links a,
+  .sv-periph-link {
+    color: var(--sv-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ---------------- POOL-13: System Fallback (Search / Account / 404) ---------------- */
+  .sv-sys-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .sv-sys-item {
+    background: var(--sv-surface-warm);
+    border: 1px solid var(--sv-border-warm);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .sv-sys-item h3 {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  .sv-sys-item p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--sv-ink-muted);
+    line-height: 1.5;
+  }
+
+  .sv-sys-account-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .sv-sys-404-wrap {
+    max-width: 620px;
+    margin: 40px auto;
+    background: var(--sv-surface-warm);
+    border: 1px solid var(--sv-border-warm);
+    border-radius: 18px;
+    padding: 36px 28px;
+    text-align: center;
+  }
+
+  .sv-sys-btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .sv-sys-btn {
+    display: inline-block;
+    padding: 11px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--sv-border-warm);
+    background: var(--sv-paper);
+    color: var(--sv-ink);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .sv-sys-btn--primary {
+    background: var(--sv-ink);
+    color: var(--sv-surface-warm);
+    border-color: var(--sv-ink);
+  }
+
+  @media (max-width: 959px) {
+    .sv-periph-shell,
+    .sv-periph-shell--narrow {
+      padding: 0 16px;
+    }
+
+    .sv-lab-grid,
+    .sv-policy-contact-grid,
+    .sv-about-steps,
+    .sv-journal-grid,
+    .sv-sys-grid,
+    .sv-sys-account-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

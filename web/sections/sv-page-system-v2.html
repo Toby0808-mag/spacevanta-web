@@ -1,0 +1,92 @@
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-peripheral.css" | asset_url() }}">
+<script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
+<script defer src="{{ "sv-templates/sv-tpl-peripheral.js" | asset_url() }}"></script>
+
+<div
+  data-sv-section="sv-page-system-v2"
+  data-sv-template="system-v2"
+  data-sv-sector="functional"
+  data-sv-system-mode="{{ section.settings.mode | default: 'search' }}"
+  data-sv-r-level="Lv.1_FUNCTIONAL"
+>
+  <div class="sv-periph-shell">
+    {{#if section.settings.mode == "account"}}
+      <p class="sv-periph-kicker">MEMBER ACCOUNT · <span translate="no" class="notranslate">Privilege</span> &amp; QUICK RESTOCK</p>
+      <h1 class="sv-periph-h1">Your Routine Box &amp; <span translate="no" class="notranslate">Privilege</span> Status</h1>
+      <p class="sv-periph-lead">Zero subscriptions, zero auto-billing. Manage your complimentary $0.00 tasting slot and reorder past essentials in 30 seconds.</p>
+
+      <div class="sv-sys-account-grid">
+        <article class="sv-periph-card">
+          <span class="sv-lab-batch-pill">$0.00 TASTING SLOT ACTIVE</span>
+          <h2 style="margin: 10px 0 8px; font-size: 20px;"><span translate="no" class="notranslate">Privilege</span> Bonus Sample</h2>
+          <p class="sv-lab-std" style="margin-bottom: 14px;">Pre-select one seasonal micro-lot pouch to ship consolidated inside your next routine box with zero extra freight.</p>
+          <a class="sv-sys-btn sv-sys-btn--primary" href="/pages/privilege">Choose $0.00 Tasting Sample</a>
+        </article>
+
+        <article class="sv-periph-card">
+          <span class="sv-lab-batch-pill">30-SECOND RESTOCK</span>
+          <h2 style="margin: 10px 0 8px; font-size: 20px;">One-Tap Pantry Restock</h2>
+          <p class="sv-lab-std" style="margin-bottom: 14px;" data-sv-account-restock-status>Reload your saved coffee and pantry staples directly into your active 3–6 piece routine box.</p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="sv-sys-btn sv-sys-btn--primary" data-sv-account-restock>Queue 30s Restock</button>
+            <a class="sv-sys-btn" href="/pages/bundles">Open <span translate="no" class="notranslate">Bundle</span> Studio</a>
+          </div>
+        </article>
+      </div>
+    {{#elif section.settings.mode == "not_found"}}
+      <div class="sv-sys-404-wrap">
+        <p class="sv-periph-kicker">404 · PAGE NOT FOUND</p>
+        <h1 class="sv-periph-h1">This tabletop spot is currently empty.</h1>
+        <p class="sv-periph-lead" style="margin: 0 auto 8px;">The page you requested may have moved or been archived. Pick one of our curated paths below:</p>
+        <div class="sv-sys-btn-row">
+          <a class="sv-sys-btn sv-sys-btn--primary" href="/pages/routines">Explore <span translate="no" class="notranslate">Scene</span> Routines</a>
+          <a class="sv-sys-btn" href="/pages/bundles">Build Your <span translate="no" class="notranslate">Bundle</span> Box</a>
+          <a class="sv-sys-btn" href="/pages/shipping-and-policies">Contact 12h Support</a>
+        </div>
+      </div>
+    {{#else /}}
+      <p class="sv-periph-kicker">CATALOG SEARCH · WARM OAT FUNCTIONAL VIEW</p>
+      <h1 class="sv-periph-h1">Search 43 Batch-Tested Essentials</h1>
+      <p class="sv-periph-lead">Filter by keyword or dietary preference across our coffee, breakfast, clean snacks, barware, and 7-day custom catalog.</p>
+
+      <div class="sv-lab-controls">
+        <input
+          type="search"
+          class="sv-lab-search"
+          data-sv-sys-search-input
+          placeholder="Search coffee, oats, chocolate, grinder, or batch ID..."
+          aria-label="Search Space Vanta catalog"
+        >
+        <div class="sv-lab-chips" role="group" aria-label="Dietary quick filters">
+          <button type="button" class="sv-lab-chip" data-sv-sys-diet="nut_free">Nut-Free</button>
+          <button type="button" class="sv-lab-chip" data-sv-sys-diet="caffeine_free">Caffeine-Free</button>
+          <button type="button" class="sv-lab-chip" data-sv-sys-diet="zero_added_sugar">0g Added Sugar</button>
+          <button type="button" class="sv-lab-chip" data-sv-sys-diet="plant_based">100% Plant-Based</button>
+        </div>
+      </div>
+
+      <p class="sv-lab-count" data-sv-sys-search-count>Loading catalog...</p>
+      <div class="sv-sys-grid" data-sv-sys-search-grid></div>
+    {{/if}}
+  </div>
+</div>
+
+{{#schema}}
+{
+  "name": "SV Page System v2 (POOL-13)",
+  "settings": [
+    {
+      "type": "select",
+      "id": "mode",
+      "label": "System Page Mode",
+      "default": "search",
+      "options": [
+        { "value": "search", "label": "Search" },
+        { "value": "account", "label": "Customer Account" },
+        { "value": "not_found", "label": "404 Not Found" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "SV Page System v2" }]
+}
+{{/schema}}

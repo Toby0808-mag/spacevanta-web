@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "system_404": {
+      "type": "sv-page-system-v2",
+      "settings": {
+        "mode": "not_found"
+      }
+    }
+  },
+  "order": [
+    "system_404"
+  ]
+}

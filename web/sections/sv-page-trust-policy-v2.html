@@ -1,0 +1,106 @@
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-peripheral.css" | asset_url() }}">
+<script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
+<script defer src="{{ "sv-templates/sv-tpl-peripheral.js" | asset_url() }}"></script>
+
+<div
+  data-sv-section="sv-page-trust-policy-v2"
+  data-sv-template="trust-policy-v2"
+  data-sv-sector="trust"
+  data-sv-layout="policy-lite"
+  data-sv-r-level="Lv.0_SILENT"
+  data-sv-translation-lock="NO_VARIANT"
+>
+  <div data-sv-seo-shell="isolated">
+    {{#component "sv-seo-head" seo_page_kind="trust-policy" seo_title=section.settings.seo_title_override seo_description=section.settings.seo_desc_override /}}
+  </div>
+
+  <div class="sv-periph-shell--narrow" data-sv-seo-shell="isolated">
+    <p class="sv-periph-kicker">SHIPPING, DDP CUSTOMS &amp; DIRECT SUPPORT · POLICY-LITE</p>
+    <h1 class="sv-periph-h1">Duties-Paid Delivery, Direct Refunds &amp; Legal Disclosure</h1>
+
+    <div class="sv-policy-lock-row">
+      <span class="sv-policy-lock-badge">NO_VARIANT · Manual Legal Translation Lock</span>
+      <span class="sv-policy-lock-badge">0% 3D · 0% Motion · 760px Silent Column</span>
+    </div>
+
+    <section class="sv-policy-section" aria-label="US UK CA DDP Comparison">
+      <h2>1. US · UK · Canada DDP Timelines &amp; Direct Refund Guarantee</h2>
+      <div class="sv-policy-table-wrap">
+        <table class="sv-policy-table">
+          <thead>
+            <tr>
+              <th>Market</th>
+              <th>Currency</th>
+              <th>DDP Transit Window</th>
+              <th>Direct Refund Policy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>United States</strong></td>
+              <td>USD</td>
+              <td>Sea DDP 14–22 days · Air DDP 8–12 days</td>
+              <td>Verified transit damage or quality issue: direct refund without return shipping.</td>
+            </tr>
+            <tr>
+              <td><strong>United Kingdom</strong></td>
+              <td>GBP</td>
+              <td>Air DDP 8–12 days · Duties &amp; VAT prepaid</td>
+              <td>Verified transit damage or quality issue: direct refund without return shipping.</td>
+            </tr>
+            <tr>
+              <td><strong>Canada (Month-1)</strong></td>
+              <td>CAD</td>
+              <td>Non-food tabletop &amp; 7-Day MTO only (12 SKUs) · 8–12 days</td>
+              <td>Pantry pools open after CFIA onboarding; verified issues refunded directly.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sv-policy-section" aria-label="R47 Carrier Restriction Resolution">
+      <h2>2. Carrier Protection &amp; Three-State Routing Guarantee (R47)</h2>
+      <div class="sv-periph-card">
+        <p style="margin: 0;">
+          If carrier rules adjust your parcel's routing after checkout, <span translate="no" class="notranslate">Space Vanta</span> guarantees three transparent outcomes: <strong>(a) Sea-to-Air upgrade</strong> with optional co-pay confirmation, <strong>(b) Air-to-Sea switch</strong> with automatic refund of the freight difference, or <strong>(c) 100% full refund</strong> if an address or item becomes unshippable.
+        </p>
+      </div>
+    </section>
+
+    <section class="sv-policy-section" aria-label="Sole Operating Legal Entity">
+      <h2>3. Sole Operating Legal Entity &amp; Payment Processing</h2>
+      <p>
+        <span translate="no" class="notranslate">Space Vanta</span> is operated exclusively by <strong>Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd.</strong> (Unified Social Credit Code / USCC: <strong>91441900MAD1567G0A</strong>), dispatching consolidated DDP parcels directly from our Dongguan warehouse.
+      </p>
+      <p>
+        Our Hong Kong affiliated entity serves strictly as a Stripe payment collection and settlement channel; all merchandising, quality inspection, fulfillment, and after-sales liability remain solely with Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd.
+      </p>
+    </section>
+
+    <section class="sv-policy-section" aria-label="Real People Real Help Support">
+      <h2>4. Real People, Real Help (12-Hour Dongguan Support)</h2>
+      <div class="sv-policy-contact-grid">
+        <div class="sv-periph-card">
+          <strong>Email Support</strong>
+          <p style="margin: 6px 0 0;">support@spacevanta.example · Replies within 12 hours from our Dongguan fulfillment desk.</p>
+        </div>
+        <div class="sv-periph-card">
+          <strong>WhatsApp Direct Desk</strong>
+          <p style="margin: 6px 0 0;">Direct photo verification for transit checks, batch lookup, and <span translate="no" class="notranslate">MTO</span> sizing questions within 12 hours.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+{{#schema}}
+{
+  "name": "SV Page Trust & Policy v2 (POOL-11)",
+  "settings": [
+    { "type": "text", "id": "seo_title_override", "label": "SEO Title Override", "default": "" },
+    { "type": "text", "id": "seo_desc_override", "label": "SEO Description Override", "default": "" }
+  ],
+  "presets": [{ "name": "SV Page Trust & Policy v2" }]
+}
+{{/schema}}

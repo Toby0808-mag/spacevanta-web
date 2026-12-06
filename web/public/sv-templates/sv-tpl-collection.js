@@ -75,9 +75,16 @@
       });
 
       var filtered = slice.items.filter(function (it) {
-        if (caLocked && it.pool_number < 4) return false;
+        if (caLocked) {
+          if (rt && typeof rt.isCaMonth1Allowed === 'function') {
+            if (!rt.isCaMonth1Allowed(it)) return false;
+          } else if (it.ca_month1_food_lock === true || it.pool_number < 4) {
+            return false;
+          }
+        }
         if (slice.pool !== 'all' && String(it.pool_number) !== String(slice.pool)) return false;
-        if (slice.diet && (!Array.isArray(it.dietary) || it.dietary.indexOf(slice.diet) === -1)) return false;
+        var tags = Array.isArray(it.dietary_tags) && it.dietary_tags.length ? it.dietary_tags : (Array.isArray(it.dietary) ? it.dietary : []);
+        if (slice.diet && tags.indexOf(slice.diet) === -1) return false;
         return true;
       });
 
@@ -88,13 +95,15 @@
       filtered.forEach(function (it, idx) {
         var card = document.createElement('article');
         card.className = 'sv-col-card';
-        card.setAttribute('data-sv-col-sku', it.sku_id);
+        card.setAttribute('data-sv-col-sku', it.sku_id || it.product_id || '');
+        if (it.lab_batch_id) card.setAttribute('data-sv-lab-batch', it.lab_batch_id);
+        if (it.model_id_v03) card.setAttribute('data-sv-model-id', it.model_id_v03);
 
         var thumb = document.createElement('div');
         thumb.className = 'sv-col-card-thumb';
         var img = document.createElement('img');
         img.className = 'sv-real-photo';
-        img.src = (rt && typeof rt.resolveItemImage === 'function' ? rt.resolveItemImage(it) : '') || it.image || (DEFAULT_ITEMS[idx % DEFAULT_ITEMS.length].image);
+        img.src = (rt && typeof rt.resolveItemImage === 'function' ? rt.resolveItemImage(it) : '') || it.primary_image_url || it.image || (DEFAULT_ITEMS[idx % DEFAULT_ITEMS.length].image);
         img.alt = it.title;
         img.loading = 'lazy';
         thumb.appendChild(img);
@@ -112,10 +121,17 @@
         var h2 = document.createElement('h2');
         h2.textContent = it.title;
 
+        var sub = null;
+        if (it.subtitle_sensory) {
+          sub = document.createElement('p');
+          sub.className = 'sv-col-card-sub';
+          sub.textContent = it.subtitle_sensory;
+        }
+
         var foot = document.createElement('div');
         foot.className = 'sv-col-card-foot';
         var price = document.createElement('strong');
-        price.textContent = s.formatMoney(it.price_minor, st.market);
+        price.textContent = it.price_minor ? s.formatMoney(it.price_minor, st.market) : 'DDP';
 
         var actions = document.createElement('div');
         actions.className = 'sv-col-card-actions';
@@ -123,9 +139,9 @@
         var inspectBtn = document.createElement('button');
         inspectBtn.type = 'button';
         inspectBtn.className = 'sv-col-inspect-btn';
-        inspectBtn.textContent = '3D Inspect';
+        inspectBtn.textContent = it.model_id_v03 ? '3D Inspect' : 'Quick View';
         inspectBtn.addEventListener('click', function () {
-          if (dialogTitle) dialogTitle.textContent = it.title + ' · 3D Engraving Inspector';
+          if (dialogTitle) dialogTitle.textContent = it.title + (it.lab_batch_id ? (' · Batch ' + it.lab_batch_id) : ' · Inspector');
           if (dialog && typeof dialog.showModal === 'function') dialog.showModal();
           else if (dialog) dialog.setAttribute('open', '');
         });
@@ -146,6 +162,7 @@
         card.appendChild(thumb);
         card.appendChild(meta);
         card.appendChild(h2);
+        if (sub) card.appendChild(sub);
         card.appendChild(foot);
         grid.appendChild(card);
       });
@@ -176,9 +193,21 @@
 
         render();
         if (rt) {
-          rt.fetchCatalogV2(s.getState().market).then(function (res) {
+          var c03Ready = typeof rt.fetchC03Metadata === 'function' ? rt.fetchC03Metadata() : Promise.resolve(null);
+          Promise.all([c03Ready, rt.fetchCatalogV2(s.getState().market)]).then(function (pair) {
+            var c03 = pair[0];
+            var res = pair[1];
             if (res && res.ok && res.data && Array.isArray(res.data.items) && res.data.items.length) {
-              s.dispatchSlice('collectionView', { type: 'SET_ITEMS', items: res.data.items });
+              var merged = res.data.items.map(function (it) {
+                return typeof rt.mergeItemWithC03 === 'function' ? rt.mergeItemWithC03(it) : it;
+              });
+              s.dispatchSlice('collectionView', { type: 'SET_ITEMS', items: merged });
+              render();
+            } else if (c03 && Array.isArray(c03.items) && c03.items.length) {
+              var c03Items = c03.items.map(function (it) {
+                return typeof rt.mergeItemWithC03 === 'function' ? rt.mergeItemWithC03(it) : it;
+              });
+              s.dispatchSlice('collectionView', { type: 'SET_ITEMS', items: c03Items });
               render();
             }
           });

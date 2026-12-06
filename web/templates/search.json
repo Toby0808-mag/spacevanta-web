@@ -1,13 +1,13 @@
 {
   "sections": {
-    "commerce": {
-      "type": "sv-shell-commerce",
+    "system_search": {
+      "type": "sv-page-system-v2",
       "settings": {
-        "commerce_mode": "search"
+        "mode": "search"
       }
     }
   },
   "order": [
-    "commerce"
+    "system_search"
   ]
 }

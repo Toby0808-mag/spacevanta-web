@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "about": {
+      "type": "sv-page-about-v2",
+      "settings": {}
+    }
+  },
+  "order": [
+    "about"
+  ]
+}

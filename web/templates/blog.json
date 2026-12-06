@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "journal": {
+      "type": "sv-page-journal-v2",
+      "settings": {}
+    }
+  },
+  "order": [
+    "journal"
+  ]
+}

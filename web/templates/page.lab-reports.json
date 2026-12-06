@@ -1,13 +1,11 @@
 {
   "sections": {
-    "trust": {
-      "type": "sv-shell-trust",
-      "settings": {
-        "trust_mode": "lab"
-      }
+    "lab_reports": {
+      "type": "sv-page-lab-reports-v2",
+      "settings": {}
     }
   },
   "order": [
-    "trust"
+    "lab_reports"
   ]
 }

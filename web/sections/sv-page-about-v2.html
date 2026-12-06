@@ -1,0 +1,77 @@
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-peripheral.css" | asset_url() }}">
+<script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
+<script defer src="{{ "sv-templates/sv-tpl-peripheral.js" | asset_url() }}"></script>
+
+<div
+  data-sv-section="sv-page-about-v2"
+  data-sv-template="about-v2"
+  data-sv-sector="trust"
+  data-sv-r-level="Lv.1_EDITORIAL_CALM"
+>
+  <div data-sv-seo-shell="isolated">
+    {{#component "sv-seo-head" seo_page_kind="about" seo_title=section.settings.seo_title_override seo_description=section.settings.seo_desc_override /}}
+  </div>
+
+  <div class="sv-periph-shell" data-sv-seo-shell="isolated">
+    <p class="sv-periph-kicker">ABOUT <span translate="no" class="notranslate">Space Vanta</span> · DONGGUAN QC &amp; ECOSYSTEM VISION</p>
+    <h1 class="sv-periph-h1">Hand-Checked in Dongguan. Built for Everyday Tabletop Living.</h1>
+    <p class="sv-periph-lead">
+      We started <span translate="no" class="notranslate">Space Vanta</span> inside a working cross-border logistics and craft studio in Dongguan—bringing together independent coffee roasters, clean-label pantry makers, and compact bar-tool workshops into one transparent, duties-paid box.
+    </p>
+
+    <div class="sv-periph-card" style="margin-bottom: 24px;">
+      <h2 style="margin: 0 0 10px; font-size: 20px;">Our Dongguan Quality-Control Desk</h2>
+      <p style="margin: 0; font-size: 14px; line-height: 1.7; color: var(--sv-ink-muted);">
+        Every SKU enters our Dongguan facility for batch-level CNAS/PONY verification, English ingredient over-labeling, and shock-tested consolidation before departure. Operated exclusively by Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (USCC: 91441900MAD1567G0A).
+      </p>
+    </div>
+
+    <h2 style="margin: 0 0 8px; font-size: 22px;">Five-Step Group Ecosystem Roadmap</h2>
+    <p class="sv-periph-lead" style="margin-bottom: 16px;">How our pantry, tabletop, and custom craft ecosystem grows with your routine:</p>
+
+    <div class="sv-about-steps">
+      <article class="sv-about-step">
+        <span class="sv-about-step__num">STEP 01</span>
+        <h3>Verified Pantry</h3>
+        <p>43 batch-tested coffee, breakfast, and clean snack staples with full English over-labels.</p>
+      </article>
+      <article class="sv-about-step">
+        <span class="sv-about-step__num">STEP 02</span>
+        <h3>3D <span translate="no" class="notranslate">Bundle</span> Box</h3>
+        <p>One consolidated DDP box uniting regular essentials and 7-day custom gifts with 5%–10% savings.</p>
+      </article>
+      <article class="sv-about-step">
+        <span class="sv-about-step__num">STEP 03</span>
+        <h3><span translate="no" class="notranslate">MTO</span> Craft</h3>
+        <p>Laser-engraved tumblers, Dehua stoneware, and made-to-measure spaces with $0 deposit quotes.</p>
+      </article>
+      <article class="sv-about-step">
+        <span class="sv-about-step__num">STEP 04</span>
+        <h3><span translate="no" class="notranslate">Privilege</span></h3>
+        <p>Zero-subscription seasonal tasting slots and 30-second routine restocks on every box.</p>
+      </article>
+      <article class="sv-about-step">
+        <span class="sv-about-step__num">STEP 05</span>
+        <h3>Direct DDP</h3>
+        <p>Transparent US, UK, and Canada duties-paid delivery backed by 12-hour human support.</p>
+      </article>
+    </div>
+
+    <div class="sv-journal-links" style="border-top: none; padding-top: 0;">
+      <a href="/pages/quality-lab-reports">Inspect 43 Lab Report Batches</a>
+      <a href="/pages/routines">Explore Tabletop <span translate="no" class="notranslate">Scene</span> Routines</a>
+      <a href="/pages/bundles">Build Your <span translate="no" class="notranslate">Bundle</span> Box</a>
+    </div>
+  </div>
+</div>
+
+{{#schema}}
+{
+  "name": "SV Page About v2 (POOL-12)",
+  "settings": [
+    { "type": "text", "id": "seo_title_override", "label": "SEO Title Override", "default": "" },
+    { "type": "text", "id": "seo_desc_override", "label": "SEO Description Override", "default": "" }
+  ],
+  "presets": [{ "name": "SV Page About v2" }]
+}
+{{/schema}}

@@ -14,12 +14,16 @@
 
   var pathname = (global.location && global.location.pathname) || '';
   if (/^(\/[a-z]{2,3}-[a-z]{2})?\/checkout(\/|$)/i.test(pathname)) return;
-  if (global.SVTemplateRuntime && global.SVTemplateRuntime.version === '1.8.1') return;
+  if (global.SVTemplateRuntime && global.SVTemplateRuntime.version === '1.8.2') return;
 
-  var DATA_PRIORITY = 'LIVE_WORKER_FIRST_THEN_STATIC_MEDIA_V3';
+  var DATA_PRIORITY = 'LIVE_WORKER_FIRST_THEN_C03_METADATA_THEN_STATIC_MEDIA_V3';
   var SHIPPING_DEBOUNCE_MS = 300;
   var SHIPPING_CACHE_TTL_MS = 15000;
   var DESKTOP_RAF_IDLE_MS = 500;
+  var c03MetadataPromise = null;
+  var c03DataCache = null;
+  var c03ById = Object.create(null);
+  var skippedEmptyPostQuoteCount = 0;
 
   var CHECKOUT_MARKER_IDS = {
     regAir: '16077757929307287092261170',
@@ -355,15 +359,22 @@
       });
     }
 
+    var isEmptyCart = !r46Payload.itemQuantities || r46Payload.itemQuantities.length === 0;
     shippingInFlightKey = key;
-    var reqPromise = protocol === 'r46'
-      ? callR46Post()
-      : (protocol === 'legacy'
-        ? callLegacyGet()
-        : callR46Post().then(function (r) {
-          if (r && r.ok && r.data && (r.data.ddp_included === true || r.data.dutiesTaxesIncluded === true)) return r;
-          return callLegacyGet();
-        }));
+    var reqPromise;
+    if (protocol === 'r46') {
+      reqPromise = callR46Post();
+    } else if (protocol === 'legacy') {
+      reqPromise = callLegacyGet();
+    } else if (isEmptyCart) {
+      skippedEmptyPostQuoteCount++;
+      reqPromise = callLegacyGet();
+    } else {
+      reqPromise = callR46Post().then(function (r) {
+        if (r && r.ok && r.data && (r.data.ddp_included === true || r.data.dutiesTaxesIncluded === true)) return r;
+        return callLegacyGet();
+      });
+    }
 
     shippingInFlightPromise = reqPromise.then(function (res) {
       shippingInFlightPromise = null;
@@ -434,22 +445,130 @@
   }
 
   /* --------------------------------------------------------------------------
+   * 1b. C-03 Enhanced Metadata Dictionary (43 SKUs) — Strict Priority:
+   *     LIVE_WORKER > C03_METADATA > STATIC_MEDIA_V3
+   * -------------------------------------------------------------------------- */
+  function resolveC03AssetUrl() {
+    var scripts = document.querySelectorAll('script[src*="sv-tpl-runtime.js"]');
+    if (scripts && scripts.length) {
+      var src = String(scripts[0].getAttribute('src') || '');
+      if (src.indexOf('/sv-templates/') !== -1) {
+        return src.replace(/\/sv-templates\/sv-tpl-runtime\.js.*$/, '/sv-copy/metadata-c03-v1.json');
+      }
+    }
+    return '/public/sv-copy/metadata-c03-v1.json';
+  }
+
+  function indexC03Payload(data) {
+    c03DataCache = data;
+    c03ById = Object.create(null);
+    if (data && Array.isArray(data.items)) {
+      data.items.forEach(function (it) {
+        if (!it) return;
+        if (it.product_id) c03ById[String(it.product_id)] = it;
+        if (it.handle) c03ById[String(it.handle)] = it;
+      });
+    }
+    return data;
+  }
+
+  function fetchC03Metadata(forceReload) {
+    if (c03DataCache && !forceReload) return Promise.resolve(c03DataCache);
+    if (c03MetadataPromise && !forceReload) return c03MetadataPromise;
+    var url = resolveC03AssetUrl();
+    c03MetadataPromise = fetch(url, { headers: { Accept: 'application/json' } })
+      .then(function (r) { return r && r.ok ? r.json() : null; })
+      .then(function (data) { return data ? indexC03Payload(data) : null; })
+      .catch(function () { return null; });
+    return c03MetadataPromise;
+  }
+
+  function getC03Item(idOrHandle) {
+    if (!idOrHandle) return null;
+    return c03ById[String(idOrHandle)] || null;
+  }
+
+  function hasNonEmptyArray(arr) {
+    return Array.isArray(arr) && arr.length > 0;
+  }
+
+  function hasNonEmptyString(val) {
+    return typeof val === 'string' && val.trim().length > 0;
+  }
+
+  function mergeItemWithC03(raw) {
+    if (!raw || typeof raw !== 'object') return raw;
+    var id = String(raw.product_id || raw.sku_id || raw.skuId || '');
+    var c03 = getC03Item(id) || (raw.handle ? getC03Item(raw.handle) : null);
+    var liveDiet = hasNonEmptyArray(raw.dietary_tags) ? raw.dietary_tags : (hasNonEmptyArray(raw.dietary) ? raw.dietary : null);
+    var c03Diet = c03 && hasNonEmptyArray(c03.dietary_tags) ? c03.dietary_tags : [];
+    var mergedDiet = liveDiet || c03Diet;
+    var liveSubtitle = hasNonEmptyString(raw.subtitle_sensory) ? raw.subtitle_sensory : (hasNonEmptyString(raw.subtitle) ? raw.subtitle : '');
+    var c03Subtitle = c03 && hasNonEmptyString(c03.subtitle_sensory) ? c03.subtitle_sensory : '';
+    var liveClean = hasNonEmptyString(raw.clean_override_url) ? raw.clean_override_url : '';
+    var c03Clean = c03 && hasNonEmptyString(c03.clean_override_url) ? c03.clean_override_url : '';
+    var liveImg = hasNonEmptyString(raw.primary_image_url) ? raw.primary_image_url : (hasNonEmptyString(raw.image) ? raw.image : (hasNonEmptyString(raw.image_url) ? raw.image_url : ''));
+    var c03Img = c03 && hasNonEmptyString(c03.primary_image_url) ? c03.primary_image_url : '';
+    var liveBatch = hasNonEmptyString(raw.lab_batch_id) ? raw.lab_batch_id : (hasNonEmptyString(raw.lab_report_ref) ? raw.lab_report_ref : '');
+    var c03Batch = c03 && hasNonEmptyString(c03.lab_batch_id) ? c03.lab_batch_id : '';
+    var liveModel = hasNonEmptyString(raw.model_id_v03) ? raw.model_id_v03 : '';
+    var c03Model = c03 && hasNonEmptyString(c03.model_id_v03) ? c03.model_id_v03 : null;
+    var caLock = raw.ca_month1_food_lock !== undefined
+      ? !!raw.ca_month1_food_lock
+      : (c03 && c03.ca_month1_food_lock !== undefined ? !!c03.ca_month1_food_lock : (Number(raw.pool_number || raw.pool || 4) < 4));
+
+    return Object.assign({}, raw, {
+      product_id: id || (c03 ? c03.product_id : ''),
+      sku_id: id || (c03 ? c03.product_id : ''),
+      handle: raw.handle || (c03 ? c03.handle : ''),
+      title: raw.title || (c03 ? c03.title : ''),
+      pool_number: Number(raw.pool_number || raw.pool || (c03 ? c03.pool_number : 4)),
+      fulfillment_type: normalizeFulfillmentType(raw.fulfillment_type || raw.fulfillmentType || (c03 ? c03.fulfillment_type : 'regular')),
+      bundle_eligible: raw.bundle_eligible !== undefined ? !!raw.bundle_eligible : (c03 ? !!c03.bundle_eligible : true),
+      freight_discount_eligible: raw.freight_discount_eligible !== undefined ? !!raw.freight_discount_eligible : (c03 ? !!c03.freight_discount_eligible : true),
+      ca_month1_food_lock: caLock,
+      is_food: raw.is_food !== undefined ? !!raw.is_food : (c03 ? !!c03.is_food : caLock),
+      subtitle_sensory: liveSubtitle || c03Subtitle,
+      dietary_tags: mergedDiet,
+      dietary: mergedDiet,
+      lab_batch_id: liveBatch || c03Batch,
+      lab_standard: (hasNonEmptyString(raw.lab_standard) ? raw.lab_standard : (c03 ? c03.lab_standard : '')) || '',
+      lab_pdf_url: raw.lab_pdf_url || (c03 ? c03.lab_pdf_url : null),
+      model_id_v03: liveModel || c03Model,
+      model_role: raw.model_role || (c03 ? c03.model_role : 'mproto_2d_card_only'),
+      clean_override_url: liveClean || c03Clean || null,
+      image: liveClean || liveImg || c03Clean || c03Img || resolveItemImage(raw),
+      primary_image_url: liveClean || liveImg || c03Clean || c03Img || resolveItemImage(raw),
+      packaging_compare: (raw.packaging_compare && (raw.packaging_compare.original_url || raw.packaging_compare.over_label_url))
+        ? raw.packaging_compare
+        : (c03 && c03.packaging_compare ? c03.packaging_compare : { original_url: null, over_label_url: null, graceful_hide_when_null: true })
+    });
+  }
+
+  function isCaMonth1Allowed(item) {
+    if (!item || typeof item !== 'object') return false;
+    var merged = mergeItemWithC03(item);
+    return merged.ca_month1_food_lock === false;
+  }
+
+  /* --------------------------------------------------------------------------
    * 2. Catalog / Bundle / Promotion (Privilege) / MTO-Status Real Route Adapters
    * -------------------------------------------------------------------------- */
   function normalizeCatalogItem(raw) {
     if (!raw || typeof raw !== 'object') return raw;
     var ft = normalizeFulfillmentType(raw.fulfillment_type || raw.fulfillmentType || (raw.eligibleFlags && raw.eligibleFlags.airOnly ? 'air_only' : 'regular'));
-    return {
-      sku_id: raw.sku_id || raw.skuId || '',
+    return mergeItemWithC03(Object.assign({}, raw, {
+      sku_id: raw.sku_id || raw.skuId || raw.product_id || '',
+      product_id: raw.product_id || raw.sku_id || raw.skuId || '',
       title: raw.title || '',
       pool_number: Number(raw.pool_number || raw.pool || 4),
       fulfillment_type: ft,
       bundle_eligible: raw.bundle_eligible !== undefined ? !!raw.bundle_eligible : !(raw.eligibleFlags && raw.eligibleFlags.bundleEligible === false),
       price_minor: Number(raw.price_minor !== undefined ? raw.price_minor : (raw.unitPriceCents || 0)),
       glb_key: raw.glb_key || raw.glbKey || '',
-      lab_report_ref: raw.lab_report_ref || raw.labReportRef || '',
-      dietary: Array.isArray(raw.dietary) ? raw.dietary : []
-    };
+      lab_report_ref: raw.lab_report_ref || raw.labReportRef || raw.lab_batch_id || '',
+      dietary: hasNonEmptyArray(raw.dietary_tags) ? raw.dietary_tags : (Array.isArray(raw.dietary) ? raw.dietary : [])
+    }));
   }
 
   function fetchCatalogBundlePool(market, season) {
@@ -851,12 +970,17 @@
   else document.addEventListener('DOMContentLoaded', bindMarketHeaderSync);
 
   global.SVTemplateRuntime = {
-    version: '1.8.1',
+    version: '1.8.2',
     DATA_PRIORITY: DATA_PRIORITY,
     SHIPPING_DEBOUNCE_MS: SHIPPING_DEBOUNCE_MS,
     SHIPPING_CACHE_TTL_MS: SHIPPING_CACHE_TTL_MS,
     DESKTOP_RAF_IDLE_MS: DESKTOP_RAF_IDLE_MS,
     CHECKOUT_MARKER_IDS: CHECKOUT_MARKER_IDS,
+    fetchC03Metadata: fetchC03Metadata,
+    getC03Item: getC03Item,
+    mergeItemWithC03: mergeItemWithC03,
+    isCaMonth1Allowed: isCaMonth1Allowed,
+    getSkippedEmptyPostQuoteCount: function () { return skippedEmptyPostQuoteCount; },
     buildR46QuotePayload: buildR46QuotePayload,
     evaluateDualDiscount: evaluateDualDiscount,
     resolveItemFulfillment: resolveItemFulfillment,

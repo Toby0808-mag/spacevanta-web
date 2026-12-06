@@ -1,0 +1,72 @@
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-peripheral.css" | asset_url() }}">
+<script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
+<script defer src="{{ "sv-templates/sv-tpl-peripheral.js" | asset_url() }}"></script>
+
+<div
+  data-sv-section="sv-page-lab-reports-v2"
+  data-sv-template="lab-reports-v2"
+  data-sv-sector="trust"
+  data-sv-r-level="Lv.0_SILENT"
+>
+  <div data-sv-seo-shell="isolated">
+    {{#component "sv-seo-head" seo_page_kind="lab-reports" seo_title=section.settings.seo_title_override seo_description=section.settings.seo_desc_override /}}
+  </div>
+
+  <div class="sv-periph-shell">
+    <div data-sv-seo-shell="isolated">
+      <p class="sv-periph-kicker">QUALITY &amp; COMPLIANCE ARCHIVE · CNAS &amp; PONY</p>
+      <h1 class="sv-periph-h1">Batch-Tested Lab Reports &amp; Dongguan QC</h1>
+      <p class="sv-periph-lead">
+        Every food, beverage, and food-contact tabletop piece in the <span translate="no" class="notranslate">Space Vanta</span> catalog is indexed by lot number. Inspect independent CNAS and PONY testing standards before adding any item to your box.
+      </p>
+    </div>
+
+    <div class="sv-periph-notice" data-sv-seo-shell="isolated">
+      <strong>Dongguan Warehouse Quality Check &amp; English Over-Labeling:</strong> Prior to DDP consolidation, our Dongguan QC team inspects original manufacturer lot seals, verifies expiry dates, and hand-applies English nutrition, ingredient, and allergen compliance over-labels for US, UK, and Canada customs.
+    </div>
+
+    <div class="sv-lab-controls">
+      <input
+        type="search"
+        class="sv-lab-search"
+        data-sv-lab-search
+        placeholder="Search by product name, CNAS/PONY batch ID, or standard..."
+        aria-label="Search lab reports by product or batch ID"
+      >
+      <div class="sv-lab-chips" role="tablist" aria-label="Filter lab reports by category">
+        <button type="button" class="sv-lab-chip is-active" data-sv-lab-pool="all">All 43 Lots</button>
+        <button type="button" class="sv-lab-chip" data-sv-lab-pool="1">Coffee &amp; Tea</button>
+        <button type="button" class="sv-lab-chip" data-sv-lab-pool="2">Quick Breakfasts</button>
+        <button type="button" class="sv-lab-chip" data-sv-lab-pool="3">Clean Snacks</button>
+        <button type="button" class="sv-lab-chip" data-sv-lab-pool="4">Bar &amp; Tabletop</button>
+        <button type="button" class="sv-lab-chip" data-sv-lab-pool="5">Custom Gifts (7-Day)</button>
+      </div>
+    </div>
+
+    <p class="sv-lab-count" data-sv-lab-count>Loading verified CNAS / PONY batch records...</p>
+    <div class="sv-lab-grid" data-sv-lab-grid></div>
+  </div>
+
+  <aside class="sv-lab-drawer" data-sv-lab-drawer hidden aria-label="Batch Verification Record">
+    <div class="sv-lab-drawer__head">
+      <div>
+        <span class="sv-lab-batch-pill" data-sv-lab-drawer-batch>CNAS-2026</span>
+        <h2 style="margin: 8px 0 4px; font-size: 18px;" data-sv-lab-drawer-title>Batch Title</h2>
+      </div>
+      <button type="button" class="sv-lab-drawer__close" data-sv-lab-drawer-close>Close</button>
+    </div>
+    <p class="sv-lab-std" style="margin-bottom: 10px;" data-sv-lab-drawer-std></p>
+    <p class="sv-lab-std" data-sv-lab-drawer-meta></p>
+  </aside>
+</div>
+
+{{#schema}}
+{
+  "name": "SV Page Lab Reports v2 (POOL-10)",
+  "settings": [
+    { "type": "text", "id": "seo_title_override", "label": "SEO Title Override", "default": "" },
+    { "type": "text", "id": "seo_desc_override", "label": "SEO Description Override", "default": "" }
+  ],
+  "presets": [{ "name": "SV Page Lab Reports v2" }]
+}
+{{/schema}}
