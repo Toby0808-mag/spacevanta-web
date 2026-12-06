@@ -14,8 +14,9 @@
 
   var pathname = (global.location && global.location.pathname) || '';
   if (/^(\/[a-z]{2,3}-[a-z]{2})?\/checkout(\/|$)/i.test(pathname)) return;
-  if (global.SVTemplateRuntime && global.SVTemplateRuntime.version === '1.8.0') return;
+  if (global.SVTemplateRuntime && global.SVTemplateRuntime.version === '1.8.1') return;
 
+  var DATA_PRIORITY = 'LIVE_WORKER_FIRST_THEN_STATIC_MEDIA_V3';
   var SHIPPING_DEBOUNCE_MS = 300;
   var SHIPPING_CACHE_TTL_MS = 15000;
   var DESKTOP_RAF_IDLE_MS = 500;
@@ -78,6 +79,7 @@
 
   /* --------------------------------------------------------------------------
    * 0b. 4th Fulfillment Tag Helper & Dual-Discount Decoupling Evaluator
+   *     Strict Data Priority: Live Worker payload > Static media-v3.json fallback
    * -------------------------------------------------------------------------- */
   function normalizeFulfillmentType(raw) {
     var v = String(raw || 'regular').toLowerCase().replace(/[\s-]+/g, '_');
@@ -111,6 +113,7 @@
     return span;
   }
 
+  /* Static media-v3.json fallback ONLY when live Worker omits fields or frozen store strips metadata */
   var KNOWN_AIR_ONLY_IDS = {
     '16077872741237729594831170': true,
     '16075695105851478577721170': true,
@@ -121,22 +124,39 @@
     '16077903942110866329511170': 'https://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=2048&h=2048',
     '16077807139069899588741170': 'https://img.myshopline.com/image/store/1781249818214/img-mw7fwhns-3b814138.png?w=2048&h=2048',
     '16077709827590704380401170': 'https://img.myshopline.com/image/store/1781249818214/img-mvyi9jtp-19bc292c.png?w=2048&h=2048',
+    '16076259261661764230551170': 'https://img.myshopline.com/image/store/1781249818214/img-mvxcclrd-0dbc5b9b.png?w=2048&h=2048',
     '16077709396489066329681170': 'https://img.myshopline.com/image/store/1781249818214/img-mvygoydz-8a22f03c.png?w=2048&h=2048',
     '16077873110712459007351170': 'https://img.myshopline.com/image/store/1781249818214/img-mwdnrrsu-7112b88d.png?w=2048&h=2048',
     '16077605699530158264661170': 'https://img.myshopline.com/image/store/1781249818214/img-mvyqdf0f-bb4d901e.png?w=2048&h=2048',
+    '16077605699502475857951170': 'https://img.myshopline.com/image/store/1781249818214/img-mvxx6a5d-500ddce8.png?w=2048&h=2048',
+    '16076490009290942769341170': 'https://img.myshopline.com/image/store/1781249818214/img-mvz1qwn9-5ddd09a8.png?w=2048&h=2048',
     '16077342851613744237041170': 'https://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=2048&h=2048',
     '16077872741237729594831170': 'https://img.myshopline.com/image/store/1781249818214/img-mwdi4fw8-d2766f87.png?w=2048&h=2048',
     '16075695105851478577721170': 'https://img.myshopline.com/image/store/1781249818214/img-mvz06zqu-aa8962cc.png?w=2048&h=2048'
   };
 
   function resolveItemFulfillment(it) {
+    /* Priority 1: Explicit live Worker field (shippingClass / air_only / fulfillmentType) */
+    if (it && it.source === 'live_worker') {
+      if (it.air_only === 1 || it.air_only === true || String(it.shippingClass || '').toLowerCase() === 'air only') return 'air_only';
+      if (it.fulfillment_type || it.fulfillmentType || it.shippingClass) {
+        return normalizeFulfillmentType(it.shippingClass || it.fulfillment_type || it.fulfillmentType);
+      }
+    }
+    if (it && (it.air_only === 1 || it.air_only === true || String(it.shippingClass || '').toLowerCase() === 'air only')) {
+      return 'air_only';
+    }
+    /* Priority 2: Known static fallback for frozen store metadata preservation */
     var pid = String((it && (it.product_id || it.sku_id || it.skuId)) || '');
     if (KNOWN_AIR_ONLY_IDS[pid]) return 'air_only';
     return normalizeFulfillmentType(it && (it.fulfillment_type || it.fulfillmentType));
   }
 
   function resolveItemImage(it) {
-    if (it && it.image) return it.image;
+    /* Priority 1: Clean override URL or live Worker image URL */
+    if (it && it.clean_override_url) return it.clean_override_url;
+    if (it && (it.image || it.image_url)) return it.image || it.image_url;
+    /* Priority 2: Static media-v3.json fallback */
     var pid = String((it && (it.product_id || it.sku_id || it.skuId)) || '');
     return KNOWN_PRODUCT_IMAGES[pid] || '';
   }
@@ -161,6 +181,7 @@
       freightEligibleCount: freightEligibleCount,
       airOnlyCount: airOnlyCount,
       productDiscountPct: productDiscountPct,
+      seaPerkThresholdMet: freightEligibleCount >= 4,
       hasAirOnlyDecoupling: airOnlyCount > 0,
       decouplingNotice: airOnlyCount > 0
         ? 'Air Only items count toward 5–10% Box product savings, but ship independently by Air DDP and do not count toward Sea Freight Credit (sea-eligible pieces in the same box still qualify when reaching 4–6 pcs).'
@@ -170,12 +191,26 @@
 
   /* --------------------------------------------------------------------------
    * 1. Shipping R47 Adapter: POST /quote (nested groups + combine + itemQuantities)
-   *    + bundleSeaPerk.applied + notices.carrierRestrictionResolution
+   *    + bundleSeaPerk.applied (strictly gated on freightEligibleCount >= 4)
+   *    + notices.carrierRestrictionResolution
    * -------------------------------------------------------------------------- */
   function hideDynamicShipping() {
     Array.prototype.forEach.call(document.querySelectorAll('[data-sv-shipping-dynamic]'), function (el) {
       el.hidden = true;
     });
+  }
+
+  function getActiveBoxSlots(s) {
+    if (!s) return [];
+    if (typeof s.getActiveBox === 'function') {
+      var ab = s.getActiveBox();
+      if (ab && Array.isArray(ab.slots)) return ab.slots;
+    }
+    var st = typeof s.getState === 'function' ? s.getState() : null;
+    if (st && Array.isArray(st.boxes) && st.boxes[0] && Array.isArray(st.boxes[0].slots)) {
+      return st.boxes[0].slots;
+    }
+    return (st && Array.isArray(st.slots)) ? st.slots : [];
   }
 
   function renderDynamicShipping(data) {
@@ -192,6 +227,12 @@
     var seaPromo = data.bundle_sea_promo || data.bundleSeaPromo || null;
     var carrierRes = data.notices && data.notices.carrierRestrictionResolution;
 
+    var activeSlots = getActiveBoxSlots(s);
+    var dualEval = evaluateDualDiscount(activeSlots);
+    var boxSubtotalMinor = activeSlots.reduce(function (sum, it) { return sum + Number(it.price_minor || 0); }, 0);
+    var boxDiscountMinor = dualEval.productDiscountPct > 0 ? Math.round(boxSubtotalMinor * dualEval.productDiscountPct / 100) : 0;
+    var effectiveTotalMinor = Math.max(0, boxSubtotalMinor - boxDiscountMinor);
+
     Array.prototype.forEach.call(nodes, function (el) {
       var slotType = el.getAttribute('data-sv-shipping-dynamic');
       if (slotType === 'ddp-eta' && eta) {
@@ -199,13 +240,12 @@
         el.textContent = isTopbar ? (' · Est. ' + eta + ' days') : ('DDP Tax-Included · Est. ' + eta + ' days');
         el.hidden = false;
       } else if (slotType === 'fsp-track' && typeof data.free_sea_threshold_minor === 'number') {
-        var summary = s ? s.getBoxSummary() : { subtotal_minor: 0 };
-        var ratio = Math.min(1, Math.max(0, summary.subtotal_minor / Math.max(1, data.free_sea_threshold_minor)));
+        var ratio = Math.min(1, Math.max(0, effectiveTotalMinor / Math.max(1, data.free_sea_threshold_minor)));
         var fill = el.querySelector('.sv-fsp-fill');
         var label = el.querySelector('[data-sv-fsp-label]');
         if (fill) fill.style.transform = 'scaleX(' + ratio.toFixed(3) + ')';
         if (label) {
-          var rem = Math.max(0, data.free_sea_threshold_minor - summary.subtotal_minor);
+          var rem = Math.max(0, data.free_sea_threshold_minor - effectiveTotalMinor);
           label.textContent = rem === 0 ? 'Free Sea DDP unlocked' : ('Add ' + fmt(rem) + ' more for Free Sea DDP');
         }
         el.hidden = false;
@@ -213,8 +253,10 @@
         el.textContent = 'Optional Air Upgrade: +' + fmt(data.air_copay_minor);
         el.hidden = false;
       } else if (slotType === 'bundle-sea-promo') {
-        /* R47 priority: bundleSeaPerk.applied -> fallback bundle_sea_promo.active */
-        if (r47Perk && r47Perk.applied === true) {
+        /* Hard arithmetic guard: NEVER show R47 Sea Perk when sea-eligible items < 4 */
+        if (!dualEval.seaPerkThresholdMet) {
+          el.hidden = true;
+        } else if (r47Perk && r47Perk.applied === true) {
           var r47Label = r47Perk.label || (r47Perk.freeBaseSea
             ? 'Bundle Sea Freight Perk: Free Base Sea DDP applied'
             : ('Bundle Sea Freight Perk: -' + fmt(r47Perk.creditMinor || r47Perk.credit_minor || 0) + ' applied'));
@@ -238,19 +280,6 @@
         el.hidden = true;
       }
     });
-  }
-
-  function getActiveBoxSlots(s) {
-    if (!s) return [];
-    if (typeof s.getActiveBox === 'function') {
-      var ab = s.getActiveBox();
-      if (ab && Array.isArray(ab.slots)) return ab.slots;
-    }
-    var st = typeof s.getState === 'function' ? s.getState() : null;
-    if (st && Array.isArray(st.boxes) && st.boxes[0] && Array.isArray(st.boxes[0].slots)) {
-      return st.boxes[0].slots;
-    }
-    return (st && Array.isArray(st.slots)) ? st.slots : [];
   }
 
   function buildR46QuotePayload(opts) {
@@ -822,7 +851,8 @@
   else document.addEventListener('DOMContentLoaded', bindMarketHeaderSync);
 
   global.SVTemplateRuntime = {
-    version: '1.8.0',
+    version: '1.8.1',
+    DATA_PRIORITY: DATA_PRIORITY,
     SHIPPING_DEBOUNCE_MS: SHIPPING_DEBOUNCE_MS,
     SHIPPING_CACHE_TTL_MS: SHIPPING_CACHE_TTL_MS,
     DESKTOP_RAF_IDLE_MS: DESKTOP_RAF_IDLE_MS,

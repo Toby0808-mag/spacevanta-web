@@ -40,3 +40,4 @@ SUCC|T0005|2026-12-05 14:45|cart,collection,css-layers,mto,pdp,privilege,scene,s
 SUCC|T0006|2026-12-05 18:36|cart,codex-sync,css-layers,markers,p3-manifest,r46,shipping,theme-v2|Zero-rework live Worker URL cutover once Codex closes B-01~B-04 + Stage 3 29+ photography implant & ecosystem loop
 SUCC|T0007|2026-12-06 04:15|bundle,cart,dual-discount,e2e,r47,real-media,scene,theme-v2|Stage 4 live Worker URL injection & Codex P3 KTX2 GLB cutover once Gemini passes Stage 3
 <!-- /SUCCESS -->
+| 2026-12-06 | `T0008` | `ag/theme-v2-stage3` | Stage 3 CONDITIONAL PASS 四项收口（清除全站残留 Stage 2 假品名并 1:1 对齐真实实拍与 `clean_override_url` 槽位；Cart 4B 可海运件 `<4` 严格隐藏 `-$5.00` 海运福利 + Z4 `unlock 8%/10%` + Free Sea DDP 差额按折后净额对齐；删除 Scene 工程词并强化 MTO/Privilege 首屏实拍主视觉；锁定 `LIVE_WORKER_FIRST_THEN_STATIC_MEDIA_V3` 数据优先级并跑通 `r3/r2/r1` + Mobile 双级熔断回归） | E2E Mock Catalog 与模板层默认项必须同步维护为真实 43 款 SKU 与匹配主图，避免测试路由回填旧 Stage 2 假品名造成文不对图；高分辨率真图截屏前须显式 `img.decode()` 并在无水印、无中文包装主视觉中优先选取英文纯净实拍 |

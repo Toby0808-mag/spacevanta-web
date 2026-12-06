@@ -25,34 +25,34 @@
     'morning-desk': {
       slug: 'morning-desk',
       title: 'Morning Pour-Over Desk',
-      subtitle: 'Warm stoneware tumbler paired with daily roasted cacao nibs and desk-ready pantry staples.',
+      subtitle: 'Organic Peruvian specialty beans paired with our 40-setting manual burr grinder and tabletop essentials.',
       accent: '4000K Natural Desk Light',
       items: [
-        { sku_id: 'SV-P4-TUMBLER', title: 'Insulated Tabletop Tumbler', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 2800 },
-        { sku_id: 'SV-P5-COASTER', title: 'Engraved Cedar Coaster Set', pool_number: 5, fulfillment_type: 'mto_express', bundle_eligible: true, price_minor: 2200 },
-        { sku_id: 'SV-P1-CHOCO', title: 'Single-Origin Dark Cacao Bites', pool_number: 1, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 1600 }
+        { sku_id: '16076259261661764230551170', title: 'Organic Peruvian Specialty Coffee Beans', pool_number: 1, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 2200, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvxcclrd-0dbc5b9b.png?w=2048&h=2048' },
+        { sku_id: '16077342851613744237041170', title: 'Manual Coffee Grinder — 40 Grind Settings', pool_number: 5, fulfillment_type: 'mto_express', bundle_eligible: true, price_minor: 4200, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=2048&h=2048' },
+        { sku_id: '16077605699530158264661170', title: 'Sea Salt & Black Pepper Grinder Set', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 2600, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvyqdf0f-bb4d901e.png?w=2048&h=2048' }
       ]
     },
     'afternoon-matcha': {
       slug: 'afternoon-matcha',
       title: 'Afternoon Matcha & Pantry',
-      subtitle: 'Balanced tea-time ritual uniting ceramic whisk bowls, tea tins, and light pantry pairings.',
+      subtitle: 'Balanced afternoon ritual uniting aged Chenpi dark roast, multi-fruit oat clusters, and clean snacks.',
       accent: 'Warm Linen Tea Tray',
       items: [
-        { sku_id: 'SV-P4-BOWL', title: 'Matte Oat Ceramic Tea Bowl', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 3200 },
-        { sku_id: 'SV-P5-TRAY', title: 'Custom Initials Serving Tray', pool_number: 5, fulfillment_type: 'mto_express', bundle_eligible: true, price_minor: 3600 },
-        { sku_id: 'SV-P2-OOLONG', title: 'High-Mountain Oolong Loose Leaf', pool_number: 2, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 1900 }
+        { sku_id: '16077709827590704380401170', title: 'Aged Chenpi Coffee (Dark Roast)', pool_number: 1, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 1900, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvyi9jtp-19bc292c.png?w=2048&h=2048' },
+        { sku_id: '16077709396489066329681170', title: 'Multi-Fruit Oat Clusters (Portion Packs)', pool_number: 2, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 1800, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvygoydz-8a22f03c.png?w=2048&h=2048' },
+        { sku_id: '16077873110712459007351170', title: 'Matcha Nut Crisps', pool_number: 3, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 1800, image: 'https://img.myshopline.com/image/store/1781249818214/img-mwdnrrsu-7112b88d.png?w=2048&h=2048' }
       ]
     },
     'evening-tabletop': {
       slug: 'evening-tabletop',
       title: 'Evening Tabletop Ritual',
-      subtitle: 'Calm candlelit vessels and zero-clutter dining pieces curated for US, UK, and Canada homes.',
+      subtitle: 'Calm tabletop vessels, handmade filled chocolate, and zero-clutter dining pieces for US, UK, and Canada homes.',
       accent: 'Low-Glare Tabletop Living',
       items: [
-        { sku_id: 'SV-P4-CARAFE', title: 'Borosilicate Warm Water Carafe', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 3400 },
-        { sku_id: 'SV-P5-PLATE', title: 'Monogrammed Stoneware Side Plate', pool_number: 5, fulfillment_type: 'mto_express', bundle_eligible: true, price_minor: 2900 },
-        { sku_id: 'SV-P3-SESAME', title: 'Stone-Ground Black Sesame Paste', pool_number: 3, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 1800 }
+        { sku_id: '16077605699530158264661170', title: 'Sea Salt & Black Pepper Grinder Set', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 2600, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvyqdf0f-bb4d901e.png?w=2048&h=2048' },
+        { sku_id: '16077342851613744237041170', title: 'Manual Coffee Grinder — 40 Grind Settings', pool_number: 5, fulfillment_type: 'mto_express', bundle_eligible: true, price_minor: 4200, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=2048&h=2048' },
+        { sku_id: '16075695105851478577721170', title: 'Handmade Filled Chocolate Gift Box (16 pieces)', pool_number: 5, fulfillment_type: 'air_only', bundle_eligible: true, price_minor: 3400, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvz06zqu-aa8962cc.png?w=2048&h=2048' }
       ]
     }
   };

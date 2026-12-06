@@ -16,7 +16,7 @@
 
   var DEFAULT_SAMPLES = [
     { sample_id: 'SV-PRIV-01', title: 'Yunnan Honey-Process Micro-Lot (25g)' },
-    { sample_id: 'SV-PRIV-02', title: 'Alishan High-Mountain Oolong Sachet' },
+    { sample_id: 'SV-PRIV-02', title: 'Organic Peruvian Specialty Coffee Sachet' },
     { sample_id: 'SV-PRIV-03', title: 'Stone-Milled Matcha Tasting Tin (15g)' }
   ];
 
@@ -127,7 +127,22 @@
       if (editLink) editLink.hidden = !boxEligible;
 
       var z4Dock = root.querySelector('[data-sv-cart-z4-dock]');
-      if (z4Dock) z4Dock.hidden = !(boxEligible && boxItems.length < 3);
+      if (z4Dock) {
+        var showZ4 = boxEligible && boxItems.length < 6;
+        z4Dock.hidden = !showZ4;
+        if (showZ4) {
+          var z4Span = z4Dock.querySelector('span');
+          if (z4Span) {
+            if (boxItems.length < 3) {
+              z4Span.textContent = 'Add ' + (3 - boxItems.length) + ' more eligible piece(s) to unlock 5% Bundle Box savings.';
+            } else if (boxItems.length === 3) {
+              z4Span.textContent = 'Add 1 more eligible piece to unlock 8% Bundle Box savings.';
+            } else {
+              z4Span.textContent = 'Add ' + (6 - boxItems.length) + ' more eligible piece(s) to unlock 10% Bundle Box savings.';
+            }
+          }
+        }
+      }
 
       var dualNoteEl = root.querySelector('[data-sv-cart-dual-discount]');
       if (dualNoteEl && rt && typeof rt.evaluateDualDiscount === 'function') {

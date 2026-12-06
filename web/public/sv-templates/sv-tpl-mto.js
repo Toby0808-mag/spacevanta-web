@@ -55,6 +55,17 @@
       return prev;
     });
 
+    /* Mount template-layer real photography poster into above-the-fold MTO stage (0 edits to frozen bedrock) */
+    var mtoStudioStage = document.querySelector('[data-sv-spatial-studio] [data-sv-stage="3d-primary"]');
+    if (mtoStudioStage && !mtoStudioStage.querySelector('.sv-mto-studio-poster')) {
+      var poster = document.createElement('img');
+      poster.className = 'sv-real-photo sv-mto-studio-poster';
+      poster.src = 'https://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=2048&h=2048';
+      poster.alt = 'Manual Coffee Grinder 40 Grind Settings MTO 4000K Craft Workbench';
+      poster.decoding = 'sync';
+      mtoStudioStage.appendChild(poster);
+    }
+
     function evaluateCompliance() {
       var st = s.getState();
       var slice = s.getSlice('mtoView') || { mode: 'express', category: 'niche_cabinet' };
@@ -130,12 +141,13 @@
             if (rt) rt.triggerTactile(addExpress, 'slot-drop');
             var engrInput = root.querySelector('[data-sv-mto-engraving]');
             s.addSlot({
-              sku_id: 'SV-P5-COASTER',
-              title: 'Engraved Cedar Coaster Set (' + ((engrInput && engrInput.value) || 'Custom') + ')',
+              sku_id: '16077342851613744237041170',
+              title: 'Manual Coffee Grinder — 40 Grind Settings (' + ((engrInput && engrInput.value) || 'Custom') + ')',
               pool_number: 5,
               fulfillment_type: 'mto_express',
               bundle_eligible: true,
-              price_minor: 2200
+              price_minor: 4200,
+              image: 'https://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=2048&h=2048'
             });
             if (rt) rt.fetchShippingV2();
           });

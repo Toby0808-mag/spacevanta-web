@@ -119,13 +119,26 @@
     border: 1px solid var(--sv-border-warm);
     background: var(--sv-paper-subtle);
     aspect-ratio: 16 / 10;
+    min-height: 440px;
     touch-action: pan-y;
   }
 
-  .sv-mto-stage svg {
+  .sv-mto-stage svg,
+  .sv-mto-stage img {
     width: 100%;
     height: 100%;
+    object-fit: cover;
     display: block;
+  }
+
+  .sv-mto-studio-poster {
+    position: absolute;
+    inset: 92px 48px 76px;
+    width: calc(100% - 96px);
+    height: calc(100% - 168px);
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 1;
   }
 
   .sv-mto-hotspot {

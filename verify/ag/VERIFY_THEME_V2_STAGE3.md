@@ -46,15 +46,29 @@
 
 | # | 文件名 | 视口与验证态 | 纯白像素 |
 | :-: | :--- | :--- | :-: |
-| 01 | `01_home_desktop_real_photo.png` | 1440×900 Home 2048×2048 油画保温杯生活首屏 | `0 px` |
-| 02 | `02_scene_cocoa_moment_desktop.png` | 1440×900 Scene `Cocoa Moment`（16 粒装手工巧克力实拍 + `Air Only`） | `0 px` |
-| 03 | `03_bundle_dual_discount_desktop.png` | 1440×900 Bundle 混装 Tumbler + Pool 5 巧克力双折扣解耦态 | `0 px` |
-| 04 | `04_cart_r47_dual_discount_desktop.png` | 1440×900 Cart 4B（R47 `bundleSeaPerk` + `carrierRestrictionResolution` + 实拍缩略图 + 0% 3D/金属） | `0 px` |
+| 01 | `01_home_desktop_real_photo.png` | 1440×900 Home 2048×2048 手摇磨豆机无水印纯净主视觉首屏 | `0 px` |
+| 02 | `02_scene_cocoa_moment_desktop.png` | 1440×900 Scene `Cocoa Moment`（16 粒装手工巧克力实拍 + `Air Only`，零工程词） | `0 px` |
+| 03 | `03_bundle_dual_discount_desktop.png` | 1440×900 Bundle 右栏全真实品名 + 混装 Tumbler/Pool 5 巧克力双折扣解耦态 | `0 px` |
+| 04 | `04_cart_r47_dual_discount_desktop.png` | 1440×900 Cart 4B（海运可享 `<4` 严禁展示 `-$5.00` + `unlock 8%` + 差额 `$10.90` 对齐 + 0% 3D/金属） | `0 px` |
 | 05 | `05_pdp_real_gallery_desktop.png` | 1440×900 PDP 4A 实拍多图序列 + 优雅隐藏空白滑块 + 承运商保障 | `0 px` |
-| 06 | `06_collection_real_photos_desktop.png` | 1440×900 Collection 6 款 2048×2048 真图纯净 2D 货盘 | `0 px` |
-| 07 | `07_privilege_real_photos_desktop.png` | 1440×900 Privilege 真图首屏与 `$0` 试吃墙 | `0 px` |
-| 08 | `08_mto_real_photo_desktop.png` | 1440×900 MTO 40 档手摇磨豆机实拍工艺台 | `0 px` |
+| 06 | `06_collection_real_photos_desktop.png` | 1440×900 Collection 真实品名 1:1 匹配对应 2048×2048 实拍纯净 2D 货盘 | `0 px` |
+| 07 | `07_privilege_real_photos_desktop.png` | 1440×900 Privilege 手工巧克力礼盒无水印真图首屏（`>=400px`）与 `$0` 试吃墙 | `0 px` |
+| 08 | `08_mto_real_photo_desktop.png` | 1440×900 MTO 首屏实拍主视觉（40 档手摇磨豆机嵌入工艺台） | `0 px` |
 | 09 | `09_home_mobile_375_real.png` | 375×812 Home 移动端真图（0px 溢出） | `0 px` |
 | 10 | `10_scene_mobile_375_real.png` | 375×812 Scene 移动端真图（0px 溢出） | `0 px` |
 | 11 | `11_pdp_mobile_375_real.png` | 375×812 PDP 移动端真图多图序列（0px 溢出） | `0 px` |
 | 12 | `12_cart_mobile_375_real.png` | 375×812 Cart 4B 移动端真图零动效核价（0px 溢出） | `0 px` |
+
+---
+
+## 3. Stage 3 CONDITIONAL PASS 四项实测瑕疵收口与回归验收
+
+在严守 **18 个 `L5@v02` 冻结地基文件 0 字节改动**（`git diff origin/main -- <18 frozen files> === 0 bytes`）前提下，已完成全部 4 项收口并重跑 E2E 与回归验证：
+
+| # | 收口项 | 实装与实测证据 | 判定 |
+| :-: | :--- | :--- | :-: |
+| ① | **清除 Stage 2 假品名 + 真图 1:1 对齐 + 去水印/中文图槽位** | 清除全站 `web/` 内残留的 Stage 2 假品名（`rg` 检出 `0` 条）；Bundle 右栏、Collection、Home、Scene、MTO 全部对齐 43 款真实品名与各自对应 2048×2048 实拍；Home 首屏改用无水印无中文包装的 `Manual Coffee Grinder — 40 Grind Settings`，Privilege 首屏改用 `Handmade Filled Chocolate Gift Box (16 pieces)`；`media-v3.json` 为含第三方水印（`misswiss`）及中文原袋图 SKU 预留 `clean_override_url` + `media_slot_status: "needs_clean_shoot_override"` 槽位 | **PASS** |
+| ② | **Cart 4B 算账联动与 R47 海运福利门控** | `sv-tpl-runtime.js` 新增 `seaPerkThresholdMet: freightEligibleCount >= 4` 严格门控：实测 `Cocoa Moment`（`freightEligibleCount = 1 < 4`）时即便后端返回 `bundleSeaPerk.applied: true` 仍强制隐藏 `-$5.00` 海运福利；补齐至 4 件可海运件（`freightEligibleCount = 4`）后立即展示；Z4 微停靠补齐精确百分比（3 件提示 `unlock 8%`，4 件提示 `unlock 10%`）；Free Sea DDP 差额统一以 Box 折后净额计算（`$85.00 - $74.10 = $10.90`，与 Order Summary 完全一致） | **PASS** |
+| ③ | **删除 Scene 工程词 + 强化 MTO/Privilege 首屏实拍比重** | 删除 Scene `Cocoa Moment` 中面向用户的 `Hero 3D model ready` 工程词；Privilege 首屏实拍主视觉高度提升至 `>= 400px`（`1.4fr : 0.9fr`）且试吃卡缩略图增高至 `160px`；MTO 模板层（0 改地基）将 40 档手摇磨豆机 2048×2048 实拍主视觉直接嵌入首屏工艺舞台区 | **PASS** |
+| ④ | **数据优先级锁定 + `r3/r2/r1` 与 Mobile 熔断回归** | `sv-tpl-runtime.js`（v1.8.1）显式锁定并导出 `DATA_PRIORITY = 'LIVE_WORKER_FIRST_THEN_STATIC_MEDIA_V3'`，实测实网 Worker `clean_override_url` / `air_only` 严格覆盖静态兜底；`r3 === r2 === r1` 防隐藏降级回归通过（H1 与 `data-sv-seo-shell="isolated"` 词数三档完全一致）；Mobile 375px Preflight（`SAVE_DATA -> r1`）与 Runtime L1（`30fps/1500ms -> DPR 1.0 + MSAA off`）/ L2（`20fps/1500ms -> silent 2D + store preserved`）双级熔断回归全绿 | **PASS** |
+
