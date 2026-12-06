@@ -30,6 +30,8 @@
         <div class="sv-fsp-track" aria-hidden="true"><div class="sv-fsp-fill"></div></div>
       </div>
 
+      <div class="sv-cart-sea-promo" data-sv-shipping-dynamic="bundle-sea-promo" hidden></div>
+
       <div class="sv-cart-uk-ruler" data-sv-cart-uk-ruler hidden>
         <div class="sv-cart-uk-head">
           <strong>UK £135 Duty-Free Safety Ruler</strong>
@@ -50,7 +52,7 @@
             </div>
             <ul class="sv-cart-items" data-sv-cart-box-items></ul>
             <div class="sv-cart-z4-dock" data-sv-cart-z4-dock hidden>
-              <span>Add 1 more eligible piece to unlock 5% Bundle Box savings.</span>
+              <span>Add 1 more eligible piece to unlock Bundle Box savings.</span>
               <a href="/pages/bundles">+ Add Piece</a>
             </div>
           </article>
@@ -59,10 +61,37 @@
             <div class="sv-cart-group-head">
               <div>
                 <h2>Independent Fulfillment Group</h2>
-                <p class="sv-cart-subnote">Standalone &amp; Bespoke items ship independently (not eligible for 3D Box editing).</p>
+                <p class="sv-cart-subnote">Standalone, Air Only &amp; Bespoke items ship independently (not eligible for 3D Box editing).</p>
               </div>
             </div>
             <ul class="sv-cart-items" data-sv-cart-standalone-items></ul>
+          </article>
+
+          <article class="sv-cart-group" data-sv-cart-markers-card aria-label="Shipping and Consolidation Preferences">
+            <h2>Shipping &amp; Consolidation Preferences</h2>
+            <p class="sv-cart-subnote">Selections sync zero-price checkout markers cleanly to native checkout without changing visible item count.</p>
+            <div class="sv-cart-marker-grid">
+              <label class="sv-cart-marker-opt">
+                <input type="checkbox" data-sv-marker-toggle="combine">
+                <span>Combine Regular + MTO (1 Parcel)</span>
+              </label>
+              <label class="sv-cart-marker-opt">
+                <input type="checkbox" data-sv-marker-toggle="regAir">
+                <span>Regular Air DDP Upgrade</span>
+              </label>
+              <label class="sv-cart-marker-opt">
+                <input type="checkbox" data-sv-marker-toggle="mtoAir">
+                <span>MTO Air DDP Upgrade</span>
+              </label>
+              <label class="sv-cart-marker-opt" data-sv-cart-us-sea-wrap>
+                <span>US Sea Carrier</span>
+                <select data-sv-marker-sea-carrier>
+                  <option value="">Standard Sea DDP</option>
+                  <option value="hd">HD Express Sea</option>
+                  <option value="matson">Matson Fast Sea</option>
+                </select>
+              </label>
+            </div>
           </article>
 
           <article class="sv-cart-group" data-sv-cart-timeline>
@@ -70,12 +99,13 @@
             <ol class="sv-cart-timeline-list">
               <li><strong>Regular Pantry &amp; Tabletop (1–3 days):</strong> Hand-checked &amp; English-labeled in Dongguan.</li>
               <li><strong>Express Custom (7 days):</strong> Consolidates in the same Box #1 parcel under one tracking number.</li>
+              <li><strong>Air Only (Independent Air DDP):</strong> Dispatches independently by Air DDP (excluded from Sea freight credit).</li>
               <li><strong>Bespoke Made-to-Order (30–45 days):</strong> Ships in an independent crated DDP parcel.</li>
             </ol>
           </article>
 
           <article class="sv-cart-group" data-sv-cart-privilege>
-            <h2><span translate="no" class="notranslate">Privilege</span> $0.00 Seasonal Tasting Slot</h2>
+            <h2><span translate="no" class="notranslate">Privilege</span> <span data-sv-cart-zero-currency>$0.00</span> Seasonal Tasting Slot</h2>
             <div class="sv-cart-priv-wall" data-sv-cart-priv-wall></div>
           </article>
         </div>

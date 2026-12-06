@@ -123,8 +123,22 @@
 
         render();
         if (rt) {
-          rt.fetchCatalogV2(s.getState().market);
+          var mk = s.getState().market || 'en-us';
+          var country = mk === 'en-gb' ? 'GB' : (mk === 'en-ca' ? 'CA' : 'US');
+          rt.fetchCatalogV2(mk);
           rt.fetchShippingV2();
+          if (typeof rt.fetchProductShippingGuidance === 'function') {
+            rt.fetchProductShippingGuidance(country, ['SV-P4-TUMBLER']).then(function (res) {
+              var g = res && res.ok && res.data && (res.data.items || res.data.products || res.data.guidance);
+              var entry = Array.isArray(g) ? g[0] : (g && g['SV-P4-TUMBLER']);
+              var label = entry && (entry.fulfillmentLabel || entry.fulfillment_type || entry.label);
+              if (label && typeof rt.renderFulfillmentBadge === 'function') {
+                var existing = root.querySelector('.sv-pdp-tag-row [data-sv-fulfillment-badge]');
+                var nextBadge = rt.renderFulfillmentBadge(label);
+                if (existing && existing.parentNode) existing.parentNode.replaceChild(nextBadge, existing);
+              }
+            });
+          }
         }
       },
       onStoreUpdate: render
