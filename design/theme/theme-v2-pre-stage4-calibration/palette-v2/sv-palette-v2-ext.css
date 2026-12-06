@@ -1,0 +1,76 @@
+/* Space Vanta — PALETTE v2.0 Extension Token Layer
+ * Target Path: web/public/sv-dna/sv-palette-v2-ext.css
+ * Architecture: Zero-edit extension on top of Stage 1 L5@v02 frozen bedrock.
+ * Whitelist Note: Hex values live ONLY here & in dna.css; templates MUST use var(--sv-*) / var(--sv-ctx-*).
+ * NEVER load on /checkout* (LOCK-Z0).
+ */
+
+@layer sv.template {
+  :root {
+    /* v2.0 Formalized Base Additions */
+    --sv-ink-muted-v2: #5A544E;
+    --sv-gunmetal-deep: #21252E;
+    --sv-seam-light: #8AB8E6;
+
+    /* v2.0 Soft FX Additions */
+    --sv-fx-darkroom-vignette: radial-gradient(ellipse at 50% 42%, rgba(49, 53, 64, 0.92) 0%, rgba(33, 37, 46, 0.98) 100%);
+    --sv-fx-tactile-shadow: 0 14px 34px -12px rgba(37, 35, 33, 0.14), 0 2px 6px rgba(37, 35, 33, 0.06);
+
+    /* Default Category Context Fallback */
+    --sv-ctx-surface: var(--svd-paper-subtle, var(--sv-paper-subtle));
+    --sv-ctx-anchor: var(--svd-ink, var(--sv-ink));
+    --sv-ctx-line: var(--svd-border-warm, var(--sv-border-warm));
+  }
+
+  /* 6 Business Category Contexts (All WCAG AAA Verified) */
+  [data-sv-palette-ctx="coffee-ritual"] {
+    --sv-ctx-surface: #EFE4D6;
+    --sv-ctx-anchor: #3A271D;
+    --sv-ctx-line: #7A5238;
+  }
+
+  [data-sv-palette-ctx="clean-pantry"] {
+    --sv-ctx-surface: #EFECE2;
+    --sv-ctx-anchor: #453F30;
+    --sv-ctx-line: #7C7259;
+  }
+
+  [data-sv-palette-ctx="tabletop-object"] {
+    --sv-ctx-surface: #E9E6E0;
+    --sv-ctx-anchor: #363B42;
+    --sv-ctx-line: #6C727A;
+  }
+
+  [data-sv-palette-ctx="express-custom"] {
+    --sv-ctx-surface: #F3E9DC;
+    --sv-ctx-anchor: #5C4020;
+    --sv-ctx-line: #8D683C;
+  }
+
+  [data-sv-palette-ctx="bespoke-mto"] {
+    --sv-ctx-surface: #E7ECF2;
+    --sv-ctx-anchor: #262C38;
+    --sv-ctx-line: #4F6078;
+  }
+
+  [data-sv-palette-ctx="lab-trust"] {
+    --sv-ctx-surface: #E6EFEA;
+    --sv-ctx-anchor: #224936;
+    --sv-ctx-line: #3D7357;
+  }
+
+  /* Low-specificity accessible link rule protecting button-style <a> */
+  :where([data-sv-domain]) a:not([class*="btn"]):not([class*="cta"]) {
+    color: var(--svd-ink, var(--sv-ink));
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Hard Exclusion: Cart & Policy-Lite strip decorative category contexts */
+  [data-sv-domain="policy-lite"],
+  [data-sv-blueprint="page-cart"] {
+    --sv-ctx-surface: var(--svd-paper, var(--sv-paper));
+    --sv-ctx-anchor: var(--svd-ink, var(--sv-ink));
+    --sv-ctx-line: var(--svd-border-warm, var(--sv-border-warm));
+  }
+}

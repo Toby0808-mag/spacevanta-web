@@ -1,0 +1,177 @@
+{
+  "schema_version": "2.0.0",
+  "issued_at": "2026-12-06T21:20:00+09:00",
+  "status": "APPROVED_CHARTER_L1_TO_EXT_TOKEN_READY",
+  "bedrock_compatibility": "Zero-edit mount via web/public/sv-dna/sv-palette-v2-ext.css; preserves 18 Stage 1 L5@v02 bedrock files intact.",
+  "hard_rules": {
+    "hex_only_in_palette_and_dna_whitelist": true,
+    "pure_white_FFFFFF_forbidden": true,
+    "warm_to_cold_ratio_min": 1.6,
+    "seam_aura_max_viewport_pct": 3,
+    "checkout_z0_zero_intrusion": true,
+    "policy_and_cart_forbid_category_contexts": true
+  },
+  "base_tokens": {
+    "--sv-paper": {
+      "hex": "#F7F1E7",
+      "tier": "E0_locked"
+    },
+    "--sv-paper-subtle": {
+      "hex": "#EDE5D8",
+      "tier": "E0_locked"
+    },
+    "--sv-surface-warm": {
+      "hex": "#FAF5EC",
+      "tier": "E0_locked"
+    },
+    "--sv-ink": {
+      "hex": "#252321",
+      "tier": "E0_locked",
+      "contrast_vs_paper": 13.94
+    },
+    "--sv-ink-muted": {
+      "hex": "#5A544E",
+      "tier": "E0_locked",
+      "contrast_vs_paper": 6.64,
+      "contrast_vs_subtle": 5.97
+    },
+    "--sv-border-warm": {
+      "hex": "#DDD3C4",
+      "tier": "E1"
+    },
+    "--sv-gunmetal": {
+      "hex": "#313540",
+      "tier": "E1",
+      "contrast_paper_on_gunmetal": 10.91
+    },
+    "--sv-gunmetal-deep": {
+      "hex": "#21252E",
+      "tier": "E1_v2_new",
+      "contrast_paper_on_deep": 13.66
+    },
+    "--sv-silver": {
+      "hex": "#DBD9DA",
+      "tier": "E1_gradient_tail_18pct_only"
+    },
+    "--sv-silver-light": {
+      "hex": "#F2F1F0",
+      "tier": "E1"
+    },
+    "--sv-seam": {
+      "hex": "#1D6BFF",
+      "tier": "E2_season_swappable",
+      "warning": "NEVER use for small body text or links (contrast vs paper < 4.5)"
+    },
+    "--sv-seam-light": {
+      "hex": "#8AB8E6",
+      "tier": "E1_v2_formalized",
+      "contrast_on_gunmetal": 5.88,
+      "contrast_on_gunmetal_deep": 7.36
+    },
+    "--sv-seam-aura": {
+      "hex": "#E5FFFF",
+      "tier": "E0_locked",
+      "contrast_on_gunmetal": 11.72
+    }
+  },
+  "category_contexts": {
+    "coffee-ritual": {
+      "label": "Coffee & Tea Ritual (Pool 1 / Morning Coffee Scenes)",
+      "tokens": {
+        "--sv-ctx-surface": "#EFE4D6",
+        "--sv-ctx-anchor": "#3A271D",
+        "--sv-ctx-line": "#7A5238"
+      },
+      "wcag_verified": {
+        "deep_on_paper": 12.56,
+        "deep_on_tint": 11.25,
+        "ink_on_tint": 12.48,
+        "line_on_paper": 6.05
+      },
+      "intent": "激活意式浓缩油脂与烘焙香气联想，彻底消除冷灰对饮品食欲的抑制"
+    },
+    "clean-pantry": {
+      "label": "Clean Breakfast & Savory High-Fibre Snacks (Pool 2 & 3)",
+      "tokens": {
+        "--sv-ctx-surface": "#EFECE2",
+        "--sv-ctx-anchor": "#453F30",
+        "--sv-ctx-line": "#7C7259"
+      },
+      "wcag_verified": {
+        "deep_on_paper": 9.31,
+        "deep_on_tint": 8.85,
+        "ink_on_tint": 13.25,
+        "line_on_paper": 4.24
+      },
+      "intent": "传递低 GI、无添加、天然谷物洁净配料表的纯粹安心感"
+    },
+    "tabletop-object": {
+      "label": "Bar & Tabletop Objects (Pool 4 / 30cm Micro Counter)",
+      "tokens": {
+        "--sv-ctx-surface": "#E9E6E0",
+        "--sv-ctx-anchor": "#363B42",
+        "--sv-ctx-line": "#6C727A"
+      },
+      "wcag_verified": {
+        "deep_on_paper": 10.04,
+        "deep_on_tint": 9.06,
+        "ink_on_tint": 12.57,
+        "line_on_paper": 4.32
+      },
+      "intent": "呼应陶瓷内胆杯、窑变釉面与现代极简桌面器物的温润雕塑触感"
+    },
+    "express-custom": {
+      "label": "7-Day Express Custom & Gifting / Privilege (Pool 5)",
+      "tokens": {
+        "--sv-ctx-surface": "#F3E9DC",
+        "--sv-ctx-anchor": "#5C4020",
+        "--sv-ctx-line": "#8D683C"
+      },
+      "wcag_verified": {
+        "deep_on_paper": 8.46,
+        "deep_on_tint": 7.92,
+        "ink_on_tint": 13.05,
+        "line_on_paper": 4.47
+      },
+      "intent": "注入“为你现做/微批次礼赠”的轻奢香槟与微古铜仪式感，与普通现货池拉开档次"
+    },
+    "bespoke-mto": {
+      "label": "Bespoke Space MTO (Track B 30-45d Custom Interiors)",
+      "tokens": {
+        "--sv-ctx-surface": "#E7ECF2",
+        "--sv-ctx-anchor": "#262C38",
+        "--sv-ctx-line": "#4F6078"
+      },
+      "wcag_verified": {
+        "deep_on_paper": 12.46,
+        "deep_on_tint": 11.79,
+        "ink_on_tint": 13.18,
+        "line_on_paper": 5.7
+      },
+      "intent": "凸显建筑图纸、毫米级精密标尺与空间定制的工程权威感"
+    },
+    "lab-trust": {
+      "label": "Lab Reports & Quality Archive (CNAS / ISO 17025 / PONY)",
+      "tokens": {
+        "--sv-ctx-surface": "#E6EFEA",
+        "--sv-ctx-anchor": "#224936",
+        "--sv-ctx-line": "#3D7357"
+      },
+      "wcag_verified": {
+        "deep_on_paper": 9.01,
+        "deep_on_tint": 8.63,
+        "ink_on_tint": 13.35,
+        "line_on_paper": 4.93
+      },
+      "intent": "实验室档案级笃定鼠尾草深绿，建立高信任食品安全背书"
+    }
+  },
+  "soft_fx_gradients_v2": {
+    "--sv-fx-seam-grad": "linear-gradient(90deg, #8AB8E6 0%, #E5FFFF 48%, #2E78FF 100%)",
+    "--sv-fx-warm-sheen": "linear-gradient(135deg, rgba(250,245,236,0.94) 0%, rgba(237,229,216,0.62) 100%)",
+    "--sv-fx-silver-rim": "linear-gradient(125deg, #F2F1F0 0%, #DBD9DA 72%, #E5F2FA 100%)",
+    "--sv-fx-aura-glow": "radial-gradient(circle, rgba(229,255,255,0.72) 0%, rgba(138,184,230,0.18) 48%, transparent 75%)",
+    "--sv-fx-darkroom-vignette": "radial-gradient(ellipse at 50% 42%, rgba(49,53,64,0.92) 0%, rgba(33,37,46,0.98) 100%)",
+    "--sv-fx-tactile-shadow": "0 14px 34px -12px rgba(37,35,33,0.14), 0 2px 6px rgba(37,35,33,0.06)"
+  }
+}

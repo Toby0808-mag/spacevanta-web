@@ -1,0 +1,156 @@
+{
+  "schema_version": "2.0.0",
+  "issued_at": "2026-12-06T21:20:00+09:00",
+  "status": "LOCKED_PRE_STAGE4_BASELINE",
+  "brand_weights": {
+    "primary": "Lifestyle Spatial Immersion (4000K-4200K warm lighting, 0px #FFFFFF, borderless depth)",
+    "secondary": "Accessible Premium (Warm · Precise · Restrained, Routine Saving 5%/8%/10%, subtle Lab-Verified batch cues <=2/viewport)"
+  },
+  "wave_impact_scale_0_to_100": {
+    "business_standalone": {
+      "routes": [
+        "/pages/bundles",
+        "/pages/made-to-order",
+        "/pages/routines/*",
+        "/pages/privilege"
+      ],
+      "band": [
+        90,
+        100
+      ],
+      "intra_template_wave": {
+        "peak_100": "Full-ecosystem 3D interactive functional entity + haptic/spring physics (with prefers-reduced-motion fallback)",
+        "slope_95": "Non-flat 2.5D minimal full-function fallback workbench",
+        "base_90": "Editorial display typography + r3 motion (non-LCP)"
+      },
+      "editorial_display_typography": "ALLOWED",
+      "3d_role": "IN_PAGE_DIMENSIONAL_ASCENSION"
+    },
+    "business_home": {
+      "routes": [
+        "/"
+      ],
+      "band": [
+        75,
+        88
+      ],
+      "intra_template_wave": {
+        "peak_88": "Full-bleed 4000K lifestyle scene + Glass-Plane 4-layer optical depth",
+        "slope_82": "Gunmetal rhythm contrast band + category-tinted scene portals",
+        "base_75": "Generous warm-paper breathing troughs + r3 staggered editorial copy"
+      },
+      "editorial_display_typography": "ALLOWED",
+      "3d_role": "PAGE_LEVEL_CSS_DEPTH_WAVE"
+    },
+    "functional": {
+      "routes": [
+        "/collections/*",
+        "/search",
+        "/account",
+        "/404"
+      ],
+      "band": [
+        50,
+        68
+      ],
+      "intra_template_wave": {
+        "peak_68": "On-demand single-instance M-P product 3D inspection",
+        "slope_60": "Borderless 2.5D product grid + dietary quick-filter capsules (INP <= 200ms)",
+        "base_50": "System fallback pages (0% metal, 0% aura)"
+      },
+      "editorial_display_typography": "RESTRICTED_SANS_ONLY",
+      "3d_role": "ON_DEMAND_SINGLE_INSTANCE_MP"
+    },
+    "transaction_pdp_4a": {
+      "routes": [
+        "/products/*"
+      ],
+      "band": [
+        35,
+        55
+      ],
+      "intra_template_wave": {
+        "peak_55": "Left 55% 4-state studio photos + original/over-label compare slider + M-P 3D sculpture viewer",
+        "slope_40": "Specs table + bundle_eligible gate + routine/bundle cross-feed",
+        "locked_0": "Right 45% Z1 price, stock, variant & ATC button (PERMANENT ZERO MOTION)"
+      },
+      "editorial_display_typography": "RESTRICTED_SANS_ONLY",
+      "3d_role": "MODERATE_MP_INSPECTION"
+    },
+    "transaction_cart_checkout_4b_4c": {
+      "routes": [
+        "/cart",
+        "/checkout*"
+      ],
+      "band": [
+        0,
+        10
+      ],
+      "intra_template_wave": {
+        "cart_10": "Single SFX-2-FSP bright-seam progress line (<=600ms sweep, static numbers)",
+        "locked_0": "Cart 0% 3D / 0% metal / Z1 static; Checkout LOCK-Z0 0% intrusion"
+      },
+      "editorial_display_typography": "ZERO_TOLERANCE_FORBIDDEN",
+      "3d_role": "FORBIDDEN"
+    },
+    "trust_policy": {
+      "routes": [
+        "/pages/quality-lab-reports",
+        "/pages/shipping-ddp",
+        "/pages/policies/*",
+        "/pages/contact"
+      ],
+      "band": [
+        0,
+        15
+      ],
+      "intra_template_wave": {
+        "lab_15": "Lab Reports sage-green AAA badge + Dongguan photo + fast filter archive",
+        "policy_0": "Policy/Legal <=760px pure warm paper, 0% 3D, 0% motion, manual translation only, NO_VARIANT"
+      },
+      "editorial_display_typography": "ZERO_TOLERANCE_FORBIDDEN",
+      "trust_components_global_typography": "DEFAULT_CLOSED_UTILITY_SANS_MONO",
+      "3d_role": "FORBIDDEN"
+    }
+  },
+  "dual_terminal_extremes": {
+    "desktop_1440_plus": {
+      "focus": "Extreme Visual Performance & Fidelity",
+      "texture_target": "Stage-A r1 fast ready -> Stage-B 8K-12K background ascension (r4-spatial)",
+      "budgets": {
+        "tris_r3_max": 150000,
+        "tris_r4_max": 300000,
+        "draw_calls_max": 40,
+        "dpr_max": 2.0,
+        "idle_freeze_ms": 500
+      }
+    },
+    "mobile_375": {
+      "focus": "Visual Presence Pressure, Multi-Dimensional Layering & Rich Haptic/Spring Tactility",
+      "framing": "Tight FOV 34-38deg, subject fills 75-85% stage width/height",
+      "budgets": {
+        "texture_clamp_max": "4K (zero 8K/12K fetch)",
+        "tris_max": 60000,
+        "draw_calls_max": 20,
+        "dpr_max": 1.5
+      },
+      "guards": {
+        "scroll_jacking_guard": "touch-action: pan-y default",
+        "fps_breaker_tier1": "<36fps for 1.5s -> downsample",
+        "fps_breaker_tier2": "<24fps or context loss -> silent 2D"
+      }
+    }
+  },
+  "view_preference_persistence": {
+    "storage_key": "sv_view_pref_v2",
+    "values": [
+      "3d-spatial",
+      "2d-minimal"
+    ],
+    "sync_store": "sv-eco-store (single source of truth)",
+    "seo_isolation": {
+      "track_a": "data-sv-seo-shell=\"isolated\" (SSR immutable semantic DOM)",
+      "track_b": "data-sv-spatial-portal (contain: layout paint style, CLS=0)"
+    }
+  }
+}
