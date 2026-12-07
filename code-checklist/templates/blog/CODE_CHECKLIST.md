@@ -1,7 +1,7 @@
 # Antigravity 代码清单：模板「blog」内部代码
 
 PULLED_SHA: 3ddb257814b1d69a992ea3383be259ce61ad8277
-UPDATED_AT: 2026-12-06 06:33
+UPDATED_AT: 2026-12-07 03:37
 UPDATED_BY: ag/theme-v2-stage3
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
@@ -13,12 +13,13 @@ LOCK|ag/theme-v2-stage3|web/templates/blog.json|3ddb257814|2026-12-06 06:33|DONE
 
 ## 2. 文件台账
 <!-- FILES -->
-FILE|web/templates/blog.json|6f57306747b7|7ab47f5|L1@stage3-final|ag
+FILE|web/templates/blog.json|6f57306747b7|bdca0d2|L5@v02|ag
 <!-- /FILES -->
 
 ## 3. 变更记录
 <!-- CHANGES -->
 CHG|2026-12-06 06:33|ag/theme-v2-stage3|L1@stage3-final|A:web/templates/blog.json
+CHG|2026-12-07 03:37|ag/theme-v2-stage3|L5@v02|A:web/templates/blog.json
 <!-- /CHANGES -->
 
 ## 4. 拉取记录

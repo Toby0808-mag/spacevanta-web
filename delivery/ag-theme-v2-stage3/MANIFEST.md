@@ -9,6 +9,7 @@ A|verify/ag/VERIFY_THEME_V2_STAGE2_SLICE1_5.md
 A|verify/ag/VERIFY_THEME_V2_STAGE2_SLICE2.md
 A|verify/ag/VERIFY_THEME_V2_STAGE3.md
 A|verify/ag/VERIFY_THEME_V2_STAGE3_FINAL.md
+A|verify/ag/VERIFY_THEME_V2_STAGE3_PATCH.md
 A|verify/ag/screenshots/theme-v2-stage3-final/01_pool10_lab_reports_desktop.png
 A|verify/ag/screenshots/theme-v2-stage3-final/02_pool11_trust_policy_desktop.png
 A|verify/ag/screenshots/theme-v2-stage3-final/03_pool12_about_desktop.png

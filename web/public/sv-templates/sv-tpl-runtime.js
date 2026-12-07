@@ -14,7 +14,7 @@
 
   var pathname = (global.location && global.location.pathname) || '';
   if (/^(\/[a-z]{2,3}-[a-z]{2})?\/checkout(\/|$)/i.test(pathname)) return;
-  if (global.SVTemplateRuntime && global.SVTemplateRuntime.version === '1.8.2') return;
+  if (global.SVTemplateRuntime && global.SVTemplateRuntime.version === '1.8.3') return;
 
   var DATA_PRIORITY = 'LIVE_WORKER_FIRST_THEN_C03_METADATA_THEN_STATIC_MEDIA_V3';
   var SHIPPING_DEBOUNCE_MS = 300;
@@ -496,6 +496,22 @@
     return typeof val === 'string' && val.trim().length > 0;
   }
 
+  function resolveValidPoolNumber(raw, c03) {
+    var candidates = [
+      raw && raw.pool_number,
+      raw && raw.pool,
+      c03 && c03.pool_number
+    ];
+    for (var i = 0; i < candidates.length; i++) {
+      var v = candidates[i];
+      if (v !== null && v !== undefined && v !== '') {
+        var n = Number(v);
+        if (Number.isInteger(n) && n > 0) return n;
+      }
+    }
+    return null;
+  }
+
   function mergeItemWithC03(raw) {
     if (!raw || typeof raw !== 'object') return raw;
     var id = String(raw.product_id || raw.sku_id || raw.skuId || '');
@@ -513,16 +529,19 @@
     var c03Batch = c03 && hasNonEmptyString(c03.lab_batch_id) ? c03.lab_batch_id : '';
     var liveModel = hasNonEmptyString(raw.model_id_v03) ? raw.model_id_v03 : '';
     var c03Model = c03 && hasNonEmptyString(c03.model_id_v03) ? c03.model_id_v03 : null;
+    var resolvedPool = resolveValidPoolNumber(raw, c03);
     var caLock = raw.ca_month1_food_lock !== undefined
       ? !!raw.ca_month1_food_lock
-      : (c03 && c03.ca_month1_food_lock !== undefined ? !!c03.ca_month1_food_lock : (Number(raw.pool_number || raw.pool || 4) < 4));
+      : (c03 && c03.ca_month1_food_lock !== undefined
+        ? !!c03.ca_month1_food_lock
+        : (resolvedPool !== null ? resolvedPool < 4 : false));
 
     return Object.assign({}, raw, {
       product_id: id || (c03 ? c03.product_id : ''),
       sku_id: id || (c03 ? c03.product_id : ''),
       handle: raw.handle || (c03 ? c03.handle : ''),
       title: raw.title || (c03 ? c03.title : ''),
-      pool_number: Number(raw.pool_number || raw.pool || (c03 ? c03.pool_number : 4)),
+      pool_number: resolvedPool,
       fulfillment_type: normalizeFulfillmentType(raw.fulfillment_type || raw.fulfillmentType || (c03 ? c03.fulfillment_type : 'regular')),
       bundle_eligible: raw.bundle_eligible !== undefined ? !!raw.bundle_eligible : (c03 ? !!c03.bundle_eligible : true),
       freight_discount_eligible: raw.freight_discount_eligible !== undefined ? !!raw.freight_discount_eligible : (c03 ? !!c03.freight_discount_eligible : true),
@@ -535,7 +554,7 @@
       lab_standard: (hasNonEmptyString(raw.lab_standard) ? raw.lab_standard : (c03 ? c03.lab_standard : '')) || '',
       lab_pdf_url: raw.lab_pdf_url || (c03 ? c03.lab_pdf_url : null),
       model_id_v03: liveModel || c03Model,
-      model_role: raw.model_role || (c03 ? c03.model_role : 'mproto_2d_card_only'),
+      model_role: raw.model_role || (c03 ? c03.model_role : 'spatial_3d_card_instanced'),
       clean_override_url: liveClean || c03Clean || null,
       image: liveClean || liveImg || c03Clean || c03Img || resolveItemImage(raw),
       primary_image_url: liveClean || liveImg || c03Clean || c03Img || resolveItemImage(raw),
@@ -557,11 +576,12 @@
   function normalizeCatalogItem(raw) {
     if (!raw || typeof raw !== 'object') return raw;
     var ft = normalizeFulfillmentType(raw.fulfillment_type || raw.fulfillmentType || (raw.eligibleFlags && raw.eligibleFlags.airOnly ? 'air_only' : 'regular'));
+    var rawPool = raw.pool_number !== undefined ? raw.pool_number : (raw.pool !== undefined ? raw.pool : null);
     return mergeItemWithC03(Object.assign({}, raw, {
       sku_id: raw.sku_id || raw.skuId || raw.product_id || '',
       product_id: raw.product_id || raw.sku_id || raw.skuId || '',
       title: raw.title || '',
-      pool_number: Number(raw.pool_number || raw.pool || 4),
+      pool_number: rawPool,
       fulfillment_type: ft,
       bundle_eligible: raw.bundle_eligible !== undefined ? !!raw.bundle_eligible : !(raw.eligibleFlags && raw.eligibleFlags.bundleEligible === false),
       price_minor: Number(raw.price_minor !== undefined ? raw.price_minor : (raw.unitPriceCents || 0)),
@@ -956,26 +976,117 @@
     return { level: 0, action: 'NOMINAL', fps: fps, sustainedMs: ms };
   }
 
+  /* --------------------------------------------------------------------------
+   * 5. Cross-Page Market Header Sync (S3-P3) & 2D/3D View Pref Mirror (S3-P4)
+   * -------------------------------------------------------------------------- */
+  var VIEW_PREF_KEY = 'sv_view_pref_v2';
+  var ECO_STORE_STORAGE_KEY = 'sv_v2_eco_store_state';
+  var runtimeGlobalSyncBound = false;
+
+  function viewModeToPref(mode) {
+    return String(mode || '').toLowerCase() === '2d' ? '2d-minimal' : '3d-spatial';
+  }
+
+  function prefToViewMode(pref) {
+    var p = String(pref || '').toLowerCase();
+    if (p === '2d-minimal' || p === '2d') return '2d';
+    if (p === '3d-spatial' || p === '3d') return '3d';
+    return null;
+  }
+
+  function readViewPrefStorage() {
+    return safe(function () { return global.localStorage ? global.localStorage.getItem(VIEW_PREF_KEY) : null; }, null);
+  }
+
+  function writeViewPrefStorage(mode) {
+    var val = viewModeToPref(mode);
+    safe(function () {
+      if (global.localStorage && global.localStorage.getItem(VIEW_PREF_KEY) !== val) {
+        global.localStorage.setItem(VIEW_PREF_KEY, val);
+      }
+    }, undefined);
+    return val;
+  }
+
+  function syncViewToggleButtons(mode) {
+    var is2d = String(mode || '').toLowerCase() === '2d';
+    document.documentElement.setAttribute('data-sv-view-mode', is2d ? '2d' : '3d');
+    var btns = document.querySelectorAll('[data-sv-view-toggle]');
+    Array.prototype.forEach.call(btns, function (btn) {
+      btn.setAttribute('aria-pressed', is2d ? 'true' : 'false');
+      btn.textContent = is2d ? 'Return to 3D Stage' : 'List View (2D)';
+    });
+  }
+
+  function syncViewModePreference(explicitMode) {
+    var s = getStore();
+    var mode = null;
+    if (explicitMode) {
+      mode = String(explicitMode).toLowerCase() === '2d' ? '2d' : '3d';
+      if (s && typeof s.setViewMode === 'function' && s.getState().view_mode !== mode) {
+        s.setViewMode(mode);
+      }
+    } else {
+      var storedPref = prefToViewMode(readViewPrefStorage());
+      var storeMode = s && typeof s.getState === 'function' ? s.getState().view_mode : null;
+      var hasPersistedStore = !!safe(function () { return global.localStorage && global.localStorage.getItem(ECO_STORE_STORAGE_KEY); }, null);
+      if (storedPref === '2d' && (!hasPersistedStore || storeMode !== '2d')) {
+        mode = '2d';
+        if (s && typeof s.setViewMode === 'function' && storeMode !== '2d') {
+          s.setViewMode('2d');
+        }
+      } else if (storeMode === '2d' || storeMode === '3d') {
+        mode = storeMode;
+      } else if (storedPref) {
+        mode = storedPref;
+      } else {
+        mode = document.documentElement.getAttribute('data-sv-view-mode') === '2d' ? '2d' : '3d';
+      }
+    }
+    writeViewPrefStorage(mode);
+    syncViewToggleButtons(mode);
+    return { view_mode: mode, sv_view_pref_v2: viewModeToPref(mode) };
+  }
+
   function bindMarketHeaderSync() {
     var s = getStore();
-    if (!s) return;
-    syncHeaderMarketSelect(s.getState().market);
-    if (typeof s.subscribe === 'function') {
-      s.subscribe(function (st) {
-        if (st && st.market) syncHeaderMarketSelect(st.market);
-      });
+    if (s && typeof s.getState === 'function') {
+      syncHeaderMarketSelect(s.getState().market);
     }
+    syncViewModePreference();
+
+    if (runtimeGlobalSyncBound) return;
+    runtimeGlobalSyncBound = true;
+
+    global.addEventListener('sv:eco:change', function (e) {
+      var st = (e && e.detail && e.detail.state) || (getStore() && getStore().getState());
+      if (!st) return;
+      if (st.market) syncHeaderMarketSelect(st.market);
+      if (st.view_mode) {
+        writeViewPrefStorage(st.view_mode);
+        syncViewToggleButtons(st.view_mode);
+      }
+    });
+
+    global.addEventListener('storage', function (e) {
+      if (!e) return;
+      if (e.key === VIEW_PREF_KEY && e.newValue) {
+        var nextMode = prefToViewMode(e.newValue);
+        if (nextMode) syncViewModePreference(nextMode);
+      }
+    });
   }
   if (document.readyState !== 'loading') bindMarketHeaderSync();
   else document.addEventListener('DOMContentLoaded', bindMarketHeaderSync);
 
   global.SVTemplateRuntime = {
-    version: '1.8.2',
+    version: '1.8.3',
     DATA_PRIORITY: DATA_PRIORITY,
     SHIPPING_DEBOUNCE_MS: SHIPPING_DEBOUNCE_MS,
     SHIPPING_CACHE_TTL_MS: SHIPPING_CACHE_TTL_MS,
     DESKTOP_RAF_IDLE_MS: DESKTOP_RAF_IDLE_MS,
     CHECKOUT_MARKER_IDS: CHECKOUT_MARKER_IDS,
+    VIEW_PREF_KEY: VIEW_PREF_KEY,
     fetchC03Metadata: fetchC03Metadata,
     getC03Item: getC03Item,
     mergeItemWithC03: mergeItemWithC03,
@@ -1007,6 +1118,8 @@
     normalizeFulfillmentType: normalizeFulfillmentType,
     renderFulfillmentBadge: renderFulfillmentBadge,
     syncHeaderMarketSelect: syncHeaderMarketSelect,
+    syncViewToggleButtons: syncViewToggleButtons,
+    syncViewModePreference: syncViewModePreference,
     createOnDemandRenderer: createOnDemandRenderer,
     initDesktopWaveAndCopySettle: initDesktopWaveAndCopySettle,
     triggerTactile: triggerTactile,

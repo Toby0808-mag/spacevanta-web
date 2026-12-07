@@ -1,7 +1,7 @@
 # Antigravity 代码清单：模板「page」内部代码
 
 PULLED_SHA: 3ddb257814b1d69a992ea3383be259ce61ad8277
-UPDATED_AT: 2026-12-06 06:33
+UPDATED_AT: 2026-12-07 03:37
 UPDATED_BY: ag/theme-v2-stage3
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
@@ -19,22 +19,22 @@ LOCK|ag/theme-v2-stage3|web/templates/page.trust-policy.json|3ddb257814|2026-12-
 
 ## 2. 文件台账
 <!-- FILES -->
-FILE|web/templates/page.about.json|32e40d88c2ed|7ab47f5|L1@stage3-final|ag
-FILE|web/templates/page.bundles.json|f61f9f7044fd|41c7ed3|L1@stage3-final|ag
-FILE|web/templates/page.lab-reports.json|6275e5d55d36|7ab47f5|L1@stage3-final|ag
-FILE|web/templates/page.mto.json|33ad49fe65c1|e3605c2|L1@stage3-final|ag
-FILE|web/templates/page.privilege.json|1a5978eff45c|e3605c2|L1@stage3-final|ag
-FILE|web/templates/page.routines.json|99fe69b57ac3|e3605c2|L1@stage3-final|ag
-FILE|web/templates/page.trust-policy.json|e12e1f0f21c7|7ab47f5|L1@stage3-final|ag
+FILE|web/templates/page.about.json|32e40d88c2ed|bdca0d2|L5@v02|ag
+FILE|web/templates/page.bundles.json|f61f9f7044fd|41c7ed3|L5@v02|ag
+FILE|web/templates/page.lab-reports.json|6275e5d55d36|bdca0d2|L5@v02|ag
+FILE|web/templates/page.mto.json|33ad49fe65c1|e3605c2|L5@v02|ag
+FILE|web/templates/page.privilege.json|1a5978eff45c|e3605c2|L5@v02|ag
+FILE|web/templates/page.routines.json|99fe69b57ac3|e3605c2|L5@v02|ag
+FILE|web/templates/page.trust-policy.json|e12e1f0f21c7|bdca0d2|L5@v02|ag
 <!-- /FILES -->
 
 ## 3. 变更记录
 <!-- CHANGES -->
-CHG|2026-12-05 12:43|ag/theme-v2-stage2|L1@stage2-slice1|M:web/templates/page.bundles.json
 CHG|2026-12-05 13:51|ag/theme-v2-stage2|L2@stage2-slice1-5|M:web/templates/page.bundles.json
 CHG|2026-12-05 14:46|ag/theme-v2-stage2|L2@stage2-slice2|M:web/templates/page.bundles.json M:web/templates/page.mto.json M:web/templates/page.privilege.json M:web/templates/page.routines.json
 CHG|2026-12-06 02:37|ag/theme-v2-stage2|L2@stage2-codex-sync|M:web/templates/page.bundles.json M:web/templates/page.mto.json M:web/templates/page.privilege.json M:web/templates/page.routines.json
 CHG|2026-12-06 06:33|ag/theme-v2-stage3|L1@stage3-final|A:web/templates/page.about.json M:web/templates/page.bundles.json M:web/templates/page.lab-reports.json M:web/templates/page.mto.json M:web/templates/page.privilege.json M:web/templates/page.routines.json M:web/templates/page.trust-policy.json
+CHG|2026-12-07 03:37|ag/theme-v2-stage3|L5@v02|A:web/templates/page.about.json M:web/templates/page.bundles.json M:web/templates/page.lab-reports.json M:web/templates/page.mto.json M:web/templates/page.privilege.json M:web/templates/page.routines.json M:web/templates/page.trust-policy.json
 <!-- /CHANGES -->
 
 ## 4. 拉取记录
