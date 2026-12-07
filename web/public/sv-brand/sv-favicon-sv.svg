@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="250 195 650 705" width="32" height="32" fill="none" role="img" aria-label="Space Vanta Favicon">
+  <rect x="250" y="195" width="650" height="705" rx="96" fill="rgb(49, 53, 64)"/>
+  <g fill="rgb(219, 217, 218)">
+    <polygon points="291,363 540,217 668,293 651,331 562,355 423,434 524,544 434,602 294,515"/>
+    <polygon points="440,610 525,556 566,631"/>
+    <polygon points="274,789 566,636 553,818 418,878"/>
+    <polygon points="547,533 646,597 718,706 585,789 597,634"/>
+  </g>
+  <polyline points="423,434 524,544 434,602 566,631 274,789" stroke="rgb(29, 107, 255)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="609,480 696,525 737,598 738,571 875,449 735,677" fill="rgb(247, 241, 231)"/>
+</svg>

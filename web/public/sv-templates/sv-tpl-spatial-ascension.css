@@ -49,28 +49,40 @@
     animation: none;
   }
 
-  /* 2. Homepage 75-88 Steady Wave Glass-Plane 4-Layer Optical Depth */
-  @media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
-    html[data-sv-fx-tier="r3"] [data-sv-template="home-v2"] .sv-glass-zback {
-      transform: translate3d(0, var(--sv-glass-zback-y, 0px), 0);
-      transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
+  /* 2. Homepage Hero Glass-Plane Carrier Base (Static in R2; Wave FX-1 plugs in via SV-FX-Source) */
+  [data-sv-template="home-v2"] .sv-glass-zback,
+  [data-sv-template="home-v2"] .sv-glass-zmid,
+  [data-sv-template="home-v2"] .sv-glass-zfront,
+  [data-sv-template="home-v2"] .sv-glass-zpin {
+    transform: none;
+    animation: none;
+  }
 
-    html[data-sv-fx-tier="r3"] [data-sv-template="home-v2"] .sv-glass-zmid {
-      transform: translate3d(0, 0, 0);
-    }
+  /* Brand Architecture About Header & Wordmark Safe Clearspace */
+  .sv-about-brand-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    border-left: 2px solid var(--sv-seam);
+    background: var(--sv-surface-warm);
+  }
 
-    html[data-sv-fx-tier="r3"] [data-sv-template="home-v2"] .sv-glass-zfront {
-      box-shadow: var(--sv-fx-tactile-shadow, var(--sv-shadow-warm));
-      transform: translate3d(0, var(--sv-glass-zfront-y, 0px), 0);
-      transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
+  .sv-about-brand-head img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
 
-    html[data-sv-fx-tier="r3"] [data-sv-template="home-v2"] .sv-glass-zpin {
-      transform: none;
-      animation: none;
-      transition: none;
-    }
+  .sv-about-brand-meta {
+    display: grid;
+    gap: 2px;
+    font-size: 12px;
+  }
+
+  .sv-about-brand-meta span {
+    color: var(--sv-ink-muted-v2, var(--sv-ink-muted));
   }
 
   /* 3. Frameless SV-Spatial-Source ("Model Edition 3D Page" - Borderless) */
@@ -233,8 +245,8 @@
 
   @media (prefers-reduced-motion: no-preference) {
     .sv-ascension-layer {
-      transition: opacity 400ms cubic-bezier(0.22, 1, 0.36, 1),
-        transform 400ms cubic-bezier(0.22, 1, 0.36, 1),
+      transition: opacity 400ms var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)),
+        transform 400ms var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)),
         background-color 260ms ease;
     }
   }
@@ -458,12 +470,72 @@
 
   .sv-instanced-slot.is-magnet-attracting {
     border-color: var(--sv-seam);
-    box-shadow: 0 0 0 3px rgba(29, 107, 255, 0.24);
+    border-style: solid;
+    box-shadow: 0 0 0 3px rgba(29, 107, 255, 0.24), var(--sv-fx-logo-seam-glow, 0 0 12px rgba(229, 255, 255, 0.6));
+    transition: transform 180ms var(--sv-ease-tactile, cubic-bezier(0.2, 0.85, 0.32, 1)), box-shadow 180ms ease;
   }
 
   .sv-instanced-slot.is-lifted {
     transform: translate3d(0, -10px, 0) scale(1.04);
-    box-shadow: 0 20px 38px -10px rgba(37, 35, 33, 0.24);
+    box-shadow: var(--sv-fx-paper-lift-shadow, 0 18px 34px -10px rgba(37, 35, 33, 0.22));
+    transition: transform 140ms var(--sv-ease-tactile, cubic-bezier(0.2, 0.85, 0.32, 1));
+  }
+
+  .sv-instanced-slot[data-sv-tactile-rim="flash"] {
+    outline: 2px solid var(--sv-silver, rgb(219, 217, 218));
+    box-shadow: 0 0 0 3px rgba(229, 255, 255, 0.72), var(--sv-fx-paper-lift-shadow, 0 14px 30px -10px rgba(37, 35, 33, 0.2));
+  }
+
+  .sv-instanced-slot.is-slot-dropped {
+    animation: svSlotDropSpring 360ms var(--sv-ease-spring-slot, cubic-bezier(0.22, 1.18, 0.36, 1)) 1;
+  }
+
+  @keyframes svSlotDropSpring {
+    0% { transform: scale(0.92) translate3d(0, -8px, 0); }
+    62% { transform: scale(1.03) translate3d(0, 1px, 0); }
+    100% { transform: scale(1) translate3d(0, 0, 0); }
+  }
+
+  /* 3-Second Floating Undo Micro-Bar & MTO Laser / Ratchet Feedback */
+  .sv-asc-undo-toast {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    z-index: 30;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--sv-ink);
+    color: var(--sv-paper);
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: var(--sv-fx-paper-lift-shadow, 0 14px 34px -12px rgba(37, 35, 33, 0.22));
+  }
+
+  .sv-asc-undo-toast[hidden] {
+    display: none;
+  }
+
+  .sv-asc-stage-canvas-box[data-sv-laser-sweep="active"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent 0%, rgba(229, 255, 255, 0.55) 48%, rgba(29, 107, 255, 0.28) 52%, transparent 100%);
+    animation: svMtoLaserSweep 340ms var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)) 1 forwards;
+  }
+
+  @keyframes svMtoLaserSweep {
+    0% { transform: translate3d(-100%, 0, 0); opacity: 0.9; }
+    100% { transform: translate3d(100%, 0, 0); opacity: 0; }
+  }
+
+  [data-sv-ratchet-pulse="active"] {
+    outline: 2px solid var(--sv-seam);
+    outline-offset: 2px;
   }
 
   .sv-instanced-slot.is-flipped {
@@ -969,6 +1041,12 @@
       gap: 3px;
     }
 
+    .sv-instanced-slot.is-flipped {
+      padding: 5px 6px;
+      justify-content: center;
+      gap: 2px;
+    }
+
     .sv-instanced-card-thumb {
       width: 28px;
       height: 28px;
@@ -977,6 +1055,18 @@
     .sv-instanced-card-title {
       font-size: 10px;
       -webkit-line-clamp: 1;
+    }
+
+    .sv-instanced-card-overlabel {
+      font-size: 9.5px;
+      line-height: 1.25;
+      max-height: 2.5em;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* Hide inline slot action row on narrow mobile cards so zero buttons ever clip borders */

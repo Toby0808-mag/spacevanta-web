@@ -126,7 +126,8 @@
       var tagWrap = root.querySelector('[data-sv-scene-hs-tag]');
       if (poolEl && activeItem) poolEl.textContent = POOL_LABELS[activeItem.pool_number] || 'Tabletop';
       if (titleEl && activeItem) titleEl.textContent = activeItem.title;
-      if (heroImg && activeItem && activeItem.image) {
+      var heroImgSrc = (rt && typeof rt.resolveItemImage === 'function' ? rt.resolveItemImage(activeItem) : '') || (activeItem && (activeItem.clean_override_url || activeItem.primary_image_url || activeItem.image));
+      if (heroImg && activeItem && heroImgSrc) {
         var fallbackMap = {
           1: '/public/sv-copy/samples/pool1-coffee-4000k.webp',
           2: '/public/sv-copy/samples/pool2-oats-4000k.webp',
@@ -136,7 +137,7 @@
         };
         heroImg.setAttribute('data-sv-fallback-src', fallbackMap[activeItem.pool_number] || '/public/sv-copy/samples/scene-coffee-4000k.webp');
         delete heroImg.dataset.svFallbackTried;
-        heroImg.src = activeItem.image;
+        heroImg.src = heroImgSrc;
         heroImg.alt = activeItem.title;
       }
       if (tagWrap && activeItem && rt && typeof rt.renderFulfillmentBadge === 'function') {

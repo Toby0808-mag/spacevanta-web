@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "issued_at": "2026-12-07T23:58:00+09:00",
+  "canonical_source": "docs/brand/SpaceVanta_logo_主图.jpg (1080x1080, zero unauthorized redraw)",
+  "formula": "[Big S Anchor] + [Blue Fracture Seam] + [Branch Sub-Mark]",
+  "architecture": {
+    "parent_anchor": {
+      "symbol": "Big S (Space)",
+      "role": "Invariant Core Parent Brand Anchor",
+      "material": "Brushed metallic silver-gunmetal faceted solid (#DBD9DA / #6F737F / #4B4F5A) with upper-left fracture cut",
+      "constancy_pct": 100
+    },
+    "fracture_seam": {
+      "symbol": "Blue Fracture Seam",
+      "role": "Brand Energy Bridge & SV-Motion-Origin Prototype",
+      "tokens": ["--sv-seam", "--sv-seam-aura", "--sv-fx-seam-energy"],
+      "rule": "Glow strictly along fracture/junction; zero extra outer drop-glow; seam-aura mandatory over gunmetal"
+    },
+    "active_branch": {
+      "id": "space-vanta",
+      "sub_mark": "Small V (Vanta)",
+      "label": "Space Vanta · Cross-Border Curated Living",
+      "material": "Detached thin metallic slice"
+    },
+    "reserved_homologous_branches": [
+      { "id": "space-express", "sub_mark": "Small E", "status": "RESERVED_SLOT" },
+      { "id": "space-life", "sub_mark": "Small L", "status": "RESERVED_SLOT" },
+      { "id": "space-tech", "sub_mark": "Small T", "status": "RESERVED_SLOT" },
+      { "id": "space-capital", "sub_mark": "Small C", "status": "RESERVED_SLOT" }
+    ]
+  },
+  "usage_constraints": {
+    "min_clearspace": ">= 0.5x Big S height on all four sides",
+    "forbidden": [
+      "recolor",
+      "non_uniform_stretch",
+      "outer_drop_glow",
+      "anthropomorphism",
+      "baked_FBF6F2_background"
+    ],
+    "pure_white_px_max": 0,
+    "frozen_header_touch": "0 bytes diff (mounted via runtime & non-frozen sections)"
+  },
+  "assets": {
+    "primary_png": "/public/sv-brand/sv-logo-primary-transparent.png",
+    "primary_svg": "/public/sv-brand/sv-logo-primary.svg",
+    "mono_ink_svg": "/public/sv-brand/sv-logo-mono-ink.svg",
+    "reversed_paper_svg": "/public/sv-brand/sv-logo-reversed-paper.svg",
+    "favicon_svg": "/public/sv-brand/sv-favicon-sv.svg"
+  }
+}

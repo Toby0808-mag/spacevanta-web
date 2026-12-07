@@ -1,7 +1,9 @@
 <link rel="stylesheet" href="{{ "sv-dna/sv-palette-v2-ext.css" | asset_url() }}">
+<link rel="stylesheet" href="{{ "sv-driver/fx/sv-motion-dna-v2.css" | asset_url() }}">
 <link rel="stylesheet" href="{{ "sv-templates/sv-tpl-wave.css" | asset_url() }}">
 <link rel="stylesheet" href="{{ "sv-templates/sv-tpl-home.css" | asset_url() }}">
 <link rel="stylesheet" href="{{ "sv-templates/sv-tpl-spatial-ascension.css" | asset_url() }}">
+<script defer src="{{ "sv-driver/fx/sv-fx-source-core.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-tpl-home.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-spatial-foundation-v2.js" | asset_url() }}"></script>
@@ -16,10 +18,11 @@
   <div data-sv-seo-shell="isolated">
     {{#component "sv-seo-head" seo_page_kind="home" seo_title=section.settings.seo_title_override seo_description=section.settings.seo_desc_override seo_title_override=section.settings.seo_title_override seo_desc_override=section.settings.seo_desc_override /}}
   </div>
+  <div data-sv-fx-portal="true" aria-hidden="true" hidden></div>
 
   <section class="sv-home-hero sv-wave-scene" data-sv-palette-ctx="coffee-ritual" data-sv-depth="L1" aria-label="Featured Lifestyle Tabletop">
     <div class="sv-editorial-band">
-      <div class="sv-home-hero__stage">
+      <div class="sv-home-hero__stage" data-sv-fx-carrier="inline:hero-glass">
         <div class="sv-home-hero__media sv-wave-z0 sv-glass-zback" data-sv-spatial-portal="true">
           {{#if section.settings.hero_image_url != ""}}
             <img
@@ -46,10 +49,36 @@
               decoding="sync"
             >
           {{/if}}
+          <div class="sv-home-hotspots" data-sv-fx-carrier="inline:hero-hotspots" data-sv-home-hotspots>
+            <button type="button" class="sv-home-hotspot-pin" data-sv-hero-hp="HP-01" style="left: 24%; top: 58%;" aria-label="30cm Coffee Bar">
+              <span class="sv-home-hotspot-dot" aria-hidden="true"></span>
+              <span class="sv-home-hotspot-lbl">30cm Coffee Bar</span>
+            </button>
+            <button type="button" class="sv-home-hotspot-pin" data-sv-hero-hp="HP-02" style="left: 48%; top: 36%;" aria-label="3-6 Items Save 5-10%">
+              <span class="sv-home-hotspot-dot" aria-hidden="true"></span>
+              <span class="sv-home-hotspot-lbl">3–6 Items · Save 5–10%</span>
+            </button>
+            <button type="button" class="sv-home-hotspot-pin" data-sv-hero-hp="HP-03" style="left: 69%; top: 62%;" aria-label="48h Custom Engraving">
+              <span class="sv-home-hotspot-dot" aria-hidden="true"></span>
+              <span class="sv-home-hotspot-lbl">48h Custom Engraving</span>
+            </button>
+            <div class="sv-home-hotspot-card" data-sv-hero-hp-card hidden role="region" aria-label="Hotspot Detail">
+              <div class="sv-home-hotspot-card__head">
+                <p class="sv-eyebrow" data-sv-hp-eyebrow>SCENE · READY TO LIVE</p>
+                <button type="button" class="sv-home-hotspot-close" data-sv-hp-close aria-label="Close detail">Close</button>
+              </div>
+              <h3 data-sv-hp-title>A full coffee bar on 30cm of counter.</h3>
+              <p data-sv-hp-copy>Paired single-origin beans, a 40-step burr grinder, and a ceramic tumbler. Take the full setup or swap any piece.</p>
+              <a class="sv-home-hotspot-cta" data-sv-hp-cta href="/pages/routines?preset=morning-desk&amp;from=home-hero">See This Scene</a>
+            </div>
+          </div>
         </div>
 
         <div class="sv-home-hero__card sv-wave-z2 sv-glass-zfront" data-sv-depth="L2-float" data-sv-seo-shell="isolated">
-          <p class="sv-eyebrow"><span translate="no" class="notranslate">SpaceVanta</span> · DONGGUAN PANTRY &amp; TABLETOP STUDIO</p>
+          <div class="sv-home-hero__brand" data-sv-logo-mark="sv-primary" data-sv-fx-carrier="inline:brand-logo-seam">
+            <img src="/public/sv-brand/sv-logo-primary-transparent.png" alt="Space Vanta" width="28" height="28" decoding="async">
+            <p class="sv-eyebrow" style="margin:0;"><span translate="no" class="notranslate">SpaceVanta</span> · DONGGUAN PANTRY &amp; TABLETOP STUDIO</p>
+          </div>
           <h1 class="sv-display-h1 sv-copy-reveal is-settled" data-sv-editorial-display="true" data-sv-lcp="true">Good mornings, packed into one box.</h1>
           <p class="sv-home-hero__lead">
             Specialty coffee, clean-label breakfasts, and compact bar tools that fit real apartment counters.
@@ -64,6 +93,25 @@
           </div>
         </div>
       </div>
+
+      <nav class="sv-home-funnel" data-sv-fx-carrier="inline:hero-ecosystem-funnel" data-sv-home-funnel aria-label="Space Vanta Ecosystem">
+        <a class="sv-home-funnel__item" href="/pages/routines?from=home-hero">
+          <strong translate="no" class="notranslate">Scene</strong>
+          <span>Pre-matched setups</span>
+        </a>
+        <a class="sv-home-funnel__item" href="/pages/bundles?from=home-hero">
+          <strong translate="no" class="notranslate">Bundle</strong>
+          <span>Mix 3–6, save 5–10%</span>
+        </a>
+        <a class="sv-home-funnel__item" href="/pages/made-to-order?from=home-hero">
+          <strong translate="no" class="notranslate">MTO</strong>
+          <span>48h engraving &amp; custom</span>
+        </a>
+        <a class="sv-home-funnel__item" href="/pages/privilege?from=home-hero">
+          <strong translate="no" class="notranslate">Privilege</strong>
+          <span>$0 bonus tasting</span>
+        </a>
+      </nav>
     </div>
   </section>
 
@@ -131,6 +179,25 @@
           <p>Everyday sets ship together under one tracking number with a hassle-free direct refund guarantee on verified transit issues.</p>
         </figure>
       </div>
+
+      <nav class="sv-home-funnel" data-sv-fx-carrier="inline:hero-ecosystem-funnel" data-sv-home-funnel aria-label="Space Vanta Ecosystem">
+        <a class="sv-home-funnel__item" href="/pages/routines?from=home-hero">
+          <strong translate="no" class="notranslate">Scene</strong>
+          <span>Pre-matched setups</span>
+        </a>
+        <a class="sv-home-funnel__item" href="/pages/bundles?from=home-hero">
+          <strong translate="no" class="notranslate">Bundle</strong>
+          <span>Mix 3–6, save 5–10%</span>
+        </a>
+        <a class="sv-home-funnel__item" href="/pages/made-to-order?from=home-hero">
+          <strong translate="no" class="notranslate">MTO</strong>
+          <span>48h engraving &amp; custom</span>
+        </a>
+        <a class="sv-home-funnel__item" href="/pages/privilege?from=home-hero">
+          <strong translate="no" class="notranslate">Privilege</strong>
+          <span>$0 bonus tasting</span>
+        </a>
+      </nav>
     </div>
   </section>
 
@@ -188,6 +255,25 @@
           </div>
         </div>
       </div>
+
+      <nav class="sv-home-funnel" data-sv-fx-carrier="inline:hero-ecosystem-funnel" data-sv-home-funnel aria-label="Space Vanta Ecosystem">
+        <a class="sv-home-funnel__item" href="/pages/routines?from=home-hero">
+          <strong translate="no" class="notranslate">Scene</strong>
+          <span>Pre-matched setups</span>
+        </a>
+        <a class="sv-home-funnel__item" href="/pages/bundles?from=home-hero">
+          <strong translate="no" class="notranslate">Bundle</strong>
+          <span>Mix 3–6, save 5–10%</span>
+        </a>
+        <a class="sv-home-funnel__item" href="/pages/made-to-order?from=home-hero">
+          <strong translate="no" class="notranslate">MTO</strong>
+          <span>48h engraving &amp; custom</span>
+        </a>
+        <a class="sv-home-funnel__item" href="/pages/privilege?from=home-hero">
+          <strong translate="no" class="notranslate">Privilege</strong>
+          <span>$0 bonus tasting</span>
+        </a>
+      </nav>
     </div>
   </section>
 

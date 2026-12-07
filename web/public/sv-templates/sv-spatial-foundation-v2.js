@@ -19,7 +19,7 @@
   if (/^(\/[a-z]{2,3}-[a-z]{2})?\/checkout(\/|$)/i.test(pathname)) {
     return;
   }
-  if (global.SVSpatialFoundation && global.SVSpatialFoundation.version === '2.0.1') return;
+  if (global.SVSpatialFoundation && global.SVSpatialFoundation.version === '2.1.0') return;
 
   var R2_ORIGIN = 'https://assets.spacevanta.com/';
   var HARD_TIMEOUT_MS = 3000;
@@ -226,12 +226,21 @@
 
   function buildThumbHtml(cls, item, skuId, altText) {
     var fallback = resolveLocalSample(item, skuId);
-    var src = (item && (item.primary_image_url || item.image)) || fallback;
+    var src = (item && (item.clean_override_url || item.primary_image_url || item.image)) || fallback;
     var safeAlt = String(altText || (item && item.title) || '').replace(/"/g, '&quot;');
     return '<img class="' + cls + '" src="' + String(src).replace(/"/g, '&quot;')
       + '" data-sv-fallback-src="' + fallback + '"'
       + ' onerror="if(this.dataset.svFallbackSrc&&!this.dataset.svFallbackTried){this.dataset.svFallbackTried=\'1\';this.src=this.dataset.svFallbackSrc;}"'
       + ' alt="' + safeAlt + '" decoding="async">';
+  }
+
+  function getLineageMProfile(mode) {
+    if (global.SVMotionDNA && typeof global.SVMotionDNA.deriveModelProfile === 'function') {
+      var id = mode === 'mto' ? 'M-MTO' : (mode === 'scene' ? 'M-Scene' : 'M-Bundle');
+      var res = global.SVMotionDNA.deriveModelProfile(id);
+      if (res && res.ok && res.profile) return res.profile;
+    }
+    return { zeta: 0.88, liftMs: 80, magnetPx: 32, slotDropMs: 360, undoMs: 3000, ratchetStepMm: 50 };
   }
 
   function isExcludedRoute(pathStr) {
@@ -657,6 +666,10 @@
     var flipBuf = null;
     var lastActiveHeroCardCount = 0;
     var lastSlot0FlipRad = 0;
+    var lastSubjectWidthRatio = 0.80;
+    var appliedAniso = 1;
+    var trisPerCard = 84;
+    var mtoLaserTurnRad = 0;
 
     function paintTileBase(tileIdx, bg, ink, headline, subline) {
       if (!atlasCtx) return;
@@ -770,24 +783,132 @@
       });
       paintDynamicTiles();
 
-      // Load crisp local 4000K real sample photos asynchronously into atlas (0 network fail / 0 CORS taint)
-      ATLAS_TILES.forEach(function (t) {
-        var im = new global.Image();
-        im.onload = function () {
-          if (disposed || !atlasCtx) return;
-          loadedImages[t.tile] = im;
-          var cx = (t.tile % 4) * 256;
-          var cy = Math.floor(t.tile / 4) * 256;
-          atlasCtx.drawImage(im, cx + 14, cy + 14, 228, 178);
-          if (t.tile === 4) {
-            atlasCtx.drawImage(im, (10 % 4) * 256 + 14, Math.floor(10 / 4) * 256 + 34, 228, 156);
+      // Frame-sliced 4000K sample loading (2 images per rAF slice -> cold-start Long Task <= 50ms)
+      var tileQueue = ATLAS_TILES.slice();
+      function pumpAtlasBatch() {
+        if (disposed || !atlasCtx || !tileQueue.length) return;
+        var batch = tileQueue.splice(0, 2);
+        var pending = batch.length;
+        function onOneDone() {
+          pending--;
+          if (pending === 0 && !disposed) {
+            paintDynamicTiles();
+            uploadAtlas();
+            renderFrame();
+            if (tileQueue.length) global.requestAnimationFrame(pumpAtlasBatch);
           }
-          paintDynamicTiles();
-          uploadAtlas();
-          renderFrame();
-        };
-        im.src = t.src;
-      });
+        }
+        batch.forEach(function (t) {
+          var im = new global.Image();
+          im.onload = function () {
+            if (disposed || !atlasCtx) return;
+            loadedImages[t.tile] = im;
+            var cx = (t.tile % 4) * 256;
+            var cy = Math.floor(t.tile / 4) * 256;
+            atlasCtx.drawImage(im, cx + 14, cy + 14, 228, 178);
+            if (t.tile === 4) {
+              atlasCtx.drawImage(im, (10 % 4) * 256 + 14, Math.floor(10 / 4) * 256 + 34, 228, 156);
+            }
+            onOneDone();
+          };
+          im.onerror = onOneDone;
+          im.src = t.src;
+        });
+      }
+      global.requestAnimationFrame(pumpAtlasBatch);
+    }
+
+    function buildBeveledCardGeometry() {
+      /* 10-sided micro-beveled thick-edge 3D card mesh:
+       * 10 (front) + 20 (front bevel) + 20 (side) + 20 (back bevel) + 10 (back) + 4 (contact shadow) = 84 tris (252 verts)
+       * Stride: [x, y, z, nx, ny, nz, u, v, faceType (0=front,1=back,2=bevel,3=shadow)] */
+      var hw = 0.16, hh = 0.21, hd = 0.024, bIn = 0.89, bZ = hd * 0.56;
+      var ch = 0.026;
+      var ring = [
+        [-hw + ch,  hh],
+        [ hw - ch,  hh],
+        [ hw,       hh - ch],
+        [ hw,       0.0],
+        [ hw,      -hh + ch],
+        [ hw - ch, -hh],
+        [-hw + ch, -hh],
+        [-hw,      -hh + ch],
+        [-hw,       0.0],
+        [-hw,       hh - ch]
+      ];
+      ring.reverse();
+      var verts = [];
+      function pushV(x, y, z, nx, ny, nz, u, v, ft) {
+        verts.push(x, y, z, nx, ny, nz, u, v, ft);
+      }
+      function uvFront(x, y) { return [0.5 + x / (2 * hw), 0.5 + y / (2 * hh)]; }
+      function uvBack(x, y) { return [0.5 - x / (2 * hw), 0.5 + y / (2 * hh)]; }
+
+      var n = ring.length;
+      for (var i = 0; i < n; i++) {
+        var p0 = ring[i];
+        var p1 = ring[(i + 1) % n];
+        var i0 = [p0[0] * bIn, p0[1] * bIn];
+        var i1 = [p1[0] * bIn, p1[1] * bIn];
+        var uf0 = uvFront(i0[0], i0[1]), uf1 = uvFront(i1[0], i1[1]);
+        var uf0o = uvFront(p0[0], p0[1]), uf1o = uvFront(p1[0], p1[1]);
+        var ub0 = uvBack(i0[0], i0[1]), ub1 = uvBack(i1[0], i1[1]);
+        var ub0o = uvBack(p0[0], p0[1]), ub1o = uvBack(p1[0], p1[1]);
+
+        var mx = (p0[0] + p1[0]) * 0.5, my = (p0[1] + p1[1]) * 0.5;
+        var mLen = Math.hypot(mx, my) || 1;
+        var rnx = mx / mLen, rny = my / mLen;
+        var cLen = Math.hypot(rnx, rny, 0.72) || 1;
+        var cnx = rnx / cLen, cny = rny / cLen, cnz = 0.72 / cLen;
+
+        pushV(0, 0, hd, 0, 0, 1, 0.5, 0.5, 0);
+        pushV(i0[0], i0[1], hd, 0, 0, 1, uf0[0], uf0[1], 0);
+        pushV(i1[0], i1[1], hd, 0, 0, 1, uf1[0], uf1[1], 0);
+
+        pushV(i0[0], i0[1], hd, cnx, cny, cnz, uf0[0], uf0[1], 2);
+        pushV(p0[0], p0[1], bZ, cnx, cny, cnz, uf0o[0], uf0o[1], 2);
+        pushV(p1[0], p1[1], bZ, cnx, cny, cnz, uf1o[0], uf1o[1], 2);
+
+        pushV(i0[0], i0[1], hd, cnx, cny, cnz, uf0[0], uf0[1], 2);
+        pushV(p1[0], p1[1], bZ, cnx, cny, cnz, uf1o[0], uf1o[1], 2);
+        pushV(i1[0], i1[1], hd, cnx, cny, cnz, uf1[0], uf1[1], 2);
+
+        pushV(p0[0], p0[1], bZ, rnx, rny, 0, 0, 0, 2);
+        pushV(p0[0], p0[1], -bZ, rnx, rny, 0, 0, 1, 2);
+        pushV(p1[0], p1[1], -bZ, rnx, rny, 0, 1, 1, 2);
+
+        pushV(p0[0], p0[1], bZ, rnx, rny, 0, 0, 0, 2);
+        pushV(p1[0], p1[1], -bZ, rnx, rny, 0, 1, 1, 2);
+        pushV(p1[0], p1[1], bZ, rnx, rny, 0, 1, 0, 2);
+
+        pushV(p0[0], p0[1], -bZ, cnx, cny, -cnz, ub0o[0], ub0o[1], 2);
+        pushV(i0[0], i0[1], -hd, cnx, cny, -cnz, ub0[0], ub0[1], 2);
+        pushV(i1[0], i1[1], -hd, cnx, cny, -cnz, ub1[0], ub1[1], 2);
+
+        pushV(p0[0], p0[1], -bZ, cnx, cny, -cnz, ub0o[0], ub0o[1], 2);
+        pushV(i1[0], i1[1], -hd, cnx, cny, -cnz, ub1[0], ub1[1], 2);
+        pushV(p1[0], p1[1], -bZ, cnx, cny, -cnz, ub1o[0], ub1o[1], 2);
+
+        pushV(0, 0, -hd, 0, 0, -1, 0.5, 0.5, 1);
+        pushV(i1[0], i1[1], -hd, 0, 0, -1, ub1[0], ub1[1], 1);
+        pushV(i0[0], i0[1], -hd, 0, 0, -1, ub0[0], ub0[1], 1);
+      }
+
+      var sy0 = -hh - 0.018, sy1 = -hh - 0.036, szf = hd * 1.55, szb = -hd * 1.55;
+      pushV(-hw * 0.92, sy0, szb, 0, 0.94, 0.34, 0, 0, 3);
+      pushV(-hw * 0.98, sy1, szf, 0, 0.94, 0.34, 0, 1, 3);
+      pushV(0, sy1, szf, 0, 0.94, 0.34, 0.5, 1, 3);
+      pushV(-hw * 0.92, sy0, szb, 0, 0.94, 0.34, 0, 0, 3);
+      pushV(0, sy1, szf, 0, 0.94, 0.34, 0.5, 1, 3);
+      pushV(0, sy0, szb, 0, 0.94, 0.34, 0.5, 0, 3);
+      pushV(0, sy0, szb, 0, 0.94, 0.34, 0.5, 0, 3);
+      pushV(0, sy1, szf, 0, 0.94, 0.34, 0.5, 1, 3);
+      pushV(hw * 0.98, sy1, szf, 0, 0.94, 0.34, 1, 1, 3);
+      pushV(0, sy0, szb, 0, 0.94, 0.34, 0.5, 0, 3);
+      pushV(hw * 0.98, sy1, szf, 0, 0.94, 0.34, 1, 1, 3);
+      pushV(hw * 0.92, sy0, szb, 0, 0.94, 0.34, 1, 0, 3);
+
+      return new Float32Array(verts);
     }
 
     function buildInstanceLayout(curMode) {
@@ -808,6 +929,7 @@
         [0.962, 0.924, 0.878]
       ];
 
+      var mob = isMobileViewport();
       for (var i = 0; i < instanceCount; i++) {
         var sx = 1.0, sy = 1.0, sz = 1.0;
         var ox = 0, oy = 0, oz = 0;
@@ -818,16 +940,16 @@
         if (curMode === 'scene') {
           var preset = SVModelDataPort.getScenePreset(ascensionState.sceneSlug || 'morning-desk');
           if (i === 0) {
-            ox = 0; oy = 0.22; oz = 0.45;
-            sx = 2.05; sy = 1.65; sz = 4.2;
+            ox = 0; oy = mob ? 0.02 : 0.22; oz = mob ? 1.12 : 0.45;
+            sx = mob ? 2.15 : 2.05; sy = mob ? 1.52 : 1.65; sz = mob ? 2.4 : 3.2;
             tileId = preset.heroModelId === 'prod_scene_choco_v01' ? 5 : 4;
             tint = [0.97, 0.94, 0.90];
           } else if (i <= 4) {
             var arc = ((i - 1) / 3 - 0.5) * 1.9;
-            ox = Math.sin(arc) * 1.18;
+            ox = Math.sin(arc) * (mob ? 0.85 : 1.18);
             oy = 0.08 + ((i % 2) * 0.14);
             oz = Math.cos(arc) * 0.45 - 0.35;
-            sx = 0.95; sy = 0.95; sz = 1.0;
+            sx = mob ? 0.82 : 0.95; sy = mob ? 0.82 : 0.95; sz = 1.0;
             tileId = i === 1 ? 0 : (i === 2 ? 8 : (i === 3 ? 2 : 3));
           } else {
             sx = 0.001; sy = 0.001; sz = 0.001;
@@ -838,19 +960,18 @@
           if (i === 0) {
             if (isBespoke) {
               var wRatio = Math.max(0.7, Math.min(2.6, ascensionState.mtoWidthMm / 480));
-              var dRatio = Math.max(0.6, Math.min(2.0, ascensionState.mtoDepthMm / 320));
-              ox = 0; oy = 0.06; oz = 0.25;
-              sx = wRatio * 1.45; sy = 0.65; sz = dRatio * 5.2;
+              ox = 0; oy = mob ? 0.02 : 0.06; oz = mob ? 0.95 : 0.35;
+              sx = wRatio * (mob ? 1.48 : 1.55); sy = mob ? 0.72 : 0.70; sz = 1.25;
               tileId = 12;
               tint = [0.91, 0.93, 0.95];
             } else {
-              ox = 0; oy = 0.14; oz = 0.35;
-              sx = 1.95; sy = 1.55; sz = 4.6;
+              ox = 0; oy = mob ? 0.02 : 0.14; oz = mob ? 1.05 : 0.42;
+              sx = mob ? 2.18 : 1.95; sy = mob ? 1.52 : 1.55; sz = 2.4;
               tileId = 11;
               tint = [0.97, 0.94, 0.90];
             }
           } else if (i <= 3 && !isBespoke) {
-            ox = (i - 2) * 1.05;
+            ox = (i - 2) * (mob ? 0.72 : 1.05);
             oy = -0.22;
             oz = -0.45;
             sx = 0.72; sy = 0.72; sz = 1.0;
@@ -860,13 +981,15 @@
             oz = -4.0;
           }
         } else {
-          // Bundle 38 Textured 3D Cards in Gallery Formation (active hero row + 3 spacious rear gallery tiers)
           if (i < slots.length) {
             var sl = slots[i];
-            ox = (i - Math.max(0, slots.length - 1) * 0.5) * 0.48;
-            oy = 0.24 + (i === ascensionState.selectedSlotIndex ? 0.08 : 0);
-            oz = 0.72;
-            sx = 1.22; sy = 1.22; sz = 1.4;
+            var spread = mob ? Math.min(0.42, 0.72 / Math.max(1, slots.length)) : 0.48;
+            ox = (i - Math.max(0, slots.length - 1) * 0.5) * spread;
+            oy = mob ? 0.02 : (0.24 + (i === ascensionState.selectedSlotIndex ? 0.08 : 0));
+            oz = mob ? (slots.length === 1 ? 1.38 : 1.25) : 0.72;
+            sx = mob ? (slots.length === 1 ? 2.14 : 1.66) : 1.24;
+            sy = mob ? (slots.length === 1 ? 1.42 : 1.28) : 1.24;
+            sz = 1.35;
             var full = SVModelDataPort.getItemById(sl.sku_id) || sl;
             var sSample = resolveLocalSample(full, sl.sku_id);
             tileId = sSample.indexOf('pool1') !== -1 ? 0
@@ -904,6 +1027,23 @@
         flips[i] = flipRad;
       }
 
+      var heroCount = Math.max(1, lastActiveHeroCardCount);
+      var aspectEst = (canvasHost && canvasHost.clientWidth && canvasHost.clientHeight)
+        ? (canvasHost.clientWidth / Math.max(1, canvasHost.clientHeight))
+        : (mob ? 0.84 : 1.45);
+      var tanHalfEst = Math.tan(((mob ? MOBILE_FOV_DEG : DESKTOP_FOV_DEG) * Math.PI) / 360);
+      var minNdcX = 9, maxNdcX = -9;
+      for (var hIdx = 0; hIdx < heroCount && hIdx < instanceCount; hIdx++) {
+        var hx = offsets[hIdx * 3 + 0];
+        var hz = offsets[hIdx * 3 + 2];
+        var hsx = scales[hIdx * 3 + 0] * 0.16;
+        var camZ = Math.max(0.95, 3.1 - hz);
+        var ndcLeft = (hx - hsx) / (aspectEst * tanHalfEst * camZ);
+        var ndcRight = (hx + hsx) / (aspectEst * tanHalfEst * camZ);
+        if (ndcLeft < minNdcX) minNdcX = ndcLeft;
+        if (ndcRight > maxNdcX) maxNdcX = ndcRight;
+      }
+      lastSubjectWidthRatio = Number(Math.max(0.1, Math.min(1.0, (maxNdcX - minNdcX) * 0.5)).toFixed(3));
       return { offsets: offsets, colors: colors, tiles: tiles, scales: scales, flips: flips };
     }
 
@@ -944,6 +1084,7 @@
 
       var vsSrc = '#version 300 es\n'
         + 'in vec3 aPos;\n'
+        + 'in vec3 aNormal;\n'
         + 'in vec2 aUv;\n'
         + 'in float aFaceType;\n'
         + 'in vec3 aOffset;\n'
@@ -956,9 +1097,9 @@
         + 'uniform float uTanHalfFov;\n'
         + 'out vec2 vUv;\n'
         + 'out vec3 vColor;\n'
-        + 'out float vFaceType;\n'
-        + 'out float vTile;\n'
-        + 'out float vShade;\n'
+        + 'flat out int vFaceId;\n'
+        + 'flat out int vTileId;\n'
+        + 'out float vLight;\n'
         + 'void main() {\n'
         + '  float cf = cos(aFlip); float sf = sin(aFlip);\n'
         + '  vec3 ls = aPos * aScale;\n'
@@ -966,14 +1107,19 @@
         + '  vec3 p = lp + aOffset;\n'
         + '  float ca = cos(uAngle); float sa = sin(uAngle);\n'
         + '  vec3 r = vec3(p.x * ca - p.z * sa, p.y, p.x * sa + p.z * ca);\n'
-        + '  float z = 3.1 - r.z;\n'
-        + '  float invZ = 1.0 / max(0.85, z * uTanHalfFov);\n'
-        + '  gl_Position = vec4((r.x / uAspect) * invZ, r.y * invZ, clamp(-r.z * 0.25, -0.9, 0.9), 1.0);\n'
+        + '  vec3 ln = vec3(aNormal.x * cf - aNormal.z * sf, aNormal.y, aNormal.x * sf + aNormal.z * cf);\n'
+        + '  vec3 wn = normalize(vec3(ln.x * ca - ln.z * sa, ln.y, ln.x * sa + ln.z * ca));\n'
+        + '  float camZ = max(0.95, 3.1 - r.z);\n'
+        + '  float n = 0.5; float f = 12.0;\n'
+        + '  float clipZ = (camZ * (f + n) - 2.0 * f * n) / (f - n);\n'
+        + '  gl_Position = vec4(r.x / (uAspect * uTanHalfFov), r.y / uTanHalfFov, clipZ, camZ);\n'
         + '  vUv = aUv;\n'
         + '  vColor = aColor;\n'
-        + '  vFaceType = aFaceType;\n'
-        + '  vTile = aTile;\n'
-        + '  vShade = 0.88 + 0.12 * aPos.y;\n'
+        + '  vFaceId = int(floor(aFaceType + 0.5));\n'
+        + '  vTileId = int(floor(aTile + 0.5));\n'
+        + '  float diff = max(0.0, dot(wn, normalize(vec3(0.35, 0.72, 0.60))));\n'
+        + '  float spec = pow(max(0.0, wn.z), 4.0) * 0.08;\n'
+        + '  vLight = 0.78 + 0.22 * diff + spec;\n'
         + '}\n';
 
       var fsSrc = '#version 300 es\n'
@@ -981,28 +1127,36 @@
         + 'uniform sampler2D uAtlas;\n'
         + 'in vec2 vUv;\n'
         + 'in vec3 vColor;\n'
-        + 'in float vFaceType;\n'
-        + 'in float vTile;\n'
-        + 'in float vShade;\n'
+        + 'flat in int vFaceId;\n'
+        + 'flat in int vTileId;\n'
+        + 'in float vLight;\n'
         + 'out vec4 outColor;\n'
         + 'void main() {\n'
-        + '  vec3 col;\n'
-        + '  if (vFaceType < 0.5) {\n'
-        + '    float tx = mod(vTile, 4.0); float ty = floor(vTile / 4.0);\n'
-        + '    vec2 auv = vec2((tx + vUv.x) * 0.25, (ty + (1.0 - vUv.y)) * 0.25);\n'
-        + '    col = texture(uAtlas, auv).rgb * vShade;\n'
-        + '  } else if (vFaceType < 1.5) {\n'
-        + '    vec2 auv = vec2((1.0 + vUv.x) * 0.25, (2.0 + (1.0 - vUv.y)) * 0.25);\n'
-        + '    col = texture(uAtlas, auv).rgb * vShade;\n'
-        + '  } else {\n'
-        + '    col = vColor * 0.72;\n'
+        + '  if (vFaceId == 3) {\n'
+        + '    float edgeFade = 1.0 - abs(vUv.x - 0.5) * 1.75;\n'
+        + '    outColor = vec4(0.145, 0.137, 0.129, clamp(edgeFade, 0.0, 1.0) * 0.16);\n'
+        + '    return;\n'
         + '  }\n'
-        + '  col = min(col, vec3(0.985, 0.972, 0.948));\n'
-        + '  outColor = vec4(col, 0.98);\n'
+        + '  vec2 safeUv = clamp(vUv, vec2(0.015), vec2(0.985));\n'
+        + '  vec3 col;\n'
+        + '  if (vFaceId == 0) {\n'
+        + '    int tx = vTileId % 4; int ty = vTileId / 4;\n'
+        + '    vec2 auv = vec2((float(tx) + safeUv.x) * 0.25, (float(ty) + (1.0 - safeUv.y)) * 0.25);\n'
+        + '    col = texture(uAtlas, auv).rgb * vLight;\n'
+        + '  } else if (vFaceId == 1) {\n'
+        + '    vec2 auv = vec2((1.0 + safeUv.x) * 0.25, (2.0 + (1.0 - safeUv.y)) * 0.25);\n'
+        + '    col = texture(uAtlas, auv).rgb * vLight;\n'
+        + '  } else {\n'
+        + '    col = vColor * (0.70 + 0.22 * vLight);\n'
+        + '  }\n'
+        + '  col = min(col, vec3(0.982, 0.969, 0.946));\n'
+        + '  outColor = vec4(col, 1.0);\n'
         + '}\n';
 
       function compile(type, src) {
+        if (!gl || (typeof gl.isContextLost === 'function' && gl.isContextLost())) return null;
         var sh = gl.createShader(type);
+        if (!sh) return null;
         gl.shaderSource(sh, src);
         gl.compileShader(sh);
         if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
@@ -1023,35 +1177,29 @@
       gl.deleteShader(fs);
       if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return false;
 
-      /* 36-vertex Thick-Bevel 3D Card Prism (Front + Back Over-Label + 4 Bevel Sides)
-       * Stride per vertex: [x, y, z, u, v, faceType (0=front, 1=back, 2=bevel side)] */
-      var hw = 0.16, hh = 0.21, hd = 0.022;
-      var cardVerts = new Float32Array([
-        // Front face (faceType=0)
-        -hw, -hh,  hd,  0, 0, 0,   hw, -hh,  hd,  1, 0, 0,   hw,  hh,  hd,  1, 1, 0,
-        -hw, -hh,  hd,  0, 0, 0,   hw,  hh,  hd,  1, 1, 0,  -hw,  hh,  hd,  0, 1, 0,
-        // Back face (faceType=1 -> English Over-Label Tile 9)
-         hw, -hh, -hd,  0, 0, 1,  -hw, -hh, -hd,  1, 0, 1,  -hw,  hh, -hd,  1, 1, 1,
-         hw, -hh, -hd,  0, 0, 1,  -hw,  hh, -hd,  1, 1, 1,   hw,  hh, -hd,  0, 1, 1,
-        // Left bevel (faceType=2)
-        -hw, -hh, -hd,  0, 0, 2,  -hw, -hh,  hd,  1, 0, 2,  -hw,  hh,  hd,  1, 1, 2,
-        -hw, -hh, -hd,  0, 0, 2,  -hw,  hh,  hd,  1, 1, 2,  -hw,  hh, -hd,  0, 1, 2,
-        // Right bevel (faceType=2)
-         hw, -hh,  hd,  0, 0, 2,   hw, -hh, -hd,  1, 0, 2,   hw,  hh, -hd,  1, 1, 2,
-         hw, -hh,  hd,  0, 0, 2,   hw,  hh, -hd,  1, 1, 2,   hw,  hh,  hd,  0, 1, 2,
-        // Top bevel (faceType=2)
-        -hw,  hh,  hd,  0, 0, 2,   hw,  hh,  hd,  1, 0, 2,   hw,  hh, -hd,  1, 1, 2,
-        -hw,  hh,  hd,  0, 0, 2,   hw,  hh, -hd,  1, 1, 2,  -hw,  hh, -hd,  0, 1, 2,
-        // Bottom bevel (faceType=2)
-        -hw, -hh, -hd,  0, 0, 2,   hw, -hh, -hd,  1, 0, 2,   hw, -hh,  hd,  1, 1, 2,
-        -hw, -hh, -hd,  0, 0, 2,   hw, -hh,  hd,  1, 1, 2,  -hw, -hh,  hd,  0, 1, 2
-      ]);
+      var cardVerts = buildBeveledCardGeometry();
 
-      buildAtlas();
       tex = gl.createTexture();
-      uploadAtlas();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      var seedPx = new Uint8Array([247, 241, 231, 255, 243, 233, 220, 255, 231, 236, 242, 255, 247, 241, 231, 255]);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 2, 2, 0, gl.RGBA, gl.UNSIGNED_BYTE, seedPx);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      var anisoExt = gl.getExtension('EXT_texture_filter_anisotropic') || gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic');
+      if (anisoExt) {
+        var maxA = gl.getParameter(anisoExt.MAX_TEXTURE_MAX_ANISOTROPY_EXT) || 1;
+        appliedAniso = Math.min(4, maxA);
+        gl.texParameterf(gl.TEXTURE_2D, anisoExt.TEXTURE_MAX_ANISOTROPY_EXT, appliedAniso);
+      }
+      global.requestAnimationFrame(function () {
+        if (disposed || !gl) return;
+        buildAtlas();
+        uploadAtlas();
+        renderFrame();
+      });
 
       var layout = buildInstanceLayout(mode);
 
@@ -1061,16 +1209,19 @@
       var vbo = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
       gl.bufferData(gl.ARRAY_BUFFER, cardVerts, gl.STATIC_DRAW);
-      var stride = 6 * 4;
+      var stride = 9 * 4;
       var posLoc = gl.getAttribLocation(program, 'aPos');
       gl.enableVertexAttribArray(posLoc);
       gl.vertexAttribPointer(posLoc, 3, gl.FLOAT, false, stride, 0);
+      var normLoc = gl.getAttribLocation(program, 'aNormal');
+      gl.enableVertexAttribArray(normLoc);
+      gl.vertexAttribPointer(normLoc, 3, gl.FLOAT, false, stride, 3 * 4);
       var uvLoc = gl.getAttribLocation(program, 'aUv');
       gl.enableVertexAttribArray(uvLoc);
-      gl.vertexAttribPointer(uvLoc, 2, gl.FLOAT, false, stride, 3 * 4);
+      gl.vertexAttribPointer(uvLoc, 2, gl.FLOAT, false, stride, 6 * 4);
       var faceLoc = gl.getAttribLocation(program, 'aFaceType');
       gl.enableVertexAttribArray(faceLoc);
-      gl.vertexAttribPointer(faceLoc, 1, gl.FLOAT, false, stride, 5 * 4);
+      gl.vertexAttribPointer(faceLoc, 1, gl.FLOAT, false, stride, 8 * 4);
       buffers.push(vbo);
 
       function makeInstBuf(arr, locName, vecSize) {
@@ -1093,7 +1244,7 @@
 
       gl.bindVertexArray(null);
       usingWebGL2 = true;
-      triCount = 12 * instanceCount;
+      triCount = trisPerCard * instanceCount;
       return true;
     }
 
@@ -1109,17 +1260,23 @@
         }
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         gl.enable(gl.DEPTH_TEST);
+        gl.depthFunc(gl.LESS);
+        gl.enable(gl.CULL_FACE);
+        gl.cullFace(gl.BACK);
+        gl.frontFace(gl.CCW);
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
         gl.useProgram(program);
         gl.activeTexture(gl.TEXTURE0);
         gl.bindTexture(gl.TEXTURE_2D, tex);
         gl.uniform1i(gl.getUniformLocation(program, 'uAtlas'), 0);
         var fovDeg = isMobileViewport() ? MOBILE_FOV_DEG : DESKTOP_FOV_DEG;
         var tanHalf = Math.tan((fovDeg * Math.PI) / 360);
-        gl.uniform1f(gl.getUniformLocation(program, 'uAngle'), angle + dragYaw);
+        gl.uniform1f(gl.getUniformLocation(program, 'uAngle'), angle + dragYaw + mtoLaserTurnRad);
         gl.uniform1f(gl.getUniformLocation(program, 'uAspect'), gl.canvas.width / Math.max(1, gl.canvas.height));
         gl.uniform1f(gl.getUniformLocation(program, 'uTanHalfFov'), tanHalf);
         gl.bindVertexArray(vao);
-        gl.drawArraysInstanced(gl.TRIANGLES, 0, 36, instanceCount);
+        gl.drawArraysInstanced(gl.TRIANGLES, 0, 252, instanceCount);
         gl.bindVertexArray(null);
         drawCalls = 1;
       }
@@ -1223,15 +1380,21 @@
       updateScene: updateSceneBuffers,
       dispose: dispose,
       isRunning: function () { return active; },
+      setLaserTurn: function (rad) { mtoLaserTurnRad = Number(rad || 0); renderFrame(); },
       getStats: function () {
+        var prof = getLineageMProfile(ascensionState.mode);
         return {
           usingWebGL2: usingWebGL2,
           instanceCount: instanceCount,
+          trisPerCard: trisPerCard,
           drawCalls: drawCalls,
           triangles: triCount,
+          anisotropy: appliedAniso,
           rafState: canvasHost ? canvasHost.getAttribute('data-sv-raf-state') : 'idle-paused',
           dprCap: isMobileViewport() ? MOBILE_DPR_CAP : DESKTOP_DPR_CAP,
           fovDeg: isMobileViewport() ? MOBILE_FOV_DEG : DESKTOP_FOV_DEG,
+          subjectWidthRatio: lastSubjectWidthRatio,
+          lineageMProfile: prof,
           activeHeroCardCount: lastActiveHeroCardCount,
           slot0FlipRad: lastSlot0FlipRad
         };
@@ -1297,6 +1460,7 @@
     el.innerHTML = ''
       + '<header class="sv-asc-topbar">'
       + '  <div class="sv-asc-title-group">'
+      + '    <span data-sv-logo-mark="sv-primary" data-sv-fx-carrier="inline:brand-logo-seam" style="padding:2px;"><img src="/public/sv-brand/sv-logo-primary-transparent.png" alt="" aria-hidden="true" width="22" height="22" style="width:22px;height:22px;object-fit:contain;"></span>'
       + '    <h2 class="sv-asc-title" data-sv-editorial-display="true" data-sv-asc-heading>Build Your Everyday Box</h2>'
       + '    <div class="sv-asc-top-switcher" data-sv-asc-top-switcher></div>'
       + '  </div>'
@@ -1328,6 +1492,10 @@
       + '  <div class="sv-asc-stage-wrap">'
       + '    <div class="sv-asc-stage-canvas-box" data-sv-asc-canvas-host data-sv-stage-id="sv-ascension-stage"></div>'
       + '    <div class="sv-asc-cards-tray" data-sv-asc-stage-overlay></div>'
+      + '    <div class="sv-asc-undo-toast" data-sv-undo-toast data-sv-fx-carrier="inline:undo-toast" hidden>'
+      + '      <span data-sv-undo-toast-label>Removed piece</span>'
+      + '      <button type="button" class="sv-mini-chip-btn" data-sv-undo-toast-btn>Undo</button>'
+      + '    </div>'
       + '  </div>'
       + '  <aside class="sv-asc-right-mechanism" data-sv-asc-right-rail aria-label="Studio Controls & Guide"></aside>'
       + '</div>'
@@ -1783,32 +1951,116 @@
     }
   }
 
+  var undoToastTimer = null;
+  var mtoLastWidthDetent = Math.floor(800 / 50);
+  var mtoLastDepthDetent = Math.floor(320 / 50);
+  var mtoRatchetCount = 0;
+
+  function showUndoToast(item) {
+    var el = ascensionState.overlayEl;
+    if (!el) return;
+    var toast = el.querySelector('[data-sv-undo-toast]');
+    var lbl = el.querySelector('[data-sv-undo-toast-label]');
+    if (!toast) return;
+    if (lbl) lbl.textContent = 'Removed: ' + String((item && item.title) || 'piece').slice(0, 22);
+    toast.hidden = false;
+    if (undoToastTimer) clearTimeout(undoToastTimer);
+    undoToastTimer = setTimeout(function () {
+      toast.hidden = true;
+      undoToastTimer = null;
+    }, 3000);
+  }
+
+  function triggerSlotDropSpring(slotIdx) {
+    var el = ascensionState.overlayEl;
+    if (!el) return;
+    var slotEl = el.querySelector('.sv-instanced-slot[data-sv-slot-index="' + slotIdx + '"]');
+    if (slotEl) {
+      slotEl.classList.add('is-slot-dropped');
+      setTimeout(function () { slotEl.classList.remove('is-slot-dropped'); }, 380);
+    }
+    safe(function () {
+      if (global.navigator && typeof global.navigator.vibrate === 'function') {
+        global.navigator.vibrate([10, 24, 14]);
+      }
+    }, undefined);
+  }
+
   function attachCardTactilePhysics(cell, item, idx) {
     var holdTimer = null;
+    var rimTimer = null;
+    var startX = 0;
     var startY = 0;
+    var magnetTarget = null;
+    var prof = getLineageMProfile('bundle');
+    var liftDelay = Number(prof.liftMs || 80);
+    var magnetDist = Number(prof.magnetPx || 32);
+
+    function clearMagnet() {
+      if (magnetTarget) {
+        magnetTarget.classList.remove('is-magnet-attracting');
+        magnetTarget.removeAttribute('data-sv-magnet-slot');
+        magnetTarget = null;
+      }
+    }
+
     cell.addEventListener('pointerdown', function (e) {
       ascensionState.selectedSlotIndex = idx;
+      startX = e.clientX || 0;
       startY = e.clientY || 0;
       holdTimer = setTimeout(function () {
         cell.classList.add('is-lifted');
         cell.setAttribute('data-sv-drag-state', 'lifted');
+        cell.setAttribute('data-sv-tactile-rim', 'flash');
+        rimTimer = setTimeout(function () { cell.removeAttribute('data-sv-tactile-rim'); }, 120);
         safe(function () { if (global.navigator && global.navigator.vibrate) global.navigator.vibrate(8); }, undefined);
-      }, 80);
+      }, liftDelay);
     });
+
+    cell.addEventListener('pointermove', function (e) {
+      if (!cell.classList.contains('is-lifted') && Math.abs((e.clientX || 0) - startX) < 8) return;
+      var cx = e.clientX || 0, cy = e.clientY || 0;
+      var emptySlots = ascensionState.overlayEl ? ascensionState.overlayEl.querySelectorAll('.sv-instanced-slot:not(.is-filled)') : [];
+      var nearest = null, bestD = magnetDist + 1;
+      Array.prototype.forEach.call(emptySlots, function (es) {
+        var r = es.getBoundingClientRect();
+        var mx = r.left + r.width * 0.5, my = r.top + r.height * 0.5;
+        var dist = Math.hypot(cx - mx, cy - my) - Math.min(r.width, r.height) * 0.5;
+        if (dist <= magnetDist && dist < bestD) { bestD = dist; nearest = es; }
+      });
+      if (nearest !== magnetTarget) {
+        clearMagnet();
+        if (nearest) {
+          magnetTarget = nearest;
+          nearest.classList.add('is-magnet-attracting');
+          nearest.setAttribute('data-sv-magnet-slot', 'true');
+        }
+      }
+    });
+
     cell.addEventListener('pointerup', function (e) {
       if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+      if (rimTimer) { clearTimeout(rimTimer); rimTimer = null; }
       var dy = (e.clientY || 0) - startY;
+      var hadMagnet = !!magnetTarget;
+      clearMagnet();
       cell.classList.remove('is-lifted');
       cell.removeAttribute('data-sv-drag-state');
+      cell.removeAttribute('data-sv-tactile-rim');
       if (dy < -42) {
         triggerFlickRemove(item.sku_id, cell);
+      } else if (hadMagnet) {
+        triggerSlotDropSpring(idx);
       } else if (isMobileViewport()) {
         renderAscensionStudio();
       }
     });
     cell.addEventListener('pointercancel', function () {
       if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+      if (rimTimer) { clearTimeout(rimTimer); rimTimer = null; }
+      clearMagnet();
       cell.classList.remove('is-lifted');
+      cell.removeAttribute('data-sv-tactile-rim');
     });
   }
 
@@ -1825,6 +2077,7 @@
     store.removeSlot(skuId);
     if (ascensionState.renderer) ascensionState.renderer.poke();
     renderAscensionStudio();
+    showUndoToast(full);
     ascensionState.lastCardInpMs = Number((performance.now() - t0).toFixed(2));
   }
 
@@ -1905,6 +2158,8 @@
           if (rt && typeof rt.triggerTactile === 'function') rt.triggerTactile(dockAdd, 'slot-drop');
           if (ascensionState.renderer) ascensionState.renderer.poke();
           renderAscensionStudio();
+          var ab = getActiveBoxFromStore(store);
+          if (ab && ab.slots && ab.slots.length) triggerSlotDropSpring(ab.slots.length - 1);
         }
         ascensionState.lastCardInpMs = Number((performance.now() - tAdd).toFixed(2));
         return;
@@ -2032,12 +2287,30 @@
         if (cntEl) cntEl.textContent = ascensionState.mtoEngraving.length + '/24';
         var topNote = el.querySelector('.sv-asc-stage-topnote');
         if (topNote) topNote.textContent = 'Live Engraving: ' + (ascensionState.mtoEngraving || 'SPACE VANTA 01');
+        var ch = el.querySelector('[data-sv-asc-canvas-host]');
+        if (ch) {
+          ch.setAttribute('data-sv-laser-sweep', 'active');
+          setTimeout(function () { ch.removeAttribute('data-sv-laser-sweep'); }, 340);
+        }
         if (ascensionState.renderer) {
+          if (typeof ascensionState.renderer.setLaserTurn === 'function') {
+            ascensionState.renderer.setLaserTurn((8 * Math.PI) / 180);
+            setTimeout(function () { if (ascensionState.renderer && ascensionState.renderer.setLaserTurn) ascensionState.renderer.setLaserTurn(0); }, 340);
+          }
           ascensionState.renderer.updateScene();
           ascensionState.renderer.poke();
         }
       } else if (target.hasAttribute('data-sv-mto-width-mm')) {
         ascensionState.mtoWidthMm = Number(target.value || 800);
+        var wDet = Math.floor(ascensionState.mtoWidthMm / 50);
+        if (wDet !== mtoLastWidthDetent) {
+          mtoLastWidthDetent = wDet;
+          mtoRatchetCount++;
+          target.setAttribute('data-sv-ratchet-count', String(mtoRatchetCount));
+          target.setAttribute('data-sv-ratchet-pulse', 'active');
+          setTimeout(function () { target.removeAttribute('data-sv-ratchet-pulse'); }, 140);
+          safe(function () { if (global.navigator && global.navigator.vibrate) global.navigator.vibrate(6); }, undefined);
+        }
         var wl = el.querySelector('[data-sv-mto-w-label]');
         if (wl) wl.textContent = ascensionState.mtoWidthMm + ' mm';
         var dims = el.querySelector('[data-sv-mto-blueprint-dims]');
@@ -2045,6 +2318,15 @@
         if (ascensionState.renderer) ascensionState.renderer.updateScene();
       } else if (target.hasAttribute('data-sv-mto-depth-mm')) {
         ascensionState.mtoDepthMm = Number(target.value || 320);
+        var dDet = Math.floor(ascensionState.mtoDepthMm / 50);
+        if (dDet !== mtoLastDepthDetent) {
+          mtoLastDepthDetent = dDet;
+          mtoRatchetCount++;
+          target.setAttribute('data-sv-ratchet-count', String(mtoRatchetCount));
+          target.setAttribute('data-sv-ratchet-pulse', 'active');
+          setTimeout(function () { target.removeAttribute('data-sv-ratchet-pulse'); }, 140);
+          safe(function () { if (global.navigator && global.navigator.vibrate) global.navigator.vibrate(6); }, undefined);
+        }
         var dl = el.querySelector('[data-sv-mto-d-label]');
         if (dl) dl.textContent = ascensionState.mtoDepthMm + ' mm';
         var dims2 = el.querySelector('[data-sv-mto-blueprint-dims]');
@@ -2098,17 +2380,22 @@
       });
     }
 
-    var undoBtn = el.querySelector('[data-sv-asc-undo]');
-    if (undoBtn) {
-      undoBtn.addEventListener('click', function () {
-        var store = getStore();
-        if (store && ascensionState.lastRemoved) {
-          store.addSlot(Object.assign({}, ascensionState.lastRemoved, { sku_id: ascensionState.lastRemoved.product_id || ascensionState.lastRemoved.sku_id }));
-          ascensionState.lastRemoved = null;
-          renderAscensionStudio();
-        }
-      });
+    function handleUndoRestore() {
+      var store = getStore();
+      if (store && ascensionState.lastRemoved) {
+        store.addSlot(Object.assign({}, ascensionState.lastRemoved, { sku_id: ascensionState.lastRemoved.product_id || ascensionState.lastRemoved.sku_id }));
+        ascensionState.lastRemoved = null;
+        var toast = el.querySelector('[data-sv-undo-toast]');
+        if (toast) toast.hidden = true;
+        if (undoToastTimer) { clearTimeout(undoToastTimer); undoToastTimer = null; }
+        renderAscensionStudio();
+      }
     }
+
+    var undoBtn = el.querySelector('[data-sv-asc-undo]');
+    if (undoBtn) undoBtn.addEventListener('click', handleUndoRestore);
+    var undoToastBtn = el.querySelector('[data-sv-undo-toast-btn]');
+    if (undoToastBtn) undoToastBtn.addEventListener('click', handleUndoRestore);
 
     var dockToggle = el.querySelector('[data-sv-asc-mobile-dock-toggle]');
     if (dockToggle) {
@@ -2146,12 +2433,32 @@
     document.documentElement.setAttribute('data-sv-ascension-lock', 'true');
     document.documentElement.setAttribute('data-sv-ascension-state', 'STATE_1_TRANSITION_400MS');
 
-    /* Shallow history.pushState ONLY — NEVER modifies canonical SEO URL */
-    safe(function () {
-      if (global.history && typeof global.history.pushState === 'function') {
-        global.history.pushState({ svSpatialAscended: true, mode: mode }, '', global.location.href);
-      }
-    }, undefined);
+    /* Shallow history.pushState via unified SVElevationArbiter — NEVER modifies canonical SEO URL */
+    if (global.SVElevationArbiter && typeof global.SVElevationArbiter.requestElevation === 'function') {
+      global.SVElevationArbiter.requestElevation('SV-Spatial-Source', mode, {
+        triggerEl: sourceEl || overlay,
+        onPause: function () {
+          if (ascensionState.renderer) { ascensionState.renderer.dispose(); ascensionState.renderer = null; }
+          overlay.hidden = true;
+        },
+        onResume: function () {
+          overlay.hidden = false;
+          var ch = overlay.querySelector('[data-sv-asc-canvas-host]');
+          if (ch && !ascensionState.renderer) ascensionState.renderer = createSpatialStageRenderer(ch, ascensionState.mode);
+        },
+        onRetreat: function (why) {
+          if (ascensionState.state === 'STATE_1_TRANSITION_400MS' || ascensionState.state === 'STATE_2_ASCENDED') {
+            retreatAscension(why || 'ARBITER_RETREAT', false, true);
+          }
+        }
+      });
+    } else {
+      safe(function () {
+        if (global.history && typeof global.history.pushState === 'function') {
+          global.history.pushState({ svSpatialAscended: true, mode: mode }, '', global.location.href);
+        }
+      }, undefined);
+    }
 
     var neg = SVAssetTierNegotiator.negotiate();
     var lodBadge = overlay.querySelector('[data-sv-asc-lod-badge]');
@@ -2204,7 +2511,7 @@
     };
   }
 
-  function retreatAscension(reason, switchTo2d) {
+  function retreatAscension(reason, switchTo2d, skipArbiterNotify) {
     var abortMs = abortStageBNow(switchTo2d ? 'SWITCHED_TO_2D' : (reason || 'RETREAT'));
     var nextState = switchTo2d ? 'STATE_3_RETREAT_OR_2D' : 'STATE_0_AMBIENT';
     ascensionState.state = nextState;
@@ -2219,6 +2526,10 @@
     document.documentElement.removeAttribute('data-sv-ascension-lock');
     document.documentElement.setAttribute('data-sv-ascension-state', nextState);
 
+    if (!skipArbiterNotify && global.SVElevationArbiter && typeof global.SVElevationArbiter.releaseElevation === 'function') {
+      global.SVElevationArbiter.releaseElevation('SV-Spatial-Source', ascensionState.mode, reason || 'RETREAT');
+    }
+
     if (switchTo2d) {
       var rt = getRuntime();
       if (rt && typeof rt.syncViewModePreference === 'function') {
@@ -2231,6 +2542,32 @@
 
     emit('sv:spatial:retreated', { reason: reason || 'RETREAT', switchTo2d: !!switchTo2d, abortMs: abortMs, state: nextState });
     return { ok: true, state: nextState, abortMs: abortMs, switchTo2d: !!switchTo2d };
+  }
+
+  function runStageBDrill(simulatedMs) {
+    var delay = Number(simulatedMs || 3500);
+    var t0 = performance.now();
+    abortStageBNow('DRILL_RESTART');
+    var ctl = typeof AbortController === 'function' ? new AbortController() : { signal: { aborted: false }, abort: function () { this.signal.aborted = true; } };
+    ascensionState.stageBController = ctl;
+    ascensionState.stageBState = 'loading:8k';
+    return new Promise(function (resolve) {
+      var timer = setTimeout(function () {
+        if (ctl.signal && ctl.signal.aborted) {
+          resolve({ ok: false, aborted: true, elapsedMs: Math.round(performance.now() - t0), stageBState: ascensionState.stageBState });
+          return;
+        }
+        ascensionState.stageBState = 'upgraded:8k';
+        if (ascensionState.overlayEl) ascensionState.overlayEl.setAttribute('data-sv-stage-b-lod', '8k');
+        resolve({ ok: true, aborted: false, killedBy3000ms: false, elapsedMs: Math.round(performance.now() - t0), stageBState: ascensionState.stageBState });
+      }, delay);
+      if (ctl.signal && typeof ctl.signal.addEventListener === 'function') {
+        ctl.signal.addEventListener('abort', function () {
+          clearTimeout(timer);
+          resolve({ ok: false, aborted: true, elapsedMs: Math.round(performance.now() - t0), abortMs: ascensionState.lastAbortMs, stageBState: ascensionState.stageBState });
+        });
+      }
+    });
   }
 
   /* ==========================================================================
@@ -2324,28 +2661,6 @@
   /* ==========================================================================
    * 8. Page Boot: Wire SV-Spatial-Source, M-P Macro Bubbles & Homepage Glass-Plane
    * ========================================================================== */
-  function wireHomepageGlassPlane() {
-    var homeRoot = document.querySelector('[data-sv-template="home-v2"]');
-    if (!homeRoot || isMobileViewport() || prefersReducedMotion()) return;
-    var zBack = homeRoot.querySelectorAll('.sv-glass-zback');
-    var zFront = homeRoot.querySelectorAll('.sv-glass-zfront');
-    if (!zBack.length && !zFront.length) return;
-    var ticking = false;
-    function onScroll() {
-      if (ticking) return;
-      ticking = true;
-      global.requestAnimationFrame(function () {
-        ticking = false;
-        var sy = Math.min(480, global.scrollY || 0);
-        var backY = Math.round((sy / 480) * 16);
-        var frontY = -Math.round((sy / 480) * 12);
-        Array.prototype.forEach.call(zBack, function (n) { n.style.setProperty('--sv-glass-zback-y', backY + 'px'); });
-        Array.prototype.forEach.call(zFront, function (n) { n.style.setProperty('--sv-glass-zfront-y', frontY + 'px'); });
-      });
-    }
-    global.addEventListener('scroll', onScroll, { passive: true });
-  }
-
   function wireSpatialSources() {
     if (isExcludedRoute()) return;
 
@@ -2404,20 +2719,21 @@
       });
     });
 
-    global.addEventListener('keydown', function (e) {
-      if (e && e.key === 'Escape' && (ascensionState.state === 'STATE_1_TRANSITION_400MS' || ascensionState.state === 'STATE_2_ASCENDED')) {
-        retreatAscension('ESC_KEY', false);
-      }
-    });
-    global.addEventListener('popstate', function () {
-      if (ascensionState.state === 'STATE_1_TRANSITION_400MS' || ascensionState.state === 'STATE_2_ASCENDED') {
-        retreatAscension('POPSTATE_BACK', false);
-      }
-    });
+    if (!global.SVElevationArbiter) {
+      global.addEventListener('keydown', function (e) {
+        if (e && e.key === 'Escape' && (ascensionState.state === 'STATE_1_TRANSITION_400MS' || ascensionState.state === 'STATE_2_ASCENDED')) {
+          retreatAscension('ESC_KEY', false);
+        }
+      });
+      global.addEventListener('popstate', function () {
+        if (ascensionState.state === 'STATE_1_TRANSITION_400MS' || ascensionState.state === 'STATE_2_ASCENDED') {
+          retreatAscension('POPSTATE_BACK', false);
+        }
+      });
+    }
   }
 
   function boot() {
-    wireHomepageGlassPlane();
     if (!isExcludedRoute()) {
       loadDefaultC03().then(function () {
         wireSpatialSources();
@@ -2435,7 +2751,7 @@
   global.SVAssetTierNegotiator = SVAssetTierNegotiator;
 
   global.SVSpatialFoundation = {
-    version: '2.0.1',
+    version: '2.1.0',
     MP_HERO_PROFILES: MP_HERO_PROFILES,
     SVModelDataPort: SVModelDataPort,
     SVGlobalSmartShell: SVGlobalSmartShell,
@@ -2444,6 +2760,7 @@
     SVAssetTierNegotiator: SVAssetTierNegotiator,
     ascendFromSource: ascendFromSource,
     retreatAscension: retreatAscension,
+    runStageBDrill: runStageBDrill,
     injectFault: injectFault,
     getAscensionMetrics: function () {
       return {
@@ -2453,6 +2770,7 @@
         lastAscendInpMs: ascensionState.lastAscendInpMs,
         lastCardInpMs: ascensionState.lastCardInpMs,
         lastAbortMs: ascensionState.lastAbortMs,
+        mtoRatchetCount: mtoRatchetCount,
         rendererStats: ascensionState.renderer ? ascensionState.renderer.getStats() : null,
         llmCallsCount: SVIntentRouter.getLlmCallsCount()
       };

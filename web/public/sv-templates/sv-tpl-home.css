@@ -317,8 +317,162 @@
     display: none;
   }
 
+  /* Band 1B: Hero Brand Mark, 3 Static Hotspots & 4-Item Ecosystem Strip (Zero Private Hero Animations) */
+  [data-sv-template="home-v2"] .sv-home-hero__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 2px;
+  }
+
+  [data-sv-template="home-v2"] .sv-home-hero__brand img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  [data-sv-template="home-v2"] .sv-home-hotspots {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  [data-sv-template="home-v2"] .sv-home-hotspot-pin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 30px;
+    padding: 4px 10px;
+    border-radius: 99px;
+    border: 1px solid rgba(37, 35, 33, 0.22);
+    background: rgba(247, 241, 231, 0.94);
+    color: var(--sv-ink);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(37, 35, 33, 0.14);
+  }
+
+  [data-sv-template="home-v2"] .sv-home-hotspot-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 99px;
+    background: var(--sv-seam);
+    flex-shrink: 0;
+  }
+
+  [data-sv-template="home-v2"] .sv-home-hotspot-card {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    width: min(320px, calc(100% - 32px));
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--sv-border-warm);
+    background: rgba(247, 241, 231, 0.96);
+    box-shadow: var(--sv-fx-paper-lift-shadow, 0 14px 34px -12px rgba(37, 35, 33, 0.16));
+    pointer-events: auto;
+    z-index: 5;
+    display: grid;
+    gap: 6px;
+  }
+
+  [data-sv-template="home-v2"] .sv-home-hotspot-card[hidden] {
+    display: none;
+  }
+
+  [data-sv-template="home-v2"] .sv-home-hotspot-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  [data-sv-template="home-v2"] .sv-home-hotspot-card h3 {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.3;
+  }
+
+  [data-sv-template="home-v2"] .sv-home-hotspot-card p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--sv-ink-muted);
+  }
+
+  [data-sv-template="home-v2"] .sv-home-hotspot-close {
+    border: 1px solid var(--sv-border-warm);
+    background: var(--sv-surface-warm);
+    color: var(--sv-ink);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  [data-sv-template="home-v2"] .sv-home-hotspot-cta {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--sv-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    width: fit-content;
+  }
+
+  [data-sv-template="home-v2"] .sv-home-funnel {
+    margin-top: clamp(20px, 3vw, 32px);
+    padding-top: 14px;
+    border-top: 1px solid var(--sv-border-warm);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  [data-sv-template="home-v2"] .sv-home-funnel__item {
+    display: grid;
+    gap: 2px;
+    padding: 8px 10px;
+    border-left: 2px solid var(--sv-border-warm);
+    text-decoration: none;
+    color: var(--sv-ink);
+  }
+
+  [data-sv-template="home-v2"] .sv-home-funnel__item:hover {
+    border-left-color: var(--sv-seam);
+  }
+
+  [data-sv-template="home-v2"] .sv-home-funnel__item strong {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  [data-sv-template="home-v2"] .sv-home-funnel__item span {
+    font-size: 12px;
+    color: var(--sv-ink-muted);
+  }
+
   /* Mobile 375px Responsive Rhythm */
   @media (max-width: 959px) {
+    [data-sv-template="home-v2"] .sv-home-hotspot-pin {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 6px 10px;
+    }
+
+    [data-sv-template="home-v2"] .sv-home-hotspot-lbl {
+      display: none;
+    }
+
+    [data-sv-template="home-v2"] .sv-home-funnel {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
     [data-sv-template="home-v2"] .sv-home-hero__stage,
     [data-sv-template="home-v2"] .sv-home-bridge__triptych,
     [data-sv-template="home-v2"] .sv-home-scene__grid,

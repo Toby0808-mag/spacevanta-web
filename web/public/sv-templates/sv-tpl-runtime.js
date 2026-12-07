@@ -14,7 +14,7 @@
 
   var pathname = (global.location && global.location.pathname) || '';
   if (/^(\/[a-z]{2,3}-[a-z]{2})?\/checkout(\/|$)/i.test(pathname)) return;
-  if (global.SVTemplateRuntime && global.SVTemplateRuntime.version === '1.8.3') return;
+  if (global.SVTemplateRuntime && global.SVTemplateRuntime.version === '1.9.0') return;
 
   var DATA_PRIORITY = 'LIVE_WORKER_FIRST_THEN_C03_METADATA_THEN_STATIC_MEDIA_V3';
   var SHIPPING_DEBOUNCE_MS = 300;
@@ -855,8 +855,9 @@
       });
     }
 
-    /* Desktop r3 Z-plane scroll parallax (NEVER on mobile, NEVER touches html/body/main perspective) */
+    /* Desktop r3 Z-plane scroll parallax on non-Hero sections (Hero wave FX-1 deferred to SV-FX-Source) */
     if (isMobileViewport() || prefersReducedMotion() || tier !== 'r3') return;
+    if (rootEl.getAttribute('data-sv-template') === 'home-v2') return;
     var z0Nodes = rootEl.querySelectorAll('.sv-wave-z0');
     var z2Nodes = rootEl.querySelectorAll('.sv-wave-z2');
     if (!z0Nodes.length && !z2Nodes.length) return;
@@ -1048,12 +1049,78 @@
     return { view_mode: mode, sv_view_pref_v2: viewModeToPref(mode) };
   }
 
+  function resolveBrandAssetUrl(filename) {
+    var scripts = document.querySelectorAll('script[src*="sv-tpl-runtime.js"]');
+    if (scripts && scripts.length) {
+      var src = String(scripts[0].getAttribute('src') || '');
+      if (src.indexOf('/sv-templates/') !== -1) {
+        return src.replace(/\/sv-templates\/sv-tpl-runtime\.js.*$/, '/sv-brand/' + filename);
+      }
+    }
+    return '/public/sv-brand/' + filename;
+  }
+
+  function mountGlobalBrandAndFxCarriers() {
+    var isPolicyLite = !!document.querySelector('[data-sv-trust-mode="policy-lite"], [data-sv-layout="policy-lite"]');
+    var isCart4B = !!document.querySelector('[data-sv-sub-layer="4B"], [data-sv-template="cart-v2"]');
+
+    if (!document.querySelector('link[rel="icon"]')) {
+      var fav = document.createElement('link');
+      fav.setAttribute('rel', 'icon');
+      fav.setAttribute('type', 'image/svg+xml');
+      fav.setAttribute('href', resolveBrandAssetUrl('sv-favicon-sv.svg'));
+      if (document.head) document.head.appendChild(fav);
+    }
+
+    var wordmark = document.querySelector('.sv-shell-header .sv-brand-wordmark');
+    if (wordmark && !wordmark.querySelector('[data-sv-brand-img]')) {
+      var img = document.createElement('img');
+      img.setAttribute('data-sv-brand-img', 'true');
+      img.setAttribute('src', resolveBrandAssetUrl(isPolicyLite ? 'sv-logo-mono-ink.svg' : 'sv-logo-primary-transparent.png'));
+      img.setAttribute('alt', '');
+      img.setAttribute('aria-hidden', 'true');
+      img.setAttribute('width', '26');
+      img.setAttribute('height', '26');
+      img.style.width = '26px';
+      img.style.height = '26px';
+      img.style.objectFit = 'contain';
+      img.style.flexShrink = '0';
+      wordmark.insertBefore(img, wordmark.firstChild);
+      if (!isPolicyLite) {
+        wordmark.setAttribute('data-sv-logo-mark', 'sv-primary');
+        wordmark.setAttribute('data-sv-fx-carrier', 'inline:brand-logo-seam');
+      }
+    }
+
+    if (!isPolicyLite && !isCart4B) {
+      var header = document.querySelector('.sv-shell-header');
+      if (header && !header.hasAttribute('data-sv-fx-carrier')) {
+        header.setAttribute('data-sv-fx-carrier', 'inline:header-sheen');
+      }
+      var drawer = document.querySelector('.sv-cart-drawer');
+      if (drawer && !drawer.hasAttribute('data-sv-fx-carrier')) {
+        drawer.setAttribute('data-sv-fx-carrier', 'inline:cart-drawer');
+      }
+      Array.prototype.forEach.call(document.querySelectorAll('.sv-tactile-target'), function (el) {
+        if (el.closest && el.closest('[data-sv-zone="Z1"], [data-sv-z-zone="Z1"]')) return;
+        if (!el.hasAttribute('data-sv-fx-carrier')) {
+          el.setAttribute('data-sv-fx-carrier', 'inline:control-tactile');
+        }
+      });
+    }
+
+    if (global.SVFxSource && typeof global.SVFxSource.mountCarriers === 'function') {
+      global.SVFxSource.mountCarriers(document);
+    }
+  }
+
   function bindMarketHeaderSync() {
     var s = getStore();
     if (s && typeof s.getState === 'function') {
       syncHeaderMarketSelect(s.getState().market);
     }
     syncViewModePreference();
+    mountGlobalBrandAndFxCarriers();
 
     if (runtimeGlobalSyncBound) return;
     runtimeGlobalSyncBound = true;
@@ -1080,7 +1147,9 @@
   else document.addEventListener('DOMContentLoaded', bindMarketHeaderSync);
 
   global.SVTemplateRuntime = {
-    version: '1.8.3',
+    version: '1.9.0',
+    resolveBrandAssetUrl: resolveBrandAssetUrl,
+    mountGlobalBrandAndFxCarriers: mountGlobalBrandAndFxCarriers,
     DATA_PRIORITY: DATA_PRIORITY,
     SHIPPING_DEBOUNCE_MS: SHIPPING_DEBOUNCE_MS,
     SHIPPING_CACHE_TTL_MS: SHIPPING_CACHE_TTL_MS,

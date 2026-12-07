@@ -1,0 +1,61 @@
+{
+  "generated_at": "2026-12-07T16:19:54.480Z",
+  "branch": "ag/theme-v2-stage4a",
+  "bedrock_id": "SV-FX-SOURCE-v1.0",
+  "zero_private_templates": true,
+  "sv_motion_dna_bare_hex": 0,
+  "sv_fx_source_core_bytes": 33976,
+  "sv_fx_source_core_gz_bytes": 9218,
+  "within_10kb_gz": true,
+  "canary_probe_suite": {
+    "canaryPlugin": "ACTIVE",
+    "lineageMValid": true,
+    "lineageMBadZetaBlocked": true,
+    "lineageMBadGlowBlocked": true,
+    "scope5Rejected": true,
+    "registerUnregisterClean": true,
+    "forbiddenZones": {
+      "checkout": true,
+      "z1": true,
+      "policyLite": true,
+      "cart4b": true
+    },
+    "modelFaultSilentR1": true,
+    "seoTamperProbe": {
+      "ok": true,
+      "blocked": true,
+      "quarantined": true,
+      "driftPctAfterHeal": 0,
+      "hashMatchedAfterHeal": true
+    }
+  },
+  "seo_isolation_wall_v2": {
+    "homePortalsCount": 1,
+    "nestedPortalsCount": 0,
+    "policyPortalsCount": 0,
+    "cartPortalsCount": 0,
+    "seoMetrics": {
+      "initialized": true,
+      "shellCount": 6,
+      "hashMatched": true,
+      "driftPct": 0,
+      "baselineSha256": "54437ffc48f4a53f85e8deca2c7f87fe3ac40e1fc737bb45fbc5d2a91f4a1c7a",
+      "nestedPortals": 0,
+      "lcpVisibleAtT0": true,
+      "violationsBlocked": 0,
+      "violations": []
+    }
+  },
+  "exclusion_locks": {
+    "checkout": {
+      "svFxSourceLoaded": false,
+      "svMotionDnaLoaded": false,
+      "svElevationArbiterLoaded": false,
+      "svSpatialLoaded": false
+    },
+    "policyLite": null,
+    "cart4b": null,
+    "z1": null
+  },
+  "degrade_sv_fx_off": true
+}

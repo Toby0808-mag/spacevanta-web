@@ -1,0 +1,198 @@
+{
+  "schema_version": "2.1.0",
+  "target_path": "web/public/sv-driver/fx/REGISTRY_EXT_v2.json",
+  "extends_frozen": "web/public/sv-driver/fx/REGISTRY.json (kept 0 bytes diff)",
+  "issued_at": "2026-12-07T23:58:00+09:00",
+  "zero_private_templates_policy": true,
+  "fixed_categories": [
+    "SFX-1",
+    "SFX-2",
+    "SFX-3",
+    "SFX-4"
+  ],
+  "motion_origin_id": "SV-Motion-Origin-v1",
+  "lineages": {
+    "Lineage-M": [
+      "M-Bundle",
+      "M-MTO",
+      "M-Scene",
+      "M-Product",
+      "M-Smart"
+    ],
+    "Lineage-F": [
+      "inline",
+      "portal-elevation",
+      "model-profile"
+    ]
+  },
+  "entries": [
+    {
+      "id": "SFX-4-CANARY-PROBE",
+      "scope": "SFX-4",
+      "carrier_type": "inline",
+      "tier": "r1|r2|r3",
+      "budget": {
+        "js_kb_gz_max": 2,
+        "cls": 0,
+        "lcp_delta_ms_max": 10
+      },
+      "degrade": {
+        "r1": "noop_pass",
+        "reduced_motion": "noop_pass"
+      },
+      "forbidden_zones": [
+        "LOCK-Z0",
+        "LOCK-Z1",
+        "policy-lite",
+        "cart-4b"
+      ],
+      "status": "ACTIVE_FOUNDATION_SELF_TEST"
+    },
+    {
+      "id": "SFX-2-BRAND-LOGO-SEAM",
+      "scope": "SFX-2",
+      "carrier_type": "inline",
+      "slot_id": "inline:brand-logo-seam",
+      "tier": "r2|r3",
+      "budget": {
+        "duration_ms_max": 420,
+        "cls": 0,
+        "props": [
+          "transform",
+          "opacity"
+        ]
+      },
+      "degrade": {
+        "r1": "static_logo",
+        "reduced_motion": "static_logo"
+      },
+      "forbidden_zones": [
+        "LOCK-Z0",
+        "LOCK-Z1",
+        "policy-lite"
+      ],
+      "status": "PRESET_DORMANT_WAVE_FX1"
+    },
+    {
+      "id": "SFX-2-HERO-HOTSPOTS",
+      "scope": "SFX-2",
+      "carrier_type": "inline",
+      "slot_id": "inline:hero-hotspots",
+      "tier": "r2|r3",
+      "budget": {
+        "duration_ms_max": 280,
+        "cls": 0,
+        "props": [
+          "transform",
+          "opacity"
+        ]
+      },
+      "degrade": {
+        "r2": "static_dots_fade_card",
+        "r1": "static_accessible_pins",
+        "reduced_motion": "static_accessible_pins"
+      },
+      "forbidden_zones": [
+        "LOCK-Z0",
+        "LOCK-Z1",
+        "policy-lite",
+        "cart-4b"
+      ],
+      "status": "PRESET_DORMANT_WAVE_FX1"
+    },
+    {
+      "id": "SFX-4-HERO-GLASS",
+      "scope": "SFX-4",
+      "carrier_type": "inline",
+      "slot_id": "inline:hero-glass",
+      "tier": "r3",
+      "budget": {
+        "shift_px_max": 8,
+        "idle_freeze_ms": 400,
+        "cls": 0,
+        "lcp_guard": true
+      },
+      "degrade": {
+        "r2": "static",
+        "r1": "static",
+        "reduced_motion": "static"
+      },
+      "forbidden_zones": [
+        "LOCK-Z0",
+        "LOCK-Z1",
+        "policy-lite",
+        "cart-4b"
+      ],
+      "status": "PRESET_DORMANT_WAVE_FX1"
+    },
+    {
+      "id": "SFX-2-HEADER-SHEEN",
+      "scope": "SFX-2",
+      "carrier_type": "inline",
+      "slot_id": "inline:header-sheen",
+      "tier": "r2|r3",
+      "budget": {
+        "duration_ms_max": 240,
+        "cls": 0,
+        "props": [
+          "opacity",
+          "transform"
+        ]
+      },
+      "degrade": {
+        "r1": "static_sticky",
+        "reduced_motion": "static_sticky"
+      },
+      "forbidden_zones": [
+        "LOCK-Z0"
+      ],
+      "status": "PRESET_DORMANT_WAVE_FX1"
+    },
+    {
+      "id": "SFX-2-CONTROL-TACTILE",
+      "scope": "SFX-2",
+      "carrier_type": "inline",
+      "slot_id": "inline:control-tactile",
+      "tier": "r2|r3",
+      "budget": {
+        "duration_ms_max": 140,
+        "shift_px_max": 2,
+        "cls": 0
+      },
+      "degrade": {
+        "r1": "native_focus_only",
+        "reduced_motion": "native_focus_only"
+      },
+      "forbidden_zones": [
+        "LOCK-Z0",
+        "LOCK-Z1",
+        "policy-lite"
+      ],
+      "status": "PRESET_DORMANT_WAVE_FX1"
+    },
+    {
+      "id": "SFX-4-OPTIN-ELEVATION-PORTAL",
+      "scope": "SFX-4",
+      "carrier_type": "portal-elevation",
+      "slot_id": "portal-elevation:reserved",
+      "tier": "r3",
+      "budget": {
+        "max_contexts": 1,
+        "cls": 0,
+        "seo_hash_drift": 0
+      },
+      "degrade": {
+        "r2": "disabled",
+        "r1": "disabled",
+        "reduced_motion": "disabled"
+      },
+      "forbidden_zones": [
+        "LOCK-Z0",
+        "LOCK-Z1",
+        "policy-lite",
+        "cart-4b"
+      ],
+      "status": "RESERVED_OPTIN_FUTURE"
+    }
+  ]
+}

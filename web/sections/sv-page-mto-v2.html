@@ -1,7 +1,9 @@
 <link rel="stylesheet" href="{{ "sv-dna/sv-palette-v2-ext.css" | asset_url() }}">
+<link rel="stylesheet" href="{{ "sv-driver/fx/sv-motion-dna-v2.css" | asset_url() }}">
 <link rel="stylesheet" href="{{ "sv-templates/sv-tpl-wave.css" | asset_url() }}">
 <link rel="stylesheet" href="{{ "sv-templates/sv-tpl-mto.css" | asset_url() }}">
 <link rel="stylesheet" href="{{ "sv-templates/sv-tpl-spatial-ascension.css" | asset_url() }}">
+<script defer src="{{ "sv-driver/fx/sv-fx-source-core.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-tpl-mto.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-spatial-foundation-v2.js" | asset_url() }}"></script>
@@ -18,6 +20,7 @@
   <div data-sv-seo-shell="isolated">
     {{#component "sv-seo-head" seo_page_kind="mto" seo_title=section.settings.seo_title_override seo_description=section.settings.seo_desc_override seo_title_override=section.settings.seo_title_override seo_desc_override=section.settings.seo_desc_override /}}
   </div>
+  <div data-sv-fx-portal="true" aria-hidden="true" hidden></div>
 
   <section class="sv-mto-studio sv-wave-scene sv-mobile-stage-clearance" data-sv-depth="L1" aria-label="Made-to-Order Craft Studio">
     <div class="sv-mto-shell">

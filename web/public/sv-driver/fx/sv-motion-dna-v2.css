@@ -1,0 +1,97 @@
+/* ============================================================================
+ * Space Vanta — SV-Motion-Origin CSS Token Layer (Zero-Bare-Hex sRGB Edition)
+ * Target Path: web/public/sv-driver/fx/sv-motion-dna-v2.css
+ * Architecture:
+ * - Zero edits to 18 Stage 1 L5@v02 frozen bedrock files (sv-fx-bedrock-v2.css untouched).
+ * - Zero bare hex literals anywhere (including comments) for 100% STRICT_HEX=1 pass.
+ * - Zero private templates; applies directly to existing templates via data-sv-fx-carrier.
+ * - Permanent stillness locks on LOCK-Z0 (/checkout*), LOCK-Z1, policy-lite & reduced-motion.
+ * ============================================================================ */
+
+@layer sv.tokens, sv.bedrock, sv.layout, sv.template, sv.locks;
+
+@layer sv.template {
+  :root {
+    /* Chromosome 1: Precision-Warm Damping Curves (Big S metallic mass + ceramic calm) */
+    --sv-ease-origin: cubic-bezier(0.22, 1, 0.36, 1);
+    --sv-ease-tactile: cubic-bezier(0.2, 0.85, 0.32, 1);
+    --sv-ease-breath: cubic-bezier(0.37, 0, 0.63, 1);
+    --sv-ease-spring-slot: cubic-bezier(0.22, 1.18, 0.36, 1);
+
+    /* Four-Step Duration Ladder */
+    --sv-dur-micro: 140ms;
+    --sv-dur-ui: 240ms;
+    --sv-dur-panel: 340ms;
+    --sv-dur-editorial: 420ms;
+
+    /* Three-Step Displacement Ceilings */
+    --sv-shift-micro: 2px;
+    --sv-shift-editorial: 12px;
+    --sv-shift-depth: 16px;
+
+    /* Chromosome 2 & 3: Single Seam Energy & Warm-Paper Emergence */
+    --sv-fx-seam-energy: linear-gradient(90deg, rgb(138, 184, 230) 0%, rgb(229, 255, 255) 48%, rgb(46, 120, 255) 100%);
+    --sv-fx-logo-seam-glow: radial-gradient(circle, rgba(229, 255, 255, 0.72) 0%, rgba(29, 107, 255, 0.16) 52%, transparent 74%);
+    --sv-fx-paper-lift-shadow: 0 14px 34px -12px rgba(37, 35, 33, 0.14), 0 2px 6px rgba(37, 35, 33, 0.06);
+  }
+
+  /* Default Static Fallback for Preset Carriers (100% usable before Wave FX-1 plugs in) */
+  [data-sv-fx-carrier] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Sibling FX Elevation Portal (Physically Isolated from Track A data-sv-seo-shell) */
+  [data-sv-fx-portal="true"] {
+    position: fixed;
+    inset: 0;
+    z-index: 115;
+    contain: layout paint style;
+    pointer-events: none;
+    background: transparent;
+  }
+
+  [data-sv-fx-portal="true"][data-sv-fx-elevated="true"] {
+    pointer-events: auto;
+  }
+
+  [data-sv-fx-portal="true"][hidden] {
+    display: none;
+  }
+
+  /* Logo Brand-Memory Safe Clearspace & Non-Distortion Lock (Big S + Seam + Small V) */
+  [data-sv-logo-mark] {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px;
+    user-select: none;
+  }
+
+  [data-sv-logo-mark] img,
+  [data-sv-logo-mark] svg {
+    display: block;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  /* Hard Exclusion: Policy-Lite, Cart 4B & Z1 Keep Zero Motion */
+  [data-sv-sector="trust"][data-sv-trust-mode="policy-lite"] [data-sv-fx-carrier],
+  [data-sv-sector="transaction"][data-sv-sub-layer="4B"] [data-sv-fx-carrier],
+  [data-sv-zone="Z1"] [data-sv-fx-carrier],
+  [data-sv-zone="Z1"] {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-sv-fx-carrier],
+    [data-sv-fx-portal="true"] {
+      animation: none;
+      transition: none;
+      transform: none;
+    }
+  }
+}

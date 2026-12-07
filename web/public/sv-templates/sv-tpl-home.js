@@ -94,6 +94,121 @@
     return span;
   }
 
+  function resolveHeroCopyUrl() {
+    var scripts = document.querySelectorAll('script[src*="sv-tpl-home.js"]');
+    if (scripts && scripts.length) {
+      var src = String(scripts[0].getAttribute('src') || '');
+      if (src.indexOf('/sv-templates/') !== -1) {
+        return src.replace(/\/sv-templates\/sv-tpl-home\.js.*$/, '/sv-copy/hero-and-trust-copy-v2.json');
+      }
+    }
+    return '/public/sv-copy/hero-and-trust-copy-v2.json';
+  }
+
+  function wireHeroHotspots(root, store) {
+    var wrap = root.querySelector('[data-sv-home-hotspots]');
+    if (!wrap) return;
+    var card = wrap.querySelector('[data-sv-hero-hp-card]');
+    var eyEl = wrap.querySelector('[data-sv-hp-eyebrow]');
+    var tiEl = wrap.querySelector('[data-sv-hp-title]');
+    var cpEl = wrap.querySelector('[data-sv-hp-copy]');
+    var ctaEl = wrap.querySelector('[data-sv-hp-cta]');
+    var closeBtn = wrap.querySelector('[data-sv-hp-close]');
+    var hotspotsData = [
+      {
+        id: 'HP-01', pin_label: '30cm Coffee Bar', eyebrow: 'SCENE · READY TO LIVE',
+        title: 'A full coffee bar on 30cm of counter.',
+        copy: 'Paired single-origin beans, a 40-step burr grinder, and a ceramic tumbler. Take the full setup or swap any piece.',
+        cta_label: 'See This Scene', href: '/pages/routines?preset=morning-desk&from=home-hero',
+        ca_month1_override: {
+          pin_label: '30cm Bar Tools',
+          title: 'Compact tools built for narrow counters.',
+          copy: 'Manual burr grinder, stoneware vessels, and quick-dry mats sized for apartment counters.',
+          href: '/pages/routines?preset=evening-tabletop&from=home-hero'
+        }
+      },
+      {
+        id: 'HP-02', pin_label: '3–6 Items · Save 5–10%', eyebrow: 'BUNDLE · ROUTINE SAVING',
+        title: 'One parcel. Up to 10% back.',
+        copy: 'Pack 3 to 6 daily staples together so we pass the consolidated shipping savings straight back to you.',
+        cta_label: 'Build Your Bundle', href: '/pages/bundles?from=home-hero',
+        ca_month1_override: {
+          copy: 'Combine 3 to 6 tabletop tools and custom craft pieces (Pools 4–5) in one CAD parcel.',
+          href: '/pages/bundles?from=home-hero'
+        }
+      },
+      {
+        id: 'HP-03', pin_label: '48h Custom Engraving', eyebrow: 'MTO · MADE FOR YOU',
+        title: 'Laser-engraved in 48 hours.',
+        copy: 'Add your initials to a ceramic-lined tumbler or matcha set. Ships inside your regular 7-day box.',
+        cta_label: 'Open MTO Studio', href: '/pages/made-to-order?track=express&from=home-hero',
+        ca_month1_override: null
+      }
+    ];
+    var activeId = null;
+
+    function getResolvedHotspot(id) {
+      var base = hotspotsData.find(function (h) { return h.id === id; }) || hotspotsData[0];
+      var st = store && store.getState ? store.getState() : { market: 'en-us', ca_month1_gate: false };
+      var isCa = st.market === 'en-ca' && st.ca_month1_gate;
+      return isCa && base.ca_month1_override ? Object.assign({}, base, base.ca_month1_override) : base;
+    }
+
+    function syncPinsForMarket() {
+      Array.prototype.forEach.call(wrap.querySelectorAll('[data-sv-hero-hp]'), function (btn) {
+        var hp = getResolvedHotspot(btn.getAttribute('data-sv-hero-hp'));
+        var lbl = btn.querySelector('.sv-home-hotspot-lbl');
+        if (lbl && hp.pin_label) lbl.textContent = hp.pin_label;
+        btn.setAttribute('aria-label', hp.pin_label || hp.id);
+      });
+      if (activeId && card && !card.hidden) openHotspotCard(activeId);
+    }
+
+    function openHotspotCard(id) {
+      var hp = getResolvedHotspot(id);
+      activeId = hp.id;
+      if (eyEl) eyEl.textContent = hp.eyebrow || '';
+      if (tiEl) tiEl.textContent = hp.title || '';
+      if (cpEl) cpEl.textContent = hp.copy || '';
+      if (ctaEl) {
+        ctaEl.textContent = hp.cta_label || 'Explore';
+        ctaEl.setAttribute('href', hp.href || '/pages/bundles?from=home-hero');
+      }
+      if (card) card.hidden = false;
+    }
+
+    Array.prototype.forEach.call(wrap.querySelectorAll('[data-sv-hero-hp]'), function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-sv-hero-hp');
+        if (activeId === id && card && !card.hidden) {
+          card.hidden = true;
+          activeId = null;
+          return;
+        }
+        openHotspotCard(id);
+      });
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () {
+        if (card) card.hidden = true;
+        activeId = null;
+      });
+    }
+
+    fetch(resolveHeroCopyUrl(), { headers: { Accept: 'application/json' } })
+      .then(function (r) { return r && r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (data && data.homepage_hero && Array.isArray(data.homepage_hero.r2_interactive_hotspots)) {
+          hotspotsData = data.homepage_hero.r2_interactive_hotspots;
+          syncPinsForMarket();
+        }
+      })
+      .catch(function () {});
+
+    return syncPinsForMarket;
+  }
+
   function bootHomeTemplate() {
     var homeRoot = document.querySelector('[data-sv-template="home-v2"]');
     if (homeRoot) document.documentElement.setAttribute('data-sv-r-level', 'Lv.4_STEADY_WAVE');
@@ -198,6 +313,8 @@
         }
 
         renderActiveScene();
+        var syncHotspots = wireHeroHotspots(root, s);
+        root._svSyncHotspots = syncHotspots;
         document.documentElement.setAttribute('data-sv-r-level', 'Lv.4_STEADY_WAVE');
         if (rt) rt.fetchShippingV2();
       },
@@ -207,6 +324,7 @@
         var caNotice = root.querySelector('[data-sv-home-ca-notice]');
         var st = s.getState();
         if (caNotice) caNotice.hidden = !(st.market === 'en-ca' && st.ca_month1_gate);
+        if (typeof root._svSyncHotspots === 'function') root._svSyncHotspots();
       }
     });
   }

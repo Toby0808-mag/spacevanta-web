@@ -1,0 +1,356 @@
+{
+  "generated_at": "2026-12-07T16:19:54.480Z",
+  "branch": "ag/theme-v2-stage4a",
+  "milestone": "Stage 4-A R2 Aligned v1.1 (Bidirectional)",
+  "pageErrors": [],
+  "consoleErrors": [],
+  "externalFontReqs": [],
+  "hiRes8k12kReqs": [],
+  "p0_r1_carryover_fixes": {
+    "p0_r1_a_mto_bespoke_clip_fixed": true,
+    "p0_r1_b_mobile_overlabel_2line_no_clip": true,
+    "p0_r1_c_clean_override_precedence": true,
+    "mtoDesktopAudit": {
+      "bespokeBg": "rgb(231, 236, 242)",
+      "tanBleedPx": 0,
+      "metrics": {
+        "state": "STATE_2_ASCENDED",
+        "mode": "mto",
+        "stageBState": "loading:12k",
+        "lastAscendInpMs": 1.7,
+        "lastCardInpMs": 0,
+        "lastAbortMs": 0,
+        "mtoRatchetCount": 1,
+        "rendererStats": {
+          "usingWebGL2": true,
+          "instanceCount": 38,
+          "trisPerCard": 84,
+          "drawCalls": 1,
+          "triangles": 3192,
+          "anisotropy": 4,
+          "rafState": "idle-paused",
+          "dprCap": 1.75,
+          "fovDeg": 40,
+          "subjectWidthRatio": 0.429,
+          "lineageMProfile": {
+            "modelId": "M-MTO",
+            "zeta": 0.92,
+            "engraveSweepMs": 340,
+            "engraveTurnDeg": 8,
+            "ratchetStepMm": 50,
+            "stageGlowPct": 20,
+            "viewportGlowPct": 10,
+            "maxShiftPx": 10,
+            "llmCallsCount": 0,
+            "originId": "SV-Motion-Origin-v1",
+            "curve": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "tactileCurve": "cubic-bezier(0.2, 0.85, 0.32, 1)",
+            "settleTransform": "none"
+          },
+          "activeHeroCardCount": 1,
+          "slot0FlipRad": 0
+        },
+        "llmCallsCount": 0
+      },
+      "ratchetCount": 0
+    }
+  },
+  "p1_logo_brand_memory": {
+    "assetsPresent": true,
+    "headerLogoSrc": "/public/sv-brand/sv-logo-primary-transparent.png",
+    "policyHeaderLogoSrc": "/public/sv-brand/sv-logo-mono-ink.svg",
+    "policyHeaderFxCarrier": null,
+    "aboutColWidthPx": 712,
+    "aboutLogoCarrier": "inline:brand-logo-seam"
+  },
+  "p2_wave2b_desktop_1440": {
+    "trisPerCard": 84,
+    "drawCalls": 1,
+    "anisotropy": 4,
+    "coldStartMaxLongTaskMs": 0,
+    "coldStartLongTasks": [],
+    "ascendInpMs": 4.7,
+    "idleFreezeState": "idle-paused",
+    "stageBDrill3500": {
+      "ok": true,
+      "aborted": false,
+      "killedBy3000ms": false,
+      "elapsedMs": 3503,
+      "stageBState": "upgraded:8k"
+    },
+    "arbiterHandover": {
+      "elRes": {
+        "ok": true,
+        "pluginId": "SFX-4-TEST-PORTAL",
+        "arbiter": {
+          "ok": true,
+          "owner": "SV-FX-Source",
+          "id": "SFX-4-TEST-PORTAL",
+          "activeCount": 1,
+          "maxContexts": 0
+        }
+      },
+      "maxCtxDuring": 0,
+      "retRes": {
+        "ok": true,
+        "restoredPrevious": true,
+        "activeCount": 1,
+        "maxContexts": 1
+      },
+      "maxCtxAfterRestore": 1
+    },
+    "popstateRetreat": {
+      "sameUrl": true,
+      "stateAfterPop": "STATE_0_AMBIENT"
+    },
+    "retreat2dAbortMs": 0.1
+  },
+  "p2_wave2b_mobile_375": {
+    "fovDeg": 36,
+    "dprCap": 1.5,
+    "subjectWidthRatio": 0.791,
+    "hiRes8k12kReqsCount": 0,
+    "tactileAudit": {
+      "overflowX": 0,
+      "ambientTouchAction": "pan-y",
+      "z1HeightPx": 62,
+      "overlabelLineClamp": "2",
+      "overlabelNoBottomClip": true,
+      "lifted80msAndRimFlash": true,
+      "flickUndoToastVisible": true,
+      "undoRestoredCount": 1,
+      "l1": {
+        "level": 1,
+        "action": "THROTTLE_DPR1_NO_MSAA",
+        "fps": 30,
+        "sustainedMs": 1500,
+        "dpr": 1,
+        "msaa": false,
+        "preserveFovAndTactile": true
+      },
+      "l2": {
+        "level": 2,
+        "action": "FALLBACK_2D",
+        "fps": 20,
+        "sustainedMs": 1500,
+        "viewMode": "2d",
+        "webglActive": 0
+      }
+    }
+  },
+  "p3_fx_carriers_and_de_ai": {
+    "homeAudit": {
+      "hpTitle": "A full coffee bar on 30cm of counter.",
+      "funnelLinks": [
+        {
+          "label": "Scene",
+          "href": "/pages/routines?from=home-hero"
+        },
+        {
+          "label": "Bundle",
+          "href": "/pages/bundles?from=home-hero"
+        },
+        {
+          "label": "MTO",
+          "href": "/pages/made-to-order?from=home-hero"
+        },
+        {
+          "label": "Privilege",
+          "href": "/pages/privilege?from=home-hero"
+        },
+        {
+          "label": "Scene",
+          "href": "/pages/routines?from=home-hero"
+        },
+        {
+          "label": "Bundle",
+          "href": "/pages/bundles?from=home-hero"
+        },
+        {
+          "label": "MTO",
+          "href": "/pages/made-to-order?from=home-hero"
+        },
+        {
+          "label": "Privilege",
+          "href": "/pages/privilege?from=home-hero"
+        },
+        {
+          "label": "Scene",
+          "href": "/pages/routines?from=home-hero"
+        },
+        {
+          "label": "Bundle",
+          "href": "/pages/bundles?from=home-hero"
+        },
+        {
+          "label": "MTO",
+          "href": "/pages/made-to-order?from=home-hero"
+        },
+        {
+          "label": "Privilege",
+          "href": "/pages/privilege?from=home-hero"
+        }
+      ],
+      "brandImg": "/public/sv-brand/sv-logo-primary-transparent.png",
+      "portals": 1,
+      "nestedPortals": 0,
+      "fxMetrics": {
+        "version": "1.0.0",
+        "tier": "r3",
+        "degraded": false,
+        "registeredPlugins": [
+          "SFX-4-CANARY-PROBE"
+        ],
+        "quarantinedPlugins": [],
+        "carriersCount": 14,
+        "portalsCount": 1,
+        "arbiter": {
+          "activeOwner": null,
+          "activeId": null,
+          "activeCount": 0,
+          "suspendedCount": 0,
+          "maxContexts": 0
+        },
+        "seo": {
+          "initialized": true,
+          "shellCount": 6,
+          "hashMatched": true,
+          "driftPct": 0,
+          "baselineSha256": "54437ffc48f4a53f85e8deca2c7f87fe3ac40e1fc737bb45fbc5d2a91f4a1c7a",
+          "nestedPortals": 0,
+          "lcpVisibleAtT0": true,
+          "violationsBlocked": 0,
+          "violations": []
+        }
+      },
+      "canary": {
+        "canaryPlugin": "ACTIVE",
+        "lineageMValid": true,
+        "lineageMBadZetaBlocked": true,
+        "lineageMBadGlowBlocked": true,
+        "scope5Rejected": true,
+        "registerUnregisterClean": true,
+        "forbiddenZones": {
+          "checkout": true,
+          "z1": true,
+          "policyLite": true,
+          "cart4b": true
+        },
+        "modelFaultSilentR1": true,
+        "seoTamperProbe": {
+          "ok": true,
+          "blocked": true,
+          "quarantined": true,
+          "driftPctAfterHeal": 0,
+          "hashMatchedAfterHeal": true
+        }
+      },
+      "bannedHits": 0,
+      "emDashes": 0,
+      "hasMisswiss": false
+    },
+    "caOverrideAudit": {
+      "pinLabel": "30cm Bar Tools",
+      "cardTitle": "Compact tools built for narrow counters.",
+      "cardHref": "/pages/routines?preset=evening-tabletop&from=home-hero"
+    }
+  },
+  "totalPureWhitePx": 0,
+  "pngAudits": {
+    "verify/ag/screenshots/theme-v2-stage4a/01_home_desktop_1440x900_palette_v2.png": {
+      "width": 2880,
+      "height": 1800,
+      "pureWhitePx": 0
+    },
+    "verify/ag/screenshots/theme-v2-stage4a/02_pool11_trust_policy_desktop_1440x900.png": {
+      "width": 2880,
+      "height": 1800,
+      "pureWhitePx": 0
+    },
+    "verify/ag/screenshots/theme-v2-stage4a/03_pool12_about_760px_desktop.png": {
+      "width": 2880,
+      "height": 1800,
+      "pureWhitePx": 0
+    },
+    "verify/ag/screenshots/theme-v2-stage4a/04_pool12_journal_760px_desktop.png": {
+      "width": 2880,
+      "height": 1800,
+      "pureWhitePx": 0
+    },
+    "verify/ag/screenshots/theme-v2-stage4a/05_pool13_404_desktop_1440x900.png": {
+      "width": 2880,
+      "height": 1800,
+      "pureWhitePx": 0
+    },
+    "verify/ag/screenshots/theme-v2-stage4a/06_bundle_ascended_desktop_1440x900.png": {
+      "width": 2880,
+      "height": 1800,
+      "pureWhitePx": 0
+    },
+    "verify/ag/screenshots/theme-v2-stage4a/07_scene_1plusN_ascended_desktop_1440x900.png": {
+      "width": 2880,
+      "height": 1800,
+      "pureWhitePx": 0
+    },
+    "verify/ag/screenshots/theme-v2-stage4a/08_mto_ascended_desktop_1440x900.png": {
+      "width": 2880,
+      "height": 1800,
+      "pureWhitePx": 0
+    },
+    "verify/ag/screenshots/theme-v2-stage4a/09_home_mobile_375x812_palette_v2.png": {
+      "width": 750,
+      "height": 1624,
+      "pureWhitePx": 0
+    },
+    "verify/ag/screenshots/theme-v2-stage4a/10_pool11_trust_policy_mobile_375x812.png": {
+      "width": 750,
+      "height": 1624,
+      "pureWhitePx": 0
+    },
+    "verify/ag/screenshots/theme-v2-stage4a/11_bundle_ascended_mobile_375x812.png": {
+      "width": 750,
+      "height": 1624,
+      "pureWhitePx": 0
+    },
+    "verify/ag/screenshots/theme-v2-stage4a/12_scene_mobile_375x812.png": {
+      "width": 750,
+      "height": 1624,
+      "pureWhitePx": 0
+    },
+    "verify/ag/screenshots/theme-v2-stage4a-r2/r2_01_home_hero_hotspots_desktop_1440x900.png": {
+      "width": 2880,
+      "height": 1800,
+      "pureWhitePx": 0
+    },
+    "verify/ag/screenshots/theme-v2-stage4a-r2/r2_06_bundle_beveled_84tris_desktop_1440x900.png": {
+      "width": 2880,
+      "height": 1800,
+      "pureWhitePx": 0
+    },
+    "verify/ag/screenshots/theme-v2-stage4a-r2/r2_08_mto_bespoke_p0_fixed_1440x900.png": {
+      "width": 2880,
+      "height": 1800,
+      "pureWhitePx": 0
+    },
+    "verify/ag/screenshots/theme-v2-stage4a-r2/r2_09_home_hotspots_mobile_375x812.png": {
+      "width": 750,
+      "height": 1624,
+      "pureWhitePx": 0
+    },
+    "verify/ag/screenshots/theme-v2-stage4a-r2/r2_11_mobile_fov36_proximity_375x812.png": {
+      "width": 750,
+      "height": 1624,
+      "pureWhitePx": 0
+    },
+    "verify/ag/screenshots/theme-v2-stage4a-r2/r2_11_mobile_slot_flipped_p0_fixed_375x812.png": {
+      "width": 750,
+      "height": 1624,
+      "pureWhitePx": 0
+    },
+    "verify/ag/screenshots/theme-v2-stage4a-r2/r2_logo_4variants_audit.png": {
+      "width": 2880,
+      "height": 1800,
+      "pureWhitePx": 0
+    }
+  }
+}
