@@ -1,0 +1,17 @@
+# AGENTS.md（所有智能体通用，细则见 docs/protocols/00_总协议_v4.3.md）
+- 角色：Gemini=设计总大脑（网页与 3D 生态业务、商品建模的 L1–L5 全流程，负责 L4 复核；不施工）；Antigravity=前端施工总方（视觉、功能、交互全部）；Codex=后端施工与安全兜底（真实数据、前端接口与契约、Worker、智能体后端、权限/支付/资源签名；自行跑沙盒）；ChatGPT=技术逻辑与合规顾问（只审不写）；用户=唯一批准人。
+- **Cursor 暂停，不启动**（05）。
+- 施工只按 design/<类别>/<事项>/L5/vNN；L5 不可变，是唯一路线。
+- 后端（workers/、contracts/、真实数据、资金/签名/权限代码）只能由 Codex 施工；前端不得改后端，后端不得改前端视觉层。
+- Codex 权限（v4.3，20 v1.1 与 25）：可读取 GitHub、Drive（只读）、Cloudflare（只读）；可在 cx/、cx-u/、cx-p3/ 工作分支新增；**修改、删除、合入与一切 Cloudflare 变更必须有用户批准单（approvals/，只能由 gov 分支提交）**；每次修改后在线说明并入库 delivery/<分支>/CHANGE_NOTE.md，合入时删除该 .md。
+- 真实数据只在 Codex 的沙盒/模拟轮中读取；送审材料不含真实数据与密钥。
+- 复核门：前端产出 Gemini →（推荐）ChatGPT →（涉及支付/订单/签名/权限的 diff）Codex；3D 方案 Gemini 批复即推进，ChatGPT/Codex 打回必须补丁重做（PATCH_R<n>.md）。复核结论必须回代码核对（CHECKED_AGAINST）。送审模板见 21。
+- 配额两池独立：AG 池（Antigravity）与 CX 池（Codex），不得互相挪用（15 v6）。
+- 交付必须登记上传人：每个交付节点 `交付元数据/UPLOAD_SOURCE.md`（11 v2.2 §9）。
+- 变体/精细度/可能性/后端改动：一律 申请→复核（前端 Gemini；后端不经 Gemini）→用户批准（requests/）。
+- 现有源数据受保护（protected-data.json）；Checkout 源码/功能/布局不得修改；品牌词不翻译。
+- 路径所有权由 scripts/check_gates.sh 强制，分支前缀 ag/ ag-u/ cx/ cx-u/ cx-p3/ design/ gov/（cu/ 已暂停）。
+- 自动跑（v4.1 已批准，见 22）：ag-u/* 与 cx-u/* 可自动迭代，可能性可自动延伸（EASY 立即跑；HARD 记录后待当前项目完成再汇报）；**合入必须用户批准**。
+- P3 精密化加固（23）：cx-p3/* 只写 p3/，基线须 ≥80 分，目标 95–120；不改原文件，合入须批准。
+- 工具（24）：只用 tools/TOOL_POLICY.json 白名单内工具；Wrangler 本地（--local）随时可用；Cloudflare 变更（deploy、远程 D1/KV/R2 写入、绑定等）须有 CF 批准单且命令逐字匹配，并在 TOOL_LOG 写 `APPROVAL: CF-<id>`；login 与 secret 的值由用户自行设置；表外工具不得安装。
+- 疑问一次问完；开工后只提交 change/CR-*.md。
