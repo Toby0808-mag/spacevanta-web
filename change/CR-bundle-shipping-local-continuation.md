@@ -121,7 +121,7 @@
 - Shipping `/health`、`/markets` 返回 200，版本为线上 `001H-R47.1-AIR-ONLY-GUIDANCE-PRIORITY)，fallback tiers 为 `[5, 8, 10])。只读健康结果显示 Bundle、Catalog bindings 可用。此前已执行的只读 `/quote` 12 次冒烟仍仅证明端点响应，不证明实现了双档 4/5/6 件货运福利或与 `/carrier-service` 同源。
 - 连接器的生产 D1 只读查询因缺少 `d1.read` / `d1.metadata_read` scope 返回 401；未查询生产 D1。未调用 Bundle `POST /bundle/evaluate`、admin、sync 或 Cron，因为已部署实现可能写入 `bundle_cart_idempotency`，与只读边界冲突。
 - 当前本地分支 `cx/bundle-shipping-cloud-audit` HEAD 基于 `2f34bb3`。仓库 Bundle 仍为旧 `BUNDLE-WORKER-010K)，Shipping 为旧 `001G-R39-FESTIVAL-POOL)，与线上模块化 Catalog/Bundle 及 Shipping R47.1 不同；未导入或覆盖线上源码。
-- 本地临时隔离模拟文件位于 `/private/tmp/spacevanta-bundle-shipping-sim/`，不在 Git 跟踪目录。使用本轮真实 Catalog US 41 商品 roster、实时 guidance 的 23 Regular/4 MTO 做目标机制模型，9 项逻辑冒烟通过：五池身份与资格汇总、整盒 3/4/5/6 折扣档、常规海运 4/5/6 档、真实 MTO/Regular 混装 4/5/6 档、6 件空运偏好封顶及偏远/升级费隔离、Air Only 不计海运件数、纯 Scene 无池归属、两类 eligibility 解耦、模拟 Bundle 与 Carrier Service 适配器同源调用同一函数。
+- 本地临时隔离模拟文件位于 `/private/tmp/spacevanta-bundle-shipping-sim/`，不在 Git 跟踪目录。使用本轮真实 Catalog US 41 商品 roster、实时 guidance 的 23 Regular/4 MTO 分类，以及与实时分类匹配的 26 行历史快照 freight-eligibility 标记做目标机制模型；4/5/6 件 sea/MTO 用例使用这些映射商品。base sea/air 运价为模拟输入；当前线上 guidance 未提供 `freight_discount_eligible` 或 Air Only 字段，14 个商品没有 guidance 映射。9 项逻辑冒烟通过：五池身份与资格汇总、整盒 3/4/5/6 折扣档、常规海运 4/5/6 档、MTO/Regular 混装 4/5/6 档、6 件空运偏好抵扣封顶及偏远/升级费隔离、Air Only 不计海运件数、纯 Scene 无池归属、两类 eligibility 解耦、模拟 Bundle 与 Carrier Service 适配器同源调用同一函数。
 - 上述 9 项是**目标规则的本地模拟 PASS**，不是现有 Worker 源码、wrangler 沙盒或三 Worker E2E PASS。Air Only 与纯 Scene 在本轮采用合成记录，仅验证边界逻辑；已部署 /quote 与本地 shipping 源没有展示本目标双档共享核心。综合线上市场清单与 shipping 分类缺口，本轮真实数据端到端验收 **FAIL / BLOCKED**，必须在源码变更前补齐 CA 41 款及 41 款 shipping 分类映射，并取得可只读核验 D1 的方式。
 - 本轮未修改 Worker 源码、D1、R2、Shopline 或 Cloudflare 配置/绑定/Cron/secret；未部署、未写入远端资源、未推送 Git。
 
