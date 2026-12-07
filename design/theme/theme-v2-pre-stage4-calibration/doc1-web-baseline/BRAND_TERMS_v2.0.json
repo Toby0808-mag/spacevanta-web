@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.0.0",
+  "issued_at": "2026-12-06T21:20:00+09:00",
+  "status": "LOCKED",
+  "html_enforcement": "translate=\"no\" class=\"notranslate\"",
+  "brand_assets": [
+    "SpaceVanta",
+    "Space Vanta"
+  ],
+  "business_and_mechanism_terms": [
+    "Bundle",
+    "MTO",
+    "Scene",
+    "Privilege",
+    "Season",
+    "Routine Saving",
+    "Lab-Verified"
+  ],
+  "policy_translation_rule": "MANUAL_ONLY — Shopline translation apps and AI auto-translation are strictly forbidden on Policy legal clauses.",
+  "legal_operator_verbatim": "Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (Dongguan, China · USCC: 91441900MAD1567G0A)",
+  "payment_collector_only_verbatim": "CHINA SHIPPING GROUPS LIMITED (Hong Kong) solely for Stripe payment collection (NEVER 'Sold by')."
+}

@@ -1,0 +1,9 @@
+# 批准单 REPO-MOD-<id>（模板，由用户复制填写）
+APPROVED_BY: user
+APPROVED_AT: <YYYY-MM-DD>
+BRANCH: <cx/...>
+SCOPE: <一句话说明>
+FILES:
+- <路径，或以 / 结尾的目录前缀>
+ROLLBACK: <回滚方式>
+STATUS: APPROVED

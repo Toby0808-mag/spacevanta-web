@@ -1,0 +1,6 @@
+# 批准单 MERGE-<分支安全名>（模板，由用户复制填写）
+APPROVED_BY: user
+APPROVED_AT: <YYYY-MM-DD>
+BRANCH: <cx/...>
+CHECKS_PASSED: yes
+STATUS: APPROVED

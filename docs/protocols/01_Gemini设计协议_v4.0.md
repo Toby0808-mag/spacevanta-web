@@ -44,4 +44,4 @@ Gemini 在 L2、L4、L5 阶段**应当**发起外部检查，并使用 21 的送
 任何设计稿不得要求改 Checkout 的功能或布局（10 §3）；购物车页、结账前后页面可设计，结账页本身不可。
 
 ## 7. 交付到仓库
-沿用 11 v2.1：Drive 直传优先；30 秒超时则生成可导入 Drive 的文档文件，或文字包兜底。仓库内设计件在 `design/<类别>/<事项>/…`（类别：theme、model-product、model-ecosystem、smart-model、softfx、cloudflare）。Gemini 的交付须附**上传人登记**（11 §9）。
+沿用 11 v2.2：Drive 直传优先；30 秒超时则生成可导入 Drive 的文档文件，或文字包兜底。仓库内设计件在 `design/<类别>/<事项>/…`（类别：theme、model-product、model-ecosystem、smart-model、softfx、cloudflare）。Gemini 的交付须附**上传人登记**（11 §9）。

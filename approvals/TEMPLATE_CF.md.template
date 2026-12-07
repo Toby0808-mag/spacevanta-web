@@ -1,0 +1,11 @@
+# 批准单 CF-<id>（模板，由用户复制填写）
+APPROVED_BY: user
+APPROVED_AT: <YYYY-MM-DD>
+EXPIRES: <YYYY-MM-DD HH:MM>（默认 72 小时）
+RESOURCES: <Worker 名 / D1 库名 / R2 桶 / 路由 / 域名>
+IRREVERSIBLE: no | yes（如为 yes，须注明备份或导出确认）
+CMDS:
+- <完整命令，逐字，如 wrangler deploy --env ...>
+ROLLBACK:
+- <完整回滚命令>
+STATUS: APPROVED

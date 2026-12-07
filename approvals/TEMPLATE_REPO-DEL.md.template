@@ -1,0 +1,9 @@
+# 批准单 REPO-DEL-<id>（模板，由用户复制填写）
+APPROVED_BY: user
+APPROVED_AT: <YYYY-MM-DD>
+BRANCH: <cx/...>
+SCOPE: <删除原因>
+FILES:
+- <路径>
+ROLLBACK: <从哪个提交恢复>
+STATUS: APPROVED
