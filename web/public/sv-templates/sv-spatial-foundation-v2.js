@@ -182,6 +182,16 @@
     return global.SVEcoStore || (global.SpaceVanta && global.SpaceVanta.ecoStore) || null;
   }
 
+  function getActiveBoxFromStore(store) {
+    if (!store || typeof store.getState !== 'function') return { box_id: 'box-1', slots: [] };
+    var st = store.getState();
+    var boxes = Array.isArray(st.boxes) ? st.boxes : [];
+    for (var i = 0; i < boxes.length; i++) {
+      if (boxes[i] && boxes[i].box_id === st.active_box_id) return boxes[i];
+    }
+    return boxes[0] || { box_id: 'box-1', slots: [] };
+  }
+
   function getRuntime() {
     return global.SVTemplateRuntime || null;
   }
@@ -645,6 +655,8 @@
     var tileBuf = null;
     var scaleBuf = null;
     var flipBuf = null;
+    var lastActiveHeroCardCount = 0;
+    var lastSlot0FlipRad = 0;
 
     function paintTileBase(tileIdx, bg, ink, headline, subline) {
       if (!atlasCtx) return;
@@ -785,8 +797,10 @@
       var scales = new Float32Array(instanceCount * 3);
       var flips = new Float32Array(instanceCount);
       var store = getStore();
-      var box = store && typeof store.getActiveBox === 'function' ? store.getActiveBox() : null;
+      var box = getActiveBoxFromStore(store);
       var slots = (box && box.slots) || [];
+      lastActiveHeroCardCount = curMode === 'bundle' ? slots.length : (curMode === 'scene' ? 1 : 1);
+      lastSlot0FlipRad = 0;
       var warmBevel = [
         [0.955, 0.922, 0.875],
         [0.945, 0.929, 0.895],
@@ -865,6 +879,7 @@
             if (ascensionState.flippedSlots[sl.sku_id]) {
               flipRad = Math.PI;
             }
+            if (i === 0) lastSlot0FlipRad = flipRad;
           } else {
             var bgIdx = i - slots.length;
             var col = bgIdx % 12;
@@ -1216,7 +1231,9 @@
           triangles: triCount,
           rafState: canvasHost ? canvasHost.getAttribute('data-sv-raf-state') : 'idle-paused',
           dprCap: isMobileViewport() ? MOBILE_DPR_CAP : DESKTOP_DPR_CAP,
-          fovDeg: isMobileViewport() ? MOBILE_FOV_DEG : DESKTOP_FOV_DEG
+          fovDeg: isMobileViewport() ? MOBILE_FOV_DEG : DESKTOP_FOV_DEG,
+          activeHeroCardCount: lastActiveHeroCardCount,
+          slot0FlipRad: lastSlot0FlipRad
         };
       }
     };
@@ -1344,7 +1361,7 @@
   function renderBundleStudio(el) {
     var store = getStore();
     var st = store ? store.getState() : { market: 'en-us', boxes: [{ slots: [] }] };
-    var box = (st.boxes && st.boxes.find(function (b) { return b.box_id === st.active_box_id; })) || (st.boxes && st.boxes[0]) || { slots: [] };
+    var box = getActiveBoxFromStore(store);
     var slots = box.slots || [];
     var summary = store && typeof store.getBoxSummary === 'function' ? store.getBoxSummary() : { count: slots.length, discount_percent: 0, formatted_total: '$0.00' };
     var isCa = st.market === 'en-ca' && st.ca_month1_gate;
@@ -1424,21 +1441,21 @@
       }
     }
 
-    // Right buyer-friendly mechanism rail
+    // Right buyer-friendly mechanism rail (calm paper hairlines, distributed trust copy)
     var rightRail = el.querySelector('[data-sv-asc-right-rail]');
     if (rightRail) {
       rightRail.innerHTML = ''
         + '<div class="sv-asc-mech-card">'
-        + '  <h3><span translate="no" class="notranslate">Routine Saving</span>: 5% – 10%</h3>'
-        + '  <p style="margin:0;">3 pcs = 5% off · 4–5 pcs = 8% off · 6 pcs = 10% off—delivered duties-paid from Dongguan.</p>'
+        + '  <h3><span translate="no" class="notranslate">Routine Saving</span> (5% / 8% / 10%)</h3>'
+        + '  <p style="margin:0;"><span translate="no" class="notranslate">Routine Saving</span> comes directly from single-box freight consolidation, never inflated flash sales.</p>'
         + '</div>'
         + '<div class="sv-asc-mech-card">'
-        + '  <h3>How to Customize</h3>'
-        + '  <p style="margin:0;">Click any filled card and choose <strong>Flip</strong> to read the hand-applied English ingredient &amp; allergen label, or tap <strong>Info</strong> for batch certificates.</p>'
+        + '  <h3>Inspect Any Piece</h3>'
+        + '  <p style="margin:0;">Flip any 3D card to check English ingredients, allergens, and its CNAS/PONY batch code.</p>'
         + '</div>'
         + '<div class="sv-asc-mech-card" data-sv-asc-mto-loop-box>'
         + '  <h3>Pair a 7-Day Custom Piece</h3>'
-        + '  <p style="margin:0 0 10px;">Add a laser-monogrammed craft tumbler directly into your box to co-ship in 7 days.</p>'
+        + '  <p style="margin:0 0 10px;">Add a laser-monogrammed tumbler directly into your box. Engraved in 48 hours and ships within 7 days.</p>'
         + '  <button type="button" class="sv-btn sv-btn--solid" style="width:100%;" data-sv-asc-mto-drop>Add Engraved Tumbler to Box</button>'
         + '</div>';
     }
@@ -1583,7 +1600,7 @@
         + '    <button type="button" class="sv-mini-chip-btn' + (ascensionState.scenePackMode === 'overlabel' ? ' is-active' : '') + '" data-sv-scene-label-toggle="overlabel">Dongguan Over-Label</button>'
         + '  </div>'
         + '  <p style="margin:0 0 6px;">' + packCopy + '</p>'
-        + '  <p style="margin:0;font-size:11px;color:var(--sv-ink-muted-v2);">All pieces in this setup consolidate into one duties-paid Dongguan parcel' + (preset.slug === 'scene-cocoa-moment' ? ' (chocolates dispatch insulated via Air DDP).' : '.') + '</p>'
+        + '  <p style="margin:0;font-size:11px;color:var(--sv-ink-muted-v2);">See both the original factory pack and our English ingredient over-label before you add this <span translate="no" class="notranslate">Scene</span>. Everything ships together in one DDP box; handmade chocolates dispatch separately by insulated Air DDP.</p>'
         + '</div>'
         + '<div class="sv-asc-cta-stack" data-sv-scene-3d-exits>'
         + '  <button type="button" class="sv-btn sv-btn--solid" data-sv-scene-add-all-3d>Add Full Routine to Box</button>'
@@ -1603,7 +1620,7 @@
     var z1 = el.querySelector('.sv-asc-z1-hud');
     if (z1) {
       z1.querySelector('[data-sv-asc-count]').textContent = preset.title;
-      z1.querySelector('[data-sv-asc-saving]').textContent = cards.length + ' curated pieces';
+      z1.querySelector('[data-sv-asc-saving]').textContent = cards.length + ' matched pieces';
       z1.querySelector('[data-sv-asc-total]').textContent = totalFormatted;
       var doneBtn = z1.querySelector('[data-sv-asc-done]');
       if (doneBtn) {
@@ -1667,15 +1684,17 @@
       }
     }
 
-    // MTO Right Rail
+    // MTO Right Rail (calm paper hairlines, zero engineer bracket hints)
     var rightRail = el.querySelector('[data-sv-asc-right-rail]');
     if (rightRail) {
       if (!isBespoke) {
+        var curLen = String(ascensionState.mtoEngraving || '').length;
         rightRail.innerHTML = ''
           + '<div class="sv-asc-mech-card">'
           + '  <h3>Live Laser Engraving</h3>'
-          + '  <label class="sv-asc-field"><span>Monogram / Text (max 24 chars)</span>'
-          + '    <input type="text" maxlength="24" value="' + String(ascensionState.mtoEngraving).replace(/"/g, '&quot;') + '" data-sv-mto-engrave-input>'
+          + '  <label class="sv-asc-field">'
+          + '    <span style="display:flex;justify-content:space-between;align-items:center;"><span>Monogram / Text</span><span style="font-weight:400;color:var(--sv-ink-muted-v2);font-variant-numeric:tabular-nums;" data-sv-mto-engrave-count>' + curLen + '/24</span></span>'
+          + '    <input type="text" maxlength="24" placeholder="Enter initials or short text" value="' + String(ascensionState.mtoEngraving).replace(/"/g, '&quot;') + '" data-sv-mto-engrave-input>'
           + '  </label>'
           + '  <label class="sv-asc-field" style="margin-top:8px;"><span>Craft Material Finish</span>'
           + '    <select data-sv-mto-finish>'
@@ -1687,7 +1706,7 @@
           + '</div>'
           + '<div class="sv-asc-mech-card" data-sv-trust-component="true">'
           + '  <h3>7-Day Consolidated Promise</h3>'
-          + '  <p style="margin:0;">48h laser engraving at our Dongguan workshop · Co-ships inside your active Bundle box within 7 days.</p>'
+          + '  <p style="margin:0;">Engraved in 48 hours at our Dongguan workshop. Co-ships inside your 7-day <span translate="no" class="notranslate">Bundle</span> box.</p>'
           + '</div>'
           + '<div class="sv-asc-cta-stack">'
           + '  <button type="button" class="sv-btn sv-btn--solid" data-sv-mto-add-to-bundle>Add Custom Piece to Bundle Box</button>'
@@ -1713,7 +1732,7 @@
           + '</div>'
           + '<div class="sv-asc-mech-card" data-sv-trust-component="true">'
           + '  <h3>$0 Deposit · 72h Engineering Quote</h3>'
-          + '  <p style="margin:0;">Zero payment on request. Our Dongguan engineers verify tolerances and drawings within 72 hours.</p>'
+          + '  <p style="margin:0;">$0 deposit upfront. Our engineers verify dimensions and reply with drawings and a firm quote within 72 hours.</p>'
           + (blockedTariff ? '<p style="margin:6px 0 0;color:var(--sv-ink);font-weight:600;">Heavy joinery carries high import tariffs for US/CA; select Stoneware Tray or Wall Niche.</p>' : '')
           + '</div>'
           + '<div class="sv-asc-cta-stack">'
@@ -1841,7 +1860,7 @@
         var t0 = performance.now();
         var slot = flipBtn.closest('.sv-instanced-slot');
         var idxAttr = Number(flipBtn.getAttribute('data-sv-card-flip') || 0);
-        var box = store && store.getActiveBox ? store.getActiveBox() : null;
+        var box = getActiveBoxFromStore(store);
         var slItem = box && box.slots && (box.slots[idxAttr] || box.slots[0]);
         var skuKey = (slot && slot.getAttribute('data-sv-sku')) || (slItem && slItem.sku_id);
         if (skuKey) {
@@ -2009,6 +2028,8 @@
       if (!target) return;
       if (target.hasAttribute('data-sv-mto-engrave-input')) {
         ascensionState.mtoEngraving = String(target.value || '').slice(0, 24);
+        var cntEl = el.querySelector('[data-sv-mto-engrave-count]');
+        if (cntEl) cntEl.textContent = ascensionState.mtoEngraving.length + '/24';
         var topNote = el.querySelector('.sv-asc-stage-topnote');
         if (topNote) topNote.textContent = 'Live Engraving: ' + (ascensionState.mtoEngraving || 'SPACE VANTA 01');
         if (ascensionState.renderer) {
@@ -2070,8 +2091,7 @@
     if (remLast) {
       remLast.addEventListener('click', function () {
         var store = getStore();
-        var st = store && store.getState();
-        var box = st && st.boxes && st.boxes[0];
+        var box = getActiveBoxFromStore(store);
         if (box && box.slots && box.slots.length) {
           triggerFlickRemove(box.slots[box.slots.length - 1].sku_id, null);
         }

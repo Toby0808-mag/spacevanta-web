@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-07T08:17:55.430Z",
+  "generated_at": "2026-12-07T12:40:06.834Z",
   "branch": "ag/theme-v2-stage4a",
-  "milestone": "Stage 4-A R1 Point-to-Point Polish (Phase 1)",
+  "milestone": "Stage 4-A R1 Hotfix v1.1 + De-AI Gate + Copy v2 (Phase 1)",
   "pageErrors": [],
   "consoleErrors": [],
   "screenshots": [
@@ -30,7 +30,7 @@
       "h1Lcp": "true",
       "heroImgNaturalWidth": 2048,
       "heroImgSrc": "cdn-verified: img-mvz16ae6-c255ea73.png?w=1200&h=1200",
-      "heroCardHeight": 488,
+      "heroCardHeight": 544,
       "contains4000K": false,
       "foundBrandTermsCount": 9,
       "missingBrandTerms": [],
@@ -38,17 +38,19 @@
       "smartShellMounted": true,
       "g0Hidden": true,
       "llmCallsCount": 0,
-      "lcpMs": 1088,
-      "clsScore": 0
+      "lcpMs": 1476,
+      "clsScore": 0,
+      "heroEmDashes": 0,
+      "heroDecorativePills": 0
     },
     "mobile": {
       "overflowX": 0,
       "heroImgLoaded": true,
       "contains4000K": false,
-      "heroCardHeight": 479
+      "heroCardHeight": 445
     },
     "offlineFallback": {
-      "heroFallbackSrc": "http://127.0.0.1:35225/public/sv-copy/samples/home-hero-4000k.webp",
+      "heroFallbackSrc": "http://127.0.0.1:34059/public/sv-copy/samples/home-hero-4000k.webp",
       "heroFallbackLoaded": true
     }
   },
@@ -113,8 +115,8 @@
       "dockPoolTabCount": 6,
       "dockThumbsLoaded": 12,
       "seoHashImmutable": true,
-      "ascendInpMs": 5.4,
-      "cardInpMs": 6.3,
+      "ascendInpMs": 4,
+      "cardInpMs": 2.9,
       "rendererStats": {
         "usingWebGL2": true,
         "instanceCount": 38,
@@ -122,7 +124,9 @@
         "triangles": 456,
         "rafState": "idle-paused",
         "dprCap": 1.75,
-        "fovDeg": 40
+        "fovDeg": 40,
+        "activeHeroCardCount": 2,
+        "slot0FlipRad": 3.141592653589793
       }
     },
     "mobile": {
@@ -131,6 +135,8 @@
       "hasEscText": false,
       "inlineSlotActionsHiddenOnMobile": true,
       "mobileSlotActionBarVisible": true,
+      "mobileSlot0Flipped": true,
+      "mobileFlipBtnLabelAfterFlip": "Front",
       "dockPoolTabsCount": 6,
       "dockThumbsLoaded": 12,
       "ctaSolidBg": "rgb(37, 35, 33)",
@@ -157,7 +163,7 @@
     "debugModeHudVisible": true,
     "retreatTo2d": {
       "state": "STATE_3_RETREAT_OR_2D",
-      "abortMs": 0,
+      "abortMs": 0.1,
       "maxContextsAfter": 0
     },
     "breakerTests": {
@@ -216,7 +222,7 @@
     "trackAAdded": true,
     "bespoke": {
       "bespokeCtx": "bespoke-mto",
-      "bespokeBg": "rgb(242, 233, 221)",
+      "bespokeBg": "rgb(231, 236, 242)",
       "blueprintWidthText": "  WIDTH: 1200 mm  DEPTH: 320 mm  $0 DEPOSIT · 72H QUOTE",
       "quoteStatusText": "Pre-Auth #MTO-1200X320 · $0 deposit · Engineer reply within 72h.",
       "hasBundleSlotClone": false
@@ -243,10 +249,48 @@
       "handoverOk": true
     },
     "t3_performance": {
-      "lcpMs": 1088,
+      "lcpMs": 1476,
       "clsScore": 0
     },
     "t4_externalFontCdnCount": 0
+  },
+  "fix1_activeBoxSync": {
+    "desktopActiveHeroCardCount": 2,
+    "desktopSlot0FlipRad": 3.1416,
+    "mobileSlot0Flipped": true,
+    "mobileFlipBtnLabelAfterFlip": "Front",
+    "box2RemoveLastOk": true,
+    "box2Details": {
+      "box2CountAfterAdd": 1,
+      "box1CountBefore": 2,
+      "box1CountAfter": 2,
+      "box2CountAfterRem": 0
+    }
+  },
+  "fix2_bespokeBgSettled": {
+    "waitMs": 360,
+    "expressBg": "rgb(243, 233, 220)",
+    "bespokeBg": "rgb(231, 236, 242)",
+    "expectedBespokeBg": "rgb(231, 236, 242)",
+    "settledExactMatch": true
+  },
+  "de_ai_audit": {
+    "bannedAiClicheHits": 0,
+    "bannedHitsDetail": [],
+    "maxEmDashesPerFold": 0,
+    "maxDecorativePillsPerFold": 0,
+    "distributedTrustCopyLoaded": true,
+    "heroHotspotsCopyReadyForR2": true,
+    "copyV2Meta": {
+      "loaded": true,
+      "sectorCount": 8,
+      "hotspotIds": [
+        "HP-01",
+        "HP-02",
+        "HP-03"
+      ],
+      "caOverridesReady": true
+    }
   },
   "fault_injection_6class": {
     "f1": {

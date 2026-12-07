@@ -1,0 +1,148 @@
+{
+  "schema_version": "2.0.0",
+  "target_code_path": "web/public/sv-copy/hero-and-trust-copy-v2.json",
+  "issued_at": "2026-12-07T21:15:00+09:00",
+  "tone_standard": "DE_AI_SLOP_VERIFIED (concrete, concise, human workshop voice; zero banned AI cliches; <=1 em-dash per fold)",
+  "brand_terms_notranslate": [
+    "SpaceVanta",
+    "Space Vanta",
+    "Bundle",
+    "MTO",
+    "Scene",
+    "Privilege",
+    "Season",
+    "Routine Saving",
+    "Lab-Verified"
+  ],
+  "homepage_hero": {
+    "eyebrow": "DONGGUAN PANTRY & TABLETOP STUDIO",
+    "h1": "Good mornings, packed into one box.",
+    "subline_desktop": "Specialty coffee, clean-label breakfasts, and compact bar tools that fit real apartment counters.",
+    "subline_mobile": "Specialty coffee, clean breakfasts, and compact bar tools in one duties-paid box.",
+    "primary_cta": {
+      "label": "Explore Scene Setups",
+      "href": "/pages/routines?from=home-hero"
+    },
+    "secondary_cta": {
+      "label": "Build Your Bundle (5–10% Off)",
+      "href": "/pages/bundles?from=home-hero"
+    },
+    "single_whisper_trust_line": "Duties paid upfront. Packed by our team in Dongguan.",
+    "r2_interactive_hotspots": [
+      {
+        "id": "HP-01",
+        "anchor_target": "30cm coffee corner & stoneware vessel",
+        "pin_label": "30cm Coffee Bar",
+        "eyebrow": "SCENE · READY TO LIVE",
+        "title": "A full coffee bar on 30cm of counter.",
+        "copy": "Paired single-origin beans, a 40-step burr grinder, and a ceramic tumbler. Take the full setup or swap any piece.",
+        "cta_label": "See This Scene",
+        "href": "/pages/routines?preset=morning-desk&from=home-hero",
+        "ca_month1_override": {
+          "pin_label": "30cm Bar Tools",
+          "title": "Compact tools built for narrow counters.",
+          "copy": "Manual burr grinder, stoneware vessels, and quick-dry mats sized for apartment counters.",
+          "href": "/pages/routines?preset=evening-tabletop&from=home-hero"
+        }
+      },
+      {
+        "id": "HP-02",
+        "anchor_target": "consolidated multi-item pantry box",
+        "pin_label": "3–6 Items · Save 5–10%",
+        "eyebrow": "BUNDLE · ROUTINE SAVING",
+        "title": "One parcel. Up to 10% back.",
+        "copy": "Pack 3 to 6 daily staples together so we pass the consolidated shipping savings straight back to you.",
+        "cta_label": "Build Your Bundle",
+        "href": "/pages/bundles?from=home-hero",
+        "ca_month1_override": {
+          "copy": "Combine 3 to 6 tabletop tools and custom craft pieces (Pools 4–5) in one CAD parcel.",
+          "href": "/pages/bundles?from=home-hero"
+        }
+      },
+      {
+        "id": "HP-03",
+        "anchor_target": "laser-engraved insulated ceramic tumbler",
+        "pin_label": "48h Custom Engraving",
+        "eyebrow": "MTO · MADE FOR YOU",
+        "title": "Laser-engraved in 48 hours.",
+        "copy": "Add your initials to a ceramic-lined tumbler or matcha set. Ships inside your regular 7-day box.",
+        "cta_label": "Open MTO Studio",
+        "href": "/pages/made-to-order?track=express&from=home-hero",
+        "ca_month1_override": null
+      }
+    ],
+    "r2_ecosystem_funnel_strip": [
+      {
+        "id": "funnel-scene",
+        "label": "Scene",
+        "sub": "Pre-matched setups",
+        "href": "/pages/routines?from=home-hero"
+      },
+      {
+        "id": "funnel-bundle",
+        "label": "Bundle",
+        "sub": "Mix 3–6, save 5–10%",
+        "href": "/pages/bundles?from=home-hero"
+      },
+      {
+        "id": "funnel-mto",
+        "label": "MTO",
+        "sub": "48h engraving & custom",
+        "href": "/pages/made-to-order?from=home-hero"
+      },
+      {
+        "id": "funnel-privilege",
+        "label": "Privilege",
+        "sub": "$0 bonus tasting",
+        "href": "/pages/privilege?from=home-hero"
+      }
+    ]
+  },
+  "distributed_trust_points_by_sector": {
+    "01_homepage_hero": {
+      "buyer_question": "Will I get hit with surprise customs fees?",
+      "trust_copy": "Duties paid upfront. Packed by our team in Dongguan.",
+      "placement": "Single quiet line beneath Hero CTAs (zero extra badges)."
+    },
+    "02_homepage_mid_craft_band": {
+      "buyer_question": "Is this a faceless dropshipping warehouse?",
+      "trust_copy": "Every box is inspected, labeled in English, and sealed by our own Dongguan team before departure.",
+      "link_label": "Inspect Batch Lab Reports",
+      "link_href": "/pages/quality-lab-reports"
+    },
+    "03_scene_routines": {
+      "buyer_question": "Will foreign food packs arrive with unreadable labels?",
+      "trust_copy": "See both the original factory pack and our English ingredient over-label before you add this Scene.",
+      "secondary_note": "Everything ships together in one DDP box. Handmade chocolates dispatch separately by insulated Air DDP."
+    },
+    "04_bundle_studio": {
+      "buyer_question": "Are these discounts fake markups, and are ingredients clean?",
+      "trust_copy": "Routine Saving (5% / 8% / 10%) comes directly from single-box freight consolidation, never inflated flash sales.",
+      "in_model_cue": "Flip any 3D card to check English ingredients, allergens, and its CNAS/PONY batch code."
+    },
+    "05_mto_studio": {
+      "buyer_question": "How long does custom work take, and do I pay before drawings are approved?",
+      "track_a_trust": "Engraved in 48 hours at our Dongguan workshop. Co-ships inside your 7-day Bundle box.",
+      "track_b_trust": "$0 deposit upfront. Our engineers verify dimensions and reply with drawings and a firm quote within 72 hours."
+    },
+    "06_pdp_single_item": {
+      "buyer_question": "Is this specific item actually lab-tested and safe?",
+      "trust_copy_template": "Batch {lab_batch_id} · {lab_standard} · View Lab Record",
+      "max_expositions_per_viewport": 2,
+      "companion_controls": [
+        "Original Pack vs English Over-Label Compare",
+        "Edge DDP Arrival Estimate"
+      ]
+    },
+    "07_collection_and_search": {
+      "buyer_question": "How do I filter out nuts, caffeine, or added sugar fast?",
+      "trust_copy": "Verified composition filters (Nut-Free, Caffeine-Free, 0g Added Sugar, Plant-Based) paired with clear Regular / MTO / Air Only dispatch tags."
+    },
+    "08_cart_lab_policy_footer": {
+      "cart_4b": "Local currency checkout (USD / GBP / CAD). Duties and taxes included. Verified transit damage refunded directly without return shipping.",
+      "lab_reports": "43 active batches verified by CNAS, ISO 17025, and PONY testing labs.",
+      "policy_and_footer_verbatim": "Space Vanta is operated exclusively by Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (Dongguan, China · USCC: 91441900MAD1567G0A). Payment collection is facilitated via CHINA SHIPPING GROUPS LIMITED (Hong Kong) solely for Stripe payment processing.",
+      "human_support": "Real People, Real Help: customer_service_center@spacevanta.com · WhatsApp +86 13377730863 (Mon–Sat, 12h reply)."
+    }
+  }
+}

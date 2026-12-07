@@ -51,6 +51,7 @@ A|verify/ag/stage4a_spatial_report.json
 A|web/components/sv-seo-head.html
 A|web/components/sv-seo-jsonld.html
 A|web/public/sv-copy/copy-v2.json
+A|web/public/sv-copy/hero-and-trust-copy-v2.json
 A|web/public/sv-copy/media-v3.json
 A|web/public/sv-copy/metadata-c03-v1.json
 A|web/public/sv-copy/samples/home-hero-4000k.webp

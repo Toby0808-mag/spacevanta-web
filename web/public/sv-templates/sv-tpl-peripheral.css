@@ -61,6 +61,13 @@
     padding: 20px 22px;
   }
 
+  .sv-periph-callout {
+    background: var(--sv-surface-warm);
+    border-left: 2px solid var(--sv-ink);
+    border-radius: 0;
+    padding: 14px 18px;
+  }
+
   .sv-periph-notice {
     background: var(--sv-paper-subtle);
     border: 1px solid var(--sv-border-warm);

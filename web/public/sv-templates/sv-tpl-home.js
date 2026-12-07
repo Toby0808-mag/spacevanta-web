@@ -25,13 +25,13 @@
     'morning-desk': {
       slug: 'morning-desk',
       title: 'Morning Pour-Over Desk',
-      subtitle: 'Specialty coffee beans paired with our 40-setting manual grinder—preview English over-labels and unlock 5%–10% Routine Saving inside one Dongguan parcel.',
+      subtitle: 'Specialty coffee beans paired with our 40-setting manual grinder. Preview English over-labels and unlock 5%–10% Routine Saving inside one Dongguan parcel.',
       accent: 'Sunlit Desk Setup',
       heroImage: 'https://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=1200&h=1200',
       heroFallback: '/public/sv-copy/samples/scene-coffee-4000k.webp',
       items: [
         { sku_id: '16076259261661764230551170', title: 'Organic Peruvian Specialty Coffee Beans', pool_number: 1, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 2200, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvxcclrd-0dbc5b9b.png?w=2048&h=2048' },
-        { sku_id: '16077342851613744237041170', title: 'Manual Coffee Grinder — 40 Grind Settings', pool_number: 5, fulfillment_type: 'mto_express', bundle_eligible: true, price_minor: 4200, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=2048&h=2048' },
+        { sku_id: '16077342851613744237041170', title: 'Manual Coffee Grinder (40 Grind Settings)', pool_number: 5, fulfillment_type: 'mto_express', bundle_eligible: true, price_minor: 4200, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=2048&h=2048' },
         { sku_id: '16077605699530158264661170', title: 'Sea Salt & Black Pepper Grinder Set', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 2600, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvyqdf0f-bb4d901e.png?w=2048&h=2048' }
       ]
     },
@@ -57,7 +57,7 @@
       heroFallback: '/public/sv-copy/samples/scene-choco-4000k.webp',
       items: [
         { sku_id: '16077605699530158264661170', title: 'Sea Salt & Black Pepper Grinder Set', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 2600, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvyqdf0f-bb4d901e.png?w=2048&h=2048' },
-        { sku_id: '16077342851613744237041170', title: 'Manual Coffee Grinder — 40 Grind Settings', pool_number: 5, fulfillment_type: 'mto_express', bundle_eligible: true, price_minor: 4200, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=2048&h=2048' },
+        { sku_id: '16077342851613744237041170', title: 'Manual Coffee Grinder (40 Grind Settings)', pool_number: 5, fulfillment_type: 'mto_express', bundle_eligible: true, price_minor: 4200, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=2048&h=2048' },
         { sku_id: '16075695105851478577721170', title: 'Handmade Filled Chocolate Gift Box (16 pieces)', pool_number: 5, fulfillment_type: 'air_only', bundle_eligible: true, price_minor: 3400, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvz06zqu-aa8962cc.png?w=2048&h=2048' }
       ]
     }
@@ -161,7 +161,7 @@
               var li = document.createElement('li');
               li.className = 'sv-scene-sku-row';
               var name = document.createElement('span');
-              name.textContent = it.title + ' · ' + (POOL_LABELS[it.pool_number] || 'Curated');
+              name.textContent = it.title + ' · ' + (POOL_LABELS[it.pool_number] || 'Essentials');
               li.appendChild(name);
               li.appendChild(renderFulfillmentPill(it.fulfillment_type));
               return li;

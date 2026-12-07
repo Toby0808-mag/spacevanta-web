@@ -678,12 +678,18 @@
   }
 
   .sv-asc-mech-card {
-    padding: 12px 14px;
-    border-radius: 10px;
-    background: var(--sv-surface-warm);
-    border: 1px solid var(--sv-border-warm);
+    padding: 0 0 14px;
+    border: none;
+    border-bottom: 1px solid var(--sv-border-warm);
+    border-radius: 0;
+    background: transparent;
     font-size: 12px;
     line-height: 1.55;
+  }
+
+  .sv-asc-mech-card:last-of-type {
+    border-bottom: none;
+    padding-bottom: 0;
   }
 
   .sv-asc-mech-card h3 {
