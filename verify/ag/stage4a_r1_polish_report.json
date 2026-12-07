@@ -1,0 +1,307 @@
+{
+  "generated_at": "2026-12-07T08:17:55.430Z",
+  "branch": "ag/theme-v2-stage4a",
+  "milestone": "Stage 4-A R1 Point-to-Point Polish (Phase 1)",
+  "pageErrors": [],
+  "consoleErrors": [],
+  "screenshots": [
+    "01_home_desktop_1440x900_palette_v2.png",
+    "02_pool11_trust_policy_desktop_1440x900.png",
+    "03_pool12_about_760px_desktop.png",
+    "04_pool12_journal_760px_desktop.png",
+    "05_pool13_404_desktop_1440x900.png",
+    "06_bundle_ascended_desktop_1440x900.png",
+    "07_scene_1plusN_ascended_desktop_1440x900.png",
+    "08_mto_ascended_desktop_1440x900.png",
+    "09_home_mobile_375x812_palette_v2.png",
+    "10_pool11_trust_policy_mobile_375x812.png",
+    "11_bundle_ascended_mobile_375x812.png",
+    "12_scene_mobile_375x812.png"
+  ],
+  "externalFontCdnRequests": [],
+  "r1_01_home": {
+    "desktop": {
+      "overflowX": 0,
+      "htmlPersp": "none",
+      "bodyPersp": "none",
+      "mainPersp": "none",
+      "h1Font": "\"Cormorant Garamond\", Georgia, \"Times New Roman\", serif",
+      "h1Opacity": "1",
+      "h1Lcp": "true",
+      "heroImgNaturalWidth": 2048,
+      "heroImgSrc": "cdn-verified: img-mvz16ae6-c255ea73.png?w=1200&h=1200",
+      "heroCardHeight": 488,
+      "contains4000K": false,
+      "foundBrandTermsCount": 9,
+      "missingBrandTerms": [],
+      "trustFontHasSerif": false,
+      "smartShellMounted": true,
+      "g0Hidden": true,
+      "llmCallsCount": 0,
+      "lcpMs": 1088,
+      "clsScore": 0
+    },
+    "mobile": {
+      "overflowX": 0,
+      "heroImgLoaded": true,
+      "contains4000K": false,
+      "heroCardHeight": 479
+    },
+    "offlineFallback": {
+      "heroFallbackSrc": "http://127.0.0.1:35225/public/sv-copy/samples/home-hero-4000k.webp",
+      "heroFallbackLoaded": true
+    }
+  },
+  "r1_02_policy": {
+    "desktop": {
+      "overflowX": 0,
+      "mainWidth": 760,
+      "hasPaletteExt": false,
+      "hasSpatialJs": false,
+      "hasEditorialDisplay": 0,
+      "g0Count": 0,
+      "translationLock": "NO_VARIANT",
+      "leaksProtocolWords": false,
+      "marketThHeight": 45,
+      "currencyThHeight": 45
+    },
+    "mobile": {
+      "overflowX": 0,
+      "tableHidden": true,
+      "marketCardsVisible": true,
+      "marketCardsCount": 3,
+      "leaksProtocolWords": false
+    }
+  },
+  "r1_03_about": {
+    "overflowX": 0,
+    "colWidth": 712,
+    "stepsColumnCount": 1,
+    "stepNumColor": "rgb(37, 35, 33)",
+    "stepNumIsBlueSeam": false,
+    "hasSceneLink": true,
+    "hasBundleLink": true
+  },
+  "r1_04_journal": {
+    "overflowX": 0,
+    "colWidth": 712,
+    "journalColumnCount": 1,
+    "eyebrow": "Space Vanta JOURNAL · COMPACT LIVING & DAILY RITUALS",
+    "hasDesktopWord": false,
+    "contains4000K": false,
+    "hasSceneLink": true,
+    "hasBundleLink": true
+  },
+  "r1_05_404": {
+    "overflowX": 0,
+    "bgColor": "rgb(247, 241, 231)",
+    "exitLinksCount": 3
+  },
+  "r1_06_bundle": {
+    "desktop": {
+      "ascensionState": "STATE_2_ASCENDED",
+      "rafIdleFrozen": true,
+      "debugHudHiddenByDefault": true,
+      "buyerUiCleanOfDebugJargon": true,
+      "headingFont": "\"Cormorant Garamond\", Georgia, \"Times New Roman\", serif",
+      "leftInfoOpen": true,
+      "leftInfoSlotClearancePx": 211,
+      "leftInfoSlotCollision": false,
+      "slot0Flipped": true,
+      "boxCountAfterMtoDrop": 2,
+      "ctaSolidBg": "rgb(37, 35, 33)",
+      "dockPoolTabCount": 6,
+      "dockThumbsLoaded": 12,
+      "seoHashImmutable": true,
+      "ascendInpMs": 5.4,
+      "cardInpMs": 6.3,
+      "rendererStats": {
+        "usingWebGL2": true,
+        "instanceCount": 38,
+        "drawCalls": 1,
+        "triangles": 456,
+        "rafState": "idle-paused",
+        "dprCap": 1.75,
+        "fovDeg": 40
+      }
+    },
+    "mobile": {
+      "z1HeightPx": 62,
+      "exitBtnText": "Close",
+      "hasEscText": false,
+      "inlineSlotActionsHiddenOnMobile": true,
+      "mobileSlotActionBarVisible": true,
+      "dockPoolTabsCount": 6,
+      "dockThumbsLoaded": 12,
+      "ctaSolidBg": "rgb(37, 35, 33)",
+      "dockRightEdgeOk": true
+    },
+    "mobileAmbient": {
+      "overflowX": 0,
+      "ambientTouchAction": "pan-y",
+      "negotiation": {
+        "tier": "L2_HOTSPOT_R2",
+        "allowedLod": "4k",
+        "maxTexturePx": 4096,
+        "allow8k12k": false,
+        "dprCap": 1.5,
+        "fovDeg": 36,
+        "rendererBackend": "webgl2",
+        "arSlot": {
+          "tier": "L4_AR_ENHANCED_RESERVED_EMPTY",
+          "supported": false,
+          "reserved": true
+        }
+      }
+    },
+    "debugModeHudVisible": true,
+    "retreatTo2d": {
+      "state": "STATE_3_RETREAT_OR_2D",
+      "abortMs": 0,
+      "maxContextsAfter": 0
+    },
+    "breakerTests": {
+      "pre": {
+        "tripped": true,
+        "stage": "preflight",
+        "targetTier": "r1",
+        "reasons": [
+          "SAVE_DATA"
+        ]
+      },
+      "l1": {
+        "level": 1,
+        "action": "THROTTLE_DPR1_NO_MSAA",
+        "fps": 30,
+        "sustainedMs": 1500,
+        "dpr": 1,
+        "msaa": false,
+        "preserveFovAndTactile": true
+      },
+      "l2": {
+        "level": 2,
+        "action": "FALLBACK_2D",
+        "fps": 20,
+        "sustainedMs": 1500,
+        "viewMode": "2d",
+        "webglActive": 0
+      }
+    },
+    "hiRes8k12kReqs": 0
+  },
+  "r1_07_scene": {
+    "desktop": {
+      "mode": "scene",
+      "paletteCtx": "coffee-ritual",
+      "hasBundleSlotClone": false,
+      "hasBundleSavingClone": false,
+      "pieceCardsCount": 3,
+      "hasOverlabelToggle": true,
+      "exitsCount": 3,
+      "hotspotPinsCount": 3,
+      "thumbsLoaded": 3
+    },
+    "mobile": {
+      "overflowX": 0,
+      "heroImgLoaded": true,
+      "contains4000K": false,
+      "containsInstancedJargon": false,
+      "ctaText": "Explore Routine in 3D",
+      "ctaSolidBg": "rgb(37, 35, 33)"
+    }
+  },
+  "r1_08_mto": {
+    "expressCtx": "express-custom",
+    "expressBg": "rgb(243, 233, 220)",
+    "trackAAdded": true,
+    "bespoke": {
+      "bespokeCtx": "bespoke-mto",
+      "bespokeBg": "rgb(242, 233, 221)",
+      "blueprintWidthText": "  WIDTH: 1200 mm  DEPTH: 320 mm  $0 DEPOSIT · 72H QUOTE",
+      "quoteStatusText": "Pre-Auth #MTO-1200X320 · $0 deposit · Engineer reply within 72h.",
+      "hasBundleSlotClone": false
+    }
+  },
+  "r1_telemetry_T1_to_T4": {
+    "t1_slot0Flipped": true,
+    "t2_popstateRetreat": {
+      "stateAfterPop": "STATE_0_AMBIENT",
+      "overlayHidden": true,
+      "pathname": "/pages/bundles",
+      "sameRoute": true
+    },
+    "t3_deleteUndo": {
+      "before": 2,
+      "afterDelete": 1,
+      "afterUndo": 2,
+      "restored": true
+    },
+    "t3_smartShellHandover": {
+      "ctxBefore": 1,
+      "ctxDuring": 1,
+      "ctxAfter": 1,
+      "handoverOk": true
+    },
+    "t3_performance": {
+      "lcpMs": 1088,
+      "clsScore": 0
+    },
+    "t4_externalFontCdnCount": 0
+  },
+  "fault_injection_6class": {
+    "f1": {
+      "fault": "MISSING_ANCHOR",
+      "recoveredSilently": true,
+      "consoleErrors": 0,
+      "fallbackMode": "r1-or-2d",
+      "reason": "MISSING_MOUNT"
+    },
+    "f2": {
+      "fault": "SHA256_MISMATCH",
+      "recoveredSilently": true,
+      "consoleErrors": 0,
+      "fallbackMode": "2d",
+      "reason": "SHA256_MISMATCH"
+    },
+    "f3": {
+      "fault": "MALFORMED_FX_PROFILE",
+      "recoveredSilently": true,
+      "consoleErrors": 0,
+      "fallbackMode": "r1-or-2d",
+      "reason": "MALFORMED_CONFIG"
+    },
+    "f4": {
+      "fault": "TIMEOUT_3000MS",
+      "recoveredSilently": true,
+      "consoleErrors": 0,
+      "fallbackMode": "2d",
+      "reason": "TIMEOUT_3000MS"
+    },
+    "f5": {
+      "fault": "WEBGL_CONTEXT_LOST",
+      "recoveredSilently": true,
+      "consoleErrors": 0,
+      "fallbackMode": "2d",
+      "reason": "WEBGL_CONTEXT_LOST",
+      "storePreserved": true
+    },
+    "f6": {
+      "fault": "UNTRUSTED_R2_ORIGIN",
+      "recoveredSilently": true,
+      "consoleErrors": 0,
+      "fallbackMode": "2d",
+      "reason": "MALFORMED_CONFIG"
+    }
+  },
+  "exclusion_zone_guard": {
+    "checkout": {
+      "svSpatialLoaded": false,
+      "g0Count": 0
+    },
+    "cart": {
+      "g0Count": 0,
+      "webglActive": 0
+    },
+    "trustPolicyG0Count": 0
+  }
+}

@@ -60,8 +60,15 @@
     if (mtoStudioStage && !mtoStudioStage.querySelector('.sv-mto-studio-poster')) {
       var poster = document.createElement('img');
       poster.className = 'sv-real-photo sv-mto-studio-poster';
-      poster.src = 'https://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=2048&h=2048';
-      poster.alt = 'Manual Coffee Grinder 40 Grind Settings MTO 4000K Craft Workbench';
+      poster.src = 'https://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=1200&h=1200';
+      poster.setAttribute('data-sv-fallback-src', '/public/sv-copy/samples/home-hero-4000k.webp');
+      poster.onerror = function () {
+        if (this.dataset.svFallbackSrc && !this.dataset.svFallbackTried) {
+          this.dataset.svFallbackTried = '1';
+          this.src = this.dataset.svFallbackSrc;
+        }
+      };
+      poster.alt = 'Manual Coffee Grinder Craft Workbench';
       poster.decoding = 'sync';
       mtoStudioStage.appendChild(poster);
     }
@@ -190,7 +197,7 @@
           rt.fetchMtoManifestV2('mto-workbench-r3').then(function (m) {
             var pill = root.querySelector('[data-sv-mto-manifest-status]');
             if (pill && m && m.deferred) {
-              pill.textContent = 'M-E r3 Spatial Workbench · Graceful Fallback Ready';
+              pill.setAttribute('data-sv-mto-manifest-ready', 'true');
             }
           });
         }

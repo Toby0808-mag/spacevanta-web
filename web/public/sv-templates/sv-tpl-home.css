@@ -133,9 +133,16 @@
     background: var(--sv-surface-warm);
   }
 
+  [data-sv-template="home-v2"] .sv-real-photo {
+    filter: brightness(0.982) contrast(0.996);
+    background: var(--sv-surface-warm);
+  }
+
+  [data-sv-template="home-v2"] .sv-editorial-figure__art img,
   [data-sv-template="home-v2"] .sv-editorial-figure__art svg {
     width: 100%;
     height: 100%;
+    object-fit: cover;
     display: block;
   }
 
@@ -193,9 +200,11 @@
     background: var(--sv-paper-subtle);
   }
 
+  [data-sv-template="home-v2"] .sv-home-scene__visual img,
   [data-sv-template="home-v2"] .sv-home-scene__visual svg {
     width: 100%;
     height: 100%;
+    object-fit: cover;
     display: block;
   }
 

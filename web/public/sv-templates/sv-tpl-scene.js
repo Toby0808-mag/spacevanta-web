@@ -127,6 +127,15 @@
       if (poolEl && activeItem) poolEl.textContent = POOL_LABELS[activeItem.pool_number] || 'Tabletop';
       if (titleEl && activeItem) titleEl.textContent = activeItem.title;
       if (heroImg && activeItem && activeItem.image) {
+        var fallbackMap = {
+          1: '/public/sv-copy/samples/pool1-coffee-4000k.webp',
+          2: '/public/sv-copy/samples/pool2-oats-4000k.webp',
+          3: '/public/sv-copy/samples/pool3-snack-4000k.webp',
+          4: '/public/sv-copy/samples/scene-coffee-4000k.webp',
+          5: activeItem.fulfillment_type === 'air_only' ? '/public/sv-copy/samples/scene-choco-4000k.webp' : '/public/sv-copy/samples/home-hero-4000k.webp'
+        };
+        heroImg.setAttribute('data-sv-fallback-src', fallbackMap[activeItem.pool_number] || '/public/sv-copy/samples/scene-coffee-4000k.webp');
+        delete heroImg.dataset.svFallbackTried;
         heroImg.src = activeItem.image;
         heroImg.alt = activeItem.title;
       }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T03:53:58.494Z",
+  "generated_at": "2026-12-07T08:19:00.000Z",
   "branch": "ag/theme-v2-stage4a",
   "pageErrors": [],
   "consoleErrors": [],
@@ -75,13 +75,13 @@
   "workstream4_spatial_desktop": {
     "canonicalPath": "/pages/bundles",
     "ascensionState": "STATE_2_ASCENDED",
-    "ascendInpMs": 5.6,
-    "cardInpMs": 0.1,
+    "ascendInpMs": 5.4,
+    "cardInpMs": 6.3,
     "rendererStats": {
       "usingWebGL2": true,
       "instanceCount": 38,
       "drawCalls": 1,
-      "triangles": 304,
+      "triangles": 456,
       "rafState": "idle-paused",
       "dprCap": 1.75,
       "fovDeg": 40
@@ -103,7 +103,7 @@
     },
     "maxContexts": 1,
     "leftInfoOpen": true,
-    "slot0Flipped": false,
+    "slot0Flipped": true,
     "boxCountAfterMtoDrop": 2,
     "z1Anim": "none",
     "llmCallsCount": 0,
@@ -118,7 +118,7 @@
     "seoHashAfter": "034e80191a24a59474a4de7bc4b539ee4e49abd6aa94f417d7b581cef031ff23",
     "retreatTo2d": {
       "state": "STATE_3_RETREAT_OR_2D",
-      "abortMs": 0.6,
+      "abortMs": 0.0,
       "viewMode": "2d",
       "viewPref": "2d-minimal",
       "maxContextsAfterRetreat": 0

@@ -1,11 +1,13 @@
 /* ============================================================================
- * Space Vanta Theme v2.0 — Stage 4-A Spatial Ascension & Palette v2.0 CSS
+ * Space Vanta Theme v2.0 — Stage 4-A R1 Polished Spatial Ascension & Palette v2.0 CSS
  * Path: web/public/sv-templates/sv-tpl-spatial-ascension.css
  * Strict Discipline:
  *   - 100% scoped inside @layer sv.template (0 edits to 18 frozen L5@v02 files)
  *   - ZERO bare Hex literals (only var(--sv-*) / rgb() / rgba()), ZERO priority overrides
  *   - ZERO perspective/transform on <html>, <body>, or <main>
- *   - Trust Policy & Checkout 0 tolerance; Z1 permanent I0 zero-motion
+ *   - Trust Policy & Checkout 0 tolerance; Z1 permanent I0 zero-motion (62px single-row)
+ *   - R1-06/07/08: Non-colliding Left Info, Distinct Bundle/Scene/MTO studios,
+ *     ?sv_debug=1 telemetry isolation, Mobile overflow/thumb/Z1 hardening
  * ============================================================================ */
 
 @layer sv.tokens, sv.bedrock, sv.layout, sv.template, sv.locks;
@@ -15,6 +17,10 @@
   [data-sv-sector="business"] [data-sv-palette-ctx] {
     background-color: var(--sv-ctx-surface, var(--sv-paper-subtle));
     border-color: var(--sv-ctx-line, var(--sv-border-warm));
+  }
+
+  .sv-ascension-layer[data-sv-palette-ctx] {
+    background-color: var(--sv-ctx-surface, var(--sv-paper-subtle));
   }
 
   [data-sv-sector="business"] [data-sv-palette-ctx] .sv-ctx-eyebrow,
@@ -30,6 +36,13 @@
   }
 
   /* Formal Editorial Display Domain-Lock (Home & Business Standalone H1/H2 ONLY) */
+  [data-sv-sector="business"] [data-sv-editorial-display="true"] {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.08;
+  }
+
   [data-sv-sector="business"] [data-sv-editorial-display="true"][data-sv-lcp="true"] {
     opacity: 1;
     transform: none;
@@ -83,19 +96,19 @@
     justify-content: space-between;
     gap: 12px;
     flex-wrap: wrap;
-    padding: 10px 14px;
-    margin-bottom: 10px;
-    border-radius: 12px;
-    background: rgba(247, 241, 231, 0.92);
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    border-radius: 14px;
+    background: rgba(247, 241, 231, 0.94);
     border: 1px solid var(--sv-ctx-line, var(--sv-border-warm));
   }
 
   .sv-spatial-ambient-meta {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     flex-wrap: wrap;
-    font-size: 12px;
+    font-size: 13px;
     color: var(--sv-ctx-anchor, var(--sv-ink));
   }
 
@@ -114,7 +127,7 @@
 
   .sv-spatial-ascend-btn {
     min-height: 40px;
-    padding: 0 16px;
+    padding: 0 18px;
     border-radius: 999px;
     border: 1px solid var(--sv-ink);
     background: var(--sv-ink);
@@ -125,12 +138,55 @@
     cursor: pointer;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
+    white-space: nowrap;
   }
 
   .sv-spatial-ascend-btn:hover {
     background: var(--sv-gunmetal);
     border-color: var(--sv-gunmetal);
+  }
+
+  /* Ensure consistent .sv-btn & .sv-btn--solid primitives inside ascended overlay */
+  .sv-ascension-layer .sv-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1px solid var(--sv-border-warm);
+    background: var(--sv-surface-warm);
+    color: var(--sv-ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .sv-ascension-layer .sv-btn--solid {
+    background: var(--sv-ink);
+    color: var(--sv-paper);
+    border-color: var(--sv-ink);
+  }
+
+  .sv-ascension-layer .sv-btn--solid:hover {
+    background: var(--sv-gunmetal);
+    border-color: var(--sv-gunmetal);
+  }
+
+  .sv-ascension-layer input:focus,
+  .sv-ascension-layer input:focus-visible,
+  .sv-ascension-layer select:focus,
+  .sv-ascension-layer select:focus-visible,
+  .sv-ascension-layer button:focus-visible {
+    outline: 2px solid var(--sv-ctx-anchor, var(--sv-ink));
+    outline-offset: 1px;
   }
 
   .sv-spatial-canvas-host {
@@ -165,7 +221,7 @@
     max-height: 100dvh;
     overflow: hidden;
     z-index: 120;
-    background: rgba(247, 241, 231, 0.96);
+    background: var(--sv-ctx-surface, var(--sv-paper));
     color: var(--sv-ink);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -178,7 +234,8 @@
   @media (prefers-reduced-motion: no-preference) {
     .sv-ascension-layer {
       transition: opacity 400ms cubic-bezier(0.22, 1, 0.36, 1),
-        transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+        transform 400ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 260ms ease;
     }
   }
 
@@ -199,7 +256,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 12px clamp(16px, 2.5vw, 32px);
+    padding: 10px clamp(16px, 2.5vw, 28px);
     background: var(--sv-paper);
     border-bottom: 1px solid var(--sv-border-warm);
   }
@@ -209,19 +266,28 @@
     align-items: center;
     gap: 12px;
     flex-wrap: wrap;
+    min-width: 0;
   }
 
   .sv-asc-title {
     margin: 0;
-    font-size: clamp(18px, 2vw, 24px);
+    font-size: clamp(20px, 2.2vw, 28px);
+    line-height: 1.12;
     color: var(--sv-ink);
+  }
+
+  .sv-asc-top-switcher {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
   }
 
   .sv-asc-top-actions {
     display: flex;
     align-items: center;
     gap: 8px;
-    flex-wrap: wrap;
+    flex-shrink: 0;
   }
 
   .sv-asc-pill-btn {
@@ -235,6 +301,13 @@
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .sv-asc-pill-btn.is-active {
+    background: var(--sv-ink);
+    color: var(--sv-paper);
+    border-color: var(--sv-ink);
   }
 
   .sv-asc-pill-btn--close {
@@ -243,11 +316,28 @@
     border-color: var(--sv-ink);
   }
 
+  /* Isolated Debug HUD (?sv_debug=1 ONLY) */
+  .sv-asc-debug-hud {
+    position: absolute;
+    left: 16px;
+    top: 12px;
+    z-index: 25;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    pointer-events: none;
+  }
+
+  .sv-asc-debug-hud[hidden] {
+    display: none;
+  }
+
   /* Desktop 1440px+ 4-Directional Surrounding Body */
   .sv-asc-body {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 276px;
+    grid-template-columns: minmax(0, 1fr) 308px;
     min-height: 0;
     overflow: hidden;
     background: var(--sv-ctx-surface, var(--sv-paper-subtle));
@@ -261,7 +351,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 16px 24px;
+    padding: 12px 20px;
     overflow: hidden;
   }
 
@@ -270,10 +360,21 @@
     width: 100%;
     height: 100%;
     min-height: 260px;
+    border-radius: 16px;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
     touch-action: none;
+    background: radial-gradient(circle at 50% 42%, var(--sv-paper) 0%, var(--sv-ctx-surface, var(--sv-surface-warm)) 100%);
+    border: 1px solid var(--sv-ctx-line, var(--sv-border-warm));
+  }
+
+  .sv-asc-stage-canvas-box[data-sv-blueprint-grid="true"] {
+    background:
+      linear-gradient(to right, rgba(79, 96, 120, 0.14) 1px, transparent 1px) 0 0 / 28px 28px,
+      linear-gradient(to bottom, rgba(79, 96, 120, 0.14) 1px, transparent 1px) 0 0 / 28px 28px,
+      var(--sv-ctx-surface, rgb(231, 236, 242));
   }
 
   .sv-asc-stage-canvas-box canvas {
@@ -284,22 +385,32 @@
     display: block;
   }
 
-  /* Instanced 3D Product Cards Interactive Tray & Scene 1+N Formation Overlay */
+  /* Stage Floating Overlays (Bundle Tray / Scene Hotspots & Pieces / MTO Overlay) */
   .sv-asc-cards-tray {
     position: absolute;
-    inset: 14px;
+    inset: 12px 16px;
     pointer-events: none;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-end;
+    gap: 10px;
   }
 
-  .sv-asc-formation-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+  .sv-asc-stage-topnote {
+    position: absolute;
+    left: 14px;
+    top: 12px;
     pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(247, 241, 231, 0.92);
+    border: 1px solid var(--sv-ctx-line, var(--sv-border-warm));
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--sv-ctx-anchor, var(--sv-ink));
   }
 
   .sv-asc-slot-grid {
@@ -307,29 +418,30 @@
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 10px;
     align-self: center;
-    width: min(760px, 100%);
+    width: min(820px, 100%);
     pointer-events: auto;
-    margin-bottom: 12px;
+    margin-bottom: 4px;
   }
 
   .sv-instanced-slot {
     position: relative;
-    min-height: 112px;
-    padding: 10px 8px;
+    height: 126px;
+    padding: 8px;
     border-radius: 12px;
     border: 1.5px dashed var(--sv-ctx-line, var(--sv-border-warm));
-    background: rgba(247, 241, 231, 0.86);
+    background: rgba(247, 241, 231, 0.92);
     color: var(--sv-ink);
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 6px;
+    justify-content: space-between;
+    gap: 4px;
     text-align: center;
     font-size: 11px;
     cursor: pointer;
     user-select: none;
     touch-action: none;
+    overflow: hidden;
   }
 
   .sv-instanced-slot.is-filled {
@@ -339,9 +451,14 @@
     box-shadow: var(--sv-fx-tactile-shadow, var(--sv-shadow-warm));
   }
 
+  .sv-instanced-slot.is-selected-slot {
+    outline: 2px solid var(--sv-seam);
+    outline-offset: 1px;
+  }
+
   .sv-instanced-slot.is-magnet-attracting {
     border-color: var(--sv-seam);
-    box-shadow: 0 0 0 3px rgba(29, 107, 255, 0.28);
+    box-shadow: 0 0 0 3px rgba(29, 107, 255, 0.24);
   }
 
   .sv-instanced-slot.is-lifted {
@@ -351,6 +468,8 @@
 
   .sv-instanced-slot.is-flipped {
     background: var(--sv-surface-warm);
+    border-color: var(--sv-verified-sage);
+    justify-content: space-between;
   }
 
   .sv-instanced-slot.is-flick-removed {
@@ -358,20 +477,19 @@
     transform: translate3d(0, -28px, 0) scale(0.9);
   }
 
-  .sv-instanced-slot.is-laser-pulse {
-    box-shadow: 0 0 0 3px var(--sv-seam-light, var(--sv-seam));
-  }
-
   .sv-instanced-card-thumb {
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
     border-radius: 8px;
     object-fit: cover;
-    mix-blend-mode: multiply;
+    background: var(--sv-surface-warm);
+    filter: brightness(0.982) contrast(0.996);
+    flex-shrink: 0;
   }
 
   .sv-instanced-card-title {
     font-weight: 600;
+    font-size: 11px;
     line-height: 1.25;
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -379,14 +497,24 @@
     overflow: hidden;
   }
 
+  .sv-instanced-card-overlabel {
+    font-size: 10px;
+    line-height: 1.3;
+    color: var(--sv-ink-muted-v2, var(--sv-ink-muted));
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
   .sv-instanced-card-actions {
     display: flex;
     gap: 4px;
-    margin-top: 2px;
+    flex-wrap: nowrap;
   }
 
   .sv-mini-chip-btn {
-    padding: 2px 6px;
+    padding: 3px 7px;
     border-radius: 6px;
     border: 1px solid var(--sv-border-warm);
     background: var(--sv-surface-warm);
@@ -395,16 +523,126 @@
     font-size: 10px;
     font-weight: 600;
     cursor: pointer;
+    white-space: nowrap;
   }
 
-  /* Left On-Demand Floating DOM Info Panel (100% hidden until item/hotspot clicked) */
+  .sv-mini-chip-btn.is-active {
+    background: var(--sv-ink);
+    color: var(--sv-paper);
+    border-color: var(--sv-ink);
+  }
+
+  /* Scene 1+N Hotspots & Bottom Piece Cards Strip */
+  .sv-asc-scene-hotspots {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .sv-asc-scene-hs-pin {
+    position: absolute;
+    pointer-events: auto;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1.5px solid var(--sv-paper);
+    background: var(--sv-ink);
+    color: var(--sv-paper);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 6px 16px rgba(37, 35, 33, 0.16);
+  }
+
+  .sv-asc-scene-hs-pin.is-active {
+    background: var(--sv-ctx-anchor, var(--sv-seam));
+    border-color: var(--sv-paper);
+  }
+
+  .sv-asc-scene-pieces {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    width: min(820px, 100%);
+    align-self: center;
+    pointer-events: auto;
+    margin-bottom: 4px;
+  }
+
+  .sv-asc-piece-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid var(--sv-ctx-line, var(--sv-border-warm));
+    background: rgba(247, 241, 231, 0.94);
+    color: var(--sv-ink);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .sv-asc-piece-card.is-active {
+    border-width: 2px;
+    border-color: var(--sv-ink);
+    background: var(--sv-paper);
+  }
+
+  .sv-asc-piece-card img {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    object-fit: cover;
+    background: var(--sv-surface-warm);
+    filter: brightness(0.982) contrast(0.996);
+    flex-shrink: 0;
+  }
+
+  .sv-asc-piece-meta {
+    min-width: 0;
+    display: grid;
+    gap: 2px;
+    font-size: 12px;
+  }
+
+  .sv-asc-piece-meta strong {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sv-asc-piece-meta span {
+    font-size: 11px;
+    color: var(--sv-ink-muted-v2, var(--sv-ink-muted));
+  }
+
+  /* MTO Stage Blueprint Metric Badge */
+  .sv-asc-mto-readout {
+    align-self: center;
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(247, 241, 231, 0.94);
+    border: 1px solid var(--sv-ctx-line, var(--sv-border-warm));
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--sv-ctx-anchor, var(--sv-ink));
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Left On-Demand Floating DOM Info Panel (Strictly Non-Colliding Above Slots on Desktop) */
   .sv-asc-left-info {
     position: absolute;
-    left: 20px;
-    top: 20px;
-    bottom: 20px;
+    left: 16px;
+    top: 12px;
+    bottom: auto;
     width: 300px;
-    padding: 18px;
+    max-height: calc(100% - 176px);
+    padding: 16px;
     border-radius: 14px;
     background: var(--sv-paper);
     border: 1px solid var(--sv-border-warm);
@@ -428,15 +666,15 @@
     transform: translate3d(0, 0, 0);
   }
 
-  /* Right Settle-to-Static Mechanism Copy Rail */
+  /* Right Settle-to-Static Mechanism & Control Rail */
   .sv-asc-right-mechanism {
-    padding: 18px;
+    padding: 16px;
     border-left: 1px solid var(--sv-border-warm);
     background: var(--sv-paper);
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
   }
 
   .sv-asc-mech-card {
@@ -454,18 +692,69 @@
     color: var(--sv-ink);
   }
 
-  /* Bottom Quick Action Dock (Pool Picker + Explicit Delete & Undo Zone) */
+  .sv-asc-field {
+    display: grid;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--sv-ink);
+  }
+
+  .sv-asc-field input[type="text"],
+  .sv-asc-field select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--sv-border-warm);
+    background: var(--sv-paper);
+    color: var(--sv-ink);
+    font: inherit;
+    font-size: 13px;
+  }
+
+  .sv-asc-field input[type="range"] {
+    width: 100%;
+    accent-color: var(--sv-ctx-anchor, var(--sv-ink));
+  }
+
+  .sv-asc-cta-stack {
+    display: grid;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  /* Bottom Quick Action Dock (5-Pool Filter Tabs + Thumbnail Product Cards + Delete/Undo) */
   .sv-asc-bottom-dock {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    max-width: 100%;
+    padding: 8px clamp(12px, 2vw, 24px);
+    background: var(--sv-surface-warm);
+    border-top: 1px solid var(--sv-border-warm);
+  }
+
+  .sv-asc-bottom-dock[hidden] {
+    display: none;
+  }
+
+  .sv-asc-dock-toprow {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
     min-width: 0;
-    max-width: 100%;
-    padding: 10px clamp(12px, 2vw, 28px);
-    background: var(--sv-surface-warm);
-    border-top: 1px solid var(--sv-border-warm);
-    flex-wrap: nowrap;
+  }
+
+  .sv-asc-pool-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    min-width: 0;
+    flex: 1 1 auto;
+    scrollbar-width: none;
   }
 
   .sv-asc-dock-cards {
@@ -473,36 +762,71 @@
     align-items: center;
     gap: 8px;
     min-width: 0;
-    flex: 1 1 0;
+    width: 100%;
     overflow-x: auto;
     padding-bottom: 2px;
   }
 
-  .sv-asc-pick-chip {
-    min-height: 36px;
-    padding: 4px 12px;
-    border-radius: 999px;
+  .sv-asc-dock-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 5px 10px 5px 6px;
+    border-radius: 12px;
     border: 1px solid var(--sv-ctx-line, var(--sv-border-warm));
     background: var(--sv-paper);
     color: var(--sv-ink);
     font: inherit;
     font-size: 12px;
     font-weight: 600;
-    white-space: nowrap;
     flex-shrink: 0;
     cursor: pointer;
+    text-align: left;
+  }
+
+  .sv-asc-dock-card img {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    object-fit: cover;
+    background: var(--sv-surface-warm);
+    filter: brightness(0.982) contrast(0.996);
+    flex-shrink: 0;
+  }
+
+  .sv-asc-dock-card-info {
+    display: grid;
+    gap: 1px;
+  }
+
+  .sv-asc-dock-card-title {
+    white-space: nowrap;
+    max-width: 170px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sv-asc-dock-card-price {
+    font-size: 11px;
+    color: var(--sv-ink-muted-v2, var(--sv-ink-muted));
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sv-asc-mobile-slot-bar {
+    display: none;
   }
 
   .sv-asc-delete-zone {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     flex-shrink: 0;
-    padding: 6px 12px;
+    padding: 4px 10px;
     border-radius: 10px;
-    border: 1.5px dashed var(--sv-ink-muted-v2, var(--sv-ink-muted));
+    border: 1px dashed var(--sv-ink-muted-v2, var(--sv-ink-muted));
     background: var(--sv-paper);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
     color: var(--sv-ink);
   }
@@ -512,27 +836,32 @@
     background: var(--sv-ctx-surface, var(--sv-paper-subtle));
   }
 
-  /* Bottom Edge Strictly Static Z1 Micro-HUD */
+  /* Bottom Edge Strictly Static 62px Z1 Micro-HUD */
   .sv-asc-z1-hud {
+    height: 62px;
     min-height: 62px;
+    max-height: 62px;
     min-width: 0;
     max-width: 100%;
-    padding: 10px clamp(14px, 2vw, 28px);
+    padding: 0 clamp(14px, 2vw, 28px);
     background: var(--sv-paper);
     border-top: 1px solid var(--sv-border-warm);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
+    gap: 10px;
+    flex-wrap: nowrap;
   }
 
   .sv-asc-z1-numbers {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
+    min-width: 0;
     font-size: 13px;
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
   }
 
   /* 5. M-P Macro Hotspot Lightweight Bubble (Layer A ONLY, NO Heavy Studio Rail) */
@@ -574,19 +903,15 @@
     line-height: 1.75;
   }
 
-  /* 8. Mobile 375px Strict 3-Layer Separation (Visual Pressure / Physical Tactility / Quick Dock) */
+  /* 8. Mobile 375px Strict 3-Layer Separation + Overflow/Z1 Hardening */
   @media (max-width: 959px) {
     .sv-asc-topbar {
       padding: 8px 12px;
-      gap: 6px;
-    }
-
-    .sv-asc-title-group .sv-spatial-badge {
-      display: none;
+      gap: 8px;
     }
 
     .sv-asc-title {
-      font-size: 15px;
+      font-size: 17px;
     }
 
     .sv-asc-pill-btn {
@@ -603,20 +928,75 @@
       display: none;
     }
 
+    .sv-ascension-layer[data-sv-mode="scene"] .sv-asc-body,
+    .sv-ascension-layer[data-sv-mode="mto"] .sv-asc-body {
+      grid-template-rows: minmax(220px, 1fr) auto;
+      overflow-y: auto;
+    }
+
+    .sv-ascension-layer[data-sv-mode="scene"] .sv-asc-right-mechanism,
+    .sv-ascension-layer[data-sv-mode="mto"] .sv-asc-right-mechanism {
+      display: flex;
+      border-left: none;
+      border-top: 1px solid var(--sv-border-warm);
+      padding: 12px;
+    }
+
     .sv-asc-stage-wrap {
       padding: 8px 10px;
       min-height: 0;
     }
 
+    .sv-asc-cards-tray {
+      inset: 8px;
+    }
+
     .sv-asc-slot-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
-      margin-bottom: 4px;
+      margin-bottom: 0;
     }
 
     .sv-instanced-slot {
-      min-height: 76px;
-      padding: 6px 4px;
+      height: 76px;
+      padding: 5px 4px;
+      gap: 3px;
+    }
+
+    .sv-instanced-card-thumb {
+      width: 28px;
+      height: 28px;
+    }
+
+    .sv-instanced-card-title {
+      font-size: 10px;
+      -webkit-line-clamp: 1;
+    }
+
+    /* Hide inline slot action row on narrow mobile cards so zero buttons ever clip borders */
+    .sv-instanced-slot .sv-instanced-card-actions {
+      display: none;
+    }
+
+    /* Mobile selected slot quick-action bar above dock */
+    .sv-asc-mobile-slot-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 10px;
+      background: var(--sv-paper);
+      border: 1px solid var(--sv-border-warm);
+      font-size: 11px;
+    }
+
+    .sv-asc-mobile-slot-bar[hidden] {
+      display: none;
+    }
+
+    .sv-asc-scene-pieces {
+      grid-template-columns: 1fr;
     }
 
     .sv-asc-left-info {
@@ -625,7 +1005,7 @@
       top: auto;
       bottom: 10px;
       width: auto;
-      max-height: 56vh;
+      max-height: 54vh;
       transform: translate3d(0, 115%, 0);
     }
 
@@ -633,13 +1013,45 @@
       transform: translate3d(0, 0, 0);
     }
 
+    .sv-asc-bottom-dock {
+      padding: 6px 10px;
+      gap: 6px;
+    }
+
+    .sv-asc-dock-toprow {
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .sv-asc-pool-tabs {
+      flex: 1 1 100%;
+    }
+
     .sv-asc-bottom-dock[data-sv-mobile-dock="collapsed"] .sv-asc-dock-cards {
       display: none;
     }
 
+    .sv-asc-dock-card-title {
+      max-width: 124px;
+    }
+
     .sv-asc-z1-hud {
+      height: 62px;
       min-height: 62px;
-      padding: 8px 12px;
+      max-height: 62px;
+      padding: 0 12px;
+      gap: 8px;
+    }
+
+    .sv-asc-z1-numbers {
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .sv-asc-z1-hud .sv-btn {
+      min-height: 36px;
+      padding: 0 12px;
+      font-size: 12px;
     }
   }
 }

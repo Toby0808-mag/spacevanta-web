@@ -97,4 +97,25 @@
 | 11 | `11_bundle_ascended_mobile_375x812.png` | 750×1624 | Mobile 375px Bundle 三层分离升维工坊（`FOV 36°` + 3×2 触感槽 + 底部手势坞 + 62px Z1） | `0 px` |
 | 12 | `12_scene_mobile_375x812.png` | 750×1624 | Mobile 375px Scene 样板间（`0px` 溢出） | `0 px` |
 
-> **HOLD GATE**：本分支 `ag/theme-v2-stage4a` 严格遵守 Stage 4-A / 4-B 双轨解耦，未改动任何后端配置与 18 个冻结地基；待 Gemini 复核通过并获用户明确批准后再行合入或启动 Stage 4-B 后端联调。
+---
+
+## 6. Stage 4-A R1 统一「点对点」精修验收（Phase 1 闭环 · 严格未开 Phase 2）
+
+- **施工单**：`01_phase1-r1-polish/STAGE4A_R1_POINT_TO_POINT_POLISH_ORDER.md` & `STAGE4A_R1_ISSUE_TRACKER.json`
+- **机读全量 R1 报告**：[`verify/ag/stage4a_r1_polish_report.json`](stage4a_r1_polish_report.json)
+- **阶段闸门纪律**：本轮严格完成 **Phase 1（R1 点对点清零）** 并刷新 12 张截图，**零提前开发 `02_phase2-post-polish/`（Wave 2A / 2B）**。
+
+| 点位 | 核心问题清零 | 实机核验结果 | 判定 |
+| :-: | :--- | :--- | :-: |
+| **`R1-01`** | Homepage (`01`/`09`) 黑圆占位 + Hero 信任堆砌 + `4000K` | 落盘 9 份本地 4000K 实拍 `.webp`（`web/public/sv-copy/samples/`）作为自动兜底（断网实测 `heroFallbackLoaded: true`）；实网图 `heroImgNaturalWidth: 2048`；清除全页 `4000K`（`contains4000K: false`）；Hero 精简为衬线 H1 + 短主张 + 双生态 CTA + 1 行极简锚点，信任分级自然沉入下游板块；9/9 `BRAND_TERMS_v2.0` `notranslate` | **PASS** |
+| **`R1-02`** | `POOL-11` Trust/Policy (`02`/`10`) 黑话胶囊 + 表格劈裂 | 清零 `NO_VARIANT`/`POLICY-LITE`/`(R47)`/`760px Silent Column` 可见字样（DOM `data-sv-translation-lock="NO_VARIANT"` 保留）；Desktop `Market`/`Currency` 单行不折断（`45px`）；Mobile `<=767px` 自动切换 3 张竖排市场档案卡（`marketCardsCount: 3`, `overflowX: 0`） | **PASS** |
+| **`R1-03`** | `POOL-12` About (`03`) 蓝字 WCAG + 五列挤压 | `STEP 01–05` 改高对比胶囊徽标 `rgb(37, 35, 33)`（`13.94:1` AAA，清零浅纸底小号蓝字）；改为单列纵向时间轴（`stepsColumnCount: 1`, `colWidth: 712px <= 760px`） | **PASS** |
+| **`R1-04`** | `POOL-12` Journal (`04`) 三列折行 + `DESKTOP` 眉标 | 改为单列横向文章卡（`journalColumnCount: 1`, `colWidth: 712px`）；眉标更新为 `Space Vanta JOURNAL · COMPACT LIVING & DAILY RITUALS`（无 `DESKTOP` / `4000K`） | **PASS** |
+| **`R1-05`** | `POOL-13` 404 (`05`) | 回归实测 PASS（`overflowX: 0`, `bgColor: rgb(247, 241, 231)`, `exitLinksCount: 3`） | **PASS** |
+| **`R1-06`** | Bundle (`06`/`11`) 调试黑话 + 左 Info 碰撞 + 原生灰按钮 + Mobile 溢出 & 3D 灰片 | 全部遥测胶囊严格隔离至 `?sv_debug=1`（默认态 `debugHudHiddenByDefault: true`, `buyerUiCleanOfDebugJargon: true`）；Mobile 关闭键为 `Close`（禁现 `Esc`）；左 Info 与 Slot 槽位保留 **`211 px` 净空（无遮挡）**；`.sv-ascension-layer` 补挂 `data-sv-sector="business"` 与 `.sv-btn--solid`（Desktop/Mobile CTA 均为 `rgb(37, 35, 33)`）；Mobile Z1 HUD 锁死单行 **`62 px`**，槽位操作入便捷栏零溢框，Dock 配齐 6 个过滤标签与 12 张实拍缩略图；修复 WebGL2 `-r.z` 深度与同源 4000K 纹理图集，消除“灰平片”并正显实拍卡片与背面英文覆标 | **PASS** |
+| **`R1-07`** | Scene (`07`/`12`) 克隆 Bundle 6 格壳 + Mobile 黑圆 & 工程文案 | 彻底独立重构为 **1 主推 3D 商品模型 + 周边热点 (`HS_01–HS_03`) + 环绕配套 3D 卡 + 底部含图单品 Strip + 右栏原袋/英文覆标切换与 3 出口（含合箱说明）**；Mobile `12` 配真实生活照（`heroImgLoaded: true`），文案净洗为 `Explore Routine in 3D` | **PASS** |
+| **`R1-08`** | MTO (`08`) 克隆 Bundle 6 格壳 + 缺双轨切场 | 彻底独立重构为 **MTO 双轨升维工坊**：`7-Day Express Custom` (`express-custom` `rgb(243, 233, 220)`) 实时激光刻字输入并同步回显 3D 表面牌照 + 入盒闭环；`Bespoke Space MTO` (`bespoke-mto` `rgb(231, 236, 242)` blueprint grid) 毫米级滑块（`1200 x 320 mm`）实时缩放 3D 模型与 `$0 Deposit · 72h Engineering Quote` 预审回显 | **PASS** |
+| **`T-1~T-4`** | 翻面、返回键退回、Delete/Undo、互斥交接、LCP/CLS、字体零外链 | `T-1` `slot0Flipped: true`（持久化过重渲染）；`T-2` `popstate` 触发从 `STATE_2_ASCENDED` 退回 `STATE_0_AMBIENT`（`sameRoute: true`）；`T-3` `removeLast -> Undo`（`2 -> 1 -> 2` 恢复）、`SVGlobalSmartShell.pauseAndHandover`（`maxContexts <= 1` 且成功恢复原舞台）、首页 `lcpMs: 1088`（`<= 2500ms`）与 `clsScore: 0`；`T-4` `externalFontCdnCount: 0`；12 张刷新截图 Pillow 扫描 `#FFFFFF` = **`0 px`** | **PASS** |
+
+> **HOLD GATE**：本分支 `ag/theme-v2-stage4a` 严格遵守 Stage 4-A / 4-B 双轨解耦及 R1/R2 分拍纪律，未改动任何后端配置、`02_phase2-post-polish/` 与 18 个冻结地基；待 Gemini 对刷新后 12 张 R1 截图复核 PASS 后，再按指令开启 Phase 2 或合入。
+
