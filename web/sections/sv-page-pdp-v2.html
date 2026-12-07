@@ -1,13 +1,17 @@
+<link rel="stylesheet" href="{{ "sv-dna/sv-palette-v2-ext.css" | asset_url() }}">
 <link rel="stylesheet" href="{{ "sv-templates/sv-tpl-wave.css" | asset_url() }}">
 <link rel="stylesheet" href="{{ "sv-templates/sv-tpl-pdp.css" | asset_url() }}">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-spatial-ascension.css" | asset_url() }}">
 <script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-tpl-pdp.js" | asset_url() }}"></script>
+<script defer src="{{ "sv-templates/sv-spatial-foundation-v2.js" | asset_url() }}"></script>
 
 <div
   data-sv-section="sv-page-pdp-v2"
   data-sv-template="pdp-v2"
   data-sv-sector="transaction"
   data-sv-layout="commerce-split"
+  data-sv-palette-ctx="tabletop-object"
   data-sv-r-level="Lv.2_RESTRAINED"
   data-sv-bundle-eligible="{{ section.settings.bundle_eligible | default(true) }}"
 >
@@ -73,37 +77,43 @@
             </div>
           </div>
 
-          <div class="sv-pdp-stage sv-pdp-mp3d" data-sv-pdp-panel="mp3d" hidden>
+          <div
+            class="sv-pdp-stage sv-pdp-mp3d"
+            data-sv-pdp-panel="mp3d"
+            data-sv-mp-model-id="prod_scene_tumbler_v01"
+            data-sv-mp-heavy-rail="forbidden"
+            hidden
+          >
             <img class="sv-real-photo" src="https://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=2048&h=2048" alt="R2 M-P 3D Engraving Inspector">
             <button type="button" class="sv-pdp-hs" data-sv-pdp-hs="HS_01" style="left: 42%; top: 28%;">HS_01</button>
             <button type="button" class="sv-pdp-hs" data-sv-pdp-hs="HS_02" style="left: 58%; top: 46%;">HS_02</button>
             <button type="button" class="sv-pdp-hs" data-sv-pdp-hs="HS_03" style="left: 44%; top: 64%;">HS_03</button>
             <button type="button" class="sv-pdp-hs" data-sv-pdp-hs="HS_04" style="left: 56%; top: 76%;">HS_04</button>
-            <p class="sv-pdp-hs-readout" data-sv-pdp-hs-readout>HS_01 · Brushed 304 stainless rim, laser-calibrated 0.2mm tolerance.</p>
+            <p class="sv-pdp-hs-readout sv-mp-macro-bubble" data-sv-pdp-hs-readout>HS_01 · Brushed 304 Rim: Laser-calibrated 0.2mm lip chamfer with food-contact brushed 304 stainless micro-grain.</p>
           </div>
         </div>
 
         <div class="sv-pdp-info" data-sv-seo-shell="isolated">
-          <div class="sv-pdp-tag-row">
+          <div class="sv-pdp-tag-row" data-sv-trust-component="true">
             {{#component "sv-fulfillment-tag" fulfillment_type=section.settings.fulfillment_type /}}
-            <span class="sv-pdp-cert-pill">CNAS Batch-Tested</span>
+            <span class="sv-pdp-cert-pill"><span translate="no" class="notranslate">Lab-Verified</span> · CNAS</span>
           </div>
 
           <h1 class="sv-pdp-h1 sv-copy-reveal is-settled" data-sv-pdp-title>Oil Painting Insulated Coffee Tumbler – 480ml</h1>
-          <p class="sv-pdp-price" data-sv-z-zone="Z1" data-sv-pdp-price>$28.00</p>
+          <p class="sv-pdp-price" data-sv-z-zone="Z1" data-sv-trust-component="true" data-sv-pdp-price>$28.00</p>
           <p class="sv-pdp-desc">Double-wall 304 stoneware-matte insulated tumbler crafted for daily pour-over rituals. Hand-inspected and labeled in English by our Dongguan team.</p>
 
-          <div class="sv-pdp-ddp-passport" data-sv-shipping-dynamic="ddp-eta" hidden></div>
-          <div class="sv-carrier-resolution-note" data-sv-shipping-dynamic="carrier-resolution" hidden></div>
+          <div class="sv-pdp-ddp-passport" data-sv-trust-component="true" data-sv-shipping-dynamic="ddp-eta" hidden></div>
+          <div class="sv-carrier-resolution-note" data-sv-trust-component="true" data-sv-shipping-dynamic="carrier-resolution" hidden></div>
 
           <div class="sv-pdp-actions" data-sv-z-zone="Z1">
             <button type="button" class="sv-pdp-cta-primary" data-sv-pdp-add-cart>Add to Cart</button>
             <div class="sv-pdp-bundle-gate" data-sv-pdp-bundle-gate>
-              <button type="button" class="sv-pdp-cta-secondary" data-sv-pdp-drop-box>Drop Into Your Active Box (Save 5–10%)</button>
+              <button type="button" class="sv-pdp-cta-secondary" data-sv-pdp-drop-box>Drop Into Your Active <span translate="no" class="notranslate">Bundle</span> (Save 5–10%)</button>
             </div>
           </div>
 
-          <details class="sv-pdp-lab-drawer">
+          <details class="sv-pdp-lab-drawer" data-sv-trust-component="true">
             <summary>Batch Lab Reports &amp; Dongguan Inspection Log</summary>
             <p>Independent CNAS &amp; PONY food-contact migration reports archived by lot number. Operated exclusively by Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (USCC: 91441900MAD1567G0A).</p>
           </details>

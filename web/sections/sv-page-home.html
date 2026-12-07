@@ -1,7 +1,10 @@
+<link rel="stylesheet" href="{{ "sv-dna/sv-palette-v2-ext.css" | asset_url() }}">
 <link rel="stylesheet" href="{{ "sv-templates/sv-tpl-wave.css" | asset_url() }}">
 <link rel="stylesheet" href="{{ "sv-templates/sv-tpl-home.css" | asset_url() }}">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-spatial-ascension.css" | asset_url() }}">
 <script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-tpl-home.js" | asset_url() }}"></script>
+<script defer src="{{ "sv-templates/sv-spatial-foundation-v2.js" | asset_url() }}"></script>
 
 <div
   data-sv-section="sv-page-home"
@@ -14,10 +17,10 @@
     {{#component "sv-seo-head" seo_page_kind="home" seo_title=section.settings.seo_title_override seo_description=section.settings.seo_desc_override seo_title_override=section.settings.seo_title_override seo_desc_override=section.settings.seo_desc_override /}}
   </div>
 
-  <section class="sv-home-hero sv-wave-scene" data-sv-depth="L1" aria-label="Featured Lifestyle Tabletop">
+  <section class="sv-home-hero sv-wave-scene" data-sv-palette-ctx="coffee-ritual" data-sv-depth="L1" aria-label="Featured Lifestyle Tabletop">
     <div class="sv-editorial-band">
       <div class="sv-home-hero__stage">
-        <div class="sv-home-hero__media sv-wave-z0" data-sv-spatial-portal="true">
+        <div class="sv-home-hero__media sv-wave-z0 sv-glass-zback" data-sv-spatial-portal="true">
           {{#if section.settings.hero_image_url != ""}}
             <img
               class="sv-real-photo"
@@ -39,21 +42,21 @@
               decoding="sync"
             >
           {{/if}}
-          <span class="sv-home-hero__caption">4000K Warm Tabletop · Direct From Dongguan</span>
+          <span class="sv-home-hero__caption" data-sv-trust-component="true">4000K Warm Tabletop · Direct From Dongguan</span>
         </div>
 
-        <div class="sv-home-hero__card sv-wave-z2" data-sv-depth="L2-float" data-sv-seo-shell="isolated">
-          <p class="sv-eyebrow">CURATED DAILY PANTRY &amp; TABLETOP · ONE DDP PARCEL</p>
-          <h1 class="sv-display-h1 sv-copy-reveal is-settled" data-sv-lcp="true">Thoughtful daily rituals, packed in one box.</h1>
+        <div class="sv-home-hero__card sv-wave-z2 sv-glass-zfront" data-sv-depth="L2-float" data-sv-seo-shell="isolated">
+          <p class="sv-eyebrow"><span translate="no" class="notranslate">SpaceVanta</span> · CURATED DAILY PANTRY &amp; TABLETOP · ONE DDP PARCEL</p>
+          <h1 class="sv-display-h1 sv-copy-reveal is-settled" data-sv-editorial-display="true" data-sv-lcp="true">Thoughtful daily rituals, packed in one box.</h1>
           <p class="sv-home-hero__lead">
-            Specialty coffee, clean-label breakfasts, and compact bar tools—hand-checked by our Dongguan team and delivered duties-paid to your door.
+            Specialty coffee, clean-label breakfasts, and compact bar tools—hand-checked by our Dongguan team with <span translate="no" class="notranslate">Routine Saving</span> tiers and delivered duties-paid to your door.
           </p>
-          <div class="sv-home-hero__ctas sv-wave-zpin" data-sv-zone="Z1">
-            <a class="sv-btn sv-btn--solid sv-tactile-target" href="#sv-home-scenes">Shop by Routine</a>
-            <a class="sv-btn sv-btn--ghost sv-tactile-target" href="/pages/bundles">Build Your Own Box (Save 5–10%)</a>
+          <div class="sv-home-hero__ctas sv-wave-zpin sv-glass-zpin" data-sv-zone="Z1">
+            <a class="sv-btn sv-btn--solid sv-tactile-target" href="#sv-home-scenes">Shop by <span translate="no" class="notranslate">Scene</span></a>
+            <a class="sv-btn sv-btn--ghost sv-tactile-target" href="/pages/bundles">Build Your <span translate="no" class="notranslate">Bundle</span> (Save 5–10%)</a>
           </div>
-          <div class="sv-home-hero__meta">
-            <span class="sv-verified-chip">Batch-Tested Quality</span>
+          <div class="sv-home-hero__meta" data-sv-trust-component="true">
+            <span class="sv-verified-chip"><span translate="no" class="notranslate">Lab-Verified</span> Quality</span>
             <span>US · UK · CA</span>
             <span hidden data-sv-shipping-dynamic="ddp-eta"></span>
           </div>
@@ -66,8 +69,8 @@
     <div class="sv-editorial-band" data-sv-seo-shell="isolated">
       <div class="sv-home-bridge__head">
         <div>
-          <p class="sv-eyebrow">Trust Before Selection</p>
-          <h2 class="sv-section-h2 sv-copy-reveal" data-sv-fx="typo-curtain">Checked by Hand. Labeled in English. Verified by Batch.</h2>
+          <p class="sv-eyebrow" data-sv-trust-component="true">Trust Before Selection · <span translate="no" class="notranslate">Lab-Verified</span></p>
+          <h2 class="sv-section-h2 sv-copy-reveal" data-sv-editorial-display="true" data-sv-fx="typo-curtain">Checked by Hand. Labeled in English. Verified by Batch.</h2>
         </div>
         <p class="sv-muted sv-copy-reveal" data-sv-fx="typo-stagger">
           Independent CNAS &amp; PONY reports open to inspect by batch—every shipment leaves Dongguan duties-paid under one tracking number.
@@ -125,11 +128,11 @@
     </div>
   </section>
 
-  <section id="sv-home-scenes" class="sv-wave-scene" data-sv-depth="L1" aria-label="Scene and Bundle Ecological Preview">
+  <section id="sv-home-scenes" class="sv-wave-scene" data-sv-palette-ctx="tabletop-object" data-sv-depth="L1" aria-label="Scene and Bundle Ecological Preview">
     <div class="sv-editorial-band">
       <div data-sv-seo-shell="isolated">
         <p class="sv-eyebrow"><span translate="no" class="notranslate">Scene</span> × <span translate="no" class="notranslate">Bundle</span></p>
-        <h2 class="sv-section-h2 sv-copy-reveal" data-sv-fx="typo-curtain">Start with a Curated Routine—or Swap Any Piece.</h2>
+        <h2 class="sv-section-h2 sv-copy-reveal" data-sv-editorial-display="true" data-sv-fx="typo-curtain">Start with a Curated Routine—or Swap Any Piece.</h2>
       </div>
 
       <div class="sv-home-scene__tabs" role="tablist" aria-label="Tabletop scenes">
@@ -139,7 +142,7 @@
       </div>
 
       <div class="sv-home-scene__grid">
-        <div class="sv-home-scene__visual sv-wave-z1" data-sv-spatial-portal="true">
+        <div class="sv-home-scene__visual sv-wave-z1 sv-glass-zmid" data-sv-spatial-portal="true">
           <svg viewBox="0 0 800 500" role="img" aria-label="Interactive Space Vanta tabletop scene preview">
             <rect width="800" height="500" fill="rgb(237, 229, 216)"/>
             <rect x="0" y="340" width="800" height="160" fill="rgb(221, 211, 196)"/>
@@ -168,7 +171,7 @@
               {{#component "sv-fulfillment-tag" fulfillment_type="regular" /}}
             </li>
           </ul>
-          <div class="sv-wave-zpin" data-sv-zone="Z1">
+          <div class="sv-wave-zpin sv-glass-zpin" data-sv-zone="Z1">
             <a class="sv-btn sv-btn--solid sv-tactile-target" href="/pages/bundles?scene=morning-desk&amp;from=home" data-sv-home-scene-handoff>
               Load <span translate="no" class="notranslate">Scene</span> into 3D <span translate="no" class="notranslate">Bundle</span> Box
             </a>
@@ -178,7 +181,7 @@
     </div>
   </section>
 
-  <section class="sv-home-gunmetal" data-sv-depth="L0-gunmetal" data-sv-surface="gunmetal" aria-label="DDP Delivery and Direct Support Guarantee">
+  <section class="sv-home-gunmetal" data-sv-depth="L0-gunmetal" data-sv-surface="gunmetal" data-sv-trust-component="true" aria-label="DDP Delivery and Direct Support Guarantee">
     <div class="sv-home-gunmetal__seam" aria-hidden="true"></div>
     <div class="sv-editorial-band sv-home-gunmetal__layout" data-sv-seo-shell="isolated">
       <div>
@@ -196,12 +199,12 @@
     </div>
   </section>
 
-  <section data-sv-depth="L1" aria-label="MTO Craft Studio and Privilege Tasting">
+  <section data-sv-palette-ctx="express-custom" data-sv-depth="L1" aria-label="MTO Craft Studio and Privilege Tasting">
     <div class="sv-editorial-band" data-sv-seo-shell="isolated">
       <div class="sv-home-dual">
         <div class="sv-home-dual__col">
           <p class="sv-eyebrow"><span translate="no" class="notranslate">MTO</span> Custom Studio</p>
-          <h2 class="sv-section-h2">Express Engraving &amp; Made-to-Measure Spaces</h2>
+          <h2 class="sv-section-h2" data-sv-editorial-display="true">Express Engraving &amp; Made-to-Measure Spaces</h2>
           <p class="sv-muted">
             Pair 7-day light custom pieces inside your <span translate="no" class="notranslate">Bundle</span> box, or request a bespoke piece with $0 deposit and 72-hour human engineer confirmation.
           </p>
@@ -212,7 +215,7 @@
 
         <div class="sv-home-dual__col">
           <p class="sv-eyebrow"><span translate="no" class="notranslate">Privilege</span> &amp; <span translate="no" class="notranslate">Season</span></p>
-          <h2 class="sv-section-h2">Try Something New in Every Box, On Us.</h2>
+          <h2 class="sv-section-h2" data-sv-editorial-display="true">Try Something New in Every Box, On Us.</h2>
           <p class="sv-muted">
             Enjoy a $0 bonus tasting slot, micro-lot first access, and 30-second pantry restock on every routine box.
           </p>

@@ -1,4 +1,5 @@
 <link rel="stylesheet" href="{{ "sv-templates/sv-tpl-peripheral.css" | asset_url() }}">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-spatial-ascension.css" | asset_url() }}">
 <script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-tpl-peripheral.js" | asset_url() }}"></script>
 
@@ -7,19 +8,20 @@
   data-sv-template="about-v2"
   data-sv-sector="trust"
   data-sv-r-level="Lv.1_EDITORIAL_CALM"
+  data-sv-editorial-width="760px"
 >
   <div data-sv-seo-shell="isolated">
     {{#component "sv-seo-head" seo_page_kind="about" seo_title=section.settings.seo_title_override seo_description=section.settings.seo_desc_override /}}
   </div>
 
-  <div class="sv-periph-shell" data-sv-seo-shell="isolated">
+  <div class="sv-periph-shell sv-periph-shell--editorial-760" data-sv-seo-shell="isolated">
     <p class="sv-periph-kicker">ABOUT <span translate="no" class="notranslate">Space Vanta</span> · DONGGUAN QC &amp; ECOSYSTEM VISION</p>
     <h1 class="sv-periph-h1">Hand-Checked in Dongguan. Built for Everyday Tabletop Living.</h1>
     <p class="sv-periph-lead">
-      We started <span translate="no" class="notranslate">Space Vanta</span> inside a working cross-border logistics and craft studio in Dongguan—bringing together independent coffee roasters, clean-label pantry makers, and compact bar-tool workshops into one transparent, duties-paid box.
+      We started <span translate="no" class="notranslate">Space Vanta</span> inside a working cross-border logistics and craft studio in Dongguan—bringing together independent coffee roasters, <span translate="no" class="notranslate">Lab-Verified</span> pantry makers, and compact bar-tool workshops into one transparent, duties-paid box.
     </p>
 
-    <div class="sv-periph-card" style="margin-bottom: 24px;">
+    <div class="sv-periph-card" data-sv-trust-component="true" style="margin-bottom: 24px;">
       <h2 style="margin: 0 0 10px; font-size: 20px;">Our Dongguan Quality-Control Desk</h2>
       <p style="margin: 0; font-size: 14px; line-height: 1.7; color: var(--sv-ink-muted);">
         Every SKU enters our Dongguan facility for batch-level CNAS/PONY verification, English ingredient over-labeling, and shock-tested consolidation before departure. Operated exclusively by Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (USCC: 91441900MAD1567G0A).

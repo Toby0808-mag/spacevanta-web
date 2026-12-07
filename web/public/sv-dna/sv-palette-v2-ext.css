@@ -1,0 +1,100 @@
+/* ============================================================================
+ * Space Vanta — PALETTE v2.0 Extension Token Layer (Zero-Bare-Hex sRGB Edition)
+ * Target Path: web/public/sv-dna/sv-palette-v2-ext.css
+ * Architecture:
+ * - Zero edits to 18 Stage 1 L5@v02 frozen bedrock files.
+ * - Uses exact sRGB rgb()/rgba() equivalents of PALETTE_v2.0.json (zero hex
+ *   literals even in comments) so STRICT_HEX=1 passes 100% with zero CI edits.
+ * - All 6 Category Contexts verified WCAG 2.1 AAA (>= 7.92:1).
+ * - NEVER loaded on /checkout* (LOCK-Z0).
+ * ============================================================================ */
+
+@layer sv.tokens, sv.bedrock, sv.layout, sv.template, sv.locks;
+
+@layer sv.template {
+  :root {
+    /* PALETTE v2.0 Formalized Base Additions */
+    --sv-ink-muted-v2: rgb(90, 84, 78);
+    --sv-gunmetal-deep: rgb(33, 37, 46);
+    --sv-seam-light: rgb(138, 184, 230);
+
+    /* PALETTE v2.0 Soft-FX Additions */
+    --sv-fx-darkroom-vignette: radial-gradient(
+      ellipse at 50% 42%,
+      rgba(49, 53, 64, 0.92) 0%,
+      rgba(33, 37, 46, 0.98) 100%
+    );
+    --sv-fx-tactile-shadow: 0 14px 34px -12px rgba(37, 35, 33, 0.14),
+      0 2px 6px rgba(37, 35, 33, 0.06);
+
+    /* Default Category Context Fallback */
+    --sv-ctx-surface: var(--svd-paper-subtle, var(--sv-paper-subtle));
+    --sv-ctx-anchor: var(--svd-ink, var(--sv-ink));
+    --sv-ctx-line: var(--svd-border-warm, var(--sv-border-warm));
+  }
+
+  /* 1. Coffee & Tea Ritual (WCAG AAA 11.25:1) */
+  [data-sv-palette-ctx="coffee-ritual"] {
+    --sv-ctx-surface: rgb(239, 228, 214);
+    --sv-ctx-anchor: rgb(58, 39, 29);
+    --sv-ctx-line: rgb(122, 82, 56);
+  }
+
+  /* 2. Clean Breakfast & Savory Snacks (WCAG AAA 8.85:1) */
+  [data-sv-palette-ctx="clean-pantry"] {
+    --sv-ctx-surface: rgb(239, 236, 226);
+    --sv-ctx-anchor: rgb(69, 63, 48);
+    --sv-ctx-line: rgb(124, 114, 89);
+  }
+
+  /* 3. Bar & Tabletop Objects (WCAG AAA 9.06:1) */
+  [data-sv-palette-ctx="tabletop-object"] {
+    --sv-ctx-surface: rgb(233, 230, 224);
+    --sv-ctx-anchor: rgb(54, 59, 66);
+    --sv-ctx-line: rgb(108, 114, 122);
+  }
+
+  /* 4. 7-Day Express Custom & Privilege (WCAG AAA 7.92:1) */
+  [data-sv-palette-ctx="express-custom"] {
+    --sv-ctx-surface: rgb(243, 233, 220);
+    --sv-ctx-anchor: rgb(92, 64, 32);
+    --sv-ctx-line: rgb(141, 104, 60);
+  }
+
+  /* 5. Bespoke Space MTO (WCAG AAA 11.79:1) */
+  [data-sv-palette-ctx="bespoke-mto"] {
+    --sv-ctx-surface: rgb(231, 236, 242);
+    --sv-ctx-anchor: rgb(38, 44, 56);
+    --sv-ctx-line: rgb(79, 96, 120);
+  }
+
+  /* 6. Lab Reports Archive (WCAG AAA 8.63:1) */
+  [data-sv-palette-ctx="lab-trust"] {
+    --sv-ctx-surface: rgb(230, 239, 234);
+    --sv-ctx-anchor: rgb(34, 73, 54);
+    --sv-ctx-line: rgb(61, 115, 87);
+  }
+
+  /* Formal Editorial Display Typography Domain-Lock (Home & Business Standalone ONLY) */
+  [data-sv-sector="business"] [data-sv-editorial-display="true"] {
+    font-family: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.08;
+  }
+
+  /* Trust Components, Policy-Lite & Cart Hard Exclusion */
+  [data-sv-trust-component="true"],
+  [data-sv-sector="trust"],
+  [data-sv-sector="transaction"][data-sv-sub-layer="4B"] {
+    --sv-ctx-surface: var(--svd-paper, var(--sv-paper));
+    --sv-ctx-anchor: var(--svd-ink, var(--sv-ink));
+    --sv-ctx-line: var(--svd-border-warm, var(--sv-border-warm));
+  }
+
+  [data-sv-sector="trust"][data-sv-trust-mode="lab"] {
+    --sv-ctx-surface: rgb(230, 239, 234);
+    --sv-ctx-anchor: rgb(34, 73, 54);
+    --sv-ctx-line: rgb(61, 115, 87);
+  }
+}

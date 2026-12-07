@@ -1,13 +1,17 @@
+<link rel="stylesheet" href="{{ "sv-dna/sv-palette-v2-ext.css" | asset_url() }}">
 <link rel="stylesheet" href="{{ "sv-templates/sv-tpl-wave.css" | asset_url() }}">
 <link rel="stylesheet" href="{{ "sv-templates/sv-tpl-mto.css" | asset_url() }}">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-spatial-ascension.css" | asset_url() }}">
 <script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-tpl-mto.js" | asset_url() }}"></script>
+<script defer src="{{ "sv-templates/sv-spatial-foundation-v2.js" | asset_url() }}"></script>
 
 <div
   data-sv-section="sv-page-mto-v2"
   data-sv-template="mto-v2"
   data-sv-sector="business"
   data-sv-layout="studio-3wing"
+  data-sv-palette-ctx="express-custom"
   data-sv-r-level="Lv.5_PEAK"
   data-sv-model-tier="M-E r3"
 >
@@ -18,12 +22,12 @@
   <section class="sv-mto-studio sv-wave-scene sv-mobile-stage-clearance" data-sv-depth="L1" aria-label="Made-to-Order Craft Studio">
     <div class="sv-mto-shell">
       <div class="sv-mto-header" data-sv-seo-shell="isolated">
-        <p class="sv-mto-kicker">MADE-TO-ORDER CRAFT STUDIO · 7-DAY EXPRESS &amp; BESPOKE SPACES</p>
-        <h1 class="sv-mto-h1 sv-copy-reveal is-settled">Express Engraving &amp; Made-to-Measure Spaces</h1>
-        <p class="sv-mto-lead">Pair 7-day light custom pieces inside your Bundle box, or request a bespoke made-to-measure piece with $0 deposit and 72-hour human engineer confirmation.</p>
+        <p class="sv-mto-kicker"><span translate="no" class="notranslate">MTO</span> CRAFT STUDIO · 7-DAY EXPRESS &amp; BESPOKE SPACES</p>
+        <h1 class="sv-mto-h1 sv-copy-reveal is-settled" data-sv-editorial-display="true" data-sv-lcp="true">Express Engraving &amp; Made-to-Measure Spaces</h1>
+        <p class="sv-mto-lead">Pair 7-day light custom pieces inside your <span translate="no" class="notranslate">Bundle</span> box, or request a bespoke made-to-measure piece with $0 deposit and 72-hour human engineer confirmation.</p>
       </div>
 
-      <ol class="sv-mto-preauth-bar" data-sv-z-zone="Z1" aria-label="Three-Step Zero-Deposit Pre-Authorization">
+      <ol class="sv-mto-preauth-bar" data-sv-z-zone="Z1" data-sv-trust-component="true" aria-label="Three-Step Zero-Deposit Pre-Authorization">
         <li class="is-active"><strong>1. $0 Pre-Auth Request</strong><span>Zero charge on submission</span></li>
         <li><strong>2. 72h Human Engineer Review</strong><span>Dongguan craft spec &amp; tolerance check</span></li>
         <li><strong>3. Approve &amp; Craft</strong><span>Zero payment until you approve drawings</span></li>
@@ -44,6 +48,8 @@
         <div
           class="sv-mto-stage sv-wave-z0"
           data-sv-spatial-portal="true"
+          data-sv-spatial-source="vertical-elevation"
+          data-sv-spatial-mode="mto"
           data-sv-mto-stage
           data-sv-mobile-fov="36"
           data-sv-mobile-fill="82%"
@@ -60,7 +66,7 @@
           >
           <button type="button" class="sv-mto-hotspot sv-wave-z1 sv-tactile-target" data-sv-mto-part="finish" style="left: 40%; top: 44%;">Finish</button>
           <button type="button" class="sv-mto-hotspot sv-wave-z1 sv-tactile-target" data-sv-mto-part="joinery" style="left: 61%; top: 52%;">Joinery</button>
-          <span class="sv-mto-stage-pill" data-sv-mto-manifest-status>M-E r3 Spatial Workbench · On-Demand RAF</span>
+          <button type="button" class="sv-spatial-ascend-btn sv-mto-stage-pill" data-sv-ascend-trigger="mto" data-sv-mto-manifest-status>Enter In-Place 3D <span translate="no" class="notranslate">MTO</span> Workbench</button>
         </div>
 
         <aside class="sv-mto-rail sv-wave-z2" aria-label="Custom Configuration Rail">

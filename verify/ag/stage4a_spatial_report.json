@@ -1,0 +1,254 @@
+{
+  "generated_at": "2026-12-07T03:53:58.494Z",
+  "branch": "ag/theme-v2-stage4a",
+  "pageErrors": [],
+  "consoleErrors": [],
+  "screenshots": [
+    "01_home_desktop_1440x900_palette_v2.png",
+    "02_pool11_trust_policy_desktop_1440x900.png",
+    "03_pool12_about_760px_desktop.png",
+    "04_pool12_journal_760px_desktop.png",
+    "05_pool13_404_desktop_1440x900.png",
+    "06_bundle_ascended_desktop_1440x900.png",
+    "07_scene_1plusN_ascended_desktop_1440x900.png",
+    "08_mto_ascended_desktop_1440x900.png",
+    "09_home_mobile_375x812_palette_v2.png",
+    "10_pool11_trust_policy_mobile_375x812.png",
+    "11_bundle_ascended_mobile_375x812.png",
+    "12_scene_mobile_375x812.png"
+  ],
+  "workstream2_palette_typography_brand": {
+    "home": {
+      "overflowX": 0,
+      "htmlPersp": "none",
+      "bodyPersp": "none",
+      "mainPersp": "none",
+      "h1Font": "\"Cormorant Garamond\", Georgia, \"Times New Roman\", serif",
+      "h1Opacity": "1",
+      "h1Lcp": "true",
+      "coffeeCtxBg": "rgb(239, 228, 214)",
+      "tabletopCtxBg": "rgb(233, 230, 224)",
+      "expressCtxBg": "rgb(243, 233, 220)",
+      "trustFontHasSerif": false,
+      "foundBrandTermsCount": 9,
+      "missingBrandTerms": [],
+      "smartShellMounted": true,
+      "g0Hidden": true,
+      "llmCallsCount": 0
+    },
+    "labTrust": {
+      "mounted": true,
+      "ctxSurface": "rgb(230, 239, 234)"
+    }
+  },
+  "workstream3_static_narrative_pages": {
+    "trustPolicy": {
+      "overflowX": 0,
+      "mainWidth": 760,
+      "hasPaletteExt": false,
+      "hasSpatialJs": false,
+      "hasEditorialDisplay": 0,
+      "h1Anim": "none",
+      "h1Font": "Poppins, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "webglActive": 0,
+      "g0Count": 0,
+      "translationLock": "NO_VARIANT"
+    },
+    "about": {
+      "overflowX": 0,
+      "colWidth": 712,
+      "hasSceneLink": true,
+      "hasBundleLink": true
+    },
+    "journal": {
+      "overflowX": 0,
+      "colWidth": 712,
+      "hasSceneLink": true,
+      "hasBundleLink": true
+    },
+    "notFound404": {
+      "overflowX": 0,
+      "bgColor": "rgb(247, 241, 231)",
+      "exitLinksCount": 3
+    }
+  },
+  "workstream4_spatial_desktop": {
+    "canonicalPath": "/pages/bundles",
+    "ascensionState": "STATE_2_ASCENDED",
+    "ascendInpMs": 5.6,
+    "cardInpMs": 0.1,
+    "rendererStats": {
+      "usingWebGL2": true,
+      "instanceCount": 38,
+      "drawCalls": 1,
+      "triangles": 304,
+      "rafState": "idle-paused",
+      "dprCap": 1.75,
+      "fovDeg": 40
+    },
+    "rafIdleFrozen": true,
+    "negotiation": {
+      "tier": "L3_SPATIAL_R3_R4_8K_12K",
+      "allowedLod": "8k",
+      "maxTexturePx": 8192,
+      "allow8k12k": true,
+      "dprCap": 1.75,
+      "fovDeg": 40,
+      "rendererBackend": "webgl2",
+      "arSlot": {
+        "tier": "L4_AR_ENHANCED_RESERVED_EMPTY",
+        "supported": false,
+        "reserved": true
+      }
+    },
+    "maxContexts": 1,
+    "leftInfoOpen": true,
+    "slot0Flipped": false,
+    "boxCountAfterMtoDrop": 2,
+    "z1Anim": "none",
+    "llmCallsCount": 0,
+    "registeredModules": [
+      "bundle",
+      "mto",
+      "scene"
+    ],
+    "spatialCardPoolCount": 33,
+    "seoHashImmutable": true,
+    "seoHashBefore": "034e80191a24a59474a4de7bc4b539ee4e49abd6aa94f417d7b581cef031ff23",
+    "seoHashAfter": "034e80191a24a59474a4de7bc4b539ee4e49abd6aa94f417d7b581cef031ff23",
+    "retreatTo2d": {
+      "state": "STATE_3_RETREAT_OR_2D",
+      "abortMs": 0.6,
+      "viewMode": "2d",
+      "viewPref": "2d-minimal",
+      "maxContextsAfterRetreat": 0
+    }
+  },
+  "workstream4_spatial_mobile": {
+    "homeMobileOverflow": 0,
+    "policyMobileOverflow": 0,
+    "sceneMobileOverflow": 0,
+    "bundleMobileAmbient": {
+      "overflowX": 0,
+      "ambientTouchAction": "pan-y",
+      "negotiation": {
+        "tier": "L2_HOTSPOT_R2",
+        "allowedLod": "4k",
+        "maxTexturePx": 4096,
+        "allow8k12k": false,
+        "dprCap": 1.5,
+        "fovDeg": 36,
+        "rendererBackend": "webgl2",
+        "arSlot": {
+          "tier": "L4_AR_ENHANCED_RESERVED_EMPTY",
+          "supported": false,
+          "reserved": true
+        }
+      }
+    },
+    "hiRes8k12kRequests": 0,
+    "breakerTests": {
+      "pre": {
+        "tripped": true,
+        "stage": "preflight",
+        "targetTier": "r1",
+        "reasons": [
+          "SAVE_DATA"
+        ]
+      },
+      "l1": {
+        "level": 1,
+        "action": "THROTTLE_DPR1_NO_MSAA",
+        "fps": 30,
+        "sustainedMs": 1500,
+        "dpr": 1,
+        "msaa": false,
+        "preserveFovAndTactile": true
+      },
+      "l2": {
+        "level": 2,
+        "action": "FALLBACK_2D",
+        "fps": 20,
+        "sustainedMs": 1500,
+        "viewMode": "2d",
+        "webglActive": 0
+      },
+      "storePreserved": true
+    }
+  },
+  "workstream4_scene_mto_pdp": {
+    "scene1PlusN": {
+      "formationAttr": "1-hero-plus-n-cards",
+      "preset": "prod_scene_choco_v01",
+      "ascensionState": "STATE_2_ASCENDED"
+    },
+    "mto": {
+      "mtoCtxBefore": "express-custom",
+      "mtoCtxAfter": "bespoke-mto"
+    },
+    "pdpMpMacro": {
+      "heavyRailForbidden": true,
+      "readoutText": "HS_02 · Stoneware Matte Glaze: 4000K oil-painting micro-matte ceramic coat resistant to coffee staining and finger gloss."
+    }
+  },
+  "fault_injection_6class": {
+    "f1": {
+      "fault": "MISSING_ANCHOR",
+      "recoveredSilently": true,
+      "consoleErrors": 0,
+      "fallbackMode": "r1-or-2d",
+      "reason": "MISSING_MOUNT"
+    },
+    "f2": {
+      "fault": "SHA256_MISMATCH",
+      "recoveredSilently": true,
+      "consoleErrors": 0,
+      "fallbackMode": "2d",
+      "reason": "SHA256_MISMATCH"
+    },
+    "f3": {
+      "fault": "MALFORMED_FX_PROFILE",
+      "recoveredSilently": true,
+      "consoleErrors": 0,
+      "fallbackMode": "r1-or-2d",
+      "reason": "MALFORMED_CONFIG"
+    },
+    "f4": {
+      "fault": "TIMEOUT_3000MS",
+      "recoveredSilently": true,
+      "consoleErrors": 0,
+      "fallbackMode": "2d",
+      "reason": "TIMEOUT_3000MS"
+    },
+    "f5": {
+      "fault": "WEBGL_CONTEXT_LOST",
+      "recoveredSilently": true,
+      "consoleErrors": 0,
+      "fallbackMode": "2d",
+      "reason": "WEBGL_CONTEXT_LOST",
+      "storePreserved": true
+    },
+    "f6": {
+      "fault": "UNTRUSTED_R2_ORIGIN",
+      "recoveredSilently": true,
+      "consoleErrors": 0,
+      "fallbackMode": "2d",
+      "reason": "MALFORMED_CONFIG"
+    }
+  },
+  "exclusion_zone_guard": {
+    "checkout": {
+      "svCoreLoaded": false,
+      "svEcoStoreLoaded": false,
+      "svDriverLoaded": false,
+      "svSpatialLoaded": false,
+      "g0Count": 0
+    },
+    "cart": {
+      "g0Count": 0,
+      "webglActive": 0,
+      "smartShellInitialized": false
+    },
+    "trustPolicyG0Count": 0
+  }
+}

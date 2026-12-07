@@ -1,4 +1,6 @@
+<link rel="stylesheet" href="{{ "sv-dna/sv-palette-v2-ext.css" | asset_url() }}">
 <link rel="stylesheet" href="{{ "sv-templates/sv-tpl-peripheral.css" | asset_url() }}">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-spatial-ascension.css" | asset_url() }}">
 <script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-tpl-peripheral.js" | asset_url() }}"></script>
 
@@ -6,6 +8,8 @@
   data-sv-section="sv-page-lab-reports-v2"
   data-sv-template="lab-reports-v2"
   data-sv-sector="trust"
+  data-sv-trust-mode="lab"
+  data-sv-palette-ctx="lab-trust"
   data-sv-r-level="Lv.0_SILENT"
 >
   <div data-sv-seo-shell="isolated">
@@ -14,14 +18,14 @@
 
   <div class="sv-periph-shell">
     <div data-sv-seo-shell="isolated">
-      <p class="sv-periph-kicker">QUALITY &amp; COMPLIANCE ARCHIVE · CNAS &amp; PONY</p>
+      <p class="sv-periph-kicker"><span translate="no" class="notranslate">Lab-Verified</span> QUALITY &amp; COMPLIANCE ARCHIVE · CNAS &amp; PONY</p>
       <h1 class="sv-periph-h1">Batch-Tested Lab Reports &amp; Dongguan QC</h1>
       <p class="sv-periph-lead">
         Every food, beverage, and food-contact tabletop piece in the <span translate="no" class="notranslate">Space Vanta</span> catalog is indexed by lot number. Inspect independent CNAS and PONY testing standards before adding any item to your box.
       </p>
     </div>
 
-    <div class="sv-periph-notice" data-sv-seo-shell="isolated">
+    <div class="sv-periph-notice" data-sv-trust-component="true" data-sv-seo-shell="isolated">
       <strong>Dongguan Warehouse Quality Check &amp; English Over-Labeling:</strong> Prior to DDP consolidation, our Dongguan QC team inspects original manufacturer lot seals, verifies expiry dates, and hand-applies English nutrition, ingredient, and allergen compliance over-labels for US, UK, and Canada customs.
     </div>
 

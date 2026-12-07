@@ -1,13 +1,17 @@
+<link rel="stylesheet" href="{{ "sv-dna/sv-palette-v2-ext.css" | asset_url() }}">
 <link rel="stylesheet" href="{{ "sv-templates/sv-tpl-wave.css" | asset_url() }}">
 <link rel="stylesheet" href="{{ "sv-templates/sv-tpl-privilege.css" | asset_url() }}">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-spatial-ascension.css" | asset_url() }}">
 <script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-tpl-privilege.js" | asset_url() }}"></script>
+<script defer src="{{ "sv-templates/sv-spatial-foundation-v2.js" | asset_url() }}"></script>
 
 <div
   data-sv-section="sv-page-privilege-v2"
   data-sv-template="privilege-v2"
   data-sv-sector="business"
   data-sv-layout="editorial-flow"
+  data-sv-palette-ctx="express-custom"
   data-sv-r-level="Lv.5_PEAK"
 >
   <div data-sv-seo-shell="isolated">
@@ -30,10 +34,10 @@
         </div>
 
         <div class="sv-priv-hero-card sv-wave-z2" data-sv-seo-shell="isolated">
-          <p class="sv-priv-kicker"><span translate="no" class="notranslate">Privilege</span> · ZERO SUBSCRIPTION · ZERO EXTRA SHIPPING</p>
-          <h1 class="sv-priv-h1 sv-copy-reveal is-settled">Try Something New in Every Box, On Us.</h1>
-          <p class="sv-priv-lead">Enjoy a $0.00 seasonal tasting slot, micro-lot first access, and 30-second pantry restock with every routine box—no membership fees, ever.</p>
-          <div class="sv-priv-hero-meta" data-sv-z-zone="Z1">
+          <p class="sv-priv-kicker"><span translate="no" class="notranslate">Privilege</span> · <span translate="no" class="notranslate">Season</span> · ZERO SUBSCRIPTION · ZERO EXTRA SHIPPING</p>
+          <h1 class="sv-priv-h1 sv-copy-reveal is-settled" data-sv-editorial-display="true" data-sv-lcp="true">Try Something New in Every Box, On Us.</h1>
+          <p class="sv-priv-lead">Enjoy a $0.00 seasonal tasting slot, micro-lot first access, and 30-second pantry restock alongside <span translate="no" class="notranslate">Routine Saving</span> tiers—no membership fees, ever.</p>
+          <div class="sv-priv-hero-meta" data-sv-z-zone="Z1" data-sv-trust-component="true">
             <strong>$0.00 Included</strong>
             <span data-sv-shipping-dynamic="ddp-eta" hidden></span>
           </div>

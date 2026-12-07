@@ -1,13 +1,17 @@
+<link rel="stylesheet" href="{{ "sv-dna/sv-palette-v2-ext.css" | asset_url() }}">
 <link rel="stylesheet" href="{{ "sv-templates/sv-tpl-wave.css" | asset_url() }}">
 <link rel="stylesheet" href="{{ "sv-templates/sv-tpl-scene.css" | asset_url() }}">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-spatial-ascension.css" | asset_url() }}">
 <script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-tpl-scene.js" | asset_url() }}"></script>
+<script defer src="{{ "sv-templates/sv-spatial-foundation-v2.js" | asset_url() }}"></script>
 
 <div
   data-sv-section="sv-page-scene-v2"
   data-sv-template="scene-v2"
   data-sv-sector="business"
   data-sv-layout="editorial-flow"
+  data-sv-palette-ctx="coffee-ritual"
   data-sv-r-level="Lv.5_PEAK"
 >
   <div data-sv-seo-shell="isolated">
@@ -17,9 +21,9 @@
   <section class="sv-scene-hero sv-wave-scene" data-sv-depth="L1" aria-label="Curated Daily Routines">
     <div class="sv-scene-shell">
       <div class="sv-scene-header" data-sv-seo-shell="isolated">
-        <p class="sv-scene-kicker">CURATED DAILY ROUTINES · DUTIES-PAID ONE PARCEL</p>
-        <h1 class="sv-scene-h1 sv-copy-reveal is-settled">Start with a Curated Routine—or Swap Any Piece.</h1>
-        <p class="sv-scene-lead">Explore 4000K tabletop setups curated by our Dongguan team. Inspect original packaging and English over-labels before loading into your box.</p>
+        <p class="sv-scene-kicker"><span translate="no" class="notranslate">Scene</span> · CURATED DAILY ROUTINES · DUTIES-PAID ONE PARCEL</p>
+        <h1 class="sv-scene-h1 sv-copy-reveal is-settled" data-sv-editorial-display="true" data-sv-lcp="true">Start with a Curated Routine—or Swap Any Piece.</h1>
+        <p class="sv-scene-lead">Explore 4000K tabletop setups curated by our Dongguan team—1 Hero 3D model surrounded by instanced 3D product cards with <span translate="no" class="notranslate">Lab-Verified</span> English over-labels.</p>
       </div>
 
       <div class="sv-scene-tabs" role="tablist" aria-label="Routine Presets">
@@ -33,8 +37,11 @@
         <div
           class="sv-scene-canvas sv-wave-z0"
           data-sv-spatial-portal="true"
-          data-sv-mobile-fov="38"
-          data-sv-mobile-fill="75%"
+          data-sv-spatial-source="vertical-elevation"
+          data-sv-spatial-mode="scene"
+          data-sv-scene-formation="1-hero-plus-n-cards"
+          data-sv-mobile-fov="36"
+          data-sv-mobile-fill="78%"
           data-sv-mobile-priority="P2"
         >
           <img
@@ -50,6 +57,7 @@
           <button type="button" class="sv-scene-hotspot sv-wave-z1 sv-tactile-target is-selected" data-sv-scene-hotspot="0" style="left: 29%; top: 52%;" aria-label="Inspect Primary Piece">01</button>
           <button type="button" class="sv-scene-hotspot sv-wave-z1 sv-tactile-target" data-sv-scene-hotspot="1" style="left: 50%; top: 64%;" aria-label="Inspect Second Piece">02</button>
           <button type="button" class="sv-scene-hotspot sv-wave-z1 sv-tactile-target" data-sv-scene-hotspot="2" style="left: 70%; top: 56%;" aria-label="Inspect Third Piece">03</button>
+          <button type="button" class="sv-spatial-ascend-btn" data-sv-ascend-trigger="scene" style="position:absolute;right:14px;bottom:14px;z-index:5;">Elevate 1+N 3D <span translate="no" class="notranslate">Scene</span></button>
         </div>
 
         <aside class="sv-scene-drawer sv-wave-z2" data-sv-scene-drawer aria-label="Packaging & Label Inspector">

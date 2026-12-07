@@ -1,8 +1,8 @@
 # Antigravity 代码清单：全局/驱动层共用代码
 
-PULLED_SHA: 3ddb257814b1d69a992ea3383be259ce61ad8277
-UPDATED_AT: 2026-12-07 03:37
-UPDATED_BY: ag/theme-v2-stage3
+PULLED_SHA: d9f29f2904cc92796f9d493cdaba0802cdf4b26f
+UPDATED_AT: 2026-12-07 03:56
+UPDATED_BY: ag/theme-v2-stage4a
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
 
@@ -21,6 +21,9 @@ LOCK|ag/theme-v2-stage2|web/public/sv-copy/copy-v2.json|3898a60725|2026-12-05 13
 LOCK|ag/theme-v2-stage2|web/public/sv-templates/sv-tpl-wave.css|3898a60725|2026-12-05 13:51|DONE
 LOCK|ag/theme-v2-stage2|web/public/sv-templates/sv-tpl-runtime.js|3898a60725|2026-12-05 13:51|DONE
 LOCK|ag/theme-v2-stage3|web/public/sv-copy/media-v3.json|3ddb257814|2026-12-06 04:15|DONE
+LOCK|ag/theme-v2-stage4a|web/public/sv-dna/sv-palette-v2-ext.css|d9f29f2904|2026-12-07 03:56|DONE
+LOCK|ag/theme-v2-stage4a|web/public/sv-templates/sv-tpl-spatial-ascension.css|d9f29f2904|2026-12-07 03:56|DONE
+LOCK|ag/theme-v2-stage4a|web/public/sv-templates/sv-spatial-foundation-v2.js|d9f29f2904|2026-12-07 03:56|DONE
 <!-- /LOCKS -->
 
 ## 2. 文件台账
@@ -42,15 +45,17 @@ FILE|web/i18n/zh-hant-tw.schema.json|c2865604c500|24aad72|L5@v02|ag
 FILE|web/layout/theme.html|d48132e0526a|c887ff8|L5@v02|ag
 FILE|web/public/sv-copy/copy-v2.json|b392a9c25564|538670c|L5@v02|ag
 FILE|web/public/sv-copy/media-v3.json|7d24d6ac6d1c|af15eb0|L5@v02|ag
-FILE|web/public/sv-copy/metadata-c03-v1.json|aecc043552c3|bdca0d2|L5@v02|ag
+FILE|web/public/sv-copy/metadata-c03-v1.json|aecc043552c3|bf50dec|L5@v02|ag
 FILE|web/public/sv-core/sv-bedrock-v2.css|f265e5257fd3|c887ff8|L5@v02|ag
 FILE|web/public/sv-core/sv-eco-store.js|e417b457ffd7|c4c88e0|L5@v02|ag
 FILE|web/public/sv-core/sv-palette-v1.3.0.css|05416333d351|c887ff8|L5@v02|ag
 FILE|web/public/sv-dna/dna.css|9e1a52e67e59|c887ff8|L5@v02|ag
 FILE|web/public/sv-dna/sv-core.js|b2b0c7c51bb6|c887ff8|L5@v02|ag
+FILE|web/public/sv-dna/sv-palette-v2-ext.css|a1e893a7957b|-|L5@v02|ag
 FILE|web/public/sv-driver/fx/REGISTRY.json|4cd7e378364f|b1165a8|L5@v02|ag
 FILE|web/public/sv-driver/fx/sv-fx-bedrock-v2.css|de7469d2e865|c887ff8|L5@v02|ag
 FILE|web/public/sv-driver/sv-driver-core.js|1cf898fd6d57|c4c88e0|L5@v02|ag
+FILE|web/public/sv-templates/sv-spatial-foundation-v2.js|da08e823e0e7|-|L5@v02|ag
 FILE|web/public/sv-templates/sv-tpl-bundle.css|f99d88cff4d6|41c7ed3|L5@v02|ag
 FILE|web/public/sv-templates/sv-tpl-bundle.js|1934264567ac|bdca0d2|L5@v02|ag
 FILE|web/public/sv-templates/sv-tpl-cart.css|e76900635a3a|23180e5|L5@v02|ag
@@ -67,9 +72,10 @@ FILE|web/public/sv-templates/sv-tpl-peripheral.css|c3a96fc2eb02|bdca0d2|L5@v02|a
 FILE|web/public/sv-templates/sv-tpl-peripheral.js|a823697fe9e6|bdca0d2|L5@v02|ag
 FILE|web/public/sv-templates/sv-tpl-privilege.css|d33ad9c13362|af15eb0|L5@v02|ag
 FILE|web/public/sv-templates/sv-tpl-privilege.js|c778ad4f8cbd|23180e5|L5@v02|ag
-FILE|web/public/sv-templates/sv-tpl-runtime.js|05c9a6fbdb48|bdca0d2|L5@v02|ag
+FILE|web/public/sv-templates/sv-tpl-runtime.js|05c9a6fbdb48|bf50dec|L5@v02|ag
 FILE|web/public/sv-templates/sv-tpl-scene.css|787c6c7971ec|e3605c2|L5@v02|ag
 FILE|web/public/sv-templates/sv-tpl-scene.js|b5ade2c17ffe|af15eb0|L5@v02|ag
+FILE|web/public/sv-templates/sv-tpl-spatial-ascension.css|08b9001d9f3a|-|L5@v02|ag
 FILE|web/public/sv-templates/sv-tpl-wave.css|4e3180d69918|23180e5|L5@v02|ag
 FILE|web/sections/footer-group.json|c955585290b8|b1165a8|L5@v02|ag
 FILE|web/sections/header-group.json|f0c34a0536da|b1165a8|L5@v02|ag
@@ -92,9 +98,9 @@ FILE|workers/shipping-intelligence/src/index.js|a4cd4208bfde|24aad72|L5@v02|cx
 <!-- CHANGES -->
 CHG|2026-12-06 06:30|ag/theme-v2-stage3|L1@stage3-final|A:web/components/sv-seo-head.html A:web/components/sv-seo-jsonld.html A:web/public/sv-copy/copy-v2.json A:web/public/sv-copy/media-v3.json A:web/public/sv-copy/metadata-c03-v1.json A:web/public/sv-templates/sv-tpl-bundle.css A:web/public/sv-templates/sv-tpl-bundle.js A:web/public/sv-templates/sv-tpl-cart.css A:web/public/sv-templates/sv-tpl-cart.js A:web/public/sv-templates/sv-tpl-collection.css A:web/public/sv-templates/sv-tpl-collection.js A:web/public/sv-templates/sv-tpl-home.css A:web/public/sv-templates/sv-tpl-home.js A:web/public/sv-templates/sv-tpl-mto.css A:web/public/sv-templates/sv-tpl-mto.js A:web/public/sv-templates/sv-tpl-pdp.css A:web/public/sv-templates/sv-tpl-pdp.js A:web/public/sv-templates/sv-tpl-peripheral.css A:web/public/sv-templates/sv-tpl-peripheral.js A:web/public/sv-templates/sv-tpl-privilege.css A:web/public/sv-templates/sv-tpl-privilege.js A:web/public/sv-templates/sv-tpl-runtime.js A:web/public/sv-templates/sv-tpl-scene.css A:web/public/sv-templates/sv-tpl-scene.js A:web/public/sv-templates/sv-tpl-wave.css
 CHG|2026-12-06 06:30|ag/theme-v2-stage3|L1@stage3-final|A:web/components/sv-seo-head.html A:web/components/sv-seo-jsonld.html A:web/public/sv-copy/copy-v2.json A:web/public/sv-copy/media-v3.json A:web/public/sv-copy/metadata-c03-v1.json A:web/public/sv-templates/sv-tpl-bundle.css A:web/public/sv-templates/sv-tpl-bundle.js A:web/public/sv-templates/sv-tpl-cart.css A:web/public/sv-templates/sv-tpl-cart.js A:web/public/sv-templates/sv-tpl-collection.css A:web/public/sv-templates/sv-tpl-collection.js A:web/public/sv-templates/sv-tpl-home.css A:web/public/sv-templates/sv-tpl-home.js A:web/public/sv-templates/sv-tpl-mto.css A:web/public/sv-templates/sv-tpl-mto.js A:web/public/sv-templates/sv-tpl-pdp.css A:web/public/sv-templates/sv-tpl-pdp.js A:web/public/sv-templates/sv-tpl-peripheral.css A:web/public/sv-templates/sv-tpl-peripheral.js A:web/public/sv-templates/sv-tpl-privilege.css A:web/public/sv-templates/sv-tpl-privilege.js A:web/public/sv-templates/sv-tpl-runtime.js A:web/public/sv-templates/sv-tpl-scene.css A:web/public/sv-templates/sv-tpl-scene.js A:web/public/sv-templates/sv-tpl-wave.css
-CHG|2026-12-06 06:30|ag/theme-v2-stage3|L1@stage3-final|A:web/components/sv-seo-head.html A:web/components/sv-seo-jsonld.html A:web/public/sv-copy/copy-v2.json A:web/public/sv-copy/media-v3.json A:web/public/sv-copy/metadata-c03-v1.json A:web/public/sv-templates/sv-tpl-bundle.css A:web/public/sv-templates/sv-tpl-bundle.js A:web/public/sv-templates/sv-tpl-cart.css A:web/public/sv-templates/sv-tpl-cart.js A:web/public/sv-templates/sv-tpl-collection.css A:web/public/sv-templates/sv-tpl-collection.js A:web/public/sv-templates/sv-tpl-home.css A:web/public/sv-templates/sv-tpl-home.js A:web/public/sv-templates/sv-tpl-mto.css A:web/public/sv-templates/sv-tpl-mto.js A:web/public/sv-templates/sv-tpl-pdp.css A:web/public/sv-templates/sv-tpl-pdp.js A:web/public/sv-templates/sv-tpl-peripheral.css A:web/public/sv-templates/sv-tpl-peripheral.js A:web/public/sv-templates/sv-tpl-privilege.css A:web/public/sv-templates/sv-tpl-privilege.js A:web/public/sv-templates/sv-tpl-runtime.js A:web/public/sv-templates/sv-tpl-scene.css A:web/public/sv-templates/sv-tpl-scene.js A:web/public/sv-templates/sv-tpl-wave.css
 CHG|2026-12-06 06:33|ag/theme-v2-stage3|L1@stage3-final|A:web/components/sv-seo-head.html A:web/components/sv-seo-jsonld.html A:web/public/sv-copy/copy-v2.json A:web/public/sv-copy/media-v3.json A:web/public/sv-copy/metadata-c03-v1.json A:web/public/sv-templates/sv-tpl-bundle.css A:web/public/sv-templates/sv-tpl-bundle.js A:web/public/sv-templates/sv-tpl-cart.css A:web/public/sv-templates/sv-tpl-cart.js A:web/public/sv-templates/sv-tpl-collection.css A:web/public/sv-templates/sv-tpl-collection.js A:web/public/sv-templates/sv-tpl-home.css A:web/public/sv-templates/sv-tpl-home.js A:web/public/sv-templates/sv-tpl-mto.css A:web/public/sv-templates/sv-tpl-mto.js A:web/public/sv-templates/sv-tpl-pdp.css A:web/public/sv-templates/sv-tpl-pdp.js A:web/public/sv-templates/sv-tpl-peripheral.css A:web/public/sv-templates/sv-tpl-peripheral.js A:web/public/sv-templates/sv-tpl-privilege.css A:web/public/sv-templates/sv-tpl-privilege.js A:web/public/sv-templates/sv-tpl-runtime.js A:web/public/sv-templates/sv-tpl-scene.css A:web/public/sv-templates/sv-tpl-scene.js A:web/public/sv-templates/sv-tpl-wave.css
 CHG|2026-12-07 03:37|ag/theme-v2-stage3|L5@v02|A:web/components/sv-seo-head.html A:web/components/sv-seo-jsonld.html A:web/public/sv-copy/copy-v2.json A:web/public/sv-copy/media-v3.json A:web/public/sv-copy/metadata-c03-v1.json A:web/public/sv-templates/sv-tpl-bundle.css A:web/public/sv-templates/sv-tpl-bundle.js A:web/public/sv-templates/sv-tpl-cart.css A:web/public/sv-templates/sv-tpl-cart.js A:web/public/sv-templates/sv-tpl-collection.css A:web/public/sv-templates/sv-tpl-collection.js A:web/public/sv-templates/sv-tpl-home.css A:web/public/sv-templates/sv-tpl-home.js A:web/public/sv-templates/sv-tpl-mto.css A:web/public/sv-templates/sv-tpl-mto.js A:web/public/sv-templates/sv-tpl-pdp.css A:web/public/sv-templates/sv-tpl-pdp.js A:web/public/sv-templates/sv-tpl-peripheral.css A:web/public/sv-templates/sv-tpl-peripheral.js A:web/public/sv-templates/sv-tpl-privilege.css A:web/public/sv-templates/sv-tpl-privilege.js A:web/public/sv-templates/sv-tpl-runtime.js A:web/public/sv-templates/sv-tpl-scene.css A:web/public/sv-templates/sv-tpl-scene.js A:web/public/sv-templates/sv-tpl-wave.css
+CHG|2026-12-07 03:56|ag/theme-v2-stage4a|L5@v02|A:web/components/sv-seo-head.html A:web/components/sv-seo-jsonld.html A:web/public/sv-copy/copy-v2.json A:web/public/sv-copy/media-v3.json A:web/public/sv-copy/metadata-c03-v1.json A:web/public/sv-templates/sv-tpl-bundle.css A:web/public/sv-templates/sv-tpl-bundle.js A:web/public/sv-templates/sv-tpl-cart.css A:web/public/sv-templates/sv-tpl-cart.js A:web/public/sv-templates/sv-tpl-collection.css A:web/public/sv-templates/sv-tpl-collection.js A:web/public/sv-templates/sv-tpl-home.css A:web/public/sv-templates/sv-tpl-home.js A:web/public/sv-templates/sv-tpl-mto.css A:web/public/sv-templates/sv-tpl-mto.js A:web/public/sv-templates/sv-tpl-pdp.css A:web/public/sv-templates/sv-tpl-pdp.js A:web/public/sv-templates/sv-tpl-peripheral.css A:web/public/sv-templates/sv-tpl-peripheral.js A:web/public/sv-templates/sv-tpl-privilege.css A:web/public/sv-templates/sv-tpl-privilege.js A:web/public/sv-templates/sv-tpl-runtime.js A:web/public/sv-templates/sv-tpl-scene.css A:web/public/sv-templates/sv-tpl-scene.js A:web/public/sv-templates/sv-tpl-wave.css
 <!-- /CHANGES -->
 
 ## 4. 拉取记录
@@ -103,6 +109,7 @@ PULL|ag/theme-v2-clean|fe170eaa9f|2026-12-05 06:28|无重叠
 PULL|ag/theme-v2-stage2|3898a60725|2026-12-05 12:35|重叠3个文件
 PULL|ag/theme-v2-stage2|3898a60725|2026-12-05 13:51|无重叠
 PULL|ag/theme-v2-stage3|3ddb257814|2026-12-06 04:15|无重叠
+PULL|ag/theme-v2-stage4a|d9f29f2904|2026-12-07 03:56|无重叠
 <!-- /PULLS -->
 
 ## 5. 依赖其他模板内部组件（DEP|被依赖模板|路径|被依赖方基线SHA|时间）
