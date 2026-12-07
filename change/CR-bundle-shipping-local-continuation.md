@@ -32,17 +32,17 @@
 - Scene 和三条主集合必须与五个 Bundle pool 区分；当前记录确认的 Scene 是 Cocoa Moment。不得因 Scene 成员关系自动认定商品属于 Bundle pool。
 - 用户批准的商品折扣档为 5% / 8% / 10%；Shipping 基线中的 3% / 5% / 7% 只能作为待核实 fallback，不得在未证明 D1 覆盖前宣称链路完成。
 - 按 Stage 3 记录验证海运权益：普通 bundle 4 件 USD 2、5 件 USD 5、6 件免箱体海运费；混合/MTO 同运 4 件 USD 5、5 件 USD 9、6 件免海运费；选择 air 时 6 件规则为免海运费并减 USD 3。Air-only 商品不计入 sea-benefit 件数，MTO 周期时序保持既有行为。
-- 跨 pool 商品须可进入同一箱；折扣件数是箱级还是 pool 级，需实现与测试严格遵循已批准规则。Stage 3 记录将其列为待核验项，目前不能自行假定。
-- 最终本地证据使用记录规定的 39/136 脱敏 D1 数据及脱敏 Shipping class 数据；覆盖 3 / 4 / 5 / 6 件和 US / UK / CA，并记录 Bundle 发给 Shipping 的实际请求与返回前端的响应。不能用合成 fixture 结果冒充真实快照验收。
+- 跨 5 池混搭及符合条件的 Scene 商品按整盒统一计件（box-wide），3–6 件档位为 5% / 8% / 10%；`bundle_eligible` 与 `freight_discount_eligible` 独立。纯 Scene 商品可按资格参与箱级折扣，但没有权威池归属时不计为 Bundle pool 成员。此规则已由用户确认，取代 Stage 3 旧待核验措辞。
+- 最终本地证据以用户最新确认的 41 个唯一商品基线为准；旧 39/136 脱敏数据作为历史校准快照，不得覆盖新 roster。真实 shipping 分类只覆盖已由线上 guidance 返回的身份；未映射项与 Air Only 标记缺口必须列为未通过/未覆盖，合成 Air Only/Scene 用例只验证逻辑，不冒充真实商品链路。覆盖 3 / 4 / 5 / 6 件和 US / UK / CA，并记录 Bundle 发给 Shipping 的请求与回包后，才可判三 Worker E2E。
 
 ## 已锁定的四项规则与基线校准口径（用户确认）
 
 1. **货运福利双档**：常规海运档按同属性可海运件数计算，4 件减 USD 2、5 件减 USD 5、6 件免该盒基础海运费。混装/MTO 合发档保留 MTO 生产周期，4 件减 USD 5、5 件减 USD 9、6 件免基础海运费。混装/MTO 六件选空运时，从基础空运费抵扣“同盒基础海运费 + USD 3.00”，抵扣最多为该盒基础空运费，结果不低于零；偏远地区附加费与付费线路升级费不参与抵扣。Air-only 商品不计入海运福利件数。
 2. **Shipping 基线对齐线上 R47.1**：生产已验真的版本为 `001H-R47.1-AIR-ONLY-GUIDANCE-PRIORITY`；商品折扣 fallback 为 `[5, 8, 10]`，`/product-shipping-guidance` 的 Air Only 优先于 MTO。仓库基线若不同，后续源码施工必须保留并对齐已生效语义，不能以旧基线覆盖线上修复。仅本轮模拟，不触碰生产。
-3. **跨池/Scene 与加拿大门控**：跨五池商品与合规 Scene 商品按整盒 3–6 件 box-wide 核算 5% / 8% / 10% 商品折扣；`bundle_eligible` 与 `freight_discount_eligible` 独立。无权威池归属的纯 Scene 商品不误算为 Bundle pool 成员。三主类集合（Breakfast & Drinks `12277113324490119017931170`、Snacks & Treats `12277113334745025330551170`、Home Essentials `12277113348768932413361170`）及 Cocoa Moment Scene `12277636759469311961031170` 与五个 Bundle pool 分开。五池 39/136 roster 全球一致；加拿大首月仅开放 13 款非食饮的门控必须保留在 Catalog/市场展示与校验层。
+3. **跨池/Scene 与市场开放**：跨五池与合规 Scene 按整盒 3–6 件 box-wide 核算 5% / 8% / 10%；`bundle_eligible` 与 `freight_discount_eligible` 独立，无权威池归属的纯 Scene 商品不视为 Bundle pool 成员。三主类集合与 Cocoa Moment Scene 均独立于五个 Bundle pool。用户于 2026-12-07 明确修订：当前 41 个唯一商品在所有市场均应开放，CA 也包括全部 41 款；此前加拿大首月仅开放 13 款非食饮的门控要求自此被用户最新明确口径取代，不再作为目标规则。生产当前是否兑现该口径须以本轮真实 API 核验结果判定。
 4. **Bundle → Shipping 与结账同源**：Bundle 经服务绑定调用 Shipping `/quote` 使用的双档货运福利计算核心，后续必须与 Shopline `/carrier-service` 共享同一算价核心，使前台显示和结账计算一致。
 
-## 用户回执中的真实数据概况
+## 用户回执中的真实数据概况（39/136 为历史快照，已由 41 商品新口径覆盖）
 
 - `snapshotAt: 2026-12-06T23:20:00Z`。用户称 `bundle-pools.sanitized.json` 来源于 `space-vanta-bundle-db` 只读 schema/cycles/tiers 实机核验及已落库权威 Roster v2；`shipping-classes.sanitized.json` 来源于 `space-vanta-catalog-db` 的 `catalog_products` 分类字段和 `space-vanta-bundle-db` 的 `ship_classes` 兼容结构。
 - 用户回执报告五池共 39 products / 136 variants：P1 10/14、P2 7/9、P3 7/28、P4 8/26、P5 7/59；Cycle 01 active tiers：3→5%、4→8%、6→10%。
@@ -56,17 +56,17 @@
 
 1. `requests/BACKEND/README.md` 显示 BACKEND 申请目录为空；本地不存在本事项 request 或 `.approval.md`。这是模拟通过后的源码施工门槛，不阻止当前无源码变更的数据校验与模拟。进入源码改动前，需把本 CR 对应 BACKEND request/用户批准链补齐，或由用户明确确认本轮口头批准同时满足该门槛，并留存批准记录。
 2. 当前本地 HEAD 与远端 PR 分支不是同一基线。开始编码前，需将用户指定的云端进度及确认采用的实现基线安全落到本地工作分支；不得从 PR #70/#90/#94 任意拼接代码。
-3. Stage 3 记录所述五 pool 的 D1 快照与 Sanitized Shipping class 导出尚未在本地找到。取得前只能做 fixture 级接口/规则设计，不能完成记录要求的 39/136 集成验收。
-4. **箱级计数已由用户正式锁定**：跨五池及合规 Scene 商品按整盒 box-wide 计件；商品折扣资格与海运福利资格分离；无权威池归属的纯 Scene 商品不得伪装成池成员。加拿大首月 13 款非食饮门控保留。模拟必须覆盖这些口径。
-5. 影响运费的规则上线前需遵守协议完成 US 真实下单验证；生产操作仍由用户执行。本地通过不等于可部署。
+3. 用户随后已提供两份脱敏文件并完成文件级校验；它们代表 39/136 的历史快照。本轮已重新拉取生产 Catalog roster，最新用户验收口径为 41 个唯一商品，且需要补齐当前分类数据后才能完成全量集成验收。
+4. **箱级计数已由用户正式锁定**：跨五池及合规 Scene 商品按整盒 box-wide 计件；商品折扣资格与海运福利资格分离；无权威池归属的纯 Scene 商品不得伪装成池成员。所有市场（含 CA）均应开放用户确认的 41 款。此项是最新目标规则，取代旧 13 款门控；模拟与生产核验都必须覆盖市场 roster parity。
+5. 用户 2026-12-07 最新确认所有市场（含 CA）均应开放 41 款。该口径取代加拿大首月 13 款非食饮门控。影响运费的规则上线前需遵守协议完成 US 真实下单验证；生产操作仍由用户执行。本地通过不等于可部署。
 
 ## 源码变动前置门（用户明确要求）
 
 **在本地隔离沙盒的冒烟测试（含只读拉取真实数据并在模拟轮运行）全部通过前，冻结所有 Worker 源码。**
 
 1. 先锁定并记录本地基线及文件哈希；对当前本地 Worker 运行只读/无副作用的基线冒烟测试，确认沙盒隔离。
-2. 校验用户提供的两个脱敏快照文件：39 商品 / 136 variants 五 pool roster、Cycle 01 active tiers、43 条 Shipping class 与 Cocoa Moment 5 条覆盖。不能将真实数据复制到仓库、CR、日志、送审材料或工具输出；报告只记快照时间、行数/计数及脱敏测试结论。
-3. 在**未修改 Worker 源码**的状态下，先用快照运行当前可执行实现的链路模拟：Catalog 资格/身份读取 → Bundle 决策及 Shipping 调用 → Shipping 响应回传。覆盖 US、UK、CA 的 3 / 4 / 5 / 6 件篮子、跨池、含 Cocoa Moment、常规海运档、MTO 混装合发（含六件空运）、Air-only 巧克力混单；记录决策 payload 与 Shipping 返回对比，并核查 fail-closed / 常规报价回退。
+2. 已校验用户提供的历史脱敏快照（39 商品 / 136 variants、Cycle 01 tiers、43 条 Shipping class）。本轮新目标需改以当前 41 商品 roster 为计数基线；不能将真实数据/商品身份复制到 Git 跟踪文件、日志或送审材料，CR 仅记录快照时间、汇总计数与脱敏结论。
+3. 已在**未修改 Worker 源码**的状态下重拉实时 Catalog 与 Shipping guidance，并执行目标规则本地模型模拟。由于 CA 线上仅返回 14 款、shipping guidance 仅覆盖 27 款，当前不满足全量真实数据与生产 parity 前置条件；本地模型 PASS 不能替代现有 Worker 三服务链路验收。
 4. 形成 `verify/cx/WORKER_SANDBOX_R<n>.md`，逐项记 PASS/FAIL；真实数据轮标记 `MODE: SIM_REAL_DATA`、快照时间和行数，不记录数据内容。任何失败都列 `UNRESOLVED` 与处理建议。
 5. **只有上述源码前置冒烟与真实数据模拟轮全部 PASS，且本地 BACKEND 申请获用户批准后，才允许改 Worker 源码。**若冒烟暴露问题，先只补充测试/验证材料与 CR（不得改源码），修复沙盒输入或测试环境后重跑；仍未通过则保持冻结并报告阻塞。
 6. 每次源码变动后，再按协议重新运行完整本地沙盒与安全自检；前置冒烟 PASS 不能替代变更后的验证。
@@ -94,29 +94,43 @@
 - `UNRESOLVED:市场及线路金额集成: 快照未包含 Shipping 线路价目，不能验证 US/UK/CA quote、偏远附加费、付费升级费排除和 Shipping 回包。`
 - 本轮未变更 Worker 源码、D1、R2、Shopline 或 Cloudflare 配置；该规则级检查单独使用合成输入，完整快照验证见下节。
 
-## 脱敏真实快照模拟结果（2026-12-07）
+## 历史脱敏快照模拟结果（2026-12-07；由最新生产复核覆盖）
 
 - `MODE: SIM_REAL_DATA`；快照时间 `2026-12-07T00:00:00Z`；输入仅存于本地临时隔离目录；不记录商品/variant ID。
-- `SANDBOX: PARTIAL`：文件完整性、真实 roster/category 映射与规则场景测试通过；Worker 服务链 E2E 未跑通。
+- `SANDBOX: PARTIAL`：这些记录只描述 39/136 历史快照投影；Worker 服务链 E2E 未跑通，且不证明当前 CA 市场 roster parity。
 - `TEST|snapshot_schema_privacy_counts|PASS`：5 池、39 商品、136 variants、43 唯一分类、双来源分类映射与 4 张快照表的 PRAGMA 结构信息齐全；敏感字段名扫描 0 命中。
 - `TEST|active_cycle_and_discount_tiers|PASS`：单个 active cycle（Cycle 01）及 3→5%、4→8%、6→10%。
-- `TEST|market_box_matrix_US_UK_CA|PASS`：US/UK/CA × 3/4/5/6 件，共 12 个实际 roster 组合；折扣档和跨池样本均符合锁定口径。
+- `TEST|market_box_matrix_US_UK_CA|PASS`：当时仅将历史快照投影到 US/UK/CA 做 12 个篮子规则组合；未调用线上 Catalog/Bundle 验证各市场实际清单。最新线上 CA 14/41 结论见下节。
 - `TEST|scene_membership_boundary|PASS`：每市场均验证一个 Scene/P5 权威交集项可保留池身份；纯 Scene 项仍非 pool member，不被错误晋升。
 - `TEST|air_only_and_mto_classification|PASS`：每市场均验证 Air-only 不计海运福利件数；MTO 属性与 Air-only 标签并存时保留双属性，Air-only 优先展示语义不抹除 MTO。
 - `TEST|mto_six_piece_air_deduction_cap|PASS`：每市场均以 6 个海运资格商品构成混合 MTO 箱，再加入 Air-only 混单行；验证抵扣公式 `min(baseAir, baseSea + USD 3)` 的上限，6 组边界/封顶算例通过。
 - `UNRESOLVED:三Worker服务链: 当前本地 Catalog/Bundle 为简化路由，根 wrangler.toml 无三服务绑定且 Bundle 未调用 Shipping；无法证明实际请求与回包。建议取得用户确认的目标 Worker 源码基线后，在不改源码规则下重新配置本地服务 harness。`
 - `UNRESOLVED:真实地区运价: 快照不含 Shipping 运价/线路输入，无法验证 US/UK/CA 的具体 quote、远区附加费及付费升级费排除在实际金额中的效果。需提供适合沙盒的脱敏价目输入，或按已确认 R47.1 源码基线执行本地报价计算。`
 - `UNRESOLVED:纯Scene商品折扣资格: 快照没有每个 Scene-only 商品的权威 `bundle_eligible` 标记；本轮为 fail-closed 将其排除出 Bundle 折扣件数。需由 Catalog 快照/合同补足资格事实，不能仅依据 Scene 归属推断可折扣。`
-- `UNRESOLVED:加拿大13款门控: 当前两份快照未包含加拿大首月非食饮 allowlist；保留为未验证项。`
+- `SUPERSEDED:加拿大13款门控: 该旧口径已由用户 2026-12-07 明确修订为所有市场（含 CA）开放 41 款；按线上真实接口复核结果记录 parity，不再把旧门控视作验收规则。`
 - `UNRESOLVED:Carrier Service同源核心: 当前本地源码基线未达到用户确认的 R47.1，且缺三 Worker 目标源码；无法完成 `/quote` 与 `/carrier-service` 共享实算核心的一致性验证。`
 - 本轮无 Worker 源码、D1、R2、Shopline 或 Cloudflare 配置变更。该结果仅代表真实快照数据和校准逻辑的本地模拟，不是三 Worker 集成 E2E PASS。
 
-## Cloudflare 生产部署只读核查与真实 API 冒烟（2026-12-07）\n\n- 通过 Cloudflare API 只读读取了部署脚本、当前 settings/bindings、Cron schedules、近期 deployment metadata；未读取 secret 值。Cloudflare connector 无 D1 metadata/read scope，直接 D1 查询被 401 拒绝，因此未读生产表或数据。\n- `space-vanta-catalog` 当前部署有 `scheduled` 与 `fetch` handler；绑定 `DB → space-vanta-catalog-db`。Cron 为 `0 4 * * *` 与 `*/15 * * * *`。生产 `/health` 与 `/catalog/bundle-pool` 请求成功。\n- `space-vanta-bundle` 当前 Worker 变量标记 `bundle-r004` / schema `0003`；有 `scheduled` 与 `fetch` handler；服务绑定 Catalog、Promotion、Shipping，D1 为 `space-vanta-bundle-db`。Cron 为 `15 4 * * *`。根健康路由报告 D1、Catalog、Shipping、Promotion bindings ready。\n- `space-vanta-shipping-intelligence` 当前部署版本标记 `001H-R47.1-AIR-ONLY-GUIDANCE-PRIORITY`；服务绑定及 D1 bindings 与截图所示一致，未配置 Cron。`/health` 与 `/markets` 返回 200。\n- 真实公开只读链路：Catalog `GET /catalog/bundle-pool` 和 Bundle `GET /bundle/pool` 均返回 200，Bundle 源码通过 Catalog service binding 获取 pool 响应；US/GB/CA 三市场返回均成功。来源标记为 `worker_catalog_live`、spec `SV-SPEC-04-v2.1`。两端汇总一致。\n- 用户最新核对口径（2026-12-07）：当前实际在 collections 中的商品总数应为 **41 个唯一商品，不含单个 variants**；这 41 个商品的 Bundle 池归属预期对全部市场一致、都可被各市场访问。该 41 是当前清单验收口径，取代旧快照 39 products 的预期值；旧脱敏文件的 39/136 仅保留为历史快照，136 variants 未由本次回执重新确认。\n- live Catalog/Bundle API 的 US/GB 返回 41 个 item rows，CA 因 `caNonFoodOnly=true` 返回 14 rows；API schema 同时含 `skuId`、`variantId` 和可空 `shoplineProductId`，单凭 row count 不能断定为 41 个唯一商品。所有市场实际产品身份数需按 Catalog contract 的 product identity 字段去重，并以用户确认的 41 商品口径核对。此处记录为 `PENDING_USER_RECONCILIATION`，不将旧文件计数差异直接判错；核对后若仍有明显差异，才判 roster smoke FAIL。\n- `Bundle pool 全球成员一致` 与 `CA 商品可购买/可展示` 是两个验收轴。此前用户锁定的加拿大首月 13 款非食饮门控仍在记录中；本次“41 款全部市场可访问”可能指全局池注册/识别，也可能表示取消 CA 展示/购买门控。此语义待用户明确，不擅自移除或改写既有 CA 门控。所有 ID 明细均未写入本 CR。\n- 对 Cloudflare 部署源码做内存只读分析：Bundle 的公开 pool route 使用 Catalog binding 动态取数；对三份 deployed script 的 18–22 位连续数字硬编码扫描均为 0 命中。此扫描不代替 D1 roster 核对。\n- Shipping 真实 `/quote` 冒烟从 `https://spacevanta.com` 来源发送了 US/GB/CA × 3/4/5/6 组请求（合成 10000 minor-unit 运费输入），共 12 次均 HTTP 200，返回线上 R47.1。固定金额下各件数解锁结果不变：US/CA 海运轨道为 unlocked，空运未解锁；GB 海/空轨道均 unlocked。该测试证明 quote endpoint 可响应，不证明已实现用户锁定的 4/5/6 件双档货运折扣。首次从 Worker.dev 浏览器来源请求被 CORS 403，未写入数据。\n- 未调用 Bundle `POST /bundle/evaluate`、admin、sync 或 Cron handler：生产实现会向 `bundle_cart_idempotency` 执行 `INSERT OR REPLACE`，违反本轮禁止修改 D1 的边界。故本轮未完成带 Bundle evaluate 的全链路写请求 E2E。Cloudflare API 的直接 D1 读取也因连接缺少 `d1.read` / `d1.metadata_read` 权限而无法进行。\n- 本地仓库分支 `cx/bundle-shipping-cloud-audit` 从 `cx/bundle-shipping-sim` 开出，HEAD 基于 `2f34bb3`。仓库本地 Bundle 仍标记 `BUNDLE-WORKER-010K`，Shipping 源文件标记旧版 `001G-R39-FESTIVAL-POOL`；`cx/theme-v2-backend` 缺失 `workers/catalog/src/index.js` 且 Bundle 仍为旧版 010K 主体。它们与当前生产模块化 Catalog/Bundle 和 Shipping R47.1 不同。为遵守“禁止修改源码”边界，没有把线上源码覆盖/导入仓库源码；本轮只在内存检查 Cloudflare 部署内容并请求其公开只读 API。\n- 本轮未写生产 D1/R2、未变更 Worker 源码/配置/绑定/Cron/secret，也未执行部署、Shopline 写入或 Cloudflare 资源修改。\n\n## Bundle 池动态自动检录与 D1 校准（新增需求，API 契约待用户提供）\n\n- Bundle 池成员不得依赖源码固定商品 ID。Catalog 权威 API 应动态提供池归属、商品/variant 身份、启用状态及市场门控；Bundle 使用 service binding 消费结果并维护自己的 D1 roster。\n- 当前可见 Bundle Cron 已为 `15 4 * * *`（UTC 表达式），Catalog Cron 为 `0 4 * * *`、`*/15 * * * *`。新增检查任务究竟复用现有 Bundle scheduled handler 还是增加独立频率，待用户确认 API 名称、返回契约及期望周期；不得改现有 Cron。\n- 校准需幂等并有运行状态、来源版本/游标和汇总差异；只有全量分页成功且 schema/完整性校验通过，才允许标记缺失成员停用。上游失败、空响应、部分分页、结构变化或并发运行时保留 last-known-good roster，不得清空 D1。\n- 沙盒验收需覆盖动态成员新增/移池/停用、重复运行稳定、分页失败与重试、API 超时、空/部分响应、并发 Cron 和恢复最近有效名单。生产 D1 更新不在当前授权内。\n- 等待用户提供 Catalog API 名称/入口与 method、认证方式（不发送密钥值）、查询参数、响应字段、分页/完整性标志、来源版本语义，以及新增 Cron 的周期。收到后先补充契约与本地隔离验证计划。\n\n## 计划实施与验收顺序（批准后）
+## Cloudflare 生产部署只读核查与真实 API 冒烟（2026-12-07）
+
+- 本轮从生产公开只读 API 重新拉取，Catalog 请求时间约为 `2026-12-07T03:09:42Z`，Shipping guidance 约为 `2026-12-07T03:10:29Z`。无缓存读取后 Catalog 与 Bundle 的数据相互核对；未读取密钥值，未执行任何 Cloudflare 写操作。
+- 最新生产 Catalog/Bundle API 返回身份按 `shoplineHandle` 去重：HK、US、GB、AU、SG 各 41 个唯一商品；CA 连续无缓存复读均为 14 个唯一商品（`caNonFoodOnly=true`），仅覆盖 pool 4/5。一次初始读取曾短暂返回 CA 41，随后同路径无缓存重复读取以及 Bundle API 均稳定返回 14；以可重复的后续读取记录为当前结果。用户已确认 CA 必须开放全部 41，故线上 CA roster parity **FAIL（14/41）**，不能因旧门控规则将此差异判为合格。
+- US 的 41 个唯一商品分布为 pool 1/2/3/4/5 = 9/7/10/8/7；Catalog 返回的 41 个唯一 handle、41 个唯一内部商品 ID 与用户确认的商品级计数一致。接口当轮返回 41 个 variant identity 值，但不据此推断完整变体总量。28 行 `discountEligible=true`，跨五池均有覆盖。
+- 本地旧脱敏 Bundle 快照时间为 `2026-12-07T00:00:00Z`，包含 39 商品/136 variants；Shipping 快照 43 行。它们与当前 41 商品 roster 不同，按用户之前的提示作为旧基线差异而不是立即判错；当前回执口径以 41 商品为准，需后续刷新数据才能用于完整变体与分类验收。
+- 当前 Shipping `/product-shipping-guidance` 对 27 个有 Shopline productId 的当前商品返回 200：23 Regular、4 MTO。14 个商品未映射到该接口输入；响应字段没有 Air Only 标记。和旧 Shipping class 快照可匹配 26 行，且其中 4 个 MTO 与线上指导一致；这不能证明其余 14 款及 Air Only 当前分类正确。真实数据完整分类覆盖因此 **FAIL/不足**。
+- Shipping `/health`、`/markets` 返回 200，版本为线上 `001H-R47.1-AIR-ONLY-GUIDANCE-PRIORITY)，fallback tiers 为 `[5, 8, 10])。只读健康结果显示 Bundle、Catalog bindings 可用。此前已执行的只读 `/quote` 12 次冒烟仍仅证明端点响应，不证明实现了双档 4/5/6 件货运福利或与 `/carrier-service` 同源。
+- 连接器的生产 D1 只读查询因缺少 `d1.read` / `d1.metadata_read` scope 返回 401；未查询生产 D1。未调用 Bundle `POST /bundle/evaluate`、admin、sync 或 Cron，因为已部署实现可能写入 `bundle_cart_idempotency`，与只读边界冲突。
+- 当前本地分支 `cx/bundle-shipping-cloud-audit` HEAD 基于 `2f34bb3`。仓库 Bundle 仍为旧 `BUNDLE-WORKER-010K)，Shipping 为旧 `001G-R39-FESTIVAL-POOL)，与线上模块化 Catalog/Bundle 及 Shipping R47.1 不同；未导入或覆盖线上源码。
+- 本地临时隔离模拟文件位于 `/private/tmp/spacevanta-bundle-shipping-sim/`，不在 Git 跟踪目录。使用本轮真实 Catalog US 41 商品 roster、实时 guidance 的 23 Regular/4 MTO 做目标机制模型，9 项逻辑冒烟通过：五池身份与资格汇总、整盒 3/4/5/6 折扣档、常规海运 4/5/6 档、真实 MTO/Regular 混装 4/5/6 档、6 件空运偏好封顶及偏远/升级费隔离、Air Only 不计海运件数、纯 Scene 无池归属、两类 eligibility 解耦、模拟 Bundle 与 Carrier Service 适配器同源调用同一函数。
+- 上述 9 项是**目标规则的本地模拟 PASS**，不是现有 Worker 源码、wrangler 沙盒或三 Worker E2E PASS。Air Only 与纯 Scene 在本轮采用合成记录，仅验证边界逻辑；已部署 /quote 与本地 shipping 源没有展示本目标双档共享核心。综合线上市场清单与 shipping 分类缺口，本轮真实数据端到端验收 **FAIL / BLOCKED**，必须在源码变更前补齐 CA 41 款及 41 款 shipping 分类映射，并取得可只读核验 D1 的方式。
+- 本轮未修改 Worker 源码、D1、R2、Shopline 或 Cloudflare 配置/绑定/Cron/secret；未部署、未写入远端资源、未推送 Git。
+
+## Bundle 池动态自动检录与 D1 校准（新增需求，API 契约待用户提供）\n\n- Bundle 池成员不得依赖源码固定商品 ID。Catalog 权威 API 应动态提供池归属、商品/variant 身份、启用状态及市场门控；Bundle 使用 service binding 消费结果并维护自己的 D1 roster。\n- 当前可见 Bundle Cron 已为 `15 4 * * *`（UTC 表达式），Catalog Cron 为 `0 4 * * *`、`*/15 * * * *`。新增检查任务究竟复用现有 Bundle scheduled handler 还是增加独立频率，待用户确认 API 名称、返回契约及期望周期；不得改现有 Cron。\n- 校准需幂等并有运行状态、来源版本/游标和汇总差异；只有全量分页成功且 schema/完整性校验通过，才允许标记缺失成员停用。上游失败、空响应、部分分页、结构变化或并发运行时保留 last-known-good roster，不得清空 D1。\n- 沙盒验收需覆盖动态成员新增/移池/停用、重复运行稳定、分页失败与重试、API 超时、空/部分响应、并发 Cron 和恢复最近有效名单。生产 D1 更新不在当前授权内。\n- 等待用户提供 Catalog API 名称/入口与 method、认证方式（不发送密钥值）、查询参数、响应字段、分页/完整性标志、来源版本语义，以及新增 Cron 的周期。收到后先补充契约与本地隔离验证计划。\n\n## 计划实施与验收顺序（批准后）
 
 1. 在不改源码的情况下建立清晰本地基线和隔离沙盒；保护现存未提交的 Wrangler/package 文件，不切换或覆盖用户工作区状态。
 2. 先按“源码变动前置门”完成真实数据只读快照模拟轮与现有三 Worker 链路冒烟。未通过不进入后续步骤。
 3. 冒烟 PASS 且 BACKEND request 获批后，只读核对三 Worker 契约、表结构与路由；将 catalog 字段消费、bundle → shipping payload 和回包字段写入兼容契约。
-4. 使用脱敏 39/136 数据和脱敏 Shipping classes 构建本地隔离 D1；按 worker 的迁移/导入脚本加载，不连生产。
+4. 先获取当前 41 款 roster 与完整 shipping class/Air Only 的最新脱敏映射，再构建本地隔离 D1；旧 39/136 仅可用于历史对照，严禁连生产。
 5. 验证 Catalog 资格事实与 Bundle 决策、Bundle 服务绑定调用 Shipping、Shipping quote 经 Bundle 返回调用方；覆盖 3/4/5/6 件、US/UK/CA、跨 pool、Scene、Air-only 排除、MTO、服务超时/错误回退。
 6. 交付 `verify/cx/WORKER_SANDBOX_R<n>.md`、`verify/cx/SECURITY_SELF_CHECK_R<n>.md`、本地 `wrangler dev --local` 配置/测试、契约、迁移、CHANGELOG、DEPLOY 和回滚说明；更新 REGISTRY 与 CX 记录。沙盒未有证据前，状态不得标成 E2E PASS。
 
@@ -128,5 +142,5 @@
 
 ## 状态
 
-`STATUS: SOURCE_FROZEN_PENDING_THREE_WORKER_E2E_AND_REVIEW`  
-`NEXT: 已完成 Cloudflare 部署只读核查及公开只读 API 冒烟；Catalog→Bundle pool 查询与 Shipping R47.1 quote 均有 200 响应。当前唯一商品基线按用户最新回执为 41，旧 39/136 文件仅为历史快照；需按 API product identity 去重核实。CA 返回子集与“全部市场可访问”的关系待澄清，暂保留此前 CA 门控规则。用户确认后的清单为最终验收基线；确认后仍有明显差异才记 smoke FAIL。D1 直读因连接权限缺失；完整 Bundle evaluate 因会写 D1 未执行。等待 Catalog API 契约/期望 Cron 周期、可验证的 D1 只读权限、CA 门控语义及 carrier-service 同源核验路径。所有源码和线上资源变更冻结，须用户另行明确批准。`
+`STATUS: SOURCE_FROZEN_RULE_SIM_PASS_LIVE_DATA_PARITY_FAIL`  
+`NEXT: 当前已重拉生产数据并完成只读核对：US/HK/GB/AU/SG 为 41 个唯一商品，CA 稳定为 14/41，与用户最新“CA 全 41 款”要求不一致；当前 shipping guidance 仅覆盖 27 款、无 Air Only 标记，且生产 D1 读权限缺失。临时目标机制模型的 9 项逻辑冒烟通过，但不等于现有 Worker / 三 Worker E2E PASS。依“源码改动前置沙盒冒烟必须通过”的红线，暂不改源码。下一步需先补齐 CA 的 41 款真实 API roster、所有 41 款当前 shipping class/Air Only 只读映射与 D1 只读证据；之后再跑隔离 Wrangler/D1 三 Worker E2E。用户已确认全市场含 CA 41 款，此结论取代旧 13 款加拿大门控。动态自动检录仍等待用户提供 API 名称/契约与 Cron 周期。所有生产变更、部署、Git push 仍冻结，须另行明确授权。`
