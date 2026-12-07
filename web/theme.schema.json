@@ -2138,7 +2138,7 @@
           "type": "color",
           "id": "sv_dna_paper",
           "label": "t:settings_schema.sv_dna.settings.sv_dna_paper.label",
-          "default": "#F7F1E7"
+          "default": "#FBF7F0"
         },
         {
           "type": "color",
@@ -2189,35 +2189,40 @@
         },
         {
           "type": "text",
-          "id": "sv_endpoint_catalog",
-          "label": "Catalog Worker Endpoint (Stage 2 L-B)",
-          "info": "Leave empty until Codex opens catalog Worker in Stage 2; silent fallback when empty or >3000ms.",
-          "default": ""
-        },
-        {
-          "type": "text",
           "id": "sv_models_base",
           "label": "t:settings_schema.sv_dna.settings.sv_models_base.label",
           "info": "t:settings_schema.sv_dna.settings.sv_models_base.info",
-          "default": "https://assets.spacevanta.com/"
+          "default": "https://assets.spacevanta.com/m/bundle"
         },
         {
           "type": "select",
           "id": "sv_default_market",
           "label": "t:settings_schema.sv_dna.settings.sv_default_market.label",
-          "default": "us",
+          "default": "hk",
           "options": [
             {
-              "value": "us",
-              "label": "United States (USD)"
-            },
-            {
-              "value": "gb",
-              "label": "United Kingdom (GBP)"
+              "value": "hk",
+              "label": "t:settings_schema.sv_dna.settings.sv_default_market.options_0.label"
             },
             {
               "value": "ca",
-              "label": "Canada (CAD)"
+              "label": "t:settings_schema.sv_dna.settings.sv_default_market.options_1.label"
+            },
+            {
+              "value": "gb",
+              "label": "t:settings_schema.sv_dna.settings.sv_default_market.options_2.label"
+            },
+            {
+              "value": "us",
+              "label": "t:settings_schema.sv_dna.settings.sv_default_market.options_3.label"
+            },
+            {
+              "value": "au",
+              "label": "t:settings_schema.sv_dna.settings.sv_default_market.options_4.label"
+            },
+            {
+              "value": "sg",
+              "label": "t:settings_schema.sv_dna.settings.sv_default_market.options_5.label"
             }
           ]
         },
@@ -2225,18 +2230,6 @@
           "type": "checkbox",
           "id": "sv_season_enabled",
           "label": "t:settings_schema.sv_dna.settings.sv_season_enabled.label",
-          "default": true
-        },
-        {
-          "type": "checkbox",
-          "id": "sv_ca_phase1_nonfood_only",
-          "label": "Canada Month-1 Non-Food Gate (Pool 4+5 Only)",
-          "default": true
-        },
-        {
-          "type": "checkbox",
-          "id": "sv_fx_enabled",
-          "label": "Enable Global Soft-FX Bedrock (SFX-1..4)",
           "default": true
         }
       ]

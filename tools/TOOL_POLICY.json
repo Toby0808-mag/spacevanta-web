@@ -1,8 +1,8 @@
 {
-  "version": "v4.2",
-  "updated": "2026-12-04",
+  "version": "v4.3",
+  "updated": "2026-12-06",
   "installed_by": "user (确认已装：Node.js, Git, Playwright, glTF-Transform, glTF-Validator, Wrangler, Blender, KTX-Software)",
-  "rule": "表外工具视为不可用；agent 不得自行安装任何工具；所有 CLI 调用须落在 allowed_prefixes 内，且不得命中 forbidden_patterns。",
+  "rule": "表外工具视为不可用；agent 不得自行安装任何工具；所有 CLI 调用须落在 allowed_prefixes 内，且不得命中 forbidden_patterns。 Cloudflare 变更命令（approval_gated_patterns）仅在 CF 批准单逐字匹配时可执行（25 §5）。",
   "tools": {
     "T01": {
       "name": "Node.js / npm / Git / bash 闸门脚本",
@@ -80,17 +80,22 @@
       ],
       "forbidden_patterns": [
         "wrangler login",
+        "wrangler secret ",
+        "wrangler whoami"
+      ],
+      "run_by": "agent（本地）；Cloudflare 变更：Codex 经 CF 批准单执行；login 与 secret 值：用户",
+      "approval_gated_patterns": [
         "wrangler deploy",
         "wrangler publish",
-        "wrangler secret ",
         "--remote",
         "--env[ =](production|prod)",
         "wrangler r2 object (put|delete)",
         "wrangler pages deploy",
-        "wrangler whoami",
         "wrangler (d1 execute|d1 migrations apply|kv:key|kv:bulk)(?!.*--local)"
       ],
-      "run_by": "agent（本地）；deploy / D1 / KV / secret 写生产：user"
+      "allowed_with_approval": [
+        "Cloudflare 变更（deploy、远程 D1/KV/R2 写入、绑定、路由等）——仅当 approvals/CF-<id>.approval.md 存在、APPROVED_BY: user、CMDS 逐字包含该命令，且 TOOL_LOG 行写 APPROVAL: CF-<id>（25 §5）"
+      ]
     },
     "T08": {
       "name": "Blender（无头）与 KTX-Software（toktx）",
@@ -108,8 +113,8 @@
   },
   "global_forbidden": [
     "对生产 D1 / KV / R2 的写操作（14 §2、17 tool-3）",
-    "wrangler login / deploy / secret（用户执行，14 §1）",
     "运行时外链 CDN（17 tool-3）",
-    "r2.dev 作为生产 URL（12 §3）"
+    "r2.dev 作为生产 URL（12 §3）",
+    "wrangler login / secret 的值（用户自行设置，Codex 不接触，25 §1）"
   ]
 }

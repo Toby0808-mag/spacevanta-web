@@ -85,12 +85,12 @@ def check(base, head, branch):
     if not ok:
         err.append('base 中没有 L4 复核通过记录（design/%s/L4/*.md 含 L4_RESULT: PASS）；L4 通过后才可出最终版' % item)
     tree = git('ls-tree', '-r', '--name-only', head).splitlines()
-    # v4.2（11 v2.1 §9）：每个交付节点必须登记上传人
+    # v4.2（11 v2.2 §9）：每个交付节点必须登记上传人
     node = F['TREE_PATH'][0].rsplit('正式交付/', 1)[0]
     meta = node + '交付元数据/UPLOAD_SOURCE.md'
     mt = git('show', '%s:%s' % (head, meta))
     if not mt:
-        err.append('缺少上传人登记 %s（11 v2.1 §9）' % meta)
+        err.append('缺少上传人登记 %s（11 v2.2 §9）' % meta)
     else:
         for k, valid in (('GENERATED_BY', ('gemini', 'antigravity', 'codex', 'user')), ('UPLOADED_BY', ('gemini', 'user', 'antigravity', 'codex'))):
             m = re.search(r'^%s:\s*(\S+)' % k, mt, re.M)
