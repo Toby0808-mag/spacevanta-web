@@ -6,16 +6,16 @@
 
 ## 请提交的文件
 
-请在对话中上传以下两个脱敏 JSON 文件（不要放进仓库）：
+用户已提供以下两个脱敏 JSON 文件；只在本地隔离沙盒使用，不加入 Git 跟踪目录：
 
-> 用户已在 2026-12-07 回执称两份文件随消息上传，并提供快照时间 `2026-12-06T23:20:00Z`、来源与计数。但本轮用户指定的 `/Users/huzetao/Downloads/` 路径均返回文件不存在；当前执行环境未检测到附件内容。以下列为收到文件后的核验规格，不代表文件已读取。
+> 用户先提供的 `/Users/huzetao/Downloads/` 路径没有文件；后续附件已在 `/Users/huzetao/Desktop/` 找到并完成读取。实际两份 JSON 的快照时间为 `2026-12-07T00:00:00Z`，与较早文字回执时间不同，以文件内容为准。已复制至 `/private/tmp/spacevanta-bundle-shipping-sim/` 隔离目录；GitHub 仓库不保存逐商品数据。
 
-### 本轮新增校准字段（用户文字已确认，附件到达后校验）
+### 本轮新增校准字段（已从附件校验）
 
 - `bundle-pools.sanitized.json`：应含 `confirmedCollectionBoundaries`（三主类集合和 Cocoa Moment Scene 与五池独立、全球同池、加拿大食饮门控留在 Catalog/市场层）；`confirmedRuleCalibrations`（整盒 `box_wide`、双布尔资格解耦）。Pool 商品节点仅含 `productId`、`variantIds`、`active`。
 - `shipping-classes.sanitized.json`：43 行唯一商品，即五池 39 款 + Cocoa Moment 的 4 款非 Bundle 商品；分类计数为 Regular sea 33、MTO sea 5、Air Only + Regular 4、Air Only + MTO 1。应保留 `catalog_products` 的 `mode` / `air_only` 与 `ship_classes` 的 `klass` 双重映射；每行有 `freightDiscountEligible`（Air Only 必须 false）。
 - 顶层 `confirmedFreightBenefitCalibration` 应锁定线上 R47.1、discount fallback `[5, 8, 10]`、普通海运及混装/MTO 的 4/5/6 件档位，以及六件空运抵扣“基础海运 + USD 3、封顶于基础空运”的规则。
-- 本段来自文字校准说明；附件未到达前不代表已读取或完成字段/行数核验。
+- 附件已核对包含上述字段；逐商品值留在本地隔离临时目录，不录入 GitHub 跟踪文件。
 
 ### A. `bundle-pools.sanitized.json`
 
@@ -74,17 +74,22 @@
 
 请按实际 schema 映射；如现表用 `kind`/`mode`/`lane` 而非上述字段，请保留原列名并附字段含义。只需覆盖五个 pools 的商品，加上 Cocoa Moment Scene `12277636759469311961031170` 中与这些 pool 有交集或需用于 Scene 用例的商品。不要提交运费地址/订单信息。
 
-## 已提供的文字回执（待附件核验）
+## 用户数据回执（已完成文件核验）
 
-- `snapshotAt`: `2026-12-06T23:20:00Z`。
+- 文件实际 `snapshotAt`: `2026-12-07T00:00:00Z`（UTC；以文件值为准，早于附件的文字回执时间 `2026-12-06T23:20:00Z`）。
 - Bundle 快照来自 `space-vanta-bundle-db` 只读 schema/cycles/tiers 实机核验及已落库的五池权威 Roster v2；包含 cycles、tiers、pool_collections、pool_items 的 PRAGMA 表结构。
 - Shipping 分类来自 `space-vanta-catalog-db` `catalog_products`（mode、air_only）与 `space-vanta-bundle-db` `ship_classes` 的兼容映射。
 - 五池：P1 10/14，P2 7/9，P3 7/28，P4 8/26，P5 7/59；Cycle 01 active tiers 为 3→5%、4→8%、6→10%。
 - 脱敏回执：已移除顾客/订单、密钥、邮箱、地址、商品描述、图片 URL、成本与供应商信息；未执行生产写入、migration 或部署。
 
-上述均为用户文字陈述，只有实际附件到达后才能标记文件级核验完成。
+附件实际内容已完成 schema、行数与脱敏字段核验；详见下方结果及主 CR 中的规则模拟结果。
 
-## 数据完整性回执（附件核验后填写）
+## 数据完整性核验结果
+
+- `bundle-pools.sanitized.json` 与 `shipping-classes.sanitized.json` 均为合法 JSON，快照时间一致：`2026-12-07T00:00:00Z`。
+- 校验通过：5 pools / 39 products / 136 variants；Cycle 01 active；tiers 3→5%、4→8%、6→10%；43 个唯一分类行，Regular sea 33、MTO sea 5、Air-only Regular 4、Air-only MTO 1；Cocoa Moment 5 行（池交集 1、纯 Scene 4）。
+- Air-only 项全部 `freightDiscountEligible=false`；catalog_products 与 ship_classes 双映射字段存在；敏感字段名扫描无命中。
+- 真实快照规则模拟为 `SIM_REAL_DATA / PARTIAL`，详情见 `CR-bundle-shipping-local-continuation.md`；未通过/未完成的 Worker E2E 项仍需补齐。
 
 请另附简短文字：
 

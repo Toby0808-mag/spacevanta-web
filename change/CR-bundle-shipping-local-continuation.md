@@ -48,8 +48,9 @@
 - 用户回执报告五池共 39 products / 136 variants：P1 10/14、P2 7/9、P3 7/28、P4 8/26、P5 7/59；Cycle 01 active tiers：3→5%、4→8%、6→10%。
 - Shipping 分类报告 43 个唯一 productId：Regular 可海运 33 行、MTO 可海运 5 行、Air Only + Regular 4 行、Air Only + MTO 1 行；Cocoa Moment Scene 5 行，其中 1 行与 P5 重叠。
 - 用户确认已移除顾客/订单、密钥、邮箱、地址、商品描述、图片 URL、成本和供应商信息；未做生产写入、migration 或部署。
-- **本地附件状态：截至本轮，用户指定的 `/Users/huzetao/Downloads/bundle-pools.sanitized.json` 与 `/Users/huzetao/Downloads/shipping-classes.sanitized.json` 均不存在（文件级查找未找到）。以上计数目前是用户文字回执，尚未完成文件级 schema/行数/脱敏校验。**收到附件后需先校验，方可标记真实数据模拟轮开始。
-- 用户本轮在文字中补充了精确校准字段、schema 来源和计数；这些文字口径可录入本 CR/GitHub 仓库交付记录。由于附件文件不在本地，不能据此生成或伪称完整的逐商品 JSON roster。
+- 附件最初所报 Downloads 路径不存在；用户随后提供 Desktop 路径 `/Users/huzetao/Desktop/bundle-pools.sanitized.json` 与 `/Users/huzetao/Desktop/shipping-classes.sanitized.json`。本轮两份文件均已读取并复制到 `/private/tmp/spacevanta-bundle-shipping-sim/` 隔离目录，未复制到 Git 跟踪目录。
+- 文件级验证得到实际快照时间 `2026-12-07T00:00:00Z`（两份文件一致），校验通过：5 pools、39 products、136 variants、1 active cycle、3 tiers、43 条唯一 Shipping class；分类分布与文字回执一致；Scene 5 条（1 与 P5 相交、4 条非池成员）。文件顶层校准字段、双 schema 映射及 Air-only `freightDiscountEligible=false` 均通过校验。敏感字段名扫描未发现顾客/订单、邮箱、地址、密钥、成本、供应商、描述或图片字段。
+- 仓库只登记快照时间、汇总计数、校验结论和测试结果，不存入逐商品真实 ID/variant ID。
 
 ## 前置阻塞与需补齐输入
 
@@ -89,10 +90,26 @@
 - `TEST|air_preference_credit_cap|PASS`：`min(baseAir, baseSea + 3)` 的抵扣金额在基础空运费内封顶，结果不为负（3 个合成算例）。
 - `TEST|eligibility_axes_and_air_only_exclusion|PASS`：商品折扣资格与货运优惠资格独立计数；Air-only 行可计商品折扣但不计海运优惠（合成篮子）。
 - `SANDBOX: PARTIAL`；`MODE: RULE_ONLY_SYNTHETIC`，**不是** `MODE: SIM_REAL_DATA`。
-- `UNRESOLVED:真实快照文件缺失: 两个 JSON 未出现在 Downloads/工作区；请重新上传或放到可访问路径后重试。`
 - `UNRESOLVED:三 Worker 本地服务链缺失: 当前根 wrangler 配置没有三服务入口/绑定，当前 catalog/bundle 源码不是目标实现；须取得确认的云端源码基线后配置隔离本地运行。`
-- `UNRESOLVED:市场及线路金额集成: 没有真实 roster 与线路输入，不能验证 US/UK/CA quote、偏远附加费、付费升级费排除和 Shipping 回包。`
-- 本轮未变更 Worker 源码、D1、R2、Shopline 或 Cloudflare 配置；未 push GitHub。只有规则级合成断言 PASS，完整真实数据沙盒仍待用户附件。
+- `UNRESOLVED:市场及线路金额集成: 快照未包含 Shipping 线路价目，不能验证 US/UK/CA quote、偏远附加费、付费升级费排除和 Shipping 回包。`
+- 本轮未变更 Worker 源码、D1、R2、Shopline 或 Cloudflare 配置；该规则级检查单独使用合成输入，完整快照验证见下节。
+
+## 脱敏真实快照模拟结果（2026-12-07）
+
+- `MODE: SIM_REAL_DATA`；快照时间 `2026-12-07T00:00:00Z`；输入仅存于本地临时隔离目录；不记录商品/variant ID。
+- `SANDBOX: PARTIAL`：文件完整性、真实 roster/category 映射与规则场景测试通过；Worker 服务链 E2E 未跑通。
+- `TEST|snapshot_schema_privacy_counts|PASS`：5 池、39 商品、136 variants、43 唯一分类、双来源分类映射与 4 张快照表的 PRAGMA 结构信息齐全；敏感字段名扫描 0 命中。
+- `TEST|active_cycle_and_discount_tiers|PASS`：单个 active cycle（Cycle 01）及 3→5%、4→8%、6→10%。
+- `TEST|market_box_matrix_US_UK_CA|PASS`：US/UK/CA × 3/4/5/6 件，共 12 个实际 roster 组合；折扣档和跨池样本均符合锁定口径。
+- `TEST|scene_membership_boundary|PASS`：每市场均验证一个 Scene/P5 权威交集项可保留池身份；纯 Scene 项仍非 pool member，不被错误晋升。
+- `TEST|air_only_and_mto_classification|PASS`：每市场均验证 Air-only 不计海运福利件数；MTO 属性与 Air-only 标签并存时保留双属性，Air-only 优先展示语义不抹除 MTO。
+- `TEST|mto_six_piece_air_deduction_cap|PASS`：每市场均以 6 个海运资格商品构成混合 MTO 箱，再加入 Air-only 混单行；验证抵扣公式 `min(baseAir, baseSea + USD 3)` 的上限，6 组边界/封顶算例通过。
+- `UNRESOLVED:三Worker服务链: 当前本地 Catalog/Bundle 为简化路由，根 wrangler.toml 无三服务绑定且 Bundle 未调用 Shipping；无法证明实际请求与回包。建议取得用户确认的目标 Worker 源码基线后，在不改源码规则下重新配置本地服务 harness。`
+- `UNRESOLVED:真实地区运价: 快照不含 Shipping 运价/线路输入，无法验证 US/UK/CA 的具体 quote、远区附加费及付费升级费排除在实际金额中的效果。需提供适合沙盒的脱敏价目输入，或按已确认 R47.1 源码基线执行本地报价计算。`
+- `UNRESOLVED:纯Scene商品折扣资格: 快照没有每个 Scene-only 商品的权威 `bundle_eligible` 标记；本轮为 fail-closed 将其排除出 Bundle 折扣件数。需由 Catalog 快照/合同补足资格事实，不能仅依据 Scene 归属推断可折扣。`
+- `UNRESOLVED:加拿大13款门控: 当前两份快照未包含加拿大首月非食饮 allowlist；保留为未验证项。`
+- `UNRESOLVED:Carrier Service同源核心: 当前本地源码基线未达到用户确认的 R47.1，且缺三 Worker 目标源码；无法完成 `/quote` 与 `/carrier-service` 共享实算核心的一致性验证。`
+- 本轮无 Worker 源码、D1、R2、Shopline 或 Cloudflare 配置变更。该结果仅代表真实快照数据和校准逻辑的本地模拟，不是三 Worker 集成 E2E PASS。
 
 ## 计划实施与验收顺序（批准后）
 
@@ -111,5 +128,5 @@
 
 ## 状态
 
-`STATUS: SOURCE_FROZEN_PENDING_REAL_DATA_SANDBOX_SMOKE`  
-`NEXT: 规则级合成沙盒 PASS、真实数据轮仍未开始；请把两个 JSON 附件放到当前可访问会话或本机 Downloads 路径。校验附件并完成三 Worker 实际本地链路后提交 SIM_REAL_DATA 报告，等待用户审阅放行再施工。Cloudflare 变更须另获明确范围批准，执行后逐项列明明细。`
+`STATUS: SOURCE_FROZEN_PENDING_THREE_WORKER_E2E_AND_REVIEW`  
+`NEXT: 实际快照模拟 PARTIAL；文件、 roster 分类、折扣/福利规则已通过。补齐已确认目标源码基线、地区价目及纯 Scene bundle_eligible / 加拿大门控数据后，在本地验证三 Worker 请求回包和 /quote 与 /carrier-service 同源计算，再交用户审阅放行源码施工。Cloudflare 变更须另获明确范围批准，执行后逐项列明明细。`
