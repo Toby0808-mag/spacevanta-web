@@ -169,12 +169,16 @@
     to { opacity: 1; transform: none; }
   }
 
+  [data-sv-fx-carrier^="inline:guide-"] {
+    margin-block-start: 20px;
+  }
+
   html[data-sv-fx-tier="r3"] [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark.is-sv-active .sv-guide-body {
-    animation: svSfx2GuideReveal 200ms var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)) both;
+    animation: svSfx2GuideReveal var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)) both;
   }
 
   html[data-sv-fx-tier="r2"] [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark.is-sv-active .sv-guide-body {
-    animation: svSfx2Fade 180ms ease-out both;
+    animation: svSfx2Fade 200ms var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)) both;
   }
 
   /* 5. SFX-2-CONTROL-TACTILE (Non-Z1 Buttons, Filter Pills, 3D<->2D View Chip) */
@@ -205,12 +209,12 @@
   }
 
   html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:undo-toast"]:not([hidden]) {
-    animation: svSfx2ToastIn 220ms var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)) both;
+    animation: svSfx2ToastIn var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)) both;
   }
 
   html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:undo-toast"]:not([hidden]) .sv-undo-bar {
     transform-origin: left center;
-    animation: svSfx2UndoDrain 3000ms linear forwards;
+    animation: svSfx2UndoDrain 3000ms var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)) forwards;
   }
 
   /* 7. SFX-2-CARD-EMERGENCE (De-Boxed Non-Z1 Cards, Desktop Hover Only) */
@@ -270,8 +274,8 @@
     box-shadow: none;
     transition: width var(--sv-dur-micro, 140ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)),
                 height var(--sv-dur-micro, 140ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)),
-                border-color var(--sv-dur-micro, 140ms) ease,
-                background-color var(--sv-dur-micro, 140ms) ease;
+                border-color var(--sv-dur-micro, 140ms) var(--sv-ease-tactile, cubic-bezier(0.2, 0.85, 0.32, 1)),
+                background-color var(--sv-dur-micro, 140ms) var(--sv-ease-tactile, cubic-bezier(0.2, 0.85, 0.32, 1));
   }
 
   html [data-sv-template="home-v2"] [data-sv-fx-carrier="inline:hero-hotspots"] .sv-home-hotspot-dot.sv-hotspot-core::before {
@@ -280,9 +284,9 @@
     height: 6px;
     border-radius: 99px;
     background: var(--sv-ink);
-    transition: width var(--sv-dur-micro, 140ms) ease,
-                height var(--sv-dur-micro, 140ms) ease,
-                background-color var(--sv-dur-micro, 140ms) ease;
+    transition: width var(--sv-dur-micro, 140ms) var(--sv-ease-tactile, cubic-bezier(0.2, 0.85, 0.32, 1)),
+                height var(--sv-dur-micro, 140ms) var(--sv-ease-tactile, cubic-bezier(0.2, 0.85, 0.32, 1)),
+                background-color var(--sv-dur-micro, 140ms) var(--sv-ease-tactile, cubic-bezier(0.2, 0.85, 0.32, 1));
   }
 
   html [data-sv-template="home-v2"] [data-sv-fx-carrier="inline:hero-hotspots"] .sv-home-hotspot-dot.sv-hotspot-core::after {
@@ -414,6 +418,21 @@
     html [data-sv-template="home-v2"] .sv-home-hero__stage.has-sv-hotspot-open .sv-home-hero__card {
       margin-top: 14px;
     }
+  }
+
+  /* 8C. SFX-4-EDITORIAL-STAGGER (r3 60ms Step <= 550ms; r2 Pure 200ms Opacity; Settled transform:none) */
+  @keyframes svSfx4StaggerIn {
+    from { opacity: 0; transform: translate3d(0, 10px, 0); }
+    to { opacity: 1; transform: none; }
+  }
+
+  html[data-sv-fx-tier="r3"] [data-sv-stagger-item="true"].is-sv-stagger-settled {
+    animation: svSfx4StaggerIn var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)) var(--sv-stagger-delay, 0ms) both;
+  }
+
+  html[data-sv-fx-tier="r2"] [data-sv-stagger-item="true"].is-sv-stagger-settled {
+    animation: svSfx2Fade 200ms var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)) both;
+    transform: none;
   }
 
   /* 9. Component-Level Hard Stillness Locks (Z1, Policy-Lite, r1, Reduced Motion) */

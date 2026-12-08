@@ -1,0 +1,201 @@
+{
+  "schema_version": "1.0.0",
+  "batch": "Stage 4-A Batch 2 (P1/P2 Interaction × 3-Property Bundle Stress Test)",
+  "branch": "ag/theme-v2-bedrock-deep",
+  "generated_at": "2026-12-08T12:39:10.434Z",
+  "redlines": {
+    "frozen18_diff_bytes": 0,
+    "sv_fx_source_core_diff_bytes": 0,
+    "sv_fx_source_core_gz_bytes": 10738,
+    "theme_config_diff_bytes": 0,
+    "bundle_readonly_diff_bytes": 0,
+    "sfx2_js_gz_bytes": 8653,
+    "stagger_js_gz_bytes": 2387
+  },
+  "p1_interaction": {
+    "desktop_hero_12px_clamp": {
+      "cardVisible": true,
+      "clampedAttr": "12px",
+      "minInsetPx": 16,
+      "insets": {
+        "insetLeft": 16,
+        "insetRight": 555,
+        "insetTop": 382,
+        "insetBottom": 16
+      },
+      "sfx2RegisteredCount": 8,
+      "staggerStatus": {
+        "tier": "r3",
+        "saveData": false,
+        "reducedMotion": false,
+        "registered": true,
+        "observedCount": 0,
+        "settledCount": 0,
+        "unobservedCount": 0,
+        "failsafeTriggeredCount": 0,
+        "shortCircuited": false,
+        "shortCircuitReason": ""
+      }
+    },
+    "mobile_hero_bottom_slot": {
+      "minHitPx": 44,
+      "expandedCount": 1,
+      "clampedMode": "mobile-bottom-slot",
+      "overflowX": 0
+    },
+    "cart_4b_guide_bookmark": {
+      "found": true,
+      "z1GapPx": 999,
+      "activeAfterClick": true,
+      "escClosed": true
+    },
+    "cross_page_echo_and_view_sync": {
+      "arrivalEcho": "From Home Hero · Preset: morning desk",
+      "svViewPrefV2": "2d-minimal",
+      "viewModeAttr": "2d",
+      "toggleAriaPressed": "n/a",
+      "toggleText": "n/a",
+      "canonicalClean": true
+    }
+  },
+  "p2_motion": {
+    "linear_or_transition_all_hits": 0,
+    "reduced_motion_degrade": {
+      "sfx2Tier": "r1",
+      "staggerTier": "r1"
+    },
+    "checkout_short_circuit": {
+      "fxUndefined": true,
+      "sfx2Undefined": true,
+      "staggerUndefined": true
+    },
+    "editorial_stagger_registered": true
+  },
+  "three_properties": {
+    "compatibility": {
+      "endpoints": {
+        "shipping": {
+          "ok": false,
+          "unlinked": true
+        },
+        "catalog": {
+          "ok": false,
+          "unlinked": true
+        },
+        "bundle": {
+          "ok": false,
+          "unlinked": true
+        },
+        "mto": {
+          "ok": false,
+          "unlinked": true
+        },
+        "privilege": {
+          "ok": false,
+          "unlinked": true
+        },
+        "lab": {
+          "ok": false,
+          "unlinked": true
+        }
+      },
+      "all6SilentUnlinked": true,
+      "dataPortReady": true,
+      "allowlistPresent": false
+    },
+    "scalability": {
+      "desktop": {
+        "frameClockIdlePaused": true,
+        "frameClockStatus": null,
+        "maxContexts": 1,
+        "abortTo2dMs": 1.3,
+        "ascendCls": 0,
+        "maxLongTaskMs": 0,
+        "sfx2Count": 8
+      },
+      "mobile_375": {
+        "touchAction": "auto",
+        "l1Action": "THROTTLE_DPR1_NO_MSAA",
+        "l2Action": "FALLBACK_2D",
+        "l2ViewMode": "2d",
+        "overflowX": 0
+      }
+    },
+    "extensibility": {
+      "arbiterHandoverRestoreOk": true,
+      "smartShellG0Ready": true,
+      "ecoStoreCoreNamespaceProtected": true,
+      "exclusionZoneLockedOk": true,
+      "seo_pre_sha256": "68ff2eed4020f19eb7623e78ede06ce73c3cb316a7acc2b97b6c5be76d7b029e",
+      "seo_post_sha256": "68ff2eed4020f19eb7623e78ede06ce73c3cb316a7acc2b97b6c5be76d7b029e",
+      "seo_stress_drift_pct": 0
+    }
+  },
+  "screenshots": [
+    {
+      "name": "01_hero_hotspot_expanded_desktop_1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "whiteCount": 0
+    },
+    {
+      "name": "02_cart_4b_guide_bookmark_desktop_1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "whiteCount": 0
+    },
+    {
+      "name": "03_bundle_3d_sfx2_coexist_desktop_1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "whiteCount": 0
+    },
+    {
+      "name": "05_lab_drawer_undo_desktop_1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "whiteCount": 0
+    },
+    {
+      "name": "04_reduced_motion_still_desktop_1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "whiteCount": 0
+    },
+    {
+      "name": "06_hero_hotspot_bottom_slot_mobile_375x812.png",
+      "width": 375,
+      "height": 812,
+      "whiteCount": 0
+    },
+    {
+      "name": "07_cart_preview_drawer_bookmark_mobile_375x812.png",
+      "width": 375,
+      "height": 812,
+      "whiteCount": 0
+    },
+    {
+      "name": "08_bundle_3d_375px_fov36_mobile_375x812.png",
+      "width": 375,
+      "height": 812,
+      "whiteCount": 0
+    },
+    {
+      "name": "09_2d_fallback_arrival_echo_mobile_375x812.png",
+      "width": 375,
+      "height": 812,
+      "whiteCount": 0
+    },
+    {
+      "name": "10_customer_care_bookmark_mobile_375x812.png",
+      "width": 375,
+      "height": 812,
+      "whiteCount": 0
+    }
+  ],
+  "errors": {
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  "total_pure_white_pixels_all_10_pngs": 0
+}

@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.3.0",
+  "schema_version": "2.4.0",
   "engine_version": "1.1.0",
   "target_path": "web/public/sv-driver/fx/REGISTRY_EXT_v2.json",
   "extends_frozen": "web/public/sv-driver/fx/REGISTRY.json (kept 0 bytes diff)",
@@ -342,8 +342,39 @@
         "cart4b": true
       },
       "status": "L5_V02_PURE_COMPONENT_READY"
+    },
+    {
+      "id": "SFX-4-EDITORIAL-STAGGER",
+      "scope": "SFX-4",
+      "carrier_type": "inline",
+      "slot_id": "inline:editorial-stagger",
+      "tier": "r2|r3",
+      "budget": {
+        "step_ms": 60,
+        "section_max_ms": 550,
+        "failsafe_ms": 1200,
+        "cls": 0,
+        "props": [
+          "transform",
+          "opacity"
+        ]
+      },
+      "degrade": {
+        "r2": "opacity_200ms_no_transform",
+        "r1": "static_instant",
+        "reduced_motion": "static_instant",
+        "save_data": "static_instant"
+      },
+      "exclusion_locks": {
+        "z0": true,
+        "z1": true,
+        "policyLite": true,
+        "cart4b": true
+      },
+      "status": "BATCH2_R3_STAGGER_ACTIVE"
     }
   ],
   "unified_mainline_merged_at": "2026-12-08T05:29:27.593Z",
-  "sfx2_entries_count": 8
+  "sfx2_entries_count": 8,
+  "batch2_stagger_registered": true
 }

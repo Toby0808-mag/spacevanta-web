@@ -66,8 +66,14 @@
     }, false);
   }
 
+  function isSaveData() {
+    return safe(function () {
+      return !!(global.navigator && global.navigator.connection && global.navigator.connection.saveData);
+    }, false);
+  }
+
   function getTier() {
-    if (prefersReducedMotion()) return 'r1';
+    if (prefersReducedMotion() || isSaveData()) return 'r1';
     var q = (global.location && global.location.search) || '';
     if (/(?:^|[?&])sv_(?:fx|season)=off(?:&|$)/i.test(q)) return 'r1';
     if (global.SVFxSource && typeof global.SVFxSource.getTier === 'function') {
@@ -397,6 +403,7 @@
         if (!e) return;
         if (e.key === 'Escape') {
           setActive(null);
+          if (trig && typeof trig.focus === 'function') trig.focus();
         } else if ((e.key === 'Enter' || e.key === ' ') && e.target === card) {
           e.preventDefault();
           setActive(card);
@@ -478,13 +485,50 @@
       var stageEl = el.closest ? el.closest('.sv-home-hero__stage') : null;
       var cardEl = el.querySelector('[data-sv-hero-hp-card], .sv-home-hotspot-card');
       var closeBtn = el.querySelector('[data-sv-hp-close], .sv-home-hotspot-close');
+      var mediaEl = el.closest ? el.closest('.sv-home-hero__media') : null;
+      var hoverTimers = new WeakMap();
+      var HOVER_DWELL_MS = 120;
+      var DESKTOP_EDGE_INSET = 12;
+
+      function clampHotspotCardWithinMedia() {
+        if (!cardEl || cardEl.hidden || !mediaEl) return;
+        if (global.innerWidth < 960) {
+          cardEl.style.left = '';
+          cardEl.style.right = '';
+          cardEl.style.top = '';
+          cardEl.style.bottom = '';
+          cardEl.setAttribute('data-sv-hotspot-clamped', 'mobile-bottom-slot');
+          return;
+        }
+        var mr = mediaEl.getBoundingClientRect();
+        var cr = cardEl.getBoundingClientRect();
+        if (!mr.width || !cr.width) return;
+        var maxLeft = Math.max(DESKTOP_EDGE_INSET, mr.width - cr.width - DESKTOP_EDGE_INSET);
+        var relLeft = cr.left - mr.left;
+        var clampedLeft = Math.max(DESKTOP_EDGE_INSET, Math.min(maxLeft, relLeft));
+        var maxTop = Math.max(DESKTOP_EDGE_INSET, mr.height - cr.height - DESKTOP_EDGE_INSET);
+        var relTop = cr.top - mr.top;
+        var clampedTop = Math.max(DESKTOP_EDGE_INSET, Math.min(maxTop, relTop));
+        cardEl.style.left = Math.round(clampedLeft) + 'px';
+        cardEl.style.right = 'auto';
+        cardEl.style.top = Math.round(clampedTop) + 'px';
+        cardEl.style.bottom = 'auto';
+        cardEl.setAttribute('data-sv-hotspot-clamped', '12px');
+      }
+
       function syncStageOpenState() {
         if (!stageEl || !cardEl) return;
-        stageEl.classList.toggle('has-sv-hotspot-open', !cardEl.hidden);
+        var isOpen = !cardEl.hidden;
+        stageEl.classList.toggle('has-sv-hotspot-open', isOpen);
+        Array.prototype.forEach.call(pins, function (p) {
+          p.setAttribute('aria-expanded', isOpen && p.classList.contains('is-sv-active') ? 'true' : 'false');
+        });
+        if (isOpen) clampHotspotCardWithinMedia();
       }
       var pins = el.querySelectorAll('[data-sv-hero-hp], .sv-home-hotspot-pin');
       Array.prototype.forEach.call(pins, function (pin) {
         var pinId = pin.getAttribute('data-sv-hero-hp') || '';
+        pin.setAttribute('aria-expanded', 'false');
         // Ensure >=44x44px transparent hit target & edge-anchored coords without mutating Track A SEO shell
         if (!isInsideSeoShell(pin)) {
           pin.style.minWidth = '44px';
@@ -497,6 +541,22 @@
         var dot = pin.querySelector('.sv-home-hotspot-dot, .sv-hotspot-core');
         if (dot && !dot.classList.contains('sv-hotspot-core')) {
           dot.classList.add('sv-hotspot-core');
+        }
+        if (canHover()) {
+          pin.addEventListener('pointerenter', function () {
+            if (global.innerWidth < 960 || getTier() === 'r1') return;
+            var prevT = hoverTimers.get(pin);
+            if (prevT) clearTimeout(prevT);
+            hoverTimers.set(pin, setTimeout(function () {
+              if (!pin.classList.contains('is-sv-active') || (cardEl && cardEl.hidden)) {
+                pin.click();
+              }
+            }, HOVER_DWELL_MS));
+          });
+          pin.addEventListener('pointerleave', function () {
+            var prevT = hoverTimers.get(pin);
+            if (prevT) { clearTimeout(prevT); hoverTimers.delete(pin); }
+          });
         }
         pin.addEventListener('click', function () {
           var hpId = pin.getAttribute('data-sv-hero-hp') || '';
@@ -515,6 +575,7 @@
           }
         });
       });
+      global.addEventListener('resize', clampHotspotCardWithinMedia, { passive: true });
 
       if (closeBtn) {
         closeBtn.addEventListener('click', function () {
@@ -584,8 +645,31 @@
     });
   }
 
+  function ensureGuideBookmarkContainers(root) {
+    if (isPolicyLitePage()) return;
+    var cartSection = root.querySelector && root.querySelector('[data-sv-template="cart-v2"]');
+    if (cartSection && !cartSection.querySelector('[data-sv-fx-carrier="inline:guide-cart-flow"]')) {
+      var wrap = document.createElement('section');
+      wrap.setAttribute('data-sv-fx-carrier', 'inline:guide-cart-flow');
+      wrap.setAttribute('aria-label', 'Order & DDP Dispatch Guide');
+      wrap.innerHTML =
+        '<div class="sv-guide-bookmark" tabindex="0"><button type="button" data-sv-guide-trigger aria-expanded="false"><span>How DDP duties &amp; combined shipping work</span><span data-sv-guide-icon aria-hidden="true">+</span></button><div class="sv-guide-body" hidden>All US, UK (&lt;= £135 duty-free), and Canada orders ship Delivered Duty Paid from Dongguan with zero customs surprises at your door.</div></div>' +
+        '<div class="sv-guide-bookmark" tabindex="0"><button type="button" data-sv-guide-trigger aria-expanded="false"><span>Mixing Regular &amp; 7-Day Custom pieces</span><span data-sv-guide-icon aria-hidden="true">+</span></button><div class="sv-guide-body" hidden>7-Day Express custom pieces finish in 48h–7 days and consolidate into one parcel by default, or you can split dispatch above.</div></div>';
+      cartSection.appendChild(wrap);
+    }
+    var drawerBody = root.querySelector && root.querySelector('dialog.sv-cart-drawer .sv-cart-drawer__body, dialog[data-sv-cart-drawer] .sv-cart-drawer__body');
+    if (drawerBody && !drawerBody.querySelector('[data-sv-fx-carrier="inline:guide-cart-drawer"]')) {
+      var dWrap = document.createElement('div');
+      dWrap.setAttribute('data-sv-fx-carrier', 'inline:guide-cart-drawer');
+      dWrap.innerHTML =
+        '<div class="sv-guide-bookmark" tabindex="0"><button type="button" data-sv-guide-trigger aria-expanded="false"><span>Box savings &amp; DDP dispatch note</span><span data-sv-guide-icon aria-hidden="true">+</span></button><div class="sv-guide-body" hidden>Save 5% on 3 pieces, 8% on 4–5 pieces, or 10% on 6 pieces in one duties-paid Dongguan parcel.</div></div>';
+      drawerBody.appendChild(dWrap);
+    }
+  }
+
   function bindAllCarriers(rootEl) {
     var root = rootEl || document;
+    ensureGuideBookmarkContainers(root);
     // Non-destructive runtime binds on frozen Stage 1 shells
     bindHeaderSheen(root.querySelector && root.querySelector('header.sv-shell-header[data-sv-section="sv-shell-header"]'));
     bindCartDrawer(root.querySelector && root.querySelector('dialog.sv-cart-drawer[data-sv-cart-drawer], dialog[data-sv-section="sv-shell-cart-drawer"]'));
@@ -600,8 +684,21 @@
     });
   }
 
+  function lazyLoadEditorialStagger() {
+    if (isPolicyLitePage() || isCart4bPage() || global.SVFxEditorialStagger) return;
+    if (document.querySelector('script[data-sv-fx-stagger-loader="true"]')) return;
+    var s = document.createElement('script');
+    s.setAttribute('data-sv-fx-stagger-loader', 'true');
+    s.defer = true;
+    var base = document.querySelector('script[src*="sv-fx-sfx2-components.js"]');
+    var src = base ? String(base.getAttribute('src') || '').replace(/sv-fx-sfx2-components\.js.*$/, 'sv-fx-editorial-stagger.js') : '/public/sv-driver/fx/component/sv-fx-editorial-stagger.js';
+    s.src = src;
+    if (document.head) document.head.appendChild(s);
+  }
+
   function boot() {
     registerAllPlugins();
+    lazyLoadEditorialStagger();
     if (global.requestAnimationFrame) {
       global.requestAnimationFrame(function () { bindAllCarriers(document); });
     } else {

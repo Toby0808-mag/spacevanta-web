@@ -1241,8 +1241,36 @@
     }
   };
 
+  function mountArrivalParamEcho() {
+    if (!global.location || !global.location.search) return;
+    if (document.querySelector('[data-sv-arrival-echo="true"]')) return;
+    var isPolicy = !!document.querySelector('[data-sv-trust-mode="policy-lite"], [data-sv-layout="policy-lite"]');
+    if (isPolicy) return;
+    var params = safe(function () { return new URLSearchParams(global.location.search); }, null);
+    if (!params) return;
+    var from = (params.get('from') || '').trim();
+    var preset = (params.get('preset') || '').trim();
+    var track = (params.get('track') || '').trim();
+    if (!from && !preset && !track) return;
+    var parts = [];
+    if (from === 'home-hero') parts.push('From Home Hero');
+    else if (from) parts.push('From ' + from.replace(/[^a-zA-Z0-9_-]/g, ' '));
+    if (preset) parts.push('Preset: ' + preset.replace(/-/g, ' '));
+    if (track) parts.push('Track: ' + track.replace(/-/g, ' '));
+    if (!parts.length) return;
+    var main = document.getElementById('MainContent');
+    if (!main) return;
+    var bar = document.createElement('div');
+    bar.setAttribute('data-sv-arrival-echo', 'true');
+    bar.setAttribute('role', 'status');
+    bar.style.cssText = 'position:fixed;bottom:84px;right:16px;z-index:40;display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;border:1px solid var(--sv-border-warm);background:var(--sv-paper-subtle);color:var(--sv-ink-muted);font-size:12px;line-height:1.4;pointer-events:none;box-shadow:0 4px 12px rgba(37,35,33,0.08);';
+    bar.textContent = parts.join(' · ');
+    document.body.appendChild(bar);
+  }
+
   function bindMarketHeaderSync() {
     lockCanonicalAndHreflang();
+    mountArrivalParamEcho();
     var s = getStore();
     if (s && typeof s.getState === 'function') {
       syncHeaderMarketSelect(s.getState().market);

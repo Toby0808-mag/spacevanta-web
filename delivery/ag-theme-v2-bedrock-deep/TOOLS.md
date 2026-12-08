@@ -10,3 +10,9 @@ DATE: 2026-12-08
 - `playwright` (dual-viewport 1440x900 & 375x812 verification + 10 pure-white-audited PNGs)
 - `python3` (`scripts/learning_log.py`, `scripts/code_checklist.py`, `scripts/delivery_manifest.py`)
 - `bash` (`STRICT_HEX=1 bash scripts/check_gates.sh main ag/theme-v2-bedrock-deep ag/theme-v2-bedrock-deep`)
+
+## Stage 4-A Batch 2 (P1/P2 Interaction × 3-Property Bundle Stress Test)
+- `node` (syntax check, gzip budget audit, zero-linear CSS scan, Playwright 3-property stress runner)
+- `playwright` (dual-viewport 1440x900 & 375x812 + reduced-motion verification + 10 pure-white-audited PNGs)
+- `python3` (`scripts/learning_log.py`, `scripts/code_checklist.py`, `scripts/delivery_manifest.py`)
+- `bash` (`STRICT_HEX=1 bash scripts/check_gates.sh main ag/theme-v2-bedrock-deep ag/theme-v2-bedrock-deep`)
