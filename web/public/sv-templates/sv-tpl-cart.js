@@ -134,11 +134,11 @@
           var z4Span = z4Dock.querySelector('span');
           if (z4Span) {
             if (boxItems.length < 3) {
-              z4Span.textContent = 'Add ' + (3 - boxItems.length) + ' more eligible piece(s) to unlock 5% Bundle Box savings.';
+              z4Span.innerHTML = 'Add ' + (3 - boxItems.length) + ' more eligible piece(s) to unlock 5% <span translate="no" class="notranslate">Bundle</span> Box savings.';
             } else if (boxItems.length === 3) {
-              z4Span.textContent = 'Add 1 more eligible piece to unlock 8% Bundle Box savings.';
+              z4Span.innerHTML = 'Add 1 more eligible piece to unlock 8% <span translate="no" class="notranslate">Bundle</span> Box savings.';
             } else {
-              z4Span.textContent = 'Add ' + (6 - boxItems.length) + ' more eligible piece(s) to unlock 10% Bundle Box savings.';
+              z4Span.innerHTML = 'Add ' + (6 - boxItems.length) + ' more eligible piece(s) to unlock 10% <span translate="no" class="notranslate">Bundle</span> Box savings.';
             }
           }
         }

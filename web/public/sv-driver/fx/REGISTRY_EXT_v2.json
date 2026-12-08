@@ -166,7 +166,7 @@
       "exclusion_locks": {
         "z0": true,
         "z1": true,
-        "policyLite": false,
+        "policyLite": true,
         "cart4b": false
       },
       "status": "L5_V02_PURE_COMPONENT_READY"

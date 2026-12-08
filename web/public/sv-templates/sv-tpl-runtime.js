@@ -1268,9 +1268,24 @@
     document.body.appendChild(bar);
   }
 
+  function lazyLoadEditorialStaggerFromRuntime() {
+    var p = (global.location && global.location.pathname) || '';
+    if (/^(\/[a-z]{2,3}-[a-z]{2})?\/(checkout|cart)(\/|$)/i.test(p)) return;
+    if (document.querySelector('[data-sv-trust-mode="policy-lite"], [data-sv-layout="policy-lite"], [data-sv-sub-layer="4B"]')) return;
+    if (global.SVFxEditorialStagger || document.querySelector('script[data-sv-fx-stagger-loader="true"]')) return;
+    var s = document.createElement('script');
+    s.setAttribute('data-sv-fx-stagger-loader', 'true');
+    s.defer = true;
+    var base = document.querySelector('script[src*="sv-tpl-runtime.js"]');
+    var src = base ? String(base.getAttribute('src') || '').replace(/\/sv-templates\/sv-tpl-runtime\.js.*$/, '/sv-driver/fx/component/sv-fx-editorial-stagger.js') : '/public/sv-driver/fx/component/sv-fx-editorial-stagger.js';
+    s.src = src;
+    if (document.head) document.head.appendChild(s);
+  }
+
   function bindMarketHeaderSync() {
     lockCanonicalAndHreflang();
     mountArrivalParamEcho();
+    lazyLoadEditorialStaggerFromRuntime();
     var s = getStore();
     if (s && typeof s.getState === 'function') {
       syncHeaderMarketSelect(s.getState().market);

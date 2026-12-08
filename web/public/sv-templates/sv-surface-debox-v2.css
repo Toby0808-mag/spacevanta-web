@@ -53,6 +53,13 @@
     border: none;
   }
 
+  .sv-asc-stage-canvas-box,
+  [data-sv-spatial-stage],
+  .sv-studio-stage-canvas,
+  [data-sv-stage="3d-primary"] {
+    touch-action: pan-y;
+  }
+
   .sv-asc-stage-canvas-box {
     width: 100%;
     height: 100%;

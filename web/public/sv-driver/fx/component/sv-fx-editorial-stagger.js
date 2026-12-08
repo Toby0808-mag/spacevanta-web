@@ -96,7 +96,7 @@
 
     var tier = getTier();
     var items = Array.prototype.slice.call(
-      sectionEl.querySelectorAll('[data-sv-stagger-item], .sv-editorial-figure, .sv-journal-card, .sv-about-steps > li, .sv-home-funnel__item')
+      sectionEl.querySelectorAll('[data-sv-stagger-item], .sv-editorial-figure, .sv-journal-card, .sv-about-step, .sv-about-steps > li, .sv-home-funnel__item')
     ).filter(function (el) {
       return !isForbiddenZone(el) && !el.querySelector('[data-sv-lcp="true"]');
     });

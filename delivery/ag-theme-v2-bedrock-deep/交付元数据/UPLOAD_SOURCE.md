@@ -19,3 +19,9 @@ NOTE: Theme v2.0 唯一统一源地基主线（ag/theme-v2-bedrock-deep 三源�
 - 目标分支: `ag/theme-v2-bedrock-deep`（叠加于 Batch 1 `ffa5a73`，本地干净提交，未切 `main`，未 `push origin`）
 - 交付物: `verify/ag/VERIFY_STAGE4A_BATCH2_INTERACTION_3PROP.md`、`verify/ag/stage4a_batch2_report.json`、`verify/ag/screenshots/stage4a-batch2/*.png`（10 张双端 0px `#FFFFFF` 截图）
 - 双隔离锁核验: 18 个 Stage 1 `L5@v02` 文件 `0 bytes diff`、`sv-fx-source-core.js` `0 bytes diff`（`10,738 B` gz）、`web/theme.config.json` `0 bytes diff`、现存 Bundle P1/P2 只读靶机文件 `0 bytes diff`
+
+## Stage 4-A PATCH_R1 交付登记
+- 上传人/施工方: Antigravity (FE)
+- 目标分支: `ag/theme-v2-bedrock-deep`（本地干净提交，未切 `main`，未 `push origin`）
+- 交付物: `verify/ag/PATCH_R1_STAGE4A_BEDROCK.md`、更新后的 `stage4a_batch1_report.json` / `stage4a_batch2_report.json`、20 张实机截图压缩包 `delivery/ag-theme-v2-bedrock-deep/Stage4A_Batch1_Batch2_20_Screenshots.zip`
+- 隔离锁核验: 18 个 Stage 1 `L5@v02` 冻结文件 `0 bytes diff`、`sv-fx-source-core.js` `0 bytes diff`、`web/theme.config.json` `0 bytes diff`、现存 Bundle P1/P2 只读靶机文件 `0 bytes diff`

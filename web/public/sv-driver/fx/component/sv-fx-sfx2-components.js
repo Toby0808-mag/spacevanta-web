@@ -203,7 +203,7 @@
    * ========================================================================== */
   function bindHeaderSheen(headerEl) {
     var el = headerEl || document.querySelector('header.sv-shell-header[data-sv-section="sv-shell-header"]');
-    if (!el) return;
+    if (!el || isPolicyLitePage(el)) return;
     if (!el.getAttribute('data-sv-fx-carrier')) {
       el.setAttribute('data-sv-fx-carrier', 'inline:header-sheen');
     }
@@ -329,7 +329,7 @@
     var r = container.getBoundingClientRect();
     if (!r.width && !r.height) return 999;
     var z1Nodes = document.querySelectorAll('[data-sv-zone="Z1"], [data-sv-z-zone="Z1"]');
-    var minGap = 999;
+    var minGap = Infinity;
     Array.prototype.forEach.call(z1Nodes, function (z) {
       if (z.contains(container) || container.contains(z)) { minGap = 0; return; }
       var zr = z.getBoundingClientRect();
@@ -339,7 +339,7 @@
       var dist = Math.hypot(dx, dy);
       if (dist < minGap) minGap = dist;
     });
-    return Math.round(minGap);
+    return isFinite(minGap) ? Math.round(minGap) : 0;
   }
 
   function bindGuideBookmark(container) {
@@ -351,6 +351,12 @@
 
     var gapPx = measureMinGapFromZ1(container);
     container.setAttribute('data-sv-guide-z1-gap', String(gapPx));
+    if (gapPx === 999 && global.requestAnimationFrame) {
+      global.requestAnimationFrame(function () {
+        var settledGap = measureMinGapFromZ1(container);
+        container.setAttribute('data-sv-guide-z1-gap', String(settledGap));
+      });
+    }
 
     function findGuideIcon(card, trig) {
       var explicit = card.querySelector('[data-sv-guide-icon], .sv-guide-icon');
@@ -645,26 +651,88 @@
     });
   }
 
+  var guideCopyCache = null;
+  var DEFAULT_GUIDE_BOOKMARKS = {
+    cart_flow: [
+      {
+        title: 'How DDP duties & combined shipping work',
+        body: 'All US, UK (<= £135 duty-free), and Canada orders ship Delivered Duty Paid from Dongguan with zero customs surprises at your door.'
+      },
+      {
+        title: 'Mixing Regular & 7-Day Dispatch custom pieces',
+        body: '7-Day Dispatch custom pieces finish in 48h–7 days and consolidate into one parcel by default, or you can split dispatch above.'
+      }
+    ],
+    cart_drawer: [
+      {
+        title: 'Box savings & DDP dispatch note',
+        body: 'Save 5% on 3 pieces, 8% on 4–5 pieces, or 10% on 6 pieces in one duties-paid Dongguan parcel.'
+      }
+    ]
+  };
+
+  function hydrateGuideBookmarksFromCopy(root) {
+    var apply = function (gb) {
+      if (!gb) return;
+      var flowCards = root.querySelectorAll('[data-sv-fx-carrier="inline:guide-cart-flow"] .sv-guide-bookmark');
+      if (gb.cart_flow && flowCards.length) {
+        Array.prototype.forEach.call(flowCards, function (card, i) {
+          var item = gb.cart_flow[i];
+          if (!item) return;
+          var t = card.querySelector('[data-sv-guide-trigger] span:first-child');
+          var b = card.querySelector('.sv-guide-body');
+          if (t && item.title) t.textContent = item.title;
+          if (b && item.body) b.textContent = item.body;
+        });
+      }
+      var drawerCards = root.querySelectorAll('[data-sv-fx-carrier="inline:guide-cart-drawer"] .sv-guide-bookmark');
+      if (gb.cart_drawer && drawerCards.length) {
+        Array.prototype.forEach.call(drawerCards, function (card, i) {
+          var item = gb.cart_drawer[i];
+          if (!item) return;
+          var t = card.querySelector('[data-sv-guide-trigger] span:first-child');
+          var b = card.querySelector('.sv-guide-body');
+          if (t && item.title) t.textContent = item.title;
+          if (b && item.body) b.textContent = item.body;
+        });
+      }
+    };
+    if (guideCopyCache) { apply(guideCopyCache); return; }
+    if (typeof global.fetch === 'function') {
+      global.fetch('/public/sv-copy/copy-v2.json', { headers: { Accept: 'application/json' } })
+        .then(function (r) { return r && r.ok ? r.json() : null; })
+        .then(function (d) {
+          var gb = d && d.fixed_copy_en_us && d.fixed_copy_en_us.guide_bookmarks;
+          if (gb) { guideCopyCache = gb; apply(gb); }
+        })
+        .catch(function () {});
+    }
+  }
+
+  function buildGuideCardHtml(item) {
+    return '<div class="sv-guide-bookmark" tabindex="0"><button type="button" data-sv-guide-trigger aria-expanded="false"><span>' + item.title + '</span><span data-sv-guide-icon aria-hidden="true">+</span></button><div class="sv-guide-body" hidden>' + item.body + '</div></div>';
+  }
+
   function ensureGuideBookmarkContainers(root) {
     if (isPolicyLitePage()) return;
+    var gb = guideCopyCache || DEFAULT_GUIDE_BOOKMARKS;
     var cartSection = root.querySelector && root.querySelector('[data-sv-template="cart-v2"]');
     if (cartSection && !cartSection.querySelector('[data-sv-fx-carrier="inline:guide-cart-flow"]')) {
       var wrap = document.createElement('section');
       wrap.setAttribute('data-sv-fx-carrier', 'inline:guide-cart-flow');
       wrap.setAttribute('aria-label', 'Order & DDP Dispatch Guide');
-      wrap.innerHTML =
-        '<div class="sv-guide-bookmark" tabindex="0"><button type="button" data-sv-guide-trigger aria-expanded="false"><span>How DDP duties &amp; combined shipping work</span><span data-sv-guide-icon aria-hidden="true">+</span></button><div class="sv-guide-body" hidden>All US, UK (&lt;= £135 duty-free), and Canada orders ship Delivered Duty Paid from Dongguan with zero customs surprises at your door.</div></div>' +
-        '<div class="sv-guide-bookmark" tabindex="0"><button type="button" data-sv-guide-trigger aria-expanded="false"><span>Mixing Regular &amp; 7-Day Custom pieces</span><span data-sv-guide-icon aria-hidden="true">+</span></button><div class="sv-guide-body" hidden>7-Day Express custom pieces finish in 48h–7 days and consolidate into one parcel by default, or you can split dispatch above.</div></div>';
-      cartSection.appendChild(wrap);
+      wrap.innerHTML = gb.cart_flow.map(buildGuideCardHtml).join('');
+      var cartHost = cartSection.querySelector('.sv-cart-shell') || cartSection;
+      cartHost.appendChild(wrap);
     }
     var drawerBody = root.querySelector && root.querySelector('dialog.sv-cart-drawer .sv-cart-drawer__body, dialog[data-sv-cart-drawer] .sv-cart-drawer__body');
     if (drawerBody && !drawerBody.querySelector('[data-sv-fx-carrier="inline:guide-cart-drawer"]')) {
       var dWrap = document.createElement('div');
       dWrap.setAttribute('data-sv-fx-carrier', 'inline:guide-cart-drawer');
-      dWrap.innerHTML =
-        '<div class="sv-guide-bookmark" tabindex="0"><button type="button" data-sv-guide-trigger aria-expanded="false"><span>Box savings &amp; DDP dispatch note</span><span data-sv-guide-icon aria-hidden="true">+</span></button><div class="sv-guide-body" hidden>Save 5% on 3 pieces, 8% on 4–5 pieces, or 10% on 6 pieces in one duties-paid Dongguan parcel.</div></div>';
+      dWrap.innerHTML = gb.cart_drawer.map(buildGuideCardHtml).join('');
       drawerBody.appendChild(dWrap);
     }
+    hydrateGuideBookmarksFromCopy(root);
   }
 
   function bindAllCarriers(rootEl) {
@@ -684,21 +752,8 @@
     });
   }
 
-  function lazyLoadEditorialStagger() {
-    if (isPolicyLitePage() || isCart4bPage() || global.SVFxEditorialStagger) return;
-    if (document.querySelector('script[data-sv-fx-stagger-loader="true"]')) return;
-    var s = document.createElement('script');
-    s.setAttribute('data-sv-fx-stagger-loader', 'true');
-    s.defer = true;
-    var base = document.querySelector('script[src*="sv-fx-sfx2-components.js"]');
-    var src = base ? String(base.getAttribute('src') || '').replace(/sv-fx-sfx2-components\.js.*$/, 'sv-fx-editorial-stagger.js') : '/public/sv-driver/fx/component/sv-fx-editorial-stagger.js';
-    s.src = src;
-    if (document.head) document.head.appendChild(s);
-  }
-
   function boot() {
     registerAllPlugins();
-    lazyLoadEditorialStagger();
     if (global.requestAnimationFrame) {
       global.requestAnimationFrame(function () { bindAllCarriers(document); });
     } else {

@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "batch": "Stage 4-A Batch 1 (Visual Bedrock × Copy v2.2 × SEO Isolation v2.5)",
   "branch": "ag/theme-v2-bedrock-deep",
-  "generated_at": "2026-12-08T12:28:01.217Z",
+  "generated_at": "2026-12-08T14:46:55.117Z",
   "redlines": {
     "frozen18_diff_bytes": 0,
     "sv_fx_source_core_diff_bytes": 0,
@@ -13,15 +13,15 @@
   "visual": {
     "palette_6ctx_contrast_aaa": {
       "coffee-ritual": 11.25,
-      "breakfast-bowl": 12.48,
-      "snack-pause": 12.48,
-      "tabletop-craft": 12.48,
-      "mto-studio": 12.48,
-      "scene-curation": 12.48
+      "clean-pantry": 8.34,
+      "tabletop-object": 8.99,
+      "express-custom": 8.37,
+      "bespoke-mto": 11.16,
+      "lab-trust": 8.07
     },
     "all_6ctx_aaa_ge_792": true,
     "cart_4b_pure_paper_bg": "rgb(247, 241, 231)",
-    "policy_lite_pure_paper_bg": "rgba(0, 0, 0, 0)",
+    "policy_lite_pure_paper_bg": "rgb(247, 241, 231)",
     "home_h1_line_height_ratio": 1.08,
     "home_h1_font": "\"Cormorant Garamond\", Georgia, \"Times New Roman\", serif",
     "pdp_4a_sans_font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
@@ -57,8 +57,9 @@
     "sole_operator_present": true,
     "sold_by_hk_count": 0,
     "brand_terms_notranslate_wrapped": 118,
-    "brand_terms_total": 124,
-    "brand_terms_coverage_pct": 95.16
+    "brand_terms_total": 118,
+    "brand_terms_coverage_pct": 100,
+    "unwrapped_samples": []
   },
   "seo_v25": {
     "seo_4state_hashes": {
@@ -100,7 +101,7 @@
     "hreflang_closed_loop_count": 8,
     "ca_ssr_meta_desc_zero_food": true,
     "cls": 0,
-    "lcp_ms": 551.9,
+    "lcp_ms": 623.8,
     "unique_h1_with_lcp_attr": true,
     "checkout_lock_z0": {
       "fxUndefined": true,

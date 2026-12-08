@@ -85,7 +85,7 @@
     if (ft === 'mto_express') {
       span.className = 'sv-fulfillment-tag sv-fulfillment-tag--mto-express';
       span.setAttribute('data-sv-fulfillment-badge', 'mto_express');
-      span.textContent = 'MTO · 7-Day';
+      span.innerHTML = '<span translate="no" class="notranslate">MTO</span> · 7-Day';
     } else {
       span.className = 'sv-fulfillment-tag sv-fulfillment-tag--regular';
       span.setAttribute('data-sv-fulfillment-badge', 'regular');
@@ -285,7 +285,7 @@
           });
 
           if (titleEl) titleEl.textContent = scene.title;
-          if (subEl) subEl.textContent = scene.subtitle;
+          if (subEl) subEl.innerHTML = String(scene.subtitle || '').replace(/\b(Routine Saving|Bundle|MTO|Scene|Privilege|Lab-Verified|Space Vanta|SpaceVanta)\b/g, '<span translate="no" class="notranslate">$1</span>');
           if (accentEl) accentEl.textContent = scene.accent;
           if (sceneImgEl && scene.heroImage) {
             sceneImgEl.setAttribute('data-sv-fallback-src', scene.heroFallback || '/public/sv-copy/samples/scene-coffee-4000k.webp');

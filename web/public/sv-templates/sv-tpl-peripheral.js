@@ -197,7 +197,7 @@
           var link = document.createElement('a');
           link.className = 'sv-periph-link';
           link.href = '/pages/bundles';
-          link.textContent = 'Open in Bundle';
+          link.innerHTML = 'Open in <span translate="no" class="notranslate">Bundle</span>';
           meta.appendChild(poolSpan);
           meta.appendChild(link);
 
