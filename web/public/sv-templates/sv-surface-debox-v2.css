@@ -1,0 +1,359 @@
+/* ============================================================================
+ * Space Vanta Theme v2.0 — Module A: R2.5 Debox Surface Grammar
+ * Path: web/public/sv-templates/sv-surface-debox-v2.css
+ * Layer: @layer sv.template ONLY | Zero Bare Hex | Zero CSS bang-important
+ * Contract:
+ *   1. Border budget: non-interactive & display surfaces default to border: none;
+ *      differentiation via 3-tier warm paper contrast, generous whitespace,
+ *      subtle tactile shadows, and 1px hairlines.
+ *   2. Frameless Edge-to-Edge 3D Stage (no .sv-asc-stage-wrap padding or 16px box).
+ *   3. Minimal Architectural Rail Anchors (01-06 index + micro-dot + 1.5px blue seam).
+ *   4. Quick Action Dock borderless 3D-feel product cards WITH crisp Titles.
+ * ============================================================================ */
+
+@layer sv.template {
+  /* 1. Global Non-Interactive Display Deboxing (3-Tier Warm Paper Contrast) */
+  .sv-home-hero__card,
+  .sv-home-scene__panel,
+  .sv-home-dual__col,
+  .sv-editorial-figure,
+  .sv-bundle-seo-desktop > div,
+  .sv-home-seo-desktop > div,
+  .sv-spatial-ambient-bar,
+  .sv-asc-mech-card,
+  .sv-asc-mobile-slot-bar {
+    border: none;
+  }
+
+  .sv-spatial-ambient-bar {
+    background: var(--sv-ctx-surface, var(--sv-paper-subtle));
+    box-shadow: var(--sv-fx-tactile-shadow, 0 8px 24px -10px rgba(37, 35, 33, 0.08));
+  }
+
+  .sv-bundle-seo-desktop > div,
+  .sv-home-seo-desktop > div {
+    background: transparent;
+    border-bottom: 1px solid rgba(37, 35, 33, 0.08);
+    border-radius: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  /* 2. Edge-to-Edge Frameless 3D Ascension Stage */
+  .sv-asc-topbar {
+    border-bottom: 1px solid rgba(37, 35, 33, 0.08);
+  }
+
+  .sv-asc-body {
+    background: radial-gradient(circle at 46% 42%, var(--sv-paper) 0%, var(--sv-ctx-surface, var(--sv-paper-subtle)) 100%);
+  }
+
+  .sv-asc-stage-wrap {
+    padding: 0;
+    border: none;
+  }
+
+  .sv-asc-stage-canvas-box {
+    width: 100%;
+    height: 100%;
+    min-height: 280px;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  .sv-asc-stage-canvas-box[data-sv-blueprint-grid="true"] {
+    background:
+      linear-gradient(to right, rgba(79, 96, 120, 0.11) 1px, transparent 1px) 0 0 / 28px 28px,
+      linear-gradient(to bottom, rgba(79, 96, 120, 0.11) 1px, transparent 1px) 0 0 / 28px 28px,
+      var(--sv-ctx-surface, rgb(231, 236, 242));
+  }
+
+  .sv-asc-cards-tray {
+    inset: 14px 20px;
+    pointer-events: none;
+  }
+
+  .sv-asc-stage-topnote {
+    border: none;
+    background: rgba(247, 241, 231, 0.78);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 14px rgba(37, 35, 33, 0.06);
+  }
+
+  /* 3. Borderless Floating Left Item Info Wing & Right Mechanism Float */
+  .sv-asc-left-info {
+    border: none;
+    background: rgba(247, 241, 231, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: var(--sv-fx-paper-lift-shadow, 0 18px 42px -14px rgba(37, 35, 33, 0.16));
+    border-radius: 14px;
+  }
+
+  .sv-asc-right-mechanism {
+    border-left: none;
+    background: rgba(244, 237, 226, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: -12px 0 32px -18px rgba(37, 35, 33, 0.10);
+  }
+
+  .sv-asc-mech-card {
+    padding: 0 0 14px;
+    border-bottom: 1px solid rgba(37, 35, 33, 0.08);
+    background: transparent;
+  }
+
+  .sv-asc-mech-card:last-of-type {
+    border-bottom: none;
+  }
+
+  /* Preserve strict necessary input / focus borders only */
+  .sv-asc-field input[type="text"],
+  .sv-asc-field select {
+    border: 1px solid rgba(37, 35, 33, 0.16);
+    background: var(--sv-paper);
+  }
+
+  .sv-asc-field input[type="text"]:focus-visible,
+  .sv-asc-field select:focus-visible,
+  .sv-rail-anchor:focus-visible,
+  .sv-asc-dock-card:focus-visible,
+  .sv-mini-chip-btn:focus-visible {
+    outline: 2px solid var(--sv-seam);
+    outline-offset: 2px;
+  }
+
+  /* 4. Minimal Architectural Rail Anchors (Replaces 126px Dashed Boxes) */
+  .sv-asc-rail-anchors {
+    align-self: center;
+    pointer-events: auto;
+    height: 38px;
+    min-height: 36px;
+    max-height: 40px;
+    max-width: 100%;
+    padding: 0 14px;
+    border: none;
+    border-radius: 999px;
+    background: rgba(247, 241, 231, 0.86);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 8px 24px -10px rgba(37, 35, 33, 0.14);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    touch-action: none;
+  }
+
+  .sv-rail-anchor {
+    position: relative;
+    height: 36px;
+    min-height: 36px;
+    min-width: 44px;
+    padding: 0 8px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--sv-ink-muted-v2, var(--sv-ink-muted));
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    user-select: none;
+    touch-action: none;
+    transition: transform 140ms var(--sv-ease-tactile, cubic-bezier(0.2, 0.85, 0.32, 1)), color 140ms ease, background 140ms ease;
+  }
+
+  .sv-rail-anchor__index {
+    line-height: 1;
+  }
+
+  .sv-rail-anchor__dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(37, 35, 33, 0.20);
+    flex-shrink: 0;
+    transition: transform 160ms var(--sv-ease-tactile, cubic-bezier(0.2, 0.85, 0.32, 1)), background 160ms ease;
+  }
+
+  .sv-rail-anchor.is-filled {
+    color: var(--sv-ink);
+  }
+
+  .sv-rail-anchor.is-filled .sv-rail-anchor__dot {
+    background: var(--sv-ink);
+    transform: scale(1.15);
+  }
+
+  .sv-rail-anchor.is-selected {
+    color: var(--sv-ink);
+    background: rgba(37, 35, 33, 0.045);
+  }
+
+  .sv-rail-anchor.is-selected::after,
+  .sv-rail-anchor.is-magnet-attracting::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    bottom: 2px;
+    height: 1.5px;
+    border-radius: 999px;
+    background: var(--sv-seam);
+  }
+
+  .sv-rail-anchor.is-magnet-attracting {
+    transform: scale(1.06);
+    color: var(--sv-seam);
+    background: rgba(29, 107, 255, 0.08);
+  }
+
+  .sv-rail-anchor.is-magnet-attracting .sv-rail-anchor__dot {
+    background: var(--sv-seam);
+    transform: scale(1.35);
+  }
+
+  .sv-rail-anchor.is-lifted {
+    transform: translate3d(0, -6px, 0) scale(1.05);
+    box-shadow: var(--sv-fx-paper-lift-shadow, 0 12px 24px -10px rgba(37, 35, 33, 0.20));
+  }
+
+  .sv-rail-anchor[data-sv-tactile-rim="flash"] {
+    box-shadow: 0 0 0 2px rgba(229, 255, 255, 0.85), 0 8px 18px -8px rgba(37, 35, 33, 0.22);
+  }
+
+  .sv-rail-anchor.is-slot-dropped {
+    animation: svRailAnchorSpring 360ms var(--sv-ease-spring-slot, cubic-bezier(0.22, 1.18, 0.36, 1)) 1;
+  }
+
+  @keyframes svRailAnchorSpring {
+    0% { transform: scale(0.90) translate3d(0, -5px, 0); }
+    62% { transform: scale(1.04) translate3d(0, 1px, 0); }
+    100% { transform: scale(1) translate3d(0, 0, 0); }
+  }
+
+  /* 5. Borderless Compact 3D-Feel Quick Dock Cards (With Product Titles) */
+  .sv-asc-bottom-dock {
+    border-top: 1px solid rgba(37, 35, 33, 0.08);
+    background: var(--sv-paper-subtle);
+  }
+
+  .sv-asc-delete-zone {
+    border: none;
+    background: rgba(247, 241, 231, 0.85);
+    box-shadow: 0 2px 8px rgba(37, 35, 33, 0.06);
+    padding: 3px 6px;
+  }
+
+  .sv-asc-dock-card {
+    border: none;
+    border-radius: 10px;
+    background: var(--sv-paper);
+    box-shadow: 0 3px 10px -2px rgba(37, 35, 33, 0.08), 0 1px 2px rgba(37, 35, 33, 0.05);
+    padding: 5px 10px 5px 6px;
+    transition: transform 160ms var(--sv-ease-tactile, cubic-bezier(0.2, 0.85, 0.32, 1)), box-shadow 160ms ease;
+  }
+
+  .sv-asc-dock-card:hover {
+    transform: translate3d(0, -2px, 0);
+    box-shadow: 0 8px 18px -6px rgba(37, 35, 33, 0.14);
+  }
+
+  .sv-asc-dock-card img {
+    width: 36px;
+    height: 36px;
+    border-radius: 7px;
+    box-shadow: 0 2px 6px rgba(37, 35, 33, 0.08);
+  }
+
+  .sv-asc-dock-card-title {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--sv-ink);
+  }
+
+  .sv-mini-chip-btn {
+    border: none;
+    background: rgba(37, 35, 33, 0.06);
+    padding: 4px 9px;
+    border-radius: 999px;
+  }
+
+  .sv-mini-chip-btn.is-active {
+    background: var(--sv-ink);
+    color: var(--sv-paper);
+  }
+
+  /* Scene & MTO Overlay Pills (Borderless Translucent Float) */
+  .sv-asc-piece-card {
+    border: none;
+    background: rgba(247, 241, 231, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 6px 18px -8px rgba(37, 35, 33, 0.12);
+  }
+
+  .sv-asc-piece-card.is-active {
+    background: var(--sv-paper);
+    box-shadow: 0 0 0 1.5px var(--sv-seam), 0 10px 24px -10px rgba(37, 35, 33, 0.16);
+  }
+
+  .sv-asc-mto-readout {
+    border: none;
+    background: rgba(247, 241, 231, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 6px 18px -8px rgba(37, 35, 33, 0.12);
+  }
+
+  .sv-asc-z1-hud {
+    border-top: 1px solid rgba(37, 35, 33, 0.08);
+  }
+
+  @media (max-width: 959px) {
+    .sv-asc-stage-wrap {
+      padding: 0;
+    }
+
+    .sv-asc-stage-canvas-box {
+      min-height: 230px;
+      border-radius: 0;
+    }
+
+    .sv-asc-cards-tray {
+      inset: 8px 10px;
+    }
+
+    .sv-asc-rail-anchors {
+      height: 36px;
+      min-height: 34px;
+      max-height: 40px;
+      padding: 0 8px;
+      gap: 2px;
+    }
+
+    .sv-rail-anchor {
+      min-width: 38px;
+      padding: 0 5px;
+      font-size: 10.5px;
+      gap: 4px;
+    }
+
+    .sv-asc-mobile-slot-bar {
+      background: rgba(247, 241, 231, 0.90);
+      box-shadow: 0 4px 12px -6px rgba(37, 35, 33, 0.12);
+      border-radius: 10px;
+    }
+  }
+}

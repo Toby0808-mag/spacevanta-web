@@ -209,6 +209,20 @@
     return syncPinsForMarket;
   }
 
+  function ensureSingleHomeFunnel(root) {
+    var funnels = document.querySelectorAll('[data-sv-home-funnel]');
+    if (!funnels || !funnels.length) return;
+    var canonical = (root && root.querySelector('[data-sv-home-funnel]')) || funnels[0];
+    Array.prototype.forEach.call(funnels, function (node) {
+      if (node !== canonical && !(node.closest && node.closest('[data-sv-seo-shell="isolated"]'))) {
+        if (node.parentNode) node.parentNode.removeChild(node);
+      }
+    });
+    if (canonical) {
+      canonical.setAttribute('data-sv-funnel-mounted', 'true');
+    }
+  }
+
   function bootHomeTemplate() {
     var homeRoot = document.querySelector('[data-sv-template="home-v2"]');
     if (homeRoot) document.documentElement.setAttribute('data-sv-r-level', 'Lv.4_STEADY_WAVE');
@@ -313,6 +327,7 @@
         }
 
         renderActiveScene();
+        ensureSingleHomeFunnel(root);
         var syncHotspots = wireHeroHotspots(root, s);
         root._svSyncHotspots = syncHotspots;
         document.documentElement.setAttribute('data-sv-r-level', 'Lv.4_STEADY_WAVE');

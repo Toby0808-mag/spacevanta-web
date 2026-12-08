@@ -1,0 +1,637 @@
+{
+  "generated_at": "2026-12-08T03:47:20.670Z",
+  "branch": "ag/theme-v2-bedrock-deep",
+  "candidate_status": "MAINLINE_REPLACEMENT_CANDIDATE",
+  "before_screenshots": [
+    "before_r2_01_home_desktop_1440x900.png",
+    "before_r2_06_bundle_desktop_1440x900.png",
+    "before_r2_07_scene_desktop_1440x900.png",
+    "before_r2_08_mto_desktop_1440x900.png",
+    "before_r2_09_home_mobile_375x812.png",
+    "before_r2_11_bundle_mobile_375x812.png",
+    "before_r2_12_scene_mobile_375x812.png"
+  ],
+  "desktop": {
+    "home": {
+      "funnels": 1,
+      "funnelLinksCount": 4,
+      "deboxCssLoaded": true,
+      "fxVersion": "1.1.0",
+      "hasFrameClock": true,
+      "frameClockYieldedDuring3D": true,
+      "frameClockPausedAttrOk": true,
+      "frameClockStats": {
+        "state": "idle-paused",
+        "subscriberCount": 0,
+        "interactionActive": false,
+        "interactionOwner": null,
+        "yieldedAmbientCount": 5,
+        "medianFps": 60,
+        "l1ThresholdFps": 36,
+        "l2ThresholdFps": 24
+      },
+      "l1Breaker": {
+        "level": 1,
+        "action": "THROTTLE_DPR1_NO_MSAA",
+        "fps": 32,
+        "sustainedMs": 1600,
+        "dpr": 1,
+        "msaa": false,
+        "preserveFovAndTactile": true
+      },
+      "l2Breaker": {
+        "level": 2,
+        "action": "FALLBACK_2D",
+        "fps": 20,
+        "sustainedMs": 1600,
+        "viewMode": "2d",
+        "webglActive": 0
+      },
+      "exclusionAuditAllBooleanZeroNull": true,
+      "exclusionLocks": {
+        "checkout": {
+          "fxLoaded": false,
+          "carriersBound": 0,
+          "portalsMounted": 0,
+          "arbiterDenied": true,
+          "reason": "FORBIDDEN_ZONE_Z0"
+        },
+        "policyLite": {
+          "fxLoaded": false,
+          "carriersBound": 0,
+          "portalsMounted": 0,
+          "arbiterDenied": true,
+          "reason": "FORBIDDEN_POLICY_LITE"
+        },
+        "cart4b": {
+          "fxLoaded": false,
+          "carriersBound": 0,
+          "portalsMounted": 0,
+          "arbiterDenied": true,
+          "reason": "FORBIDDEN_CART_4B"
+        },
+        "z1": {
+          "fxLoaded": false,
+          "carriersBound": 0,
+          "portalsMounted": 0,
+          "arbiterDenied": true,
+          "reason": "FORBIDDEN_ZONE_Z1"
+        }
+      },
+      "elevatedLifecycleOk": true,
+      "standaloneLifecycleOk": true,
+      "canaryReport": {
+        "canaryPlugin": "ACTIVE",
+        "lineageMValid": true,
+        "lineageMBadZetaBlocked": true,
+        "lineageMBadGlowBlocked": true,
+        "scope5Rejected": true,
+        "registerUnregisterClean": true,
+        "frameClockYieldReady": true,
+        "carrierLifecycles": {
+          "elevated": true,
+          "standalone": true
+        },
+        "forbiddenZones": {
+          "checkout": true,
+          "z1": true,
+          "policyLite": true,
+          "cart4b": true
+        },
+        "exclusionLocksExplicit": {
+          "checkout": {
+            "fxLoaded": false,
+            "carriersBound": 0,
+            "portalsMounted": 0,
+            "arbiterDenied": true,
+            "reason": "FORBIDDEN_ZONE_Z0"
+          },
+          "policyLite": {
+            "fxLoaded": false,
+            "carriersBound": 0,
+            "portalsMounted": 0,
+            "arbiterDenied": true,
+            "reason": "FORBIDDEN_POLICY_LITE"
+          },
+          "cart4b": {
+            "fxLoaded": false,
+            "carriersBound": 0,
+            "portalsMounted": 0,
+            "arbiterDenied": true,
+            "reason": "FORBIDDEN_CART_4B"
+          },
+          "z1": {
+            "fxLoaded": false,
+            "carriersBound": 0,
+            "portalsMounted": 0,
+            "arbiterDenied": true,
+            "reason": "FORBIDDEN_ZONE_Z1"
+          }
+        },
+        "modelFaultSilentR1": true,
+        "seoTamperProbe": {
+          "ok": true,
+          "blocked": true,
+          "quarantined": true,
+          "driftPctAfterHeal": 0,
+          "hashMatchedAfterHeal": true
+        }
+      },
+      "kernelStatus": {
+        "version": "2.5.0",
+        "presetId": "bundle-studio-v25",
+        "subKernels": {
+          "render": true,
+          "physics": true,
+          "registry": true
+        },
+        "orbit": null,
+        "mtoRatchetCount": 0
+      }
+    },
+    "scene": {
+      "version": "2.5.0",
+      "state": "STATE_2_ASCENDED",
+      "mode": "scene",
+      "presetId": "scene-studio-v25",
+      "dockSource": "current-pool",
+      "stageBState": "loading:12k",
+      "lastAscendInpMs": 20.4,
+      "lastCardInpMs": 0,
+      "lastAbortMs": 0,
+      "mtoRatchetCount": 0,
+      "orbitState": {
+        "yawRad": 0,
+        "pitchRad": 0,
+        "yawDeg": 0,
+        "pitchDeg": 0,
+        "orbitLocked": false,
+        "lastIntent": "idle",
+        "deadzonePx": 10,
+        "yawSensitivityRadPerPx": 0.0038
+      },
+      "rendererStats": {
+        "kernelVersion": "2.5.0",
+        "backendPreferred": "webgpu->webgl2",
+        "usingWebGL2": true,
+        "instanceCount": 38,
+        "trisPerCard": 84,
+        "drawCalls": 1,
+        "triangles": 3192,
+        "anisotropy": 4,
+        "rafState": "idle-paused",
+        "dprCap": 1.75,
+        "fovDeg": 40,
+        "subjectWidthRatio": 0.253,
+        "lineageMProfile": {
+          "llmCallsCount": 0,
+          "zeta": 0.95,
+          "staggerMs": 60,
+          "panelMs": 340,
+          "stageGlowPct": 20,
+          "viewportGlowPct": 10,
+          "maxShiftPx": 12,
+          "modelId": "M-Scene",
+          "originId": "SV-Motion-Origin-v1",
+          "curve": "cubic-bezier(0.22,1,0.36,1)",
+          "tactileCurve": "cubic-bezier(0.2,0.85,0.32,1)",
+          "settleTransform": "none"
+        },
+        "activeHeroCardCount": 1,
+        "slot0FlipRad": 0,
+        "assetSource": {
+          "mode": "procedural-atlas",
+          "trisPerCard": 84,
+          "photoOnlyFront": true,
+          "ktx2WorkerPool": {
+            "configured": false,
+            "workerUrl": null,
+            "basisDecoder": "wasm-standby"
+          },
+          "p3ModelsCount": 0
+        },
+        "lighting": {
+          "temperatureK": 4000,
+          "schlickFresnel": true,
+          "analyticalContactShadow": true
+        }
+      },
+      "llmCallsCount": 0
+    }
+  },
+  "mobile": {
+    "home": {
+      "funnels": 1,
+      "funnelLinksCount": 4,
+      "overflowX": false
+    },
+    "bundle": {
+      "anchors": 6,
+      "legacy": 0,
+      "z1HeightPx": 62,
+      "fovDeg": 36,
+      "subjectWidthRatio": 0.8,
+      "drawCalls": 1
+    },
+    "scene": {
+      "version": "2.5.0",
+      "state": "STATE_2_ASCENDED",
+      "mode": "scene",
+      "presetId": "scene-studio-v25",
+      "dockSource": "current-pool",
+      "stageBState": "clamped-mobile-4k",
+      "lastAscendInpMs": 11.2,
+      "lastCardInpMs": 0,
+      "lastAbortMs": 0,
+      "mtoRatchetCount": 0,
+      "orbitState": {
+        "yawRad": 0,
+        "pitchRad": 0,
+        "yawDeg": 0,
+        "pitchDeg": 0,
+        "orbitLocked": false,
+        "lastIntent": "idle",
+        "deadzonePx": 10,
+        "yawSensitivityRadPerPx": 0.0038
+      },
+      "rendererStats": {
+        "kernelVersion": "2.5.0",
+        "backendPreferred": "webgpu->webgl2",
+        "usingWebGL2": true,
+        "instanceCount": 38,
+        "trisPerCard": 84,
+        "drawCalls": 1,
+        "triangles": 3192,
+        "anisotropy": 4,
+        "rafState": "idle-paused",
+        "dprCap": 1.5,
+        "fovDeg": 36,
+        "subjectWidthRatio": 0.8,
+        "lineageMProfile": {
+          "llmCallsCount": 0,
+          "zeta": 0.95,
+          "staggerMs": 60,
+          "panelMs": 340,
+          "stageGlowPct": 20,
+          "viewportGlowPct": 10,
+          "maxShiftPx": 12,
+          "modelId": "M-Scene",
+          "originId": "SV-Motion-Origin-v1",
+          "curve": "cubic-bezier(0.22,1,0.36,1)",
+          "tactileCurve": "cubic-bezier(0.2,0.85,0.32,1)",
+          "settleTransform": "none"
+        },
+        "activeHeroCardCount": 1,
+        "slot0FlipRad": 0,
+        "assetSource": {
+          "mode": "procedural-atlas",
+          "trisPerCard": 84,
+          "photoOnlyFront": true,
+          "ktx2WorkerPool": {
+            "configured": false,
+            "workerUrl": null,
+            "basisDecoder": "wasm-standby"
+          },
+          "p3ModelsCount": 0
+        },
+        "lighting": {
+          "temperatureK": 4000,
+          "schlickFresnel": true,
+          "analyticalContactShadow": true
+        }
+      },
+      "llmCallsCount": 0
+    }
+  },
+  "module_a_debox": {
+    "homeFunnelFix": {
+      "funnels": 1,
+      "funnelLinksCount": 4
+    },
+    "bundleDesktop": {
+      "canvasBoxBorderPx": 0,
+      "canvasBoxPaddingPx": 0,
+      "legacySlotCount": 0,
+      "railAnchorCount": 6,
+      "railAnchorHeights": [
+        36,
+        36,
+        36,
+        36,
+        36,
+        36
+      ],
+      "dockSourceTabs": [
+        "current-pool",
+        "cross-pool",
+        "scene"
+      ],
+      "dockCardTitlesSample": [
+        "Dehua Kiln-Change Ceramic Matcha & Whisk Gift Set",
+        "Custom-Length Water-Repellent Coffee Bar Runner",
+        "48-Hour Roast-to-Order Specialty Coffee (454g)",
+        "Laser-Monogrammed Ceramic-Lined Tumbler (480ml)"
+      ],
+      "metrics": {
+        "version": "2.5.0",
+        "state": "STATE_2_ASCENDED",
+        "mode": "bundle",
+        "presetId": "bundle-studio-v25",
+        "dockSource": "current-pool",
+        "stageBState": "loading:12k",
+        "lastAscendInpMs": 2.5,
+        "lastCardInpMs": 0,
+        "lastAbortMs": 0,
+        "mtoRatchetCount": 0,
+        "orbitState": {
+          "yawRad": 0,
+          "pitchRad": 0,
+          "yawDeg": 0,
+          "pitchDeg": 0,
+          "orbitLocked": false,
+          "lastIntent": "idle",
+          "deadzonePx": 10,
+          "yawSensitivityRadPerPx": 0.0038
+        },
+        "rendererStats": {
+          "kernelVersion": "2.5.0",
+          "backendPreferred": "webgpu->webgl2",
+          "usingWebGL2": true,
+          "instanceCount": 38,
+          "trisPerCard": 84,
+          "drawCalls": 1,
+          "triangles": 3192,
+          "anisotropy": 4,
+          "rafState": "idle-paused",
+          "dprCap": 1.75,
+          "fovDeg": 40,
+          "subjectWidthRatio": 0.153,
+          "lineageMProfile": {
+            "llmCallsCount": 0,
+            "zeta": 0.88,
+            "liftMs": 80,
+            "magnetPx": 32,
+            "slotDropMs": 360,
+            "flipMs": 340,
+            "undoMs": 3000,
+            "stageGlowPct": 18,
+            "viewportGlowPct": 8,
+            "maxShiftPx": 12,
+            "modelId": "M-Bundle",
+            "originId": "SV-Motion-Origin-v1",
+            "curve": "cubic-bezier(0.22,1,0.36,1)",
+            "tactileCurve": "cubic-bezier(0.2,0.85,0.32,1)",
+            "settleTransform": "none"
+          },
+          "activeHeroCardCount": 1,
+          "slot0FlipRad": 0,
+          "assetSource": {
+            "mode": "procedural-atlas",
+            "trisPerCard": 84,
+            "photoOnlyFront": true,
+            "ktx2WorkerPool": {
+              "configured": false,
+              "workerUrl": null,
+              "basisDecoder": "wasm-standby"
+            },
+            "p3ModelsCount": 0
+          },
+          "lighting": {
+            "temperatureK": 4000,
+            "schlickFresnel": true,
+            "analyticalContactShadow": true
+          }
+        },
+        "llmCallsCount": 0
+      },
+      "kernel": {
+        "version": "2.5.0",
+        "presetId": "bundle-studio-v25",
+        "subKernels": {
+          "render": true,
+          "physics": true,
+          "registry": true
+        },
+        "orbit": {
+          "yawRad": 0,
+          "pitchRad": 0,
+          "yawDeg": 0,
+          "pitchDeg": 0,
+          "orbitLocked": false,
+          "lastIntent": "idle",
+          "deadzonePx": 10,
+          "yawSensitivityRadPerPx": 0.0038
+        },
+        "mtoRatchetCount": 0
+      },
+      "rendererStats": {
+        "kernelVersion": "2.5.0",
+        "backendPreferred": "webgpu->webgl2",
+        "usingWebGL2": true,
+        "instanceCount": 38,
+        "trisPerCard": 84,
+        "drawCalls": 1,
+        "triangles": 3192,
+        "anisotropy": 4,
+        "rafState": "idle-paused",
+        "dprCap": 1.75,
+        "fovDeg": 40,
+        "subjectWidthRatio": 0.153,
+        "lineageMProfile": {
+          "llmCallsCount": 0,
+          "zeta": 0.88,
+          "liftMs": 80,
+          "magnetPx": 32,
+          "slotDropMs": 360,
+          "flipMs": 340,
+          "undoMs": 3000,
+          "stageGlowPct": 18,
+          "viewportGlowPct": 8,
+          "maxShiftPx": 12,
+          "modelId": "M-Bundle",
+          "originId": "SV-Motion-Origin-v1",
+          "curve": "cubic-bezier(0.22,1,0.36,1)",
+          "tactileCurve": "cubic-bezier(0.2,0.85,0.32,1)",
+          "settleTransform": "none"
+        },
+        "activeHeroCardCount": 1,
+        "slot0FlipRad": 0,
+        "assetSource": {
+          "mode": "procedural-atlas",
+          "trisPerCard": 84,
+          "photoOnlyFront": true,
+          "ktx2WorkerPool": {
+            "configured": false,
+            "workerUrl": null,
+            "basisDecoder": "wasm-standby"
+          },
+          "p3ModelsCount": 0
+        },
+        "lighting": {
+          "temperatureK": 4000,
+          "schlickFresnel": true,
+          "analyticalContactShadow": true
+        }
+      },
+      "crossPoolTitles": [
+        "Dehua Kiln-Change Ceramic Matcha & Whisk Gift Set",
+        "Custom-Length Water-Repellent Coffee Bar Runner",
+        "48-Hour Roast-to-Order Specialty Coffee (454g)"
+      ],
+      "sceneDockTitles": [
+        "Morning Pour-Over Desk",
+        "Afternoon Matcha & Pantry",
+        "Evening Tabletop Ritual"
+      ],
+      "deadzoneOrbitYaw": 0,
+      "clampedOrbit": {
+        "yawRad": 0.4189,
+        "pitchRad": -0.1396,
+        "yawDeg": 24,
+        "pitchDeg": -8,
+        "orbitLocked": false,
+        "lastIntent": "stage-orbit",
+        "deadzonePx": 10,
+        "yawSensitivityRadPerPx": 0.0038
+      },
+      "cardGrabState": {
+        "orbitLocked": true,
+        "overlayLift": "1"
+      },
+      "slot0FlipRadWhenFlipped": 3.1415927410125732,
+      "rafStateAfterIdle": "idle-paused"
+    },
+    "mtoRatchetUnified": {
+      "attrOverlay": 5,
+      "metricsRatchet": 5,
+      "kernelRatchet": 5,
+      "unifiedEqual": true,
+      "rendererStats": {
+        "kernelVersion": "2.5.0",
+        "backendPreferred": "webgpu->webgl2",
+        "usingWebGL2": true,
+        "instanceCount": 38,
+        "trisPerCard": 84,
+        "drawCalls": 1,
+        "triangles": 3192,
+        "anisotropy": 4,
+        "rafState": "active-60fps",
+        "dprCap": 1.75,
+        "fovDeg": 40,
+        "subjectWidthRatio": 0.477,
+        "lineageMProfile": {
+          "llmCallsCount": 0,
+          "zeta": 0.92,
+          "engraveSweepMs": 340,
+          "engraveTurnDeg": 8,
+          "ratchetStepMm": 50,
+          "stageGlowPct": 20,
+          "viewportGlowPct": 10,
+          "maxShiftPx": 10,
+          "modelId": "M-MTO",
+          "originId": "SV-Motion-Origin-v1",
+          "curve": "cubic-bezier(0.22,1,0.36,1)",
+          "tactileCurve": "cubic-bezier(0.2,0.85,0.32,1)",
+          "settleTransform": "none"
+        },
+        "activeHeroCardCount": 1,
+        "slot0FlipRad": 0,
+        "assetSource": {
+          "mode": "procedural-atlas",
+          "trisPerCard": 84,
+          "photoOnlyFront": true,
+          "ktx2WorkerPool": {
+            "configured": false,
+            "workerUrl": null,
+            "basisDecoder": "wasm-standby"
+          },
+          "p3ModelsCount": 0
+        },
+        "lighting": {
+          "temperatureK": 4000,
+          "schlickFresnel": true,
+          "analyticalContactShadow": true
+        }
+      }
+    }
+  },
+  "module_b_fx_source_v11": {
+    "raw_bytes": 37146,
+    "gzip_bytes": 10738,
+    "gzip_budget_ok": true,
+    "exclusion_audits": {
+      "policyLite": {
+        "fxLoaded": false,
+        "carriersBound": 0,
+        "portalsMounted": 0,
+        "arbiterDenied": true,
+        "reason": "SCRIPT_NOT_INCLUDED_ON_POLICY_LITE"
+      },
+      "cart4b": {
+        "fxLoaded": false,
+        "carriersBound": 0,
+        "portalsMounted": 0,
+        "arbiterDenied": true,
+        "reason": "SCRIPT_NOT_INCLUDED_ON_CART_4B"
+      },
+      "checkoutLockZ0": {
+        "fxUndefined": true,
+        "spatialUndefined": true,
+        "renderKernelUndefined": true
+      }
+    }
+  },
+  "module_c_spatial_kernel_v25": {},
+  "screenshots_white_audit": {
+    "01_home_debox_desktop_1440x900.png": {
+      "totalPx": 1296000,
+      "pureWhitePx": 0
+    },
+    "02_pool11_trust_policy_desktop_1440x900.png": {
+      "totalPx": 1296000,
+      "pureWhitePx": 0
+    },
+    "03_pool12_about_760px_desktop.png": {
+      "totalPx": 1296000,
+      "pureWhitePx": 0
+    },
+    "04_pool12_journal_760px_desktop.png": {
+      "totalPx": 1296000,
+      "pureWhitePx": 0
+    },
+    "05_pool13_404_desktop_1440x900.png": {
+      "totalPx": 1296000,
+      "pureWhitePx": 0
+    },
+    "06_bundle_debox_desktop_1440x900.png": {
+      "totalPx": 1296000,
+      "pureWhitePx": 0
+    },
+    "07_scene_debox_desktop_1440x900.png": {
+      "totalPx": 1296000,
+      "pureWhitePx": 0
+    },
+    "08_mto_bespoke_debox_desktop_1440x900.png": {
+      "totalPx": 1296000,
+      "pureWhitePx": 0
+    },
+    "09_home_debox_mobile_375x812.png": {
+      "totalPx": 1218000,
+      "pureWhitePx": 0
+    },
+    "10_pool11_trust_policy_mobile_375x812.png": {
+      "totalPx": 1218000,
+      "pureWhitePx": 0
+    },
+    "11_bundle_debox_mobile_375x812.png": {
+      "totalPx": 1218000,
+      "pureWhitePx": 0
+    },
+    "12_scene_debox_mobile_375x812.png": {
+      "totalPx": 1218000,
+      "pureWhitePx": 0
+    }
+  },
+  "console_errors": [],
+  "page_errors": []
+}

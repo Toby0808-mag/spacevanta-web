@@ -1,8 +1,15 @@
 {
-  "schema_version": "2.1.0",
+  "schema_version": "2.2.0",
+  "engine_version": "1.1.0",
   "target_path": "web/public/sv-driver/fx/REGISTRY_EXT_v2.json",
   "extends_frozen": "web/public/sv-driver/fx/REGISTRY.json (kept 0 bytes diff)",
-  "issued_at": "2026-12-07T23:58:00+09:00",
+  "issued_at": "2026-12-08T11:05:00+09:00",
+  "shared_frame_clock": {
+    "singleton": "SVFrameClock",
+    "idle_freeze_ms": 500,
+    "yields_ambient_on_3d": true,
+    "breaker_fps": { "l1": 36, "l2": 24, "sustained_ms": 1500 }
+  },
   "zero_private_templates_policy": true,
   "fixed_categories": [
     "SFX-1",
@@ -22,7 +29,9 @@
     "Lineage-F": [
       "inline",
       "portal-elevation",
-      "model-profile"
+      "model-profile",
+      "elevated-fx-carrier",
+      "standalone-fx-page-carrier"
     ]
   },
   "entries": [
