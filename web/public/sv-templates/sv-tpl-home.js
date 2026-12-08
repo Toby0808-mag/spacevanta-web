@@ -150,11 +150,24 @@
     function getResolvedHotspot(id) {
       var base = hotspotsData.find(function (h) { return h.id === id; }) || hotspotsData[0];
       var st = store && store.getState ? store.getState() : { market: 'en-us', ca_month1_gate: false };
-      var isCa = st.market === 'en-ca' && st.ca_month1_gate;
+      var pathIsCa = /^\/en-ca(\/|$)/i.test((global.location && global.location.pathname) || '');
+      var isCa = pathIsCa || (st.market === 'en-ca' && st.ca_month1_gate);
       return isCa && base.ca_month1_override ? Object.assign({}, base, base.ca_month1_override) : base;
     }
 
     function syncPinsForMarket() {
+      var st = store && store.getState ? store.getState() : { market: 'en-us', ca_month1_gate: false };
+      var pathIsCa = /^\/en-ca(\/|$)/i.test((global.location && global.location.pathname) || '');
+      var isCa = pathIsCa || (st.market === 'en-ca' && st.ca_month1_gate);
+      var leadEl = root.querySelector('[data-sv-home-hero-lead]');
+      if (leadEl) {
+        if (!leadEl.getAttribute('data-sv-default-lead')) {
+          leadEl.setAttribute('data-sv-default-lead', leadEl.textContent.trim());
+        }
+        leadEl.textContent = isCa
+          ? 'Compact bar tools, stoneware vessels, and 48-hour custom studio pieces built for real apartment counters.'
+          : leadEl.getAttribute('data-sv-default-lead');
+      }
       Array.prototype.forEach.call(wrap.querySelectorAll('[data-sv-hero-hp]'), function (btn) {
         var hp = getResolvedHotspot(btn.getAttribute('data-sv-hero-hp'));
         var lbl = btn.querySelector('.sv-home-hotspot-lbl');
@@ -206,6 +219,7 @@
       })
       .catch(function () {});
 
+    syncPinsForMarket();
     return syncPinsForMarket;
   }
 

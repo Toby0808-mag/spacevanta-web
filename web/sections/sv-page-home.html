@@ -56,9 +56,9 @@
             >
           {{/if}}
           <div class="sv-home-hotspots" data-sv-fx-carrier="inline:hero-hotspots" data-sv-home-hotspots>
-            <button type="button" class="sv-home-hotspot-pin" data-sv-hero-hp="HP-01" style="left: 16%; top: 52%;" aria-label="30cm Coffee Bar">
+            <button type="button" class="sv-home-hotspot-pin" data-sv-hero-hp="HP-01" style="left: 16%; top: 52%;" aria-label="{{#if request.locale.iso_code == "en-CA"}}30cm Bar Tools{{#else /}}30cm Coffee Bar{{/if}}">
               <span class="sv-home-hotspot-dot" aria-hidden="true"></span>
-              <span class="sv-home-hotspot-lbl">30cm Coffee Bar</span>
+              <span class="sv-home-hotspot-lbl">{{#if request.locale.iso_code == "en-CA"}}30cm Bar Tools{{#else /}}30cm Coffee Bar{{/if}}</span>
             </button>
             <button type="button" class="sv-home-hotspot-pin" data-sv-hero-hp="HP-02" style="left: 36%; top: 26%;" aria-label="3-6 Items Save 5-10%">
               <span class="sv-home-hotspot-dot" aria-hidden="true"></span>
@@ -75,7 +75,7 @@
               </div>
               <h3 data-sv-hp-title>A full coffee bar on 30cm of counter.</h3>
               <p data-sv-hp-copy>Paired single-origin beans, a 40-step burr grinder, and a ceramic tumbler. Take the full setup or swap any piece.</p>
-              <a class="sv-home-hotspot-cta" data-sv-hp-cta href="/pages/routines?preset=morning-desk&amp;from=home-hero">See This Scene</a>
+              <a class="sv-home-hotspot-cta" data-sv-hp-cta href="/pages/routines?preset=morning-desk&amp;from=home-hero">See This <span translate="no" class="notranslate">Scene</span></a>
             </div>
           </div>
         </div>
@@ -86,15 +86,15 @@
             <p class="sv-eyebrow" style="margin:0;"><span translate="no" class="notranslate">SpaceVanta</span> · DONGGUAN PANTRY &amp; TABLETOP STUDIO</p>
           </div>
           <h1 class="sv-display-h1 sv-copy-reveal is-settled" data-sv-editorial-display="true" data-sv-lcp="true">Good mornings, packed into one box.</h1>
-          <p class="sv-home-hero__lead">
-            Specialty coffee, clean-label breakfasts, and compact bar tools that fit real apartment counters.
+          <p class="sv-home-hero__lead" data-sv-home-hero-lead>
+            {{#if request.locale.iso_code == "en-CA"}}Compact bar tools, stoneware vessels, and 48-hour custom studio pieces built for real apartment counters.{{#else /}}Specialty coffee, clean-label breakfasts, and compact bar tools that fit real apartment counters.{{/if}}
           </p>
           <div class="sv-home-hero__ctas sv-wave-zpin sv-glass-zpin" data-sv-zone="Z1">
             <a class="sv-btn sv-btn--solid sv-tactile-target" href="/pages/routines?from=home-hero">Explore <span translate="no" class="notranslate">Scene</span> Setups</a>
             <a class="sv-btn sv-btn--ghost sv-tactile-target" href="/pages/bundles?from=home-hero">Build Your <span translate="no" class="notranslate">Bundle</span> (5–10% Off)</a>
           </div>
           <div class="sv-home-hero__meta" data-sv-trust-component="true">
-            <span>Duties paid upfront. Packed by our team in Dongguan.</span>
+            <span>Duties-Paid · Direct from Dongguan</span>
             <span hidden data-sv-shipping-dynamic="ddp-eta"></span>
           </div>
         </div>

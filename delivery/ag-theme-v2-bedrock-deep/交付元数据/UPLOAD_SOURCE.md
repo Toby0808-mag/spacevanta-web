@@ -7,3 +7,9 @@ UPLOAD_TIMEOUT: FILES
 SHA256SUMS: SHA256SUMS.txt
 THREE_END: GITHUB=yes DRIVE=pending CHAT=yes
 NOTE: Theme v2.0 唯一统一源地基主线（ag/theme-v2-bedrock-deep 三源融合完成态）：合入 ag/theme-v2-fx-wave1 纯 SFX-2 组件与 8 项 REGISTRY_EXT_v2.json 条目，补齐 4 项闭环联测（CLS=0、lcpDeltaMs=8.2ms、maxLongTaskMs=0ms、SFX-2-FEEDBACK-DRAWER 与 SFX-2-CARD-EMERGENCE 断言全绿、8 项 SFX-2 全开下 Bundle/MTO 3D 拖拽 SVFrameClock 优先让帧 17/15 帧且 500ms 自动停帧、SEO 漂移 0.0%、5/5 截图 0px 纯白、18 项 Stage 1 冻结地基 0 diff）。
+
+## Stage 4-A Batch 1 交付登记
+- 上传人/施工方: Antigravity (FE)
+- 目标分支: `ag/theme-v2-bedrock-deep`（本地干净提交，未切 `main`，未 `push origin`）
+- 交付物: `verify/ag/VERIFY_STAGE4A_BATCH1_VISUAL_COPY_SEO.md`、`verify/ag/stage4a_batch1_report.json`、`verify/ag/screenshots/stage4a-batch1/*.png`（10 张双端 0px `#FFFFFF` 截图）
+- 冻结核验: 18 个 Stage 1 `L5@v02` 文件 `0 bytes diff`、`sv-fx-source-core.js` `0 bytes diff`（`10,738 B` gz）、`web/theme.config.json` `0 bytes diff`

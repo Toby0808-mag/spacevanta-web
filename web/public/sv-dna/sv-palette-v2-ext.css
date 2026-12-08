@@ -27,10 +27,20 @@
     --sv-fx-tactile-shadow: 0 14px 34px -12px rgba(37, 35, 33, 0.14),
       0 2px 6px rgba(37, 35, 33, 0.06);
 
-    /* Default Category Context Fallback */
+    /* Default Category Context Fallback & Wave Three-Tier Breathing Slope */
     --sv-ctx-surface: var(--svd-paper-subtle, var(--sv-paper-subtle));
     --sv-ctx-anchor: var(--svd-ink, var(--sv-ink));
     --sv-ctx-line: var(--svd-border-warm, var(--sv-border-warm));
+    --sv-wave-breathe: clamp(48px, 7vw, 96px);
+  }
+
+  [data-sv-palette-ctx] {
+    transition: background-color 280ms var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+
+  [data-sv-template="home-v2"] .sv-wave-scene,
+  [data-sv-sector="business"] .sv-wave-scene {
+    padding-block: var(--sv-wave-breathe);
   }
 
   /* 1. Coffee & Tea Ritual (WCAG AAA 11.25:1) */
@@ -75,21 +85,60 @@
     --sv-ctx-line: rgb(61, 115, 87);
   }
 
-  /* Formal Editorial Display Typography Domain-Lock (Home & Business Standalone ONLY) */
-  [data-sv-sector="business"] [data-sv-editorial-display="true"] {
+  /* Formal Editorial Display Typography Domain-Lock (Open Domain: Home & Business Standalone ONLY) */
+  [data-sv-sector="business"] [data-sv-editorial-display="true"],
+  [data-sv-template="home-v2"] [data-sv-editorial-display="true"] {
     font-family: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
     font-weight: 600;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.016em;
+    line-height: 1.10;
+  }
+
+  [data-sv-sector="business"] h1[data-sv-editorial-display="true"],
+  [data-sv-template="home-v2"] h1[data-sv-editorial-display="true"] {
+    letter-spacing: -0.018em;
     line-height: 1.08;
   }
 
-  /* Trust Components, Policy-Lite & Cart Hard Exclusion */
+  [data-sv-sector="business"] h2[data-sv-editorial-display="true"],
+  [data-sv-template="home-v2"] h2[data-sv-editorial-display="true"] {
+    letter-spacing: -0.012em;
+    line-height: 1.15;
+  }
+
+  /* Tightened Domain (Collection & PDP 4A): Precision Sans-Serif Lock */
+  [data-sv-template="collection-v2"] h1,
+  [data-sv-template="collection-v2"] h2,
+  [data-sv-template="pdp-v2"] h1,
+  [data-sv-template="pdp-v2"] h2 {
+    font-family: var(--sv-font-sans, system-ui, -apple-system, "Segoe UI", sans-serif);
+    letter-spacing: -0.008em;
+    line-height: 1.22;
+  }
+
+  /* Zero-Tolerance Domain: Trust Components, Policy-Lite & Cart 4B Hard Exclusion */
+  [data-sv-trust-component="true"],
+  [data-sv-trust-component="true"] *,
+  [data-sv-sector="trust"],
+  [data-sv-sector="trust"] h1,
+  [data-sv-sector="trust"] h2,
+  [data-sv-layout="policy-lite"],
+  [data-sv-layout="policy-lite"] *,
+  [data-sv-template="cart-v2"],
+  [data-sv-template="cart-v2"] *,
+  [data-sv-sector="transaction"][data-sv-sub-layer="4B"] {
+    font-family: var(--sv-font-sans, system-ui, -apple-system, "Segoe UI", sans-serif);
+  }
+
   [data-sv-trust-component="true"],
   [data-sv-sector="trust"],
+  [data-sv-layout="policy-lite"],
+  [data-sv-template="cart-v2"],
   [data-sv-sector="transaction"][data-sv-sub-layer="4B"] {
     --sv-ctx-surface: var(--svd-paper, var(--sv-paper));
     --sv-ctx-anchor: var(--svd-ink, var(--sv-ink));
     --sv-ctx-line: var(--svd-border-warm, var(--sv-border-warm));
+    transition: none;
   }
 
   [data-sv-sector="trust"][data-sv-trust-mode="lab"] {

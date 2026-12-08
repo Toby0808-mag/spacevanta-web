@@ -549,7 +549,7 @@
           var dd = rt.evaluateDualDiscount(getActiveSlots());
           dualEl.hidden = !dd.hasAirOnlyDecoupling;
           if (dd.hasAirOnlyDecoupling) {
-            dualEl.textContent = 'Dual-Discount Rule (' + dd.productEligibleCount + ' pcs toward 5–10% Box savings · ' + dd.freightEligibleCount + ' sea-eligible pcs toward R47 Sea Credit): ' + dd.decouplingNotice;
+            dualEl.textContent = 'Dual-Discount Rule (' + dd.productEligibleCount + ' pcs toward 5–10% Box savings · ' + dd.freightEligibleCount + ' sea-eligible pcs toward Sea Consolidated Credit): ' + dd.decouplingNotice;
           }
         }
 
@@ -579,7 +579,7 @@
           var dd = rt.evaluateDualDiscount(activeSlots);
           dualEl.hidden = !dd.hasAirOnlyDecoupling;
           if (dd.hasAirOnlyDecoupling) {
-            dualEl.textContent = 'Dual-Discount Rule (' + dd.productEligibleCount + ' pcs toward 5–10% Box savings · ' + dd.freightEligibleCount + ' sea-eligible pcs toward R47 Sea Credit): ' + dd.decouplingNotice;
+            dualEl.textContent = 'Dual-Discount Rule (' + dd.productEligibleCount + ' pcs toward 5–10% Box savings · ' + dd.freightEligibleCount + ' sea-eligible pcs toward Sea Consolidated Credit): ' + dd.decouplingNotice;
           }
         }
       }

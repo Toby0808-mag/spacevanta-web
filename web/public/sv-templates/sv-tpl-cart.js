@@ -149,7 +149,7 @@
         var dd = rt.evaluateDualDiscount(boxItems);
         dualNoteEl.hidden = !dd.hasAirOnlyDecoupling;
         if (dd.hasAirOnlyDecoupling) {
-          dualNoteEl.textContent = 'Box Savings (' + dd.productEligibleCount + ' pcs eligible for 5–10% product discount · ' + dd.freightEligibleCount + ' sea-eligible pcs for R47 Sea Credit): ' + dd.decouplingNotice;
+          dualNoteEl.textContent = 'Box Savings (' + dd.productEligibleCount + ' pcs eligible for 5–10% product discount · ' + dd.freightEligibleCount + ' sea-eligible pcs for Sea Consolidated Credit): ' + dd.decouplingNotice;
         }
       }
 

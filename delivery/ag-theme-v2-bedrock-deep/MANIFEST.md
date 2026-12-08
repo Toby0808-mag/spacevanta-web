@@ -4,6 +4,7 @@ REDELIVERY: no
 
 ## 新增
 A|verify/ag/ANCHOR_STAGE4A_R1_V1.1.md
+A|verify/ag/VERIFY_STAGE4A_BATCH1_VISUAL_COPY_SEO.md
 A|verify/ag/VERIFY_THEME_V2_BEDROCK_DEEP.md
 A|verify/ag/VERIFY_THEME_V2_STAGE2_CODEX_ALIGNMENT.md
 A|verify/ag/VERIFY_THEME_V2_STAGE2_SLICE1.md
@@ -16,6 +17,16 @@ A|verify/ag/VERIFY_THEME_V2_STAGE4A.md
 A|verify/ag/VERIFY_THEME_V2_STAGE4A_R2.md
 A|verify/ag/VERIFY_THEME_V2_UNIFIED_BEDROCK.md
 A|verify/ag/VERIFY_WAVE_FX1_SFX2_COMPONENTS.md
+A|verify/ag/screenshots/stage4a-batch1/01_home_en_us_desktop_1440x900.png
+A|verify/ag/screenshots/stage4a-batch1/02_home_en_ca_desktop_1440x900.png
+A|verify/ag/screenshots/stage4a-batch1/03_trust_policy_desktop_1440x900.png
+A|verify/ag/screenshots/stage4a-batch1/04_about_760px_desktop_1440x900.png
+A|verify/ag/screenshots/stage4a-batch1/05_journal_760px_desktop_1440x900.png
+A|verify/ag/screenshots/stage4a-batch1/06_home_en_us_mobile_375x812.png
+A|verify/ag/screenshots/stage4a-batch1/07_home_en_ca_mobile_375x812.png
+A|verify/ag/screenshots/stage4a-batch1/08_trust_policy_mobile_375x812.png
+A|verify/ag/screenshots/stage4a-batch1/09_about_mobile_375x812.png
+A|verify/ag/screenshots/stage4a-batch1/10_404_mobile_375x812.png
 A|verify/ag/screenshots/theme-v2-bedrock-deep/01_home_debox_desktop_1440x900.png
 A|verify/ag/screenshots/theme-v2-bedrock-deep/02_pool11_trust_policy_desktop_1440x900.png
 A|verify/ag/screenshots/theme-v2-bedrock-deep/03_pool12_about_760px_desktop.png
@@ -87,6 +98,7 @@ A|verify/ag/screenshots/wave-fx1-sfx2/02_sfx2_guide_bookmark_cart4b_care_desktop
 A|verify/ag/screenshots/wave-fx1-sfx2/03_sfx2_cart_drawer_fsp_desktop_1440x900.png
 A|verify/ag/screenshots/wave-fx1-sfx2/04_sfx2_home_hotspots_mobile_375x812.png
 A|verify/ag/screenshots/wave-fx1-sfx2/05_sfx2_guide_bookmark_mobile_375x812.png
+A|verify/ag/stage4a_batch1_report.json
 A|verify/ag/stage4a_bedrock_deep_report.json
 A|verify/ag/stage4a_fx_source_report.json
 A|verify/ag/stage4a_r1_polish_report.json

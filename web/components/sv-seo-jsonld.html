@@ -54,6 +54,36 @@
       "position": 2,
       "name": "{{ seo_title | default("Curated Piece") }}",
       "item": "{{ canonical_url }}"
+    }{{#else if seo_page_kind == "scene" /}},
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Scene Tabletop Routines",
+      "item": "{{ canonical_url }}"
+    }{{#else if seo_page_kind == "about" /}},
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "About Space Vanta",
+      "item": "{{ canonical_url }}"
+    }{{#else if seo_page_kind == "journal" /}},
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Space Vanta Journal",
+      "item": "{{ canonical_url }}"
+    }{{#else if seo_page_kind == "trust-policy" /}},
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Shipping, DDP Customs & Policies",
+      "item": "{{ canonical_url }}"
+    }{{#else if seo_page_kind == "lab-reports" /}},
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Quality Lab Reports",
+      "item": "{{ canonical_url }}"
     }{{/if}}
   ]
 }
@@ -70,7 +100,7 @@
   },
   "offers": {
     "@type": "AggregateOffer",
-    "priceCurrency": "USD",
+    "priceCurrency": "{{#if request.locale.iso_code == "en-GB"}}GBP{{#else if request.locale.iso_code == "en-CA" /}}CAD{{#else /}}USD{{/if}}",
     "availability": "https://schema.org/InStock",
     "seller": {
       "@type": "Organization",

@@ -26,7 +26,8 @@
     padding: 0 24px;
   }
 
-  .sv-periph-shell--narrow {
+  .sv-periph-shell--narrow,
+  .sv-periph-shell--editorial-760 {
     max-width: 760px;
     margin: 0 auto;
     padding: 0 24px;
@@ -326,6 +327,35 @@
     background: var(--sv-paper-subtle);
     color: var(--sv-ink);
     font-weight: 700;
+    white-space: nowrap;
+    word-break: keep-all;
+  }
+
+  .sv-policy-faq {
+    display: grid;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .sv-policy-faq details {
+    background: var(--sv-surface-warm);
+    border: 1px solid var(--sv-border-warm);
+    border-radius: 10px;
+    padding: 12px 16px;
+  }
+
+  .sv-policy-faq summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--sv-ink);
+  }
+
+  .sv-policy-faq details p {
+    margin: 8px 0 0;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--sv-ink-muted);
   }
 
   .sv-policy-market-cards {
@@ -404,20 +434,33 @@
   .sv-about-steps {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 14px;
     margin: 20px 0 28px;
+    padding-left: 18px;
+    border-left: 1.5px solid var(--sv-border-warm);
   }
 
   .sv-about-step {
+    position: relative;
     background: var(--sv-surface-warm);
     border: 1px solid var(--sv-border-warm);
-    border-left: 3px solid var(--sv-ink);
     border-radius: 12px;
     padding: 16px 18px;
     display: grid;
-    grid-template-columns: 92px minmax(0, 1fr);
+    grid-template-columns: 88px minmax(0, 1fr);
     gap: 16px;
     align-items: start;
+  }
+
+  .sv-about-step::before {
+    content: "";
+    position: absolute;
+    left: -24px;
+    top: 22px;
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: var(--sv-ink);
   }
 
   .sv-about-step__num {
@@ -458,10 +501,47 @@
     background: var(--sv-surface-warm);
     border: 1px solid var(--sv-border-warm);
     border-radius: 14px;
-    padding: 20px 22px;
+    padding: 18px 20px;
+    display: grid;
+    grid-template-columns: 38% minmax(0, 1fr);
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .sv-journal-card__media {
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--sv-paper-subtle);
+    min-height: 170px;
+  }
+
+  .sv-journal-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .sv-journal-card__body {
     display: flex;
     flex-direction: column;
     gap: 10px;
+    min-width: 0;
+  }
+
+  .sv-sys-404-brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .sv-sys-404-brand img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    display: block;
   }
 
   .sv-journal-card h2 {
@@ -585,13 +665,35 @@
   }
 
   @media (max-width: 639px) {
+    .sv-periph-shell--editorial-760 {
+      padding: 0 16px;
+    }
+
+    .sv-about-steps {
+      padding-left: 14px;
+    }
+
     .sv-about-step {
       grid-template-columns: 1fr;
       gap: 8px;
     }
 
+    .sv-about-step::before {
+      left: -20px;
+    }
+
     .sv-about-step__num {
       justify-self: start;
+    }
+
+    .sv-journal-card {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .sv-journal-card__media {
+      aspect-ratio: 16 / 10;
+      min-height: 0;
     }
   }
 }

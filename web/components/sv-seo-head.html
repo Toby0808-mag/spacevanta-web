@@ -8,6 +8,17 @@
   data-sv-hreflang-us="{{ request.origin }}/en-us{{ request.path }}"
   data-sv-hreflang-gb="{{ request.origin }}/en-gb{{ request.path }}"
   data-sv-hreflang-ca="{{ request.origin }}/en-ca{{ request.path }}"
-  data-sv-hreflang-default="{{ canonical_url }}"
+  data-sv-hreflang-default="{{ request.origin }}/en-us{{ request.path }}"
+  data-sv-locale-iso="{{ request.locale.iso_code | default("en-US") }}"
 ></div>
+{{#if request.locale.iso_code == "en-CA"}}
+<meta name="description" data-sv-ssr-desc="en-ca" content="Space Vanta Canada Month-1 Selection: compact bar tools and 7-day custom studio pieces priced in CAD with duties paid upfront from Dongguan.">
+{{#else /}}
+<meta name="description" data-sv-ssr-desc="default" content="{{ seo_description | default(page_description) | default("Space Vanta direct-curated pantry essentials, tabletop vessels, and 7-day custom craft with Dongguan batch inspection and duties-paid delivery.") }}">
+{{/if}}
+<link rel="canonical" data-sv-canonical-lock="true" href="{{ canonical_url }}">
+<link rel="alternate" hreflang="en-US" href="{{ request.origin }}/en-us{{ request.path }}">
+<link rel="alternate" hreflang="en-GB" href="{{ request.origin }}/en-gb{{ request.path }}">
+<link rel="alternate" hreflang="en-CA" href="{{ request.origin }}/en-ca{{ request.path }}">
+<link rel="alternate" hreflang="x-default" href="{{ request.origin }}/en-us{{ request.path }}">
 {{#component "sv-seo-jsonld" seo_page_kind=seo_page_kind seo_title=seo_title seo_description=seo_description /}}

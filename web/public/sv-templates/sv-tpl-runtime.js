@@ -1092,6 +1092,24 @@
       }
     }
 
+    var footerBrand = document.querySelector('.sv-shell-footer .sv-brand-wordmark, .sv-shell-footer .sv-footer-brand, footer[data-sv-section="sv-shell-footer"] strong');
+    if (footerBrand && !footerBrand.querySelector('[data-sv-brand-img]')) {
+      footerBrand.setAttribute('data-sv-footer-logo', 'true');
+      var fImg = document.createElement('img');
+      fImg.setAttribute('data-sv-brand-img', 'true');
+      fImg.setAttribute('src', resolveBrandAssetUrl(isPolicyLite ? 'sv-logo-mono-ink.svg' : 'sv-logo-primary-transparent.png'));
+      fImg.setAttribute('alt', '');
+      fImg.setAttribute('aria-hidden', 'true');
+      fImg.setAttribute('width', '20');
+      fImg.setAttribute('height', '20');
+      fImg.style.width = '20px';
+      fImg.style.height = '20px';
+      fImg.style.objectFit = 'contain';
+      fImg.style.verticalAlign = 'middle';
+      fImg.style.marginRight = '8px';
+      footerBrand.insertBefore(fImg, footerBrand.firstChild);
+    }
+
     if (!isPolicyLite && !isCart4B) {
       var header = document.querySelector('.sv-shell-header');
       if (header && !header.hasAttribute('data-sv-fx-carrier')) {
@@ -1114,7 +1132,117 @@
     }
   }
 
+  /* --------------------------------------------------------------------------
+   * SEO Isolation Wall v2.5 External Add-on (Zero edits to sv-fx-source-core.js)
+   * - Computed-style Anti-Cloaking Patrol (display:none / visibility:hidden /
+   *   opacity:0 > 1200ms / font-size:0 on Track A [data-sv-seo-shell="isolated"])
+   * - Canonical & Hreflang Immunity against ?from=... & shallow pushState
+   * -------------------------------------------------------------------------- */
+  var seoV25BootTs = Date.now();
+  var canonicalLockedHref = '';
+
+  function lockCanonicalAndHreflang() {
+    var seoEl = document.querySelector('[data-sv-seo-head]');
+    var allCanon = Array.prototype.slice.call(document.querySelectorAll('link[rel="canonical"]'));
+    var link = allCanon[0] || null;
+    var rawCanon = (seoEl && seoEl.getAttribute('data-sv-seo-canonical')) || (link && link.getAttribute('href')) || ((global.location && global.location.origin + global.location.pathname) || '');
+    var cleanCanon = String(rawCanon).split('?')[0].split('#')[0];
+    canonicalLockedHref = cleanCanon;
+    if (link && cleanCanon) {
+      link.setAttribute('href', cleanCanon);
+      if (document.head && link.parentNode !== document.head) document.head.appendChild(link);
+    }
+    for (var ci = 1; ci < allCanon.length; ci++) {
+      if (allCanon[ci].parentNode) allCanon[ci].parentNode.removeChild(allCanon[ci]);
+    }
+    if (document.head && !link && cleanCanon) {
+      var nl = document.createElement('link');
+      nl.setAttribute('rel', 'canonical');
+      nl.setAttribute('data-sv-canonical-lock', 'true');
+      nl.setAttribute('href', cleanCanon);
+      document.head.appendChild(nl);
+    }
+    var seenHreflang = Object.create(null);
+    Array.prototype.forEach.call(document.querySelectorAll('link[rel="alternate"][hreflang]'), function (el) {
+      var lang = String(el.getAttribute('hreflang') || '').toLowerCase();
+      if (!lang) return;
+      if (seenHreflang[lang]) {
+        if (el.parentNode) el.parentNode.removeChild(el);
+      } else {
+        seenHreflang[lang] = true;
+        if (document.head && el.parentNode !== document.head) document.head.appendChild(el);
+      }
+    });
+  }
+
+  function auditComputedAntiCloaking() {
+    var shells = document.querySelectorAll('[data-sv-seo-shell="isolated"]');
+    var violations = [];
+    var checked = 0;
+    var elapsedMs = Date.now() - seoV25BootTs;
+    Array.prototype.forEach.call(shells, function (sh) {
+      var nodes = sh.querySelectorAll('h1, h2, h3, p, li, dd, summary');
+      Array.prototype.forEach.call(nodes, function (n) {
+        if (n.hidden || (n.closest && n.closest('[hidden], details:not([open])'))) return;
+        var txt = String(n.textContent || '').trim();
+        if (!txt) return;
+        checked++;
+        var cs = global.getComputedStyle ? global.getComputedStyle(n) : null;
+        if (!cs) return;
+        var fs = parseFloat(cs.fontSize || '14');
+        var op = parseFloat(cs.opacity || '1');
+        if (cs.display === 'none') violations.push({ tag: n.tagName, reason: 'display:none', text: txt.slice(0, 40) });
+        else if (cs.visibility === 'hidden') violations.push({ tag: n.tagName, reason: 'visibility:hidden', text: txt.slice(0, 40) });
+        else if (fs <= 0) violations.push({ tag: n.tagName, reason: 'font-size:0', text: txt.slice(0, 40) });
+        else if (op <= 0.01 && elapsedMs > 1200) violations.push({ tag: n.tagName, reason: 'opacity:0>1200ms', text: txt.slice(0, 40) });
+      });
+    });
+    return {
+      version: '2.5.0',
+      checkedNodes: checked,
+      elapsedMs: elapsedMs,
+      violations: violations,
+      passed: violations.length === 0
+    };
+  }
+
+  function getCanonicalAndHreflangAudit() {
+    var canonLink = document.querySelector('link[rel="canonical"]');
+    var hrefs = {};
+    Array.prototype.forEach.call(document.querySelectorAll('link[rel="alternate"][hreflang]'), function (el) {
+      hrefs[String(el.getAttribute('hreflang') || '').toLowerCase()] = el.getAttribute('href') || '';
+    });
+    var canonHref = canonLink ? (canonLink.getAttribute('href') || '') : '';
+    return {
+      canonicalHref: canonHref,
+      canonicalLockedHref: canonicalLockedHref,
+      canonicalHasQuery: canonHref.indexOf('?') !== -1,
+      canonicalImmune: !!canonHref && canonHref.indexOf('?') === -1 && (!canonicalLockedHref || canonHref === canonicalLockedHref),
+      hreflangs: hrefs,
+      hreflangClosedLoop: !!(hrefs['en-us'] && hrefs['en-gb'] && hrefs['en-ca'] && hrefs['x-default'])
+    };
+  }
+
+  global.SVSeoSentinelV25 = {
+    version: '2.5.0',
+    lockCanonicalAndHreflang: lockCanonicalAndHreflang,
+    auditComputedAntiCloaking: auditComputedAntiCloaking,
+    getCanonicalAndHreflangAudit: getCanonicalAndHreflangAudit,
+    getAuditReport: function () {
+      var coreDrift = (global.SVSeoIsolationSentinel && typeof global.SVSeoIsolationSentinel.getDriftReport === 'function')
+        ? global.SVSeoIsolationSentinel.getDriftReport()
+        : { driftPct: 0, hashMatched: true, fallback: 'no-fx-core-on-page' };
+      return {
+        version: '2.5.0',
+        coreDrift: coreDrift,
+        antiCloaking: auditComputedAntiCloaking(),
+        canonicalAndHreflang: getCanonicalAndHreflangAudit()
+      };
+    }
+  };
+
   function bindMarketHeaderSync() {
+    lockCanonicalAndHreflang();
     var s = getStore();
     if (s && typeof s.getState === 'function') {
       syncHeaderMarketSelect(s.getState().market);

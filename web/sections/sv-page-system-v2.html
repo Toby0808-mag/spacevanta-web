@@ -17,7 +17,7 @@
   <div class="sv-periph-shell">
     {{#if section.settings.mode == "account"}}
       <p class="sv-periph-kicker">MEMBER ACCOUNT · <span translate="no" class="notranslate">Privilege</span> &amp; QUICK RESTOCK</p>
-      <h1 class="sv-periph-h1">Your Routine Box &amp; <span translate="no" class="notranslate">Privilege</span> Status</h1>
+      <h1 class="sv-periph-h1" data-sv-lcp="true">Your Routine Box &amp; <span translate="no" class="notranslate">Privilege</span> Status</h1>
       <p class="sv-periph-lead">Zero subscriptions, zero auto-billing. Manage your complimentary $0.00 tasting slot and reorder past essentials in 30 seconds.</p>
 
       <div class="sv-sys-account-grid">
@@ -40,8 +40,12 @@
       </div>
     {{#elif section.settings.mode == "not_found"}}
       <div class="sv-sys-404-wrap">
+        <div class="sv-sys-404-brand" data-sv-logo-mark="sv-primary">
+          <img src="/public/sv-brand/sv-logo-primary-transparent.png" alt="Space Vanta" width="34" height="34" decoding="async">
+          <strong translate="no" class="notranslate">SPACE VANTA</strong>
+        </div>
         <p class="sv-periph-kicker">404 · PAGE NOT FOUND</p>
-        <h1 class="sv-periph-h1">This tabletop spot is currently empty.</h1>
+        <h1 class="sv-periph-h1" data-sv-lcp="true">This tabletop spot is currently empty.</h1>
         <p class="sv-periph-lead" style="margin: 0 auto 8px;">The page you requested may have moved or been archived. Pick one of our curated paths below:</p>
         <div class="sv-sys-btn-row">
           <a class="sv-sys-btn sv-sys-btn--primary" href="/pages/routines">Explore <span translate="no" class="notranslate">Scene</span> Routines</a>
@@ -51,7 +55,7 @@
       </div>
     {{#else /}}
       <p class="sv-periph-kicker">CATALOG SEARCH · WARM OAT FUNCTIONAL VIEW</p>
-      <h1 class="sv-periph-h1">Search 43 Batch-Tested Essentials</h1>
+      <h1 class="sv-periph-h1" data-sv-lcp="true">Search 43 Batch-Tested Essentials</h1>
       <p class="sv-periph-lead">Filter by keyword or dietary preference across our coffee, breakfast, clean snacks, barware, and 7-day custom catalog.</p>
 
       <div class="sv-lab-controls">

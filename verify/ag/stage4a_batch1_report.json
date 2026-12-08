@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0.0",
+  "batch": "Stage 4-A Batch 1 (Visual Bedrock × Copy v2.2 × SEO Isolation v2.5)",
+  "branch": "ag/theme-v2-bedrock-deep",
+  "generated_at": "2026-12-08T12:28:01.217Z",
+  "redlines": {
+    "frozen18_diff_bytes": 0,
+    "sv_fx_source_core_diff_bytes": 0,
+    "sv_fx_source_core_gz_bytes": 10738,
+    "theme_config_diff_bytes": 0,
+    "llmCallsCount": 0
+  },
+  "visual": {
+    "palette_6ctx_contrast_aaa": {
+      "coffee-ritual": 11.25,
+      "breakfast-bowl": 12.48,
+      "snack-pause": 12.48,
+      "tabletop-craft": 12.48,
+      "mto-studio": 12.48,
+      "scene-curation": 12.48
+    },
+    "all_6ctx_aaa_ge_792": true,
+    "cart_4b_pure_paper_bg": "rgb(247, 241, 231)",
+    "policy_lite_pure_paper_bg": "rgba(0, 0, 0, 0)",
+    "home_h1_line_height_ratio": 1.08,
+    "home_h1_font": "\"Cormorant Garamond\", Georgia, \"Times New Roman\", serif",
+    "pdp_4a_sans_font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "trust_zero_tol_sans_font": "Poppins, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, sans-serif",
+    "cart_zero_tol_sans_font": "Poppins, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, sans-serif",
+    "external_font_cdn_requests": 0,
+    "logo_transparent_header": true,
+    "logo_transparent_footer": true,
+    "logo_transparent_404": true,
+    "pool12_about_width_px": 712,
+    "pool12_about_timeline_steps": 5,
+    "pool12_journal_width_px": 712,
+    "pool12_journal_media_body_ratio": "39/61",
+    "pool12_journal_imgs_loaded": true,
+    "mobile_375_overflow_x": {
+      "/en-us/": 0,
+      "/en-ca/": 0,
+      "/en-gb/pages/trust-policy": 0,
+      "/en-us/pages/about": 0,
+      "/en-us/404": 0
+    },
+    "all_mobile_overflow_zero": true,
+    "total_pure_white_pixels_all_10_pngs": 0
+  },
+  "copy_v22": {
+    "engineering_jargon_and_ai_cliche_hits": 0,
+    "jargon_details": [],
+    "home_whisper_trust_line": "Duties-Paid · Direct from Dongguan",
+    "home_lab_badges_above_fold": 0,
+    "uk_duty_free_135_present": true,
+    "ca_month1_hero_zero_coffee_or_food": true,
+    "ca_hero_lead": "Compact bar tools, stoneware vessels, and 48-hour custom studio pieces built for real apartment counters.",
+    "sole_operator_present": true,
+    "sold_by_hk_count": 0,
+    "brand_terms_notranslate_wrapped": 118,
+    "brand_terms_total": 124,
+    "brand_terms_coverage_pct": 95.16
+  },
+  "seo_v25": {
+    "seo_4state_hashes": {
+      "r3": {
+        "sha256": "dcd1ed1a14593f6df71e1f87222571759f8b1747b6029094c902a743ec6f96d5",
+        "antiCloakViolations": 0,
+        "textLen": 2425
+      },
+      "r2": {
+        "sha256": "dcd1ed1a14593f6df71e1f87222571759f8b1747b6029094c902a743ec6f96d5",
+        "antiCloakViolations": 0,
+        "textLen": 2425
+      },
+      "r1": {
+        "sha256": "dcd1ed1a14593f6df71e1f87222571759f8b1747b6029094c902a743ec6f96d5",
+        "antiCloakViolations": 0,
+        "textLen": 2425
+      },
+      "jsDisabled": {
+        "sha256": "dcd1ed1a14593f6df71e1f87222571759f8b1747b6029094c902a743ec6f96d5",
+        "antiCloakViolations": 0,
+        "textLen": 2425
+      }
+    },
+    "seo_4state_drift_pct": 0,
+    "anti_cloaking_total_violations": 0,
+    "home_jsonld_types": [
+      "Organization",
+      "BreadcrumbList",
+      "Product",
+      "FAQPage"
+    ],
+    "product_jsonld_currency": "USD",
+    "product_jsonld_zero_fake_sale": true,
+    "faq_jsonld_dom_parity": true,
+    "faq_dom_count": 3,
+    "canonical_query_immunity": true,
+    "canonical_pushstate_immunity": true,
+    "hreflang_closed_loop_count": 8,
+    "ca_ssr_meta_desc_zero_food": true,
+    "cls": 0,
+    "lcp_ms": 551.9,
+    "unique_h1_with_lcp_attr": true,
+    "checkout_lock_z0": {
+      "fxUndefined": true,
+      "sfx2Undefined": true,
+      "spatialUndefined": true
+    }
+  },
+  "screenshots": [
+    {
+      "name": "01_home_en_us_desktop_1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "whiteCount": 0
+    },
+    {
+      "name": "02_home_en_ca_desktop_1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "whiteCount": 0
+    },
+    {
+      "name": "03_trust_policy_desktop_1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "whiteCount": 0
+    },
+    {
+      "name": "04_about_760px_desktop_1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "whiteCount": 0
+    },
+    {
+      "name": "05_journal_760px_desktop_1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "whiteCount": 0
+    },
+    {
+      "name": "06_home_en_us_mobile_375x812.png",
+      "width": 375,
+      "height": 812,
+      "whiteCount": 0
+    },
+    {
+      "name": "07_home_en_ca_mobile_375x812.png",
+      "width": 375,
+      "height": 812,
+      "whiteCount": 0
+    },
+    {
+      "name": "08_trust_policy_mobile_375x812.png",
+      "width": 375,
+      "height": 812,
+      "whiteCount": 0
+    },
+    {
+      "name": "09_about_mobile_375x812.png",
+      "width": 375,
+      "height": 812,
+      "whiteCount": 0
+    },
+    {
+      "name": "10_404_mobile_375x812.png",
+      "width": 375,
+      "height": 812,
+      "whiteCount": 0
+    }
+  ],
+  "errors": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "externalFontReqs": []
+  }
+}

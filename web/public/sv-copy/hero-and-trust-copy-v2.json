@@ -1,7 +1,7 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "2.2.0",
   "target_code_path": "web/public/sv-copy/hero-and-trust-copy-v2.json",
-  "issued_at": "2026-12-07T21:15:00+09:00",
+  "issued_at": "2026-12-08T12:20:00Z",
   "tone_standard": "DE_AI_SLOP_VERIFIED (concrete, concise, human workshop voice; zero banned AI cliches; <=1 em-dash per fold)",
   "brand_terms_notranslate": [
     "SpaceVanta",
@@ -27,7 +27,12 @@
       "label": "Build Your Bundle (5–10% Off)",
       "href": "/pages/bundles?from=home-hero"
     },
-    "single_whisper_trust_line": "Duties paid upfront. Packed by our team in Dongguan.",
+    "single_whisper_trust_line": "Duties-Paid · Direct from Dongguan",
+    "ca_month1_hero_override": {
+      "subline_desktop": "Compact bar tools, stoneware vessels, and 48-hour custom studio pieces built for real apartment counters.",
+      "subline_mobile": "Compact bar tools and 7-day custom studio pieces in one duties-paid CAD box."
+    },
+    "gb_duty_free_note": "Orders <= £135 are exempt from UK import duty; VAT prepaid.",
     "r2_interactive_hotspots": [
       {
         "id": "HP-01",

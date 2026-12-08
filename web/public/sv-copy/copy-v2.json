@@ -1,7 +1,7 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "2.2.0",
   "target_code_path": "web/public/sv-copy/copy-v2.json",
-  "issued_at": "2026-12-05T22:24:00+09:00",
+  "issued_at": "2026-12-08T12:20:00Z",
   "split_ratio": "80% Code-Source Fixed / 15% Worker Dynamic / 5% Admin Meta Override",
   "brand_terms_notranslate": [
     "SpaceVanta",
@@ -10,7 +10,9 @@
     "MTO",
     "Scene",
     "Privilege",
-    "Season"
+    "Season",
+    "Routine Saving",
+    "Lab-Verified"
   ],
   "cert_mentions_max_per_viewport": 2,
   "forbidden_strings": [
@@ -26,9 +28,11 @@
     "MEGA SALE",
     "FLASH DEAL",
     "Sold by Hong Kong",
-    "HK$",
-    "HKD",
-    "Mechanism"
+    "Mechanism",
+    "R47",
+    "760px Silent Column",
+    "Stage-B",
+    "llmCallsCount"
   ],
   "fixed_copy_en_us": {
     "global": {
@@ -60,8 +64,9 @@
     "home": {
       "r_level": "Lv.4_STEADY_WAVE",
       "eyebrow": "CURATED DAILY PANTRY & TABLETOP · ONE DDP PARCEL",
-      "h1": "Thoughtful daily rituals, packed in one box.",
-      "subhead": "Specialty coffee, clean-label breakfasts, and compact bar tools—hand-checked by our Dongguan team and delivered duties-paid to your door.",
+      "h1": "Good mornings, packed into one box.",
+      "subhead": "Specialty coffee, clean-label breakfasts, and compact bar tools hand-checked by our Dongguan team and delivered duties-paid to your door.",
+      "whisper_trust": "Duties-Paid · Direct from Dongguan",
       "cta_primary": "Shop by Routine",
       "cta_secondary": "Build Your Own Box (Save 5–10%)",
       "trust_strip": [
@@ -148,7 +153,32 @@
     },
     "trust": {
       "r_level": "Lv.0_ABSOLUTE_STILL",
-      "policy_lock": "Manual-Translation Lock (NO_VARIANT): Legal and DDP clauses are maintained in verified English. Automated machine translation is disabled."
+      "policy_lock": "Manual-Translation Lock: Legal and DDP clauses are maintained in verified human English. Automated machine translation is disabled."
+    }
+  },
+  "market_copy_v22": {
+    "en-us": {
+      "currency": "USD",
+      "symbol": "$",
+      "duties_line": "Duties-Paid · Direct from Dongguan",
+      "threshold_note": "United States DDP: customs duties and taxes prepaid upfront."
+    },
+    "en-gb": {
+      "currency": "GBP",
+      "symbol": "£",
+      "duties_line": "Duties-Paid · Direct from Dongguan",
+      "threshold_note": "United Kingdom DDP: orders <= £135 are exempt from UK import duty; VAT is prepaid upfront."
+    },
+    "en-ca": {
+      "currency": "CAD",
+      "symbol": "CA$",
+      "duties_line": "Duties-Paid · Direct from Dongguan",
+      "ca_month1_gate": true,
+      "hero_subline": "Compact bar tools, stoneware vessels, and 48-hour custom studio pieces sized for apartment counters.",
+      "hp01_pin": "30cm Bar Tools",
+      "hp01_copy": "Manual burr grinder, stoneware vessels, and quick-dry mats sized for apartment counters.",
+      "hp02_copy": "Combine 3 to 6 tabletop tools and custom craft pieces in one CAD duties-paid parcel.",
+      "threshold_note": "Canada Month-1 Selection: compact bar tools and 7-day custom studio pieces priced in CAD with zero hidden duties."
     }
   },
   "locale_spelling_overrides": {
