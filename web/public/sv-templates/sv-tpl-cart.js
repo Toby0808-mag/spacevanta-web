@@ -108,8 +108,8 @@
         ? ab.slots
         : ((st.boxes && st.boxes[0] && Array.isArray(st.boxes[0].slots) && st.boxes[0].slots.length) ? st.boxes[0].slots : []);
       var boxItems = liveSlots.length ? liveSlots : [
-        { product_id: '16077903942110866329511170', sku_id: '16077903942110866329511170', title: 'Oil Painting Insulated Coffee Tumbler – 480ml', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: 2800, image: 'https://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=2048&h=2048' },
-        { product_id: '16077872741237729594831170', sku_id: '16077872741237729594831170', title: '100% Dark Chocolate', pool_number: 5, fulfillment_type: 'air_only', bundle_eligible: true, freight_discount_eligible: false, price_minor: 1600, image: 'https://img.myshopline.com/image/store/1781249818214/img-mwdi4fw8-d2766f87.png?w=2048&h=2048' }
+        { product_id: '16077903942110866329511170', sku_id: '16077903942110866329511170', title: 'Oil Painting Insulated Coffee Tumbler – 480ml', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: 2800, image: '/public/sv-copy/samples/scene-coffee-4000k.webp' },
+        { product_id: '16077872741237729594831170', sku_id: '16077872741237729594831170', title: '100% Dark Chocolate', pool_number: 5, fulfillment_type: 'air_only', bundle_eligible: true, freight_discount_eligible: false, price_minor: 1600, image: '/public/sv-copy/samples/scene-choco-4000k.webp' }
       ];
 
       var boxEligible = boxItems.every(function (it) { return it.bundle_eligible !== false; });
@@ -167,6 +167,12 @@
             img.className = 'sv-cart-thumb';
             img.src = imgUrl;
             img.alt = it.title;
+            img.onerror = function () {
+              if (!this.dataset.svFallbackTried) {
+                this.dataset.svFallbackTried = '1';
+                this.src = it.pool_number === 5 ? '/public/sv-copy/samples/scene-choco-4000k.webp' : '/public/sv-copy/samples/scene-coffee-4000k.webp';
+              }
+            };
             left.appendChild(img);
           }
           var txt = document.createElement('span');

@@ -171,6 +171,52 @@
 
   [data-sv-fx-carrier^="inline:guide-"] {
     margin-block-start: 20px;
+    display: grid;
+    gap: 10px;
+  }
+
+  [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark {
+    padding: 0;
+    border-radius: var(--sv-radius-sm, 10px);
+    overflow: hidden;
+  }
+
+  [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark > button[data-sv-guide-trigger] {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    color: var(--sv-ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark .sv-guide-body {
+    padding: 0 12px 12px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--sv-ink-muted);
+  }
+
+  /* V-02: Prevent flex gap double-spacing around <span class="notranslate"> inside CTA buttons */
+  .sv-btn,
+  .sv-ascension-layer .sv-btn,
+  .sv-btn-z1-primary,
+  .sv-btn-z1-secondary,
+  .sv-btn-z1-ghost {
+    display: inline-block;
+    padding: 11px 20px;
+    line-height: 1.35;
+    text-align: center;
+    vertical-align: middle;
   }
 
   html[data-sv-fx-tier="r3"] [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark.is-sv-active .sv-guide-body {

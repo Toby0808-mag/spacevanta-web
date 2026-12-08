@@ -93,7 +93,8 @@
         var foot = document.createElement('div');
         foot.className = 'sv-lab-row__foot';
         var skuSpan = document.createElement('span');
-        skuSpan.textContent = 'ID: ' + (it.product_id || '');
+        skuSpan.className = 'sv-lab-std';
+        skuSpan.textContent = 'CNAS / PONY Verified';
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'sv-lab-verify-btn';

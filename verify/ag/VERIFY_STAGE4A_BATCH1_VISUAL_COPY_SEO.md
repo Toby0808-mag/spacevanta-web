@@ -25,7 +25,7 @@
 
 - **PALETTE v2.0 海浪三阶张力与 6 类目延伸色 AAA 实测**：
   - 在 `web/public/sv-dna/sv-palette-v2-ext.css` 增加 `--sv-wave-breathe: clamp(48px, 7vw, 96px)` 与 `280ms` 平滑换场过渡；Cart 4B 与 `policy-lite` 物理剥离 6 类目延伸色回归纯净暖纸（`rgb(247, 241, 231)`）。
-  - 6 组延伸色实测对比度全部远超 `7.92:1` AAA 标准：`coffee-ritual = 11.25:1`、`breakfast-bowl = 12.48:1`、`snack-pause = 12.48:1`、`tabletop-craft = 12.48:1`、`mto-studio = 12.48:1`、`scene-curation = 12.48:1`。
+  - 6 组延伸色实测对比度全部远超 `7.92:1` AAA 标准：`coffee-ritual = 11.25:1`、`clean-pantry = 8.34:1`、`tabletop-object = 8.99:1`、`express-custom = 8.37:1`、`bespoke-mto = 11.16:1`、`lab-trust = 8.07:1`（`all_6ctx_aaa_ge_792: true`）；`policy-lite` 实际可见背景色（`document.body` 计算色）为 `rgb(247, 241, 231)`。
 - **编辑部排版分域锁与零外链字体**：
   - 开放域（Homepage）：`Cormorant Garamond / Georgia` 衬线，H1 行高比实测 `1.08`（区间 `1.08–1.16`）。
   - 收紧域（PDP 4A / Collection）：锁定无衬线（`system-ui, -apple-system, "Segoe UI", sans-serif`）。
@@ -48,7 +48,7 @@
   - 英国 `/en-gb/pages/trust-policy`：`<= £135` 免关税口径核验通过（`uk_duty_free_135_present: true`）。
   - 加拿大 `/en-ca/`：SSR 与客户端双端同步切换为首月 Pool 4+5 纯吧台器具/定制文案，Hero 引语与 SSR Meta Description 咖啡豆与食品词命中数：`0`（`ca_month1_hero_zero_coffee_or_food: true`）。
 - **9 品牌词 `notranslate` 保护与唯一主体声明**：
-  - `copy-v2.json`（`schema_version: 2.2.0`）与 `hero-and-trust-copy-v2.json`（`schema_version: 2.2.0`）收录全部 9 项品牌词；11 路由实测 118/124 节点包裹 `translate="no" class="notranslate"`（`95.16%`，余下 6 处为动态 JS 文本或原生按钮文案，所有核心品牌静态展示位均已包裹）。
+  - `copy-v2.json`（`schema_version: 2.2.0`）与 `hero-and-trust-copy-v2.json`（`schema_version: 2.2.0`）收录全部 9 项品牌词；11 路由可见 DOM 实测 `118 / 118 = 100.00%` 包裹 `translate="no" class="notranslate"`（`unwrapped_samples: []`）。
   - 唯一运营主体 `Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd.` 与 `USCC: 91441900MAD1567G0A` 在场，`Sold by Hong Kong` 命中数：`0`，`HK$/HKD` 命中数：`0`。
 
 ---

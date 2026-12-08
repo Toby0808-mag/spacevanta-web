@@ -45,10 +45,11 @@
           {{#else /}}
             <img
               class="sv-real-photo"
-              src="https://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=1200&h=1200"
-              data-sv-fallback-src="/public/sv-copy/samples/home-hero-4000k.webp"
+              data-sv-home-hero-img
+              src="{{#if request.locale.iso_code == "en-CA"}}/public/sv-copy/samples/mto-matcha-4000k.webp{{#else /}}https://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=1200&h=1200{{/if}}"
+              data-sv-fallback-src="{{#if request.locale.iso_code == "en-CA"}}/public/sv-copy/samples/mto-matcha-4000k.webp{{#else /}}/public/sv-copy/samples/home-hero-4000k.webp{{/if}}"
               onerror="if(this.dataset.svFallbackSrc&&!this.dataset.svFallbackTried){this.dataset.svFallbackTried='1';this.src=this.dataset.svFallbackSrc;}"
-              alt="Manual Coffee Grinder and sunlit morning tabletop setup"
+              alt="{{#if request.locale.iso_code == "en-CA"}}Handcrafted ceramic matcha bowl, bamboo whisk, and compact bar tools on warm tabletop{{#else /}}Manual Coffee Grinder and sunlit morning tabletop setup{{/if}}"
               width="1200"
               height="750"
               fetchpriority="high"
@@ -83,7 +84,7 @@
         <div class="sv-home-hero__card sv-wave-z2 sv-glass-zfront" data-sv-depth="L2-float" data-sv-seo-shell="isolated">
           <div class="sv-home-hero__brand" data-sv-logo-mark="sv-primary" data-sv-fx-carrier="inline:brand-logo-seam">
             <img src="/public/sv-brand/sv-logo-primary-transparent.png" alt="Space Vanta" width="28" height="28" decoding="async">
-            <p class="sv-eyebrow" style="margin:0;"><span translate="no" class="notranslate">SpaceVanta</span> · DONGGUAN PANTRY &amp; TABLETOP STUDIO</p>
+            <p class="sv-eyebrow" data-sv-home-hero-eyebrow style="margin:0;"><span translate="no" class="notranslate">SpaceVanta</span> · {{#if request.locale.iso_code == "en-CA"}}DONGGUAN TABLETOP &amp; CRAFT STUDIO{{#else /}}DONGGUAN PANTRY &amp; TABLETOP STUDIO{{/if}}</p>
           </div>
           <h1 class="sv-display-h1 sv-copy-reveal is-settled" data-sv-editorial-display="true" data-sv-lcp="true">Good mornings, packed into one box.</h1>
           <p class="sv-home-hero__lead" data-sv-home-hero-lead>
@@ -115,7 +116,7 @@
         </a>
         <a class="sv-home-funnel__item" href="/pages/privilege?from=home-hero">
           <strong translate="no" class="notranslate">Privilege</strong>
-          <span>$0 bonus tasting</span>
+          <span data-sv-home-priv-sub>{{#if request.locale.iso_code == "en-CA"}}Studio member perks{{#else /}}$0 bonus tasting{{/if}}</span>
         </a>
       </nav>
     </div>

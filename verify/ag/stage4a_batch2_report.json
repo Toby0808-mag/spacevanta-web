@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "batch": "Stage 4-A Batch 2 (P1/P2 Interaction × 3-Property Bundle Stress Test)",
   "branch": "ag/theme-v2-bedrock-deep",
-  "generated_at": "2026-12-08T14:48:29.648Z",
+  "generated_at": "2026-12-08T23:38:33.681Z",
   "redlines": {
     "frozen18_diff_bytes": 0,
     "sv_fx_source_core_diff_bytes": 0,
@@ -47,7 +47,14 @@
       "found": true,
       "z1GapPx": 875,
       "activeAfterClick": true,
+      "thumbsOk": true,
+      "addPieceColorNotBlue": true,
       "escClosed": true
+    },
+    "lab_drawer_and_undo": {
+      "drawerOpened": true,
+      "undoToastVisible": true,
+      "cardSurfaceRaw26DigitIds": 0
     },
     "cross_page_echo_and_view_sync": {
       "arrivalEcho": "From Home Hero · Track: express",
@@ -55,6 +62,7 @@
       "viewModeAttr": "2d",
       "toggleAriaPressed": "true",
       "toggleText": "Return to 3D Stage",
+      "engageBtnHiddenIn2d": true,
       "canonicalClean": true
     }
   },
@@ -111,10 +119,10 @@
         "frameClockIdlePaused": true,
         "frameClockDuringDrag": {
           "state": "running",
-          "subscriberCount": 2,
+          "subscriberCount": 3,
           "interactionActive": true,
           "interactionOwner": "bundle-3d-stage",
-          "yieldedAmbientCount": 0,
+          "yieldedAmbientCount": 6,
           "medianFps": 60,
           "l1ThresholdFps": 36,
           "l2ThresholdFps": 24
@@ -124,14 +132,14 @@
           "subscriberCount": 2,
           "interactionActive": false,
           "interactionOwner": null,
-          "yieldedAmbientCount": 0,
+          "yieldedAmbientCount": 6,
           "medianFps": 60,
           "l1ThresholdFps": 36,
           "l2ThresholdFps": 24
         },
-        "idleElapsedMs": 661,
+        "idleElapsedMs": 658,
         "maxContexts": 1,
-        "abortTo2dMs": 1.6,
+        "abortTo2dMs": 2.1,
         "ascendCls": 0,
         "maxLongTaskMs": 0,
         "sfx2Count": 8

@@ -5,6 +5,7 @@ REDELIVERY: no
 ## 新增
 A|verify/ag/ANCHOR_STAGE4A_R1_V1.1.md
 A|verify/ag/PATCH_R1_STAGE4A_BEDROCK.md
+A|verify/ag/PATCH_R2_STAGE4A_VISUAL.md
 A|verify/ag/VERIFY_STAGE4A_BATCH1_VISUAL_COPY_SEO.md
 A|verify/ag/VERIFY_STAGE4A_BATCH2_INTERACTION_3PROP.md
 A|verify/ag/VERIFY_THEME_V2_BEDROCK_DEEP.md
@@ -193,6 +194,7 @@ A|web/templates/page.about.json
 ## 删除
 
 ## 修改
+M|web/sections/sv-spatial-studio-shell.html
 M|web/templates/cart.json
 M|web/templates/collection.json
 M|web/templates/customers/account.json

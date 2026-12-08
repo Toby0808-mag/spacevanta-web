@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "batch": "Stage 4-A Batch 1 (Visual Bedrock × Copy v2.2 × SEO Isolation v2.5)",
   "branch": "ag/theme-v2-bedrock-deep",
-  "generated_at": "2026-12-08T14:46:55.117Z",
+  "generated_at": "2026-12-08T23:29:35.569Z",
   "redlines": {
     "frozen18_diff_bytes": 0,
     "sv_fx_source_core_diff_bytes": 0,
@@ -101,7 +101,7 @@
     "hreflang_closed_loop_count": 8,
     "ca_ssr_meta_desc_zero_food": true,
     "cls": 0,
-    "lcp_ms": 623.8,
+    "lcp_ms": 621.4,
     "unique_h1_with_lcp_attr": true,
     "checkout_lock_z0": {
       "fxUndefined": true,

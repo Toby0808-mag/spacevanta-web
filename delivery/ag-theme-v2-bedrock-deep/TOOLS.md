@@ -21,3 +21,7 @@ DATE: 2026-12-08
 - `zip` (packaged 20 dual-viewport 0px `#FFFFFF` PNGs into `Stage4A_Batch1_Batch2_20_Screenshots.zip`)
 - `node` + `playwright` (re-verified Batch 1 & Batch 2 real telemetry with 0 nulls/sentinels)
 - `bash` (`STRICT_HEX=1 bash scripts/check_gates.sh main ag/theme-v2-bedrock-deep ag/theme-v2-bedrock-deep`)
+
+## Stage 4-A PATCH_R2 (Visual Closeout V-01 ~ V-08)
+- `node` + `playwright` (native Apple Metal WebGL2 dual-viewport capture + 20/20 0px `#FFFFFF` audit)
+- `bash` (`STRICT_HEX=1 bash scripts/check_gates.sh main ag/theme-v2-bedrock-deep ag/theme-v2-bedrock-deep`)

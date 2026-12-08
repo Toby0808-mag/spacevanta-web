@@ -168,6 +168,19 @@
           ? 'Compact bar tools, stoneware vessels, and 48-hour custom studio pieces built for real apartment counters.'
           : leadEl.getAttribute('data-sv-default-lead');
       }
+      var heroImg = root.querySelector('[data-sv-home-hero-img]');
+      if (heroImg && isCa && heroImg.getAttribute('src') !== '/public/sv-copy/samples/mto-matcha-4000k.webp') {
+        heroImg.setAttribute('src', '/public/sv-copy/samples/mto-matcha-4000k.webp');
+        heroImg.setAttribute('data-sv-fallback-src', '/public/sv-copy/samples/mto-matcha-4000k.webp');
+      }
+      var eyebrowEl = root.querySelector('[data-sv-home-hero-eyebrow]');
+      if (eyebrowEl && isCa) {
+        eyebrowEl.innerHTML = '<span translate="no" class="notranslate">SpaceVanta</span> · DONGGUAN TABLETOP &amp; CRAFT STUDIO';
+      }
+      var privSub = root.querySelector('[data-sv-home-priv-sub]');
+      if (privSub) {
+        privSub.textContent = isCa ? 'Studio member perks' : '$0 bonus tasting';
+      }
       Array.prototype.forEach.call(wrap.querySelectorAll('[data-sv-hero-hp]'), function (btn) {
         var hp = getResolvedHotspot(btn.getAttribute('data-sv-hero-hp'));
         var lbl = btn.querySelector('.sv-home-hotspot-lbl');

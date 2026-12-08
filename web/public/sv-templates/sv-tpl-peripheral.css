@@ -358,6 +358,58 @@
     color: var(--sv-ink-muted);
   }
 
+  .sv-support-email {
+    display: block;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  .sv-undo-toast {
+    position: fixed;
+    left: 24px;
+    bottom: 24px;
+    z-index: 60;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--sv-border-warm);
+    background: var(--sv-ink);
+    color: var(--sv-paper);
+    font-size: 13px;
+    box-shadow: 0 12px 28px rgba(37, 35, 33, 0.22);
+    overflow: hidden;
+  }
+
+  .sv-undo-toast[hidden] {
+    display: none;
+  }
+
+  .sv-undo-btn {
+    appearance: none;
+    background: var(--sv-paper);
+    color: var(--sv-ink);
+    border: 0;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .sv-undo-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--sv-seam);
+  }
+
   .sv-policy-market-cards {
     display: none;
   }

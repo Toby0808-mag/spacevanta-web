@@ -175,8 +175,9 @@
 
   .sv-cart-z4-dock a {
     font-weight: 700;
-    color: var(--sv-seam);
-    text-decoration: none;
+    color: var(--sv-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .sv-cart-timeline-list {

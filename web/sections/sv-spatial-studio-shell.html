@@ -49,7 +49,7 @@
       </div>
       <div class="sv-header-actions">
         <span class="sv-smart-slot-g0" data-sv-smart-slot="G-0" title="Reserved Smart Guide Slot" aria-hidden="true">G0</span>
-        <button type="button" class="sv-rail-collapse-btn" data-sv-3d-engage-btn aria-pressed="false">Interact with 3D Stage</button>
+        <button type="button" class="sv-rail-collapse-btn" data-sv-3d-engage-btn data-sv-ascend-trigger="{{ section.settings.studio_mode | default("bundle") }}" aria-pressed="false">Interact with 3D Stage</button>
         <button type="button" class="sv-rail-collapse-btn" data-sv-view-toggle aria-pressed="false">List View (2D)</button>
       </div>
     </div>
@@ -103,7 +103,7 @@
     </div>
 
     <div data-sv-fallback-only="true" class="sv-editorial-band">
-      <h2 class="sv-section-h2">2D Parallel Selector</h2>
+      <h2 class="sv-section-h2">Quick Studio Selector</h2>
       <p class="sv-muted">Streamlined catalog flow synchronized with your active box and market selection.</p>
     </div>
   </div>

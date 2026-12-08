@@ -1017,6 +1017,10 @@
       btn.setAttribute('aria-pressed', is2d ? 'true' : 'false');
       btn.textContent = is2d ? 'Return to 3D Stage' : 'List View (2D)';
     });
+    var engageBtns = document.querySelectorAll('[data-sv-3d-engage-btn]');
+    Array.prototype.forEach.call(engageBtns, function (eb) {
+      eb.hidden = is2d;
+    });
   }
 
   function syncViewModePreference(explicitMode) {
@@ -1263,9 +1267,9 @@
     var bar = document.createElement('div');
     bar.setAttribute('data-sv-arrival-echo', 'true');
     bar.setAttribute('role', 'status');
-    bar.style.cssText = 'position:fixed;bottom:84px;right:16px;z-index:40;display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;border:1px solid var(--sv-border-warm);background:var(--sv-paper-subtle);color:var(--sv-ink-muted);font-size:12px;line-height:1.4;pointer-events:none;box-shadow:0 4px 12px rgba(37,35,33,0.08);';
+    bar.style.cssText = 'display:inline-flex;align-items:center;gap:8px;margin:12px 16px 0;padding:5px 12px;border-radius:999px;border:1px solid var(--sv-border-warm);background:var(--sv-paper-subtle);color:var(--sv-ink);font-size:12px;font-weight:600;line-height:1.35;';
     bar.textContent = parts.join(' · ');
-    document.body.appendChild(bar);
+    main.insertBefore(bar, main.firstChild);
   }
 
   function lazyLoadEditorialStaggerFromRuntime() {
