@@ -1,0 +1,109 @@
+{
+  "generated_at": "2026-12-08T05:36:43.147Z",
+  "branch": "ag/theme-v2-bedrock-deep",
+  "role": "UNIFIED_THEME_V2_BEDROCK_MAINLINE",
+  "budgets": {
+    "sv_fx_source_core_gz_bytes": 10738,
+    "sv_fx_source_core_budget_ok": true,
+    "sv_fx_sfx2_components_gz_bytes": 7248,
+    "sv_fx_sfx2_components_budget_ok": true,
+    "registry_schema_version": "2.3.0",
+    "registry_sfx2_entries": 8
+  },
+  "check_1_web_vitals": {
+    "baseline_lcp_ms": 139,
+    "unified_lcp_ms": 147.2,
+    "lcpDeltaMs": 8.2,
+    "lcpDeltaPass": true,
+    "CLS": 0,
+    "clsPass": true,
+    "clsSources": [],
+    "maxLongTaskMs": 0,
+    "maxLongTaskPass": true,
+    "sfx2RegisteredCount": 8,
+    "homeSeoDriftPct": 0
+  },
+  "check_2_sfx2_feedback_and_card_emergence": {
+    "feedbackDrawer": {
+      "archiveBound": true,
+      "archiveOpenBeforeEsc": true,
+      "archiveClosedOnEsc": true,
+      "compareBound": true,
+      "comparePctAttr": "75",
+      "compareClipPath": "inset(0px 25% 0px 0px)",
+      "compareHandleTransform": "translate3d(75%, 0px, 0px)",
+      "toastVisible": true,
+      "undoBoundSfx2": true,
+      "allPassed": true
+    },
+    "cardEmergence": {
+      "collection": {
+        "bound": true,
+        "hoverCap": "true"
+      },
+      "pdp": {
+        "defaultExcludedI0": true,
+        "optInBound": true
+      },
+      "allPassed": true
+    }
+  },
+  "check_3_sfx2_plus_3d_frameclock_and_seo": {
+    "bundle": {
+      "sfx2RegisteredCount": 8,
+      "sfx2RegistrationErrors": [],
+      "sfx2FrameClockUsed": true,
+      "interactionActiveDuringDrag": true,
+      "yieldedAmbientDelta": 17,
+      "clockStateAfter500msIdle": "idle-paused",
+      "rafIdleAttrAfter500ms": "paused",
+      "rendererRafStateAfter500ms": "idle-paused",
+      "drawCalls": 1,
+      "seoDriftPct": 0,
+      "seoHashMatched": true,
+      "seoTamperHealed0Pct": true
+    },
+    "mto": {
+      "sfx2RegisteredCount": 8,
+      "interactionActiveDuringDrag": true,
+      "yieldedAmbientDelta": 15,
+      "clockStateAfter500msIdle": "idle-paused",
+      "rafIdleAttrAfter500ms": "paused",
+      "rendererRafStateAfter500ms": "idle-paused",
+      "drawCalls": 1,
+      "seoDriftPct": 0,
+      "seoHashMatched": true
+    }
+  },
+  "check_4_lock_z0_and_white_audit": {
+    "screenshots_white_audit": {
+      "01_unified_home_desktop_1440x900.png": {
+        "totalPx": 1296000,
+        "pureWhitePx": 0
+      },
+      "02_unified_bundle_desktop_1440x900.png": {
+        "totalPx": 1296000,
+        "pureWhitePx": 0
+      },
+      "03_unified_mto_desktop_1440x900.png": {
+        "totalPx": 1296000,
+        "pureWhitePx": 0
+      },
+      "04_unified_home_mobile_375x812.png": {
+        "totalPx": 1218000,
+        "pureWhitePx": 0
+      },
+      "05_unified_bundle_mobile_375x812.png": {
+        "totalPx": 1218000,
+        "pureWhitePx": 0
+      }
+    },
+    "checkoutLockZ0": {
+      "fxUndefined": true,
+      "sfx2Undefined": true,
+      "spatialUndefined": true
+    }
+  },
+  "console_errors": [],
+  "page_errors": []
+}

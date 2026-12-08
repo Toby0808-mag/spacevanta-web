@@ -1,0 +1,443 @@
+/* ============================================================================
+ * Space Vanta — Wave FX-1 Pure SFX-2 Global Components CSS (L5@v02 Immutable)
+ * Target Path: web/public/sv-driver/fx/component/sv-fx-sfx2-components.css
+ * Approved Variant: V-B (Warm-Paper Bookmark) + V-A (1.5px Left Blue Seam)
+ * Upstream Dependency: SV-FX-Source v1.1 (runs with Theme Bedrock; read-only)
+ * Strict Boundaries:
+ * - Pure SFX-2 global component styles ONLY (zero SFX-1/3/4, zero bedrock portals)
+ * - 100% inside @layer sv.template; 0 edits to 18 Stage 1 L5@v02 frozen files
+ * - ZERO private templates; ZERO bare hex literals; ZERO pure white
+ * - Permanent I0 stillness locks on LOCK-Z0, LOCK-Z1, policy-lite, r1 & reduced-motion
+ * ============================================================================ */
+
+@layer sv.tokens, sv.bedrock, sv.layout, sv.template, sv.locks;
+
+@layer sv.template {
+  :root {
+    --sv-sfx2-guide-dur: 180ms;
+    --sv-sfx2-seam-vert: linear-gradient(180deg, rgb(138, 184, 230) 0%, rgb(229, 255, 255) 48%, rgb(29, 107, 255) 100%);
+  }
+
+  /* 1. SFX-2-BRAND-LOGO-SEAM (Big S steady + 420ms fracture seam + Small V micro-shift) */
+  @keyframes svSfx2LogoSeam {
+    0% { opacity: 0.68; }
+    45% { opacity: 1; }
+    100% { opacity: 0.92; }
+  }
+
+  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:brand-logo-seam"]:hover [data-sv-logo-seam],
+  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:brand-logo-seam"].is-sv-sweeping [data-sv-logo-seam] {
+    animation: svSfx2LogoSeam 420ms var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)) 1;
+  }
+
+  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:brand-logo-seam"] [data-sv-logo-v] {
+    transition: transform var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+
+  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:brand-logo-seam"]:hover [data-sv-logo-v],
+  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:brand-logo-seam"].is-sv-sweeping [data-sv-logo-v] {
+    transform: translate3d(1.5px, -0.5px, 0);
+  }
+
+  /* 2. SFX-2-HEADER-SHEEN (Runtime binding on frozen Header; cart count locked I0) */
+  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:header-sheen"] {
+    transition: background var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)),
+                box-shadow var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+
+  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:header-sheen"].is-sv-scrolled {
+    background: var(--sv-fx-warm-sheen);
+    box-shadow: 0 10px 26px -14px rgba(37, 35, 33, 0.14);
+    backdrop-filter: blur(8px);
+  }
+
+  html[data-sv-fx-tier="r2"] [data-sv-fx-carrier="inline:header-sheen"].is-sv-scrolled {
+    background: var(--sv-surface-warm);
+  }
+
+  [data-sv-fx-carrier="inline:header-sheen"] .sv-header-nav a {
+    position: relative;
+  }
+
+  [data-sv-fx-carrier="inline:header-sheen"] .sv-header-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1.5px;
+    background: var(--sv-fx-seam-energy, var(--sv-fx-seam-grad));
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:header-sheen"] .sv-header-nav a::after {
+    transition: transform var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+
+  [data-sv-fx-carrier="inline:header-sheen"] .sv-header-nav a:hover::after,
+  [data-sv-fx-carrier="inline:header-sheen"] .sv-header-nav a[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+
+  /* 3. SFX-2-CART-DRAWER (Runtime binding on frozen <dialog>; Z1 inner numbers locked I0) */
+  @keyframes svSfx2DrawerIn {
+    from { opacity: 0.45; transform: translate3d(26px, 0, 0); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes svSfx2Fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  html[data-sv-fx-tier="r3"] dialog[data-sv-fx-carrier="inline:cart-drawer"][open] {
+    animation: svSfx2DrawerIn var(--sv-dur-panel, 340ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  }
+
+  html[data-sv-fx-tier="r2"] dialog[data-sv-fx-carrier="inline:cart-drawer"][open] {
+    animation: svSfx2Fade 180ms ease-out both;
+  }
+
+  /* 4. SFX-2-GUIDE-BOOKMARK (V-B 2px Warm Bookmark + V-A 1.5px Left Blue Seam · Z4/I1)
+   *    Scope: Cart Preview, Cart 4B, Customer Care (strictly >=16px gap from Z1) */
+  [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark {
+    position: relative;
+    background: var(--sv-surface-warm);
+    border: 1px solid var(--sv-border-warm);
+    border-radius: 12px;
+  }
+
+  [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 1.5px;
+    border-radius: 99px;
+    background: var(--sv-sfx2-seam-vert);
+    transform: scaleY(0);
+    transform-origin: top center;
+    opacity: 0;
+  }
+
+  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark {
+    transition: transform var(--sv-sfx2-guide-dur) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)),
+                box-shadow var(--sv-sfx2-guide-dur) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)),
+                background-color var(--sv-sfx2-guide-dur) ease,
+                opacity var(--sv-sfx2-guide-dur) ease;
+  }
+
+  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark::before {
+    transition: transform var(--sv-sfx2-guide-dur) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)),
+                opacity var(--sv-sfx2-guide-dur) ease;
+  }
+
+  html[data-sv-fx-tier="r2"] [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark::before {
+    transform: scaleY(1);
+    transition: opacity var(--sv-sfx2-guide-dur) ease;
+  }
+
+  @media (hover: hover) {
+    html[data-sv-fx-tier="r3"] [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark:hover {
+      transform: translate3d(0, -2px, 0);
+      box-shadow: var(--sv-fx-paper-lift-shadow);
+      background: var(--sv-paper);
+    }
+  }
+
+  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark.is-sv-active {
+    transform: translate3d(0, -2px, 0);
+    box-shadow: var(--sv-fx-paper-lift-shadow);
+    background: var(--sv-paper);
+  }
+
+  [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark:hover::before,
+  [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark.is-sv-active::before,
+  [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark:focus-within::before {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+
+  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier^="inline:guide-"].has-sv-active .sv-guide-bookmark:not(.is-sv-active):not(:hover) {
+    opacity: 0.84;
+  }
+
+  @keyframes svSfx2GuideReveal {
+    from { opacity: 0; transform: translate3d(0, 4px, 0); }
+    to { opacity: 1; transform: none; }
+  }
+
+  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark.is-sv-active .sv-guide-body {
+    animation: svSfx2GuideReveal 200ms var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  }
+
+  html[data-sv-fx-tier="r2"] [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark.is-sv-active .sv-guide-body {
+    animation: svSfx2Fade 180ms ease-out both;
+  }
+
+  /* 5. SFX-2-CONTROL-TACTILE (Non-Z1 Buttons, Filter Pills, 3D<->2D View Chip) */
+  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:control-tactile"] {
+    transition: transform var(--sv-dur-micro, 140ms) var(--sv-ease-tactile, cubic-bezier(0.2, 0.85, 0.32, 1)),
+                box-shadow var(--sv-dur-micro, 140ms) var(--sv-ease-tactile, cubic-bezier(0.2, 0.85, 0.32, 1));
+  }
+
+  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:control-tactile"]:active {
+    transform: translate3d(0, 1.5px, 0) scale(0.988);
+  }
+
+  @media (hover: hover) {
+    html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:control-tactile"]:hover {
+      box-shadow: 0 0 0 1px var(--sv-silver), 0 6px 16px -8px rgba(37, 35, 33, 0.16);
+    }
+  }
+
+  /* 6. SFX-2-FEEDBACK-DRAWER (3s Undo Recovery Toast & Archive Drawer) */
+  @keyframes svSfx2ToastIn {
+    from { opacity: 0; transform: translate3d(0, 10px, 0); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes svSfx2UndoDrain {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+  }
+
+  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:undo-toast"]:not([hidden]) {
+    animation: svSfx2ToastIn 220ms var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  }
+
+  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:undo-toast"]:not([hidden]) .sv-undo-bar {
+    transform-origin: left center;
+    animation: svSfx2UndoDrain 3000ms linear forwards;
+  }
+
+  /* 7. SFX-2-CARD-EMERGENCE (De-Boxed Non-Z1 Cards, Desktop Hover Only) */
+  @media (hover: hover) {
+    html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:card-surface"] {
+      transition: transform var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)),
+                  box-shadow var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1));
+    }
+
+    html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:card-surface"]:hover {
+      transform: translate3d(0, -2px, 0);
+      box-shadow: var(--sv-fx-paper-lift-shadow);
+    }
+  }
+
+  /* 8. SFX-2-HERO-HOTSPOTS & SFX-2-TYPO-SEAM (Component-Level Pins & Tab Seam) */
+  @keyframes svSfx2PinBreath {
+    0%, 100% { transform: scale(0.92); opacity: 0.10; }
+    50% { transform: scale(1.24); opacity: 0.30; }
+  }
+
+  /* Physical separation: 44x44px transparent hit-area + centered quiet-luxury micro-pearl */
+  html [data-sv-template="home-v2"] [data-sv-fx-carrier="inline:hero-hotspots"] .sv-home-hotspot-pin {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    gap: 0;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 99px;
+  }
+
+  html [data-sv-template="home-v2"] [data-sv-fx-carrier="inline:hero-hotspots"] .sv-home-hotspot-lbl {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  html [data-sv-template="home-v2"] [data-sv-fx-carrier="inline:hero-hotspots"] .sv-home-hotspot-dot.sv-hotspot-core {
+    position: relative;
+    width: 13px;
+    height: 13px;
+    border-radius: 99px;
+    display: grid;
+    place-items: center;
+    background: rgba(250, 245, 236, 0.72);
+    border: 1px solid rgba(37, 35, 33, 0.24);
+    box-shadow: none;
+    transition: width var(--sv-dur-micro, 140ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)),
+                height var(--sv-dur-micro, 140ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)),
+                border-color var(--sv-dur-micro, 140ms) ease,
+                background-color var(--sv-dur-micro, 140ms) ease;
+  }
+
+  html [data-sv-template="home-v2"] [data-sv-fx-carrier="inline:hero-hotspots"] .sv-home-hotspot-dot.sv-hotspot-core::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 99px;
+    background: var(--sv-ink);
+    transition: width var(--sv-dur-micro, 140ms) ease,
+                height var(--sv-dur-micro, 140ms) ease,
+                background-color var(--sv-dur-micro, 140ms) ease;
+  }
+
+  html [data-sv-template="home-v2"] [data-sv-fx-carrier="inline:hero-hotspots"] .sv-home-hotspot-dot.sv-hotspot-core::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 99px;
+    border: 1px solid var(--sv-seam);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  html [data-sv-template="home-v2"] [data-sv-fx-carrier="inline:hero-hotspots"] .sv-home-hotspot-pin.is-sv-active .sv-home-hotspot-dot.sv-hotspot-core {
+    width: 18px;
+    height: 18px;
+    background: rgba(250, 245, 236, 0.42);
+    border: 1px solid rgba(29, 107, 255, 0.56);
+  }
+
+  html [data-sv-template="home-v2"] [data-sv-fx-carrier="inline:hero-hotspots"] .sv-home-hotspot-pin.is-sv-active .sv-home-hotspot-dot.sv-hotspot-core::before {
+    width: 7px;
+    height: 7px;
+    background: var(--sv-seam);
+  }
+
+  html[data-sv-fx-tier="r3"] [data-sv-template="home-v2"] [data-sv-fx-carrier="inline:hero-hotspots"] .sv-home-hotspot-pin.is-sv-active .sv-home-hotspot-dot.sv-hotspot-core::after {
+    animation: svSfx2PinBreath 2.8s var(--sv-ease-breath, cubic-bezier(0.37, 0, 0.63, 1)) infinite;
+  }
+
+  html [data-sv-template="home-v2"] [data-sv-fx-carrier="inline:hero-hotspots"] .sv-home-hotspot-pin:focus-visible .sv-home-hotspot-dot.sv-hotspot-core {
+    outline: 2px solid var(--sv-ink);
+    outline-offset: 3px;
+  }
+
+  [data-sv-fx-carrier="inline:hero-ecosystem-funnel"] [data-sv-funnel-item],
+  [data-sv-fx-carrier="inline:typo-seam"] {
+    position: relative;
+  }
+
+  [data-sv-fx-carrier="inline:hero-ecosystem-funnel"] [data-sv-funnel-item]::after,
+  [data-sv-fx-carrier="inline:typo-seam"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1.5px;
+    background: var(--sv-fx-seam-energy, var(--sv-fx-seam-grad));
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:hero-ecosystem-funnel"] [data-sv-funnel-item]::after,
+  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:typo-seam"]::after {
+    transition: transform var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+
+  [data-sv-fx-carrier="inline:hero-ecosystem-funnel"] [data-sv-funnel-item]:hover::after,
+  [data-sv-fx-carrier="inline:hero-ecosystem-funnel"] [data-sv-funnel-item].is-sv-active::after,
+  [data-sv-fx-carrier="inline:typo-seam"][aria-selected="true"]::after,
+  [data-sv-fx-carrier="inline:typo-seam"].is-sv-active::after {
+    transform: scaleX(1);
+  }
+
+  /* 8B. Mobile 375px Micro-Polish: Header Clearance & Non-Obscuring Hotspot Card */
+  @media (max-width: 959px) {
+    html header[data-sv-fx-carrier="inline:header-sheen"] .sv-header-main {
+      padding-inline: 12px;
+      gap: 10px;
+    }
+
+    html header[data-sv-fx-carrier="inline:header-sheen"] .sv-brand-wordmark {
+      font-size: 13.5px;
+      letter-spacing: 0.04em;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    html header[data-sv-fx-carrier="inline:header-sheen"] .sv-brand-wordmark [data-sv-brand-img] {
+      width: 20px;
+      height: 20px;
+    }
+
+    html header[data-sv-fx-carrier="inline:header-sheen"] .sv-header-actions {
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    html header[data-sv-fx-carrier="inline:header-sheen"] .sv-market-select {
+      font-size: 12px;
+      padding-inline: 8px;
+      min-height: 36px;
+    }
+
+    html header[data-sv-fx-carrier="inline:header-sheen"] .sv-cart-trigger {
+      font-size: 12px;
+      padding-inline: 10px;
+      min-height: 36px;
+    }
+
+    html [data-sv-template="home-v2"] .sv-home-hero__stage.has-sv-hotspot-open .sv-home-hero__media {
+      overflow: visible;
+      contain: none;
+      clip-path: none;
+      margin-bottom: 168px;
+    }
+
+    html [data-sv-template="home-v2"] .sv-home-hero__stage.has-sv-hotspot-open .sv-home-hotspots {
+      overflow: visible;
+      contain: none;
+    }
+
+    html [data-sv-template="home-v2"] .sv-home-hero__stage.has-sv-hotspot-open .sv-home-hero__media > img {
+      border-radius: var(--sv-radius-lg, 16px);
+    }
+
+    html [data-sv-template="home-v2"] .sv-home-hero__stage.has-sv-hotspot-open [data-sv-fx-carrier="inline:hero-hotspots"] .sv-home-hotspot-card {
+      top: calc(100% + 12px);
+      bottom: auto;
+      left: 0;
+      right: 0;
+      width: 100%;
+      padding: 12px 14px;
+      gap: 4px;
+      z-index: 8;
+    }
+
+    html [data-sv-template="home-v2"] .sv-home-hero__stage.has-sv-hotspot-open .sv-home-hero__card {
+      margin-top: 14px;
+    }
+  }
+
+  /* 9. Component-Level Hard Stillness Locks (Z1, Policy-Lite, r1, Reduced Motion) */
+  [data-sv-sector="trust"][data-sv-trust-mode="policy-lite"] [data-sv-fx-carrier],
+  [data-sv-sector="trust"][data-sv-trust-mode="policy-lite"] .sv-guide-bookmark,
+  [data-sv-zone="Z1"],
+  [data-sv-zone="Z1"] [data-sv-fx-carrier],
+  [data-sv-price],
+  [data-sv-count],
+  html[data-sv-fx-tier="r1"] [data-sv-fx-carrier],
+  html[data-sv-fx-tier="r1"] [data-sv-fx-carrier] * {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-sv-fx-carrier],
+    [data-sv-fx-carrier] *,
+    [data-sv-fx-carrier]::before,
+    [data-sv-fx-carrier]::after {
+      animation: none;
+      transition: none;
+      transform: none;
+    }
+  }
+}

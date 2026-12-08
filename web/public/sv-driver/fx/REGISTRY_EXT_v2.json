@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.2.0",
+  "schema_version": "2.3.0",
   "engine_version": "1.1.0",
   "target_path": "web/public/sv-driver/fx/REGISTRY_EXT_v2.json",
   "extends_frozen": "web/public/sv-driver/fx/REGISTRY.json (kept 0 bytes diff)",
@@ -8,7 +8,11 @@
     "singleton": "SVFrameClock",
     "idle_freeze_ms": 500,
     "yields_ambient_on_3d": true,
-    "breaker_fps": { "l1": 36, "l2": 24, "sustained_ms": 1500 }
+    "breaker_fps": {
+      "l1": 36,
+      "l2": 24,
+      "sustained_ms": 1500
+    }
   },
   "zero_private_templates_policy": true,
   "fixed_categories": [
@@ -72,21 +76,27 @@
         ]
       },
       "degrade": {
+        "r2": "subtle_hover",
         "r1": "static_logo",
         "reduced_motion": "static_logo"
       },
-      "forbidden_zones": [
-        "LOCK-Z0",
-        "LOCK-Z1",
-        "policy-lite"
-      ],
-      "status": "PRESET_DORMANT_WAVE_FX1"
+      "exclusion_locks": {
+        "z0": true,
+        "z1": true,
+        "policyLite": true,
+        "cart4b": true
+      },
+      "status": "L5_V02_PURE_COMPONENT_READY"
     },
     {
       "id": "SFX-2-HERO-HOTSPOTS",
       "scope": "SFX-2",
       "carrier_type": "inline",
-      "slot_id": "inline:hero-hotspots",
+      "slot_ids": [
+        "inline:hero-hotspots",
+        "inline:hero-ecosystem-funnel",
+        "inline:typo-seam"
+      ],
       "tier": "r2|r3",
       "budget": {
         "duration_ms_max": 280,
@@ -101,13 +111,13 @@
         "r1": "static_accessible_pins",
         "reduced_motion": "static_accessible_pins"
       },
-      "forbidden_zones": [
-        "LOCK-Z0",
-        "LOCK-Z1",
-        "policy-lite",
-        "cart-4b"
-      ],
-      "status": "PRESET_DORMANT_WAVE_FX1"
+      "exclusion_locks": {
+        "z0": true,
+        "z1": true,
+        "policyLite": true,
+        "cart4b": true
+      },
+      "status": "L5_V02_PURE_COMPONENT_READY"
     },
     {
       "id": "SFX-4-HERO-GLASS",
@@ -149,13 +159,17 @@
         ]
       },
       "degrade": {
+        "r2": "solid_warm_border",
         "r1": "static_sticky",
         "reduced_motion": "static_sticky"
       },
-      "forbidden_zones": [
-        "LOCK-Z0"
-      ],
-      "status": "PRESET_DORMANT_WAVE_FX1"
+      "exclusion_locks": {
+        "z0": true,
+        "z1": true,
+        "policyLite": false,
+        "cart4b": false
+      },
+      "status": "L5_V02_PURE_COMPONENT_READY"
     },
     {
       "id": "SFX-2-CONTROL-TACTILE",
@@ -166,18 +180,24 @@
       "budget": {
         "duration_ms_max": 140,
         "shift_px_max": 2,
-        "cls": 0
+        "cls": 0,
+        "props": [
+          "transform",
+          "opacity"
+        ]
       },
       "degrade": {
+        "r2": "border_opacity_only",
         "r1": "native_focus_only",
         "reduced_motion": "native_focus_only"
       },
-      "forbidden_zones": [
-        "LOCK-Z0",
-        "LOCK-Z1",
-        "policy-lite"
-      ],
-      "status": "PRESET_DORMANT_WAVE_FX1"
+      "exclusion_locks": {
+        "z0": true,
+        "z1": true,
+        "policyLite": true,
+        "cart4b": false
+      },
+      "status": "L5_V02_PURE_COMPONENT_READY"
     },
     {
       "id": "SFX-4-OPTIN-ELEVATION-PORTAL",
@@ -202,6 +222,128 @@
         "cart-4b"
       ],
       "status": "RESERVED_OPTIN_FUTURE"
+    },
+    {
+      "id": "SFX-2-CART-DRAWER",
+      "scope": "SFX-2",
+      "carrier_type": "inline",
+      "slot_id": "inline:cart-drawer",
+      "tier": "r2|r3",
+      "budget": {
+        "duration_ms_max": 340,
+        "fsp_sweep_ms_max": 560,
+        "cls": 0,
+        "props": [
+          "transform",
+          "opacity"
+        ]
+      },
+      "degrade": {
+        "r2": "fade_180ms_static_fsp",
+        "r1": "instant_open",
+        "reduced_motion": "instant_open",
+        "worker_timeout": "hide_fsp"
+      },
+      "exclusion_locks": {
+        "z0": true,
+        "z1": true,
+        "policyLite": true,
+        "cart4b": false
+      },
+      "status": "L5_V02_PURE_COMPONENT_READY"
+    },
+    {
+      "id": "SFX-2-GUIDE-BOOKMARK",
+      "scope": "SFX-2",
+      "carrier_type": "inline",
+      "slot_ids": [
+        "inline:guide-cart-drawer",
+        "inline:guide-cart-flow",
+        "inline:guide-care"
+      ],
+      "tier": "r2|r3",
+      "budget": {
+        "duration_ms_max": 200,
+        "shift_px_max": 4,
+        "cls": 0,
+        "props": [
+          "transform",
+          "opacity"
+        ]
+      },
+      "degrade": {
+        "r2": "fade_and_static_seam",
+        "r1": "static_instant",
+        "reduced_motion": "static_instant"
+      },
+      "exclusion_locks": {
+        "z0": true,
+        "z1": true,
+        "policyLite": true,
+        "cart4b": false
+      },
+      "status": "L5_V02_PURE_COMPONENT_READY"
+    },
+    {
+      "id": "SFX-2-FEEDBACK-DRAWER",
+      "scope": "SFX-2",
+      "carrier_type": "inline",
+      "slot_ids": [
+        "inline:undo-toast",
+        "inline:archive-drawer",
+        "inline:compare-slider"
+      ],
+      "tier": "r2|r3",
+      "budget": {
+        "duration_ms_max": 320,
+        "cls": 0,
+        "props": [
+          "transform",
+          "opacity"
+        ]
+      },
+      "degrade": {
+        "r2": "fade_only",
+        "r1": "instant",
+        "reduced_motion": "instant"
+      },
+      "exclusion_locks": {
+        "z0": true,
+        "z1": true,
+        "policyLite": true,
+        "cart4b": false
+      },
+      "status": "L5_V02_PURE_COMPONENT_READY"
+    },
+    {
+      "id": "SFX-2-CARD-EMERGENCE",
+      "scope": "SFX-2",
+      "carrier_type": "inline",
+      "slot_id": "inline:card-surface",
+      "tier": "r2|r3",
+      "budget": {
+        "duration_ms_max": 240,
+        "shift_px_max": 2,
+        "cls": 0,
+        "props": [
+          "transform",
+          "opacity"
+        ]
+      },
+      "degrade": {
+        "r2": "subtle_surface_only",
+        "r1": "static",
+        "reduced_motion": "static"
+      },
+      "exclusion_locks": {
+        "z0": true,
+        "z1": true,
+        "policyLite": true,
+        "cart4b": true
+      },
+      "status": "L5_V02_PURE_COMPONENT_READY"
     }
-  ]
+  ],
+  "unified_mainline_merged_at": "2026-12-08T05:29:27.593Z",
+  "sfx2_entries_count": 8
 }

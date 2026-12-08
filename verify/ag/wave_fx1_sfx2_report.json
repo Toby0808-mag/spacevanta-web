@@ -1,0 +1,173 @@
+{
+  "generated_at": "2026-12-08T05:15:43.602Z",
+  "branch": "ag/theme-v2-fx-wave1",
+  "l5_version": "v02",
+  "scope": "SFX-2 ONLY",
+  "pageErrors": [],
+  "consoleErrors": [],
+  "hard_scope_isolation": {
+    "frozen_and_bedrock_zero_diff": true,
+    "new_templates_count": 0,
+    "bad_scope_plugins_count": 0
+  },
+  "budgets": {
+    "js_raw_bytes": 27996,
+    "js_gz_bytes": 7174,
+    "within_12kb_gz": true,
+    "css_bare_hex": 0,
+    "js_bare_hex": 0,
+    "css_important_count": 0,
+    "external_cdn_count": 0,
+    "total_pure_white_px": 0
+  },
+  "homeAudit": {
+    "status": {
+      "version": "2.0.0",
+      "l5Version": "v02",
+      "tier": "r3",
+      "originConsumed": true,
+      "frameClockUsed": true,
+      "registeredCount": 8,
+      "registered": [
+        "SFX-2-BRAND-LOGO-SEAM",
+        "SFX-2-HEADER-SHEEN",
+        "SFX-2-CART-DRAWER",
+        "SFX-2-GUIDE-BOOKMARK",
+        "SFX-2-CONTROL-TACTILE",
+        "SFX-2-FEEDBACK-DRAWER",
+        "SFX-2-CARD-EMERGENCE",
+        "SFX-2-HERO-HOTSPOTS"
+      ],
+      "registrationErrors": [],
+      "mountedSlots": {
+        "SFX-2-HEADER-SHEEN": 1,
+        "SFX-2-CART-DRAWER": 1,
+        "SFX-2-BRAND-LOGO-SEAM": 2,
+        "SFX-2-HERO-HOTSPOTS": 4,
+        "SFX-2-CONTROL-TACTILE": 5
+      },
+      "fsp": {
+        "ratio": 0,
+        "unlocked": false,
+        "timedOut": false
+      },
+      "policyLiteDetected": false,
+      "cart4bDetected": false
+    },
+    "headerScrolled": true,
+    "headerCarrier": "inline:header-sheen",
+    "cartCountStaticI0": true,
+    "funnelActive": 1,
+    "seoDriftPct": 0,
+    "seoHashMatched": true
+  },
+  "caPinLabel": "30cm Bar Tools",
+  "guideAudit": {
+    "cartActiveTransform": "matrix(1, 0, 0, 1, 0, -2)",
+    "cartSeamWidth": "1.5px",
+    "cartSeamOpacity": "1",
+    "inactiveSoftenedOpacity": 0.84,
+    "careActive": true,
+    "z1GapPx": 34,
+    "activeIconMinus": true,
+    "inactiveIconPlus": true,
+    "policyLiteStaticI0": true
+  },
+  "fspUnlockRes": {
+    "res": {
+      "updated": 1,
+      "ratio": 1,
+      "unlocked": true,
+      "swept": true
+    },
+    "z1PriceStaticI0": true
+  },
+  "fspTimeoutRes": {
+    "r": {
+      "updated": 1,
+      "hidden": true,
+      "timedOut": true
+    },
+    "hidden": true
+  },
+  "tierAudit": {
+    "t2": "r2",
+    "t1": "r1",
+    "r1StaticTransform": true
+  },
+  "checkoutAborted": true,
+  "reducedMotionAudit": {
+    "tier": "r1",
+    "animNone": true
+  },
+  "mobileHomeAudit": {
+    "overflowX": 0,
+    "headerBrandToMarketGapPx": 51,
+    "hotspotBelowMediaGapPx": 12,
+    "hotspotToHeroCardGapPx": 21,
+    "pins": [
+      {
+        "id": "HP-01",
+        "active": true,
+        "left": "16%",
+        "top": "52%",
+        "w": 44,
+        "h": 44,
+        "btnTransparent": true,
+        "pearlDiameterPx": 18,
+        "pearlCentered": true
+      },
+      {
+        "id": "HP-02",
+        "active": false,
+        "left": "36%",
+        "top": "26%",
+        "w": 44,
+        "h": 44,
+        "btnTransparent": true,
+        "pearlDiameterPx": 13,
+        "pearlCentered": true
+      },
+      {
+        "id": "HP-03",
+        "active": false,
+        "left": "81%",
+        "top": "50%",
+        "w": 44,
+        "h": 44,
+        "btnTransparent": true,
+        "pearlDiameterPx": 13,
+        "pearlCentered": true
+      }
+    ],
+    "allPinsAtLeast44": true,
+    "allPinsTransparentAndCentered": true
+  },
+  "pngAudits": {
+    "verify/ag/screenshots/wave-fx1-sfx2/01_sfx2_home_desktop_1440x900.png": {
+      "width": 2880,
+      "height": 1800,
+      "pureWhitePx": 0
+    },
+    "verify/ag/screenshots/wave-fx1-sfx2/02_sfx2_guide_bookmark_cart4b_care_desktop_1440x900.png": {
+      "width": 2880,
+      "height": 1800,
+      "pureWhitePx": 0
+    },
+    "verify/ag/screenshots/wave-fx1-sfx2/03_sfx2_cart_drawer_fsp_desktop_1440x900.png": {
+      "width": 2880,
+      "height": 1800,
+      "pureWhitePx": 0
+    },
+    "verify/ag/screenshots/wave-fx1-sfx2/04_sfx2_home_hotspots_mobile_375x812.png": {
+      "width": 750,
+      "height": 1624,
+      "pureWhitePx": 0
+    },
+    "verify/ag/screenshots/wave-fx1-sfx2/05_sfx2_guide_bookmark_mobile_375x812.png": {
+      "width": 750,
+      "height": 1624,
+      "pureWhitePx": 0
+    }
+  }
+}

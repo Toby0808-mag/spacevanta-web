@@ -356,4 +356,25 @@
       border-radius: 10px;
     }
   }
+
+  /* Zero-CLS floating Brand Logo placement inside frozen sv-shell-header on desktop */
+  @media (min-width: 960px) {
+    .sv-shell-header .sv-brand-wordmark,
+    .sv-shell-header .sv-brand-wordmark[data-sv-logo-mark] {
+      position: relative;
+      padding: 0;
+    }
+
+    .sv-shell-header .sv-brand-wordmark [data-sv-brand-img] {
+      position: absolute;
+      left: -34px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      margin: 0;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+  }
 }
