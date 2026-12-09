@@ -1,17 +1,22 @@
 # SpaceVanta Theme v2.0 — 跨阶段交接锚点（Batch 1 · Run 1-C 收口 → Batch 2 `sv-vision-optical-fx3`）
 
-- **状态标牌**: `[READY_FOR_REVIEW] Batch 1 · Run 1-C (R1B-NB-01..03 Zeroing + Wave FX-3 Batch 1 SFX-2-TACTILE-SYSTEM-V3 + LOCK-Z1 >=16px Quarantine)`
-- **生成时间**: `2026-12-10T05:55:00+08:00`
+- **状态标牌**: `[READY_FOR_REVIEW] Batch 1 合流封账 · Run 1-B + Run 1-C + PATCH-BATCH1-FUSION-FINAL (B1-FIX-01..04)`
+- **生成时间**: `2026-12-10T06:46:00+08:00`
 - **智能体角色**: Antigravity (AG · 前端施工总方)
 - **GitHub 仓库**: `Toby0808-mag/spacevanta-web`
-- **当前签收分支**: `ag/theme-v2-bedrock-deep`（本地隔离工作树：`/Users/huzetao/Downloads/spacevanta-web/.worktrees/stage4a-batch1`；前置基线 `3086f60` / `0c70156e67`；未切换或推送至受保护主干分支）
+- **当前签收分支**: `ag/theme-v2-bedrock-deep`（本地隔离工作树：`/Users/huzetao/Downloads/spacevanta-web/.worktrees/stage4a-batch1`；代码冻结提交 `5ead491`；前置基线 `3086f60` / `0c70156e67`；未切换或推送至受保护主干分支）
 - **锚点路径合规说明**: 本交接锚点由 AG 权威落盘于 `delivery/ag-theme-v2-bedrock-deep/ANCHOR.md` 并镜像留存于 `verify/ag/ANCHOR_RUN1C_TO_BATCH2.md`。
 - **三端归档节点（协议 11 v2.1）**: `sv-theme/theme-v2-bedrock-deep/A/X/L5@v03/正式交付/`
-- **里程碑基线链条**: 统一地基 `7b25f17` → Stage 4-A + FX2 `b37dff1` → Stage 4-B `0c70156e67` → Run 1-A `99e80f55df` (`3086f60`) → Run 1-B (`d6d6589`) → **Run 1-C**（本轮交接）
-- **Run 1-C 核心指纹与实测回执**:
+- **里程碑基线链条**: 统一地基 `7b25f17` → Stage 4-A + FX2 `b37dff1` → Stage 4-B `0c70156e67` → Run 1-A `99e80f55df` (`3086f60`) → Run 1-B (`d6d6589`) → Run 1-C (`54b350d`) → **PATCH-BATCH1-FUSION-FINAL (`5ead491`)**
+- **Batch 1 纯前端合流增量包（`0c70156e67..5ead491`）**:
+  - 增量包路径: `delivery/ag-theme-v2-bedrock-deep/packages/Batch1_4K_P1_TactileP2_WebIncrement_5ead491.zip`
+  - 条目统计: **`新增 3 / 替换 33 / 删除 0`**（含 `INCREMENT_MANIFEST.md` 共 **`37` 个条目**，`804,716 B` 未压缩；剥离 `web/` 前缀；零冻结文件、零 `verify/`、零 `.glb`）
+  - 校验摘要 (`Batch1_4K_P1_TactileP2_SHA256SUMS.txt`): **`4bd12bafe2d8e5cbf2e55a70f0c9412443c0fda5bbe9c0ff14959587684b8ed3`**
+- **Batch 1 合流封账核心指纹与实测回执**:
+  - **`B1-FIX-01..03` 全清**: `internalJargonMPCount = 0`（PDP 清除 `(M-P)` 文案为 `3D Engraving Studio`）、`pdpCompareSameSkuZeroChoco = true`（保温杯同源同品对比图与净裁切零黑巧错图/零顶边残字）、`pdpTopTabsSeamMounted = true`、`pdp02H1Uncut = true`、`caEmptyTrayThumbPureTabletop = true`（CA `0/6` 空盒左下缩略图锁定纯器物 `01-main-17.jpg`）、`bundleSlotEchoFrameCaptured = true` & `bundleSlotChipsSynced = true`、`cartHeaderBadgeSynced = true`（CA 空车 `Cart 0`、5/6 Bundle `Cart 5`、满载 Cart 4B `Cart 5` 且刷新 `CLS = 0`）；
   - **`R1B-NB-01..03` 清零**: Desktop 4K 13/13 与 Mobile 375px@DPR3 13/13 双端 `CLS === 0`（含 `quality-lab-reports`、`about`、`search`、`trust-policy`、`routines`、`cart`）；满载 Cart 4B `cls = 0.000469 <= 0.005` 且 4× CPU `longTasksOver50ms = 0`；`/en-ca/` Bundle `longTasksOver50ms = 0` 且可见产品/舞台 `img.currentSrc` 100% `https://`；
-  - **`SFX-2-TACTILE-SYSTEM-V3`**: 受控分片 `web/public/sv-driver/fx/component/sv-fx-tactile-v3.js`（`19,782 B raw / 6,195 B gz <= 8 KB gz`），按压微沉 `zeta=0.88`（`84ms/168ms`）、`1.5px --sv-seam` FLIP 磁吸轨 4× CPU 10× 切轨 `p95InpMs = 40.3ms`（`longTasksOver50ms = 0, cls = 0`）、阻尼抽屉稳态 `transform = none` 且 `500ms` 后 `idleFrameTicksAfter500ms = 0`、入盒落槽回响并发 `<= 1`（总并发 WAAPI `<= 2 <= 3`）；
-  - **`LOCK-Z1` (`>= 16px`) 与无障碍**: `waapiAnimationsOnZ1Count = 0`、`minDistanceToZ1Px = 32px >= 16px`、`<16px` 人工探针熔断、`pluginMountedOnPolicyLite = false`、`reducedMotionActiveWaapiCount = 0`、SEO 4 态漂移 `0.0%`、Run 1-B 6 图 + Run 1-C 5 图共 11 张实机截图 `0px #FFFFFF`。
+  - **`SFX-2-TACTILE-SYSTEM-V3`**: 受控分片 `web/public/sv-driver/fx/component/sv-fx-tactile-v3.js`（**`20,414 B raw / 6,323 B gz <= 8 KB gz`**，`sv-fx-sfx2-components.css` `20,783 B raw / 4,435 B gz`，微核 `sv-tpl-runtime.js` `37,903 B raw / 12,379 B gz <= 12.5 KB gz`），按压微沉 `zeta=0.88`、`1.5px --sv-seam` FLIP 磁吸轨 4× CPU 11 次切轨 **`p95InpMs = 28.6 ms`**（`longTasksOver50ms = 0, cls = 0`）、阻尼抽屉稳态 `transform = none` 且 `500ms` 后 `idleFrameTicksAfter500ms = 0`、入盒落槽回响并发 `<= 1`（总并发 WAAPI `<= 3`）；
+  - **`LOCK-Z1` (`>= 16px`) 与无障碍**: `waapiAnimationsOnZ1Count = 0`、`minDistanceToZ1Px = 63px >= 16px`、`<16px` 人工探针熔断、`pluginMountedOnPolicyLite = false`、`reducedMotionActiveWaapiCount = 0`、SEO 4 态漂移 `0.0%`、Run 1-B 6 图 + Run 1-C 5 图共 11 张实机截图全量 `0px #FFFFFF`。
 
 ---
 
@@ -22,9 +27,9 @@
 | **统一源地基融合** | `7b25f17` | `FULL_PASS` | R2.5 去框化底座 + `SV-Spatial-Kernel v2.5` + `SV-FX-Source v1.1` + 8 项纯 `SFX-2` 全局组件融合 |
 | **Stage 4-A + Wave FX-2 收口** | `b37dff1` | `FULL_PASS` | PALETTE v2.0、文案字典 v2.2、SEO 隔离墙 v2.5、Wave FX-2 5 项插件与 3D 升维底座 |
 | **Stage 4-B 实网切流** | `0c70156e67` | `FULL_PASS` | 显式白名单收口、`bundle-r004` 3 路由、`POST /quote` 4+1 模式、邮编四态、全局 `SVCustomerHelp` |
-| **Batch 1 · Run 1-A + PATCH-RUN1A-FINAL** | `99e80f55df` / `3086f60` | `DONE · FULL_PASS` | `sv-tpl-runtime.js` 冷热剥离（`37,903 B raw / 12,385 B gz`）、4K 性能系列调度、`R1A-FIN-01..03` |
+| **Batch 1 · Run 1-A + PATCH-RUN1A-FINAL** | `99e80f55df` / `3086f60` | `DONE · FULL_PASS` | `sv-tpl-runtime.js` 冷热剥离（`37,903 B raw / 12,379 B gz`）、4K 性能系列调度、`R1A-FIN-01..03` |
 | **Batch 1 · Run 1-B (Visual Oppression & P1 >=44px)** | `d6d6589` | `PASS` | Mobile `375px` 全出血咬合、4K 建筑级尺度、`--sv-gunmetal-deep`、CA 纯器物舞台、168/168 P1 `>= 44x44px` |
-| **Batch 1 · Run 1-C (Tactile P2 & NB-01..03 Zeroing)** | *HEAD (Run 1-C)* | `READY_FOR_REVIEW` | `R1B-NB-01..03` 清零 + `SFX-2-TACTILE-SYSTEM-V3` 触感微物理 + `LOCK-Z1` (`>=16px`) 物理隔离 |
+| **Batch 1 · Run 1-C + PATCH-BATCH1-FUSION-FINAL** | `54b350d` → `5ead491` | `READY_FOR_REVIEW` | `R1B-NB-01..03` 清零 + `SFX-2-TACTILE-SYSTEM-V3`（`6,323 B gz`）+ `LOCK-Z1`（`63px`）+ `B1-FIX-01..04` 合流封账 |
 
 ---
 

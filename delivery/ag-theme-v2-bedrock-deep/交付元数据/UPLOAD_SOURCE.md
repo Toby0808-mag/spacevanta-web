@@ -73,3 +73,13 @@ NOTE: Theme v2.0 唯一统一源地基主线（ag/theme-v2-bedrock-deep 三源�
 - 新增受控分片与注册表扩展: `web/public/sv-driver/fx/component/sv-fx-tactile-v3.js`（`19,782 B raw / 6,195 B gz <= 8 KB gz`）、`web/public/sv-driver/fx/REGISTRY_EXT_v2.json`（新增 `SFX-2-TACTILE-SYSTEM-V3`）
 - 交付验证物: `verify/ag/VERIFY_RUN1C_TACTILE_P2.md`、`verify/ag/run1c_tactile_p2_report.json`、`verify/ag/GATE_AND_DIFF_RECEIPT_RUN1C_TACTILE_P2.txt`、`verify/ag/ANCHOR_RUN1C_TO_BATCH2.md`、`verify/ag/screenshots/run1c-tactile-p2/`（5 张触感关键帧 `0px #FFFFFF` 实图）+ `verify/ag/screenshots/run1b-visual-p1/`（6 张复核全 `0px #FFFFFF`）
 - 隔离锁核验: 31+1 项硬零差异锁（含 18 个冻结文件含 `REGISTRY.json`、`sv-fx-source-core.js`、`web/theme.config.json`、`links/LINKS.md`、`sv-page-bundle-v2.html`、`sv-page-mto-v2.html`、`sv-tpl-runtime.js`、`sv-customer-help.js` 等）全程 `0 bytes diff`
+
+## Batch 1 合流封账微补丁（PATCH-BATCH1-FUSION-FINAL）交付登记
+- 上传人/施工方: Antigravity (FE)
+- 目标分支: `ag/theme-v2-bedrock-deep`（代码冻结 SHA `5ead491`，基于 Run 1-C `54b350d` 原地收口，未切受保护主干分支）
+- 增量交付包:
+  - 压缩包: `delivery/ag-theme-v2-bedrock-deep/packages/Batch1_4K_P1_TactileP2_WebIncrement_5ead491.zip`（区间 `0c70156e67..5ead491`，剥离 `web/` 前缀，**`新增 3 / 替换 33 / 删除 0`**，共 `37` 个条目，`804,716 B`；零冻结文件、零 `verify/`、零 `.glb`）
+  - 校验清单: `delivery/ag-theme-v2-bedrock-deep/packages/Batch1_4K_P1_TactileP2_SHA256SUMS.txt`（`SHA-256: 4bd12bafe2d8e5cbf2e55a70f0c9412443c0fda5bbe9c0ff14959587684b8ed3`）
+- 更新字节与实测指纹: `sv-fx-tactile-v3.js` `20,414 B raw / 6,323 B gz <= 8 KB gz`；Collection 4× CPU 11× FLIP `p95InpMs = 28.6 ms`（`longTasksOver50ms = 0`, `cls = 0`）；`minDistanceToZ1Px = 63px >= 16px`；`B1-FIX-01..03`（PDP 同品对照与清除 `(M-P)` + 顶部 Tabs 蓝缝、CA `0/6` 纯器物缩略图 + `.is-sv-slot-echo` 脉冲定格、全局顶栏 `Cart N` 同步）全部实证全绿。
+- 刷新复验回传物: `04_run1b`、`05_run1b`、`02_run1c`、`03_run1c`、`05_run1c`（5 张受影响实图全 `0px #FFFFFF`）+ `run1c_tactile_p2_report.json` + `VERIFY_RUN1C_TACTILE_P2.md` + `GATE_AND_DIFF_RECEIPT_RUN1C_TACTILE_P2.txt` + `delivery/ag-theme-v2-bedrock-deep/ANCHOR.md`。
+- 后置零变动核验: `git diff 5ead491..HEAD -- web/` 保持 `0 bytes diff`。
