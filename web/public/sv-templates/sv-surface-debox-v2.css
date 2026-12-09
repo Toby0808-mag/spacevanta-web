@@ -412,6 +412,7 @@
   .sv-ddp-topbar > div:first-child {
     display: flex;
     align-items: center;
+    gap: 6px;
     flex: 1 1 auto;
     min-width: 0;
     height: 22px;
@@ -429,6 +430,16 @@
   @media (max-width: 959px) {
     .sv-ddp-topbar {
       height: 30px;
+    }
+
+    footer[data-sv-section="sv-shell-footer"] {
+      padding-bottom: 64px;
+    }
+  }
+
+  @media (max-width: 479px) {
+    .sv-ddp-topbar [data-sv-shipping-dynamic="ddp-eta"] {
+      display: none;
     }
   }
 

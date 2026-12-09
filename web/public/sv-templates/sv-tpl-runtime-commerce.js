@@ -212,7 +212,7 @@
   }
 
   function resolveItemImage(it) {
-    if (!it || typeof it !== 'object') return '/public/sv-copy/samples/pool4-tabletop-4000k.webp';
+    if (!it || typeof it !== 'object') return '/public/sv-copy/samples/pool5-monogram-4000k.webp';
     var pid = String(it.product_id || it.sku_id || it.skuId || '');
     var handle = String(it.handle || '');
     var portItem = (global.SVModelDataPort && typeof global.SVModelDataPort.getItemById === 'function' && pid)
@@ -241,7 +241,7 @@
     if (ft === 'air_only' || poolNum === 2 || poolNum === 3) return '/public/sv-copy/samples/scene-choco-4000k.webp';
     if (poolNum === 1) return '/public/sv-copy/samples/scene-coffee-4000k.webp';
     if (poolNum === 5 || ft === 'mto_express') return '/public/sv-copy/samples/pool5-monogram-4000k.webp';
-    return '/public/sv-copy/samples/pool4-tabletop-4000k.webp';
+    return '/public/sv-copy/samples/pool5-monogram-4000k.webp';
   }
 
   function repriceBoxSlotsForMarket(slots, market, liveQuote, extraCatalog) {
@@ -512,6 +512,17 @@
     };
   }
 
+  function formatCompactEta(breakdown) {
+    var raw = String((breakdown && breakdown.etaSummary) || '').trim();
+    var gs = (breakdown && Array.isArray(breakdown.groupSummaries) && breakdown.groupSummaries[0]) || null;
+    var isAir = /air/i.test(raw) || (gs && String(gs.capability || '').toLowerCase() === 'air');
+    var range = /(\d+\s*[–-]\s*\d+)/.exec(raw);
+    if (range) return range[1].replace(/\s+/g, '') + 'd ' + (isAir ? 'Air DDP' : 'Sea DDP');
+    var single = /(?:about|~|approx\.?)?\s*(\d+)\s*(?:business\s*)?days?/i.exec(raw);
+    if (single) return (~raw.toLowerCase().indexOf('about') ? '~' : '') + single[1] + 'd ' + (isAir ? 'Air DDP' : 'Sea DDP');
+    return isAir ? 'Air DDP' : 'Sea DDP';
+  }
+
   function renderDynamicShipping(data, opts) {
     opts = opts || {};
     var nodes = document.querySelectorAll('[data-sv-shipping-dynamic]');
@@ -524,6 +535,7 @@
     var seaPromo = data.bundle_sea_promo || data.bundleSeaPromo || null;
     var carrierRes = data.notices && data.notices.carrierRestrictionResolution;
     var dualEval = evaluateDualDiscount(getActiveBoxSlots(s));
+    var isNarrow = !!(global.innerWidth && global.innerWidth <= 959);
 
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i];
@@ -532,7 +544,14 @@
         if (breakdown.isRestricted || !breakdown.etaSummary) el.hidden = true;
         else {
           var isTopbar = !!(el.closest && el.closest('.sv-ddp-topbar'));
-          el.textContent = isTopbar ? (' · Est. ' + breakdown.etaSummary) : ('DDP Tax-Included · Est. ' + breakdown.etaSummary);
+          var isHeroMeta = !!(el.closest && el.closest('.sv-home-hero__meta'));
+          if (isTopbar) {
+            el.textContent = isNarrow ? ('· ' + formatCompactEta(breakdown)) : (' · Est. ' + breakdown.etaSummary);
+          } else if (isHeroMeta) {
+            el.textContent = '· ' + formatCompactEta(breakdown);
+          } else {
+            el.textContent = 'DDP Tax-Included · Est. ' + breakdown.etaSummary;
+          }
           el.hidden = false;
         }
       } else if (slotType === 'fsp-track') {
@@ -864,6 +883,7 @@
           });
         });
         indexLiveItems(items, mctx.workerMarket);
+        try { global.dispatchEvent(new CustomEvent('sv:dataport:hydrated')); } catch (e) {}
         var liveOut = {
           ok: true, sourceMode: 'live_bundle_worker', market: mctx.workerMarket, currency: mctx.currency, caNonFoodOnly: isCa,
           data: { items: items, pools: res.data.pools || [], sets: res.data.sets || [], source: res.data.source || 'catalog-d1', caNonFoodOnly: isCa }
@@ -873,6 +893,7 @@
       }
       var fallbackItems = buildFallbackCatalogItems(mctx, sc);
       indexLiveItems(fallbackItems, mctx.workerMarket);
+      try { global.dispatchEvent(new CustomEvent('sv:dataport:hydrated')); } catch (e) {}
       return {
         ok: true, fallback: true, reason: (res && res.reason) || 'LIVE_POOL_UNAVAILABLE',
         sourceMode: shared.c03DataCache ? 'c03_metadata_fallback' : 'static_fallback_json',
@@ -975,6 +996,7 @@
         if (it.sku_id) portById[String(it.sku_id)] = it;
         if (it.handle) portById[String(it.handle)] = it;
       });
+      try { global.dispatchEvent(new CustomEvent('sv:dataport:hydrated')); } catch (e) {}
     }
     return {
       name: 'live-bundle-worker',

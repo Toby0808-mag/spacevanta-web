@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "run": "Run 1-A (4K Perf & Cold/Hot Split)",
   "branch": "ag/theme-v2-bedrock-deep",
-  "generated_at": "2026-12-09T12:32:31.604Z",
+  "generated_at": "2026-12-09T13:10:15.519Z",
   "skills_and_automation_preflight": {
     "active_skills_in_workspace": [
       "sv-palette-v2-and-softfx",
@@ -34,17 +34,17 @@
         "gzipBytes": 24729
       },
       "micro_kernel_after": {
-        "rawBytes": 38624,
-        "gzipBytes": 12186
+        "rawBytes": 37601,
+        "gzipBytes": 12278
       },
-      "rawReductionBytes": 65670,
-      "gzipReductionBytes": 12543,
+      "rawReductionBytes": 66693,
+      "gzipReductionBytes": 12451,
       "targetBudgetMet": true
     },
     "async_chunks": {
       "sv-tpl-runtime-commerce.js": {
-        "rawBytes": 58796,
-        "gzipBytes": 13667
+        "rawBytes": 60164,
+        "gzipBytes": 14144
       },
       "sv-tpl-runtime-audit.js": {
         "rawBytes": 5300,
@@ -53,16 +53,16 @@
     },
     "home_first_screen_js_total": {
       "before": {
-        "rawBytes": 469901,
-        "gzipBytes": 119018
+        "rawBytes": 471704,
+        "gzipBytes": 119460
       },
       "after": {
-        "rawBytes": 404231,
-        "gzipBytes": 106475
+        "rawBytes": 405011,
+        "gzipBytes": 107009
       },
       "saved": {
-        "rawBytes": 65670,
-        "gzipBytes": 12543
+        "rawBytes": 66693,
+        "gzipBytes": 12451
       }
     },
     "bundle_first_screen_js_total": {
@@ -71,40 +71,40 @@
         "gzipBytes": 121688
       },
       "after": {
-        "rawBytes": 421207,
-        "gzipBytes": 109145
+        "rawBytes": 420184,
+        "gzipBytes": 109237
       },
       "saved": {
-        "rawBytes": 65670,
-        "gzipBytes": 12543
+        "rawBytes": 66693,
+        "gzipBytes": 12451
       }
     },
     "cart_first_screen_js_total": {
       "before": {
-        "rawBytes": 280953,
-        "gzipBytes": 68749
+        "rawBytes": 283299,
+        "gzipBytes": 69169
       },
       "after": {
-        "rawBytes": 215283,
-        "gzipBytes": 56206
+        "rawBytes": 216606,
+        "gzipBytes": 56718
       },
       "saved": {
-        "rawBytes": 65670,
-        "gzipBytes": 12543
+        "rawBytes": 66693,
+        "gzipBytes": 12451
       }
     },
     "deferred_out_of_pre_lcp": {
       "sv-customer-help.js": {
-        "rawBytes": 21102,
-        "gzipBytes": 6226
+        "rawBytes": 22027,
+        "gzipBytes": 6466
       },
       "sv-tpl-runtime-audit.js": {
         "rawBytes": 5300,
         "gzipBytes": 1964
       },
       "sv-tpl-runtime-commerce.js_idle_on_home": {
-        "rawBytes": 58796,
-        "gzipBytes": 13667
+        "rawBytes": 60164,
+        "gzipBytes": 14144
       },
       "preLcpDeferredSkippedOnHome": true,
       "preLcpScriptCountHome": 14
@@ -113,20 +113,46 @@
   "cdp_4k_dual_end_telemetry": {
     "cpu_throttle_rate": 4,
     "desktop_3840x2160_home": {
-      "lcpMs": 541.8,
+      "lcpMs": 666.9,
       "cls": 0,
       "shiftEntries": [],
       "overflowX": 0,
       "longTasksOver50msCount": 0,
       "longTasks": [],
-      "p95InpMs": 63.5,
+      "p95InpMs": 71.1,
       "cdpMetrics": {
-        "LayoutDuration": 0.100605,
-        "RecalcStyleDuration": 0.068791,
-        "ScriptDuration": 0.078904,
-        "TaskDuration": 0.8105,
-        "JSHeapUsedSize": 2444448,
-        "JSHeapTotalSize": 5029888
+        "LayoutDuration": 0.112137,
+        "RecalcStyleDuration": 0.095254,
+        "ScriptDuration": 0.103259,
+        "TaskDuration": 0.890275,
+        "JSHeapUsedSize": 2884844,
+        "JSHeapTotalSize": 5537792
+      },
+      "bridgeCardsAudit": {
+        "count": 3,
+        "allCompleteAndLoaded": true,
+        "zeroLegacyUncleanedUrls": true,
+        "zeroCdnSchemeInDom": true,
+        "items": [
+          {
+            "alt": "Batch-tested handmade filled chocolate box on 4000K warm tabletop",
+            "currentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz06zqu-aa8962cc.png?w=640&h=640",
+            "naturalWidth": 2048,
+            "naturalHeight": 2048
+          },
+          {
+            "alt": "Minimalist ceramic-lined oat insulated tumbler inspected for English labeling",
+            "currentSrc": "cdn://img.myshopline.com/image/store/1781249818214/01-main-22.jpg?w=640&h=640",
+            "naturalWidth": 2048,
+            "naturalHeight": 2048
+          },
+          {
+            "alt": "Compact two-tier bamboo coffee counter shelf packed in one parcel",
+            "currentSrc": "cdn://img.myshopline.com/image/store/1781249818214/01-main-17.jpg?w=640&h=640",
+            "naturalWidth": 2048,
+            "naturalHeight": 2048
+          }
+        ]
       },
       "heroImg": {
         "currentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=3840&h=3840",
@@ -143,19 +169,32 @@
       }
     },
     "mobile_375x812_dpr3_home": {
-      "lcpMs": 496.6,
+      "lcpMs": 606.6,
       "cls": 0,
       "shiftEntries": [],
       "overflowX": 0,
       "longTasksOver50msCount": 0,
       "longTasks": [],
       "cdpMetrics": {
-        "LayoutDuration": 0.066891,
-        "RecalcStyleDuration": 0.084025,
-        "ScriptDuration": 0.040608,
-        "TaskDuration": 0.311501,
-        "JSHeapUsedSize": 2429000,
-        "JSHeapTotalSize": 5029888
+        "LayoutDuration": 0.083278,
+        "RecalcStyleDuration": 0.07138,
+        "ScriptDuration": 0.036701,
+        "TaskDuration": 0.350095,
+        "JSHeapUsedSize": 3006632,
+        "JSHeapTotalSize": 5537792
+      },
+      "mobileTopbarAndFabAudit": {
+        "topbarText": "Tax-Included DDP Shipping",
+        "noClippedEstAbout2": true,
+        "topbarOverflowPx": 0,
+        "fabTextOverlapPx": 0,
+        "fabBottomTextOverlapPx": 0,
+        "fabRectTop": {
+          "left": 265,
+          "top": 777,
+          "right": 365,
+          "bottom": 804
+        }
       },
       "heroImg": {
         "currentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=3840&h=3840",
@@ -176,9 +215,9 @@
       "shiftEntries": [],
       "longTasksOver50msCount": 0,
       "longTasks": [],
-      "p95InpMs": 33.9,
+      "p95InpMs": 34.6,
       "stageThumb": {
-        "currentSrc": "http://127.0.0.1:57988/public/sv-copy/samples/home-hero-4000k.webp?w=640",
+        "currentSrc": "http://127.0.0.1:59798/public/sv-copy/samples/home-hero-4000k.webp?w=640",
         "loading": "lazy",
         "decoding": "async",
         "sizes": "(max-width: 959px) 72px, 96px"
@@ -365,7 +404,7 @@
         "hasHkd": false,
         "hasCocoa": false,
         "stageThumb": {
-          "currentSrc": "http://127.0.0.1:57988/public/sv-copy/samples/home-hero-4000k.webp?w=640",
+          "currentSrc": "http://127.0.0.1:59798/public/sv-copy/samples/home-hero-4000k.webp?w=640",
           "loading": "lazy",
           "decoding": "async",
           "sizes": "(max-width: 959px) 72px, 96px"
@@ -379,7 +418,7 @@
         "hasHkd": false,
         "hasCocoa": false,
         "stageThumb": {
-          "currentSrc": "http://127.0.0.1:57988/public/sv-copy/samples/home-hero-4000k.webp?w=640",
+          "currentSrc": "http://127.0.0.1:59798/public/sv-copy/samples/home-hero-4000k.webp?w=640",
           "loading": "lazy",
           "decoding": "async",
           "sizes": "(max-width: 959px) 72px, 96px"
@@ -393,7 +432,7 @@
         "hasHkd": false,
         "hasCocoa": false,
         "stageThumb": {
-          "currentSrc": "http://127.0.0.1:57988/public/sv-copy/samples/pool4-tabletop-4000k.webp?w=640",
+          "currentSrc": "http://127.0.0.1:59798/public/sv-copy/samples/pool4-tabletop-4000k.webp?w=640",
           "loading": "lazy",
           "decoding": "async",
           "sizes": "(max-width: 959px) 72px, 96px"
@@ -623,35 +662,104 @@
       "thumbs": [
         {
           "currentSrc": "cdn://img.myshopline.com/image/store/1781249818214/01-main-8.jpg?w=640&h=640",
-          "loading": "lazy",
+          "loading": "eager",
           "decoding": "async",
           "sizes": "(max-width: 959px) 64px, 72px"
         },
         {
           "currentSrc": "cdn://img.myshopline.com/image/store/1781249818214/01-main-4.jpg?w=640&h=640",
-          "loading": "lazy",
+          "loading": "eager",
           "decoding": "async",
           "sizes": "(max-width: 959px) 64px, 72px"
         },
         {
           "currentSrc": "cdn://img.myshopline.com/image/store/1781249818214/01-main-3.jpg?w=640&h=640",
-          "loading": "lazy",
+          "loading": "eager",
           "decoding": "async",
           "sizes": "(max-width: 959px) 64px, 72px"
         },
         {
-          "currentSrc": "http://127.0.0.1:57988/public/sv-copy/samples/pool4-tabletop-4000k.webp?w=640",
-          "loading": "lazy",
+          "currentSrc": "http://127.0.0.1:59798/public/sv-copy/samples/pool5-monogram-4000k.webp?w=640",
+          "loading": "eager",
           "decoding": "async",
           "sizes": "(max-width: 959px) 64px, 72px"
         },
         {
           "currentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mwdi4fw8-d2766f87.png?w=640&h=640",
-          "loading": "lazy",
+          "loading": "eager",
           "decoding": "async",
           "sizes": "(max-width: 959px) 64px, 72px"
         }
       ]
+    },
+    "cart_thumbs_audit": {
+      "visibleCount": 5,
+      "allCompleteAndLoaded": true,
+      "allFirst6Eager": true,
+      "zeroCdnSchemeInDom": true,
+      "allExternalUseHttps": true,
+      "minNaturalWidth": 57,
+      "thumbs": [
+        {
+          "alt": "HEIERSI Monk Fruit & Erythritol Sweetener (296 g)",
+          "complete": true,
+          "naturalWidth": 230,
+          "naturalHeight": 230,
+          "loading": "eager",
+          "decoding": "async",
+          "sizes": "(max-width: 959px) 64px, 72px",
+          "usesHttpsOrLocal": true,
+          "currentSrc": "cdn://img.myshopline.com/image/store/1781249818214/01-main-8.jpg?w=640&h=640"
+        },
+        {
+          "alt": "Chamomile Flower Herbal Tea Bags",
+          "complete": true,
+          "naturalWidth": 230,
+          "naturalHeight": 230,
+          "loading": "eager",
+          "decoding": "async",
+          "sizes": "(max-width: 959px) 64px, 72px",
+          "usesHttpsOrLocal": true,
+          "currentSrc": "cdn://img.myshopline.com/image/store/1781249818214/01-main-4.jpg?w=640&h=640"
+        },
+        {
+          "alt": "Black Coffee Concentrate (7 × 15 mL Sticks)",
+          "complete": true,
+          "naturalWidth": 230,
+          "naturalHeight": 230,
+          "loading": "eager",
+          "decoding": "async",
+          "sizes": "(max-width: 959px) 64px, 72px",
+          "usesHttpsOrLocal": true,
+          "currentSrc": "cdn://img.myshopline.com/image/store/1781249818214/01-main-3.jpg?w=640&h=640"
+        },
+        {
+          "alt": "Wall Niche Display Cabinet (Bespoke)",
+          "complete": true,
+          "naturalWidth": 57,
+          "naturalHeight": 57,
+          "loading": "eager",
+          "decoding": "async",
+          "sizes": "(max-width: 959px) 64px, 72px",
+          "usesHttpsOrLocal": true,
+          "currentSrc": "http://127.0.0.1:59798/public/sv-copy/samples/pool5-monogram-4000k.webp?w=640"
+        },
+        {
+          "alt": "100% Dark Chocolate",
+          "complete": true,
+          "naturalWidth": 230,
+          "naturalHeight": 230,
+          "loading": "eager",
+          "decoding": "async",
+          "sizes": "(max-width: 959px) 64px, 72px",
+          "usesHttpsOrLocal": true,
+          "currentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mwdi4fw8-d2766f87.png?w=640&h=640"
+        }
+      ]
+    },
+    "production_dom_protocol_audit": {
+      "zeroCdnSchemeInDom": true,
+      "allExternalImgsUseHttps": true
     },
     "lock_z0_checkout": {
       "hasRuntime": false,
@@ -659,8 +767,8 @@
     },
     "seo_4state_drift": {
       "/": {
-        "sha3d": "653959f67d1ed9068d0ee0f0e94812ec8b6f2b27ffda194b2bf76b55f4137499",
-        "sha2d": "653959f67d1ed9068d0ee0f0e94812ec8b6f2b27ffda194b2bf76b55f4137499",
+        "sha3d": "6864653a8f610eb0fcebf371e1a1474cf2785c699ffb54d6fc52111b6e05d0b9",
+        "sha2d": "6864653a8f610eb0fcebf371e1a1474cf2785c699ffb54d6fc52111b6e05d0b9",
         "driftPct": 0
       },
       "/pages/bundles": {

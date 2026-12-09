@@ -143,6 +143,14 @@
     background: var(--sv-surface-warm);
   }
 
+  [data-sv-template="home-v2"] .sv-editorial-figure__art img.sv-real-photo--clean-studio {
+    object-fit: contain;
+    padding: 12px;
+    box-sizing: border-box;
+    mix-blend-mode: multiply;
+    filter: brightness(0.985) contrast(1.01);
+  }
+
   [data-sv-template="home-v2"] .sv-editorial-figure__art img,
   [data-sv-template="home-v2"] .sv-editorial-figure__art svg {
     width: 100%;
@@ -517,6 +525,12 @@
 
     [data-sv-template="home-v2"] .sv-home-seo-mobile {
       display: block;
+    }
+  }
+
+  @media (max-width: 479px) {
+    [data-sv-template="home-v2"] .sv-home-hero__meta [data-sv-shipping-dynamic="ddp-eta"] {
+      display: none;
     }
   }
 

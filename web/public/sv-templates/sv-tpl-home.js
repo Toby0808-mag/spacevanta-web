@@ -41,7 +41,7 @@
       subtitle: 'Balanced afternoon ritual uniting aged Chenpi dark roast, multi-fruit oat clusters, and clean snacks.',
       accent: 'Warm Linen Tea Tray',
       heroImage: 'https://img.myshopline.com/image/store/1781249818214/img-mwdnrrsu-7112b88d.png?w=1200&h=1200',
-      heroFallback: '/public/sv-copy/samples/pool3-snack-4000k.webp',
+      heroFallback: '/public/sv-copy/samples/scene-choco-4000k.webp',
       items: [
         { sku_id: '16077709827590704380401170', title: 'Aged Chenpi Coffee (Dark Roast)', pool_number: 1, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 1900, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvyi9jtp-19bc292c.png?w=2048&h=2048' },
         { sku_id: '16077709396489066329681170', title: 'Multi-Fruit Oat Clusters (Portion Packs)', pool_number: 2, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 1800, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvygoydz-8a22f03c.png?w=2048&h=2048' },
@@ -247,6 +247,47 @@
     return syncPinsForMarket;
   }
 
+  var CLEAN_BRIDGE_MEDIA = [
+    {
+      url: 'https://img.myshopline.com/image/store/1781249818214/img-mvz06zqu-aa8962cc.png?w=2048&h=2048',
+      fallback: '/public/sv-copy/samples/scene-choco-4000k.webp',
+      alt: 'Batch-tested handmade filled chocolate box on 4000K warm tabletop',
+      studioBlend: false
+    },
+    {
+      url: 'https://img.myshopline.com/image/store/1781249818214/01-main-22.jpg?w=2048&h=2048',
+      fallback: '/public/sv-copy/samples/pool5-monogram-4000k.webp',
+      alt: 'Minimalist ceramic-lined oat insulated tumbler inspected for English labeling',
+      studioBlend: true
+    },
+    {
+      url: 'https://img.myshopline.com/image/store/1781249818214/01-main-17.jpg?w=2048&h=2048',
+      fallback: '/public/sv-copy/samples/home-hero-4000k.webp',
+      alt: 'Compact two-tier bamboo coffee counter shelf packed in one parcel',
+      studioBlend: true
+    }
+  ];
+
+  function syncVerificationBridgeImages(root, rt) {
+    var imgs = root.querySelectorAll('.sv-home-bridge__triptych img.sv-real-photo');
+    for (var i = 0; i < imgs.length; i++) {
+      var spec = CLEAN_BRIDGE_MEDIA[i];
+      if (!spec) continue;
+      var im = imgs[i];
+      if (spec.studioBlend) im.classList.add('sv-real-photo--clean-studio');
+      else im.classList.remove('sv-real-photo--clean-studio');
+      im.alt = spec.alt;
+      im.setAttribute('data-sv-fallback-src', spec.fallback);
+      if (rt && typeof rt.apply4kResponsiveImage === 'function') {
+        rt.apply4kResponsiveImage(im, spec.url, { slot: 'grid-card', eager: true, cleanOverrideUrl: spec.url, fallbackSrc: spec.fallback });
+      } else {
+        im.setAttribute('loading', 'eager');
+        im.setAttribute('decoding', 'async');
+        im.src = spec.url;
+      }
+    }
+  }
+
   function ensureSingleHomeFunnel(root) {
     var funnels = document.querySelectorAll('[data-sv-home-funnel]');
     if (!funnels || !funnels.length) return;
@@ -384,6 +425,7 @@
           });
         }
 
+        syncVerificationBridgeImages(root, rt);
         renderActiveScene();
         ensureSingleHomeFunnel(root);
         var syncHotspots = wireHeroHotspots(root, s);

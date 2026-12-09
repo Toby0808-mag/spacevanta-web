@@ -28,12 +28,12 @@
   ];
 
   var DEFAULT_STANDALONE = [
-    { sku_id: 'SV-MTO-NICHE-01', title: 'Wall Niche Display Cabinet (Bespoke)', fulfillment_type: 'mto_bespoke', bundle_eligible: false, price_minor: 0 },
-    { sku_id: '16077872741237729594831170', product_id: '16077872741237729594831170', title: '100% Dark Chocolate', fulfillment_type: 'air_only', bundle_eligible: false, price_minor: 1600, grams: 220 }
+    { sku_id: 'SV-MTO-NICHE-01', title: 'Wall Niche Display Cabinet (Bespoke)', fulfillment_type: 'mto_bespoke', bundle_eligible: false, price_minor: 0, image: '/public/sv-copy/samples/pool5-monogram-4000k.webp' },
+    { sku_id: '16077872741237729594831170', product_id: '16077872741237729594831170', title: '100% Dark Chocolate', fulfillment_type: 'air_only', bundle_eligible: false, price_minor: 1600, grams: 220, image: 'https://img.myshopline.com/image/store/1781249818214/img-mwdi4fw8-d2766f87.png?w=640&h=640' }
   ];
 
   var DEFAULT_CA_STANDALONE = [
-    { sku_id: 'SV-MTO-NICHE-01', title: 'Wall Niche Display Cabinet (Bespoke)', fulfillment_type: 'mto_bespoke', bundle_eligible: false, price_minor: 0 }
+    { sku_id: 'SV-MTO-NICHE-01', title: 'Wall Niche Display Cabinet (Bespoke)', fulfillment_type: 'mto_bespoke', bundle_eligible: false, price_minor: 0, image: '/public/sv-copy/samples/pool5-monogram-4000k.webp' }
   ];
 
   function bootCartTemplate() {
@@ -125,8 +125,8 @@
       var liveSlots = (activeBox && Array.isArray(activeBox.slots) && activeBox.slots.length) ? activeBox.slots : [];
       var items = liveSlots.length ? liveSlots : (st.market === 'en-ca'
         ? [
-            { product_id: '16077903942110866329511170', sku_id: '16077903942110866329511170', title: 'Oil Painting Insulated Coffee Tumbler – 480ml', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: 3860, grams: 420, image: '/public/sv-copy/samples/pool4-tabletop-4000k.webp' },
-            { product_id: '16078190337850230773211170', sku_id: '16078190337850230773211170', title: '0.1g Compact Pour-Over Coffee Scale with Timer', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: 13520, grams: 450, image: '/public/sv-copy/samples/pool5-monogram-4000k.webp' }
+            { product_id: '16077903942110866329511170', sku_id: '16077903942110866329511170', title: 'Oil Painting Insulated Coffee Tumbler – 480ml', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: 3860, grams: 420, image: '/public/sv-copy/samples/pool5-monogram-4000k.webp' },
+            { product_id: '16078190337850230773211170', sku_id: '16078190337850230773211170', title: '0.1g Compact Pour-Over Coffee Scale with Timer', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: 13520, grams: 450, image: '/public/sv-copy/samples/home-hero-4000k.webp' }
           ]
         : [
             { product_id: '16077903942110866329511170', sku_id: '16077903942110866329511170', title: 'Oil Painting Insulated Coffee Tumbler – 480ml', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: st.market === 'en-gb' ? 2240 : 2800, grams: 420, image: '/public/sv-copy/samples/scene-coffee-4000k.webp' },
@@ -449,23 +449,38 @@
         }
       }
 
+      var visibleThumbIdx = 0;
       var boxList = root.querySelector('[data-sv-cart-box-items]');
       if (boxList) {
-        boxList.innerHTML = '';
-        boxItems.forEach(function (it) {
-          var li = document.createElement('li');
-          li.className = 'sv-cart-item-row';
-          var left = document.createElement('div');
-          left.className = 'sv-cart-item-left';
+        var resolvedBoxRows = boxItems.map(function (it) {
           var imgUrl = (rt && typeof rt.resolveItemImage === 'function') ? rt.resolveItemImage(it) : it.image;
-          if (imgUrl) {
+          var resolvedFt = (rt && typeof rt.resolveItemFulfillment === 'function') ? rt.resolveItemFulfillment(it) : it.fulfillment_type;
+          return { it: it, imgUrl: imgUrl || '/public/sv-copy/samples/pool5-monogram-4000k.webp', ft: resolvedFt };
+        });
+        var boxSig = resolvedBoxRows.map(function (r, idx) {
+          return [idx < 6 ? 'E' : 'L', r.it.sku_id, r.it.price_minor, r.ft, r.imgUrl, st.market].join(':');
+        }).join('|');
+        if (boxList.getAttribute('data-sv-list-sig') !== boxSig) {
+          boxList.setAttribute('data-sv-list-sig', boxSig);
+          boxList.innerHTML = '';
+          resolvedBoxRows.forEach(function (row) {
+            var it = row.it;
+            var imgUrl = row.imgUrl;
+            var isEager = visibleThumbIdx < 6;
+            visibleThumbIdx++;
+            var li = document.createElement('li');
+            li.className = 'sv-cart-item-row';
+            var left = document.createElement('div');
+            left.className = 'sv-cart-item-left';
             var img = document.createElement('img');
             img.className = 'sv-cart-thumb';
             img.alt = it.title;
-            var boxFb = it.pool_number === 5 ? '/public/sv-copy/samples/pool5-monogram-4000k.webp' : '/public/sv-copy/samples/pool4-tabletop-4000k.webp';
+            var boxFb = it.fulfillment_type === 'air_only' ? '/public/sv-copy/samples/scene-choco-4000k.webp' : '/public/sv-copy/samples/pool5-monogram-4000k.webp';
             if (rt && typeof rt.apply4kResponsiveImage === 'function') {
-              rt.apply4kResponsiveImage(img, imgUrl, { slot: 'cart-thumb', fallbackSrc: boxFb });
+              rt.apply4kResponsiveImage(img, imgUrl, { slot: 'cart-thumb', eager: isEager, fallbackSrc: boxFb });
             } else {
+              img.setAttribute('loading', isEager ? 'eager' : 'lazy');
+              img.setAttribute('decoding', 'async');
               img.src = imgUrl;
               img.onerror = function () {
                 if (!this.dataset.svFallbackTried) {
@@ -475,42 +490,56 @@
               };
             }
             left.appendChild(img);
-          }
-          var txt = document.createElement('span');
-          txt.textContent = it.title + ' ';
-          if (rt && typeof rt.renderFulfillmentBadge === 'function') {
-            var resolvedFt = (typeof rt.resolveItemFulfillment === 'function') ? rt.resolveItemFulfillment(it) : it.fulfillment_type;
-            txt.appendChild(rt.renderFulfillmentBadge(resolvedFt, it));
-          }
-          left.appendChild(txt);
-          var right = document.createElement('strong');
-          right.textContent = s.formatMoney(it.price_minor, st.market);
-          li.appendChild(left);
-          li.appendChild(right);
-          boxList.appendChild(li);
-        });
+            var txt = document.createElement('span');
+            txt.textContent = it.title + ' ';
+            if (rt && typeof rt.renderFulfillmentBadge === 'function') {
+              txt.appendChild(rt.renderFulfillmentBadge(row.ft, it));
+            }
+            left.appendChild(txt);
+            var right = document.createElement('strong');
+            right.textContent = s.formatMoney(it.price_minor, st.market);
+            li.appendChild(left);
+            li.appendChild(right);
+            boxList.appendChild(li);
+          });
+        } else {
+          visibleThumbIdx += resolvedBoxRows.length;
+        }
       }
 
       var standaloneList = root.querySelector('[data-sv-cart-standalone-items]');
       if (standaloneList) {
-        standaloneList.innerHTML = '';
-        standaloneItems.forEach(function (rawStIt) {
+        var resolvedStandaloneRows = standaloneItems.map(function (rawStIt) {
           var it = (rt && typeof rt.repriceBoxSlotsForMarket === 'function')
             ? (rt.repriceBoxSlotsForMarket([rawStIt], st.market).slots[0] || rawStIt)
             : rawStIt;
-          var li = document.createElement('li');
-          li.className = 'sv-cart-item-row';
-          var left = document.createElement('div');
-          left.className = 'sv-cart-item-left';
           var sImgUrl = (rt && typeof rt.resolveItemImage === 'function') ? rt.resolveItemImage(it) : it.image;
-          if (sImgUrl) {
+          return { it: it, imgUrl: sImgUrl || (it.fulfillment_type === 'air_only' ? '/public/sv-copy/samples/scene-choco-4000k.webp' : '/public/sv-copy/samples/pool5-monogram-4000k.webp') };
+        });
+        var standaloneSig = resolvedStandaloneRows.map(function (r, idx) {
+          return [(visibleThumbIdx + idx) < 6 ? 'E' : 'L', r.it.sku_id, r.it.price_minor, r.it.fulfillment_type, r.imgUrl, st.market].join(':');
+        }).join('|');
+        if (standaloneList.getAttribute('data-sv-list-sig') !== standaloneSig) {
+          standaloneList.setAttribute('data-sv-list-sig', standaloneSig);
+          standaloneList.innerHTML = '';
+          resolvedStandaloneRows.forEach(function (row) {
+            var it = row.it;
+            var sImgUrl = row.imgUrl;
+            var isEager = visibleThumbIdx < 6;
+            visibleThumbIdx++;
+            var li = document.createElement('li');
+            li.className = 'sv-cart-item-row';
+            var left = document.createElement('div');
+            left.className = 'sv-cart-item-left';
             var sImg = document.createElement('img');
             sImg.className = 'sv-cart-thumb';
             sImg.alt = it.title;
             var stFb = it.fulfillment_type === 'air_only' ? '/public/sv-copy/samples/scene-choco-4000k.webp' : '/public/sv-copy/samples/pool5-monogram-4000k.webp';
             if (rt && typeof rt.apply4kResponsiveImage === 'function') {
-              rt.apply4kResponsiveImage(sImg, sImgUrl, { slot: 'cart-thumb', fallbackSrc: stFb });
+              rt.apply4kResponsiveImage(sImg, sImgUrl, { slot: 'cart-thumb', eager: isEager, fallbackSrc: stFb });
             } else {
+              sImg.setAttribute('loading', isEager ? 'eager' : 'lazy');
+              sImg.setAttribute('decoding', 'async');
               sImg.src = sImgUrl;
               sImg.onerror = function () {
                 if (!this.dataset.svFallbackTried) {
@@ -520,21 +549,21 @@
               };
             }
             left.appendChild(sImg);
-          }
-          var sTxt = document.createElement('span');
-          sTxt.textContent = it.title + ' ';
-          if (rt && typeof rt.renderFulfillmentBadge === 'function') {
-            sTxt.appendChild(rt.renderFulfillmentBadge(it.fulfillment_type, it));
-          }
-          left.appendChild(sTxt);
-          var right = document.createElement('strong');
-          right.textContent = it.price_minor === 0
-            ? (s.formatMoney(0, st.market) + ' Pre-Auth')
-            : s.formatMoney(it.price_minor, st.market);
-          li.appendChild(left);
-          li.appendChild(right);
-          standaloneList.appendChild(li);
-        });
+            var sTxt = document.createElement('span');
+            sTxt.textContent = it.title + ' ';
+            if (rt && typeof rt.renderFulfillmentBadge === 'function') {
+              sTxt.appendChild(rt.renderFulfillmentBadge(it.fulfillment_type, it));
+            }
+            left.appendChild(sTxt);
+            var right = document.createElement('strong');
+            right.textContent = it.price_minor === 0
+              ? (s.formatMoney(0, st.market) + ' Pre-Auth')
+              : s.formatMoney(it.price_minor, st.market);
+            li.appendChild(left);
+            li.appendChild(right);
+            standaloneList.appendChild(li);
+          });
+        }
       }
 
       /* Sync US Sea carrier selector visibility and active Marker IDs */
@@ -842,6 +871,11 @@
         };
 
         render();
+        if (!root.__svCartHydrateBound) {
+          root.__svCartHydrateBound = true;
+          global.addEventListener('sv:commerce:hydrated', render);
+          global.addEventListener('sv:dataport:hydrated', render);
+        }
         if (rt && typeof rt.fetchBundlePoolLive === 'function') {
           rt.fetchBundlePoolLive(s.getState().market, 4).then(function () {
             render();
