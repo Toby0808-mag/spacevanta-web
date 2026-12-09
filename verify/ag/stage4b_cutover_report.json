@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "stage": "Stage 4-B",
   "branch": "ag/theme-v2-bedrock-deep",
-  "generated_at": "2026-12-09T06:35:57.783Z",
+  "generated_at": "2026-12-09T07:16:45.447Z",
   "step0_preflight": {
     "increment_manifest_base": "7b25f17",
     "increment_manifest_head": "b37dff1304d096610526955af67ed61f2df63ffc",
@@ -21,9 +21,12 @@
       "hasCocoaWord": false,
       "hasHkd": false,
       "disabledPools": [],
+      "dietaryPillsCount": 4,
       "airMtoBadges": [],
       "dataPortProvider": "live_bundle_worker",
-      "quoteStrip": "Active Box #1: 3/6 pieces · Drop 3 to 6 curated essentials into the 3D tray (\nRoutine Saving\n5%–10%) · Est. $135.85",
+      "quoteStrip": "Active Box #1: 3/6 pieces · 5%\nRoutine Saving\n(SV-ROUTINE-5) unlocked · Est. $135.85",
+      "z1HudTotal": "$135.85",
+      "stageOverlayText": "US · USD · 39 LIVE ESSENTIALS 3/6 in Box #1 · 5% Routine Saving · Est. $135.85 Savings: $7.15 · Consolidated Dongguan DDP Open 3D Box Studio",
       "firstPrices": [
         "Regular Coffee & Tea HEIERSI Monk Fruit & Erythritol Sweetener (296 g) $59.00 Remove",
         "Regular Coffee & Tea Chamomile Flower Herbal Tea Bags $49.00 Remove",
@@ -52,9 +55,12 @@
       "hasCocoaWord": false,
       "hasHkd": false,
       "disabledPools": [],
+      "dietaryPillsCount": 4,
       "airMtoBadges": [],
       "dataPortProvider": "live_bundle_worker",
-      "quoteStrip": "Active Box #1: 3/6 pieces · 5%\nRoutine Saving\n(SV-ROUTINE-5) unlocked · Est. £135.85",
+      "quoteStrip": "Active Box #1: 3/6 pieces · 5%\nRoutine Saving\n(SV-ROUTINE-5) unlocked · Est. £108.68",
+      "z1HudTotal": "£108.68",
+      "stageOverlayText": "UK · GBP · 39 LIVE ESSENTIALS 3/6 in Box #1 · 5% Routine Saving · Est. £108.68 Savings: £5.72 · Consolidated Dongguan DDP Open 3D Box Studio",
       "firstPrices": [
         "Regular Coffee & Tea HEIERSI Monk Fruit & Erythritol Sweetener (296 g) £47.20 Remove",
         "Regular Coffee & Tea Chamomile Flower Herbal Tea Bags £39.20 Remove",
@@ -70,9 +76,12 @@
         "2",
         "3"
       ],
+      "dietaryPillsCount": 0,
       "airMtoBadges": [],
       "dataPortProvider": "live_bundle_worker",
       "quoteStrip": "Active Box #1: 0/6 pieces · Drop 3 to 6 curated essentials into the 3D tray (\nRoutine Saving\n5%–10%) · Est. C$0.00",
+      "z1HudTotal": "C$0.00",
+      "stageOverlayText": "CA · CAD · 14 NON-FOOD PIECES Curated Routine Tray · 0/6 pieces · Est. C$0.00 Add 3–6 essentials from Quick Rail to unlock 5% / 8% / 10% Routine Saving Open 3D Box Studio",
       "firstPrices": [
         "MTO · 7-Day Bar & Tabletop Micro-Counter Two-Tier Bamboo Coffee Shelf C$162.80 + Add to Box",
         "Regular Bar & Tabletop 0.1g Compact Pour-Over Coffee Scale with Timer C$135.20 + Add to Box",
@@ -186,7 +195,7 @@
         "areaState": "STANDARD",
         "areaReason": "default-standard",
         "unavailableMethodGroups": [],
-        "baseShippingMinor": 5726,
+        "baseShippingMinor": 2604,
         "remoteSurchargeMinor": 0,
         "allBaseFree": false,
         "remoteFeeLookupRequired": false,
@@ -198,9 +207,9 @@
             "serviceName": "Standard Sea Shipping",
             "capability": "sea",
             "etaLabel": "about 25 business days after sailing",
-            "baseMinor": 518,
+            "baseMinor": 0,
             "remoteMinor": 0,
-            "free": false,
+            "free": true,
             "selectedMethod": "sea"
           },
           {
@@ -209,9 +218,9 @@
             "serviceName": "Air Freight",
             "capability": "air",
             "etaLabel": "Ships within 7 days · then 8–13 business days",
-            "baseMinor": 2604,
+            "baseMinor": 0,
             "remoteMinor": 0,
-            "free": false,
+            "free": true,
             "selectedMethod": "air"
           },
           {
@@ -230,11 +239,11 @@
           "capability": "sea",
           "thresholdUsdMinor": 5500,
           "thresholdLocalMinor": 5500,
-          "remainingUsdMinor": 2700,
-          "remainingLocalMinor": 2700,
-          "unlocked": false,
+          "remainingUsdMinor": 0,
+          "remainingLocalMinor": 0,
+          "unlocked": true,
           "approximate": false,
-          "progress": 0.509090909090909,
+          "progress": 1,
           "includedWeightKg": null,
           "excessWeightKg": null
         },
@@ -417,9 +426,9 @@
         "areaState": "STANDARD",
         "areaReason": "default-standard",
         "unavailableMethodGroups": [],
-        "baseShippingMinor": 4284,
+        "baseShippingMinor": 0,
         "remoteSurchargeMinor": 0,
-        "allBaseFree": false,
+        "allBaseFree": true,
         "remoteFeeLookupRequired": false,
         "remoteNotice": null,
         "groupSummaries": [
@@ -429,9 +438,9 @@
             "serviceName": "Air Freight",
             "capability": "air",
             "etaLabel": "Ships within 7 days · then 8–13 business days",
-            "baseMinor": 4284,
+            "baseMinor": 0,
             "remoteMinor": 0,
-            "free": false,
+            "free": true,
             "selectedMethod": "air"
           }
         ],
@@ -439,11 +448,11 @@
           "capability": "air",
           "thresholdUsdMinor": 13000,
           "thresholdLocalMinor": 13000,
-          "remainingUsdMinor": 5400,
-          "remainingLocalMinor": 5400,
-          "unlocked": false,
+          "remainingUsdMinor": 0,
+          "remainingLocalMinor": 0,
+          "unlocked": true,
           "approximate": false,
-          "progress": 0.5846153846153846,
+          "progress": 1,
           "includedWeightKg": 2.5,
           "excessWeightKg": 0
         },
@@ -480,7 +489,10 @@
     "standard_10001": {
       "status": "standard",
       "checkoutLocked": false,
-      "remoteRowHidden": true
+      "remoteRowHidden": true,
+      "thumbsCount": 5,
+      "brokenImagesCount": 0,
+      "markerCheckboxesCount": 4
     },
     "remote_ca_y1a1a1": {
       "diag": {
@@ -565,12 +577,12 @@
           }
         }
       },
-      "bundleSavingsText": "-C$21.38",
+      "bundleSavingsText": "-C$40.85",
       "baseShippingText": "Free",
       "remoteRowVisible": true,
       "remoteSurchargeText": "C$50.00",
       "remoteNoteVisible": true,
-      "estimatedTotalText": "C$295.82",
+      "estimatedTotalText": "C$519.75",
       "checkoutDisabled": null
     },
     "remote_gb_iv11aa_free_air": {
@@ -660,7 +672,7 @@
     }
   },
   "fault_injection_3000ms": {
-    "elapsedMs": 3007,
+    "elapsedMs": 3006,
     "bundleFallback": true,
     "bundleSourceMode": "c03_metadata_fallback",
     "bundleItemsCount": 36,
@@ -673,7 +685,7 @@
       "postcodeStatus": "unverified",
       "postalCode": "00901",
       "reqSeq": 2,
-      "timedOutFallback": true,
+      "timedOutFallback": false,
       "checkoutLocked": false,
       "breakdown": null
     }
@@ -687,17 +699,22 @@
         "market": "en-us",
         "postalCode": "99501",
         "policyLite": false,
-        "hasFab": true,
+        "hasFab": false,
         "fabBottomPx": "20px"
       },
-      "inquiryText": "SpaceVanta Customer Care — Alternative Shipping Inquiry\nMarket / Currency: US (USD · /en-us/)\nDestination ZIP / Postcode: 99501\nOrder / Box Summary:\n- Box item: 0.1g Compact Pour-Over Coffee Scale with Timer (x1, $135.20)\n- Box item: Double-Wall Borosilicate Iced Latte Glasses (Set of 2) (x1, $36.00)\n- Box item: Dehua Ceramic Matcha & Whisk Set (x1, $52.00)\n- Box item: Custom-Length Water-Repellent Coffee Bar Runner (x1, $44.00)\n- Standalone: 100% Dark Chocolate ($16.00)\nRequest: Please check if a manual carrier lane or special dispatch option is available for this postal code.",
+      "whatsappColor": "rgb(37, 35, 33)",
+      "emailColor": "rgb(37, 35, 33)",
+      "whatsappMatchesInk": true,
+      "fabHiddenWhileOpen": true,
+      "inquiryText": "SpaceVanta Customer Care — Alternative Shipping Inquiry\nMarket / Currency: US (USD · /en-us/)\nDestination ZIP / Postcode: 99501\nOrder / Box Summary:\n- Box item: 0.1g Compact Pour-Over Coffee Scale with Timer (x1, $98.00)\n- Box item: Double-Wall Borosilicate Iced Latte Glasses (Set of 2) (x1, $42.00)\n- Box item: Dehua Kiln-Change Ceramic Matcha & Whisk Gift Set (x1, $178.00)\n- Box item: Custom-Length Water-Repellent Coffee Bar Runner (x1, $52.00)\n- Standalone: 100% Dark Chocolate ($16.00)\nRequest: Please check if a manual carrier lane or special dispatch option is available for this postal code.",
       "copyStatus": "Inquiry details copied"
     },
     "mobile_cart_restricted_and_help": {
       "overflowX": 0,
       "emailRight": 304,
       "viewportWidth": 375,
-      "drawerOpen": true
+      "drawerOpen": true,
+      "fabHiddenWhileOpen": true
     },
     "mobile_home_fab": {
       "overflowX": 0,
@@ -724,7 +741,7 @@
       "helpDomCount": 0
     },
     "bundle_redlines": {
-      "totalBrandOccurrences": 42,
+      "totalBrandOccurrences": 43,
       "unwrappedCount": 0,
       "unwrappedSamples": [],
       "llmCallsCount": 0,
@@ -757,11 +774,15 @@
         "decouplingNotice": "Air Only items count toward 5–10% Box product savings, but ship independently by Air DDP and do not count toward Sea Freight Credit (sea-eligible pieces in the same box still qualify when reaching 4–6 pcs)."
       },
       "ascensionRetreatCheck": {
-        "tested": false,
-        "layerState": null,
-        "fabHiddenInState2": false,
-        "fabRetreatedAttr": null,
+        "tested": true,
+        "layerState": "STATE_2_ASCENDED",
+        "fabHiddenInState2": true,
+        "fabRetreatedAttr": "true",
         "fabRestoredAfterExit": true
+      },
+      "all39ImagesAudit": {
+        "totalItems": 39,
+        "missingImageCount": 0
       }
     },
     "seo_4state_hashes": {
@@ -835,8 +856,8 @@
     }
   },
   "network_audit": {
-    "totalLiveWorkerCalls": 81,
-    "bundleCalls": 55,
+    "totalLiveWorkerCalls": 92,
+    "bundleCalls": 66,
     "shippingCalls": 26,
     "forbiddenEndpointCallsCount": 0,
     "forbiddenHits": []

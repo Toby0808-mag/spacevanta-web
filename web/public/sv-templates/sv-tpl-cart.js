@@ -132,6 +132,9 @@
             { product_id: '16077903942110866329511170', sku_id: '16077903942110866329511170', title: 'Oil Painting Insulated Coffee Tumbler – 480ml', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: st.market === 'en-gb' ? 2240 : 2800, grams: 420, image: '/public/sv-copy/samples/scene-coffee-4000k.webp' },
             { product_id: '16077872741237729594831170', sku_id: '16077872741237729594831170', title: '100% Dark Chocolate', pool_number: 5, fulfillment_type: 'air_only', bundle_eligible: true, freight_discount_eligible: false, price_minor: st.market === 'en-gb' ? 1280 : 1600, grams: 220, image: '/public/sv-copy/samples/scene-choco-4000k.webp' }
           ]);
+      if (rt && typeof rt.repriceBoxSlotsForMarket === 'function') {
+        return rt.repriceBoxSlotsForMarket(items, st.market).slots;
+      }
       if (rt && typeof rt.enrichSlotWithLiveMeta === 'function') {
         return items.map(rt.enrichSlotWithLiveMeta);
       }
@@ -383,10 +386,14 @@
         var isCaNow = st.market === 'en-ca';
         s.dispatchSlice('cartView', { type: 'SET_SAMPLES', samples: isCaNow ? DEFAULT_CA_SAMPLES : DEFAULT_SAMPLES });
         s.dispatchSlice('cartView', { type: 'PICK_SAMPLE', sampleId: isCaNow ? 'SV-PRIV-CA-01' : 'SV-PRIV-01' });
+        lastOfferSig = '';
         quoteState.postalCode = rt && typeof rt.readSessionPostcode === 'function' ? rt.readSessionPostcode(st.market) : '';
         quoteState.status = 'unverified';
         quoteState.breakdown = null;
         quoteState.seasonalAirNotice = '';
+        if (rt && typeof rt.fetchBundlePoolLive === 'function') {
+          rt.fetchBundlePoolLive(st.market, 4).then(function () { render(); });
+        }
       }
 
       var slice = s.getSlice('cartView') || {
@@ -482,14 +489,34 @@
       var standaloneList = root.querySelector('[data-sv-cart-standalone-items]');
       if (standaloneList) {
         standaloneList.innerHTML = '';
-        standaloneItems.forEach(function (it) {
+        standaloneItems.forEach(function (rawStIt) {
+          var it = (rt && typeof rt.repriceBoxSlotsForMarket === 'function')
+            ? (rt.repriceBoxSlotsForMarket([rawStIt], st.market).slots[0] || rawStIt)
+            : rawStIt;
           var li = document.createElement('li');
           li.className = 'sv-cart-item-row';
-          var left = document.createElement('span');
-          left.textContent = it.title + ' ';
-          if (rt && typeof rt.renderFulfillmentBadge === 'function') {
-            left.appendChild(rt.renderFulfillmentBadge(it.fulfillment_type, it));
+          var left = document.createElement('div');
+          left.className = 'sv-cart-item-left';
+          var sImgUrl = (rt && typeof rt.resolveItemImage === 'function') ? rt.resolveItemImage(it) : it.image;
+          if (sImgUrl) {
+            var sImg = document.createElement('img');
+            sImg.className = 'sv-cart-thumb';
+            sImg.src = sImgUrl;
+            sImg.alt = it.title;
+            sImg.onerror = function () {
+              if (!this.dataset.svFallbackTried) {
+                this.dataset.svFallbackTried = '1';
+                this.src = it.fulfillment_type === 'air_only' ? '/public/sv-copy/samples/scene-choco-4000k.webp' : '/public/sv-copy/samples/pool5-monogram-4000k.webp';
+              }
+            };
+            left.appendChild(sImg);
           }
+          var sTxt = document.createElement('span');
+          sTxt.textContent = it.title + ' ';
+          if (rt && typeof rt.renderFulfillmentBadge === 'function') {
+            sTxt.appendChild(rt.renderFulfillmentBadge(it.fulfillment_type, it));
+          }
+          left.appendChild(sTxt);
           var right = document.createElement('strong');
           right.textContent = it.price_minor === 0
             ? (s.formatMoney(0, st.market) + ' Pre-Auth')
@@ -506,14 +533,22 @@
       var activeMarkerIds = computeActiveMarkerIds(slice.markers || {}, st.market);
       syncMarkersToStorefront(activeMarkerIds);
 
-      var subtotalMinor = boxItems.reduce(function (sum, it) {
-        var qty = Math.max(1, Number(it.qty || it.quantity || 1));
-        return sum + (it.price_minor || 0) * qty;
-      }, 0);
-      var discountMinor = (slice.bundleQuote && typeof slice.bundleQuote.discount_minor === 'number')
-        ? slice.bundleQuote.discount_minor
-        : 0;
+      var repricedBox = (rt && typeof rt.repriceBoxSlotsForMarket === 'function')
+        ? rt.repriceBoxSlotsForMarket(boxItems, st.market, slice.bundleQuote)
+        : null;
+      var subtotalMinor = repricedBox
+        ? repricedBox.subtotal_minor
+        : boxItems.reduce(function (sum, it) {
+            var qty = Math.max(1, Number(it.qty || it.quantity || 1));
+            return sum + (it.price_minor || 0) * qty;
+          }, 0);
+      var discountMinor = repricedBox
+        ? repricedBox.discount_minor
+        : ((slice.bundleQuote && typeof slice.bundleQuote.discount_minor === 'number') ? slice.bundleQuote.discount_minor : 0);
       var itemsFinalMinor = Math.max(0, subtotalMinor - discountMinor);
+      if (rt && typeof rt.syncBoxTotalDisplays === 'function' && repricedBox) {
+        rt.syncBoxTotalDisplays(repricedBox);
+      }
 
       var bd = quoteState.breakdown;
       var showRemoteRow = quoteState.status === 'remote' && bd && bd.isRemoteArea;
@@ -797,7 +832,14 @@
         };
 
         render();
-        triggerCartShippingQuote(true);
+        if (rt && typeof rt.fetchBundlePoolLive === 'function') {
+          rt.fetchBundlePoolLive(s.getState().market, 4).then(function () {
+            render();
+            triggerCartShippingQuote(true);
+          });
+        } else {
+          triggerCartShippingQuote(true);
+        }
         if (rt && typeof rt.fetchPrivilegeSamplesV2 === 'function') {
           rt.fetchPrivilegeSamplesV2(s.getState().market).then(function (res) {
             if (res && res.ok && res.data && Array.isArray(res.data.samples) && res.data.samples.length) {

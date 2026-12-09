@@ -31,11 +31,13 @@
 | 活跃选品总数（`GET /bundle/pool`） | `39` 款 | `39` 款 | `14` 款（仅 Pool 4 & 5） | PASS |
 | Cocoa Moment 混入数 | `0` | `0` | `0` | PASS |
 | 全站 `HK$` / `HKD` 泄漏 | `0` | `0` | `0` | PASS |
-| Pool 1–3 首月非食品门控 | 开放 | 开放 | 禁用提示 + 零食品项 | PASS |
-| `SVModelDataPort` 供给源 | `live-bundle-worker` | `live-bundle-worker` | `live-bundle-worker` | PASS |
+| Pool 1–3 / 食品忌口胶囊门控 | 开放（4 枚忌口） | 开放（4 枚忌口） | 禁用 Pool 1–3 + **0 枚饮食胶囊** | PASS |
+| `SVModelDataPort` 供给源 | `live_bundle_worker` | `live_bundle_worker` | `live_bundle_worker` | PASS |
+| 3 件跨站重定价校验（`5% Routine Saving`） | `$135.85` | **`£108.68`**（非 `$135.85`） | 按 CA 实网池实时重计 + 剔除食品 SKU | PASS |
 
-- **实时折扣档位（`GET /bundle/offer`）**：US 实网实测 3 件 = `5%`（`SV-ROUTINE-5`）、4 件 = `8%`（`SV-ROUTINE-8`）、6 件 = `10%`（`SV-ROUTINE-10`），盒内变动与 Cart 4B 核算完全一致（CA 4 件 `C$267.20` 实测 `Bundle Savings: -C$21.38`）。
+- **实时折扣档位（`GET /bundle/offer`）**：US 实网实测 3 件 = `5%`（`SV-ROUTINE-5`，折后 `$135.85`）、4 件 = `8%`（`SV-ROUTINE-8`）、6 件 = `10%`（`SV-ROUTINE-10`）；切入 `/en-gb/` 后 `quoteStrip` 与底部 `Z1` HUD 同步重算为真实英镑折后价 `£108.68`（`Savings: £5.72`），Cart 4B 盒 4 件 `CA Y1A 1A1` 实测 `Bundle Savings: -C$40.85`。
 - **`air_mto` 双重属性强制锁空运（`GET /ship/classes`）**：实网 `air` ∩ `mto` 交集 SKU（`16075695105851478577721170`、`16077872915372480988191170`）经 `enrichSlotWithLiveMeta` 统一锁定为 `effective_shipping_class: "air_mto"`、`requiredMethod: "air"`、`fulfillment_type: "air_only"`、`freight_discount_eligible: false`；Dual-Discount 实测 `productEligibleCount: 2`（计入盒件数折扣）、`freightEligibleCount: 1`（不计入海运集运免运件数）。
+- **Bundle 占位舞台与 39 款商品缩略图（`S4B-V02` / `S4B-V03`）**：固定桌面舞台 `460px` 居中呈现 4000K 器具实拍占位与实时状态卡（`.sv-bundle-stage-overlay`）；`resolveItemImage` 对 39 款实网商品 100% 命中有效图源（`all39ImagesAudit: { totalItems: 39, missingImageCount: 0 }`），Cart 4B 盒内与独立履约区 0 破图（`brokenImagesCount: 0`）。
 - **`sv-spatial-studio-shell.html` 占位文案清理**：L189 替换为 `"Curated daily essentials and tabletop tools synced by market."`。
 
 ---
@@ -49,9 +51,9 @@
    - **Mode 4（显式全空运合箱 `mergeAllByAir:true`）**：读取 `groups.combinedAir`（`4284` 分 = `$42.84`）；
    - **Mode 5（圣诞季节海运停航自适应）**：单品 `16077903942110866329511170` 在 `US 10001` 默认 `sea` 触发季节窗口仅开放 `air` 时，未强选模式下自动切换 Air DDP 并重算报价，在 `method-notice` 显示温和提示。
 2. **邮编四态隔离状态机与 `reqSeq` 竞态验证**：
-   - **`unverified`（默认基准 / 3000ms 超时演练）**：3000ms 硬超时注入实测 `elapsedMs: 3007ms`，Bundle 静默回退至 `c03_metadata_fallback`（36 款），Offer 静默回退至 `8%`，Shipping `timedOutFallback: true`，保持 Fail-Open（`checkoutLocked: false`）；
-   - **`standard`（US `10001`）**：`Standard DDP Verified`，隐藏 `Remote Area Surcharge` 行，Checkout 正常放行；
-   - **`remote`（CA `Y1A 1A1` 达免运门槛 & GB `IV1 1AA` 空运免运门槛）**：`Y1A 1A1` 实测 `Subtotal: C$267.20`、`Bundle Savings: -C$21.38`、`Base DDP Shipping: Free`、`Remote Area Surcharge: C$50.00` 独立成行并展示说明文字、`Estimated Total: C$295.82`，Checkout 正常放行；`IV1 1AA` 实测 `baseShippingMinor: 0`、`remoteSurchargeMinor: 198`；
+   - **`unverified`（默认基准 / 3000ms 超时演练）**：3000ms 硬超时注入实测 `elapsedMs: 3006ms`，Bundle 静默回退至 `c03_metadata_fallback`（36 款），Offer 静默回退至 `8%`，Shipping 超时（`shippingOk: false`、`shippingReason: "TIMEOUT_3000MS"`）保持 Fail-Open 不锁单（`checkoutLocked: false`）；
+   - **`standard`（US `10001`）**：`Standard DDP Verified`，隐藏 `Remote Area Surcharge` 行，Checkout 正常放行，`markerCheckboxesCount: 4` 全量露出；
+   - **`remote`（CA `Y1A 1A1` 达免运门槛 & GB `IV1 1AA` 空运免运门槛）**：`Y1A 1A1` 实测 `Bundle Savings: -C$40.85`、`Base DDP Shipping: Free`、`Remote Area Surcharge: C$50.00` 独立成行并展示说明文字、`Estimated Total: C$519.75`，Checkout 正常放行；`IV1 1AA` 实测 `baseShippingMinor: 0`、`remoteSurchargeMinor: 198`；
    - **`restricted`（US `99501` 与 `00901`）**：
      * 原地将 `Proceed to Secure Checkout` 置为 `aria-disabled="true"` + `data-sv-checkout-locked="restricted"`，强点触发 `noNavigationOnLockedClick: true`（零跳 404）；
      * 同会话 `sessionStorage` 同步锁定跨页 `dialog[data-sv-cart-drawer]` 底栏 CTA（实测 `ariaDisabled: "true"`、`lockedAttr: "restricted"`、`clickPrevented: true`）；
@@ -61,15 +63,15 @@
 
 ## 四、全局 `SVCustomerHelp` 帮助抽屉与全局红线遥测（S4B-FIX-08）
 
-1. **Restricted 带参直达与四大主题**：点击 Cart 受限横幅按钮自动打开主题 1，预填市场 `US (USD · /en-us/)`、邮编 `99501` 与盒内/单品清单，1-Click Copy 触发 `"Inquiry details copied"`，长邮箱 `.sv-support-email` 在 375px 移动端安全换行（`emailRight: 304 < viewportWidth: 375`），披露唯一运营主体广东空间跨境（USCC: `91441900MAD1567G0A`）。
+1. **Restricted 带参直达与四大主题（`S4B-V01` 收口）**：点击 Cart 受限横幅按钮自动打开主题 1，预填市场 `US (USD · /en-us/)`、邮编 `99501` 与盒内/单品清单，1-Click Copy 触发 `"Inquiry details copied"`；抽屉底部 `WhatsApp` 链接显式锁为深墨色 `rgb(37, 35, 33)`（`whatsappMatchesInk: true`，彻底消除蓝字），长邮箱 `.sv-support-email` 在 375px 移动端安全换行（`emailRight: 304 < viewportWidth: 375`），打开抽屉及进入 3D 升维 `STATE_2_ASCENDED` 时右下浮窗强制隐身（`fabHiddenWhileOpen: true`、`ascensionRetreatCheck: { tested: true, layerState: "STATE_2_ASCENDED", fabHiddenInState2: true, fabRetreatedAttr: "true", fabRestoredAfterExit: true }`），披露唯一运营主体广东空间跨境（USCC: `91441900MAD1567G0A`）。
 2. **红线与双端实机指标**：
    - Desktop/Mobile 8 张实机 PNG 全量像素审计：`total_pure_white_pixels_all_8_pngs === 0`（0 px `#FFFFFF`）；
    - Mobile 375px `overflowX === 0`；首页 Mobile 浮动胶囊与 Z1 按钮物理间距 `minGapFromZ1Px: 18`（`>= 16px`）；
    - `/checkout*`（LOCK-Z0）：`SVEcoStore / SVTemplateRuntime / SVCustomerHelp` 全部 `undefined`，帮助 DOM 数量 `0`；
    - `policy-lite` 页：`hasFloatingFab: false`（零浮窗零动效），展示唯一主体 USCC；
-   - Brand Terms 9 个受保护词 `totalBrandOccurrences: 42`、`unwrappedCount: 0`；
+   - Brand Terms 9 个受保护词 `totalBrandOccurrences: 43`、`unwrappedCount: 0`；
    - SEO 4 态（`r3 / r2 / r1 / jsDisabled`）去除 `[data-sv-shipping-dynamic]` 后文本 SHA-256 100% 一致：`seo_4state_drift_pct: 0`；
-   - 运行时：`consoleErrors: 0`、`pageErrors: 0`、`llmCallsCount: 0`、`maxContexts: 1`、`forbiddenEndpointCallsCount: 0`（83/81 实网请求仅发往 `space-vanta-bundle` 与 `space-vanta-shipping-intelligence`）。
+   - 运行时：`consoleErrors: 0`、`pageErrors: 0`、`llmCallsCount: 0`、`maxContexts: 1`、`forbiddenEndpointCallsCount: 0`（`92` 实网请求仅发往 `space-vanta-bundle` `66` 次与 `space-vanta-shipping-intelligence` `26` 次）。
 
 ---
 

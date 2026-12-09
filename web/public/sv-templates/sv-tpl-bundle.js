@@ -76,6 +76,7 @@
     var s = global.SVEcoStore || (global.SpaceVanta && global.SpaceVanta.ecoStore);
     var rt = global.SVTemplateRuntime;
     if (!d || !s) return;
+    var updateStageOverlay = null;
 
     s.registerSlice('bundleView', {
       activePool: 'all',
@@ -161,6 +162,7 @@
         function loadLivePoolForMarket(targetMarket) {
           var m = String(targetMarket || s.getState().market || 'en-us');
           activePoolMarket = m;
+          lastQuoteSig = '';
           var poolPromise = rt && typeof rt.fetchBundlePoolLive === 'function'
             ? rt.fetchBundlePoolLive(m, 4)
             : Promise.resolve({ ok: false, sourceMode: 'static_fallback_json', data: { items: FALLBACK_POOL_ITEMS } });
@@ -176,9 +178,20 @@
 
         /* 3. Explicit GET /bundle/offer whenever box or market changes */
         var lastQuoteSig = '';
+        function getRepricedBoxSummary() {
+          var st = s.getState();
+          var box = st.boxes.filter(function (b) { return b.box_id === st.active_box_id; })[0] || st.boxes[0];
+          var sl = s.getSlice('bundleView') || {};
+          if (rt && typeof rt.repriceBoxSlotsForMarket === 'function') {
+            var repriced = rt.repriceBoxSlotsForMarket(box.slots, st.market, sl.quote, catalogItems);
+            return Object.assign({}, repriced, { label: box.label || 'Box #1' });
+          }
+          return s.getBoxSummary();
+        }
+
         function requestBundleQuote() {
           var st = s.getState();
-          var summary = s.getBoxSummary();
+          var summary = getRepricedBoxSummary();
           var box = st.boxes.filter(function (b) { return b.box_id === st.active_box_id; })[0] || st.boxes[0];
           var firstCol = (box.slots[0] && rt && rt.enrichSlotWithLiveMeta ? rt.enrichSlotWithLiveMeta(box.slots[0]).collection_id : '') || '';
           var sig = st.market + ':' + box.box_id + ':' + box.slots.map(function (x) { return x.sku_id; }).join(',') + ':' + firstCol;
@@ -190,7 +203,7 @@
             box_id: box.box_id,
             collection: firstCol,
             count: summary.count,
-            items: box.slots
+            items: summary.slots || box.slots
           };
           var qPromise = rt && typeof rt.fetchBundleOfferLive === 'function'
             ? rt.fetchBundleOfferLive(payload)
@@ -203,6 +216,7 @@
               s.dispatchSlice('bundleView', { type: 'SET_QUOTE', quote: null });
             }
             renderQuoteStrip();
+            renderStageOverlay();
           });
         }
 
@@ -219,16 +233,62 @@
             ' · Est. ' + totalEsc;
         }
 
+        function renderStageOverlay() {
+          if (!studio) return;
+          var stageEl = studio.querySelector('[data-sv-stage="3d-primary"]');
+          if (!stageEl) return;
+          var st = s.getState();
+          var summary = getRepricedBoxSummary();
+          var isCa = st.market === 'en-ca' && st.ca_month1_gate;
+          var overlay = stageEl.querySelector('[data-sv-bundle-stage-overlay]');
+          if (!overlay) {
+            overlay = document.createElement('div');
+            overlay.className = 'sv-bundle-stage-overlay';
+            overlay.setAttribute('data-sv-bundle-stage-overlay', 'true');
+            stageEl.appendChild(overlay);
+          }
+          var thumbSrc = isCa ? '/public/sv-copy/samples/pool4-tabletop-4000k.webp' : '/public/sv-copy/samples/home-hero-4000k.webp';
+          var mktLabel = isCa
+            ? ('CA · CAD · ' + catalogItems.length + ' Non-Food Pieces')
+            : ((st.market === 'en-gb' ? 'UK · GBP · ' : 'US · USD · ') + catalogItems.length + ' Live Essentials');
+          var labelEsc = String(summary.label || 'Box #1').replace(/[<>&"]/g, '');
+          var titleHtml = summary.count >= 3
+            ? (summary.count + '/6 in ' + labelEsc + ' · ' + summary.discount_percent + '% <span translate="no" class="notranslate">Routine Saving</span> · Est. ' + summary.formatted_total)
+            : ('Curated Routine Tray · ' + summary.count + '/6 pieces · Est. ' + summary.formatted_total);
+          var subHtml = summary.count >= 3
+            ? ('Savings: ' + summary.formatted_saving + ' · Consolidated Dongguan DDP')
+            : 'Add 3–6 essentials from Quick Rail to unlock 5% / 8% / 10% <span translate="no" class="notranslate">Routine Saving</span>';
+          overlay.innerHTML = '' +
+            '<div class="sv-bundle-stage-overlay__left">' +
+              '<img class="sv-bundle-stage-overlay__thumb" src="' + thumbSrc + '" alt="" aria-hidden="true">' +
+              '<div class="sv-bundle-stage-overlay__copy">' +
+                '<span class="sv-bundle-stage-overlay__eyebrow">' + mktLabel + '</span>' +
+                '<strong class="sv-bundle-stage-overlay__title">' + titleHtml + '</strong>' +
+                '<span class="sv-bundle-stage-overlay__sub">' + subHtml + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<button type="button" class="sv-bundle-stage-overlay__btn" data-sv-stage-open-asc>Open 3D Box Studio</button>';
+          var openBtn = overlay.querySelector('[data-sv-stage-open-asc]');
+          if (openBtn) {
+            openBtn.addEventListener('click', function () {
+              var trg = document.querySelector('[data-sv-ascend-trigger]');
+              if (trg) trg.click();
+            });
+          }
+        }
+        updateStageOverlay = renderStageOverlay;
+
         function renderQuoteStrip() {
           var strip = root.querySelector('[data-sv-bundle-quote-strip]');
-          if (!strip) return;
-          var summary = s.getBoxSummary();
+          var summary = getRepricedBoxSummary();
           var sl = s.getSlice('bundleView') || {};
-          var workerPct = sl.quote && typeof sl.quote.discount_percent === 'number'
-            ? sl.quote.discount_percent
-            : (sl.quote && typeof sl.quote.discount_pct === 'number' ? sl.quote.discount_pct : summary.discount_percent);
-          var code = sl.quote && sl.quote.code ? sl.quote.code : '';
-          setQuoteStripMarkup(strip, summary, workerPct, code);
+          var workerPct = Number(summary.discount_percent || 0);
+          var code = (sl.quote && sl.quote.code) || summary.code || '';
+          if (strip) setQuoteStripMarkup(strip, summary, workerPct, code);
+          if (rt && typeof rt.syncBoxTotalDisplays === 'function') {
+            rt.syncBoxTotalDisplays(summary);
+          }
+          renderStageOverlay();
         }
 
         function renderCatalogPanel() {
@@ -277,24 +337,27 @@
           });
           frag.appendChild(bar);
 
-          /* Dietary pills from copy-v2.json */
-          var dietBar = document.createElement('div');
-          dietBar.className = 'sv-bundle-pool-bar';
-          DIETARY_TAGS.forEach(function (tag) {
-            var dBtn = document.createElement('button');
-            dBtn.type = 'button';
-            dBtn.className = 'sv-pool-chip sv-tactile-target';
-            dBtn.setAttribute('data-sv-dietary-filter', tag);
-            dBtn.setAttribute('aria-pressed', sl.activeDietary === tag ? 'true' : 'false');
-            dBtn.textContent = tag;
-            dBtn.addEventListener('click', function () {
-              if (rt) rt.triggerTactile(dBtn, 'tap');
-              s.dispatchSlice('bundleView', { type: 'SET_DIETARY', tag: tag });
-              renderCatalogPanel();
+          /* Dietary pills only on markets where food pools are unlocked (hidden under /en-ca/ non-food gate) */
+          if (!isCa) {
+            var dietBar = document.createElement('div');
+            dietBar.className = 'sv-bundle-pool-bar';
+            dietBar.setAttribute('data-sv-dietary-bar', 'true');
+            DIETARY_TAGS.forEach(function (tag) {
+              var dBtn = document.createElement('button');
+              dBtn.type = 'button';
+              dBtn.className = 'sv-pool-chip sv-tactile-target';
+              dBtn.setAttribute('data-sv-dietary-filter', tag);
+              dBtn.setAttribute('aria-pressed', sl.activeDietary === tag ? 'true' : 'false');
+              dBtn.textContent = tag;
+              dBtn.addEventListener('click', function () {
+                if (rt) rt.triggerTactile(dBtn, 'tap');
+                s.dispatchSlice('bundleView', { type: 'SET_DIETARY', tag: tag });
+                renderCatalogPanel();
+              });
+              dietBar.appendChild(dBtn);
             });
-            dietBar.appendChild(dBtn);
-          });
-          frag.appendChild(dietBar);
+            frag.appendChild(dietBar);
+          }
 
           var DIET_LABEL_TO_SLUG = {
             'Nut-Free': 'nut_free',
@@ -313,7 +376,7 @@
               return false;
             }
             if (sl.activePool !== 'all' && String(it.pool_number) !== sl.activePool) return false;
-            if (sl.activeDietary) {
+            if (!isCa && sl.activeDietary) {
               var wantSlug = DIET_LABEL_TO_SLUG[sl.activeDietary] || sl.activeDietary;
               var tags = Array.isArray(it.dietary_tags) && it.dietary_tags.length ? it.dietary_tags : (Array.isArray(it.dietary) ? it.dietary : []);
               if (tags.indexOf(sl.activeDietary) === -1 && tags.indexOf(wantSlug) === -1) return false;
@@ -588,21 +651,28 @@
       onStoreUpdate: function () {
         var root = document.querySelector('[data-sv-template="bundle-studio-v2"]');
         if (!root) return;
+        var st = s.getState();
+        var activeBox = st.boxes.filter(function (b) { return b.box_id === st.active_box_id; })[0] || st.boxes[0];
+        var sl = s.getSlice('bundleView') || {};
+        var repriced = (rt && typeof rt.repriceBoxSlotsForMarket === 'function')
+          ? Object.assign({}, rt.repriceBoxSlotsForMarket(activeBox.slots, st.market, sl.quote), { label: activeBox.label || 'Box #1' })
+          : s.getBoxSummary();
+        if (rt && typeof rt.syncBoxTotalDisplays === 'function') {
+          rt.syncBoxTotalDisplays(repriced);
+        }
         var strip = root.querySelector('[data-sv-bundle-quote-strip]');
         if (strip) {
-          var summary = s.getBoxSummary();
-          var sl = s.getSlice('bundleView') || {};
-          var workerPct = sl.quote && typeof sl.quote.discount_percent === 'number'
-            ? sl.quote.discount_percent
-            : summary.discount_percent;
-          var labelEsc = String(summary.label || 'Box #1').replace(/[<>&"]/g, '');
-          var totalEsc = String(summary.formatted_total || '$0.00').replace(/[<>&"]/g, '');
-          strip.innerHTML = 'Active ' + labelEsc + ': ' + summary.count + '/' + summary.max_slots +
+          var workerPct = Number(repriced.discount_percent || 0);
+          var codeBit = repriced.code ? (' (' + String(repriced.code).replace(/[<>&"]/g, '') + ')') : '';
+          var labelEsc = String(repriced.label || 'Box #1').replace(/[<>&"]/g, '');
+          var totalEsc = String(repriced.formatted_total || '$0.00').replace(/[<>&"]/g, '');
+          strip.innerHTML = 'Active ' + labelEsc + ': ' + repriced.count + '/' + repriced.max_slots +
             ' pieces · ' + (workerPct > 0
-              ? (workerPct + '% <span translate="no" class="notranslate">Routine Saving</span> unlocked')
+              ? (workerPct + '% <span translate="no" class="notranslate">Routine Saving</span>' + codeBit + ' unlocked')
               : 'Drop 3 to 6 curated essentials into the 3D tray (<span translate="no" class="notranslate">Routine Saving</span> 5%–10%)') +
             ' · Est. ' + totalEsc;
         }
+        if (typeof updateStageOverlay === 'function') updateStageOverlay();
         var dualEl = root.querySelector('[data-sv-bundle-dual-discount]');
         if (dualEl && rt && typeof rt.evaluateDualDiscount === 'function') {
           var ab = typeof s.getActiveBox === 'function' ? s.getActiveBox() : null;

@@ -29,6 +29,7 @@
   var shipClassesPromise = null;
   var shipClassesCache = null;
   var liveItemById = Object.create(null);
+  var liveItemsByMarket = Object.create(null);
   var bundlePoolCache = Object.create(null);
   var defaultCollectionByMarket = Object.create(null);
   var skippedEmptyPostQuoteCount = 0;
@@ -304,13 +305,167 @@
   }
 
   function resolveItemImage(it) {
-    var enriched = enrichSlotWithLiveMeta(it);
-    if (enriched && enriched.clean_override_url) return enriched.clean_override_url;
-    if (enriched && (enriched.image || enriched.image_url || enriched.primary_image_url)) {
-      return enriched.image || enriched.image_url || enriched.primary_image_url;
+    if (!it || typeof it !== 'object') return '/public/sv-copy/samples/pool4-tabletop-4000k.webp';
+    var pid = String(it.product_id || it.sku_id || it.skuId || '');
+    var handle = String(it.handle || '');
+    var portItem = (global.SVModelDataPort && typeof global.SVModelDataPort.getItemById === 'function' && pid)
+      ? global.SVModelDataPort.getItemById(pid)
+      : null;
+    var mctx = resolveMarketContext(it.market);
+    var marketMap = liveItemsByMarket[mctx.workerMarket] || null;
+    var marketLive = (marketMap && ((pid && marketMap[pid]) || (handle && marketMap[handle]))) || null;
+    var live = marketLive || (pid && liveItemById[pid]) || (handle && liveItemById[handle]) || null;
+    var c03 = (pid && c03ById[pid]) || (handle && c03ById[handle]) || null;
+    var med = (pid && mediaV3ById[pid]) || null;
+
+    var candidates = [
+      it.clean_override_url,
+      it.image,
+      it.image_url,
+      it.primary_image_url,
+      portItem && (portItem.clean_override_url || portItem.image || portItem.image_url || portItem.primary_image_url),
+      live && (live.clean_override_url || live.image || live.image_url || live.primary_image_url),
+      c03 && (c03.clean_override_url || c03.image || c03.image_url || c03.primary_image_url),
+      med && (med.clean_override_url || med.image),
+      pid && KNOWN_PRODUCT_IMAGES[pid]
+    ];
+    for (var i = 0; i < candidates.length; i++) {
+      if (candidates[i] && String(candidates[i]).trim()) return String(candidates[i]).trim();
     }
-    var pid = String((enriched && (enriched.product_id || enriched.sku_id || enriched.skuId)) || '');
-    return KNOWN_PRODUCT_IMAGES[pid] || '';
+    var poolNum = Number(it.pool_number || (live && live.pool_number) || (c03 && c03.pool_number) || 4);
+    var ft = String(it.fulfillment_type || (live && live.fulfillment_type) || '');
+    if (ft === 'air_only' || poolNum === 2 || poolNum === 3) return '/public/sv-copy/samples/scene-choco-4000k.webp';
+    if (poolNum === 1) return '/public/sv-copy/samples/scene-coffee-4000k.webp';
+    if (poolNum === 5 || ft === 'mto_express') return '/public/sv-copy/samples/pool5-monogram-4000k.webp';
+    return '/public/sv-copy/samples/pool4-tabletop-4000k.webp';
+  }
+
+  function repriceBoxSlotsForMarket(slots, market, liveQuote, extraCatalog) {
+    var mctx = resolveMarketContext(market);
+    var extraMap = Object.create(null);
+    (Array.isArray(extraCatalog) ? extraCatalog : []).forEach(function (it) {
+      if (!it) return;
+      if (it.product_id) extraMap[String(it.product_id)] = it;
+      if (it.sku_id) extraMap[String(it.sku_id)] = it;
+      if (it.handle) extraMap[String(it.handle)] = it;
+    });
+    var marketMap = liveItemsByMarket[mctx.workerMarket] || Object.create(null);
+    var cachedPool = bundlePoolCache[mctx.workerMarket];
+    if (cachedPool && cachedPool.data && Array.isArray(cachedPool.data.items)) {
+      cachedPool.data.items.forEach(function (it) {
+        if (!it) return;
+        if (it.product_id && !marketMap[String(it.product_id)]) marketMap[String(it.product_id)] = it;
+        if (it.sku_id && !marketMap[String(it.sku_id)]) marketMap[String(it.sku_id)] = it;
+      });
+    }
+
+    var repricedSlots = [];
+    var excludedSlots = [];
+    var subtotalMinor = 0;
+    var eligibleCount = 0;
+    var hasMtoExpress = false;
+
+    (Array.isArray(slots) ? slots : []).forEach(function (raw) {
+      if (!raw) return;
+      var pid = String(raw.product_id || raw.sku_id || raw.skuId || '');
+      var handle = String(raw.handle || '');
+      var marketHit = (pid && (extraMap[pid] || marketMap[pid])) || (handle && (extraMap[handle] || marketMap[handle])) || null;
+      var base = enrichSlotWithLiveMeta(Object.assign({}, raw, { market: mctx.routeMarket }));
+      var candidate = marketHit ? Object.assign({}, base, marketHit) : base;
+
+      if (mctx.workerMarket === 'ca' && (!isCaMonth1Allowed(candidate) || Number(candidate.pool_number) < 4)) {
+        excludedSlots.push(candidate);
+        return;
+      }
+
+      var priceMinor = 0;
+      if (marketHit && Number(marketHit.price_minor) > 0) {
+        priceMinor = Number(marketHit.price_minor);
+      } else {
+        var c03 = (pid && c03ById[pid]) || (handle && c03ById[handle]) || null;
+        var slotCurr = String(raw.currency || '').toUpperCase();
+        var baseUsdMinor = (c03 && Number(c03.price_minor) > 0)
+          ? Number(c03.price_minor)
+          : Number(raw.price_minor || candidate.price_minor || 0);
+        if (slotCurr && slotCurr === mctx.currency && Number(raw.price_minor) > 0) {
+          priceMinor = Number(raw.price_minor);
+        } else {
+          priceMinor = convertUsdCentsForMarket(baseUsdMinor, mctx.workerMarket);
+        }
+      }
+
+      var imgUrl = resolveItemImage(Object.assign({}, candidate, { market: mctx.routeMarket }));
+      var qty = Math.max(1, Number(raw.qty || raw.quantity || 1));
+      var finalSlot = Object.assign({}, candidate, {
+        price_minor: priceMinor,
+        currency: mctx.currency,
+        market: mctx.routeMarket,
+        image: imgUrl,
+        qty: qty
+      });
+
+      repricedSlots.push(finalSlot);
+      if (finalSlot.bundle_eligible !== false) {
+        eligibleCount += qty;
+        subtotalMinor += priceMinor * qty;
+      }
+      if (finalSlot.fulfillment_type === 'mto_express') hasMtoExpress = true;
+    });
+
+    var tierPercent = eligibleCount >= 6 ? 10 : (eligibleCount >= 4 ? 8 : (eligibleCount >= 3 ? 5 : 0));
+    var discountPercent = tierPercent;
+    var code = tierPercent === 10 ? 'SV-ROUTINE-10' : (tierPercent === 8 ? 'SV-ROUTINE-8' : (tierPercent === 5 ? 'SV-ROUTINE-5' : ''));
+
+    if (liveQuote && typeof liveQuote === 'object') {
+      var qCount = Number(liveQuote.count);
+      var qMarket = String(liveQuote.market || '').toLowerCase();
+      var qPct = typeof liveQuote.discount_percent === 'number'
+        ? liveQuote.discount_percent
+        : (typeof liveQuote.discount_pct === 'number' ? liveQuote.discount_pct : (typeof liveQuote.percent === 'number' ? liveQuote.percent : null));
+      if (qPct !== null && (isNaN(qCount) || qCount === eligibleCount) && (!qMarket || qMarket === mctx.workerMarket)) {
+        discountPercent = qPct;
+        if (liveQuote.code) code = String(liveQuote.code);
+      }
+    }
+
+    var discountMinor = Math.round(subtotalMinor * discountPercent / 100);
+    var totalMinor = Math.max(0, subtotalMinor - discountMinor);
+    var s = getStore();
+    var fmt = s && typeof s.formatMoney === 'function'
+      ? function (v) { return s.formatMoney(v, mctx.routeMarket); }
+      : function (v) { return mctx.symbol + (Number(v || 0) / 100).toFixed(2); };
+
+    return {
+      market: mctx.routeMarket,
+      workerMarket: mctx.workerMarket,
+      currency: mctx.currency,
+      slots: repricedSlots,
+      excludedSlots: excludedSlots,
+      count: eligibleCount,
+      max_slots: 6,
+      subtotal_minor: subtotalMinor,
+      discount_percent: discountPercent,
+      discount_minor: discountMinor,
+      saving_minor: discountMinor,
+      total_minor: totalMinor,
+      code: discountPercent > 0 ? code : '',
+      has_mto_express: hasMtoExpress,
+      formatted_subtotal: fmt(subtotalMinor),
+      formatted_saving: fmt(discountMinor),
+      formatted_total: fmt(totalMinor)
+    };
+  }
+
+  function syncBoxTotalDisplays(repriced) {
+    if (!repriced) return;
+    safe(function () {
+      Array.prototype.forEach.call(document.querySelectorAll('[data-sv-box-total]'), function (el) {
+        el.textContent = repriced.formatted_total;
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-sv-box-count]'), function (el) {
+        el.textContent = String(repriced.count) + '/' + String(repriced.max_slots || 6);
+      });
+    }, undefined);
   }
 
   function evaluateDualDiscount(items) {
@@ -999,12 +1154,23 @@
     return shipClassesPromise;
   }
 
-  function indexLiveItems(items) {
+  function indexLiveItems(items, workerMarket) {
+    var wk = workerMarket ? String(workerMarket).toLowerCase() : '';
+    var mMap = wk ? (liveItemsByMarket[wk] || (liveItemsByMarket[wk] = Object.create(null))) : null;
     (Array.isArray(items) ? items : []).forEach(function (it) {
       if (!it) return;
-      if (it.product_id) liveItemById[String(it.product_id)] = it;
-      if (it.sku_id) liveItemById[String(it.sku_id)] = it;
-      if (it.handle) liveItemById[String(it.handle)] = it;
+      if (it.product_id) {
+        liveItemById[String(it.product_id)] = it;
+        if (mMap) mMap[String(it.product_id)] = it;
+      }
+      if (it.sku_id) {
+        liveItemById[String(it.sku_id)] = it;
+        if (mMap) mMap[String(it.sku_id)] = it;
+      }
+      if (it.handle) {
+        liveItemById[String(it.handle)] = it;
+        if (mMap) mMap[String(it.handle)] = it;
+      }
     });
   }
 
@@ -1158,7 +1324,7 @@
           });
         });
 
-        indexLiveItems(items);
+        indexLiveItems(items, mctx.workerMarket);
         var liveOut = {
           ok: true,
           sourceMode: 'live_bundle_worker',
@@ -1178,7 +1344,7 @@
       }
 
       var fallbackItems = buildFallbackCatalogItems(mctx, sc);
-      indexLiveItems(fallbackItems);
+      indexLiveItems(fallbackItems, mctx.workerMarket);
       return {
         ok: true,
         fallback: true,
@@ -1201,14 +1367,11 @@
     var d = getDriver();
     var s = getStore();
     var mctx = resolveMarketContext(opts.market);
-    var items = (Array.isArray(opts.items) ? opts.items : getActiveBoxSlots(s)).map(enrichSlotWithLiveMeta);
-    var eligible = items.filter(function (it) { return it && it.bundle_eligible !== false; });
-    var count = opts.count !== undefined
-      ? Number(opts.count)
-      : eligible.reduce(function (sum, it) { return sum + Math.max(1, Number(it.qty || it.quantity || 1)); }, 0);
-    var subtotalMinor = eligible.reduce(function (sum, it) {
-      return sum + Number(it.price_minor || 0) * Math.max(1, Number(it.qty || it.quantity || 1));
-    }, 0);
+    var rawItems = Array.isArray(opts.items) ? opts.items : getActiveBoxSlots(s);
+    var repriced = repriceBoxSlotsForMarket(rawItems, mctx.routeMarket);
+    var eligible = repriced.slots.filter(function (it) { return it && it.bundle_eligible !== false; });
+    var count = opts.count !== undefined ? Number(opts.count) : repriced.count;
+    var subtotalMinor = repriced.subtotal_minor;
 
     var collectionId = opts.collection ||
       (eligible[0] && eligible[0].collection_id) ||
@@ -2186,6 +2349,8 @@
     evaluateDualDiscount: evaluateDualDiscount,
     resolveItemFulfillment: resolveItemFulfillment,
     resolveItemImage: resolveItemImage,
+    repriceBoxSlotsForMarket: repriceBoxSlotsForMarket,
+    syncBoxTotalDisplays: syncBoxTotalDisplays,
     fetchShipClassesLive: fetchShipClassesLive,
     fetchBundlePoolLive: fetchBundlePoolLive,
     fetchBundleOfferLive: fetchBundleOfferLive,

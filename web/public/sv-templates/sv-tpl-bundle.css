@@ -177,4 +177,96 @@
       display: block;
     }
   }
+
+  @media (min-width: 960px) {
+    [data-sv-layout="studio-3wing"] .sv-studio-center {
+      justify-content: flex-start;
+      gap: 14px;
+    }
+
+    [data-sv-layout="studio-3wing"] .sv-studio-stage-canvas[data-sv-stage="3d-primary"] {
+      flex: 0 0 460px;
+      height: 460px;
+      max-height: 460px;
+      align-self: stretch;
+      background: var(--sv-paper-subtle) url("/public/sv-copy/samples/home-hero-4000k.webp") center 72% / cover no-repeat;
+    }
+  }
+
+  .sv-bundle-stage-overlay {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    z-index: 6;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 14px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--sv-border-warm);
+    background: rgba(247, 241, 231, 0.94);
+    color: var(--sv-ink);
+    box-shadow: var(--sv-shadow-warm);
+    transition: none;
+  }
+
+  .sv-bundle-stage-overlay__left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .sv-bundle-stage-overlay__thumb {
+    width: 56px;
+    height: 56px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid var(--sv-border-warm);
+    flex-shrink: 0;
+  }
+
+  .sv-bundle-stage-overlay__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .sv-bundle-stage-overlay__eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sv-ink-muted);
+  }
+
+  .sv-bundle-stage-overlay__title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--sv-ink);
+    transition: none;
+  }
+
+  .sv-bundle-stage-overlay__sub {
+    font-size: 12px;
+    color: var(--sv-ink-muted);
+    transition: none;
+  }
+
+  .sv-bundle-stage-overlay__btn {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--sv-ink);
+    background: var(--sv-ink);
+    color: var(--sv-paper);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
 }
