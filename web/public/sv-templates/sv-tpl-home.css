@@ -519,6 +519,12 @@
       margin-bottom: 0;
     }
 
+    [data-sv-template="home-v2"] .sv-home-hero__meta {
+      padding-right: 84px;
+      flex-wrap: wrap;
+      white-space: normal;
+    }
+
     [data-sv-template="home-v2"] .sv-editorial-figure--offset {
       margin-top: 0;
     }
@@ -565,8 +571,10 @@
   }
 
   /* Run 1-A: Below-the-fold content-visibility: auto (static SEO grid, 0 footer layout shift) */
-  [data-sv-template="home-v2"] .sv-home-seo-desktop {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 130px;
+  @media (max-height: 1200px) {
+    [data-sv-template="home-v2"] .sv-home-seo-desktop {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 130px;
+    }
   }
 }

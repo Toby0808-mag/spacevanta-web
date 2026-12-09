@@ -95,47 +95,11 @@
     ].join('\n');
   }
 
-  function fabHasDirectTextOverlap(fabEl) {
-    if (!fabEl || fabEl.hidden || typeof document.elementsFromPoint !== 'function' || typeof document.createRange !== 'function') return false;
-    var fr = fabEl.getBoundingClientRect();
-    if (!fr.width || !fr.height) return false;
-    var seen = [];
-    var xs = [fr.left + 2, fr.left + fr.width * 0.5, fr.right - 2];
-    var ys = [fr.top + 1, fr.top + fr.height * 0.5, fr.bottom - 1];
-    var range = document.createRange();
-    for (var xi = 0; xi < xs.length; xi++) {
-      for (var yi = 0; yi < ys.length; yi++) {
-        var els = document.elementsFromPoint(xs[xi], ys[yi]) || [];
-        for (var ei = 0; ei < els.length; ei++) {
-          var el = els[ei];
-          if (!el || el === fabEl || fabEl.contains(el) || seen.indexOf(el) !== -1) continue;
-          seen.push(el);
-          if (el === document.body || el === document.documentElement) continue;
-          if (el.closest && el.closest('[hidden], .sv-seo-fold:not([open]), dialog:not([open]), .sv-help-backdrop[hidden]')) continue;
-          for (var ci = 0; ci < el.childNodes.length; ci++) {
-            var ch = el.childNodes[ci];
-            if (!ch || ch.nodeType !== 3 || !ch.nodeValue || !ch.nodeValue.trim()) continue;
-            range.selectNodeContents(ch);
-            var rects = range.getClientRects();
-            for (var ri = 0; ri < rects.length; ri++) {
-              var tr = rects[ri];
-              if (!tr.width || !tr.height) continue;
-              if (Math.min(fr.right, tr.right) - Math.max(fr.left, tr.left) > 0.5 && Math.min(fr.bottom, tr.bottom) - Math.max(fr.top, tr.top) > 0.5) {
-                return true;
-              }
-            }
-          }
-        }
-      }
-    }
-    return false;
-  }
-
   function syncHelpFabClearance() {
     if (!ui.fabEl || ui.fabEl.hidden) return;
     var vw = global.innerWidth || 1440;
     var vh = global.innerHeight || 900;
-    var baseBottom = vw <= 959 ? 10 : 20;
+    var baseBottom = vw <= 959 ? 14 : 20;
     var liftPx = 0;
     var studioRight = document.querySelector('[data-sv-studio-right]');
     var placeLeft = !!(studioRight && !studioRight.hidden && studioRight.getBoundingClientRect().width > 0 && vw >= 960);
@@ -146,39 +110,28 @@
       ui.fabEl.style.left = 'auto';
       ui.fabEl.style.right = '';
     }
-    var z1Nodes = document.querySelectorAll('[data-sv-zone="Z1"], [data-sv-z-zone="Z1"]');
-    Array.prototype.forEach.call(z1Nodes, function (z) {
+    var fixedBarNodes = document.querySelectorAll('[data-sv-zone="Z1"], [data-sv-z-zone="Z1"], .sv-z1-hud, .sv-studio-right-rail, [data-sv-studio-right]');
+    Array.prototype.forEach.call(fixedBarNodes, function (z) {
       if (!z || z.hidden || (z.closest && z.closest('[hidden]'))) return;
+      if (z.getAttribute && z.getAttribute('data-sv-sheet-state') === 'expanded') return;
       var zr = z.getBoundingClientRect();
       if (!zr.width && !zr.height) return;
       var cs = global.getComputedStyle ? global.getComputedStyle(z) : null;
       var pos = cs ? cs.position : '';
-      var isStickyBar = pos === 'fixed' || pos === 'sticky' || !!(z.closest && z.closest('.sv-z1-hud'));
-      if (!isStickyBar) return;
+      var isFixedBar = pos === 'fixed' || pos === 'sticky' || !!(z.closest && z.closest('.sv-z1-hud'));
+      if (!isFixedBar) return;
       var overlapsSide = placeLeft ? (zr.left <= 260) : (zr.right >= (vw - 260));
-      var nearBottom = zr.bottom >= (vh - 140) && zr.top <= vh;
+      var nearBottom = zr.bottom >= (vh - 220) && zr.top <= vh && zr.top > (vh * 0.45);
       if (overlapsSide && nearBottom) {
-        var neededLift = Math.ceil((vh - zr.top + 20) - baseBottom);
-        if (neededLift > liftPx && neededLift <= 160) {
+        var neededLift = Math.ceil((vh - zr.top + 18) - baseBottom);
+        if (neededLift > liftPx && neededLift <= 220) {
           liftPx = neededLift;
         }
       }
     });
-    if (vw <= 959) {
-      var candidateOffsets = [0, 34, 64, 80, 96];
-      var chosenLift = liftPx;
-      for (var ci = 0; ci < candidateOffsets.length; ci++) {
-        var tryLift = Math.min(112, liftPx + candidateOffsets[ci]);
-        ui.fabEl.style.setProperty('--sv-help-fab-lift', (-tryLift) + 'px');
-        if (!fabHasDirectTextOverlap(ui.fabEl)) {
-          chosenLift = tryLift;
-          break;
-        }
-      }
-      liftPx = chosenLift;
-    }
     ui.fabEl.style.setProperty('--sv-help-fab-lift', (-liftPx) + 'px');
     ui.fabLiftPx = liftPx;
+    ui.fabDockedAboveBar = liftPx > 0;
   }
 
   function nodeTouchesAscensionOrHud(nodeList) {
@@ -413,6 +366,21 @@
       if (e && e.key === 'Escape' && ui.open) closeHelp();
     });
     global.addEventListener('resize', syncHelpFabClearance, { passive: true });
+    var scrollFadeTimer = null;
+    global.addEventListener('scroll', function () {
+      if (!ui.fabEl || ui.fabEl.hidden) return;
+      if ((global.innerWidth || 1440) > 959) {
+        if (ui.fabEl.classList.contains('is-sv-help-reading')) ui.fabEl.classList.remove('is-sv-help-reading');
+        return;
+      }
+      if (!ui.fabEl.classList.contains('is-sv-help-reading')) {
+        ui.fabEl.classList.add('is-sv-help-reading');
+      }
+      if (scrollFadeTimer) clearTimeout(scrollFadeTimer);
+      scrollFadeTimer = setTimeout(function () {
+        if (ui.fabEl) ui.fabEl.classList.remove('is-sv-help-reading');
+      }, 220);
+    }, { passive: true });
     if (document.readyState === 'complete') syncHelpFabClearance();
     else global.addEventListener('load', syncHelpFabClearance, { once: true });
 
@@ -480,7 +448,9 @@
       postalCode: ui.postalCode,
       policyLite: isPolicyLitePage(),
       hasFab: !!(ui.fabEl && !ui.fabEl.hidden),
-      fabBottomPx: ui.fabEl ? (((global.innerWidth || 1440) <= 959 ? 10 : 20) + Number(ui.fabLiftPx || 0)) + 'px' : null
+      fabBottomPx: ui.fabEl ? (((global.innerWidth || 1440) <= 959 ? 14 : 20) + Number(ui.fabLiftPx || 0)) + 'px' : null,
+      fabLiftPx: Number(ui.fabLiftPx || 0),
+      fabDockedAboveBar: !!ui.fabDockedAboveBar
     };
   }
 

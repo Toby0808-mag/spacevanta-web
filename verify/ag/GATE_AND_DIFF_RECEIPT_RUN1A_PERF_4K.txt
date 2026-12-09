@@ -1,8 +1,8 @@
-=== BATCH 1 RUN 1-A + PATCH-RUN1A-R1 + PATCH-RUN1A-R2 GATE & ZERO-DIFF RECEIPT ===
+=== BATCH 1 RUN 1-A + PATCH-RUN1A-R1 + PATCH-RUN1A-R2 + PATCH-RUN1A-FINAL GATE & ZERO-DIFF RECEIPT ===
 Branch: ag/theme-v2-bedrock-deep
 Bedrock Anchor: 7b25f17
 Stage 4-B Baseline SHA: 0c70156e67b3ca77322254b89e073cdbe1d45928
-Pre-receipt Commit SHA: 6a4ea7b526049e9bc597f404d2e19744f7e8f05d
+Pre-receipt Commit SHA: 99e80f55df66662fa8825a1f61c53d6f8aed8422
 
 === 1. STRICT_HEX=1 bash scripts/check_gates.sh main HEAD ag/theme-v2-bedrock-deep ===
 OK: requests passed
@@ -19,47 +19,57 @@ OK: 非最终版交付（无 FINAL.md），跳过最终版闸
 OK: tool-policy passed (ag/theme-v2-bedrock-deep, scanned 60 files)
 OK: gates passed (ag)
 
-=== 2. git diff --stat 0c70156e67..HEAD (tail 55) ===
+=== 2. git diff --stat 0c70156e67..HEAD (tail 65) ===
+ .../templates/sv-page-home.html/CODE_CHECKLIST.md  |   14 +-
+ .../sv-page-journal-v2.html/CODE_CHECKLIST.md      |   12 +-
+ .../sv-page-lab-reports-v2.html/CODE_CHECKLIST.md  |   12 +-
+ .../sv-page-mto-v2.html/CODE_CHECKLIST.md          |   12 +-
+ .../sv-page-pdp-v2.html/CODE_CHECKLIST.md          |   12 +-
+ .../sv-page-privilege-v2.html/CODE_CHECKLIST.md    |   12 +-
+ .../sv-page-scene-v2.html/CODE_CHECKLIST.md        |   12 +-
+ .../sv-page-system-v2.html/CODE_CHECKLIST.md       |   12 +-
+ .../sv-page-trust-policy-v2.html/CODE_CHECKLIST.md |   12 +-
+ .../sv-spatial-studio-shell.html/CODE_CHECKLIST.md |   12 +-
  delivery/ag-theme-v2-bedrock-deep/ANCHOR.md        |   90 +-
  delivery/ag-theme-v2-bedrock-deep/GLOBAL_SCAN.md   |    2 +-
  delivery/ag-theme-v2-bedrock-deep/MANIFEST.md      |   16 +
- delivery/ag-theme-v2-bedrock-deep/TOOLS.md         |   19 +-
+ delivery/ag-theme-v2-bedrock-deep/TOOLS.md         |   23 +-
  .../packages/Stage4B_LiveCutover_SHA256SUMS.txt    |    1 +
  .../Stage4B_LiveCutover_WebIncrement_0c70156.zip   |  Bin 0 -> 91020 bytes
  .../UPLOAD_SOURCE.md"                              |   15 +-
- learning/antigravity/LEARNING_LOG.md               |    4 +
+ learning/antigravity/LEARNING_LOG.md               |    5 +
  verify/ag/ANCHOR_STAGE4B_TO_BATCH1.md              |   46 +
- verify/ag/GATE_AND_DIFF_RECEIPT_RUN1A_PERF_4K.txt  |  179 ++
- verify/ag/GATE_AND_DIFF_RECEIPT_STAGE4B.txt        |  362 +--
- verify/ag/VERIFY_RUN1A_PERF_4K.md                  |  138 +
- verify/ag/run1a_perf_4k_report.json                | 1667 ++++++++++++
- .../01_run1a_home_4k_desktop_3840x2160.png         |  Bin 0 -> 1062572 bytes
- .../02_run1a_home_retina4k_mobile_375x812_dpr3.png |  Bin 0 -> 971757 bytes
- .../03_run1a_bundle_4k_stage_desktop_1440x900.png  |  Bin 0 -> 456774 bytes
- ...run1a_cart_zero_regression_desktop_1440x900.png |  Bin 0 -> 151764 bytes
- .../05_run1a_pdp_macro_4k_desktop_3840x2160.png    |  Bin 0 -> 786008 bytes
- ...un1a_pdp_macro_retina4k_mobile_375x812_dpr3.png |  Bin 0 -> 1293081 bytes
- ..._run1a_collection_grid_4k_desktop_3840x2160.png |  Bin 0 -> 544522 bytes
- ...ollection_grid_retina4k_mobile_375x812_dpr3.png |  Bin 0 -> 321163 bytes
- .../09_run1a_scene_mto_4k_desktop_3840x2160.png    |  Bin 0 -> 870277 bytes
- ...0_run1a_bundle_retina4k_mobile_375x812_dpr3.png |  Bin 0 -> 478088 bytes
+ verify/ag/GATE_AND_DIFF_RECEIPT_RUN1A_PERF_4K.txt  |  114 +
+ verify/ag/GATE_AND_DIFF_RECEIPT_STAGE4B.txt        |  362 +-
+ verify/ag/VERIFY_RUN1A_PERF_4K.md                  |  157 +
+ verify/ag/run1a_perf_4k_report.json                | 1868 +++++++++
+ .../01_run1a_home_4k_desktop_3840x2160.png         |  Bin 0 -> 1253211 bytes
+ .../02_run1a_home_retina4k_mobile_375x812_dpr3.png |  Bin 0 -> 973702 bytes
+ .../03_run1a_bundle_4k_stage_desktop_1440x900.png  |  Bin 0 -> 456752 bytes
+ ...run1a_cart_zero_regression_desktop_1440x900.png |  Bin 0 -> 151670 bytes
+ .../05_run1a_pdp_macro_4k_desktop_3840x2160.png    |  Bin 0 -> 786027 bytes
+ ...un1a_pdp_macro_retina4k_mobile_375x812_dpr3.png |  Bin 0 -> 1285813 bytes
+ ..._run1a_collection_grid_4k_desktop_3840x2160.png |  Bin 0 -> 541631 bytes
+ ...ollection_grid_retina4k_mobile_375x812_dpr3.png |  Bin 0 -> 315325 bytes
+ .../09_run1a_scene_mto_4k_desktop_3840x2160.png    |  Bin 0 -> 870183 bytes
+ ...0_run1a_bundle_retina4k_mobile_375x812_dpr3.png |  Bin 0 -> 479024 bytes
  .../fx/component/sv-fx-sfx2-components.css         |   12 +-
  .../fx/component/sv-fx-sfx2-components.js          |   48 +-
  .../sv-driver/fx/page/sv-fx-page-spatial-v2.css    |    6 +-
  .../sv-driver/fx/page/sv-fx-page-spatial-v2.js     |  107 +-
- web/public/sv-templates/sv-customer-help.css       |   16 +-
- web/public/sv-templates/sv-customer-help.js        |  127 +-
+ web/public/sv-templates/sv-customer-help.css       |   29 +-
+ web/public/sv-templates/sv-customer-help.js        |  107 +-
  .../sv-templates/sv-spatial-foundation-v2.js       |  150 +-
  .../sv-templates/sv-spatial-render-kernel.js       |   11 +-
  web/public/sv-templates/sv-surface-debox-v2.css    |   71 +-
  web/public/sv-templates/sv-tpl-bundle.css          |   32 +-
  web/public/sv-templates/sv-tpl-bundle.js           |   67 +-
- web/public/sv-templates/sv-tpl-cart.css            |   72 +
+ web/public/sv-templates/sv-tpl-cart.css            |  100 +
  web/public/sv-templates/sv-tpl-cart.js             |  168 +-
- web/public/sv-templates/sv-tpl-collection.css      |   39 +
+ web/public/sv-templates/sv-tpl-collection.css      |   44 +-
  web/public/sv-templates/sv-tpl-collection.js       |  192 +-
- web/public/sv-templates/sv-tpl-home.css            |   62 +-
- web/public/sv-templates/sv-tpl-home.js             |  142 +-
+ web/public/sv-templates/sv-tpl-home.css            |   70 +-
+ web/public/sv-templates/sv-tpl-home.js             |  156 +-
  web/public/sv-templates/sv-tpl-mto.css             |    8 +
  web/public/sv-templates/sv-tpl-mto.js              |   27 +-
  web/public/sv-templates/sv-tpl-pdp.css             |   35 +
@@ -69,17 +79,17 @@ OK: gates passed (ag)
  web/public/sv-templates/sv-tpl-privilege.css       |   44 +-
  web/public/sv-templates/sv-tpl-privilege.js        |   45 +-
  web/public/sv-templates/sv-tpl-runtime-audit.js    |  108 +
- web/public/sv-templates/sv-tpl-runtime-commerce.js | 1074 ++++++++
- web/public/sv-templates/sv-tpl-runtime.js          | 2703 +++-----------------
+ web/public/sv-templates/sv-tpl-runtime-commerce.js | 1074 +++++
+ web/public/sv-templates/sv-tpl-runtime.js          | 2703 ++-----------
  web/public/sv-templates/sv-tpl-scene.css           |   39 +
  web/public/sv-templates/sv-tpl-scene.js            |  100 +-
  web/sections/sv-page-home.html                     |   22 +-
- 137 files changed, 6134 insertions(+), 3564 deletions(-)
+ 137 files changed, 6327 insertions(+), 17781 deletions(-)
 
 === 3. ZERO-DIFF PROOFS (31 LOCKS vs 0c70156e67 & 7b25f17) ===
-web/theme.config.json -> diff_vs_0c70156e67_bytes=0 (0 = 0 bytes diff)
-links/LINKS.md -> diff_vs_0c70156e67_bytes=0 (0 = 0 bytes diff)
-web/sections/sv-page-mto-v2.html -> diff_vs_0c70156e67_bytes=0 (0 = 0 bytes diff)
+web/theme.config.json -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=1930 (0 = 0 bytes diff)
+links/LINKS.md -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=3091 (0 = 0 bytes diff)
+web/sections/sv-page-mto-v2.html -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=1758 (0 = 0 bytes diff)
 web/layout/theme.html -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=0 (0 = 0 bytes diff)
 web/theme.schema.json -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=0 (0 = 0 bytes diff)
 web/public/sv-dna/dna.css -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=0 (0 = 0 bytes diff)

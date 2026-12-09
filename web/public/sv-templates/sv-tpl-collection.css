@@ -34,8 +34,9 @@
 
   .sv-col-hint-bar a {
     font-weight: 700;
-    color: var(--sv-seam);
-    text-decoration: none;
+    color: var(--sv-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .sv-col-header {

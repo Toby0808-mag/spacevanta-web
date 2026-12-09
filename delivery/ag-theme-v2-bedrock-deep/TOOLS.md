@@ -44,3 +44,7 @@ DATE: 2026-12-09
 - Authorized Tool Registry Scope: `T01, T04, T05, T09, T10, T12`.
 - `T01` (`node`, `python3`, `git`, `bash`): `node --check`, micro-kernel byte check (`37,903 B raw / 12,385 B gz <= 38.5 KB / 12.5 KB`), 31 zero-diff path verification (`sv-page-mto-v2.html = 0 B diff`), `learning_log.py`, `code_checklist.py submit`, `delivery_manifest.py make`, and `STRICT_HEX=1 bash scripts/check_gates.sh`.
 - `T04` + `T05` + `T09` (`playwright` Chromium CDP + WebKit): Full 13-template `Desktop 3840x2160 x Mobile 375x812@DPR3` matrix (`13/13 CLS=0`, `13/13 LT=0`, `13/13 INP<=76.7ms`, `13/13 OX=0`, `13/13 FAB=0/0`, `6/6` focal routes `3840w`, `consoleErrors=0`, `10/10` PNGs `0px #FFFFFF`).
+
+## Batch 1 · Run 1-A PATCH-RUN1A-FINAL Closeout (R1A-FIN-01 ~ R1A-FIN-03)
+- `T01` (`node`, `python3`, `git`, `bash`): `node --check`, micro-kernel byte check (`37,903 B raw / 12,385 B gz`), 31 zero-diff lock verification, `learning_log.py`, `code_checklist.py submit`, `delivery_manifest.py make`, and `STRICT_HEX=1 bash scripts/check_gates.sh`.
+- `T04` + `T05` + `T09` (`playwright` Chromium CDP + WebKit): Re-verified 4K Home eager Scene decode (`7/7` viewport imgs decoded), Collection ink-underlined hint link, deterministic mobile Customer Help FAB docking across all 13 templates (`13/13 deterministicDockPass=true`, `13/13 CLS=0`, `13/13 LT=0`, `13/13 Chromium/WebKit OX=0`), and `10/10` lossless PNG `0px #FFFFFF` audit.

@@ -136,3 +136,22 @@
 ### 31 项零差异硬锁 (`0 bytes diff` vs `0c70156e67` & `7b25f17`)
 - 原 30 项锁（18 Stage 1 冻结地基文件、`sv-fx-source-core.js`、`web/theme.config.json`、`links/LINKS.md`、`web/sections/sv-page-bundle-v2.html`、只读 3D 资产、`workers/`、`contracts/`、`protected-data.json`、`design/`、`web/templates/`、`.gitignore`、`tools/TOOL_POLICY.json`）**全部 `0 bytes diff`**；
 - **新增 Lock #31**: `web/sections/sv-page-mto-v2.html` 保持 **`0 bytes diff`**。
+
+---
+
+## 8. PATCH-RUN1A-FINAL 终审收尾封账（R1A-FIN-01 ~ R1A-FIN-03）
+- **`R1A-FIN-01`（4K 首页底左 Scene 首屏解码清零）**：在 `web/public/sv-templates/sv-tpl-home.js` 为进入 `3840x2160` 首屏折线内（`innerHeight >= 1400` 或距视口顶部 `< innerHeight + 120`）的 `[data-sv-home-scene-img]` 开启 `eager: in4kFold` + `loading="eager"` + `decoding="sync"` + `img.decode()`，并将 `sv-tpl-home.css` 的 `.sv-home-seo-desktop` `content-visibility: auto` 收口至 `@media (max-height: 1200px)`。实测 Home `3840x2160` 视口内 `7/7` 可见图片 `allCompleteAndLoaded: true`，`sceneImg` 命中 `w=3840&h=3840`（`loading: eager`、`decoding: sync`、`naturalWidth: 2048`），`lcpMs: 526.2`，`cls: 0`，`longTasksOver50msCount: 0`，`p95InpMs: 13.2`；`01_run1a_home_4k_desktop_3840x2160.png` 底左 `Morning Pour-Over Desk` 实拍完整渲染。
+- **`R1A-FIN-02`（Collection 蓝字链接改深墨下划线）**：在 `web/public/sv-templates/sv-tpl-collection.css` 将 `.sv-col-hint-bar a`（`Open Bundle Studio`）由 `--sv-seam` 蓝字无下划线改为 `color: var(--sv-ink); text-decoration: underline; text-underline-offset: 3px;`。实测 `color: rgb(37, 35, 33)`、`textDecorationLine: underline`（`inkUnderlinedPass: true`），`07` / `08` 彻底清零小号蓝字链接违规。
+- **`R1A-FIN-03`（废除叶子文本抬升，建立移动端 Customer Help 确定性停靠）**：
+  * 删除 `web/public/sv-templates/sv-customer-help.js` 的 `fabHasDirectTextOverlap` 逐文本碰撞及 `candidateOffsets` 上移循环；
+  * 固定底栏页面（`bundle`、`mto`、`scene`、`privilege`，均含 `.sv-z1-hud` / 折叠态 `.sv-studio-right-rail`）按 `--sv-help-fab-lift`（GPU `transform: translate3d`）稳定停靠于顶层固定底栏上方 `18px`（`fixedBarClearancePx: 18`、`fabFixedBarOverlapPx: 0`）；
+  * 无固定底栏页面（`home`、`pdp`、`collection`、`cart`、`journal`、`lab-reports`、`about`、`system-search`）一律稳态停靠视口右下角 `bottom: calc(14px + env(safe-area-inset-bottom, 0px)); right: 12px;`（`fabLiftPx: 0`、`bottomGapPx: 14`、`rightGapPx: 12`），`06`（PDP）与 `08`（Collection）不再跳入 `$28.00` 价格区或商品主图；配合移动端主动滚动轻量半透明退让（`.is-sv-help-reading`，遵守 `prefers-reduced-motion`）、`sv-customer-help.css` 底栏安全留白（`body padding-bottom: 56px` / `footer padding-bottom: 84px`）及 `sv-tpl-home.css` 的 `.sv-home-hero__meta`（`padding-right: 84px`），达成 **`13/13` 全部 `deterministicDockPass: true` 与 `fabBottomTextOverlapPx: 0`**（`02` 首页 `fabTextOverlapPx: 0`；`trust-policy` `policy-lite` 零挂载）。
+- **Desktop 4K Zero-CLS 同步加固**：在 `sv-tpl-cart.css`（`@media (min-width: 960px)`）补齐 `.sv-cart-mini-slots`、`[data-sv-cart-standalone-group]`（`min-height: 245px`）、`.sv-cart-postcode-bar`（`min-height: 136px`）、`.sv-cart-row strong` / `.sv-cart-postcode-badge`（`min-width: 168px`）与 `guide-cart-flow` 占位预留，Cart Desktop `3840x2160` 实测 `CLS === 0`。
+- **终审全量复验总览（`run1a_perf_4k_report.json`）**：`sv-tpl-runtime.js` 微核保持 `37,903 B raw / 12,385 B gz`（较 `104,294 B` 净减 `66,391 B raw / -63.66%`）；`13/13` 模版 `Desktop 3840x2160`（`LCP 81.2–562.8ms`、`INP 0–62.1ms`、`CLS: 0`、`LT: 0`、`OX: 0`）× `Mobile 375x812 @ DPR3`（`CLS: 0`、`LT: 0`、`Chromium/WebKit OX: 0`、`deterministicDockPass: true`）全绿；`consoleErrorsCount: 0`、`pageErrorsCount: 0`、`above4kRequestsCount: 0`、`10/10` 无损 `.png` 截图全部 `pureWhitePixels === 0`。
+
+| 刷新交付截图 | 视口 / 分辨率 | 总像素数 | 纯白 `#FFFFFF` 像素数 | 状态 |
+| :--- | :---: | :---: | :---: | :---: |
+| `01_run1a_home_4k_desktop_3840x2160.png` | Desktop `3840x2160` | `8,294,400` | **`0`** | PASS |
+| `06_run1a_pdp_macro_retina4k_mobile_375x812_dpr3.png` | Mobile `375x812 @ DPR3` (`1125x2436`) | `2,740,500` | **`0`** | PASS |
+| `07_run1a_collection_grid_4k_desktop_3840x2160.png` | Desktop `3840x2160` | `8,294,400` | **`0`** | PASS |
+| `08_run1a_collection_grid_retina4k_mobile_375x812_dpr3.png` | Mobile `375x812 @ DPR3` (`1125x2436`) | `2,740,500` | **`0`** | PASS |

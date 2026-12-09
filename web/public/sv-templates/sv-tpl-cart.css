@@ -664,8 +664,36 @@
     }
 
     [data-sv-cart-standalone-group] {
-      min-height: 242px;
+      min-height: 245px;
       box-sizing: border-box;
+    }
+
+    .sv-cart-mini-slots {
+      min-height: 8px;
+    }
+
+    .sv-cart-postcode-bar {
+      min-height: 136px;
+      box-sizing: border-box;
+    }
+
+    .sv-cart-row strong {
+      min-height: 22px;
+      min-width: 168px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      display: inline-block;
+    }
+
+    .sv-cart-postcode-badge {
+      min-width: 168px;
+      text-align: center;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+
+    .sv-cart-main > .sv-cart-shell:not(:has(> [data-sv-fx-carrier="inline:guide-cart-flow"])) {
+      padding-bottom: 114px;
     }
 
     [data-sv-cart-priv-wall] {

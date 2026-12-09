@@ -366,10 +366,24 @@
               sceneImgEl.setAttribute('data-sv-fallback-src', fbScene);
               delete sceneImgEl.dataset.svFallbackTried;
               delete sceneImgEl.dataset.sv4kFb;
+              var in4kFold = (global.innerHeight || 900) >= 1400 || (sceneImgEl.getBoundingClientRect && sceneImgEl.getBoundingClientRect().top < (global.innerHeight || 900) + 120);
               if (rt && typeof rt.apply4kResponsiveImage === 'function') {
-                rt.apply4kResponsiveImage(sceneImgEl, scene.heroImage, { slot: 'stage-focus', fallbackSrc: fbScene });
+                rt.apply4kResponsiveImage(sceneImgEl, scene.heroImage, {
+                  slot: 'stage-focus',
+                  fallbackSrc: fbScene,
+                  eager: in4kFold
+                });
               } else {
                 sceneImgEl.src = scene.heroImage;
+              }
+              if (in4kFold) {
+                sceneImgEl.loading = 'eager';
+                sceneImgEl.setAttribute('loading', 'eager');
+                sceneImgEl.decoding = 'sync';
+                sceneImgEl.setAttribute('decoding', 'sync');
+                if (typeof sceneImgEl.decode === 'function') {
+                  sceneImgEl.decode().catch(function () {});
+                }
               }
               sceneImgEl.alt = scene.title;
             };
