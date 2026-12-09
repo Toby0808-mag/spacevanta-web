@@ -1,6 +1,6 @@
 TOOLS_USED: T01, T04
 BRANCH: ag/theme-v2-bedrock-deep
-DATE: 2026-12-08
+DATE: 2026-12-09
 
 - T01: Node.js syntax check (`node --check`), gzip budget audit (`sv-fx-source-core.js` `10,738 B <= 10,752 B` zero bloat; `sv-fx-sfx2-components.js` `7,248 B <= 12,288 B`), zero bare Hex & zero `!important` scan, `REGISTRY_EXT_v2.json` `schema_version: 2.3.0` (8 pure SFX-2 entries merged), Git diff audits (`0 bytes diff` on all 18 Stage 1 frozen `L5@v02` files), `code_checklist.py submit`, `delivery_manifest.py make`, and `STRICT_HEX=1 bash scripts/check_gates.sh`.
 - T04: Local `127.0.0.1` headless Playwright Chromium unified mainline regression: numeric Web Vitals (`CLS: 0`, `lcpDeltaMs: 8.2 <= 30ms`, `maxLongTaskMs: 0 <= 50ms`), `SFX-2-FEEDBACK-DRAWER` (3s Undo toast, Lab archive drawer Escape close, compare slider `75%` clipPath/transform), `SFX-2-CARD-EMERGENCE` (Collection active + PDP default I0 excluded + opt-in allowed), all 8 SFX-2 plugins active during Bundle & MTO 3D drag (`SVFrameClock` ambient yield `17` / `15` frames + `500ms` auto `idle-paused` + `0.0%` SEO SHA-256 drift + hostile tamper self-heal), `/checkout` `LOCK-Z0` abort, and `5/5` unified screenshots `0 px #FFFFFF` (`consoleErrors: 0`, `pageErrors: 0`).
@@ -30,3 +30,8 @@ DATE: 2026-12-08
 - `node` + `playwright` (native Apple Metal WebGL2 dual-viewport + reduced-motion + 11 pure-white-audited PNGs; `overflowX: 0`, `endTransformsNone: true`)
 - `python3` (`scripts/learning_log.py`, `scripts/code_checklist.py`, `scripts/delivery_manifest.py`, `scripts/delivery_final.py pack`)
 - `bash` (`STRICT_HEX=1 bash scripts/check_gates.sh main ag/theme-v2-bedrock-deep ag/theme-v2-bedrock-deep`)
+
+## Stage 4-B Frontend Live Cutover (Bundle-r004 × Shipping 001H-R47.1 × Postcode 4-State Gate × SVCustomerHelp)
+- `node` (`node --check` syntax checks + `verify_stage4b.mjs` dual-viewport live Worker integration, 4+1 modes, Remote surcharge under Free Base DDP, Restricted checkout lock + Cart Drawer sync + `reqSeq` unlock, 3000ms fault drill, 8 PNG pixel audit)
+- `python3` (`scripts/learning_log.py`, `scripts/code_checklist.py`, `scripts/delivery_manifest.py`)
+- `bash` (`STRICT_HEX=1 bash scripts/check_gates.sh main HEAD ag/theme-v2-bedrock-deep`)

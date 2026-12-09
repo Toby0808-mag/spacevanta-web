@@ -1,0 +1,288 @@
+/* ============================================================================
+ * Space Vanta Theme v2.0 — Stage 4-B: Global Customer Service Help Drawer
+ * Path: web/public/sv-templates/sv-customer-help.css
+ * 100% inside @layer sv.template | 0 bare Hex | 0 !important | 0 pure white
+ * ============================================================================ */
+@layer sv.template {
+  .sv-help-fab {
+    position: fixed;
+    right: 20px;
+    bottom: var(--sv-help-fab-bottom, 20px);
+    z-index: 45;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--sv-ink);
+    background: var(--sv-surface-warm);
+    color: var(--sv-ink);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.2;
+    box-shadow: var(--sv-shadow-warm);
+    cursor: pointer;
+    transition: none;
+  }
+
+  .sv-help-fab[hidden] {
+    display: none;
+  }
+
+  .sv-help-fab:focus-visible,
+  .sv-help-btn:focus-visible,
+  .sv-help-tab:focus-visible,
+  .sv-help-close:focus-visible {
+    outline: 2px solid var(--sv-seam);
+    outline-offset: 2px;
+  }
+
+  .sv-help-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(37, 35, 33, 0.42);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 16px;
+    box-sizing: border-box;
+  }
+
+  .sv-help-backdrop[hidden] {
+    display: none;
+  }
+
+  .sv-help-drawer {
+    width: min(460px, 100%);
+    max-width: 100%;
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: var(--sv-paper);
+    color: var(--sv-ink);
+    border: 1px solid var(--sv-border-warm);
+    border-radius: 16px;
+    padding: 20px;
+    box-sizing: border-box;
+    box-shadow: var(--sv-shadow-warm);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: none;
+  }
+
+  .sv-help-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .sv-help-eyebrow {
+    margin: 0 0 4px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sv-ink-muted);
+  }
+
+  .sv-help-title {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.25;
+    color: var(--sv-ink);
+  }
+
+  .sv-help-close {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--sv-border-warm);
+    background: var(--sv-surface-warm);
+    color: var(--sv-ink);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .sv-help-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .sv-help-tab {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--sv-border-warm);
+    background: var(--sv-surface-warm);
+    color: var(--sv-ink);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: none;
+  }
+
+  .sv-help-tab[aria-selected="true"] {
+    border-color: var(--sv-ink);
+    background: var(--sv-paper-subtle);
+    border-left: 3px solid var(--sv-seam);
+    font-weight: 700;
+  }
+
+  .sv-help-panel {
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid var(--sv-border-warm);
+    background: var(--sv-surface-warm);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--sv-ink);
+  }
+
+  .sv-help-panel[hidden] {
+    display: none;
+  }
+
+  .sv-help-panel h3 {
+    margin: 0;
+    font-size: 15px;
+    color: var(--sv-ink);
+  }
+
+  .sv-help-panel p {
+    margin: 0;
+    color: var(--sv-ink-muted);
+  }
+
+  .sv-help-inquiry-box {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--sv-border-warm);
+    background: var(--sv-paper);
+    color: var(--sv-ink);
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .sv-help-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .sv-help-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--sv-ink);
+    background: var(--sv-ink);
+    color: var(--sv-surface-warm);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    max-width: 100%;
+    box-sizing: border-box;
+    transition: none;
+  }
+
+  .sv-help-btn--ghost {
+    background: var(--sv-paper);
+    color: var(--sv-ink);
+    border-color: var(--sv-border-warm);
+  }
+
+  .sv-help-copy-status {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--sv-verified-sage);
+  }
+
+  .sv-help-contact-card {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--sv-border-warm);
+    background: var(--sv-paper);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--sv-ink-muted);
+  }
+
+  .sv-help-contact-card .sv-support-email {
+    display: inline-block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    color: var(--sv-ink);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .sv-help-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+  }
+
+  .sv-help-links a {
+    color: var(--sv-ink);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .sv-help-legal {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.45;
+    color: var(--sv-ink-muted);
+  }
+
+  dialog[data-sv-cart-drawer] [data-sv-checkout-locked="restricted"] {
+    opacity: 0.46;
+    cursor: not-allowed;
+    transition: none;
+  }
+
+  @media (max-width: 959px) {
+    .sv-help-fab {
+      right: 12px;
+      padding: 6px 12px;
+      font-size: 11px;
+    }
+
+    .sv-help-backdrop {
+      padding: 10px;
+      align-items: flex-end;
+    }
+
+    .sv-help-drawer {
+      width: 100%;
+      max-height: calc(100dvh - 20px);
+      padding: 16px;
+    }
+
+    .sv-help-tabs {
+      grid-template-columns: 1fr;
+    }
+  }
+}

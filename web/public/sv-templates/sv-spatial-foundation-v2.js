@@ -283,14 +283,20 @@
     });
   }
 
-  function loadDefaultC03() {
+  function loadDefaultC03(explicitMarket) {
+    var rt = getRuntime();
+    if (!dataPortState.customProvider && rt && typeof rt.createLiveBundleDataPortProvider === 'function') {
+      SVModelDataPort.registerProvider(rt.createLiveBundleDataPortProvider());
+    }
     if (dataPortState.customProvider && typeof dataPortState.customProvider.load === 'function') {
-      return Promise.resolve(dataPortState.customProvider.load()).then(function (items) {
+      return Promise.resolve(dataPortState.customProvider.load(explicitMarket)).then(function (items) {
+        if (typeof dataPortState.customProvider.getSourceMode === 'function') {
+          dataPortState.providerName = String(dataPortState.customProvider.getSourceMode() || dataPortState.providerName);
+        }
         if (Array.isArray(items)) indexItems(items);
         return dataPortState.items;
       });
     }
-    var rt = getRuntime();
     if (rt && typeof rt.fetchC03Metadata === 'function') {
       return rt.fetchC03Metadata().then(function (data) {
         if (data && Array.isArray(data.items)) {
@@ -2297,10 +2303,20 @@
     }
   }
 
+  var lastLoadedMarket = '';
   function boot() {
     if (!isExcludedRoute()) {
-      loadDefaultC03().then(function () {
+      var st = getStore() && typeof getStore().getState === 'function' ? getStore().getState() : null;
+      lastLoadedMarket = (st && st.market) || '';
+      loadDefaultC03(lastLoadedMarket).then(function () {
         wireSpatialSources();
+      });
+      global.addEventListener('sv:eco:change', function (e) {
+        var nextMarket = e && e.detail && e.detail.state ? e.detail.state.market : '';
+        if (nextMarket && nextMarket !== lastLoadedMarket) {
+          lastLoadedMarket = nextMarket;
+          loadDefaultC03(nextMarket);
+        }
       });
     }
   }

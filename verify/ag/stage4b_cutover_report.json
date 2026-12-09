@@ -1,0 +1,845 @@
+{
+  "schema_version": "1.0.0",
+  "stage": "Stage 4-B",
+  "branch": "ag/theme-v2-bedrock-deep",
+  "generated_at": "2026-12-09T06:35:57.783Z",
+  "step0_preflight": {
+    "increment_manifest_base": "7b25f17",
+    "increment_manifest_head": "b37dff1304d096610526955af67ed61f2df63ffc",
+    "increment_deleted_count": 0,
+    "live_shipping_version": "001H-R47.1-AIR-ONLY-GUIDANCE-PRIORITY",
+    "live_bundle_version": "bundle-r004",
+    "remote_schema_verified_paths": [
+      "area.state === \"REMOTE\"",
+      "notices.remoteArea.{message,feeLookupRequired,feeLookupRequiredServices,feeIncludedServices,country,remoteZone}",
+      "groups.<key>.services[i].{finalRateMinor,normalRateMinor,free,capability,currency}"
+    ]
+  },
+  "markets": {
+    "en-us": {
+      "rowCount": 39,
+      "hasCocoaWord": false,
+      "hasHkd": false,
+      "disabledPools": [],
+      "airMtoBadges": [],
+      "dataPortProvider": "live_bundle_worker",
+      "quoteStrip": "Active Box #1: 3/6 pieces · Drop 3 to 6 curated essentials into the 3D tray (\nRoutine Saving\n5%–10%) · Est. $135.85",
+      "firstPrices": [
+        "Regular Coffee & Tea HEIERSI Monk Fruit & Erythritol Sweetener (296 g) $59.00 Remove",
+        "Regular Coffee & Tea Chamomile Flower Herbal Tea Bags $49.00 Remove",
+        "Regular Coffee & Tea Black Coffee Concentrate (7 × 15 mL Sticks) $35.00 Remove"
+      ],
+      "liveOfferTiers": {
+        "count_3": {
+          "sourceMode": "live_bundle_offer",
+          "percent": 5,
+          "code": "SV-ROUTINE-5"
+        },
+        "count_4": {
+          "sourceMode": "live_bundle_offer",
+          "percent": 8,
+          "code": "SV-ROUTINE-8"
+        },
+        "count_6": {
+          "sourceMode": "live_bundle_offer",
+          "percent": 10,
+          "code": "SV-ROUTINE-10"
+        }
+      }
+    },
+    "en-gb": {
+      "rowCount": 39,
+      "hasCocoaWord": false,
+      "hasHkd": false,
+      "disabledPools": [],
+      "airMtoBadges": [],
+      "dataPortProvider": "live_bundle_worker",
+      "quoteStrip": "Active Box #1: 3/6 pieces · 5%\nRoutine Saving\n(SV-ROUTINE-5) unlocked · Est. £135.85",
+      "firstPrices": [
+        "Regular Coffee & Tea HEIERSI Monk Fruit & Erythritol Sweetener (296 g) £47.20 Remove",
+        "Regular Coffee & Tea Chamomile Flower Herbal Tea Bags £39.20 Remove",
+        "Regular Coffee & Tea Black Coffee Concentrate (7 × 15 mL Sticks) £28.00 Remove"
+      ]
+    },
+    "en-ca": {
+      "rowCount": 14,
+      "hasCocoaWord": false,
+      "hasHkd": false,
+      "disabledPools": [
+        "1",
+        "2",
+        "3"
+      ],
+      "airMtoBadges": [],
+      "dataPortProvider": "live_bundle_worker",
+      "quoteStrip": "Active Box #1: 0/6 pieces · Drop 3 to 6 curated essentials into the 3D tray (\nRoutine Saving\n5%–10%) · Est. C$0.00",
+      "firstPrices": [
+        "MTO · 7-Day Bar & Tabletop Micro-Counter Two-Tier Bamboo Coffee Shelf C$162.80 + Add to Box",
+        "Regular Bar & Tabletop 0.1g Compact Pour-Over Coffee Scale with Timer C$135.20 + Add to Box",
+        "Regular Bar & Tabletop No-Drip Borosilicate Syrup & Oil Cruets (Set of 2) C$33.10 + Add to Box"
+      ]
+    }
+  },
+  "shipping_modes": {
+    "mode5_christmas_auto_air": {
+      "diag": {
+        "market": "en-us",
+        "postcodeStatus": "unverified",
+        "postalCode": "",
+        "reqSeq": 3,
+        "timedOutFallback": false,
+        "checkoutLocked": false,
+        "breakdown": {
+          "ok": true,
+          "isRestricted": false,
+          "isCombineConflict": false,
+          "isRemoteArea": false,
+          "areaState": "STANDARD",
+          "areaReason": "default-standard",
+          "unavailableMethodGroups": [],
+          "baseShippingMinor": 2864,
+          "remoteSurchargeMinor": 0,
+          "allBaseFree": false,
+          "remoteFeeLookupRequired": false,
+          "remoteNotice": null,
+          "groupSummaries": [
+            {
+              "key": "regular",
+              "label": "Regular Parcel",
+              "serviceName": "Holiday · Christmas · Air",
+              "capability": "air",
+              "etaLabel": "8–13 business days",
+              "baseMinor": 2864,
+              "remoteMinor": 0,
+              "free": false,
+              "selectedMethod": "air"
+            }
+          ],
+          "primaryTrack": {
+            "capability": "air",
+            "thresholdUsdMinor": 11000,
+            "thresholdLocalMinor": 11000,
+            "remainingUsdMinor": 8200,
+            "remainingLocalMinor": 8200,
+            "unlocked": false,
+            "approximate": false,
+            "progress": 0.2545454545454545,
+            "includedWeightKg": 4,
+            "excessWeightKg": 0
+          },
+          "etaSummary": "8–13 business days",
+          "bundleSeaPerk": {
+            "active": false,
+            "eligible": false,
+            "reason": "combined-sea-not-requested",
+            "combinedRequested": false,
+            "thresholdConfigured": true,
+            "tiers": [
+              {
+                "minUnits": 4,
+                "discountUsd": 2
+              },
+              {
+                "minUnits": 5,
+                "discountUsd": 5
+              },
+              {
+                "minUnits": 6,
+                "freeBaseSea": true
+              }
+            ],
+            "applied": null
+          },
+          "festival": {
+            "festival_id": "christmas",
+            "name": "Christmas",
+            "rules": {
+              "methods": [
+                "air"
+              ],
+              "free_air_usd": 110,
+              "free_air_kg": 4,
+              "free_sea_usd": 45,
+              "air_uplift_pct": 10
+            },
+            "active": true,
+            "mixed": false,
+            "groupKey": "regular"
+          }
+        }
+      },
+      "methodNotice": "Seasonal Air DDP window active for holiday items — automatically switched to Air DDP quote.",
+      "regAirChecked": true
+    },
+    "mode1_split": {
+      "market": "en-us",
+      "postcodeStatus": "standard",
+      "postalCode": "10001",
+      "reqSeq": 8,
+      "timedOutFallback": false,
+      "checkoutLocked": false,
+      "breakdown": {
+        "ok": true,
+        "isRestricted": false,
+        "isCombineConflict": false,
+        "isRemoteArea": false,
+        "areaState": "STANDARD",
+        "areaReason": "default-standard",
+        "unavailableMethodGroups": [],
+        "baseShippingMinor": 5726,
+        "remoteSurchargeMinor": 0,
+        "allBaseFree": false,
+        "remoteFeeLookupRequired": false,
+        "remoteNotice": null,
+        "groupSummaries": [
+          {
+            "key": "regular",
+            "label": "Regular Parcel",
+            "serviceName": "Standard Sea Shipping",
+            "capability": "sea",
+            "etaLabel": "about 25 business days after sailing",
+            "baseMinor": 518,
+            "remoteMinor": 0,
+            "free": false,
+            "selectedMethod": "sea"
+          },
+          {
+            "key": "onDemand",
+            "label": "MTO 7-Day Parcel",
+            "serviceName": "Air Freight",
+            "capability": "air",
+            "etaLabel": "Ships within 7 days · then 8–13 business days",
+            "baseMinor": 2604,
+            "remoteMinor": 0,
+            "free": false,
+            "selectedMethod": "air"
+          },
+          {
+            "key": "airOnly",
+            "label": "Air Only Parcel",
+            "serviceName": "Air Freight",
+            "capability": "air",
+            "etaLabel": "8–13 business days",
+            "baseMinor": 2604,
+            "remoteMinor": 0,
+            "free": false,
+            "selectedMethod": "air"
+          }
+        ],
+        "primaryTrack": {
+          "capability": "sea",
+          "thresholdUsdMinor": 5500,
+          "thresholdLocalMinor": 5500,
+          "remainingUsdMinor": 2700,
+          "remainingLocalMinor": 2700,
+          "unlocked": false,
+          "approximate": false,
+          "progress": 0.509090909090909,
+          "includedWeightKg": null,
+          "excessWeightKg": null
+        },
+        "etaSummary": "about 25 business days after sailing",
+        "bundleSeaPerk": {
+          "active": false,
+          "eligible": false,
+          "reason": "combined-sea-not-requested",
+          "combinedRequested": false,
+          "thresholdConfigured": true,
+          "tiers": [
+            {
+              "minUnits": 4,
+              "discountUsd": 2
+            },
+            {
+              "minUnits": 5,
+              "discountUsd": 5
+            },
+            {
+              "minUnits": 6,
+              "freeBaseSea": true
+            }
+          ],
+          "applied": null
+        },
+        "festival": {
+          "active": false
+        }
+      }
+    },
+    "mode2_combine_match": {
+      "market": "en-us",
+      "postcodeStatus": "standard",
+      "postalCode": "10001",
+      "reqSeq": 11,
+      "timedOutFallback": false,
+      "checkoutLocked": false,
+      "breakdown": {
+        "ok": true,
+        "isRestricted": false,
+        "isCombineConflict": false,
+        "isRemoteArea": false,
+        "areaState": "STANDARD",
+        "areaReason": "default-standard",
+        "unavailableMethodGroups": [],
+        "baseShippingMinor": 2604,
+        "remoteSurchargeMinor": 0,
+        "allBaseFree": false,
+        "remoteFeeLookupRequired": false,
+        "remoteNotice": null,
+        "groupSummaries": [
+          {
+            "key": "combinedNonAir",
+            "label": "Combined Non-Air Parcel",
+            "serviceName": "Standard Sea Shipping",
+            "capability": "sea",
+            "etaLabel": "Ships within 7 days · then about 25 business days after sailing",
+            "baseMinor": 0,
+            "remoteMinor": 0,
+            "free": true,
+            "selectedMethod": "sea"
+          },
+          {
+            "key": "airOnly",
+            "label": "Air Only Parcel",
+            "serviceName": "Air Freight",
+            "capability": "air",
+            "etaLabel": "8–13 business days",
+            "baseMinor": 2604,
+            "remoteMinor": 0,
+            "free": false,
+            "selectedMethod": "air"
+          }
+        ],
+        "primaryTrack": {
+          "capability": "sea",
+          "thresholdUsdMinor": 5500,
+          "thresholdLocalMinor": 5500,
+          "remainingUsdMinor": 0,
+          "remainingLocalMinor": 0,
+          "unlocked": true,
+          "approximate": false,
+          "progress": 1,
+          "includedWeightKg": null,
+          "excessWeightKg": null
+        },
+        "etaSummary": "Ships within 7 days · then about 25 business days after sailing",
+        "bundleSeaPerk": {
+          "active": false,
+          "eligible": false,
+          "reason": "combined-sea-not-requested",
+          "combinedRequested": false,
+          "thresholdConfigured": true,
+          "tiers": [
+            {
+              "minUnits": 4,
+              "discountUsd": 2
+            },
+            {
+              "minUnits": 5,
+              "discountUsd": 5
+            },
+            {
+              "minUnits": 6,
+              "freeBaseSea": true
+            }
+          ],
+          "applied": null
+        },
+        "festival": {
+          "active": false
+        }
+      }
+    },
+    "mode3_combine_conflict": {
+      "diag": {
+        "market": "en-us",
+        "postcodeStatus": "standard",
+        "postalCode": "10001",
+        "reqSeq": 13,
+        "timedOutFallback": false,
+        "checkoutLocked": false,
+        "breakdown": {
+          "ok": true,
+          "isRestricted": false,
+          "isCombineConflict": true,
+          "isRemoteArea": false,
+          "areaState": "STANDARD",
+          "areaReason": "combined_non_air_methods_must_match",
+          "unavailableMethodGroups": [],
+          "baseShippingMinor": 0,
+          "remoteSurchargeMinor": 0,
+          "allBaseFree": false,
+          "remoteFeeLookupRequired": false,
+          "remoteNotice": null,
+          "groupSummaries": [],
+          "primaryTrack": null,
+          "etaSummary": "",
+          "bundleSeaPerk": {
+            "active": false,
+            "eligible": false,
+            "reason": "combined-sea-not-requested",
+            "combinedRequested": false,
+            "thresholdConfigured": true,
+            "tiers": [
+              {
+                "minUnits": 4,
+                "discountUsd": 2
+              },
+              {
+                "minUnits": 5,
+                "discountUsd": 5
+              },
+              {
+                "minUnits": 6,
+                "freeBaseSea": true
+              }
+            ],
+            "applied": null
+          },
+          "festival": null
+        }
+      },
+      "conflictText": "Combined non-air dispatch requires Regular and MTO items to use the same shipping method (both Sea or both Air).\nAlign Both to Sea DDP\nAlign Both to Air DDP",
+      "conflictVisible": true
+    },
+    "mode4_merge_all_air": {
+      "market": "en-us",
+      "postcodeStatus": "standard",
+      "postalCode": "10001",
+      "reqSeq": 15,
+      "timedOutFallback": false,
+      "checkoutLocked": false,
+      "breakdown": {
+        "ok": true,
+        "isRestricted": false,
+        "isCombineConflict": false,
+        "isRemoteArea": false,
+        "areaState": "STANDARD",
+        "areaReason": "default-standard",
+        "unavailableMethodGroups": [],
+        "baseShippingMinor": 4284,
+        "remoteSurchargeMinor": 0,
+        "allBaseFree": false,
+        "remoteFeeLookupRequired": false,
+        "remoteNotice": null,
+        "groupSummaries": [
+          {
+            "key": "combinedAir",
+            "label": "All Items Merged (Air DDP)",
+            "serviceName": "Air Freight",
+            "capability": "air",
+            "etaLabel": "Ships within 7 days · then 8–13 business days",
+            "baseMinor": 4284,
+            "remoteMinor": 0,
+            "free": false,
+            "selectedMethod": "air"
+          }
+        ],
+        "primaryTrack": {
+          "capability": "air",
+          "thresholdUsdMinor": 13000,
+          "thresholdLocalMinor": 13000,
+          "remainingUsdMinor": 5400,
+          "remainingLocalMinor": 5400,
+          "unlocked": false,
+          "approximate": false,
+          "progress": 0.5846153846153846,
+          "includedWeightKg": 2.5,
+          "excessWeightKg": 0
+        },
+        "etaSummary": "Ships within 7 days · then 8–13 business days",
+        "bundleSeaPerk": {
+          "active": false,
+          "eligible": false,
+          "reason": "combined-sea-not-requested",
+          "combinedRequested": false,
+          "thresholdConfigured": true,
+          "tiers": [
+            {
+              "minUnits": 4,
+              "discountUsd": 2
+            },
+            {
+              "minUnits": 5,
+              "discountUsd": 5
+            },
+            {
+              "minUnits": 6,
+              "freeBaseSea": true
+            }
+          ],
+          "applied": null
+        },
+        "festival": {
+          "active": false
+        }
+      }
+    }
+  },
+  "postcode_4states": {
+    "standard_10001": {
+      "status": "standard",
+      "checkoutLocked": false,
+      "remoteRowHidden": true
+    },
+    "remote_ca_y1a1a1": {
+      "diag": {
+        "market": "en-ca",
+        "postcodeStatus": "remote",
+        "postalCode": "Y1A 1A1",
+        "reqSeq": 4,
+        "timedOutFallback": false,
+        "checkoutLocked": false,
+        "breakdown": {
+          "ok": true,
+          "isRestricted": false,
+          "isCombineConflict": false,
+          "isRemoteArea": true,
+          "areaState": "REMOTE",
+          "areaReason": "ups-canada-domestic-area-postal-code",
+          "unavailableMethodGroups": [],
+          "baseShippingMinor": 0,
+          "remoteSurchargeMinor": 5000,
+          "allBaseFree": true,
+          "remoteFeeLookupRequired": false,
+          "remoteNotice": {
+            "message": "Remote-area carrier charges may need confirmation before dispatch. Confirmed UK air, Canada sea and Australia sea fees are included where applicable; US and UK sea fees require the carrier or forwarder lookup.",
+            "feeLookupRequired": false,
+            "feeLookupRequiredServices": [],
+            "feeIncludedServices": [
+              "sea"
+            ],
+            "country": "CA",
+            "remoteZone": "ca-ups-area"
+          },
+          "groupSummaries": [
+            {
+              "key": "combinedNonAir",
+              "label": "Combined Non-Air Parcel",
+              "serviceName": "Sea Freight",
+              "capability": "sea",
+              "etaLabel": "Ships within 7 days · then 45–55 business days after sailing",
+              "baseMinor": 0,
+              "remoteMinor": 5000,
+              "free": true,
+              "selectedMethod": "sea"
+            }
+          ],
+          "primaryTrack": {
+            "capability": "sea",
+            "thresholdUsdMinor": 5500,
+            "thresholdLocalMinor": 7828,
+            "remainingUsdMinor": 0,
+            "remainingLocalMinor": 0,
+            "unlocked": true,
+            "approximate": true,
+            "progress": 1,
+            "includedWeightKg": null,
+            "excessWeightKg": null
+          },
+          "etaSummary": "Ships within 7 days · then 45–55 business days after sailing",
+          "bundleSeaPerk": {
+            "active": false,
+            "eligible": false,
+            "reason": "combined-sea-not-requested",
+            "combinedRequested": false,
+            "thresholdConfigured": true,
+            "tiers": [
+              {
+                "minUnits": 4,
+                "discountUsd": 2
+              },
+              {
+                "minUnits": 5,
+                "discountUsd": 5
+              },
+              {
+                "minUnits": 6,
+                "freeBaseSea": true
+              }
+            ],
+            "applied": null
+          },
+          "festival": {
+            "active": false
+          }
+        }
+      },
+      "bundleSavingsText": "-C$21.38",
+      "baseShippingText": "Free",
+      "remoteRowVisible": true,
+      "remoteSurchargeText": "C$50.00",
+      "remoteNoteVisible": true,
+      "estimatedTotalText": "C$295.82",
+      "checkoutDisabled": null
+    },
+    "remote_gb_iv11aa_free_air": {
+      "areaState": "REMOTE",
+      "allBaseFree": true,
+      "baseShippingMinor": 0,
+      "remoteSurchargeMinor": 198
+    },
+    "restricted_99501": {
+      "diag": {
+        "market": "en-us",
+        "postcodeStatus": "restricted",
+        "postalCode": "99501",
+        "reqSeq": 3,
+        "timedOutFallback": false,
+        "checkoutLocked": true,
+        "breakdown": {
+          "ok": true,
+          "isRestricted": true,
+          "isCombineConflict": false,
+          "isRemoteArea": false,
+          "areaState": "RESTRICTED",
+          "areaReason": "restricted-postcode",
+          "unavailableMethodGroups": [],
+          "baseShippingMinor": 0,
+          "remoteSurchargeMinor": 0,
+          "allBaseFree": false,
+          "remoteFeeLookupRequired": false,
+          "remoteNotice": null,
+          "groupSummaries": [],
+          "primaryTrack": null,
+          "etaSummary": "",
+          "bundleSeaPerk": {
+            "active": false,
+            "eligible": false,
+            "reason": "combined-sea-not-requested",
+            "combinedRequested": false,
+            "thresholdConfigured": true,
+            "tiers": [
+              {
+                "minUnits": 4,
+                "discountUsd": 2
+              },
+              {
+                "minUnits": 5,
+                "discountUsd": 5
+              },
+              {
+                "minUnits": 6,
+                "freeBaseSea": true
+              }
+            ],
+            "applied": null
+          },
+          "festival": null
+        }
+      },
+      "checkoutAriaDisabled": "true",
+      "checkoutLockedAttr": "restricted",
+      "restrictedBannerVisible": true,
+      "noNavigationOnLockedClick": true
+    },
+    "reqseq_recovery": {
+      "ariaDisabledAfterInput": null,
+      "statusAfterInput": "unverified",
+      "statusAfter10001": "standard",
+      "checkoutLockedAfter10001": false
+    },
+    "restricted_00901_and_drawer_sync": {
+      "restricted00901": {
+        "status": "restricted",
+        "checkoutLocked": true,
+        "sessionLockSaved": "00901"
+      },
+      "drawerLockSync": {
+        "drawerCtaFound": true,
+        "ariaDisabled": "true",
+        "lockedAttr": "restricted",
+        "clickPrevented": true,
+        "lockedStateBeforeClear": {
+          "locked": true,
+          "market": "en-us",
+          "postalCode": "00901"
+        },
+        "unlockedAttrAfterClear": null
+      }
+    }
+  },
+  "fault_injection_3000ms": {
+    "elapsedMs": 3007,
+    "bundleFallback": true,
+    "bundleSourceMode": "c03_metadata_fallback",
+    "bundleItemsCount": 36,
+    "offerFallback": true,
+    "offerPercent": 8,
+    "shippingOk": false,
+    "shippingReason": "TIMEOUT_3000MS",
+    "cartDiag": {
+      "market": "en-us",
+      "postcodeStatus": "unverified",
+      "postalCode": "00901",
+      "reqSeq": 2,
+      "timedOutFallback": true,
+      "checkoutLocked": false,
+      "breakdown": null
+    }
+  },
+  "customer_help": {
+    "desktop_prefilled": {
+      "state": {
+        "version": "1.0.0",
+        "open": true,
+        "activeTopic": "restricted",
+        "market": "en-us",
+        "postalCode": "99501",
+        "policyLite": false,
+        "hasFab": true,
+        "fabBottomPx": "20px"
+      },
+      "inquiryText": "SpaceVanta Customer Care — Alternative Shipping Inquiry\nMarket / Currency: US (USD · /en-us/)\nDestination ZIP / Postcode: 99501\nOrder / Box Summary:\n- Box item: 0.1g Compact Pour-Over Coffee Scale with Timer (x1, $135.20)\n- Box item: Double-Wall Borosilicate Iced Latte Glasses (Set of 2) (x1, $36.00)\n- Box item: Dehua Ceramic Matcha & Whisk Set (x1, $52.00)\n- Box item: Custom-Length Water-Repellent Coffee Bar Runner (x1, $44.00)\n- Standalone: 100% Dark Chocolate ($16.00)\nRequest: Please check if a manual carrier lane or special dispatch option is available for this postal code.",
+      "copyStatus": "Inquiry details copied"
+    },
+    "mobile_cart_restricted_and_help": {
+      "overflowX": 0,
+      "emailRight": 304,
+      "viewportWidth": 375,
+      "drawerOpen": true
+    },
+    "mobile_home_fab": {
+      "overflowX": 0,
+      "fabVisible": true,
+      "fabRect": {
+        "left": 259,
+        "top": 777,
+        "right": 363,
+        "bottom": 804
+      },
+      "minGapFromZ1Px": 18
+    }
+  },
+  "redlines": {
+    "policy_lite": {
+      "hasFloatingFab": false,
+      "hasBody": true,
+      "usccPresent": true
+    },
+    "checkout_lock_z0": {
+      "svEcoStoreUndefined": true,
+      "svTemplateRuntimeUndefined": true,
+      "svCustomerHelpUndefined": true,
+      "helpDomCount": 0
+    },
+    "bundle_redlines": {
+      "totalBrandOccurrences": 42,
+      "unwrappedCount": 0,
+      "unwrappedSamples": [],
+      "llmCallsCount": 0,
+      "maxContexts": 1,
+      "airMtoPriorityAudit": [
+        {
+          "product_id": "16075695105851478577721170",
+          "inBothAirAndMto": true,
+          "effective_shipping_class": "air_mto",
+          "requiredMethod": "air",
+          "fulfillment_type": "air_only",
+          "freight_discount_eligible": false
+        },
+        {
+          "product_id": "16077872915372480988191170",
+          "inBothAirAndMto": true,
+          "effective_shipping_class": "air_mto",
+          "requiredMethod": "air",
+          "fulfillment_type": "air_only",
+          "freight_discount_eligible": false
+        }
+      ],
+      "airMtoDualDiscount": {
+        "productEligibleCount": 2,
+        "freightEligibleCount": 1,
+        "airOnlyCount": 1,
+        "productDiscountPct": 0,
+        "seaPerkThresholdMet": false,
+        "hasAirOnlyDecoupling": true,
+        "decouplingNotice": "Air Only items count toward 5–10% Box product savings, but ship independently by Air DDP and do not count toward Sea Freight Credit (sea-eligible pieces in the same box still qualify when reaching 4–6 pcs)."
+      },
+      "ascensionRetreatCheck": {
+        "tested": false,
+        "layerState": null,
+        "fabHiddenInState2": false,
+        "fabRetreatedAttr": null,
+        "fabRestoredAfterExit": true
+      }
+    },
+    "seo_4state_hashes": {
+      "r3": "c972ed3a652534aaf4aa100c1d951497c1411ae13731da90f54a7425db9281e1",
+      "r2": "c972ed3a652534aaf4aa100c1d951497c1411ae13731da90f54a7425db9281e1",
+      "r1": "c972ed3a652534aaf4aa100c1d951497c1411ae13731da90f54a7425db9281e1",
+      "jsDisabled": "c972ed3a652534aaf4aa100c1d951497c1411ae13731da90f54a7425db9281e1"
+    },
+    "seo_4state_drift_pct": 0,
+    "consoleErrorsCount": 0,
+    "pageErrorsCount": 0,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  "screenshots": {
+    "01_s4b_bundle_live_pool_us_desktop_1440x900.png": {
+      "width": 1440,
+      "height": 900,
+      "bitDepth": 8,
+      "colorType": 2,
+      "pureWhitePixels": 0
+    },
+    "02_s4b_bundle_live_ca_nonfood_desktop_1440x900.png": {
+      "width": 1440,
+      "height": 900,
+      "bitDepth": 8,
+      "colorType": 2,
+      "pureWhitePixels": 0
+    },
+    "03_s4b_cart_postcode_standard_and_4modes_desktop_1440x900.png": {
+      "width": 1440,
+      "height": 900,
+      "bitDepth": 8,
+      "colorType": 2,
+      "pureWhitePixels": 0
+    },
+    "04_s4b_cart_postcode_remote_surcharge_desktop_1440x900.png": {
+      "width": 1440,
+      "height": 900,
+      "bitDepth": 8,
+      "colorType": 2,
+      "pureWhitePixels": 0
+    },
+    "05_s4b_cart_postcode_restricted_locked_desktop_1440x900.png": {
+      "width": 1440,
+      "height": 900,
+      "bitDepth": 8,
+      "colorType": 2,
+      "pureWhitePixels": 0
+    },
+    "06_s4b_global_customer_help_prefilled_desktop_1440x900.png": {
+      "width": 1440,
+      "height": 900,
+      "bitDepth": 8,
+      "colorType": 2,
+      "pureWhitePixels": 0
+    },
+    "07_s4b_cart_restricted_and_help_mobile_375x812.png": {
+      "width": 375,
+      "height": 812,
+      "bitDepth": 8,
+      "colorType": 2,
+      "pureWhitePixels": 0
+    },
+    "08_s4b_home_global_help_entry_mobile_375x812.png": {
+      "width": 375,
+      "height": 812,
+      "bitDepth": 8,
+      "colorType": 2,
+      "pureWhitePixels": 0
+    }
+  },
+  "network_audit": {
+    "totalLiveWorkerCalls": 81,
+    "bundleCalls": 55,
+    "shippingCalls": 26,
+    "forbiddenEndpointCallsCount": 0,
+    "forbiddenHits": []
+  },
+  "total_pure_white_pixels_all_8_pngs": 0
+}

@@ -21,6 +21,7 @@ REVIEW|2026-12-07 03:37|ag/theme-v2-stage4a|3d,palette-v2,spatial-ascension,stag
 REVIEW|2026-12-08 11:14|ag/theme-v2-bedrock-deep|debox,frame-clock,fx-source-v11,spatial-kernel-v25,stage4a|0
 REVIEW|2026-12-08 20:16|ag/theme-v2-bedrock-deep|batch1,copy-v22,palette-v2,pool12,seo-v25,visual|0
 REVIEW|2026-12-08 20:31|stage4a-batch2,sfx2,motion,frame-clock,bundle|-|0
+REVIEW|2026-12-09 14:05|ag/theme-v2-bedrock-deep|customer-help,postcode-gate,shipping-quote,stage4b,worker-cutover|0
 <!-- /REVIEWS -->
 
 ## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
@@ -46,6 +47,7 @@ TRY|T0018|2026-12-09 07:41|ag/theme-v2-bedrock-deep|PASS|ca-hero,guide-bookmark,
 TRY|T0019|2026-12-09 10:58|ag/theme-v2-bedrock-deep|PASS|craft-portal,hero-glass,nb-closeout,opening-seam,wave-fx2,workbench-2d-depth|Wave FX-2 v1.1 page-level 3D, 2D workbench 2.5D fusion & NB-01..03 closeout|Restored sv-page-bundle-v2.html to 0 bytes diff (NB-02), synced Batch 1/2 docs (NB-01), verified stagger IO failsafeTriggeredCount=0 (NB-03); landed 5 external plugins (total JS 9,609 B gz, 0 extra WebGL): SFX-1-OPENING-SEAM, SFX-4-HERO-GLASS, SFX-4-SPATIAL-CARD-PLANE, SFX-4-CRAFT-LAYERS-PORTAL (US & CA non-food), SFX-4-WORKBENCH-2D-DEPTH (depth-25d + static-i0 degrade, z1GapPx=221); 0.0% 4-state SEO drift, 11/11 PNGs 0px #FFFFFF|-
 TRY|T0020|2026-12-09 11:37|ag/theme-v2-bedrock-deep|PASS|craft-portal-mobile,hero-stacking,overflow-zero,patch-fx2-r1,seam-offset,stagger-rest|Close PATCH-FX2-R1 5 items (FX2-01..FX2-05) on ag/theme-v2-bedrock-deep|Constrained 16:10 MTO stage min-width/min-height under minmax(0,1fr) to eliminate 345px mobile overflow; switched 2D slot pills to nowrap horizontal strip with offsetLeft/offsetWidth-driven 1.5px seam rail; decoupled --sv-fx2-card-sheen from bedrock --sv-fx-warm-sheen and locked Z-Front > Z-Mid > Z-Back stacking; fitted mobile Craft Portal within calc(100dvh - 24px) with Close label; used Track-A-safe data-sv-fx-stagger-* + .is-sv-stagger-rest class swap so endTransformsNone === true|-
 TRY|T0021|2026-12-09 12:45|ag/theme-v2-bedrock-deep|PASS|anchor-4b,l5v03,stage4a-bedrock-pack,wave-fx2|Pack Stage 4-A + Wave FX-2 frozen web increment at b37dff1 and open Stage 4-A -> Stage 4-B handoff anchor|Packed 7b25f17..b37dff1 stripped web increment zip (4 added, 29 replaced, 0 deleted; sha256 b483547328a63ab0dc1205fddccc467f2812878e162b20acc2a73522597bbd70) with 0 bytes diff to web/ code, theme.config.json, and 18 frozen files; anchored Stage 4-B 6-worker cutover runway under allowed ag paths|-
+TRY|T0022|2026-12-09 14:37|ag/theme-v2-bedrock-deep|PASS|customer-help,postcode-gate,shipping-quote,stage4b,worker-cutover|Stage 4-B live Bundle + Shipping cutover, 4-state postcode gate with independent Remote surcharge, and global SVCustomerHelp drawer|Explicit worker origin allowlist without wildcards, reqSeq Fail-Open postcode gate, and dynamic-excluded SEO shell hashing keep all 12 gates green|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）
@@ -69,6 +71,7 @@ SUCC|T0018|2026-12-09 07:41|ca-hero,guide-bookmark,notranslate-btn,stage4a-patch
 SUCC|T0019|2026-12-09 10:58|craft-portal,hero-glass,nb-closeout,opening-seam,wave-fx2,workbench-2d-depth|Ready for Gemini Wave FX-2 v1.1 final review & sign-off
 SUCC|T0020|2026-12-09 11:37|craft-portal-mobile,hero-stacking,overflow-zero,patch-fx2-r1,seam-offset,stagger-rest|Ready for Gemini PATCH-FX2-R1 final sign-off on ag/theme-v2-bedrock-deep
 SUCC|T0021|2026-12-09 12:45|anchor-4b,l5v03,stage4a-bedrock-pack,wave-fx2|Open Stage 4-B live Worker cutover (Bundle <-> Shipping & Catalog) in new session upon user configuration order
+SUCC|T0022|2026-12-09 14:37|customer-help,postcode-gate,shipping-quote,stage4b,worker-cutover|Await Codex S4A.1-3 R1 security review and user merge approval
 <!-- /SUCCESS -->
 | 2026-12-06 | `T0008` | `ag/theme-v2-stage3` | Stage 3 CONDITIONAL PASS 四项收口（清除全站残留 Stage 2 假品名并 1:1 对齐真实实拍与 `clean_override_url` 槽位；Cart 4B 可海运件 `<4` 严格隐藏 `-$5.00` 海运福利 + Z4 `unlock 8%/10%` + Free Sea DDP 差额按折后净额对齐；删除 Scene 工程词并强化 MTO/Privilege 首屏实拍主视觉；锁定 `LIVE_WORKER_FIRST_THEN_STATIC_MEDIA_V3` 数据优先级并跑通 `r3/r2/r1` + Mobile 双级熔断回归） | E2E Mock Catalog 与模板层默认项必须同步维护为真实 43 款 SKU 与匹配主图，避免测试路由回填旧 Stage 2 假品名造成文不对图；高分辨率真图截屏前须显式 `img.decode()` 并在无水印、无中文包装主视觉中优先选取英文纯净实拍 |
 | 2026-12-06 | `T0009` | `ag/theme-v2-stage3` | Stage 3 最终收口（落盘 `metadata-c03-v1.json` 43 款增强元数据并升 `sv-tpl-runtime.js` 至 `v1.8.2` 锁定 `LIVE_WORKER > C03 > STATIC_MEDIA_V3` 优先级；激活 4 枚饮食快筛与 `/en-ca/` 精确 12 款非食饮锁；补齐 `POOL-10`～`POOL-13` 全部 4 组外围页；空车跳过无效 `POST /quote` 调用） | Chromium 原生 `input[type="search"]:focus` 默认会绘制内层 `#FFFFFF` 纯白焦点环，需显式声明 `appearance: none` 并用 `var(--sv-seam)` 覆盖 `:focus` outline 以确保全站 0px 纯白红线 |

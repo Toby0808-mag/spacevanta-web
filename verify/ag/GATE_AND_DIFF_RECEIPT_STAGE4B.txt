@@ -1,0 +1,285 @@
+=== STAGE 4-B GATE & ZERO-DIFF RECEIPT ===
+Branch: ag/theme-v2-bedrock-deep
+Bedrock Anchor: 7b25f17
+Stage4A+FX2 Frozen Code SHA: b37dff1304d096610526955af67ed61f2df63ffc
+Stage4A+FX2 Package Anchor SHA: 7a4b32ad4dcc22323aaead815a8b3e4db06fe88f
+Pre-receipt Commit SHA: 3ec713831c20f84e501855b8ae07aa3d601283ed
+
+=== 1. STRICT_HEX=1 bash scripts/check_gates.sh main HEAD ag/theme-v2-bedrock-deep ===
+OK: requests passed
+OK: model-gate passed
+OK: links passed
+OK: paths passed
+OK: round-gate passed
+OK: learning-log passed
+OK: delivery-manifest passed
+OK: global-scan passed
+OK: tools passed
+OK: code-checklist passed
+OK: 非最终版交付（无 FINAL.md），跳过最终版闸
+OK: tool-policy passed (ag/theme-v2-bedrock-deep, scanned 54 files)
+OK: gates passed (ag)
+
+=== 2. git diff --stat 7a4b32ad..HEAD ===
+ code-checklist/CODE_CHECKLIST.md                   |  206 +-
+ ...113758.md => CODE_CHECKLIST.20261209-143753.md} |   23 +-
+ ...112526.md => CODE_CHECKLIST.20261209-143755.md} |   27 +-
+ ...105803.md => CODE_CHECKLIST.20261209-143756.md} |    8 +-
+ ...105803.md => CODE_CHECKLIST.20261209-143756.md} |    8 +-
+ ...113759.md => CODE_CHECKLIST.20261209-143753.md} |    7 +-
+ ...105803.md => CODE_CHECKLIST.20261209-143756.md} |   13 +-
+ ...105804.md => CODE_CHECKLIST.20261209-143757.md} |    6 +-
+ ...105803.md => CODE_CHECKLIST.20261209-143756.md} |   10 +-
+ ...105804.md => CODE_CHECKLIST.20261209-143757.md} |   10 +-
+ ...105803.md => CODE_CHECKLIST.20261209-143755.md} |    8 +-
+ ...105804.md => CODE_CHECKLIST.20261209-143757.md} |    6 +-
+ ...105802.md => CODE_CHECKLIST.20261209-143755.md} |    6 +-
+ ...105804.md => CODE_CHECKLIST.20261209-143757.md} |    6 +-
+ ...105802.md => CODE_CHECKLIST.20261209-143755.md} |    8 +-
+ ...105804.md => CODE_CHECKLIST.20261209-143757.md} |    6 +-
+ ...105803.md => CODE_CHECKLIST.20261209-143756.md} |    8 +-
+ ...113802.md => CODE_CHECKLIST.20261209-143753.md} |    9 +-
+ ...105805.md => CODE_CHECKLIST.20261209-143758.md} |   11 +-
+ .../web/components/sv-dna-body.html                |   16 -
+ .../web/public/sv-dna/sv-core.js                   |  151 --
+ .../web/theme.schema.json                          | 2238 --------------------
+ .../web/theme.config.json                          |   59 +-
+ .../sv-page-about-v2.html/CODE_CHECKLIST.md        |    6 +-
+ .../sv-page-bundle-v2.html/CODE_CHECKLIST.md       |    6 +-
+ .../sv-page-cart-v2.html/CODE_CHECKLIST.md         |   11 +-
+ .../sv-page-collection-v2.html/CODE_CHECKLIST.md   |    6 +-
+ .../templates/sv-page-home.html/CODE_CHECKLIST.md  |    6 +-
+ .../sv-page-journal-v2.html/CODE_CHECKLIST.md      |    6 +-
+ .../sv-page-lab-reports-v2.html/CODE_CHECKLIST.md  |    6 +-
+ .../sv-page-mto-v2.html/CODE_CHECKLIST.md          |    6 +-
+ .../sv-page-pdp-v2.html/CODE_CHECKLIST.md          |    6 +-
+ .../sv-page-privilege-v2.html/CODE_CHECKLIST.md    |    6 +-
+ .../sv-page-scene-v2.html/CODE_CHECKLIST.md        |    6 +-
+ .../sv-page-system-v2.html/CODE_CHECKLIST.md       |    6 +-
+ .../sv-page-trust-policy-v2.html/CODE_CHECKLIST.md |    6 +-
+ .../sv-spatial-studio-shell.html/CODE_CHECKLIST.md |   10 +-
+ delivery/ag-theme-v2-bedrock-deep/GLOBAL_SCAN.md   |    2 +-
+ delivery/ag-theme-v2-bedrock-deep/MANIFEST.md      |   15 +
+ delivery/ag-theme-v2-bedrock-deep/TOOLS.md         |    7 +-
+ learning/antigravity/LEARNING_LOG.md               |    3 +
+ links/LINKS.md                                     |   18 +-
+ verify/ag/REQ_CODEX_STAGE4B_SECURITY_R1.md         |   53 +
+ verify/ag/VERIFY_STAGE4B_LIVE_CUTOVER.md           |   85 +
+ ...01_s4b_bundle_live_pool_us_desktop_1440x900.png |  Bin 0 -> 139673 bytes
+ ...s4b_bundle_live_ca_nonfood_desktop_1440x900.png |  Bin 0 -> 264478 bytes
+ ...stcode_standard_and_4modes_desktop_1440x900.png |  Bin 0 -> 163084 bytes
+ ..._postcode_remote_surcharge_desktop_1440x900.png |  Bin 0 -> 174834 bytes
+ ...postcode_restricted_locked_desktop_1440x900.png |  Bin 0 -> 184939 bytes
+ ...al_customer_help_prefilled_desktop_1440x900.png |  Bin 0 -> 265200 bytes
+ ...s4b_cart_restricted_and_help_mobile_375x812.png |  Bin 0 -> 94341 bytes
+ ...8_s4b_home_global_help_entry_mobile_375x812.png |  Bin 0 -> 145894 bytes
+ verify/ag/stage4b_cutover_report.json              |  845 ++++++++
+ web/public/sv-templates/sv-customer-help.css       |  288 +++
+ web/public/sv-templates/sv-customer-help.js        |  409 ++++
+ .../sv-templates/sv-spatial-foundation-v2.js       |   24 +-
+ web/public/sv-templates/sv-tpl-bundle.js           |  111 +-
+ web/public/sv-templates/sv-tpl-cart.css            |  220 ++
+ web/public/sv-templates/sv-tpl-cart.js             |  598 +++++-
+ web/public/sv-templates/sv-tpl-runtime.js          | 1450 ++++++++++---
+ web/sections/sv-page-cart-v2.html                  |   33 +-
+ web/sections/sv-spatial-studio-shell.html          |    2 +-
+ web/theme.config.json                              |   12 +-
+ 63 files changed, 4024 insertions(+), 3094 deletions(-)
+
+=== 3. git diff --stat 7b25f17..HEAD ===
+ code-checklist/CODE_CHECKLIST.md                   |  215 +-
+ .../global/CODE_CHECKLIST.20261208-114921.md       |  185 --
+ ...133836.md => CODE_CHECKLIST.20261209-143753.md} |   70 +-
+ .../global/CODE_CHECKLIST.20261209-143755.md       |  195 ++
+ ...133837.md => CODE_CHECKLIST.20261209-113759.md} |   22 +-
+ ...114921.md => CODE_CHECKLIST.20261209-143756.md} |   24 +-
+ ...133837.md => CODE_CHECKLIST.20261209-113800.md} |   18 +-
+ ...114921.md => CODE_CHECKLIST.20261209-143756.md} |   20 +-
+ .../CODE_CHECKLIST.20261205-144645.md              |   35 -
+ .../CODE_CHECKLIST.20261206-023750.md              |   37 -
+ .../CODE_CHECKLIST.20261209-143753.md              |   46 +
+ .../CODE_CHECKLIST.20261209-143756.md              |   46 +
+ ...133838.md => CODE_CHECKLIST.20261209-113801.md} |   15 +-
+ ...114922.md => CODE_CHECKLIST.20261209-143757.md} |   16 +-
+ ...133837.md => CODE_CHECKLIST.20261209-113800.md} |   24 +-
+ ...114921.md => CODE_CHECKLIST.20261209-143756.md} |   26 +-
+ ...133838.md => CODE_CHECKLIST.20261209-113801.md} |   24 +-
+ ...114922.md => CODE_CHECKLIST.20261209-143757.md} |   26 +-
+ ...133837.md => CODE_CHECKLIST.20261209-113759.md} |   18 +-
+ ...114921.md => CODE_CHECKLIST.20261209-143755.md} |   20 +-
+ ...133837.md => CODE_CHECKLIST.20261209-113801.md} |   18 +-
+ ...114922.md => CODE_CHECKLIST.20261209-143757.md} |   20 +-
+ ...133836.md => CODE_CHECKLIST.20261209-113758.md} |   17 +-
+ ...114921.md => CODE_CHECKLIST.20261209-143755.md} |   19 +-
+ ...133837.md => CODE_CHECKLIST.20261209-113801.md} |   17 +-
+ ...114922.md => CODE_CHECKLIST.20261209-143757.md} |   19 +-
+ ...133836.md => CODE_CHECKLIST.20261209-113758.md} |   20 +-
+ ...114921.md => CODE_CHECKLIST.20261209-143755.md} |   22 +-
+ ...133837.md => CODE_CHECKLIST.20261209-113801.md} |   15 +-
+ ...114922.md => CODE_CHECKLIST.20261209-143757.md} |   16 +-
+ ...002339.md => CODE_CHECKLIST.20261209-113800.md} |   20 +-
+ ...124213.md => CODE_CHECKLIST.20261209-143756.md} |   21 +-
+ .../CODE_CHECKLIST.20261205-120659.md              |   37 -
+ ...123433.md => CODE_CHECKLIST.20261209-143753.md} |   17 +-
+ .../CODE_CHECKLIST.20261209-143758.md              |   46 +
+ .../web/components/sv-dna-body.html                |   16 -
+ .../web/public/sv-dna/sv-core.js                   |  151 --
+ .../web/theme.schema.json                          | 2238 --------------------
+ .../web/theme.config.json                          |   59 +-
+ .../sv-page-about-v2.html/CODE_CHECKLIST.md        |   22 +-
+ .../sv-page-bundle-v2.html/CODE_CHECKLIST.md       |   18 +-
+ .../sv-page-cart-v2.html/CODE_CHECKLIST.md         |   22 +-
+ .../sv-page-collection-v2.html/CODE_CHECKLIST.md   |   16 +-
+ .../templates/sv-page-home.html/CODE_CHECKLIST.md  |   24 +-
+ .../sv-page-journal-v2.html/CODE_CHECKLIST.md      |   24 +-
+ .../sv-page-lab-reports-v2.html/CODE_CHECKLIST.md  |   18 +-
+ .../sv-page-mto-v2.html/CODE_CHECKLIST.md          |   18 +-
+ .../sv-page-pdp-v2.html/CODE_CHECKLIST.md          |   17 +-
+ .../sv-page-privilege-v2.html/CODE_CHECKLIST.md    |   17 +-
+ .../sv-page-scene-v2.html/CODE_CHECKLIST.md        |   20 +-
+ .../sv-page-system-v2.html/CODE_CHECKLIST.md       |   16 +-
+ .../sv-page-trust-policy-v2.html/CODE_CHECKLIST.md |   20 +-
+ .../sv-spatial-studio-shell.html/CODE_CHECKLIST.md |   19 +-
+ delivery/ag-theme-v2-bedrock-deep/ANCHOR.md        |   76 +
+ delivery/ag-theme-v2-bedrock-deep/GLOBAL_SCAN.md   |    2 +-
+ delivery/ag-theme-v2-bedrock-deep/MANIFEST.md      |   60 +
+ .../Stage4A_Batch1_Batch2_20_Screenshots.zip       |  Bin 0 -> 4499941 bytes
+ delivery/ag-theme-v2-bedrock-deep/TOOLS.md         |   33 +-
+ .../Stage4A_WaveFX2_Bedrock_SHA256SUMS.txt         |    1 +
+ ...tage4A_WaveFX2_Bedrock_WebIncrement_b37dff1.zip |  Bin 0 -> 127189 bytes
+ .../UPLOAD_SOURCE.md"                              |   41 +-
+ learning/antigravity/LEARNING_LOG.md               |   19 +
+ links/LINKS.md                                     |   18 +-
+ verify/ag/ANCHOR_STAGE4A_WAVEFX2_TO_4B.md          |   76 +
+ verify/ag/PATCH_R1_STAGE4A_BEDROCK.md              |   56 +
+ verify/ag/PATCH_R2_STAGE4A_VISUAL.md               |   56 +
+ verify/ag/REQ_CODEX_STAGE4B_SECURITY_R1.md         |   53 +
+ verify/ag/VERIFY_STAGE4A_BATCH1_VISUAL_COPY_SEO.md |   84 +
+ .../ag/VERIFY_STAGE4A_BATCH2_INTERACTION_3PROP.md  |   75 +
+ verify/ag/VERIFY_STAGE4B_LIVE_CUTOVER.md           |   85 +
+ verify/ag/VERIFY_WAVE_FX2_PAGE_3D_FUSION.md        |   78 +
+ .../01_home_en_us_desktop_1440x900.png             |  Bin 0 -> 647545 bytes
+ .../02_home_en_ca_desktop_1440x900.png             |  Bin 0 -> 584270 bytes
+ .../03_trust_policy_desktop_1440x900.png           |  Bin 0 -> 160827 bytes
+ .../04_about_760px_desktop_1440x900.png            |  Bin 0 -> 144037 bytes
+ .../05_journal_760px_desktop_1440x900.png          |  Bin 0 -> 251253 bytes
+ .../06_home_en_us_mobile_375x812.png               |  Bin 0 -> 180521 bytes
+ .../07_home_en_ca_mobile_375x812.png               |  Bin 0 -> 182824 bytes
+ .../08_trust_policy_mobile_375x812.png             |  Bin 0 -> 77772 bytes
+ .../stage4a-batch1/09_about_mobile_375x812.png     |  Bin 0 -> 82597 bytes
+ .../stage4a-batch1/10_404_mobile_375x812.png       |  Bin 0 -> 45393 bytes
+ .../01_hero_hotspot_expanded_desktop_1440x900.png  |  Bin 0 -> 516683 bytes
+ .../02_cart_4b_guide_bookmark_desktop_1440x900.png |  Bin 0 -> 176195 bytes
+ .../03_bundle_3d_sfx2_coexist_desktop_1440x900.png |  Bin 0 -> 342323 bytes
+ .../04_reduced_motion_still_desktop_1440x900.png   |  Bin 0 -> 515541 bytes
+ .../05_lab_drawer_undo_desktop_1440x900.png        |  Bin 0 -> 219928 bytes
+ .../06_hero_hotspot_bottom_slot_mobile_375x812.png |  Bin 0 -> 170392 bytes
+ ...cart_preview_drawer_bookmark_mobile_375x812.png |  Bin 0 -> 35385 bytes
+ .../08_bundle_3d_375px_fov36_mobile_375x812.png    |  Bin 0 -> 104718 bytes
+ .../09_2d_fallback_arrival_echo_mobile_375x812.png |  Bin 0 -> 50815 bytes
+ .../10_customer_care_bookmark_mobile_375x812.png   |  Bin 0 -> 81864 bytes
+ ...01_s4b_bundle_live_pool_us_desktop_1440x900.png |  Bin 0 -> 139673 bytes
+ ...s4b_bundle_live_ca_nonfood_desktop_1440x900.png |  Bin 0 -> 264478 bytes
+ ...stcode_standard_and_4modes_desktop_1440x900.png |  Bin 0 -> 163084 bytes
+ ..._postcode_remote_surcharge_desktop_1440x900.png |  Bin 0 -> 174834 bytes
+ ...postcode_restricted_locked_desktop_1440x900.png |  Bin 0 -> 184939 bytes
+ ...al_customer_help_prefilled_desktop_1440x900.png |  Bin 0 -> 265200 bytes
+ ...s4b_cart_restricted_and_help_mobile_375x812.png |  Bin 0 -> 94341 bytes
+ ...8_s4b_home_global_help_entry_mobile_375x812.png |  Bin 0 -> 145894 bytes
+ .../01_nb_cart_4b_top_fold_desktop_1440x900.png    |  Bin 0 -> 161383 bytes
+ .../02_nb_customer_care_email_mobile_375x812.png   |  Bin 0 -> 62947 bytes
+ .../wave-fx2/03_fx2_opening_seam_desktop.png       |  Bin 0 -> 402306 bytes
+ .../wave-fx2/04_fx2_hero_glass_depth_desktop.png   |  Bin 0 -> 415403 bytes
+ .../wave-fx2/05_fx2_spatial_card_tilt_desktop.png  |  Bin 0 -> 406970 bytes
+ .../wave-fx2/06_fx2_craft_portal_3d_us_desktop.png |  Bin 0 -> 347024 bytes
+ .../wave-fx2/07_fx2_craft_portal_ca_desktop.png    |  Bin 0 -> 332307 bytes
+ .../wave-fx2/08_fx2_hero_depth_mobile_375x812.png  |  Bin 0 -> 147563 bytes
+ .../09_fx2_craft_portal_mobile_375x812.png         |  Bin 0 -> 116578 bytes
+ ...fx2_reduced_motion_and_bundle_yield_desktop.png |  Bin 0 -> 336957 bytes
+ .../11_fx2_workbench_2d_depth_mobile_375x812.png   |  Bin 0 -> 79780 bytes
+ verify/ag/stage4a_batch1_report.json               |  179 ++
+ verify/ag/stage4a_batch2_report.json               |  233 ++
+ verify/ag/stage4b_cutover_report.json              |  845 ++++++++
+ verify/ag/wave_fx2_report.json                     |  276 +++
+ web/components/sv-seo-head.html                    |   13 +-
+ web/components/sv-seo-jsonld.html                  |   32 +-
+ web/public/sv-copy/copy-v2.json                    |   66 +-
+ web/public/sv-copy/hero-and-trust-copy-v2.json     |   11 +-
+ web/public/sv-dna/sv-palette-v2-ext.css            |   61 +-
+ web/public/sv-driver/fx/REGISTRY_EXT_v2.json       |  184 +-
+ .../fx/component/sv-fx-editorial-stagger.js        |  238 +++
+ .../fx/component/sv-fx-sfx2-components.css         |   83 +-
+ .../fx/component/sv-fx-sfx2-components.js          |  162 +-
+ .../sv-driver/fx/opening/sv-fx-opening-seam.js     |  208 ++
+ .../sv-driver/fx/page/sv-fx-page-spatial-v2.css    |  686 ++++++
+ .../sv-driver/fx/page/sv-fx-page-spatial-v2.js     |  647 ++++++
+ web/public/sv-templates/sv-customer-help.css       |  288 +++
+ web/public/sv-templates/sv-customer-help.js        |  409 ++++
+ .../sv-templates/sv-spatial-foundation-v2.js       |   24 +-
+ web/public/sv-templates/sv-surface-debox-v2.css    |   23 +
+ web/public/sv-templates/sv-tpl-bundle.js           |  115 +-
+ web/public/sv-templates/sv-tpl-cart.css            |  225 +-
+ web/public/sv-templates/sv-tpl-cart.js             |  610 +++++-
+ web/public/sv-templates/sv-tpl-home.js             |   33 +-
+ web/public/sv-templates/sv-tpl-peripheral.css      |  164 +-
+ web/public/sv-templates/sv-tpl-peripheral.js       |    5 +-
+ web/public/sv-templates/sv-tpl-runtime.js          | 1654 ++++++++++++---
+ web/sections/sv-page-about-v2.html                 |    6 +-
+ web/sections/sv-page-cart-v2.html                  |   47 +-
+ web/sections/sv-page-collection-v2.html            |    8 +-
+ web/sections/sv-page-home.html                     |   28 +-
+ web/sections/sv-page-journal-v2.html               |   67 +-
+ web/sections/sv-page-lab-reports-v2.html           |   10 +-
+ web/sections/sv-page-mto-v2.html                   |    4 +-
+ web/sections/sv-page-pdp-v2.html                   |    6 +-
+ web/sections/sv-page-privilege-v2.html             |    6 +-
+ web/sections/sv-page-scene-v2.html                 |    4 +-
+ web/sections/sv-page-system-v2.html                |   10 +-
+ web/sections/sv-page-trust-policy-v2.html          |   36 +-
+ web/sections/sv-spatial-studio-shell.html          |   40 +-
+ web/theme.config.json                              |   12 +-
+ 151 files changed, 8937 insertions(+), 3775 deletions(-)
+
+=== 4. ZERO-DIFF PROOFS (7b25f17..HEAD & 7a4b32ad..HEAD) ===
+web/layout/theme.html -> diff_vs_7b25f17_lines=0, diff_vs_7a4b32ad_lines=0 (0 = 0 bytes diff)
+web/theme.schema.json -> diff_vs_7b25f17_lines=0, diff_vs_7a4b32ad_lines=0 (0 = 0 bytes diff)
+web/public/sv-dna/dna.css -> diff_vs_7b25f17_lines=0, diff_vs_7a4b32ad_lines=0 (0 = 0 bytes diff)
+web/public/sv-core/sv-palette-v1.3.0.css -> diff_vs_7b25f17_lines=0, diff_vs_7a4b32ad_lines=0 (0 = 0 bytes diff)
+web/public/sv-core/sv-bedrock-v2.css -> diff_vs_7b25f17_lines=0, diff_vs_7a4b32ad_lines=0 (0 = 0 bytes diff)
+web/public/sv-core/sv-eco-store.js -> diff_vs_7b25f17_lines=0, diff_vs_7a4b32ad_lines=0 (0 = 0 bytes diff)
+web/public/sv-driver/sv-driver-core.js -> diff_vs_7b25f17_lines=0, diff_vs_7a4b32ad_lines=0 (0 = 0 bytes diff)
+web/public/sv-driver/fx/sv-fx-bedrock-v2.css -> diff_vs_7b25f17_lines=0, diff_vs_7a4b32ad_lines=0 (0 = 0 bytes diff)
+web/public/sv-driver/fx/REGISTRY.json -> diff_vs_7b25f17_lines=0, diff_vs_7a4b32ad_lines=0 (0 = 0 bytes diff)
+web/sections/header-group.json -> diff_vs_7b25f17_lines=0, diff_vs_7a4b32ad_lines=0 (0 = 0 bytes diff)
+web/sections/footer-group.json -> diff_vs_7b25f17_lines=0, diff_vs_7a4b32ad_lines=0 (0 = 0 bytes diff)
+web/sections/sv-shell-header.html -> diff_vs_7b25f17_lines=0, diff_vs_7a4b32ad_lines=0 (0 = 0 bytes diff)
+web/sections/sv-shell-footer.html -> diff_vs_7b25f17_lines=0, diff_vs_7a4b32ad_lines=0 (0 = 0 bytes diff)
+web/sections/sv-shell-cart-drawer.html -> diff_vs_7b25f17_lines=0, diff_vs_7a4b32ad_lines=0 (0 = 0 bytes diff)
+web/sections/sv-z1-hud.html -> diff_vs_7b25f17_lines=0, diff_vs_7a4b32ad_lines=0 (0 = 0 bytes diff)
+web/components/sv-fulfillment-tag.html -> diff_vs_7b25f17_lines=0, diff_vs_7a4b32ad_lines=0 (0 = 0 bytes diff)
+web/components/sv-dna-head.html -> diff_vs_7b25f17_lines=0, diff_vs_7a4b32ad_lines=0 (0 = 0 bytes diff)
+web/components/sv-dna-body.html -> diff_vs_7b25f17_lines=0, diff_vs_7a4b32ad_lines=0 (0 = 0 bytes diff)
+web/public/sv-driver/fx/sv-fx-source-core.js -> diff_vs_7b25f17_lines=0, diff_vs_7a4b32ad_lines=0 (0 = 0 bytes diff)
+web/sections/sv-page-bundle-v2.html -> diff_vs_7b25f17_lines=0, diff_vs_7a4b32ad_lines=0 (0 = 0 bytes diff)
+assets/3d/ecosystem/ag -> diff_vs_7b25f17_lines=0, diff_vs_7a4b32ad_lines=0 (0 = 0 bytes diff)
+web/public/sv-model/space -> diff_vs_7b25f17_lines=0, diff_vs_7a4b32ad_lines=0 (0 = 0 bytes diff)
+workers -> diff_vs_7b25f17_lines=0, diff_vs_7a4b32ad_lines=0 (0 = 0 bytes diff)
+contracts -> diff_vs_7b25f17_lines=0, diff_vs_7a4b32ad_lines=0 (0 = 0 bytes diff)
+protected-data.json -> diff_vs_7b25f17_lines=0, diff_vs_7a4b32ad_lines=0 (0 = 0 bytes diff)
+design -> diff_vs_7b25f17_lines=0, diff_vs_7a4b32ad_lines=0 (0 = 0 bytes diff)
+web/templates -> diff_vs_7b25f17_lines=0, diff_vs_7a4b32ad_lines=0 (0 = 0 bytes diff)
+
+=== 5. STAGE 4-B TARGETS & WEB/ FORBIDDEN STRING GREP AUDIT ===
+[Stage 4-B Modified / Live Cutover Files: web/theme.config.json web/public/sv-templates/ web/sections/ links/LINKS.md]
+  space-vanta-catalog -> count=0
+  /admin/ -> count=0
+  /internal/ -> count=0
+  r2.dev (excluding sv-spatial-foundation-v2.js:2218 negative test fixture pub-evil123.r2.dev) -> count=0
+  space-vanta-*.huzetao.workers.dev -> count=0
+
+[Full web/ Breakdown (remaining hits are exclusively frozen Stage 1 blocklist/schema/i18n strings, 0 bytes diff)]:
+  space-vanta-catalog in web/ -> count=0
+  /internal/ in web/ -> count=0
+  /admin/ in web/ -> count=16 (all in untouched web/i18n/*.schema.json Shopline market/lang help docs)
+  r2.dev in web/ -> count=5 (frozen sv-driver-core.js blocklist L224/L259 + frozen theme.schema.json L2243/L2257 + sv-spatial-foundation-v2.js:2218 negative test)
+  space-vanta-*.huzetao.workers.dev in web/ -> count=3 (frozen sv-driver-core.js L36/L243 + frozen theme.schema.json L2244; live theme.config.json uses explicit list = 0)

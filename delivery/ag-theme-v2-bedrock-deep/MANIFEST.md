@@ -5,10 +5,13 @@ REDELIVERY: no
 ## 新增
 A|verify/ag/ANCHOR_STAGE4A_R1_V1.1.md
 A|verify/ag/ANCHOR_STAGE4A_WAVEFX2_TO_4B.md
+A|verify/ag/GATE_AND_DIFF_RECEIPT_STAGE4B.txt
 A|verify/ag/PATCH_R1_STAGE4A_BEDROCK.md
 A|verify/ag/PATCH_R2_STAGE4A_VISUAL.md
+A|verify/ag/REQ_CODEX_STAGE4B_SECURITY_R1.md
 A|verify/ag/VERIFY_STAGE4A_BATCH1_VISUAL_COPY_SEO.md
 A|verify/ag/VERIFY_STAGE4A_BATCH2_INTERACTION_3PROP.md
+A|verify/ag/VERIFY_STAGE4B_LIVE_CUTOVER.md
 A|verify/ag/VERIFY_THEME_V2_BEDROCK_DEEP.md
 A|verify/ag/VERIFY_THEME_V2_STAGE2_CODEX_ALIGNMENT.md
 A|verify/ag/VERIFY_THEME_V2_STAGE2_SLICE1.md
@@ -42,6 +45,14 @@ A|verify/ag/screenshots/stage4a-batch2/07_cart_preview_drawer_bookmark_mobile_37
 A|verify/ag/screenshots/stage4a-batch2/08_bundle_3d_375px_fov36_mobile_375x812.png
 A|verify/ag/screenshots/stage4a-batch2/09_2d_fallback_arrival_echo_mobile_375x812.png
 A|verify/ag/screenshots/stage4a-batch2/10_customer_care_bookmark_mobile_375x812.png
+A|verify/ag/screenshots/stage4b/01_s4b_bundle_live_pool_us_desktop_1440x900.png
+A|verify/ag/screenshots/stage4b/02_s4b_bundle_live_ca_nonfood_desktop_1440x900.png
+A|verify/ag/screenshots/stage4b/03_s4b_cart_postcode_standard_and_4modes_desktop_1440x900.png
+A|verify/ag/screenshots/stage4b/04_s4b_cart_postcode_remote_surcharge_desktop_1440x900.png
+A|verify/ag/screenshots/stage4b/05_s4b_cart_postcode_restricted_locked_desktop_1440x900.png
+A|verify/ag/screenshots/stage4b/06_s4b_global_customer_help_prefilled_desktop_1440x900.png
+A|verify/ag/screenshots/stage4b/07_s4b_cart_restricted_and_help_mobile_375x812.png
+A|verify/ag/screenshots/stage4b/08_s4b_home_global_help_entry_mobile_375x812.png
 A|verify/ag/screenshots/theme-v2-bedrock-deep/01_home_debox_desktop_1440x900.png
 A|verify/ag/screenshots/theme-v2-bedrock-deep/02_pool11_trust_policy_desktop_1440x900.png
 A|verify/ag/screenshots/theme-v2-bedrock-deep/03_pool12_about_760px_desktop.png
@@ -131,6 +142,7 @@ A|verify/ag/stage4a_fx_source_report.json
 A|verify/ag/stage4a_r1_polish_report.json
 A|verify/ag/stage4a_r2_report.json
 A|verify/ag/stage4a_spatial_report.json
+A|verify/ag/stage4b_cutover_report.json
 A|verify/ag/unified_bedrock_regression.json
 A|verify/ag/wave_fx1_sfx2_report.json
 A|verify/ag/wave_fx2_report.json
@@ -165,6 +177,8 @@ A|web/public/sv-driver/fx/page/sv-fx-page-spatial-v2.css
 A|web/public/sv-driver/fx/page/sv-fx-page-spatial-v2.js
 A|web/public/sv-driver/fx/sv-fx-source-core.js
 A|web/public/sv-driver/fx/sv-motion-dna-v2.css
+A|web/public/sv-templates/sv-customer-help.css
+A|web/public/sv-templates/sv-customer-help.js
 A|web/public/sv-templates/sv-spatial-foundation-v2.js
 A|web/public/sv-templates/sv-spatial-preset-registry.js
 A|web/public/sv-templates/sv-spatial-render-kernel.js
@@ -211,6 +225,7 @@ A|web/templates/page.about.json
 ## 删除
 
 ## 修改
+M|links/LINKS.md
 M|web/sections/sv-spatial-studio-shell.html
 M|web/templates/cart.json
 M|web/templates/collection.json
@@ -224,3 +239,4 @@ M|web/templates/page.routines.json
 M|web/templates/page.trust-policy.json
 M|web/templates/product.json
 M|web/templates/search.json
+M|web/theme.config.json

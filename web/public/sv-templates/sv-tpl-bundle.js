@@ -1,10 +1,10 @@
 /* ============================================================================
- * Space Vanta Theme v2.0 — Stage 2 Slice 1.5: Bundle Studio v2 Controller
+ * Space Vanta Theme v2.0 — Stage 4-B: Bundle Studio v2 Live Controller
  * Path: web/public/sv-templates/sv-tpl-bundle.js
  * Zero edits to 18 frozen Stage 1 bedrock files:
  *   - Uses SVEcoStore.registerSlice('bundleView', ...) & SVDriver.registerTemplate('bundle-studio-v2', ...)
- *   - Worker contracts: GET /v2/catalog/items?market=&pool=, POST /v2/bundle/quote,
- *     GET /v2/shipping/quote (300ms debounce + 15s session cache)
+ *   - Worker contracts: GET /ship/classes, GET /bundle/pool, GET /bundle/offer,
+ *     POST /quote (350ms debounce + 15s session cache)
  *   - Copy Dictionary v1.0: human-friendly pool names (zero forbidden POOL 1..5 text)
  *   - Desktop on-demand RAF (500ms idle pause) + Mobile 375px monolithic proximity
  *     framing, tactile press dip / slot-drop spring / haptics & dual-stage breaker
@@ -42,13 +42,12 @@
   var SCENE_PRESETS = {
     'morning-desk': ['16076259261661764230551170', '16077342851613744237041170', '16077605699530158264661170'],
     'afternoon-matcha': ['16077873110712459007351170', '16077709396489066329681170', '16077605699530158264661170'],
-    'evening-tabletop': ['16077605699530158264661170', '16077342851613744237041170', '16075695105851478577721170'],
-    'scene-cocoa-moment': ['16075695105851478577721170', '16077872741237729594831170', '16077903942110866329511170']
+    'evening-tabletop': ['16077605699530158264661170', '16077342851613744237041170', '16077903942110866329511170']
   };
 
-  function makeFulfillmentBadge(ft) {
+  function makeFulfillmentBadge(ft, item) {
     if (global.SVTemplateRuntime && typeof global.SVTemplateRuntime.renderFulfillmentBadge === 'function') {
-      return global.SVTemplateRuntime.renderFulfillmentBadge(ft);
+      return global.SVTemplateRuntime.renderFulfillmentBadge(ft, item);
     }
     var span = document.createElement('span');
     if (ft === 'air_only') {
@@ -157,45 +156,45 @@
           });
         }
 
-        /* 2. Fetch live Catalog Worker via GET /v2/catalog/items?market=&pool= */
-        var initMarket = s.getState().market;
-        var catPromise = rt
-          ? rt.fetchCatalogV2(initMarket, 'all')
-          : d.fetchWorker('catalog', '/v2/catalog/items', { method: 'GET', query: { market: initMarket } });
+        /* 2. Fetch live Bundle Worker via GET /ship/classes + GET /bundle/pool */
+        var activePoolMarket = '';
+        function loadLivePoolForMarket(targetMarket) {
+          var m = String(targetMarket || s.getState().market || 'en-us');
+          activePoolMarket = m;
+          var poolPromise = rt && typeof rt.fetchBundlePoolLive === 'function'
+            ? rt.fetchBundlePoolLive(m, 4)
+            : Promise.resolve({ ok: false, sourceMode: 'static_fallback_json', data: { items: FALLBACK_POOL_ITEMS } });
+          poolPromise.then(function (res) {
+            if (res && res.ok && res.data && Array.isArray(res.data.items) && res.data.items.length > 0) {
+              catalogItems = res.data.items.filter(function (it) { return it && it.bundle_eligible !== false; });
+              s.dispatchSlice('bundleView', { type: 'SET_CATALOG_SOURCE', source: res.sourceMode || 'live_bundle_worker' });
+              renderAll();
+            }
+          });
+        }
+        loadLivePoolForMarket(s.getState().market);
 
-        catPromise.then(function (res) {
-          if (res && res.ok && res.data && Array.isArray(res.data.items) && res.data.items.length > 0) {
-            catalogItems = res.data.items.filter(function (it) { return it && it.bundle_eligible !== false; });
-            s.dispatchSlice('bundleView', { type: 'SET_CATALOG_SOURCE', source: 'worker' });
-            renderAll();
-          }
-        });
-
-        /* 3. Explicit POST /v2/bundle/quote whenever box changes */
+        /* 3. Explicit GET /bundle/offer whenever box or market changes */
         var lastQuoteSig = '';
         function requestBundleQuote() {
           var st = s.getState();
           var summary = s.getBoxSummary();
           var box = st.boxes.filter(function (b) { return b.box_id === st.active_box_id; })[0] || st.boxes[0];
-          var sig = st.market + ':' + box.box_id + ':' + box.slots.map(function (x) { return x.sku_id; }).join(',');
+          var firstCol = (box.slots[0] && rt && rt.enrichSlotWithLiveMeta ? rt.enrichSlotWithLiveMeta(box.slots[0]).collection_id : '') || '';
+          var sig = st.market + ':' + box.box_id + ':' + box.slots.map(function (x) { return x.sku_id; }).join(',') + ':' + firstCol;
           if (sig === lastQuoteSig) return;
           lastQuoteSig = sig;
 
           var payload = {
             market: st.market,
             box_id: box.box_id,
+            collection: firstCol,
             count: summary.count,
-            items: box.slots.map(function (it) {
-              return { sku_id: it.sku_id, pool_number: it.pool_number, fulfillment_type: it.fulfillment_type };
-            })
+            items: box.slots
           };
-          var qPromise = rt
-            ? rt.fetchBundleQuoteV2(payload)
-            : d.fetchWorker('bundle', '/v2/bundle/quote', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-                body: payload
-              });
+          var qPromise = rt && typeof rt.fetchBundleOfferLive === 'function'
+            ? rt.fetchBundleOfferLive(payload)
+            : Promise.resolve({ ok: false, data: null });
 
           qPromise.then(function (res) {
             if (res && res.ok && res.data) {
@@ -207,6 +206,19 @@
           });
         }
 
+        function setQuoteStripMarkup(strip, summary, workerPct, tierCode) {
+          if (!strip) return;
+          var pct = Number(workerPct || 0);
+          var labelEsc = String(summary.label || 'Box #1').replace(/[<>&"]/g, '');
+          var totalEsc = String(summary.formatted_total || '$0.00').replace(/[<>&"]/g, '');
+          var codeBit = tierCode ? (' (' + String(tierCode).replace(/[<>&"]/g, '') + ')') : '';
+          strip.innerHTML = 'Active ' + labelEsc + ': ' + summary.count + '/' + summary.max_slots +
+            ' pieces · ' + (pct > 0
+              ? (pct + '% <span translate="no" class="notranslate">Routine Saving</span>' + codeBit + ' unlocked')
+              : 'Drop 3 to 6 curated essentials into the 3D tray (<span translate="no" class="notranslate">Routine Saving</span> 5%–10%)') +
+            ' · Est. ' + totalEsc;
+        }
+
         function renderQuoteStrip() {
           var strip = root.querySelector('[data-sv-bundle-quote-strip]');
           if (!strip) return;
@@ -215,9 +227,8 @@
           var workerPct = sl.quote && typeof sl.quote.discount_percent === 'number'
             ? sl.quote.discount_percent
             : (sl.quote && typeof sl.quote.discount_pct === 'number' ? sl.quote.discount_pct : summary.discount_percent);
-          strip.textContent = 'Active ' + summary.label + ': ' + summary.count + '/' + summary.max_slots +
-            ' pieces · ' + (workerPct > 0 ? (workerPct + '% Routine Savings unlocked') : 'Drop 3 to 6 curated essentials into the 3D tray (Save 5%–10%)') +
-            ' · Est. ' + summary.formatted_total;
+          var code = sl.quote && sl.quote.code ? sl.quote.code : '';
+          setQuoteStripMarkup(strip, summary, workerPct, code);
         }
 
         function renderCatalogPanel() {
@@ -317,7 +328,7 @@
 
             var top = document.createElement('div');
             top.className = 'sv-bundle-catalog-row__top';
-            top.appendChild(makeFulfillmentBadge(it.fulfillment_type));
+            top.appendChild(makeFulfillmentBadge(it.fulfillment_type, it));
             var catLbl = document.createElement('span');
             catLbl.className = 'sv-muted';
             catLbl.textContent = POOL_NAMES[String(it.pool_number)] || 'Curated';
@@ -494,12 +505,20 @@
           var inBoxSet = Object.create(null);
           activeBox.slots.forEach(function (it) { inBoxSet[it.sku_id] = true; });
 
+          var isCa = st.market === 'en-ca' && st.ca_month1_gate;
           var cards = catalogItems.filter(function (it) {
+            if (isCa) {
+              if (rt && typeof rt.isCaMonth1Allowed === 'function') {
+                if (!rt.isCaMonth1Allowed(it)) return false;
+              } else if (it.ca_month1_food_lock === true || !s.isPoolAllowed(it.pool_number, st.market)) {
+                return false;
+              }
+            }
             return s.isPoolAllowed(it.pool_number, st.market);
           }).map(function (it) {
             var card = document.createElement('article');
             card.className = 'sv-bundle-2d-card';
-            card.appendChild(makeFulfillmentBadge(it.fulfillment_type));
+            card.appendChild(makeFulfillmentBadge(it.fulfillment_type, it));
             var h3 = document.createElement('h3');
             h3.textContent = it.title;
             card.appendChild(h3);
@@ -553,6 +572,10 @@
           }
         }
 
+        global.addEventListener('sv:eco:change', function (e) {
+          var nextM = e && e.detail && e.detail.state ? e.detail.state.market : '';
+          if (nextM && nextM !== activePoolMarket) loadLivePoolForMarket(nextM);
+        });
         enhanceLeftInspector();
         renderAll();
         updateDualDiscountNote();
@@ -568,9 +591,17 @@
         var strip = root.querySelector('[data-sv-bundle-quote-strip]');
         if (strip) {
           var summary = s.getBoxSummary();
-          strip.textContent = 'Active ' + summary.label + ': ' + summary.count + '/' + summary.max_slots +
-            ' pieces · ' + (summary.discount_percent > 0 ? (summary.discount_percent + '% Routine Savings unlocked') : 'Drop 3 to 6 curated essentials into the 3D tray (Save 5%–10%)') +
-            ' · Est. ' + summary.formatted_total;
+          var sl = s.getSlice('bundleView') || {};
+          var workerPct = sl.quote && typeof sl.quote.discount_percent === 'number'
+            ? sl.quote.discount_percent
+            : summary.discount_percent;
+          var labelEsc = String(summary.label || 'Box #1').replace(/[<>&"]/g, '');
+          var totalEsc = String(summary.formatted_total || '$0.00').replace(/[<>&"]/g, '');
+          strip.innerHTML = 'Active ' + labelEsc + ': ' + summary.count + '/' + summary.max_slots +
+            ' pieces · ' + (workerPct > 0
+              ? (workerPct + '% <span translate="no" class="notranslate">Routine Saving</span> unlocked')
+              : 'Drop 3 to 6 curated essentials into the 3D tray (<span translate="no" class="notranslate">Routine Saving</span> 5%–10%)') +
+            ' · Est. ' + totalEsc;
         }
         var dualEl = root.querySelector('[data-sv-bundle-dual-discount]');
         if (dualEl && rt && typeof rt.evaluateDualDiscount === 'function') {
