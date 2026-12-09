@@ -76,13 +76,44 @@
     return false;
   }
 
-  function settleItem(el) {
-    if (!el || el.getAttribute('data-sv-stagger-state') === 'settled') return;
-    el.setAttribute('data-sv-stagger-state', 'settled');
+  function isInsideSeoShell(el) {
+    return !!(el && el.closest && el.closest('[data-sv-seo-shell="isolated"]'));
+  }
+
+  function finalizeRestState(el) {
+    if (!el) return;
+    el.classList.remove('is-sv-stagger-settled');
+    el.classList.add('is-sv-stagger-rest');
+    if (!isInsideSeoShell(el)) {
+      el.style.animation = 'none';
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    }
+  }
+
+  function settleItem(el, immediate) {
+    if (!el || el.getAttribute('data-sv-fx-stagger-state') === 'settled') return;
+    el.setAttribute('data-sv-fx-stagger-state', 'settled');
     el.classList.add('is-sv-stagger-settled');
-    el.style.opacity = '';
-    el.style.transform = 'none';
+    if (!isInsideSeoShell(el)) {
+      el.style.opacity = '';
+      el.style.transform = 'none';
+    }
     state.settledCount++;
+
+    if (immediate || getTier() === 'r1') {
+      finalizeRestState(el);
+      return;
+    }
+    var delay = Number(el.getAttribute('data-sv-fx-stagger-delay') || 0) || 0;
+    var done = false;
+    var finish = function () {
+      if (done) return;
+      done = true;
+      finalizeRestState(el);
+    };
+    el.addEventListener('animationend', finish, { once: true });
+    setTimeout(finish, Math.min(MAX_SECTION_MS + 40, delay + 270));
   }
 
   function mountSection(sectionEl) {
@@ -103,16 +134,20 @@
     if (!items.length) return;
 
     if (tier === 'r1') {
-      items.forEach(function (el) { settleItem(el); });
+      items.forEach(function (el) { settleItem(el, true); });
       return;
     }
 
     var maxDelay = Math.max(0, MAX_SECTION_MS - 240);
     items.forEach(function (el, idx) {
+      var clampedIdx = Math.min(idx, 5);
       var delay = Math.min(idx * STEP_MS, maxDelay);
-      el.setAttribute('data-sv-stagger-item', 'true');
-      el.setAttribute('data-sv-stagger-delay', String(delay));
-      el.style.setProperty('--sv-stagger-delay', delay + 'ms');
+      el.setAttribute('data-sv-fx-stagger-item', 'true');
+      el.setAttribute('data-sv-fx-stagger-idx', String(clampedIdx));
+      el.setAttribute('data-sv-fx-stagger-delay', String(delay));
+      if (!isInsideSeoShell(el)) {
+        el.style.setProperty('--sv-stagger-delay', delay + 'ms');
+      }
     });
 
     var failsafeTimer = null;
@@ -146,7 +181,7 @@
       /* Hard 1200ms anti-invisibility failsafe (only triggers if still opaque-hidden and never observed) */
       failsafeTimer = setTimeout(function () {
         if (revealed) return;
-        var anyUnsettled = items.some(function (el) { return el.getAttribute('data-sv-stagger-state') !== 'settled'; });
+        var anyUnsettled = items.some(function (el) { return el.getAttribute('data-sv-fx-stagger-state') !== 'settled'; });
         if (anyUnsettled) {
           state.failsafeTriggeredCount++;
           triggerReveal(io);

@@ -2,7 +2,7 @@
   "schema_version": "1.1.0",
   "wave": "Wave FX-2 v1.1 (Page-Level 3D × 2D Workbench Depth × NB-01..03)",
   "branch": "ag/theme-v2-bedrock-deep",
-  "generated_at": "2026-12-09T02:55:09.747Z",
+  "generated_at": "2026-12-09T03:35:56.229Z",
   "redlines": {
     "frozen18_diff_bytes": 0,
     "sv_fx_source_core_diff_bytes": 0,
@@ -11,9 +11,9 @@
     "bundle_page_diff_bytes_vs_7b25f17": 0,
     "bundle_assets_diff_bytes": 0,
     "opening_seam_js_gz": 2629,
-    "page_spatial_js_gz": 7019,
-    "page_spatial_css_gz": 3266,
-    "wave_fx2_total_js_gz": 9648,
+    "page_spatial_js_gz": 7337,
+    "page_spatial_css_gz": 3894,
+    "wave_fx2_total_js_gz": 9966,
     "zero_extra_webgl_budget": true
   },
   "nb_prereqs": {
@@ -41,7 +41,8 @@
         "shortCircuited": false,
         "shortCircuitReason": ""
       },
-      "endTransformsNone": false
+      "settledNodeCount": 3,
+      "endTransformsNone": true
     }
   },
   "plugins": {
@@ -55,7 +56,7 @@
         "skipped": false,
         "skipReason": "",
         "durationMs": 760,
-        "startedAt": 1796784911681,
+        "startedAt": 1796787358065,
         "finishedAt": 0,
         "abortedByUser": false
       },
@@ -98,7 +99,7 @@
       },
       "homePerf": {
         "cls": 0,
-        "lcpMs": 69.90000000596046,
+        "lcpMs": 80.8999999910593,
         "maxLongTaskMs": 0
       }
     },
@@ -144,7 +145,7 @@
           "transitionCount": 1,
           "z1GapPx": 221
         },
-        "overflowX": 345
+        "overflowX": 0
       },
       "reducedMotionStaticI0": {
         "mounted": true,

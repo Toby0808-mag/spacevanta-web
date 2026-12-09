@@ -120,6 +120,7 @@
     var minGap = Infinity;
     Array.prototype.forEach.call(z1s, function (z) {
       if (z.contains(el) || el.contains(z)) { minGap = 0; return; }
+      if (global.getComputedStyle && global.getComputedStyle(z).position === 'fixed') return;
       var zr = z.getBoundingClientRect();
       if (!zr.width && !zr.height) return;
       var dy = r.bottom <= zr.top ? (zr.top - r.bottom) : (zr.bottom <= r.top ? (r.top - zr.bottom) : 0);
@@ -386,11 +387,12 @@
       return '<button type="button" class="sv-craft-portal-tab' + (idx === 1 ? ' is-active' : '') + '" data-sv-layer-tab="' + idx + '">0' + (idx + 1) + ' · ' + l.title + '</button>';
     }).join('');
 
+    var closeLabel = ((global.innerWidth || 1024) <= 767) ? 'Close' : 'Close (Esc)';
     backdrop.innerHTML =
       '<div class="sv-craft-portal-dialog">' +
         '<div class="sv-craft-portal-head">' +
           '<div><p class="sv-eyebrow" style="margin:0;">' + copy.eyebrow + '</p><h2>' + copy.title + '</h2></div>' +
-          '<button type="button" class="sv-craft-portal-close" data-sv-craft-portal-close>Close (Esc)</button>' +
+          '<button type="button" class="sv-craft-portal-close" data-sv-craft-portal-close>' + closeLabel + '</button>' +
         '</div>' +
         '<div class="sv-craft-portal-stage" data-sv-craft-stage>' +
           '<div class="sv-craft-stack" data-sv-craft-stack>' + platesHtml + '</div>' +
@@ -479,11 +481,23 @@
     state.workbench2d.mode = modeLabel;
     state.workbench2d.z1GapPx = measureMinGapFromZ1(wb);
 
+    var railSlots = wb.querySelector('.sv-wb2d-rail-slots');
     var slots = Array.prototype.slice.call(wb.querySelectorAll('[data-sv-wb2d-slot]'));
     var indicator = wb.querySelector('[data-sv-wb2d-seam-indicator]');
     var cards = Array.prototype.slice.call(wb.querySelectorAll('[data-sv-wb2d-card]'));
 
-    function updateSeamPosition(idx) {
+    function syncSeamGeometry() {
+      var activeBtn = slots[state.workbench2d.activeSlotIdx] || slots[0];
+      if (!indicator || !activeBtn) return;
+      var w = activeBtn.offsetWidth;
+      if (w <= 0) return;
+      var scrollX = railSlots ? railSlots.scrollLeft : 0;
+      var x = activeBtn.offsetLeft - scrollX;
+      indicator.style.width = Math.round(w) + 'px';
+      indicator.style.transform = 'translate3d(' + Math.round(x) + 'px, 0, 0)';
+    }
+
+    function updateSeamPosition(idx, ensureVisible) {
       state.workbench2d.activeSlotIdx = idx;
       var gapNow = measureMinGapFromZ1(wb);
       if (gapNow > 0) state.workbench2d.z1GapPx = gapNow;
@@ -494,11 +508,17 @@
       cards.forEach(function (c, i) {
         c.classList.toggle('is-active', i === idx);
       });
-      if (indicator && slots.length) {
-        var frac = 1 / slots.length;
-        var txPct = idx * 100;
-        indicator.style.transform = 'scaleX(' + frac.toFixed(4) + ') translate3d(' + txPct + '%, 0, 0)';
+      var activeBtn = slots[idx];
+      if (ensureVisible && railSlots && activeBtn && railSlots.clientWidth > 0) {
+        var bLeft = activeBtn.offsetLeft;
+        var bRight = bLeft + activeBtn.offsetWidth;
+        if (bLeft < railSlots.scrollLeft) {
+          railSlots.scrollLeft = Math.max(0, bLeft - 8);
+        } else if (bRight > railSlots.scrollLeft + railSlots.clientWidth) {
+          railSlots.scrollLeft = bRight - railSlots.clientWidth + 8;
+        }
       }
+      syncSeamGeometry();
     }
 
     function triggerPop(cardEl) {
@@ -512,7 +532,7 @@
 
     slots.forEach(function (btn, idx) {
       btn.addEventListener('click', function () {
-        updateSeamPosition(idx);
+        updateSeamPosition(idx, true);
         if (cards[idx]) triggerPop(cards[idx]);
       });
     });
@@ -521,24 +541,35 @@
       var act = card.querySelector('[data-sv-wb2d-action]');
       if (act) {
         act.addEventListener('click', function () {
-          updateSeamPosition(idx);
+          updateSeamPosition(idx, true);
           triggerPop(card);
         });
       }
     });
 
-    updateSeamPosition(0);
+    if (railSlots) {
+      railSlots.addEventListener('scroll', syncSeamGeometry, { passive: true });
+    }
+    global.addEventListener('resize', syncSeamGeometry, { passive: true });
+
+    updateSeamPosition(0, false);
 
     global.addEventListener('sv:eco:change', function () {
       var curTier = resolveTier();
       var nextMode = (curTier === 'r3' || curTier === 'r2') && !isL2BreakerActive() ? 'depth-25d' : 'static-i0';
       wb.setAttribute('data-sv-wb2d-mode', nextMode);
       state.workbench2d.mode = nextMode;
+      if (typeof global.requestAnimationFrame === 'function') {
+        global.requestAnimationFrame(syncSeamGeometry);
+      } else {
+        setTimeout(syncSeamGeometry, 16);
+      }
       if (nextMode === 'depth-25d' && document.documentElement.getAttribute('data-sv-view-mode') === '2d') {
         wb.classList.add('is-sv-wb2d-entering');
         state.workbench2d.transitionCount++;
         setTimeout(function () {
           wb.classList.remove('is-sv-wb2d-entering');
+          syncSeamGeometry();
           var g = measureMinGapFromZ1(wb);
           if (g > 0) state.workbench2d.z1GapPx = g;
         }, 200);

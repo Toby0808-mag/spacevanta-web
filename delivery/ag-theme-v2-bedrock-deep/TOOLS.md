@@ -26,7 +26,7 @@ DATE: 2026-12-08
 - `node` + `playwright` (native Apple Metal WebGL2 dual-viewport capture + 20/20 0px `#FFFFFF` audit)
 - `bash` (`STRICT_HEX=1 bash scripts/check_gates.sh main ag/theme-v2-bedrock-deep ag/theme-v2-bedrock-deep`)
 
-## Wave FX-2 v1.1 (Page-Level 3D × 2D Workbench Depth × NB-01..03)
-- `node` + `playwright` (native Apple Metal WebGL2 dual-viewport + reduced-motion + 11 pure-white-audited PNGs)
+## Wave FX-2 v1.1 (Page-Level 3D × 2D Workbench Depth × NB-01..03) & PATCH-FX2-R1 (FX2-01..05)
+- `node` + `playwright` (native Apple Metal WebGL2 dual-viewport + reduced-motion + 11 pure-white-audited PNGs; `overflowX: 0`, `endTransformsNone: true`)
 - `python3` (`scripts/learning_log.py`, `scripts/code_checklist.py`, `scripts/delivery_manifest.py`)
 - `bash` (`STRICT_HEX=1 bash scripts/check_gates.sh main ag/theme-v2-bedrock-deep ag/theme-v2-bedrock-deep`)
