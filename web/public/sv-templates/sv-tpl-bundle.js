@@ -77,6 +77,36 @@
     var rt = global.SVTemplateRuntime;
     if (!d || !s) return;
     var updateStageOverlay = null;
+    function syncStudioSlotChips(slots) {
+      var list = Array.isArray(slots) ? slots : [];
+      var cnt = list.reduce(function (n, it) { return n + Math.max(1, Number((it && (it.qty || it.quantity)) || 1)); }, 0);
+      var hasMto = list.some(function (it) { return it && it.fulfillment_type === 'mto_express'; });
+      var chip1 = document.querySelector('[data-sv-studio-mode="bundle"] .sv-studio-hotspots [data-sv-hotspot="HS_01"]');
+      var chip2 = document.querySelector('[data-sv-studio-mode="bundle"] .sv-studio-hotspots [data-sv-hotspot="HS_02"]');
+      if (chip1) {
+        chip1.classList.toggle('is-sv-slot-filled', cnt >= 1);
+        chip1.setAttribute('data-sv-slot-filled', cnt >= 1 ? 'true' : 'false');
+      }
+      if (chip2) {
+        var c2 = cnt >= 2 || hasMto;
+        chip2.classList.toggle('is-sv-slot-filled', c2);
+        chip2.setAttribute('data-sv-slot-filled', c2 ? 'true' : 'false');
+      }
+    }
+    function syncTotalCartBadge(st) {
+      var boxes = (st && Array.isArray(st.boxes)) ? st.boxes : [];
+      var totalQty = boxes.reduce(function (acc, b) {
+        return acc + ((b && Array.isArray(b.slots)) ? b.slots.reduce(function (n, it) { return n + Math.max(1, Number((it && (it.qty || it.quantity)) || 1)); }, 0) : 0);
+      }, 0);
+      if (rt && typeof rt.syncHeaderCartCount === 'function') {
+        rt.syncHeaderCartCount(totalQty);
+      } else {
+        var txt = String(totalQty);
+        Array.prototype.forEach.call(document.querySelectorAll('[data-sv-cart-count]'), function (el) {
+          if (el.textContent !== txt) el.textContent = txt;
+        });
+      }
+    }
 
     s.registerSlice('bundleView', {
       activePool: 'all',
@@ -304,27 +334,43 @@
           var subHtml = summary.count >= 3
             ? ('Savings: ' + summary.formatted_saving + ' · Consolidated Dongguan DDP')
             : 'Add 3–6 essentials from Quick Rail to unlock 5% / 8% / 10% <span translate="no" class="notranslate">Routine Saving</span>';
-          overlay.innerHTML = '' +
-            '<div class="sv-bundle-stage-overlay__left">' +
-              '<img class="sv-bundle-stage-overlay__thumb" src="' + thumbSrc + '" alt="" aria-hidden="true">' +
-              '<div class="sv-bundle-stage-overlay__copy">' +
-                '<span class="sv-bundle-stage-overlay__eyebrow">' + mktLabel + '</span>' +
-                '<strong class="sv-bundle-stage-overlay__title">' + titleHtml + '</strong>' +
-                '<span class="sv-bundle-stage-overlay__sub">' + subHtml + '</span>' +
+          if (!overlay.querySelector('.sv-bundle-stage-overlay__copy')) {
+            overlay.innerHTML = '' +
+              '<div class="sv-bundle-stage-overlay__left">' +
+                '<img class="sv-bundle-stage-overlay__thumb" src="' + thumbSrc + '" alt="" aria-hidden="true">' +
+                '<div class="sv-bundle-stage-overlay__copy">' +
+                  '<span class="sv-bundle-stage-overlay__eyebrow"></span>' +
+                  '<strong class="sv-bundle-stage-overlay__title"></strong>' +
+                  '<span class="sv-bundle-stage-overlay__sub"></span>' +
+                '</div>' +
               '</div>' +
-            '</div>' +
-            '<button type="button" class="sv-bundle-stage-overlay__btn" data-sv-stage-open-asc>Open 3D Box Studio</button>';
+              '<button type="button" class="sv-bundle-stage-overlay__btn" data-sv-stage-open-asc>Open 3D Box Studio</button>';
+            var openBtnInit = overlay.querySelector('[data-sv-stage-open-asc]');
+            if (openBtnInit) {
+              openBtnInit.addEventListener('click', function () {
+                var trg = document.querySelector('[data-sv-ascend-trigger]');
+                if (trg) trg.click();
+              });
+            }
+          }
+          var eyEl = overlay.querySelector('.sv-bundle-stage-overlay__eyebrow');
+          var tiEl = overlay.querySelector('.sv-bundle-stage-overlay__title');
+          var suEl = overlay.querySelector('.sv-bundle-stage-overlay__sub');
+          if (eyEl && eyEl.textContent !== mktLabel) eyEl.textContent = mktLabel;
+          if (tiEl && tiEl.innerHTML !== titleHtml) tiEl.innerHTML = titleHtml;
+          if (suEl && suEl.innerHTML !== subHtml) suEl.innerHTML = subHtml;
           var thumbImg = overlay.querySelector('.sv-bundle-stage-overlay__thumb');
-          if (thumbImg && rt && typeof rt.apply4kResponsiveImage === 'function') {
-            rt.apply4kResponsiveImage(thumbImg, thumbSrc, { slot: 'rail-thumb', fallbackSrc: thumbFb });
+          if (thumbImg && thumbImg.getAttribute('data-sv-4k-bound-thumb') !== boundKey) {
+            thumbImg.setAttribute('data-sv-4k-bound-thumb', boundKey);
+            thumbImg.decoding = 'sync';
+            if (rt && typeof rt.apply4kResponsiveImage === 'function') {
+              rt.apply4kResponsiveImage(thumbImg, thumbSrc, { slot: 'rail-thumb', fallbackSrc: thumbFb });
+            } else {
+              thumbImg.src = thumbSrc;
+            }
           }
-          var openBtn = overlay.querySelector('[data-sv-stage-open-asc]');
-          if (openBtn) {
-            openBtn.addEventListener('click', function () {
-              var trg = document.querySelector('[data-sv-ascend-trigger]');
-              if (trg) trg.click();
-            });
-          }
+          syncStudioSlotChips(summary.slots || []);
+          syncTotalCartBadge(st);
         }
         updateStageOverlay = renderStageOverlay;
 
@@ -508,8 +554,8 @@
           });
 
           var token = ++catalogSliceToken;
-          var FIRST_CHUNK = 2;
-          var CHUNK_SIZE = 2;
+          var FIRST_CHUNK = 4;
+          var CHUNK_SIZE = 5;
           var headFrag = document.createDocumentFragment();
           for (var i = 0; i < Math.min(FIRST_CHUNK, filtered.length); i++) {
             headFrag.appendChild(buildCatalogRowNode(filtered[i], st, inBoxSet));
@@ -827,6 +873,10 @@
             ' · Est. ' + totalEsc;
         }
         if (typeof updateStageOverlay === 'function') updateStageOverlay();
+        else {
+          syncStudioSlotChips(activeBox && activeBox.slots);
+          syncTotalCartBadge(st);
+        }
         var dualEl = root.querySelector('[data-sv-bundle-dual-discount]');
         if (dualEl && rt && typeof rt.evaluateDualDiscount === 'function') {
           var ab = typeof s.getActiveBox === 'function' ? s.getActiveBox() : null;

@@ -35,11 +35,11 @@
     }
     var origImg = root.querySelector('[data-sv-pdp-orig-img]');
     if (origImg) {
-      rt.apply4kResponsiveImage(origImg, origImg.getAttribute('src') || fb, { role: 'pdp-macro', eager: true, fallbackSrc: fb });
+      rt.apply4kResponsiveImage(origImg, mSrc, { role: 'pdp-macro', eager: true, fallbackSrc: fb });
     }
     var labelImg = root.querySelector('[data-sv-pdp-label-img]');
     if (labelImg) {
-      rt.apply4kResponsiveImage(labelImg, labelImg.getAttribute('src') || fb, { role: 'pdp-macro', eager: true, fallbackSrc: '/public/sv-copy/samples/scene-choco-4000k.webp' });
+      rt.apply4kResponsiveImage(labelImg, mSrc, { role: 'pdp-macro', eager: true, fallbackSrc: fb });
     }
     var mpImg = root.querySelector('[data-sv-pdp-panel="mp3d"] img.sv-real-photo');
     if (mpImg) {
@@ -89,13 +89,26 @@
       if (feedEl) feedEl.hidden = !slice.bundleEligible;
     }
 
+    var hasCompare = false;
+    try {
+      var initQsp = new URLSearchParams(global.location.search || '');
+      hasCompare = initQsp.get('has_compare') === 'true';
+    } catch (e) {}
+
     function render() {
       var slice = s.getSlice('pdpView') || { view: 'gallery', bundleEligible: eligible, activeHotspot: 'HS_01' };
+      var compareActive = slice.view === 'gallery' && hasCompare;
       Array.prototype.forEach.call(root.querySelectorAll('[data-sv-pdp-view]'), function (btn) {
-        var on = btn.getAttribute('data-sv-pdp-view') === slice.view;
+        var on = !compareActive && btn.getAttribute('data-sv-pdp-view') === slice.view;
         btn.classList.toggle('is-active', on);
         btn.setAttribute('aria-selected', on ? 'true' : 'false');
       });
+      var cmpBtn = root.querySelector('[data-sv-pdp-compare-toggle]');
+      if (cmpBtn) {
+        cmpBtn.classList.toggle('is-active', compareActive);
+        cmpBtn.setAttribute('aria-selected', compareActive ? 'true' : 'false');
+        cmpBtn.setAttribute('aria-pressed', compareActive ? 'true' : 'false');
+      }
       Array.prototype.forEach.call(root.querySelectorAll('[data-sv-pdp-panel]'), function (panel) {
         panel.hidden = panel.getAttribute('data-sv-pdp-panel') !== slice.view;
       });
@@ -110,18 +123,6 @@
     d.registerTemplate('pdp-v2', {
       mount: function () {
         upgradePdp4kMedia(root, rt);
-        Array.prototype.forEach.call(root.querySelectorAll('[data-sv-pdp-view]'), function (btn) {
-          btn.addEventListener('click', function () {
-            s.dispatchSlice('pdpView', { type: 'SET_VIEW', view: btn.getAttribute('data-sv-pdp-view') });
-            render();
-          });
-        });
-
-        var hasCompare = false;
-        try {
-          var qsp = new URLSearchParams(global.location.search || '');
-          hasCompare = qsp.get('has_compare') === 'true';
-        } catch (e) {}
         var seqEl = root.querySelector('[data-sv-pdp-seq-gallery]');
         var cmpWrap = root.querySelector('[data-sv-pdp-compare-wrap]');
         var mediaTabs = root.querySelector('.sv-pdp-media-tabs');
@@ -130,6 +131,7 @@
           cmpToggle = document.createElement('button');
           cmpToggle.type = 'button';
           cmpToggle.className = 'sv-pdp-tab';
+          cmpToggle.setAttribute('role', 'tab');
           cmpToggle.setAttribute('data-sv-pdp-compare-toggle', 'true');
           cmpToggle.textContent = 'Original vs. English Label';
           mediaTabs.appendChild(cmpToggle);
@@ -137,17 +139,23 @@
         function syncCompareVisibility() {
           if (seqEl) seqEl.hidden = hasCompare;
           if (cmpWrap) cmpWrap.hidden = !hasCompare;
-          if (cmpToggle) {
-            cmpToggle.classList.toggle('is-active', hasCompare);
-            cmpToggle.setAttribute('aria-pressed', hasCompare ? 'true' : 'false');
+          render();
+          if (global.SVFxTactileSystemV3 && typeof global.SVFxTactileSystemV3.rebindRails === 'function') {
+            global.SVFxTactileSystemV3.rebindRails();
           }
         }
+        Array.prototype.forEach.call(root.querySelectorAll('[data-sv-pdp-view]'), function (btn) {
+          btn.addEventListener('click', function () {
+            hasCompare = false;
+            s.dispatchSlice('pdpView', { type: 'SET_VIEW', view: btn.getAttribute('data-sv-pdp-view') });
+            syncCompareVisibility();
+          });
+        });
         syncCompareVisibility();
         if (cmpToggle) {
           cmpToggle.addEventListener('click', function () {
             hasCompare = !hasCompare;
             s.dispatchSlice('pdpView', { type: 'SET_VIEW', view: 'gallery' });
-            render();
             syncCompareVisibility();
           });
         }

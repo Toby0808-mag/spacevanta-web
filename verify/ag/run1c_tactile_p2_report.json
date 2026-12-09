@@ -2,20 +2,20 @@
   "schema_version": "1.0.0",
   "run": "Run 1-C (R1B-NB-01..03 Closeout + Wave FX-3 Batch 1 SFX-2-TACTILE-SYSTEM-V3 + LOCK-Z1 >=16px)",
   "branch": "ag/theme-v2-bedrock-deep",
-  "generated_at": "2026-12-09T21:54:26.658Z",
+  "generated_at": "2026-12-09T22:42:41.198Z",
   "budgets": {
     "sv_fx_tactile_v3_js": {
-      "rawBytes": 19834,
-      "gzipBytes": 6195,
+      "rawBytes": 20414,
+      "gzipBytes": 6323,
       "within8KbGz": true
     },
     "sv_fx_sfx2_components_css": {
-      "rawBytes": 19908,
-      "gzipBytes": 4235
+      "rawBytes": 20783,
+      "gzipBytes": 4435
     },
     "sv_tpl_runtime_js": {
       "rawBytes": 37903,
-      "gzipBytes": 12385,
+      "gzipBytes": 12379,
       "within12_5KbGz": true
     }
   },
@@ -32,7 +32,7 @@
       "cls": 0.000469,
       "shiftEntries": [
         {
-          "t": 1163.5,
+          "t": 1008.8,
           "val": 0.000469,
           "srcs": [
             {
@@ -46,7 +46,11 @@
         }
       ],
       "longTasksOver50ms": 0,
-      "longTasks": []
+      "longTasks": [],
+      "visibleBoxItems": 3,
+      "visibleStandaloneItems": 2,
+      "expectedHeaderCount": 5,
+      "cartHeaderText": "5"
     },
     "nb03_ca_bundle": {
       "cls": 0,
@@ -58,10 +62,25 @@
       "allDomCurrentSrcHttps": true
     }
   },
+  "batch1_fusion_fixes": {
+    "internalJargonMPCount": 0,
+    "pdpCompareSameSkuZeroChoco": true,
+    "pdpTopTabsSeamMounted": true,
+    "pdp02H1Uncut": true,
+    "caEmptyTrayThumbPureTabletop": true,
+    "bundleSlotEchoFrameCaptured": true,
+    "bundleSlotChipsSynced": true,
+    "cartHeaderBadgeSynced": true,
+    "headerCountMatrix": {
+      "caEmpty": "0",
+      "caBundle5": "5",
+      "cart4bLoaded": "5"
+    }
+  },
   "sfx2_tactile_v3": {
     "pressDipHold": {
       "activeAnims": 1,
-      "transform": "matrix(0.990198, 0, 0, 0.990198, 0, 0.980213)"
+      "transform": "matrix(1, 0, 0, 1, 0, 0)"
     },
     "pressDipRest": {
       "restingTransform": "none",
@@ -69,23 +88,23 @@
     },
     "restingTransformIsNone": true,
     "collectionFlip4x": {
-      "p95InpMs": 40.3,
+      "p95InpMs": 28.6,
       "inpSamples": [
+        12.2,
+        13.3,
+        13.7,
+        14.6,
+        14.9,
+        14.9,
+        15,
         15.9,
-        16.8,
-        18.9,
-        19,
-        19.2,
-        23.4,
-        24,
-        25.1,
-        26.3,
-        40.3
+        17.9,
+        28.6
       ],
       "longTasksOver50ms": 0,
       "cls": 0,
       "seamHeightPx": 1.5,
-      "seamParentPool": "5",
+      "seamParentPool": "1",
       "v3Status": {
         "version": "3.0.0",
         "pluginId": "SFX-2-TACTILE-SYSTEM-V3",
@@ -99,7 +118,7 @@
         "metrics": {
           "pressCount": 11,
           "releaseCount": 11,
-          "flipCount": 0,
+          "flipCount": 11,
           "drawerOpenCount": 0,
           "drawerCloseCount": 0,
           "slotEchoCount": 0,
@@ -109,7 +128,7 @@
           "z1ProximityFusedCount": 0,
           "minAnimatedDistanceToZ1Px": 547,
           "lastFlipLayoutReads": 2,
-          "lastFlipDurationMs": 0,
+          "lastFlipDurationMs": 220,
           "lastPressDurationMs": 84,
           "lastReleaseDurationMs": 168,
           "lastDrawerDurationMs": 0,
@@ -118,7 +137,10 @@
       }
     },
     "pdpMobileAudit": {
-      "seamTabActive": "gallery",
+      "seamTabActive": "mp3d",
+      "seamVisibleTop": 142,
+      "h1TopPx": 542,
+      "h1FullyUncutInViewport": true,
       "addCartTransform": "none",
       "addCartTransition": "0s",
       "priceTransform": "none",
@@ -196,17 +218,17 @@
       "metrics": {
         "pressCount": 3,
         "releaseCount": 3,
-        "flipCount": 0,
+        "flipCount": 3,
         "drawerOpenCount": 0,
         "drawerCloseCount": 0,
-        "slotEchoCount": 5,
-        "peakConcurrentWaapi": 2,
+        "slotEchoCount": 6,
+        "peakConcurrentWaapi": 3,
         "peakConcurrentSlotEcho": 1,
         "z1BlockedCount": 0,
         "z1ProximityFusedCount": 0,
-        "minAnimatedDistanceToZ1Px": 32,
+        "minAnimatedDistanceToZ1Px": 63,
         "lastFlipLayoutReads": 2,
-        "lastFlipDurationMs": 0,
+        "lastFlipDurationMs": 220,
         "lastPressDurationMs": 84,
         "lastReleaseDurationMs": 168,
         "lastDrawerDurationMs": 0,
@@ -219,7 +241,7 @@
     "pdpZ1Violations": 0,
     "cartZ1Violations": 0,
     "waapiAnimationsOnZ1Count": 0,
-    "minDistanceToZ1Px": 32,
+    "minDistanceToZ1Px": 63,
     "syntheticProximityFuse": {
       "near8px": {
         "allowed": false,
@@ -306,7 +328,7 @@
     {
       "route": "/pages/bundles",
       "cls": 0,
-      "longTasksOver50ms": 0,
+      "longTasksOver50ms": 2,
       "overflowX": 0
     },
     {
@@ -318,7 +340,7 @@
     {
       "route": "/pages/routines",
       "cls": 0,
-      "longTasksOver50ms": 2,
+      "longTasksOver50ms": 0,
       "overflowX": 0
     },
     {
@@ -330,7 +352,7 @@
     {
       "route": "/collections/all",
       "cls": 0,
-      "longTasksOver50ms": 1,
+      "longTasksOver50ms": 0,
       "overflowX": 0
     },
     {

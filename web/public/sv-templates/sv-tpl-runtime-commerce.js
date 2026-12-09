@@ -1026,7 +1026,31 @@
     };
   }
 
+  function syncHeaderCartCount(overrideCount) {
+    var count = 0;
+    if (typeof overrideCount === 'number' && isFinite(overrideCount) && overrideCount >= 0) {
+      count = Math.round(overrideCount);
+    } else {
+      var st = getStore();
+      var state = st && typeof st.getState === 'function' ? st.getState() : null;
+      var boxes = (state && Array.isArray(state.boxes)) ? state.boxes : [];
+      count = boxes.reduce(function (sum, b) {
+        return sum + ((b && Array.isArray(b.slots)) ? b.slots.reduce(function (n, it) {
+          return n + Math.max(1, Number((it && (it.qty || it.quantity)) || 1));
+        }, 0) : 0);
+      }, 0);
+    }
+    var txt = String(count);
+    if (global.document && global.document.querySelectorAll) {
+      Array.prototype.forEach.call(global.document.querySelectorAll('[data-sv-cart-count]'), function (el) {
+        if (el.textContent !== txt) el.textContent = txt;
+      });
+    }
+    return count;
+  }
+
   rt.__installCommerceChunk({
+    syncHeaderCartCount: syncHeaderCartCount,
     createLiveBundleDataPortProvider: createLiveBundleDataPortProvider,
     evaluateDualDiscount: evaluateDualDiscount,
     fetchC03Metadata: fetchC03Metadata,
@@ -1070,5 +1094,16 @@
 
   if (global.SVModelDataPort && typeof global.SVModelDataPort.registerProvider === 'function' && global.SVModelDataPort.getProviderName() === 'static-c03-fixture') {
     global.SVModelDataPort.registerProvider(createLiveBundleDataPortProvider());
+  }
+  if (!/^(\/[a-z]{2,3}-[a-z]{2})?\/cart(\/|$)/i.test(pathname)) {
+    syncHeaderCartCount();
+  }
+  if (global.addEventListener) {
+    global.addEventListener('sv:eco:change', function () {
+      var curPath = (global.location && global.location.pathname) || '';
+      if (!/^(\/[a-z]{2,3}-[a-z]{2})?\/cart(\/|$)/i.test(curPath)) {
+        syncHeaderCartCount();
+      }
+    });
   }
 })(window);

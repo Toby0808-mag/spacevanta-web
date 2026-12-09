@@ -131,6 +131,41 @@
     right: 10px;
   }
 
+  .sv-pdp-compare__after img {
+    filter: brightness(0.962) contrast(1.035) saturate(0.94);
+  }
+
+  .sv-pdp-overlabel-card {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    max-width: calc(50% - 18px);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 7px 9px;
+    border-radius: 8px;
+    border: 1px solid var(--sv-border-warm);
+    border-left: 2px solid var(--sv-seam);
+    background: var(--sv-surface-warm);
+    color: var(--sv-ink);
+    font-size: 10px;
+    line-height: 1.28;
+    pointer-events: none;
+    box-sizing: border-box;
+  }
+
+  .sv-pdp-overlabel-card strong {
+    font-size: 10px;
+    letter-spacing: 0.05em;
+  }
+
+  .sv-pdp-media-tabs .sv-fx-seam-rail {
+    bottom: 3px;
+    height: 1.5px;
+  }
+
   .sv-pdp-slider-wrap {
     margin-top: 12px;
     display: flex;
@@ -320,6 +355,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center 88%;
     display: block;
   }
 
@@ -429,8 +465,10 @@
       aspect-ratio: 4 / 3;
     }
 
-    .sv-pdp-compare {
+    .sv-pdp-compare,
+    .sv-pdp-mp3d {
       aspect-ratio: 4 / 3;
+      overflow: hidden;
     }
 
     .sv-pdp-seq-thumbs,

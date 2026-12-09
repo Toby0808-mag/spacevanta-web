@@ -261,7 +261,10 @@
       var bd = quoteState.breakdown;
 
       if (conflictEl) {
-        if (bd && bd.isCombineConflict) {
+        var nextConflict = !!(bd && bd.isCombineConflict);
+        var prevConflict = conflictEl.getAttribute('data-sv-conflict-on') === 'true';
+        if (nextConflict && !prevConflict) {
+          conflictEl.setAttribute('data-sv-conflict-on', 'true');
           conflictEl.innerHTML = '';
           var msg = document.createElement('span');
           msg.textContent = 'Combined non-air dispatch requires Regular and MTO items to use the same shipping method (both Sea or both Air).';
@@ -298,7 +301,10 @@
           conflictEl.appendChild(msg);
           conflictEl.appendChild(acts);
           conflictEl.hidden = false;
-        } else {
+        } else if (!nextConflict && prevConflict) {
+          conflictEl.setAttribute('data-sv-conflict-on', 'false');
+          conflictEl.hidden = true;
+        } else if (!nextConflict) {
           conflictEl.hidden = true;
         }
       }
@@ -517,6 +523,17 @@
       if (rt && typeof rt.syncBoxTotalDisplays === 'function' && repricedBox) {
         rt.syncBoxTotalDisplays(repricedBox);
       }
+      var boxHeaderQty = boxItems.reduce(function (n, it) { return n + Math.max(1, Number((it && (it.qty || it.quantity)) || 1)); }, 0);
+      var standaloneHeaderQty = standaloneItems.reduce(function (n, it) { return n + Math.max(1, Number((it && (it.qty || it.quantity)) || 1)); }, 0);
+      var totalHeaderQty = boxHeaderQty + standaloneHeaderQty;
+      if (rt && typeof rt.syncHeaderCartCount === 'function') {
+        rt.syncHeaderCartCount(totalHeaderQty);
+      } else {
+        var hdrTxt = String(totalHeaderQty);
+        Array.prototype.forEach.call(document.querySelectorAll('[data-sv-cart-count]'), function (el) {
+          if (el.textContent !== hdrTxt) el.textContent = hdrTxt;
+        });
+      }
 
       var bd = quoteState.breakdown;
       var showRemoteRow = quoteState.status === 'remote' && bd && bd.isRemoteArea;
@@ -564,7 +581,7 @@
         setTimeout(function () {
           renderCombineAndMethodNotices(st, slice);
           setCheckoutLocked(quoteState.status === 'restricted', quoteState.postalCode);
-        }, 0);
+        }, 20);
       }
 
       function renderListsAndSecondary() {

@@ -219,10 +219,22 @@
         sa(rl, 'data-sv-fx-rail-bound', 'true');
         on(rl, 'click', function (e) {
           var b = cl(e.target, sel);
-          if (!b || b.disabled || !rl.contains(b)) return;
-          var pv = actTab(rl, sel), rc = pv ? pv.getBoundingClientRect() : null;
-          Promise.resolve().then(function () { putSeam(rl, sel, rc, actTab(rl, sel) || b); });
+          if (!b || b.disabled || !rl.contains(b)) { rl.__svPrevAct = null; rl.__svPrevRect = null; return; }
+          var pv = actTab(rl, sel);
+          rl.__svPrevAct = pv;
+          rl.__svPrevRect = pv ? pv.getBoundingClientRect() : null;
         }, true);
+        on(rl, 'click', function (e) {
+          var b = cl(e.target, sel);
+          if (!b || b.disabled || !rl.contains(b)) return;
+          var rc = rl.__svPrevRect, pv = rl.__svPrevAct, tg = actTab(rl, sel);
+          if (tg && tg !== pv) {
+            putSeam(rl, sel, rc, tg);
+          } else {
+            var sched = G.requestAnimationFrame || function (fn) { return setTimeout(fn, 0); };
+            sched(function () { putSeam(rl, sel, rc, actTab(rl, sel) || b); });
+          }
+        }, false);
       });
     });
   }
@@ -295,7 +307,7 @@
     var tx = 'Active Box \u00b7 ' + boxCnt() + '/6', out = [];
     [
       [q('[data-sv-template="collection-v2"] .sv-col-filter-row[role="group"]'), ''],
-      [q('[data-sv-template="bundle-studio-v2"] .sv-spatial-ambient-meta'), ''],
+      [q('[data-sv-studio-mode="bundle"] .sv-studio-hotspots') || q('[data-sv-template="bundle-studio-v2"] .sv-spatial-ambient-meta'), ''],
       [q('[data-sv-template="scene-v2"] .sv-scene-canvas'), ' sv-fx-slot-pill--stage'],
       [q('[data-sv-template="pdp-v2"] .sv-pdp-seq-hero'), ' sv-fx-slot-pill--stage']
     ].forEach(function (pr) {

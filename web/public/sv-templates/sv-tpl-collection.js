@@ -201,27 +201,41 @@
 
       var poolStr = String(slice.pool);
       var dietStr = slice.diet;
-      for (var ci = 0; ci < grid.children.length; ci++) {
-        var cNode = grid.children[ci];
-        var matchPool = (poolStr === 'all' || cNode._svPool === poolStr);
-        var matchDiet = (!dietStr || (cNode._svTags && cNode._svTags.indexOf(dietStr) !== -1));
-        cNode.hidden = !(matchPool && matchDiet);
+      function applyGridSlice() {
+        grid._svFilterRaf = 0;
+        for (var ci = 0; ci < grid.children.length; ci++) {
+          var cNode = grid.children[ci];
+          var matchPool = (poolStr === 'all' || cNode._svPool === poolStr);
+          var matchDiet = (!dietStr || (cNode._svTags && cNode._svTags.indexOf(dietStr) !== -1));
+          cNode.hidden = !(matchPool && matchDiet);
+        }
+      }
+      if (grid.getAttribute('data-sv-col-mounted') === 'true' && global.requestAnimationFrame) {
+        if (grid._svFilterRaf && global.cancelAnimationFrame) global.cancelAnimationFrame(grid._svFilterRaf);
+        grid._svFilterRaf = global.requestAnimationFrame(applyGridSlice);
+      } else {
+        grid.setAttribute('data-sv-col-mounted', 'true');
+        applyGridSlice();
       }
     }
 
     d.registerTemplate('collection-v2', {
       mount: function () {
-        Array.prototype.forEach.call(root.querySelectorAll('[data-sv-col-pool]'), function (btn) {
-          btn.addEventListener('click', function () {
-            if (btn.disabled) return;
-            s.dispatchSlice('collectionView', { type: 'SET_POOL', pool: btn.getAttribute('data-sv-col-pool') });
+      Array.prototype.forEach.call(root.querySelectorAll('[data-sv-col-pool]'), function (btn) {
+        btn.addEventListener('click', function () {
+          if (btn.disabled) return;
+          var targetPool = btn.getAttribute('data-sv-col-pool');
+          Array.prototype.forEach.call(root.querySelectorAll('[data-sv-col-pool]'), function (b2) {
+            b2.classList.toggle('is-active', b2 === btn);
           });
+          s.dispatchSlice('collectionView', { type: 'SET_POOL', pool: targetPool });
         });
-        Array.prototype.forEach.call(root.querySelectorAll('[data-sv-col-diet]'), function (btn) {
-          btn.addEventListener('click', function () {
-            s.dispatchSlice('collectionView', { type: 'TOGGLE_DIET', diet: btn.getAttribute('data-sv-col-diet') });
-          });
+      });
+      Array.prototype.forEach.call(root.querySelectorAll('[data-sv-col-diet]'), function (btn) {
+        btn.addEventListener('click', function () {
+          s.dispatchSlice('collectionView', { type: 'TOGGLE_DIET', diet: btn.getAttribute('data-sv-col-diet') });
         });
+      });
         var closeBtn = root.querySelector('[data-sv-col-dialog-close]');
         if (closeBtn && dialog) {
           closeBtn.addEventListener('click', function () {

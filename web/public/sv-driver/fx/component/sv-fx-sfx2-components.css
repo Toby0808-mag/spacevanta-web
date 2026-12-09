@@ -549,7 +549,44 @@
 
   .sv-fx-slot-pill.is-sv-slot-echo {
     border-color: var(--sv-seam);
-    box-shadow: 0 0 0 1.5px var(--sv-seam);
+    box-shadow: 0 0 0 1.5px var(--sv-seam), 0 0 0 4px rgba(59, 108, 168, 0.18);
+  }
+
+  [data-sv-studio-mode="bundle"] .sv-studio-hotspots {
+    position: relative;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  @media (min-width: 960px) {
+    [data-sv-studio-mode="bundle"] .sv-studio-hotspots .sv-fx-slot-pill {
+      position: absolute;
+      right: 16px;
+      top: calc(50% - 12px);
+      z-index: 4;
+    }
+  }
+
+  @media (max-width: 959px) {
+    [data-sv-studio-mode="bundle"] .sv-studio-hotspots .sv-fx-slot-pill {
+      position: absolute;
+      top: -46px;
+      right: 12px;
+      z-index: 4;
+    }
+  }
+
+  .sv-hotspot-chip.is-sv-slot-filled {
+    border-color: var(--sv-seam);
+    background: var(--sv-surface-warm);
+    color: var(--sv-ink);
+  }
+
+  .sv-cart-trigger [data-sv-cart-count] {
+    display: inline-block;
+    min-width: 1.25em;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
   }
 
   @media (prefers-reduced-motion: reduce) {

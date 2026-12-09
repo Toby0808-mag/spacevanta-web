@@ -1,48 +1,43 @@
-# Batch 1 · Run 1-C 单焦专精验证报告（`R1B-NB-01..03` 归零 + Wave FX-3 Batch 1 `SFX-2-TACTILE-SYSTEM-V3` + `LOCK-Z1` `>=16px` 隔离）
+# Batch 1 · Run 1-C & 合流微补丁（`PATCH-BATCH1-FUSION-FINAL`）验证报告
 
 - **分支**: `ag/theme-v2-bedrock-deep`
-- **基线继承**: Run 1-B `3086f60` / Stage 4-B `0c70156e67` / 统一地基 `7b25f17`
+- **基线继承**: Stage 4-B `0c70156e67` → Run 1-A `3086f60` → Run 1-B `d6d6589` → Run 1-C + `B1-FIX-01..04`
 - **结论**: `FULL_PASS`
-- **核心插件分片**:
-  - `web/public/sv-driver/fx/component/sv-fx-tactile-v3.js`: **`19,782 B raw` / `6,195 B gz`**（`<= 8,192 B gz` 预算内）
-  - `web/public/sv-driver/fx/component/sv-fx-sfx2-components.css`: **`19,908 B raw` / `4,266 B gz`**（100% 位于 `@layer sv.template`，0 裸 Hex，0 `!important`）
-  - `web/public/sv-tpl-runtime.js` 微核: **`37,903 B raw` / `12,385 B gz`**（`<= 12.5 KB gz`，`0 B diff`）
+- **核心资源精准实测（与 `run1c_tactile_p2_report.json` 及 `GATE_AND_DIFF_RECEIPT` 一字不差）**:
+  - `web/public/sv-driver/fx/component/sv-fx-tactile-v3.js`: **`20,414 B raw` / `6,323 B gz`**（`<= 8,192 B gz` 预算内）
+  - `web/public/sv-driver/fx/component/sv-fx-sfx2-components.css`: **`20,783 B raw` / `4,435 B gz`**（100% `@layer sv.template`，0 裸 Hex，0 `!important`）
+  - `web/public/sv-templates/sv-tpl-runtime.js`: **`37,903 B raw` / `12,379 B gz`**（`<= 12,800 B gz`，相对 `3086f60` `0 B diff`）
 
 ---
 
-## 一、`R1B-NB-01..03` 三项微瑕归零实证
+## 一、`R1B-NB-01..03` 归零实证
 
-| 编号 | 验证维度 | Run 1-B 基线 | Run 1-C 实测 | 结论 |
+| 编号 | 验证维度 | Run 1-B 基线 | Batch 1 合流终态实测 | 结论 |
 | :--- | :--- | :--- | :--- | :---: |
 | **`R1B-NB-01`** | Desktop `3840x2160` 13/13 路由 `CLS` | `13/13 CLS=0` | `desktop13MatrixAllClsZero = true`（13/13 全 `0`） | `PASS` |
-| **`R1B-NB-01`** | Mobile `375x812 @ DPR3` 13/13 路由 `CLS`（含 `quality-lab-reports` / `about` / `search` / `trust-policy`） | 4 外围页 `0.000391–0.000985` | `mobile13MatrixAllClsZero = true`（13/13 全 `0`，4 外围页全 `0.000000`） | `PASS` |
-| **`R1B-NB-02`** | 满载 Cart 4B 异步水合 + 邮编与冲突切换（4× CPU 节流） | `CLS = 0.0701`，`2` 个 `51/53ms` 长任务 | `cls = 0.000469`（`<= 0.005`），`longTasksOver50ms = 0` | `PASS` |
+| **`R1B-NB-01`** | Mobile `375x812 @ DPR3` 13/13 路由 `CLS`（含 `quality-lab-reports` / `about` / `search` / `trust-policy`） | 4 外围页 `0.000391–0.000985` | `mobile13MatrixAllClsZero = true`（13/13 全 `0`） | `PASS` |
+| **`R1B-NB-02`** | 满载 Cart 4B 异步水合 + 邮编与冲突切换（4× CPU 节流） | `CLS = 0.0701`，`51/53ms` 长任务 | `cls = 0.000469`（`<= 0.005`），`longTasksOver50ms = 0` | `PASS` |
 | **`R1B-NB-03`** | `/en-ca/` Bundle Studio 分帧渲染（4× CPU 切池）与真实 DOM `img.currentSrc` 协议 | `79ms` 首帧长任务 | `loadLongTasksCount = 0`，`longTasksOver50ms = 0`，`cls = 0`，`allDomCurrentSrcHttps = true` | `PASS` |
 
 ---
 
-## 二、`SFX-2-TACTILE-SYSTEM-V3` 四大触感微物理量化账本
+## 二、`B1-FIX-01..03` 跨批检出闭环实证
 
-1. **欠阻尼按压微沉（`zeta = 0.88`）与稳态归零**:
-   - 按下瞬间通过 WAAPI Compositor 执行 `translate3d(0, 1.5px, 0) scale(0.985)`（`84ms <= 120ms`，位移 `<= 4px`，缩放 `<= 1.02`）；释放执行 `zeta = 0.88` 弹簧回弹（`168ms <= 180ms`）；
-   - 动画结束即清理动画实例：`restingTransformIsNone = true`（`getComputedStyle(el).transform === 'none'`，`activeAnims = 0`）。
-2. **`1.5px --sv-seam` FLIP 磁吸蓝缝追踪轨**:
-   - 覆盖 Collection / Bundle / Scene / Home / PDP 4A / MTO 六大轨道；仅读起止 `getBoundingClientRect()`，以 `transform: translate3d + scaleX` `220ms` 磁吸滑入，实测 `seamHeightPx = 1.5px`；
-   - Collection 4× CPU 节流连续 10 次 FLIP 切轨：**`p95InpMs = 40.3 ms` (`<= 80ms`)**、**`longTasksOver50ms = 0`**、**`cls = 0`**。
-3. **临界阻尼抽屉 + `500ms` 稳态停帧锐化**:
-   - Mobile `375x812 @ DPR3` 开启全局 `SVCustomerHelp` 抽屉：`280ms` 到位，静止稳态 **`getComputedStyle(drawer).transform === 'none'`**，`500ms` 后 **`idleFrameTicksAfter500ms === 0`**（`SVFrameClock` 为 `idle-paused`，`data-sv-fx-raf-idle="paused"`）。
-4. **选品入盒槽位落槽回响（Z2/Z4 安全区）**:
-   - Bundle `1440x900` 连续 5 次快速加盒连点实测：`peakConcurrentSlotEcho = 1`（`<= 1`）、`peakConcurrentWaapi = 2`（`<= 3`），高频打断重起不排队。
+1. **`B1-FIX-01`（PDP 4A 同品对比 + 去内部代号 + 顶部 Tabs 磁吸蓝缝）**：
+   - 左右滑块与画廊图同源绑定 Tumbler SKU（`img-mwgyoqqf-e44c0619.png`），配合 `object-position: center 88%` 干净裁剪去顶边残字，零黑巧错图：`pdpCompareSameSkuZeroChoco = true`；
+   - 切换钮文案净化为 `3D Engraving Studio`，全站可见文本 **`internalJargonMPCount = 0`**；
+   - `.sv-pdp-media-tabs` 单激活态与 `1.5px --sv-seam` FLIP 蓝缝就位（`pdpTopTabsSeamMounted = true`），Mobile 截屏 `scrollY=0` 完整呈现顶部蓝缝、未腰斩 H1 标题（`pdp02H1Uncut = true`）与下方 `$28.00` Z1 区。
+2. **`B1-FIX-02`（`/en-ca/` 空盒纯器物缩略图 + 落槽回响定格）**：
+   - `/en-ca/` `0/6` 空盒初始态 `.sv-bundle-stage-overlay__thumb` 固定指向 `01-main-17.jpg?w=640`，无胡椒瓶/香料碗残留：**`caEmptyTrayThumbPureTabletop = true`**；
+   - 点击 `+ Add to Box` 后 `95ms` 窗口精准捕获 `.sv-fx-slot-pill.is-sv-slot-echo`（`bundleSlotEchoFrameCaptured = true`）及 `.sv-hotspot-chip.is-sv-slot-filled` 槽位亮灯同步（`bundleSlotChipsSynced = true`）。
+3. **`B1-FIX-03`（全局顶栏 `Cart N` 同步零移位）**：
+   - 在 `sv-tpl-runtime-commerce.js`、`sv-tpl-cart.js`、`sv-tpl-bundle.js` 完成顶栏 `[data-sv-cart-count]` 汇总同步（`web/layout/theme.html`、`sv-eco-store.js`、`sv-tpl-runtime.js`、`sv-customer-help.js` 全程 `0 B diff`）；
+   - 实测三态严格对齐：**CA 空盒 `"0"` → CA 5/6 Bundle `"5"` → 满载 Cart 4B（3 盒 + 2 独立件）`"5"`**（`cartHeaderBadgeSynced = true`，切换刷新过程 `CLS = 0`）。
 
 ---
 
-## 三、`LOCK-Z1` (`I0 + >=16px`)、降级链与零白像素核验
+## 三、`SFX-2-TACTILE-SYSTEM-V3`、`LOCK-Z1` 与零白像素核验
 
-- **Z1 物理静止**: Collection / PDP / Cart 4B Z1 金额、`Add to Cart`、`Proceed to Secure Checkout` 与 Sticky Summary 按压/聚焦/刷新均 **`waapiAnimationsOnZ1Count = 0`**、`transitionDuration = 0s`、`transform = none`。
-- **净距熔断保护**: 活跃动画节点与最近 Z1 实测最小净距 **`minDistanceToZ1Px = 32px >= 16px`**；人工 `< 16px` 探针验证 `checkZ1Clearance` 触发 I0 熔断（`allowed: false, fusedI0: true`）。
-- **`policy-lite` 与 `/checkout*`**: `/pages/trust-policy` 物理未挂载触感分片（`pluginMountedOnPolicyLite = false`）。
-- **P-A / P-B / P-C 降级**: `P-B` 关闭 `.is-sv-slot-echo` 边框高亮并保留按压微沉与 FLIP 轨道；`prefers-reduced-motion: reduce` 与 `?sv_fx_component=off` 下均进入 `P-C` 静态等价态（`reducedMotionActiveWaapiCount = 0`）。
-- **SEO 4 态与零误差**: `/`, `/pages/bundles`, `/cart`, `/pages/routines` 3D/2D SHA-256 漂移 **`0.0%`**；`consoleErrorsCount = 0`，`pageErrorsCount = 0`。
-- **双批次实机截图全绿（`0px #FFFFFF`）**:
-  - Run 1-B 6 张复核（`verify/ag/screenshots/run1b-visual-p1/01..06`）：全部 **`pureWhitePixels = 0`**；
-  - Run 1-C 5 张触感关键帧（`verify/ag/screenshots/run1c-tactile-p2/01..05`）：全部 **`pureWhitePixels = 0`**。
+- **欠阻尼按压 + FLIP 磁吸 + 阻尼抽屉 + 落槽回响**：Collection 4× CPU 连续 10 次 FLIP 切轨 **`flipCount = 11`**、**`p95InpMs = 28.6 ms` (`<= 80ms`)**、**`longTasksOver50ms = 0`**、**`cls = 0`**、**`seamHeightPx = 1.5px`**；按压与抽屉稳态 **`restingTransformIsNone = true`**，`500ms` 后 **`idleFrameTicksAfter500ms = 0`**；并发脉冲峰值 `peakConcurrentWaapi = 3 <= 3`、`peakConcurrentSlotEcho = 1 <= 1`。
+- **`LOCK-Z1` (`>= 16px`) 与无障碍降级**：`waapiAnimationsOnZ1Count = 0`、**`minDistanceToZ1Px = 63px >= 16px`**（人工 `< 16px` 探针确认熔断 `allowed: false, fusedI0: true`）、`pluginMountedOnPolicyLite = false`、`reducedMotionActiveWaapiCount = 0`、SEO 4 态 SHA-256 漂移 **`0.0%`**、`consoleErrorsCount = 0`、`pageErrorsCount = 0`。
+- **双批次实机截图零白核验**：Run 1-B `01..06` 与 Run 1-C `01..05` 共 11/11 张截图全部 **`pureWhitePixels = 0`**（其中受影响的 `04_run1b`、`05_run1b`、`02_run1c`、`03_run1c`、`05_run1c` 已在本轮完成最新重截并复验通过）。
