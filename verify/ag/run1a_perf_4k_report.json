@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "run": "Run 1-A (4K Perf & Cold/Hot Split)",
   "branch": "ag/theme-v2-bedrock-deep",
-  "generated_at": "2026-12-09T13:10:15.519Z",
+  "generated_at": "2026-12-09T14:49:52.509Z",
   "skills_and_automation_preflight": {
     "active_skills_in_workspace": [
       "sv-palette-v2-and-softfx",
@@ -34,11 +34,11 @@
         "gzipBytes": 24729
       },
       "micro_kernel_after": {
-        "rawBytes": 37601,
-        "gzipBytes": 12278
+        "rawBytes": 37903,
+        "gzipBytes": 12385
       },
-      "rawReductionBytes": 66693,
-      "gzipReductionBytes": 12451,
+      "rawReductionBytes": 66391,
+      "gzipReductionBytes": 12344,
       "targetBudgetMet": true
     },
     "async_chunks": {
@@ -53,50 +53,50 @@
     },
     "home_first_screen_js_total": {
       "before": {
-        "rawBytes": 471704,
-        "gzipBytes": 119460
+        "rawBytes": 472316,
+        "gzipBytes": 119586
       },
       "after": {
-        "rawBytes": 405011,
-        "gzipBytes": 107009
+        "rawBytes": 405925,
+        "gzipBytes": 107242
       },
       "saved": {
-        "rawBytes": 66693,
-        "gzipBytes": 12451
+        "rawBytes": 66391,
+        "gzipBytes": 12344
       }
     },
     "bundle_first_screen_js_total": {
       "before": {
-        "rawBytes": 486877,
-        "gzipBytes": 121688
+        "rawBytes": 488477,
+        "gzipBytes": 122002
       },
       "after": {
-        "rawBytes": 420184,
-        "gzipBytes": 109237
+        "rawBytes": 422086,
+        "gzipBytes": 109658
       },
       "saved": {
-        "rawBytes": 66693,
-        "gzipBytes": 12451
+        "rawBytes": 66391,
+        "gzipBytes": 12344
       }
     },
     "cart_first_screen_js_total": {
       "before": {
         "rawBytes": 283299,
-        "gzipBytes": 69169
+        "gzipBytes": 69178
       },
       "after": {
-        "rawBytes": 216606,
-        "gzipBytes": 56718
+        "rawBytes": 216908,
+        "gzipBytes": 56834
       },
       "saved": {
-        "rawBytes": 66693,
-        "gzipBytes": 12451
+        "rawBytes": 66391,
+        "gzipBytes": 12344
       }
     },
     "deferred_out_of_pre_lcp": {
       "sv-customer-help.js": {
-        "rawBytes": 22027,
-        "gzipBytes": 6466
+        "rawBytes": 23590,
+        "gzipBytes": 6931
       },
       "sv-tpl-runtime-audit.js": {
         "rawBytes": 5300,
@@ -113,20 +113,20 @@
   "cdp_4k_dual_end_telemetry": {
     "cpu_throttle_rate": 4,
     "desktop_3840x2160_home": {
-      "lcpMs": 666.9,
+      "lcpMs": 697.5,
       "cls": 0,
       "shiftEntries": [],
       "overflowX": 0,
       "longTasksOver50msCount": 0,
       "longTasks": [],
-      "p95InpMs": 71.1,
+      "p95InpMs": 50.7,
       "cdpMetrics": {
-        "LayoutDuration": 0.112137,
-        "RecalcStyleDuration": 0.095254,
-        "ScriptDuration": 0.103259,
-        "TaskDuration": 0.890275,
-        "JSHeapUsedSize": 2884844,
-        "JSHeapTotalSize": 5537792
+        "LayoutDuration": 0.096614,
+        "RecalcStyleDuration": 0.12617,
+        "ScriptDuration": 0.094094,
+        "TaskDuration": 0.943298,
+        "JSHeapUsedSize": 3121184,
+        "JSHeapTotalSize": 6586368
       },
       "bridgeCardsAudit": {
         "count": 3,
@@ -169,19 +169,19 @@
       }
     },
     "mobile_375x812_dpr3_home": {
-      "lcpMs": 606.6,
+      "lcpMs": 560.6,
       "cls": 0,
       "shiftEntries": [],
       "overflowX": 0,
       "longTasksOver50msCount": 0,
       "longTasks": [],
       "cdpMetrics": {
-        "LayoutDuration": 0.083278,
-        "RecalcStyleDuration": 0.07138,
-        "ScriptDuration": 0.036701,
-        "TaskDuration": 0.350095,
-        "JSHeapUsedSize": 3006632,
-        "JSHeapTotalSize": 5537792
+        "LayoutDuration": 0.097462,
+        "RecalcStyleDuration": 0.107665,
+        "ScriptDuration": 0.044991,
+        "TaskDuration": 0.411001,
+        "JSHeapUsedSize": 2999820,
+        "JSHeapTotalSize": 6324224
       },
       "mobileTopbarAndFabAudit": {
         "topbarText": "Tax-Included DDP Shipping",
@@ -191,9 +191,9 @@
         "fabBottomTextOverlapPx": 0,
         "fabRectTop": {
           "left": 265,
-          "top": 777,
+          "top": 775,
           "right": 365,
-          "bottom": 804
+          "bottom": 802
         }
       },
       "heroImg": {
@@ -215,9 +215,9 @@
       "shiftEntries": [],
       "longTasksOver50msCount": 0,
       "longTasks": [],
-      "p95InpMs": 34.6,
+      "p95InpMs": 34.9,
       "stageThumb": {
-        "currentSrc": "http://127.0.0.1:59798/public/sv-copy/samples/home-hero-4000k.webp?w=640",
+        "currentSrc": "http://127.0.0.1:55157/public/sv-copy/samples/home-hero-4000k.webp?w=640",
         "loading": "lazy",
         "decoding": "async",
         "sizes": "(max-width: 959px) 72px, 96px"
@@ -239,6 +239,411 @@
       "/pages/quality-lab-reports": {
         "cls": 0,
         "shiftEntries": []
+      }
+    },
+    "global_13_templates_4k_matrix": {
+      "home": {
+        "route": "/",
+        "hasFocusImg": true,
+        "desktop_3840x2160": {
+          "lcpMs": 568.7,
+          "cls": 0,
+          "longTasksOver50msCount": 0,
+          "p95InpMs": 12.4,
+          "JSHeapUsedSize": 2837420,
+          "overflowX": 0,
+          "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=3840&h=3840",
+          "gridImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz06zqu-aa8962cc.png?w=640&h=640",
+          "zeroCdnSchemeInDom": true
+        },
+        "mobile_375x812_dpr3": {
+          "lcpMs": 767.7,
+          "cls": 0,
+          "longTasksOver50msCount": 0,
+          "JSHeapUsedSize": 2939256,
+          "overflowX": 0,
+          "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=3840&h=3840",
+          "gridImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz06zqu-aa8962cc.png?w=640&h=640",
+          "fabTextOverlapPx": 0,
+          "fabBottomTextOverlapPx": 0,
+          "webkit_parity": {
+            "dpr": 3,
+            "overflowX": 0,
+            "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=3840&h=3840"
+          }
+        }
+      },
+      "bundle": {
+        "route": "/en-us/pages/bundles",
+        "hasFocusImg": true,
+        "desktop_3840x2160": {
+          "lcpMs": 574.4,
+          "cls": 0,
+          "longTasksOver50msCount": 0,
+          "p95InpMs": 76.7,
+          "JSHeapUsedSize": 3241240,
+          "overflowX": 0,
+          "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=3840&h=3840",
+          "gridImgCurrentSrc": "http://127.0.0.1:55157/public/sv-copy/samples/home-hero-4000k.webp?w=640",
+          "zeroCdnSchemeInDom": true
+        },
+        "mobile_375x812_dpr3": {
+          "lcpMs": 178.5,
+          "cls": 0,
+          "longTasksOver50msCount": 0,
+          "JSHeapUsedSize": 4650516,
+          "overflowX": 0,
+          "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=3840&h=3840",
+          "gridImgCurrentSrc": "http://127.0.0.1:55157/public/sv-copy/samples/home-hero-4000k.webp?w=640",
+          "fabTextOverlapPx": 0,
+          "fabBottomTextOverlapPx": 0,
+          "webkit_parity": {
+            "dpr": 3,
+            "overflowX": 0,
+            "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=3840&h=3840"
+          }
+        }
+      },
+      "mto": {
+        "route": "/pages/mto",
+        "hasFocusImg": true,
+        "desktop_3840x2160": {
+          "lcpMs": 219.5,
+          "cls": 0,
+          "longTasksOver50msCount": 0,
+          "p95InpMs": 47.4,
+          "JSHeapUsedSize": 2633124,
+          "overflowX": 0,
+          "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=3840&h=3840",
+          "gridImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=3840&h=3840",
+          "zeroCdnSchemeInDom": true
+        },
+        "mobile_375x812_dpr3": {
+          "lcpMs": 141,
+          "cls": 0,
+          "longTasksOver50msCount": 0,
+          "JSHeapUsedSize": 2971328,
+          "overflowX": 0,
+          "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=3840&h=3840",
+          "gridImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=3840&h=3840",
+          "fabTextOverlapPx": 0,
+          "fabBottomTextOverlapPx": 0,
+          "webkit_parity": {
+            "dpr": 3,
+            "overflowX": 0,
+            "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=3840&h=3840"
+          }
+        }
+      },
+      "scene": {
+        "route": "/pages/routines",
+        "hasFocusImg": true,
+        "desktop_3840x2160": {
+          "lcpMs": 781.4,
+          "cls": 0,
+          "longTasksOver50msCount": 0,
+          "p95InpMs": 23.1,
+          "JSHeapUsedSize": 3919296,
+          "overflowX": 0,
+          "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mwdnrrsu-7112b88d.png?w=3840&h=3840",
+          "gridImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mwdnrrsu-7112b88d.png?w=640&h=640",
+          "zeroCdnSchemeInDom": true
+        },
+        "mobile_375x812_dpr3": {
+          "lcpMs": 569.1,
+          "cls": 0,
+          "longTasksOver50msCount": 0,
+          "JSHeapUsedSize": 2963196,
+          "overflowX": 0,
+          "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=3840&h=3840",
+          "gridImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=640&h=640",
+          "fabTextOverlapPx": 0,
+          "fabBottomTextOverlapPx": 0,
+          "webkit_parity": {
+            "dpr": 3,
+            "overflowX": 0,
+            "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=3840&h=3840"
+          }
+        }
+      },
+      "privilege": {
+        "route": "/pages/privilege",
+        "hasFocusImg": true,
+        "desktop_3840x2160": {
+          "lcpMs": 561.4,
+          "cls": 0,
+          "longTasksOver50msCount": 0,
+          "p95InpMs": 10.7,
+          "JSHeapUsedSize": 2702504,
+          "overflowX": 0,
+          "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz06zqu-aa8962cc.png?w=3840&h=3840",
+          "gridImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz06zqu-aa8962cc.png?w=1280&h=1280",
+          "zeroCdnSchemeInDom": true
+        },
+        "mobile_375x812_dpr3": {
+          "lcpMs": 777.3,
+          "cls": 0,
+          "longTasksOver50msCount": 0,
+          "JSHeapUsedSize": 2755064,
+          "overflowX": 0,
+          "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz06zqu-aa8962cc.png?w=3840&h=3840",
+          "gridImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz06zqu-aa8962cc.png?w=1280&h=1280",
+          "fabTextOverlapPx": 0,
+          "fabBottomTextOverlapPx": 0,
+          "webkit_parity": {
+            "dpr": 3,
+            "overflowX": 0,
+            "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz06zqu-aa8962cc.png?w=3840&h=3840"
+          }
+        }
+      },
+      "collection": {
+        "route": "/collections/all",
+        "hasFocusImg": false,
+        "desktop_3840x2160": {
+          "lcpMs": 78.9,
+          "cls": 0,
+          "longTasksOver50msCount": 0,
+          "p95InpMs": 53.8,
+          "JSHeapUsedSize": 3394564,
+          "overflowX": 0,
+          "focusImgCurrentSrc": null,
+          "gridImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/01-main-8.jpg?w=1280&h=1280",
+          "zeroCdnSchemeInDom": true
+        },
+        "mobile_375x812_dpr3": {
+          "lcpMs": 609.9,
+          "cls": 0,
+          "longTasksOver50msCount": 0,
+          "JSHeapUsedSize": 3893112,
+          "overflowX": 0,
+          "focusImgCurrentSrc": null,
+          "gridImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/01-main-8.jpg?w=1280&h=1280",
+          "fabTextOverlapPx": 0,
+          "fabBottomTextOverlapPx": 0,
+          "webkit_parity": {
+            "dpr": 3,
+            "overflowX": 0,
+            "focusImgCurrentSrc": null
+          }
+        }
+      },
+      "pdp": {
+        "route": "/products/oil-painting-insulated-coffee-tumbler",
+        "hasFocusImg": true,
+        "desktop_3840x2160": {
+          "lcpMs": 699.9,
+          "cls": 0,
+          "longTasksOver50msCount": 0,
+          "p95InpMs": 41,
+          "JSHeapUsedSize": 3319904,
+          "overflowX": 0,
+          "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=3840&h=3840",
+          "gridImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=640&h=640",
+          "zeroCdnSchemeInDom": true
+        },
+        "mobile_375x812_dpr3": {
+          "lcpMs": 734.3,
+          "cls": 0,
+          "longTasksOver50msCount": 0,
+          "JSHeapUsedSize": 6261260,
+          "overflowX": 0,
+          "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=3840&h=3840",
+          "gridImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=640&h=640",
+          "fabTextOverlapPx": 0,
+          "fabBottomTextOverlapPx": 0,
+          "webkit_parity": {
+            "dpr": 3,
+            "overflowX": 0,
+            "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=3840&h=3840"
+          }
+        }
+      },
+      "cart": {
+        "route": "/cart",
+        "hasFocusImg": false,
+        "desktop_3840x2160": {
+          "lcpMs": 152.6,
+          "cls": 0,
+          "longTasksOver50msCount": 0,
+          "p95InpMs": 36.7,
+          "JSHeapUsedSize": 3125660,
+          "overflowX": 0,
+          "focusImgCurrentSrc": null,
+          "gridImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=640&h=640",
+          "zeroCdnSchemeInDom": true
+        },
+        "mobile_375x812_dpr3": {
+          "lcpMs": 3319.7,
+          "cls": 0,
+          "longTasksOver50msCount": 0,
+          "JSHeapUsedSize": 2942224,
+          "overflowX": 0,
+          "focusImgCurrentSrc": null,
+          "gridImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=640&h=640",
+          "fabTextOverlapPx": 0,
+          "fabBottomTextOverlapPx": 0,
+          "webkit_parity": {
+            "dpr": 3,
+            "overflowX": 0,
+            "focusImgCurrentSrc": null
+          }
+        }
+      },
+      "journal": {
+        "route": "/blogs/journal",
+        "hasFocusImg": false,
+        "desktop_3840x2160": {
+          "lcpMs": 133.5,
+          "cls": 0,
+          "longTasksOver50msCount": 0,
+          "p95InpMs": 0,
+          "JSHeapUsedSize": 2305720,
+          "overflowX": 0,
+          "focusImgCurrentSrc": null,
+          "gridImgCurrentSrc": "http://127.0.0.1:55157/public/sv-copy/samples/home-hero-4000k.webp",
+          "zeroCdnSchemeInDom": true
+        },
+        "mobile_375x812_dpr3": {
+          "lcpMs": 94.8,
+          "cls": 0,
+          "longTasksOver50msCount": 0,
+          "JSHeapUsedSize": 2434632,
+          "overflowX": 0,
+          "focusImgCurrentSrc": null,
+          "gridImgCurrentSrc": "http://127.0.0.1:55157/public/sv-copy/samples/home-hero-4000k.webp",
+          "fabTextOverlapPx": 0,
+          "fabBottomTextOverlapPx": 0,
+          "webkit_parity": {
+            "dpr": 3,
+            "overflowX": 0,
+            "focusImgCurrentSrc": null
+          }
+        }
+      },
+      "lab-reports": {
+        "route": "/pages/quality-lab-reports",
+        "hasFocusImg": false,
+        "desktop_3840x2160": {
+          "lcpMs": 92.4,
+          "cls": 0,
+          "longTasksOver50msCount": 0,
+          "p95InpMs": 5.2,
+          "JSHeapUsedSize": 3049748,
+          "overflowX": 0,
+          "focusImgCurrentSrc": null,
+          "gridImgCurrentSrc": null,
+          "zeroCdnSchemeInDom": true
+        },
+        "mobile_375x812_dpr3": {
+          "lcpMs": 234.9,
+          "cls": 0,
+          "longTasksOver50msCount": 0,
+          "JSHeapUsedSize": 2603736,
+          "overflowX": 0,
+          "focusImgCurrentSrc": null,
+          "gridImgCurrentSrc": null,
+          "fabTextOverlapPx": 0,
+          "fabBottomTextOverlapPx": 0,
+          "webkit_parity": {
+            "dpr": 3,
+            "overflowX": 0,
+            "focusImgCurrentSrc": null
+          }
+        }
+      },
+      "about": {
+        "route": "/pages/about",
+        "hasFocusImg": false,
+        "desktop_3840x2160": {
+          "lcpMs": 145.8,
+          "cls": 0,
+          "longTasksOver50msCount": 0,
+          "p95InpMs": 12.2,
+          "JSHeapUsedSize": 2308764,
+          "overflowX": 0,
+          "focusImgCurrentSrc": null,
+          "gridImgCurrentSrc": null,
+          "zeroCdnSchemeInDom": true
+        },
+        "mobile_375x812_dpr3": {
+          "lcpMs": 120.6,
+          "cls": 0,
+          "longTasksOver50msCount": 0,
+          "JSHeapUsedSize": 2424636,
+          "overflowX": 0,
+          "focusImgCurrentSrc": null,
+          "gridImgCurrentSrc": null,
+          "fabTextOverlapPx": 0,
+          "fabBottomTextOverlapPx": 0,
+          "webkit_parity": {
+            "dpr": 3,
+            "overflowX": 0,
+            "focusImgCurrentSrc": null
+          }
+        }
+      },
+      "system-search": {
+        "route": "/search",
+        "hasFocusImg": false,
+        "desktop_3840x2160": {
+          "lcpMs": 88.1,
+          "cls": 0,
+          "longTasksOver50msCount": 0,
+          "p95InpMs": 19.5,
+          "JSHeapUsedSize": 2636624,
+          "overflowX": 0,
+          "focusImgCurrentSrc": null,
+          "gridImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/01-main-23.jpg?w=640&h=640",
+          "zeroCdnSchemeInDom": true
+        },
+        "mobile_375x812_dpr3": {
+          "lcpMs": 219.5,
+          "cls": 0,
+          "longTasksOver50msCount": 0,
+          "JSHeapUsedSize": 2584044,
+          "overflowX": 0,
+          "focusImgCurrentSrc": null,
+          "gridImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/01-main-25.jpg?w=640&h=640",
+          "fabTextOverlapPx": 0,
+          "fabBottomTextOverlapPx": 0,
+          "webkit_parity": {
+            "dpr": 3,
+            "overflowX": 0,
+            "focusImgCurrentSrc": null
+          }
+        }
+      },
+      "trust-policy": {
+        "route": "/pages/trust-policy",
+        "hasFocusImg": false,
+        "desktop_3840x2160": {
+          "lcpMs": 151.1,
+          "cls": 0,
+          "longTasksOver50msCount": 0,
+          "p95InpMs": 40.1,
+          "JSHeapUsedSize": 1378392,
+          "overflowX": 0,
+          "focusImgCurrentSrc": null,
+          "gridImgCurrentSrc": null,
+          "zeroCdnSchemeInDom": true
+        },
+        "mobile_375x812_dpr3": {
+          "lcpMs": 1007.6,
+          "cls": 0,
+          "longTasksOver50msCount": 0,
+          "JSHeapUsedSize": 1396140,
+          "overflowX": 0,
+          "focusImgCurrentSrc": null,
+          "gridImgCurrentSrc": null,
+          "fabTextOverlapPx": 0,
+          "fabBottomTextOverlapPx": 0,
+          "webkit_parity": {
+            "dpr": 3,
+            "overflowX": 0,
+            "focusImgCurrentSrc": null
+          }
+        }
       }
     }
   },
@@ -404,7 +809,7 @@
         "hasHkd": false,
         "hasCocoa": false,
         "stageThumb": {
-          "currentSrc": "http://127.0.0.1:59798/public/sv-copy/samples/home-hero-4000k.webp?w=640",
+          "currentSrc": "http://127.0.0.1:55157/public/sv-copy/samples/home-hero-4000k.webp?w=640",
           "loading": "lazy",
           "decoding": "async",
           "sizes": "(max-width: 959px) 72px, 96px"
@@ -418,7 +823,7 @@
         "hasHkd": false,
         "hasCocoa": false,
         "stageThumb": {
-          "currentSrc": "http://127.0.0.1:59798/public/sv-copy/samples/home-hero-4000k.webp?w=640",
+          "currentSrc": "http://127.0.0.1:55157/public/sv-copy/samples/home-hero-4000k.webp?w=640",
           "loading": "lazy",
           "decoding": "async",
           "sizes": "(max-width: 959px) 72px, 96px"
@@ -432,7 +837,7 @@
         "hasHkd": false,
         "hasCocoa": false,
         "stageThumb": {
-          "currentSrc": "http://127.0.0.1:59798/public/sv-copy/samples/pool4-tabletop-4000k.webp?w=640",
+          "currentSrc": "http://127.0.0.1:55157/public/sv-copy/samples/pool4-tabletop-4000k.webp?w=640",
           "loading": "lazy",
           "decoding": "async",
           "sizes": "(max-width: 959px) 72px, 96px"
@@ -679,7 +1084,7 @@
           "sizes": "(max-width: 959px) 64px, 72px"
         },
         {
-          "currentSrc": "http://127.0.0.1:59798/public/sv-copy/samples/pool5-monogram-4000k.webp?w=640",
+          "currentSrc": "http://127.0.0.1:55157/public/sv-copy/samples/pool4-tabletop-4000k.webp?w=640",
           "loading": "eager",
           "decoding": "async",
           "sizes": "(max-width: 959px) 64px, 72px"
@@ -742,7 +1147,7 @@
           "decoding": "async",
           "sizes": "(max-width: 959px) 64px, 72px",
           "usesHttpsOrLocal": true,
-          "currentSrc": "http://127.0.0.1:59798/public/sv-copy/samples/pool5-monogram-4000k.webp?w=640"
+          "currentSrc": "http://127.0.0.1:55157/public/sv-copy/samples/pool4-tabletop-4000k.webp?w=640"
         },
         {
           "alt": "100% Dark Chocolate",
@@ -816,6 +1221,447 @@
       "height": 900,
       "totalPixels": 1296000,
       "pureWhitePixels": 0
+    },
+    "10_run1a_bundle_retina4k_mobile_375x812_dpr3.png": {
+      "width": 1125,
+      "height": 2436,
+      "totalPixels": 2740500,
+      "pureWhitePixels": 0
+    },
+    "09_run1a_scene_mto_4k_desktop_3840x2160.png": {
+      "width": 3840,
+      "height": 2160,
+      "totalPixels": 8294400,
+      "pureWhitePixels": 0
+    },
+    "07_run1a_collection_grid_4k_desktop_3840x2160.png": {
+      "width": 3840,
+      "height": 2160,
+      "totalPixels": 8294400,
+      "pureWhitePixels": 0
+    },
+    "08_run1a_collection_grid_retina4k_mobile_375x812_dpr3.png": {
+      "width": 1125,
+      "height": 2436,
+      "totalPixels": 2740500,
+      "pureWhitePixels": 0
+    },
+    "05_run1a_pdp_macro_4k_desktop_3840x2160.png": {
+      "width": 3840,
+      "height": 2160,
+      "totalPixels": 8294400,
+      "pureWhitePixels": 0
+    },
+    "06_run1a_pdp_macro_retina4k_mobile_375x812_dpr3.png": {
+      "width": 1125,
+      "height": 2436,
+      "totalPixels": 2740500,
+      "pureWhitePixels": 0
+    }
+  },
+  "global_13_templates_4k_matrix": {
+    "home": {
+      "route": "/",
+      "hasFocusImg": true,
+      "desktop_3840x2160": {
+        "lcpMs": 568.7,
+        "cls": 0,
+        "longTasksOver50msCount": 0,
+        "p95InpMs": 12.4,
+        "JSHeapUsedSize": 2837420,
+        "overflowX": 0,
+        "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=3840&h=3840",
+        "gridImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz06zqu-aa8962cc.png?w=640&h=640",
+        "zeroCdnSchemeInDom": true
+      },
+      "mobile_375x812_dpr3": {
+        "lcpMs": 767.7,
+        "cls": 0,
+        "longTasksOver50msCount": 0,
+        "JSHeapUsedSize": 2939256,
+        "overflowX": 0,
+        "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=3840&h=3840",
+        "gridImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz06zqu-aa8962cc.png?w=640&h=640",
+        "fabTextOverlapPx": 0,
+        "fabBottomTextOverlapPx": 0,
+        "webkit_parity": {
+          "dpr": 3,
+          "overflowX": 0,
+          "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=3840&h=3840"
+        }
+      }
+    },
+    "bundle": {
+      "route": "/en-us/pages/bundles",
+      "hasFocusImg": true,
+      "desktop_3840x2160": {
+        "lcpMs": 574.4,
+        "cls": 0,
+        "longTasksOver50msCount": 0,
+        "p95InpMs": 76.7,
+        "JSHeapUsedSize": 3241240,
+        "overflowX": 0,
+        "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=3840&h=3840",
+        "gridImgCurrentSrc": "http://127.0.0.1:55157/public/sv-copy/samples/home-hero-4000k.webp?w=640",
+        "zeroCdnSchemeInDom": true
+      },
+      "mobile_375x812_dpr3": {
+        "lcpMs": 178.5,
+        "cls": 0,
+        "longTasksOver50msCount": 0,
+        "JSHeapUsedSize": 4650516,
+        "overflowX": 0,
+        "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=3840&h=3840",
+        "gridImgCurrentSrc": "http://127.0.0.1:55157/public/sv-copy/samples/home-hero-4000k.webp?w=640",
+        "fabTextOverlapPx": 0,
+        "fabBottomTextOverlapPx": 0,
+        "webkit_parity": {
+          "dpr": 3,
+          "overflowX": 0,
+          "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=3840&h=3840"
+        }
+      }
+    },
+    "mto": {
+      "route": "/pages/mto",
+      "hasFocusImg": true,
+      "desktop_3840x2160": {
+        "lcpMs": 219.5,
+        "cls": 0,
+        "longTasksOver50msCount": 0,
+        "p95InpMs": 47.4,
+        "JSHeapUsedSize": 2633124,
+        "overflowX": 0,
+        "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=3840&h=3840",
+        "gridImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=3840&h=3840",
+        "zeroCdnSchemeInDom": true
+      },
+      "mobile_375x812_dpr3": {
+        "lcpMs": 141,
+        "cls": 0,
+        "longTasksOver50msCount": 0,
+        "JSHeapUsedSize": 2971328,
+        "overflowX": 0,
+        "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=3840&h=3840",
+        "gridImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=3840&h=3840",
+        "fabTextOverlapPx": 0,
+        "fabBottomTextOverlapPx": 0,
+        "webkit_parity": {
+          "dpr": 3,
+          "overflowX": 0,
+          "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=3840&h=3840"
+        }
+      }
+    },
+    "scene": {
+      "route": "/pages/routines",
+      "hasFocusImg": true,
+      "desktop_3840x2160": {
+        "lcpMs": 781.4,
+        "cls": 0,
+        "longTasksOver50msCount": 0,
+        "p95InpMs": 23.1,
+        "JSHeapUsedSize": 3919296,
+        "overflowX": 0,
+        "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mwdnrrsu-7112b88d.png?w=3840&h=3840",
+        "gridImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mwdnrrsu-7112b88d.png?w=640&h=640",
+        "zeroCdnSchemeInDom": true
+      },
+      "mobile_375x812_dpr3": {
+        "lcpMs": 569.1,
+        "cls": 0,
+        "longTasksOver50msCount": 0,
+        "JSHeapUsedSize": 2963196,
+        "overflowX": 0,
+        "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=3840&h=3840",
+        "gridImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=640&h=640",
+        "fabTextOverlapPx": 0,
+        "fabBottomTextOverlapPx": 0,
+        "webkit_parity": {
+          "dpr": 3,
+          "overflowX": 0,
+          "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=3840&h=3840"
+        }
+      }
+    },
+    "privilege": {
+      "route": "/pages/privilege",
+      "hasFocusImg": true,
+      "desktop_3840x2160": {
+        "lcpMs": 561.4,
+        "cls": 0,
+        "longTasksOver50msCount": 0,
+        "p95InpMs": 10.7,
+        "JSHeapUsedSize": 2702504,
+        "overflowX": 0,
+        "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz06zqu-aa8962cc.png?w=3840&h=3840",
+        "gridImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz06zqu-aa8962cc.png?w=1280&h=1280",
+        "zeroCdnSchemeInDom": true
+      },
+      "mobile_375x812_dpr3": {
+        "lcpMs": 777.3,
+        "cls": 0,
+        "longTasksOver50msCount": 0,
+        "JSHeapUsedSize": 2755064,
+        "overflowX": 0,
+        "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz06zqu-aa8962cc.png?w=3840&h=3840",
+        "gridImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz06zqu-aa8962cc.png?w=1280&h=1280",
+        "fabTextOverlapPx": 0,
+        "fabBottomTextOverlapPx": 0,
+        "webkit_parity": {
+          "dpr": 3,
+          "overflowX": 0,
+          "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz06zqu-aa8962cc.png?w=3840&h=3840"
+        }
+      }
+    },
+    "collection": {
+      "route": "/collections/all",
+      "hasFocusImg": false,
+      "desktop_3840x2160": {
+        "lcpMs": 78.9,
+        "cls": 0,
+        "longTasksOver50msCount": 0,
+        "p95InpMs": 53.8,
+        "JSHeapUsedSize": 3394564,
+        "overflowX": 0,
+        "focusImgCurrentSrc": null,
+        "gridImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/01-main-8.jpg?w=1280&h=1280",
+        "zeroCdnSchemeInDom": true
+      },
+      "mobile_375x812_dpr3": {
+        "lcpMs": 609.9,
+        "cls": 0,
+        "longTasksOver50msCount": 0,
+        "JSHeapUsedSize": 3893112,
+        "overflowX": 0,
+        "focusImgCurrentSrc": null,
+        "gridImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/01-main-8.jpg?w=1280&h=1280",
+        "fabTextOverlapPx": 0,
+        "fabBottomTextOverlapPx": 0,
+        "webkit_parity": {
+          "dpr": 3,
+          "overflowX": 0,
+          "focusImgCurrentSrc": null
+        }
+      }
+    },
+    "pdp": {
+      "route": "/products/oil-painting-insulated-coffee-tumbler",
+      "hasFocusImg": true,
+      "desktop_3840x2160": {
+        "lcpMs": 699.9,
+        "cls": 0,
+        "longTasksOver50msCount": 0,
+        "p95InpMs": 41,
+        "JSHeapUsedSize": 3319904,
+        "overflowX": 0,
+        "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=3840&h=3840",
+        "gridImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=640&h=640",
+        "zeroCdnSchemeInDom": true
+      },
+      "mobile_375x812_dpr3": {
+        "lcpMs": 734.3,
+        "cls": 0,
+        "longTasksOver50msCount": 0,
+        "JSHeapUsedSize": 6261260,
+        "overflowX": 0,
+        "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=3840&h=3840",
+        "gridImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=640&h=640",
+        "fabTextOverlapPx": 0,
+        "fabBottomTextOverlapPx": 0,
+        "webkit_parity": {
+          "dpr": 3,
+          "overflowX": 0,
+          "focusImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=3840&h=3840"
+        }
+      }
+    },
+    "cart": {
+      "route": "/cart",
+      "hasFocusImg": false,
+      "desktop_3840x2160": {
+        "lcpMs": 152.6,
+        "cls": 0,
+        "longTasksOver50msCount": 0,
+        "p95InpMs": 36.7,
+        "JSHeapUsedSize": 3125660,
+        "overflowX": 0,
+        "focusImgCurrentSrc": null,
+        "gridImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=640&h=640",
+        "zeroCdnSchemeInDom": true
+      },
+      "mobile_375x812_dpr3": {
+        "lcpMs": 3319.7,
+        "cls": 0,
+        "longTasksOver50msCount": 0,
+        "JSHeapUsedSize": 2942224,
+        "overflowX": 0,
+        "focusImgCurrentSrc": null,
+        "gridImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=640&h=640",
+        "fabTextOverlapPx": 0,
+        "fabBottomTextOverlapPx": 0,
+        "webkit_parity": {
+          "dpr": 3,
+          "overflowX": 0,
+          "focusImgCurrentSrc": null
+        }
+      }
+    },
+    "journal": {
+      "route": "/blogs/journal",
+      "hasFocusImg": false,
+      "desktop_3840x2160": {
+        "lcpMs": 133.5,
+        "cls": 0,
+        "longTasksOver50msCount": 0,
+        "p95InpMs": 0,
+        "JSHeapUsedSize": 2305720,
+        "overflowX": 0,
+        "focusImgCurrentSrc": null,
+        "gridImgCurrentSrc": "http://127.0.0.1:55157/public/sv-copy/samples/home-hero-4000k.webp",
+        "zeroCdnSchemeInDom": true
+      },
+      "mobile_375x812_dpr3": {
+        "lcpMs": 94.8,
+        "cls": 0,
+        "longTasksOver50msCount": 0,
+        "JSHeapUsedSize": 2434632,
+        "overflowX": 0,
+        "focusImgCurrentSrc": null,
+        "gridImgCurrentSrc": "http://127.0.0.1:55157/public/sv-copy/samples/home-hero-4000k.webp",
+        "fabTextOverlapPx": 0,
+        "fabBottomTextOverlapPx": 0,
+        "webkit_parity": {
+          "dpr": 3,
+          "overflowX": 0,
+          "focusImgCurrentSrc": null
+        }
+      }
+    },
+    "lab-reports": {
+      "route": "/pages/quality-lab-reports",
+      "hasFocusImg": false,
+      "desktop_3840x2160": {
+        "lcpMs": 92.4,
+        "cls": 0,
+        "longTasksOver50msCount": 0,
+        "p95InpMs": 5.2,
+        "JSHeapUsedSize": 3049748,
+        "overflowX": 0,
+        "focusImgCurrentSrc": null,
+        "gridImgCurrentSrc": null,
+        "zeroCdnSchemeInDom": true
+      },
+      "mobile_375x812_dpr3": {
+        "lcpMs": 234.9,
+        "cls": 0,
+        "longTasksOver50msCount": 0,
+        "JSHeapUsedSize": 2603736,
+        "overflowX": 0,
+        "focusImgCurrentSrc": null,
+        "gridImgCurrentSrc": null,
+        "fabTextOverlapPx": 0,
+        "fabBottomTextOverlapPx": 0,
+        "webkit_parity": {
+          "dpr": 3,
+          "overflowX": 0,
+          "focusImgCurrentSrc": null
+        }
+      }
+    },
+    "about": {
+      "route": "/pages/about",
+      "hasFocusImg": false,
+      "desktop_3840x2160": {
+        "lcpMs": 145.8,
+        "cls": 0,
+        "longTasksOver50msCount": 0,
+        "p95InpMs": 12.2,
+        "JSHeapUsedSize": 2308764,
+        "overflowX": 0,
+        "focusImgCurrentSrc": null,
+        "gridImgCurrentSrc": null,
+        "zeroCdnSchemeInDom": true
+      },
+      "mobile_375x812_dpr3": {
+        "lcpMs": 120.6,
+        "cls": 0,
+        "longTasksOver50msCount": 0,
+        "JSHeapUsedSize": 2424636,
+        "overflowX": 0,
+        "focusImgCurrentSrc": null,
+        "gridImgCurrentSrc": null,
+        "fabTextOverlapPx": 0,
+        "fabBottomTextOverlapPx": 0,
+        "webkit_parity": {
+          "dpr": 3,
+          "overflowX": 0,
+          "focusImgCurrentSrc": null
+        }
+      }
+    },
+    "system-search": {
+      "route": "/search",
+      "hasFocusImg": false,
+      "desktop_3840x2160": {
+        "lcpMs": 88.1,
+        "cls": 0,
+        "longTasksOver50msCount": 0,
+        "p95InpMs": 19.5,
+        "JSHeapUsedSize": 2636624,
+        "overflowX": 0,
+        "focusImgCurrentSrc": null,
+        "gridImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/01-main-23.jpg?w=640&h=640",
+        "zeroCdnSchemeInDom": true
+      },
+      "mobile_375x812_dpr3": {
+        "lcpMs": 219.5,
+        "cls": 0,
+        "longTasksOver50msCount": 0,
+        "JSHeapUsedSize": 2584044,
+        "overflowX": 0,
+        "focusImgCurrentSrc": null,
+        "gridImgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/01-main-25.jpg?w=640&h=640",
+        "fabTextOverlapPx": 0,
+        "fabBottomTextOverlapPx": 0,
+        "webkit_parity": {
+          "dpr": 3,
+          "overflowX": 0,
+          "focusImgCurrentSrc": null
+        }
+      }
+    },
+    "trust-policy": {
+      "route": "/pages/trust-policy",
+      "hasFocusImg": false,
+      "desktop_3840x2160": {
+        "lcpMs": 151.1,
+        "cls": 0,
+        "longTasksOver50msCount": 0,
+        "p95InpMs": 40.1,
+        "JSHeapUsedSize": 1378392,
+        "overflowX": 0,
+        "focusImgCurrentSrc": null,
+        "gridImgCurrentSrc": null,
+        "zeroCdnSchemeInDom": true
+      },
+      "mobile_375x812_dpr3": {
+        "lcpMs": 1007.6,
+        "cls": 0,
+        "longTasksOver50msCount": 0,
+        "JSHeapUsedSize": 1396140,
+        "overflowX": 0,
+        "focusImgCurrentSrc": null,
+        "gridImgCurrentSrc": null,
+        "fabTextOverlapPx": 0,
+        "fabBottomTextOverlapPx": 0,
+        "webkit_parity": {
+          "dpr": 3,
+          "overflowX": 0,
+          "focusImgCurrentSrc": null
+        }
+      }
     }
   }
 }

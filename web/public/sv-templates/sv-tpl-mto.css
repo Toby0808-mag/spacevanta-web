@@ -296,4 +296,12 @@
       width: auto;
     }
   }
+
+  /* Run 1-A R2: Below-the-fold content-visibility: auto (0 edits to sv-page-mto-v2.html) */
+  @media (max-height: 1200px) {
+    .sv-mto-seo-band {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 110px;
+    }
+  }
 }

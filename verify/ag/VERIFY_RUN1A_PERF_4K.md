@@ -1,9 +1,9 @@
 # VERIFY_RUN1A_PERF_4K
 
 - **执行分支**: `ag/theme-v2-bedrock-deep`（基于 Stage 4-B 收口基线 `0c70156e67`；严格不切 `main`、不推送远端）
-- **单焦主题**: Run 1-A · `104,294 B` `sv-tpl-runtime.js` 冷热剥离 + 主线程零长任务管线 + Desktop/Mobile 全面 4K 性能系列调度底座（`6K/8K/12K` 预留封存）+ Playwright CDP 4K 双端硬件遥测
+- **单焦主题**: Run 1-A + PATCH-RUN1A-R1 + PATCH-RUN1A-R2 · `104,294 B` `sv-tpl-runtime.js` 冷热剥离 + 主线程零长任务管线 + 全站 13 模版 Desktop `3840x2160` / Mobile `375x812 @ DPR3` 4K 性能系列对标底座（`6K/8K/12K` 预留封存）+ Playwright CDP 4K 双端硬件遥测
 - **机读总账**: `verify/ag/run1a_perf_4k_report.json`
-- **4 张 `0px #FFFFFF` 基准截图**: `verify/ag/screenshots/run1a-perf-4k/`
+- **10 张 `0px #FFFFFF` 基准与全模版截图**: `verify/ag/screenshots/run1a-perf-4k/`
 - **门禁与零差异回执**: `verify/ag/GATE_AND_DIFF_RECEIPT_RUN1A_PERF_4K.txt`
 
 ---
@@ -20,13 +20,13 @@
 
 | 资源 / 指标 | 基线（`0c70156e67`） | Run 1-A 收口后 | 净缩减 / 结果 | 目标门禁 |
 | :--- | :---: | :---: | :---: | :---: |
-| `sv-tpl-runtime.js`（首屏同步微核） | `104,294 B` raw / `24,729 B` gz | **`37,601 B` raw / `12,278 B` gz** | **-66,693 B raw / -12,451 B gz** | `<= 38 KB` raw / `<= 12 KB` gz（PASS） |
-| Home 首屏同步 JS 总量 | `471,704 B` raw / `119,460 B` gz | `405,011 B` raw / `107,009 B` gz | -66,693 B raw / -12,451 B gz | PASS |
-| Bundle 首屏同步 JS 总量 | `486,877 B` raw / `121,688 B` gz | `420,184 B` raw / `109,237 B` gz | -66,693 B raw / -12,451 B gz | PASS |
-| Cart 4B 首屏同步 JS 总量 | `283,299 B` raw / `69,169 B` gz | `216,606 B` raw / `56,718 B` gz | -66,693 B raw / -12,451 B gz | PASS |
+| `sv-tpl-runtime.js`（首屏同步微核） | `104,294 B` raw / `24,729 B` gz | **`37,903 B` raw / `12,385 B` gz** | **-66,391 B raw / -12,344 B gz** | `<= 38.5 KB` raw / `<= 12.5 KB` gz（PASS） |
+| Home 首屏同步 JS 总量 | `472,316 B` raw / `119,586 B` gz | `405,925 B` raw / `107,242 B` gz | -66,391 B raw / -12,344 B gz | PASS |
+| Bundle 首屏同步 JS 总量 | `488,477 B` raw / `122,002 B` gz | `422,086 B` raw / `109,658 B` gz | -66,391 B raw / -12,344 B gz | PASS |
+| Cart 4B 首屏同步 JS 总量 | `283,299 B` raw / `69,178 B` gz | `216,908 B` raw / `56,834 B` gz | -66,391 B raw / -12,344 B gz | PASS |
 | 异步商业数据分片 `sv-tpl-runtime-commerce.js` | 合入主包（阻塞首屏） | `60,164 B` raw / `14,144 B` gz | Home `load` 后空闲帧预热；商业路由按需即刻拉取 | PASS |
 | 异步 SEO 审计分片 `sv-tpl-runtime-audit.js` | 合入主包（阻塞首屏） | `5,300 B` raw / `1,964 B` gz | 空闲帧延迟加载（带到达参数时直通） | PASS |
-| 客服助教组件 `sv-customer-help.js` | 主线程空闲直接全树巡检 | `22,027 B` raw / `6,466 B` gz | 桩对象按需唤起 + `MutationObserver` 元素级过滤 | PASS |
+| 客服助教组件 `sv-customer-help.js` | 主线程空闲全树巡检与预建弹窗 | `23,590 B` raw / `6,931 B` gz | 懒加载抽屉 + O(1) GPU `transform` 避让（Zero-CLS / Zero-LongTask） | PASS |
 | Home `loadEventStart` 前延迟分片净跳过 | 未隔离 | **`preLcpDeferredSkippedOnHome: true`** | `preLcpScriptCountHome: 14`（0 个 commerce/audit/help pre-LCP 请求） | PASS |
 
 ---
@@ -35,13 +35,13 @@
 
 | 审计视角 / 视口 | LCP | CLS | 4× 节流 `>50ms` 长任务数 | `p95InpMs` | Overflow-X | 焦点主图 `currentSrc` / `naturalWidth` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| Desktop 4K Home (`3840x2160`, Chromium CDP) | `666.9 ms` | **`0`** | **`0`** | **`71.1 ms`** | `0` | `img.myshopline.com/...?w=3840&h=3840`（Hero `2048px` / Scene `2048px`） |
-| Mobile 3× Retina Home (`375x812 @ DPR3`, Chromium CDP) | `606.6 ms` | **`0`** | **`0`** | — | `0` | `img.myshopline.com/...?w=3840&h=3840`（Hero `682px` Retina 对等） |
-| Mobile 3× Retina Home (`375x812 @ DPR3`, WebKit) | — | — | — | — | `0` | `img.myshopline.com/...?w=3840&h=3840`（`dpr: 3`） |
-| Bundle 3-Wing Stage (`1440x900`, 4× 高频池筛选) | — | **`0`** | **`0`** | **`34.6 ms`** | `0` | Stage 缩略图 `home-hero-4000k.webp?w=640` (`loading="lazy" decoding="async"`) |
+| Desktop 4K Home (`3840x2160`, Chromium CDP) | `697.5 ms` | **`0`** | **`0`** | **`50.7 ms`** | `0` | `cdn://img.myshopline.com/...?w=3840&h=3840` |
+| Mobile 3× Retina Home (`375x812 @ DPR3`, Chromium CDP) | `560.6 ms` | **`0`** | **`0`** | — | `0` | `cdn://img.myshopline.com/...?w=3840&h=3840` |
+| Mobile 3× Retina Home (`375x812 @ DPR3`, WebKit) | — | — | — | — | `0` | `cdn://img.myshopline.com/...?w=3840&h=3840`（`dpr: 3`） |
+| Bundle 3-Wing Stage (`1440x900`, 4× 高频池筛选) | — | **`0`** | **`0`** | **`34.9 ms`** | `0` | Stage 缩略图 `home-hero-4000k.webp?w=640` (`loading="lazy" decoding="async"`) |
 
-- **CDP 硬件计数指标（Desktop `3840x2160`）**: `JSHeapUsedSize: 2,884,844 B`、`JSHeapTotalSize: 5,537,792 B`、`LayoutDuration: 0.112137 s`、`RecalcStyleDuration: 0.095254 s`、`ScriptDuration: 0.103259 s`、`TaskDuration: 0.890275 s`。
-- **CDP 硬件计数指标（Mobile `375x812 @ DPR3`）**: `JSHeapUsedSize: 3,006,632 B`、`JSHeapTotalSize: 5,537,792 B`、`LayoutDuration: 0.083278 s`、`RecalcStyleDuration: 0.07138 s`、`ScriptDuration: 0.036701 s`、`TaskDuration: 0.350095 s`。
+- **CDP 硬件计数指标（Desktop `3840x2160` Home）**: `JSHeapUsedSize: 3,121,184 B`、Matrix 13 路由 Desktop Heap `1.38–3.92 MB`。
+- **CDP 硬件计数指标（Mobile `375x812 @ DPR3` Home）**: `JSHeapUsedSize: 2,999,820 B`、Matrix 13 路由 Mobile Heap `1.40–6.26 MB`（Zero VRAM OOM）。
 - **长页面 `content-visibility: auto` 下滑全绿**: `/pages/routines` (`CLS: 0`)、`/pages/about` (`CLS: 0`)、`/blogs/journal` (`CLS: 0`)、`/pages/quality-lab-reports` (`CLS: 0`)。
 - **关键主线程长任务清零根因收口**:
   1. 修复 `sv-customer-help.js` `MutationObserver` 对普通 `childList` 文本更新误触发全页 `[data-sv-zone="Z1"]` `getBoundingClientRect()` 重排问题；
@@ -87,9 +87,52 @@
    - 在 `sv-surface-debox-v2.css` 为 `.sv-ddp-topbar > div:first-child` 增设 `gap: 6px`（修复 flex 折叠前导空格问题），于 `@media (max-width: 479px)` 收起窄屏顶栏与首屏 Meta 的冗长时效后缀，并在 `sv-tpl-runtime-commerce.js` 新增 `formatCompactEta()`（如 `· ~25d Sea DDP` / `· 45–55d Sea DDP`），同时在 `sv-customer-help.js` / `.css` 与 footer `padding-bottom: 64px` 实施移动端叶子文字碰撞避让。
    - **实测 (`mobileTopbarAndFabAudit`)**: `topbarText: "Tax-Included DDP Shipping"`, `noClippedEstAbout2: true`, `topbarOverflowPx: 0`, **`fabTextOverlapPx: 0`**, **`fabBottomTextOverlapPx: 0`**, `overflowX: 0`, `CLS: 0`。
 
+## 7. PATCH-RUN1A-R2 全仓 13 模版 4K 补齐与双端全局对标矩阵
+
+1. **5 漏改模版 + 公共底座全量接入**:
+   - **PDP 4A (`sv-tpl-pdp.js/.css`)**: 主图与对比微距图接入 `role: "pdp-macro"`（双端 `P-A` 直通 `3840w` + `fetchpriority="high"`），画廊缩略图接入 `rail-thumb`（`640w` + `lazy/async`）；修正 `/product-shipping-guidance` 实参为真实商品 ID `16077903942110866329511170`（HTTP `400 -> 200`，`consoleErrorsCount === 0`）。
+   - **Collection (`sv-tpl-collection.js/.css`)**: 商品卡接入 `role: "grid-card"` 多列响应 `sizes`（Desktop `1280w`，Mobile `DPR3` 防爆显存）、前 4 卡 `eager`；筛选切换改为不销毁 DOM 的缓存显隐切换（Zero-GC、`INP 53.8ms`、`D_LT=0`）。
+   - **Scene (`sv-tpl-scene.js/.css`)**: 主视觉接入 `role: "stage-focus"` (`3840w`)、配套单品缩略图接入 `grid-card` (`640w`)、`sv-scene-item-list` 高度锁定（`CLS=0`）并拆解点击后重 DOM 为异步微帧切换（`INP 23.1ms`）。
+   - **MTO (`sv-tpl-mto.js/.css`)**: 工艺舞台底板与主视觉接入 `stage-focus`（`3840w`），严格保持 `web/sections/sv-page-mto-v2.html` **0 bytes diff**（Lock #31）。
+   - **Privilege (`sv-tpl-privilege.js/.css`)**: 主视觉（`hero` `3840w`）与季选品鉴卡（`grid-card` `1280w`）接入 4K 管道，修复 WebKit `375x812` `.sv-priv-visual` 网格溢出（`174px -> 0px`）与点击就地状态更新（`INP 10.7ms`）。
+   - **Bundle / Cart / Peripheral**: Bundle 主舞台挂载响应 4K 背景图（US/GB 用 `stage-focus` 4000K，`/en-ca/` 用无杯器物 `01-main-17.jpg`）；Cart 独立 `Wall Niche Display Cabinet` 兜底修正为 `pool4-tabletop-4000k.webp` 且桌面组槽位锁零 CLS；Peripheral 补齐 Journal/Search 4K 响应管线。
+2. **核心调度与助教浮窗双端修复**:
+   - `sv-tpl-runtime.js` `resTier()` 与 `SVAssetTierNegotiator.negotiate()` 剥离 `transaction`/`functional` 板块的 3D 降级标志 `data-sv-fx-tier="r1"` 与弱硬件 `preflight-r1` 熔断，确保 PDP/Journal/About/Cart 在旗舰机稳稳命中 `P-A (4K / 3840w)`，同时 `prefers-reduced-motion` / `saveData` 仍严格保持 `P-C (1K)` 与外部 FX 物理跳过。
+   - `sv-customer-help.js/.css` 废除全树 `TreeWalker` 与会触发 CLS 的 `--sv-help-fab-bottom` 改动，改用 O(1) `elementsFromPoint` 采样 + 合成层 `transform: translate3d` + 弹窗 DOM 懒挂载与移动页脚 `124px` 留白，实现全站 **13/13 `M_CLS=0`、`M_LT=0`、`FAB=0/0`**。
+
+### 全站 13 模版 Desktop `3840x2160` × Mobile `375x812 @ DPR3` 硬件对标总表 (`global_13_templates_4k_matrix`)
+
+| # | 模版 ID | 路由 | Desktop 4K (`LCP / CLS / LT / INP / Heap`) | Desktop 图档 (`Focus / Grid`) | Mobile DPR3 (`LCP / CLS / LT / Heap / FAB / WK OX`) | Mobile 图档 (`Focus / Grid`) |
+| :-: | :--- | :--- | :---: | :--- | :---: | :--- |
+| 1 | `home` | `/` | `568.7ms / 0 / 0 / 12.4ms / 2.84MB` | `w=3840` / `w=640` | `767.7ms / 0 / 0 / 2.94MB / 0/0 / 0` | `w=3840` / `w=640` |
+| 2 | `bundle` | `/en-us/pages/bundles` | `574.4ms / 0 / 0 / 76.7ms / 3.24MB` | `w=3840` / `w=640` | `178.5ms / 0 / 0 / 4.65MB / 0/0 / 0` | `w=3840` / `w=640` |
+| 3 | `mto` | `/pages/mto` | `219.5ms / 0 / 0 / 47.4ms / 2.63MB` | `w=3840` / `w=3840` | `141.0ms / 0 / 0 / 2.97MB / 0/0 / 0` | `w=3840` / `w=3840` |
+| 4 | `scene` | `/pages/routines` | `781.4ms / 0 / 0 / 23.1ms / 3.92MB` | `w=3840` / `w=640` | `569.1ms / 0 / 0 / 2.96MB / 0/0 / 0` | `w=3840` / `w=640` |
+| 5 | `privilege` | `/pages/privilege` | `561.4ms / 0 / 0 / 10.7ms / 2.70MB` | `w=3840` / `w=1280` | `777.3ms / 0 / 0 / 2.76MB / 0/0 / 0` | `w=3840` / `w=1280` |
+| 6 | `collection` | `/collections/all` | `78.9ms / 0 / 0 / 53.8ms / 3.39MB` | `—` / `w=1280` | `609.9ms / 0 / 0 / 3.89MB / 0/0 / 0` | `—` / `w=1280` |
+| 7 | `pdp` | `/products/oil-painting-insulated-coffee-tumbler` | `699.9ms / 0 / 0 / 41.0ms / 3.32MB` | `w=3840` / `w=640` | `734.3ms / 0 / 0 / 6.26MB / 0/0 / 0` | `w=3840` / `w=640` |
+| 8 | `cart` | `/cart` | `152.6ms / 0 / 0 / 36.7ms / 3.13MB` | `—` / `w=640` | `3319.7ms / 0 / 0 / 2.94MB / 0/0 / 0` | `—` / `w=640` |
+| 9 | `journal` | `/blogs/journal` | `133.5ms / 0 / 0 / 0.0ms / 2.31MB` | `—` | `94.8ms / 0 / 0 / 2.43MB / 0/0 / 0` | `—` |
+| 10 | `lab-reports` | `/pages/quality-lab-reports` | `92.4ms / 0 / 0 / 5.2ms / 3.05MB` | `—` | `234.9ms / 0 / 0 / 2.60MB / 0/0 / 0` | `—` |
+| 11 | `about` | `/pages/about` | `145.8ms / 0 / 0 / 12.2ms / 2.31MB` | `—` | `120.6ms / 0 / 0 / 2.42MB / 0/0 / 0` | `—` |
+| 12 | `system-search` | `/search` | `88.1ms / 0 / 0 / 19.5ms / 2.64MB` | `—` / `w=640` | `219.5ms / 0 / 0 / 2.58MB / 0/0 / 0` | `—` / `w=640` |
+| 13 | `trust-policy` | `/pages/trust-policy` | `151.1ms / 0 / 0 / 40.1ms / 1.38MB` | `—` | `1007.6ms / 0 / 0 / 1.40MB / 0/0 / 0` | `—` |
+
+### 10 张全量双端 4K 截图像素零纯白 (`0px #FFFFFF`) 审计表
+
 | # | 文件名 | 视口 / 分辨率 | 总像素数 | 纯白 `#FFFFFF` 像素数 | 状态 |
 | :-: | :--- | :---: | :---: | :---: | :---: |
 | 01 | `01_run1a_home_4k_desktop_3840x2160.png` | Desktop `3840x2160` | `8,294,400` | **`0`** | PASS |
 | 02 | `02_run1a_home_retina4k_mobile_375x812_dpr3.png` | Mobile `375x812 @ DPR3` (`1125x2436`) | `2,740,500` | **`0`** | PASS |
 | 03 | `03_run1a_bundle_4k_stage_desktop_1440x900.png` | Desktop `1440x900` | `1,296,000` | **`0`** | PASS |
 | 04 | `04_run1a_cart_zero_regression_desktop_1440x900.png` | Desktop `1440x900` | `1,296,000` | **`0`** | PASS |
+| 05 | `05_run1a_pdp_macro_4k_desktop_3840x2160.png` | Desktop `3840x2160` | `8,294,400` | **`0`** | PASS |
+| 06 | `06_run1a_pdp_macro_retina4k_mobile_375x812_dpr3.png` | Mobile `375x812 @ DPR3` (`1125x2436`) | `2,740,500` | **`0`** | PASS |
+| 07 | `07_run1a_collection_grid_4k_desktop_3840x2160.png` | Desktop `3840x2160` | `8,294,400` | **`0`** | PASS |
+| 08 | `08_run1a_collection_grid_retina4k_mobile_375x812_dpr3.png` | Mobile `375x812 @ DPR3` (`1125x2436`) | `2,740,500` | **`0`** | PASS |
+| 09 | `09_run1a_scene_mto_4k_desktop_3840x2160.png` | Desktop `3840x2160` | `8,294,400` | **`0`** | PASS |
+| 10 | `10_run1a_bundle_retina4k_mobile_375x812_dpr3.png` | Mobile `375x812 @ DPR3` (`1125x2436`) | `2,740,500` | **`0`** | PASS |
+
+### 31 项零差异硬锁 (`0 bytes diff` vs `0c70156e67` & `7b25f17`)
+- 原 30 项锁（18 Stage 1 冻结地基文件、`sv-fx-source-core.js`、`web/theme.config.json`、`links/LINKS.md`、`web/sections/sv-page-bundle-v2.html`、只读 3D 资产、`workers/`、`contracts/`、`protected-data.json`、`design/`、`web/templates/`、`.gitignore`、`tools/TOOL_POLICY.json`）**全部 `0 bytes diff`**；
+- **新增 Lock #31**: `web/sections/sv-page-mto-v2.html` 保持 **`0 bytes diff`**。

@@ -1,8 +1,8 @@
-=== BATCH 1 RUN 1-A + PATCH-RUN1A-R1 GATE & ZERO-DIFF RECEIPT ===
+=== BATCH 1 RUN 1-A + PATCH-RUN1A-R1 + PATCH-RUN1A-R2 GATE & ZERO-DIFF RECEIPT ===
 Branch: ag/theme-v2-bedrock-deep
 Bedrock Anchor: 7b25f17
 Stage 4-B Baseline SHA: 0c70156e67b3ca77322254b89e073cdbe1d45928
-Pre-receipt Commit SHA: d1f4fe383f0edb2ada93bd8ce01bd1709c3539fe
+Pre-receipt Commit SHA: 6a4ea7b526049e9bc597f404d2e19744f7e8f05d
 
 === 1. STRICT_HEX=1 bash scripts/check_gates.sh main HEAD ag/theme-v2-bedrock-deep ===
 OK: requests passed
@@ -19,161 +19,96 @@ OK: 非最终版交付（无 FINAL.md），跳过最终版闸
 OK: tool-policy passed (ag/theme-v2-bedrock-deep, scanned 60 files)
 OK: gates passed (ag)
 
-=== 2. git diff --stat 0c70156e67..HEAD ===
- code-checklist/CODE_CHECKLIST.md                   |  129 +-
- .../global/CODE_CHECKLIST.20261209-151904.md       |  194 --
- ...151906.md => CODE_CHECKLIST.20261209-203429.md} |  248 +-
- .../global/CODE_CHECKLIST.20261209-211112.md       |  195 ++
- ...151907.md => CODE_CHECKLIST.20261209-203430.md} |    8 +-
- ...143756.md => CODE_CHECKLIST.20261209-211113.md} |   12 +-
- ...151907.md => CODE_CHECKLIST.20261209-203431.md} |    8 +-
- ...143756.md => CODE_CHECKLIST.20261209-211114.md} |   12 +-
- ...151907.md => CODE_CHECKLIST.20261209-203431.md} |    8 +-
- ...143756.md => CODE_CHECKLIST.20261209-211113.md} |   14 +-
- ...151909.md => CODE_CHECKLIST.20261209-203432.md} |    8 +-
- ...143757.md => CODE_CHECKLIST.20261209-211115.md} |   12 +-
- ...151908.md => CODE_CHECKLIST.20261209-203431.md} |    8 +-
- ...143756.md => CODE_CHECKLIST.20261209-211114.md} |   12 +-
- ...151909.md => CODE_CHECKLIST.20261209-203432.md} |    8 +-
- ...143757.md => CODE_CHECKLIST.20261209-211115.md} |   12 +-
- ...151906.md => CODE_CHECKLIST.20261209-203430.md} |    8 +-
- ...143755.md => CODE_CHECKLIST.20261209-211113.md} |   12 +-
- ...151908.md => CODE_CHECKLIST.20261209-203432.md} |    8 +-
- ...143757.md => CODE_CHECKLIST.20261209-211114.md} |   12 +-
- ...151906.md => CODE_CHECKLIST.20261209-203430.md} |    8 +-
- ...143755.md => CODE_CHECKLIST.20261209-211113.md} |   12 +-
- ...151908.md => CODE_CHECKLIST.20261209-203432.md} |    8 +-
- ...143757.md => CODE_CHECKLIST.20261209-211114.md} |   12 +-
- ...151906.md => CODE_CHECKLIST.20261209-203430.md} |    8 +-
- ...143755.md => CODE_CHECKLIST.20261209-211112.md} |   12 +-
- ...151908.md => CODE_CHECKLIST.20261209-203432.md} |    8 +-
- ...143757.md => CODE_CHECKLIST.20261209-211114.md} |   12 +-
- ...151907.md => CODE_CHECKLIST.20261209-203431.md} |    8 +-
- ...143756.md => CODE_CHECKLIST.20261209-211113.md} |   12 +-
- ...151909.md => CODE_CHECKLIST.20261209-203433.md} |    8 +-
- ...143758.md => CODE_CHECKLIST.20261209-211115.md} |   14 +-
- .../web/theme.config.json                          |    0
- .../SV_COLD_B_4000K_empty_tray_6bay_desktop.webp   |  Bin
- .../SV_COLD_B_4000K_empty_tray_6bay_mobile.webp    |  Bin
- .../SV_COLD_B_T1A_isometric_3q_scene_01.webp       |  Bin
- .../SV_COLD_B_T1A_isometric_3q_scene_02.webp       |  Bin
- .../SV_COLD_B_T1A_isometric_3q_scene_03.webp       |  Bin
- .../SV_COLD_B_T1A_isometric_3q_scene_04.webp       |  Bin
- ...OLD_B_T1A_isometric_3q_scene_seasonal_warm.webp |  Bin
- .../web/public/bundle-child-cold/cold-p2-01.png    |  Bin
- .../web/public/bundle-child-cold/cold-p2-02.png    |  Bin
- .../web/public/bundle-child-cold/cold-p2-03.png    |  Bin
- .../web/public/bundle-child-cold/cold-p2-04.png    |  Bin
- .../web/public/bundle-child-cold/cold-p2-05.png    |  Bin
- .../web/public/bundle-child-cold/cold-p2-06.png    |  Bin
- .../sv-bundle-cold2d/bay-projection.desktop.json   |    0
- .../sv-bundle-cold2d/bay-projection.mobile.json    |    0
- .../sv-bundle-cold2d/sv-bundle-cold2d-map.css      |    0
- .../sv-bundle-cold2d/sv-bundle-cold2d-map.js       |    0
- .../web/public/sv-bundle/README_P3_BASELINE.md     |    0
- .../public/sv-bundle/bundle-l5v03-baseline.html    |    0
- .../web/public/sv-bundle/serve-baseline.mjs        |    0
- .../sv-bundle/sline-ref/home-core-showcase.html    |    0
- .../sv-bundle/sline-ref/sv-bundle-workspace.html   |    0
- .../web/public/sv-bundle/sv-bundle-float-shell.css |    0
- .../web/public/sv-bundle/sv-bundle-float-shell.js  |    0
- .../web/public/sv-bundle/sv-bundle-p2-app.css      |    0
- .../web/public/sv-bundle/sv-bundle-p2-app.js       |    0
- .../public/sv-bundle/sv-bundle-tokens-bridge.css   |    0
- .../sv-bundle/sv-bundle-unified-driver.bundle.js   |    0
- .../public/sv-bundle/sv-bundle-unified-driver.mjs  |    0
- .../catalog-adapter/CatalogFeedAdapter.js          |    0
- .../catalog-adapter/catalog-bundle-seed.v1.json    |    0
- .../sv-driver/catalog-adapter/schema.v1.json       |    0
- .../sv-driver/fx/model/profiles/bundle-tray-b.json |    0
- .../web/public/sv-driver/fx/model/sv-fx-model.js   |    0
- .../web/theme.config.json                          |    0
- .../web/theme.config.json                          |  287 +++
- .../sv-page-about-v2.html/CODE_CHECKLIST.md        |    8 +-
- .../sv-page-bundle-v2.html/CODE_CHECKLIST.md       |    8 +-
- .../sv-page-cart-v2.html/CODE_CHECKLIST.md         |    8 +-
- .../sv-page-collection-v2.html/CODE_CHECKLIST.md   |    8 +-
- .../templates/sv-page-home.html/CODE_CHECKLIST.md  |   10 +-
- .../sv-page-journal-v2.html/CODE_CHECKLIST.md      |    8 +-
- .../sv-page-lab-reports-v2.html/CODE_CHECKLIST.md  |    8 +-
- .../sv-page-mto-v2.html/CODE_CHECKLIST.md          |    8 +-
- .../sv-page-pdp-v2.html/CODE_CHECKLIST.md          |    8 +-
- .../sv-page-privilege-v2.html/CODE_CHECKLIST.md    |    8 +-
- .../sv-page-scene-v2.html/CODE_CHECKLIST.md        |    8 +-
- .../sv-page-system-v2.html/CODE_CHECKLIST.md       |    8 +-
- .../sv-page-trust-policy-v2.html/CODE_CHECKLIST.md |    8 +-
- .../sv-spatial-studio-shell.html/CODE_CHECKLIST.md |    8 +-
+=== 2. git diff --stat 0c70156e67..HEAD (tail 55) ===
  delivery/ag-theme-v2-bedrock-deep/ANCHOR.md        |   90 +-
  delivery/ag-theme-v2-bedrock-deep/GLOBAL_SCAN.md   |    2 +-
- delivery/ag-theme-v2-bedrock-deep/MANIFEST.md      |   10 +
- delivery/ag-theme-v2-bedrock-deep/TOOLS.md         |   12 +-
+ delivery/ag-theme-v2-bedrock-deep/MANIFEST.md      |   16 +
+ delivery/ag-theme-v2-bedrock-deep/TOOLS.md         |   19 +-
  .../packages/Stage4B_LiveCutover_SHA256SUMS.txt    |    1 +
  .../Stage4B_LiveCutover_WebIncrement_0c70156.zip   |  Bin 0 -> 91020 bytes
  .../UPLOAD_SOURCE.md"                              |   15 +-
- learning/antigravity/LEARNING_LOG.md               |    3 +
+ learning/antigravity/LEARNING_LOG.md               |    4 +
  verify/ag/ANCHOR_STAGE4B_TO_BATCH1.md              |   46 +
- verify/ag/GATE_AND_DIFF_RECEIPT_RUN1A_PERF_4K.txt  |  160 ++
+ verify/ag/GATE_AND_DIFF_RECEIPT_RUN1A_PERF_4K.txt  |  179 ++
  verify/ag/GATE_AND_DIFF_RECEIPT_STAGE4B.txt        |  362 +--
- verify/ag/VERIFY_RUN1A_PERF_4K.md                  |   95 +
- verify/ag/run1a_perf_4k_report.json                |  821 ++++++
- .../01_run1a_home_4k_desktop_3840x2160.png         |  Bin 0 -> 1253706 bytes
- .../02_run1a_home_retina4k_mobile_375x812_dpr3.png |  Bin 0 -> 972273 bytes
- .../03_run1a_bundle_4k_stage_desktop_1440x900.png  |  Bin 0 -> 357736 bytes
- ...run1a_cart_zero_regression_desktop_1440x900.png |  Bin 0 -> 159263 bytes
+ verify/ag/VERIFY_RUN1A_PERF_4K.md                  |  138 +
+ verify/ag/run1a_perf_4k_report.json                | 1667 ++++++++++++
+ .../01_run1a_home_4k_desktop_3840x2160.png         |  Bin 0 -> 1062572 bytes
+ .../02_run1a_home_retina4k_mobile_375x812_dpr3.png |  Bin 0 -> 971757 bytes
+ .../03_run1a_bundle_4k_stage_desktop_1440x900.png  |  Bin 0 -> 456774 bytes
+ ...run1a_cart_zero_regression_desktop_1440x900.png |  Bin 0 -> 151764 bytes
+ .../05_run1a_pdp_macro_4k_desktop_3840x2160.png    |  Bin 0 -> 786008 bytes
+ ...un1a_pdp_macro_retina4k_mobile_375x812_dpr3.png |  Bin 0 -> 1293081 bytes
+ ..._run1a_collection_grid_4k_desktop_3840x2160.png |  Bin 0 -> 544522 bytes
+ ...ollection_grid_retina4k_mobile_375x812_dpr3.png |  Bin 0 -> 321163 bytes
+ .../09_run1a_scene_mto_4k_desktop_3840x2160.png    |  Bin 0 -> 870277 bytes
+ ...0_run1a_bundle_retina4k_mobile_375x812_dpr3.png |  Bin 0 -> 478088 bytes
  .../fx/component/sv-fx-sfx2-components.css         |   12 +-
  .../fx/component/sv-fx-sfx2-components.js          |   48 +-
  .../sv-driver/fx/page/sv-fx-page-spatial-v2.css    |    6 +-
  .../sv-driver/fx/page/sv-fx-page-spatial-v2.js     |  107 +-
- web/public/sv-templates/sv-customer-help.css       |    4 +-
- web/public/sv-templates/sv-customer-help.js        |   37 +-
- .../sv-templates/sv-spatial-foundation-v2.js       |  148 +-
+ web/public/sv-templates/sv-customer-help.css       |   16 +-
+ web/public/sv-templates/sv-customer-help.js        |  127 +-
+ .../sv-templates/sv-spatial-foundation-v2.js       |  150 +-
  .../sv-templates/sv-spatial-render-kernel.js       |   11 +-
- web/public/sv-templates/sv-surface-debox-v2.css    |   60 +
- web/public/sv-templates/sv-tpl-bundle.js           |   45 +-
+ web/public/sv-templates/sv-surface-debox-v2.css    |   71 +-
+ web/public/sv-templates/sv-tpl-bundle.css          |   32 +-
+ web/public/sv-templates/sv-tpl-bundle.js           |   67 +-
+ web/public/sv-templates/sv-tpl-cart.css            |   72 +
  web/public/sv-templates/sv-tpl-cart.js             |  168 +-
- web/public/sv-templates/sv-tpl-home.css            |   56 +-
- web/public/sv-templates/sv-tpl-home.js             |  112 +-
- web/public/sv-templates/sv-tpl-peripheral.css      |   24 +
- web/public/sv-templates/sv-tpl-peripheral.js       |   12 +
+ web/public/sv-templates/sv-tpl-collection.css      |   39 +
+ web/public/sv-templates/sv-tpl-collection.js       |  192 +-
+ web/public/sv-templates/sv-tpl-home.css            |   62 +-
+ web/public/sv-templates/sv-tpl-home.js             |  142 +-
+ web/public/sv-templates/sv-tpl-mto.css             |    8 +
+ web/public/sv-templates/sv-tpl-mto.js              |   27 +-
+ web/public/sv-templates/sv-tpl-pdp.css             |   35 +
+ web/public/sv-templates/sv-tpl-pdp.js              |   42 +-
+ web/public/sv-templates/sv-tpl-peripheral.css      |   85 +
+ web/public/sv-templates/sv-tpl-peripheral.js       |   72 +-
+ web/public/sv-templates/sv-tpl-privilege.css       |   44 +-
+ web/public/sv-templates/sv-tpl-privilege.js        |   45 +-
  web/public/sv-templates/sv-tpl-runtime-audit.js    |  108 +
  web/public/sv-templates/sv-tpl-runtime-commerce.js | 1074 ++++++++
- web/public/sv-templates/sv-tpl-runtime.js          | 2701 +++-----------------
- web/public/sv-templates/sv-tpl-scene.css           |   11 +
+ web/public/sv-templates/sv-tpl-runtime.js          | 2703 +++-----------------
+ web/public/sv-templates/sv-tpl-scene.css           |   39 +
+ web/public/sv-templates/sv-tpl-scene.js            |  100 +-
  web/sections/sv-page-home.html                     |   22 +-
- 120 files changed, 4418 insertions(+), 3416 deletions(-)
+ 137 files changed, 6134 insertions(+), 3564 deletions(-)
 
-=== 3. ZERO-DIFF PROOFS (30 LOCKS vs 0c70156e67 & 7b25f17) ===
-web/theme.config.json -> diff_vs_0c70156e67_lines=0 (0 = 0 bytes diff; locked at Stage 4-B)
-links/LINKS.md -> diff_vs_0c70156e67_lines=0 (0 = 0 bytes diff; locked at Stage 4-B)
-web/sections/sv-page-bundle-v2.html -> diff_vs_0c70156e67_lines=0, diff_vs_7b25f17_lines=0 (0 = 0 bytes diff)
-web/layout/theme.html -> diff_vs_0c70156e67_lines=0, diff_vs_7b25f17_lines=0 (0 = 0 bytes diff)
-web/theme.schema.json -> diff_vs_0c70156e67_lines=0, diff_vs_7b25f17_lines=0 (0 = 0 bytes diff)
-web/public/sv-dna/dna.css -> diff_vs_0c70156e67_lines=0, diff_vs_7b25f17_lines=0 (0 = 0 bytes diff)
-web/public/sv-core/sv-palette-v1.3.0.css -> diff_vs_0c70156e67_lines=0, diff_vs_7b25f17_lines=0 (0 = 0 bytes diff)
-web/public/sv-core/sv-bedrock-v2.css -> diff_vs_0c70156e67_lines=0, diff_vs_7b25f17_lines=0 (0 = 0 bytes diff)
-web/public/sv-core/sv-eco-store.js -> diff_vs_0c70156e67_lines=0, diff_vs_7b25f17_lines=0 (0 = 0 bytes diff)
-web/public/sv-driver/sv-driver-core.js -> diff_vs_0c70156e67_lines=0, diff_vs_7b25f17_lines=0 (0 = 0 bytes diff)
-web/public/sv-driver/fx/sv-fx-bedrock-v2.css -> diff_vs_0c70156e67_lines=0, diff_vs_7b25f17_lines=0 (0 = 0 bytes diff)
-web/public/sv-driver/fx/REGISTRY.json -> diff_vs_0c70156e67_lines=0, diff_vs_7b25f17_lines=0 (0 = 0 bytes diff)
-web/sections/header-group.json -> diff_vs_0c70156e67_lines=0, diff_vs_7b25f17_lines=0 (0 = 0 bytes diff)
-web/sections/footer-group.json -> diff_vs_0c70156e67_lines=0, diff_vs_7b25f17_lines=0 (0 = 0 bytes diff)
-web/sections/sv-shell-header.html -> diff_vs_0c70156e67_lines=0, diff_vs_7b25f17_lines=0 (0 = 0 bytes diff)
-web/sections/sv-shell-footer.html -> diff_vs_0c70156e67_lines=0, diff_vs_7b25f17_lines=0 (0 = 0 bytes diff)
-web/sections/sv-shell-cart-drawer.html -> diff_vs_0c70156e67_lines=0, diff_vs_7b25f17_lines=0 (0 = 0 bytes diff)
-web/sections/sv-z1-hud.html -> diff_vs_0c70156e67_lines=0, diff_vs_7b25f17_lines=0 (0 = 0 bytes diff)
-web/components/sv-fulfillment-tag.html -> diff_vs_0c70156e67_lines=0, diff_vs_7b25f17_lines=0 (0 = 0 bytes diff)
-web/components/sv-dna-head.html -> diff_vs_0c70156e67_lines=0, diff_vs_7b25f17_lines=0 (0 = 0 bytes diff)
-web/components/sv-dna-body.html -> diff_vs_0c70156e67_lines=0, diff_vs_7b25f17_lines=0 (0 = 0 bytes diff)
-web/public/sv-driver/fx/sv-fx-source-core.js -> diff_vs_0c70156e67_lines=0, diff_vs_7b25f17_lines=0 (0 = 0 bytes diff)
-assets/3d/ecosystem/ag -> diff_vs_0c70156e67_lines=0, diff_vs_7b25f17_lines=0 (0 = 0 bytes diff)
-web/public/sv-model/space -> diff_vs_0c70156e67_lines=0, diff_vs_7b25f17_lines=0 (0 = 0 bytes diff)
-workers -> diff_vs_0c70156e67_lines=0, diff_vs_7b25f17_lines=0 (0 = 0 bytes diff)
-contracts -> diff_vs_0c70156e67_lines=0, diff_vs_7b25f17_lines=0 (0 = 0 bytes diff)
-protected-data.json -> diff_vs_0c70156e67_lines=0, diff_vs_7b25f17_lines=0 (0 = 0 bytes diff)
-design -> diff_vs_0c70156e67_lines=0, diff_vs_7b25f17_lines=0 (0 = 0 bytes diff)
-web/templates -> diff_vs_0c70156e67_lines=0, diff_vs_7b25f17_lines=0 (0 = 0 bytes diff)
-tools/TOOL_POLICY.json -> diff_vs_0c70156e67_lines=0, diff_vs_7b25f17_lines=0 (0 = 0 bytes diff)
-.gitignore -> diff_vs_0c70156e67_lines=0, diff_vs_7b25f17_lines=0 (0 = 0 bytes diff)
+=== 3. ZERO-DIFF PROOFS (31 LOCKS vs 0c70156e67 & 7b25f17) ===
+web/theme.config.json -> diff_vs_0c70156e67_bytes=0 (0 = 0 bytes diff)
+links/LINKS.md -> diff_vs_0c70156e67_bytes=0 (0 = 0 bytes diff)
+web/sections/sv-page-mto-v2.html -> diff_vs_0c70156e67_bytes=0 (0 = 0 bytes diff)
+web/layout/theme.html -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=0 (0 = 0 bytes diff)
+web/theme.schema.json -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=0 (0 = 0 bytes diff)
+web/public/sv-dna/dna.css -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=0 (0 = 0 bytes diff)
+web/public/sv-core/sv-palette-v1.3.0.css -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=0 (0 = 0 bytes diff)
+web/public/sv-core/sv-bedrock-v2.css -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=0 (0 = 0 bytes diff)
+web/public/sv-core/sv-eco-store.js -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=0 (0 = 0 bytes diff)
+web/public/sv-driver/sv-driver-core.js -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=0 (0 = 0 bytes diff)
+web/public/sv-driver/fx/sv-fx-bedrock-v2.css -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=0 (0 = 0 bytes diff)
+web/public/sv-driver/fx/REGISTRY.json -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=0 (0 = 0 bytes diff)
+web/sections/header-group.json -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=0 (0 = 0 bytes diff)
+web/sections/footer-group.json -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=0 (0 = 0 bytes diff)
+web/sections/sv-shell-header.html -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=0 (0 = 0 bytes diff)
+web/sections/sv-shell-footer.html -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=0 (0 = 0 bytes diff)
+web/sections/sv-shell-cart-drawer.html -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=0 (0 = 0 bytes diff)
+web/sections/sv-z1-hud.html -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=0 (0 = 0 bytes diff)
+web/components/sv-fulfillment-tag.html -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=0 (0 = 0 bytes diff)
+web/components/sv-dna-head.html -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=0 (0 = 0 bytes diff)
+web/components/sv-dna-body.html -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=0 (0 = 0 bytes diff)
+web/public/sv-driver/fx/sv-fx-source-core.js -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=0 (0 = 0 bytes diff)
+web/sections/sv-page-bundle-v2.html -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=0 (0 = 0 bytes diff)
+assets/3d/ecosystem/ag -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=0 (0 = 0 bytes diff)
+web/public/sv-model/space -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=0 (0 = 0 bytes diff)
+workers -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=0 (0 = 0 bytes diff)
+contracts -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=0 (0 = 0 bytes diff)
+protected-data.json -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=0 (0 = 0 bytes diff)
+design -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=0 (0 = 0 bytes diff)
+web/templates -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=0 (0 = 0 bytes diff)
+tools/TOOL_POLICY.json -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=0 (0 = 0 bytes diff)
+.gitignore -> diff_vs_0c70156e67_bytes=0, diff_vs_7b25f17_bytes=0 (0 = 0 bytes diff)
 
 === 4. git status -s (.agent/ isolated via .git/info/exclude) ===
 (empty clean working tree)

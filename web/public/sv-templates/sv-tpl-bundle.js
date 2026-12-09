@@ -252,6 +252,28 @@
           var st = s.getState();
           var summary = getRepricedBoxSummary();
           var isCa = st.market === 'en-ca' && st.ca_month1_gate;
+          var stageBg = stageEl.querySelector('[data-sv-bundle-stage-backdrop]');
+          if (!stageBg) {
+            stageBg = document.createElement('img');
+            stageBg.className = 'sv-bundle-stage-backdrop sv-real-photo';
+            stageBg.setAttribute('data-sv-bundle-stage-backdrop', 'true');
+            stageBg.alt = '';
+            stageBg.setAttribute('aria-hidden', 'true');
+            stageEl.insertBefore(stageBg, stageEl.firstChild);
+          }
+          var stageSrc = isCa
+            ? 'https://img.myshopline.com/image/store/1781249818214/01-main-17.jpg?w=2048&h=2048'
+            : 'https://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=2048&h=2048';
+          var stageFb = isCa ? '/public/sv-copy/samples/pool5-monogram-4000k.webp' : '/public/sv-copy/samples/home-hero-4000k.webp';
+          stageBg.classList.toggle('sv-bundle-stage-backdrop--ca', !!isCa);
+          if (stageBg.getAttribute('data-sv-4k-bound-src') !== stageSrc) {
+            stageBg.setAttribute('data-sv-4k-bound-src', stageSrc);
+            if (rt && typeof rt.apply4kResponsiveImage === 'function') {
+              rt.apply4kResponsiveImage(stageBg, stageSrc, { role: 'stage-focus', isLcp: true, fallbackSrc: stageFb });
+            } else {
+              stageBg.src = stageFb;
+            }
+          }
           var overlay = stageEl.querySelector('[data-sv-bundle-stage-overlay]');
           if (!overlay) {
             overlay = document.createElement('div');

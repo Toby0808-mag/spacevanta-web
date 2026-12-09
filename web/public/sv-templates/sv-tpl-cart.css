@@ -600,4 +600,76 @@
       grid-template-columns: 1fr;
     }
   }
+
+  /* Run 1-A R2: Zero-CLS Desktop 4K cart group & brand wordmark reservations */
+  @media (min-width: 960px) {
+    .sv-shell-header .sv-brand-wordmark,
+    .sv-shell-header .sv-brand-wordmark[data-sv-logo-mark],
+    .sv-shell-footer .sv-brand-wordmark,
+    footer[data-sv-section="sv-shell-footer"] .sv-brand-wordmark {
+      position: relative;
+      padding: 0;
+    }
+
+    .sv-shell-header .sv-brand-wordmark [data-sv-brand-img],
+    .sv-shell-footer .sv-brand-wordmark [data-sv-brand-img],
+    footer[data-sv-section="sv-shell-footer"] .sv-brand-wordmark [data-sv-brand-img] {
+      position: absolute;
+      left: -34px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      margin: 0;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    [data-sv-cart-box-group] {
+      min-height: 364px;
+      box-sizing: border-box;
+    }
+
+    [data-sv-cart-box-items],
+    [data-sv-cart-standalone-items] {
+      min-height: 140px;
+    }
+
+    [data-sv-cart-box-items] li,
+    [data-sv-cart-standalone-items] li {
+      min-height: 65px;
+      box-sizing: border-box;
+    }
+
+    .sv-cart-dual-note {
+      min-height: 62px;
+      box-sizing: border-box;
+    }
+
+    .sv-cart-dual-note[hidden] {
+      display: block;
+      visibility: hidden;
+      height: 62px;
+      min-height: 62px;
+      margin-top: 10px;
+      padding: 0;
+      border: 0;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    [data-sv-cart-markers-card] {
+      min-height: 644px;
+      box-sizing: border-box;
+    }
+
+    [data-sv-cart-standalone-group] {
+      min-height: 242px;
+      box-sizing: border-box;
+    }
+
+    [data-sv-cart-priv-wall] {
+      min-height: 50px;
+    }
+  }
 }

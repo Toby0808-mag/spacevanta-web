@@ -33,6 +33,8 @@
     if (!grid) return;
 
     var state = { items: [], pool: 'all', q: '' };
+    var lastRenderSig = '';
+    var pendingRaf = 0;
 
     function openDrawer(it) {
       if (!drawer) return;
@@ -53,10 +55,13 @@
 
     function render() {
       var q = state.q.trim().toLowerCase();
+      var sig = state.pool + '|' + q + '|' + state.items.length;
+      if (sig === lastRenderSig) return;
+      lastRenderSig = sig;
       var list = state.items.filter(function (it) {
         if (state.pool !== 'all' && String(it.pool_number) !== state.pool) return false;
         if (q) {
-          var hay = ((it.title || '') + ' ' + (it.lab_batch_id || '') + ' ' + (it.lab_standard || '') + ' ' + (it.product_id || '')).toLowerCase();
+          var hay = it._svSearchHay || ((it.title || '') + ' ' + (it.lab_batch_id || '') + ' ' + (it.lab_standard || '') + ' ' + (it.product_id || '')).toLowerCase();
           if (hay.indexOf(q) === -1) return false;
         }
         return true;
@@ -126,13 +131,21 @@
     if (searchEl) {
       searchEl.addEventListener('input', function () {
         state.q = searchEl.value || '';
-        render();
+        if (pendingRaf) return;
+        var sched = global.requestAnimationFrame || function (fn) { return setTimeout(fn, 16); };
+        pendingRaf = sched(function () {
+          pendingRaf = 0;
+          render();
+        });
       });
     }
 
     if (rt && typeof rt.fetchC03Metadata === 'function') {
       rt.fetchC03Metadata().then(function (data) {
         if (data && Array.isArray(data.items)) {
+          data.items.forEach(function (it) {
+            if (it) it._svSearchHay = ((it.title || '') + ' ' + (it.lab_batch_id || '') + ' ' + (it.lab_standard || '') + ' ' + (it.product_id || '')).toLowerCase();
+          });
           state.items = data.items;
           render();
           var params = new URLSearchParams(global.location.search || '');
@@ -155,6 +168,7 @@
       var input = root.querySelector('[data-sv-sys-search-input]');
       var countEl = root.querySelector('[data-sv-sys-search-count]');
       var state = { items: [], q: '', diet: '' };
+      var searchRaf = 0;
 
       function renderSearch() {
         if (!grid) return;
@@ -180,10 +194,29 @@
         }
 
         var frag = document.createDocumentFragment();
-        list.slice(0, 12).forEach(function (it) {
+        list.slice(0, 12).forEach(function (it, idx) {
           var card = document.createElement('article');
           card.className = 'sv-sys-item';
           card.setAttribute('data-sv-sys-sku', it.product_id || '');
+
+          var imgUrl = (rt && typeof rt.resolveItemImage === 'function' ? rt.resolveItemImage(it) : '') || it.clean_override_url || it.primary_image_url || it.image || '';
+          if (imgUrl) {
+            var thumb = document.createElement('div');
+            thumb.className = 'sv-sys-thumb';
+            var im = document.createElement('img');
+            im.className = 'sv-real-photo';
+            im.alt = it.title || '';
+            var fb = '/public/sv-copy/samples/pool5-monogram-4000k.webp';
+            if (rt && typeof rt.apply4kResponsiveImage === 'function') {
+              rt.apply4kResponsiveImage(im, imgUrl, { role: 'rail-thumb', eager: idx < 4, fallbackSrc: fb });
+            } else {
+              im.src = imgUrl;
+              im.loading = idx < 4 ? 'eager' : 'lazy';
+              im.decoding = 'async';
+            }
+            thumb.appendChild(im);
+            card.appendChild(thumb);
+          }
 
           var h3 = document.createElement('h3');
           h3.textContent = it.title || '';
@@ -213,7 +246,12 @@
       if (input) {
         input.addEventListener('input', function () {
           state.q = input.value || '';
-          renderSearch();
+          if (searchRaf) return;
+          var sched = global.requestAnimationFrame || function (fn) { return setTimeout(fn, 16); };
+          searchRaf = sched(function () {
+            searchRaf = 0;
+            renderSearch();
+          });
         });
       }
 
@@ -282,11 +320,25 @@
     if (rt && typeof rt.apply4kResponsiveImage === 'function') {
       var periphRoot = labRoot || trustRoot || aboutRoot || journalRoot || sysRoot;
       if (periphRoot) {
+        var journal4kSources = [
+          'https://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=2048&h=2048',
+          'https://img.myshopline.com/image/store/1781249818214/01-main-25.jpg?w=2048&h=2048',
+          'https://img.myshopline.com/image/store/1781249818214/img-mvz06zqu-aa8962cc.png?w=2048&h=2048'
+        ];
+        var jIdx = 0;
         Array.prototype.forEach.call(periphRoot.querySelectorAll('img'), function (img) {
-          if (img.closest && img.closest('[data-sv-seo-shell="isolated"]')) return;
           if (img.hasAttribute('data-sv-brand-img')) return;
+          var isJournalMedia = !!(img.closest && img.closest('.sv-journal-card__media'));
+          if (img.closest && img.closest('[data-sv-seo-shell="isolated"]') && !isJournalMedia) return;
           var rawSrc = img.getAttribute('src');
-          if (rawSrc) rt.apply4kResponsiveImage(img, rawSrc, { slot: 'grid-card', fallbackSrc: img.getAttribute('data-sv-fallback-src') || rawSrc });
+          if (!rawSrc) return;
+          if (isJournalMedia) {
+            var targetSrc = journal4kSources[jIdx] || rawSrc;
+            rt.apply4kResponsiveImage(img, targetSrc, { role: 'grid-card', eager: jIdx === 0, sizes: '(max-width: 639px) calc(100vw - 64px), 280px', fallbackSrc: rawSrc });
+            jIdx++;
+          } else {
+            rt.apply4kResponsiveImage(img, rawSrc, { role: 'grid-card', fallbackSrc: img.getAttribute('data-sv-fallback-src') || rawSrc });
+          }
         });
       }
     }

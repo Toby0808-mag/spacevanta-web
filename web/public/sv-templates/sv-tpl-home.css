@@ -394,10 +394,14 @@
     display: grid;
     gap: 6px;
     contain: layout style paint;
+    will-change: opacity, transform;
   }
 
   [data-sv-template="home-v2"] .sv-home-hotspot-card[hidden] {
-    display: none;
+    display: grid;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
   }
 
   [data-sv-template="home-v2"] .sv-home-hotspot-card__head {

@@ -33,6 +33,12 @@ A|verify/ag/screenshots/run1a-perf-4k/01_run1a_home_4k_desktop_3840x2160.png
 A|verify/ag/screenshots/run1a-perf-4k/02_run1a_home_retina4k_mobile_375x812_dpr3.png
 A|verify/ag/screenshots/run1a-perf-4k/03_run1a_bundle_4k_stage_desktop_1440x900.png
 A|verify/ag/screenshots/run1a-perf-4k/04_run1a_cart_zero_regression_desktop_1440x900.png
+A|verify/ag/screenshots/run1a-perf-4k/05_run1a_pdp_macro_4k_desktop_3840x2160.png
+A|verify/ag/screenshots/run1a-perf-4k/06_run1a_pdp_macro_retina4k_mobile_375x812_dpr3.png
+A|verify/ag/screenshots/run1a-perf-4k/07_run1a_collection_grid_4k_desktop_3840x2160.png
+A|verify/ag/screenshots/run1a-perf-4k/08_run1a_collection_grid_retina4k_mobile_375x812_dpr3.png
+A|verify/ag/screenshots/run1a-perf-4k/09_run1a_scene_mto_4k_desktop_3840x2160.png
+A|verify/ag/screenshots/run1a-perf-4k/10_run1a_bundle_retina4k_mobile_375x812_dpr3.png
 A|verify/ag/screenshots/stage4a-batch1/01_home_en_us_desktop_1440x900.png
 A|verify/ag/screenshots/stage4a-batch1/02_home_en_ca_desktop_1440x900.png
 A|verify/ag/screenshots/stage4a-batch1/03_trust_policy_desktop_1440x900.png

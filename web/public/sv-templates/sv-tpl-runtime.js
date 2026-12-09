@@ -62,7 +62,9 @@
   /*4K Scheduler*/
   function resTier(ov) {
     if (ov === 'P-A' || ov === 'P-B' || ov === 'P-C') return ov;
-    if (de.getAttribute('data-sv-fx-tier') === 'r1' || rMot() || sDat() || dMem() <= 2) return 'P-C';
+    var bs = ga(de, 'data-sv-breaker-state') || '', sec = ga(de, 'data-sv-sector-active') || '';
+    var forced = /[?&]sv_tier=(r1|2d)\b/i.test((global.location && global.location.search) || '');
+    if (bs === 'preflight-r1' || bs === 'L2-fallback-2d' || forced || (ga(de, 'data-sv-fx-tier') === 'r1' && sec === 'business') || rMot() || sDat() || dMem() <= 2) return 'P-C';
     if (global.SVAssetTierNegotiator && global.SVAssetTierNegotiator.negotiate) {
       var n = safe(function () { return global.SVAssetTierNegotiator.negotiate(); }, null);
       if (n && n.performanceTier) return n.performanceTier;
@@ -83,9 +85,9 @@
   function cleanSrc(u, ov) { var s = String(ov || u || '').trim(); if (!s) return s; for (var k in CIM) if (s.indexOf(k) !== -1) return s.replace(/img-[^?/]+/, CIM[k]); return s; }
   function build4kResponsiveImage(src, opts) {
     opts = opts || {};
-    var slot = String(opts.slot || 'grid-card'), tier = resTier(opts.tierOverride), cl = cleanSrc(src || opts.fallbackSrc || '/public/sv-copy/samples/pool5-monogram-4000k.webp', opts.cleanOverrideUrl);
+    var slot = String(opts.slot || opts.role || 'grid-card'), tier = resTier(opts.tierOverride), cl = cleanSrc(src || opts.fallbackSrc || '/public/sv-copy/samples/pool5-monogram-4000k.webp', opts.cleanOverrideUrl);
     var focal = slot === 'hero' || slot === 'stage-focus' || slot === 'pdp-macro', lad = tier === 'P-C' ? [640, 1280] : (tier === 'P-B' ? [640, 1280, 2048] : [640, 1280, 2048, 3840]);
-    var sizes = focal ? (tier === 'P-A' ? '(max-width: 959px) 1280px, 100vw' : '100vw') : (slot === 'cart-thumb' ? '(max-width: 959px) 64px, 72px' : (slot === 'rail-thumb' ? '(max-width: 959px) 72px, 96px' : '(max-width: 959px) 46vw, 360px'));
+    var sizes = opts.sizes || (focal ? (tier === 'P-A' ? '(max-width: 959px) 1280px, 100vw' : '100vw') : (slot === 'cart-thumb' ? '(max-width: 959px) 64px, 72px' : (slot === 'rail-thumb' ? '(max-width: 959px) 72px, 96px' : '(max-width: 959px) 46vw, 360px')));
     var lcp = !!(opts.isLcp || slot === 'hero'), dw = focal ? (tier === 'P-C' ? 1280 : (tier === 'P-B' ? 2048 : 3840)) : 640;
     return { slot: slot, tier: tier, maxAllowedWidth: lad[lad.length - 1], src: clampW(cl, dw), srcset: lad.map(function (w) { return clampW(cl, w) + ' ' + w + 'w'; }).join(', '), sizes: sizes, loading: lcp ? 'eager' : (opts.eager ? 'eager' : 'lazy'), decoding: 'async', fetchpriority: lcp ? 'high' : 'auto', ladderWidths: lad };
   }

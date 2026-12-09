@@ -25,6 +25,33 @@
     return root.getAttribute('data-sv-bundle-eligible') !== 'false';
   }
 
+  function upgradePdp4kMedia(root, rt) {
+    if (!rt || typeof rt.apply4kResponsiveImage !== 'function') return;
+    var fb = '/public/sv-copy/samples/scene-coffee-4000k.webp';
+    var mainImg = root.querySelector('[data-sv-pdp-main-img]');
+    if (mainImg) {
+      var mSrc = mainImg.getAttribute('src') || fb;
+      rt.apply4kResponsiveImage(mainImg, mSrc, { role: 'pdp-macro', isLcp: true, fallbackSrc: fb });
+    }
+    var origImg = root.querySelector('[data-sv-pdp-orig-img]');
+    if (origImg) {
+      rt.apply4kResponsiveImage(origImg, origImg.getAttribute('src') || fb, { role: 'pdp-macro', fallbackSrc: fb });
+    }
+    var labelImg = root.querySelector('[data-sv-pdp-label-img]');
+    if (labelImg) {
+      rt.apply4kResponsiveImage(labelImg, labelImg.getAttribute('src') || fb, { role: 'pdp-macro', fallbackSrc: '/public/sv-copy/samples/scene-choco-4000k.webp' });
+    }
+    var mpImg = root.querySelector('[data-sv-pdp-panel="mp3d"] img.sv-real-photo');
+    if (mpImg) {
+      rt.apply4kResponsiveImage(mpImg, mpImg.getAttribute('src') || fb, { role: 'pdp-macro', fallbackSrc: fb });
+    }
+    Array.prototype.forEach.call(root.querySelectorAll('[data-sv-pdp-thumb] img'), function (tImg) {
+      var btn = tImg.closest ? tImg.closest('[data-sv-pdp-thumb]') : null;
+      var rawSrc = tImg.getAttribute('src') || (btn && btn.getAttribute('data-sv-pdp-thumb')) || fb;
+      rt.apply4kResponsiveImage(tImg, rawSrc, { role: 'rail-thumb', fallbackSrc: fb });
+    });
+  }
+
   function bootPdpTemplate() {
     var root = document.querySelector('[data-sv-template="pdp-v2"]');
     if (!root) return;
@@ -82,6 +109,7 @@
 
     d.registerTemplate('pdp-v2', {
       mount: function () {
+        upgradePdp4kMedia(root, rt);
         Array.prototype.forEach.call(root.querySelectorAll('[data-sv-pdp-view]'), function (btn) {
           btn.addEventListener('click', function () {
             s.dispatchSlice('pdpView', { type: 'SET_VIEW', view: btn.getAttribute('data-sv-pdp-view') });
@@ -103,7 +131,13 @@
         Array.prototype.forEach.call(root.querySelectorAll('[data-sv-pdp-thumb]'), function (btn) {
           btn.addEventListener('click', function () {
             var src = btn.getAttribute('data-sv-pdp-thumb');
-            if (mainImg && src) mainImg.src = src;
+            if (mainImg && src) {
+              if (rt && typeof rt.apply4kResponsiveImage === 'function') {
+                rt.apply4kResponsiveImage(mainImg, src, { role: 'pdp-macro', isLcp: true, fallbackSrc: '/public/sv-copy/samples/scene-coffee-4000k.webp' });
+              } else {
+                mainImg.src = src;
+              }
+            }
             Array.prototype.forEach.call(root.querySelectorAll('[data-sv-pdp-thumb]'), function (b) {
               b.classList.toggle('is-active', b === btn);
             });
@@ -151,10 +185,10 @@
           rt.fetchCatalogV2(mk);
           rt.fetchShippingV2();
           if (typeof rt.fetchProductShippingGuidance === 'function') {
-            rt.fetchProductShippingGuidance(country, ['SV-P4-TUMBLER']).then(function (res) {
+            rt.fetchProductShippingGuidance(country, ['16077903942110866329511170']).then(function (res) {
               var g = res && res.ok && res.data && (res.data.items || res.data.products || res.data.guidance);
-              var entry = Array.isArray(g) ? g[0] : (g && g['SV-P4-TUMBLER']);
-              var label = entry && (entry.fulfillmentLabel || entry.fulfillment_type || entry.label);
+              var entry = Array.isArray(g) ? g[0] : (g && (g['16077903942110866329511170'] || g['SV-P4-TUMBLER']));
+              var label = entry && (entry.fulfillmentLabel || entry.shippingClass || entry.fulfillment_type || entry.label);
               if (label && typeof rt.renderFulfillmentBadge === 'function') {
                 var existing = root.querySelector('.sv-pdp-tag-row [data-sv-fulfillment-badge]');
                 var nextBadge = rt.renderFulfillmentBadge(label);

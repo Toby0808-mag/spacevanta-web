@@ -385,16 +385,20 @@
           });
 
           if (listEl && !skipStaticCopyRewrite) {
-            var rows = eligibleItems.map(function (it) {
-              var li = document.createElement('li');
-              li.className = 'sv-scene-sku-row';
-              var name = document.createElement('span');
-              name.textContent = it.title + ' · ' + (POOL_LABELS[it.pool_number] || 'Essentials');
-              li.appendChild(name);
-              li.appendChild(renderFulfillmentPill(it.fulfillment_type));
-              return li;
-            });
-            listEl.replaceChildren.apply(listEl, rows);
+            var applyListRows = function () {
+              var rows = eligibleItems.map(function (it) {
+                var li = document.createElement('li');
+                li.className = 'sv-scene-sku-row';
+                var name = document.createElement('span');
+                name.textContent = it.title + ' · ' + (POOL_LABELS[it.pool_number] || 'Essentials');
+                li.appendChild(name);
+                li.appendChild(renderFulfillmentPill(it.fulfillment_type));
+                return li;
+              });
+              listEl.replaceChildren.apply(listEl, rows);
+            };
+            if (deferImgUpgrade) setTimeout(applyListRows, 0);
+            else applyListRows();
           }
 
           var skus = eligibleItems.map(function (it) { return it.sku_id; });
@@ -430,6 +434,7 @@
         ensureSingleHomeFunnel(root);
         var syncHotspots = wireHeroHotspots(root, s);
         root._svSyncHotspots = syncHotspots;
+        root._svLastHotspotMarket = s.getState().market;
         document.documentElement.setAttribute('data-sv-r-level', 'Lv.4_STEADY_WAVE');
         if (rt && typeof rt.fetchShippingV2 === 'function') {
           var schedHomeShip = function () {
@@ -446,7 +451,10 @@
         var caNotice = root.querySelector('[data-sv-home-ca-notice]');
         var st = s.getState();
         if (caNotice) caNotice.hidden = !(st.market === 'en-ca' && st.ca_month1_gate);
-        if (typeof root._svSyncHotspots === 'function') root._svSyncHotspots();
+        if (st.market !== root._svLastHotspotMarket) {
+          root._svLastHotspotMarket = st.market;
+          if (typeof root._svSyncHotspots === 'function') root._svSyncHotspots();
+        }
       }
     });
   }

@@ -750,14 +750,16 @@
   }
 
   /* Run 1-A: Below-the-fold content-visibility: auto */
-  .sv-about-step:nth-child(n+3) {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 112px;
-  }
+  @media (max-height: 1200px) {
+    .sv-about-step:nth-child(n+4) {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 76px;
+    }
 
-  .sv-journal-card:nth-child(n+2) {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 280px;
+    .sv-journal-card:nth-child(n+2) {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 280px;
+    }
   }
 
   .sv-lab-row:nth-child(n+9) {
@@ -771,5 +773,64 @@
 
   [data-sv-lab-grid] {
     min-height: 860px;
+  }
+
+  /* Run 1-A R2: Journal/Search 4K warm blend + Zero-CLS reservation */
+  .sv-journal-card__media img {
+    filter: brightness(0.982) contrast(0.996);
+    mix-blend-mode: multiply;
+  }
+
+  .sv-sys-thumb {
+    height: 120px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--sv-paper-subtle);
+  }
+
+  .sv-sys-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 6px;
+    box-sizing: border-box;
+    display: block;
+    mix-blend-mode: multiply;
+    filter: brightness(0.982) contrast(0.996);
+  }
+
+  [data-sv-sys-search-grid] {
+    min-height: 920px;
+  }
+
+  @media (min-width: 1920px) {
+    [data-sv-lab-grid],
+    [data-sv-sys-search-grid] {
+      min-height: 2100px;
+    }
+  }
+
+  /* Zero-CLS floating brand wordmark for standalone policy-lite routes */
+  @media (min-width: 960px) {
+    .sv-shell-header .sv-brand-wordmark,
+    .sv-shell-footer .sv-brand-wordmark,
+    footer[data-sv-section="sv-shell-footer"] .sv-brand-wordmark {
+      position: relative;
+      padding: 0;
+    }
+
+    .sv-shell-header .sv-brand-wordmark [data-sv-brand-img],
+    .sv-shell-footer .sv-brand-wordmark [data-sv-brand-img],
+    footer[data-sv-section="sv-shell-footer"] .sv-brand-wordmark [data-sv-brand-img] {
+      position: absolute;
+      left: -34px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      margin: 0;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
   }
 }

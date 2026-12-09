@@ -607,12 +607,14 @@
       var nativeDpr = ov.dpr !== undefined ? Number(ov.dpr) : Number(global.devicePixelRatio || (vpMobile ? 3.0 : 1.0));
       var breakerState = ov.breakerState || (document.documentElement && document.documentElement.getAttribute('data-sv-breaker-state')) || '';
       var fxTierAttr = ov.fxTier || (document.documentElement && document.documentElement.getAttribute('data-sv-fx-tier')) || '';
+      var sectorActive = (document.documentElement && document.documentElement.getAttribute('data-sv-sector-active')) || '';
+      var fxR1 = (ov.fxTier === 'r1') || (breakerState === 'preflight-r1') || (fxTierAttr === 'r1' && (!sectorActive || sectorActive === 'business'));
       var isL1Throttled = breakerState === 'L1-throttled';
       var allowAbove4k = ov.allowAbove4k !== undefined ? !!ov.allowAbove4k : !!this.allowAbove4k;
 
       var perfTier = ov.performanceTier || '';
       if (!perfTier) {
-        if (reducedMotionFlag || saveDataFlag || devMemory <= 2 || rawMaxTex <= 1024 || fxTierAttr === 'r1') {
+        if (reducedMotionFlag || saveDataFlag || devMemory <= 2 || rawMaxTex <= 1024 || fxR1) {
           perfTier = 'P-C';
         } else if (rawMaxTex >= 4096 && devMemory >= 4) {
           perfTier = 'P-A';

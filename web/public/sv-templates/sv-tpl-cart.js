@@ -28,12 +28,12 @@
   ];
 
   var DEFAULT_STANDALONE = [
-    { sku_id: 'SV-MTO-NICHE-01', title: 'Wall Niche Display Cabinet (Bespoke)', fulfillment_type: 'mto_bespoke', bundle_eligible: false, price_minor: 0, image: '/public/sv-copy/samples/pool5-monogram-4000k.webp' },
+    { sku_id: 'SV-MTO-NICHE-01', title: 'Wall Niche Display Cabinet (Bespoke)', fulfillment_type: 'mto_bespoke', bundle_eligible: false, price_minor: 0, image: '/public/sv-copy/samples/pool4-tabletop-4000k.webp' },
     { sku_id: '16077872741237729594831170', product_id: '16077872741237729594831170', title: '100% Dark Chocolate', fulfillment_type: 'air_only', bundle_eligible: false, price_minor: 1600, grams: 220, image: 'https://img.myshopline.com/image/store/1781249818214/img-mwdi4fw8-d2766f87.png?w=640&h=640' }
   ];
 
   var DEFAULT_CA_STANDALONE = [
-    { sku_id: 'SV-MTO-NICHE-01', title: 'Wall Niche Display Cabinet (Bespoke)', fulfillment_type: 'mto_bespoke', bundle_eligible: false, price_minor: 0, image: '/public/sv-copy/samples/pool5-monogram-4000k.webp' }
+    { sku_id: 'SV-MTO-NICHE-01', title: 'Wall Niche Display Cabinet (Bespoke)', fulfillment_type: 'mto_bespoke', bundle_eligible: false, price_minor: 0, image: '/public/sv-copy/samples/pool4-tabletop-4000k.webp' }
   ];
 
   function bootCartTemplate() {

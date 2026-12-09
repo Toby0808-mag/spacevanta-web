@@ -306,4 +306,39 @@
       grid-template-columns: 1fr;
     }
   }
+
+  /* Run 1-A: Explicit box geometry + warm zero-white blend + Zero-CLS below-fold scheduling */
+  .sv-pdp-seq-hero img,
+  .sv-pdp-thumb img,
+  .sv-pdp-compare img,
+  .sv-pdp-mp3d img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  [data-sv-template="pdp-v2"] .sv-real-photo {
+    filter: brightness(0.982) contrast(0.996);
+    background: var(--sv-surface-warm);
+    mix-blend-mode: multiply;
+  }
+
+  .sv-pdp-ddp-passport[hidden] {
+    display: block;
+    visibility: hidden;
+    min-height: 38px;
+  }
+
+  @media (max-height: 1200px) {
+    .sv-pdp-scene-feed {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 120px;
+    }
+
+    .sv-pdp-seo-band {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 110px;
+    }
+  }
 }

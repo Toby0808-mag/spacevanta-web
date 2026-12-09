@@ -185,6 +185,7 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
+    min-height: 171px;
   }
 
   .sv-scene-item-row {
@@ -346,13 +347,40 @@
   }
 
   /* Run 1-A: Below-the-fold content-visibility: auto */
-  .sv-scene-mto-funnel {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 180px;
+  @media (max-height: 1200px) {
+    .sv-scene-mto-funnel {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 180px;
+    }
+
+    .sv-scene-seo-band {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 160px;
+    }
   }
 
-  .sv-scene-seo-band {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 160px;
+  /* Run 1-A R2: Companion thumb geometry + Zero-CLS decision meta lock */
+  .sv-scene-item-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .sv-scene-item-thumb {
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    object-fit: cover;
+    flex-shrink: 0;
+    filter: brightness(0.982) contrast(0.996);
+    background: var(--sv-surface-warm);
+  }
+
+  .sv-scene-decision-meta {
+    min-height: 24px;
+    min-width: 320px;
+    white-space: nowrap;
+    overflow: hidden;
   }
 }

@@ -55,23 +55,30 @@
       return prev;
     });
 
-    /* Mount template-layer real photography poster into above-the-fold MTO stage (0 edits to frozen bedrock) */
+    /* Mount template-layer real photography poster into above-the-fold MTO stage (0 edits to frozen bedrock / sv-page-mto-v2.html) */
+    var mtoFocalSrc = 'https://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=2048&h=2048';
+    var mtoFocalFb = '/public/sv-copy/samples/home-hero-4000k.webp';
     var mtoStudioStage = document.querySelector('[data-sv-spatial-studio] [data-sv-stage="3d-primary"]');
     if (mtoStudioStage && !mtoStudioStage.querySelector('.sv-mto-studio-poster')) {
       var poster = document.createElement('img');
       poster.className = 'sv-real-photo sv-mto-studio-poster';
-      poster.src = 'https://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=1200&h=1200';
-      poster.setAttribute('data-sv-fallback-src', '/public/sv-copy/samples/home-hero-4000k.webp');
-      poster.onerror = function () {
-        if (this.dataset.svFallbackSrc && !this.dataset.svFallbackTried) {
-          this.dataset.svFallbackTried = '1';
-          this.src = this.dataset.svFallbackSrc;
-        }
-      };
       poster.alt = 'Manual Coffee Grinder Craft Workbench';
-      poster.decoding = 'sync';
+      if (rt && typeof rt.apply4kResponsiveImage === 'function') {
+        rt.apply4kResponsiveImage(poster, mtoFocalSrc, { role: 'stage-focus', isLcp: true, fallbackSrc: mtoFocalFb });
+      } else {
+        poster.src = mtoFocalSrc;
+        poster.setAttribute('data-sv-fallback-src', mtoFocalFb);
+        poster.decoding = 'async';
+      }
       mtoStudioStage.appendChild(poster);
     }
+    Array.prototype.forEach.call(root.querySelectorAll('.sv-mto-stage img.sv-real-photo'), function (stageImg, idx) {
+      var raw = stageImg.getAttribute('src') || mtoFocalSrc;
+      var fb = stageImg.getAttribute('data-sv-fallback-src') || mtoFocalFb;
+      if (rt && typeof rt.apply4kResponsiveImage === 'function') {
+        rt.apply4kResponsiveImage(stageImg, raw, { role: idx === 0 ? 'stage-focus' : 'grid-card', isLcp: idx === 0, fallbackSrc: fb });
+      }
+    });
 
     function evaluateCompliance() {
       var st = s.getState();

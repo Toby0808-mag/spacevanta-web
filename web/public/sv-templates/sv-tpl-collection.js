@@ -54,6 +54,28 @@
 
     var dialog = root.querySelector('[data-sv-col-dialog]');
     var dialogTitle = root.querySelector('[data-sv-col-dialog-title]');
+    var grid = root.querySelector('[data-sv-col-grid]');
+    var lastFiltered = [];
+    var lastRenderSig = '';
+    var colSizes = '(max-width: 959px) 340px, (min-width: 2200px) 1280px, 420px';
+
+    if (grid) {
+      grid.addEventListener('click', function (e) {
+        var btn = e && e.target && e.target.closest ? e.target.closest('[data-sv-col-action]') : null;
+        if (!btn) return;
+        var idx = Number(btn.getAttribute('data-sv-col-idx'));
+        var it = lastFiltered[idx];
+        if (!it) return;
+        var act = btn.getAttribute('data-sv-col-action');
+        if (act === 'inspect') {
+          if (dialogTitle) dialogTitle.textContent = it.title + (it.lab_batch_id ? (' · Batch ' + it.lab_batch_id) : ' · Inspector');
+          if (dialog && typeof dialog.showModal === 'function') dialog.showModal();
+          else if (dialog) dialog.setAttribute('open', '');
+        } else if (act === 'add') {
+          s.addSlot(it);
+        }
+      });
+    }
 
     function render() {
       var slice = s.getSlice('collectionView') || { pool: 'all', diet: '', items: DEFAULT_ITEMS };
@@ -74,7 +96,7 @@
         btn.classList.toggle('is-active', btn.getAttribute('data-sv-col-diet') === slice.diet);
       });
 
-      var filtered = slice.items.filter(function (it) {
+      var marketItems = slice.items.filter(function (it) {
         if (caLocked) {
           if (rt && typeof rt.isCaMonth1Allowed === 'function') {
             if (!rt.isCaMonth1Allowed(it)) return false;
@@ -82,90 +104,108 @@
             return false;
           }
         }
-        if (slice.pool !== 'all' && String(it.pool_number) !== String(slice.pool)) return false;
-        var tags = Array.isArray(it.dietary_tags) && it.dietary_tags.length ? it.dietary_tags : (Array.isArray(it.dietary) ? it.dietary : []);
-        if (slice.diet && tags.indexOf(slice.diet) === -1) return false;
         return true;
       });
 
-      var grid = root.querySelector('[data-sv-col-grid]');
       if (!grid) return;
-      grid.innerHTML = '';
+      var firstIt = marketItems[0] || null;
+      var firstImg = firstIt ? (firstIt.clean_override_url || firstIt.primary_image_url || firstIt.image || '') : '';
+      var renderSig = [st.market, marketItems.length, firstIt ? (firstIt.sku_id || firstIt.product_id) : '', firstImg].join('|');
+      if (renderSig !== lastRenderSig) {
+        lastRenderSig = renderSig;
+        lastFiltered = marketItems;
 
-      filtered.forEach(function (it, idx) {
-        var card = document.createElement('article');
-        card.className = 'sv-col-card';
-        card.setAttribute('data-sv-col-sku', it.sku_id || it.product_id || '');
-        if (it.lab_batch_id) card.setAttribute('data-sv-lab-batch', it.lab_batch_id);
-        if (it.model_id_v03) card.setAttribute('data-sv-model-id', it.model_id_v03);
+        var frag = document.createDocumentFragment();
+        marketItems.forEach(function (it, idx) {
+          var card = document.createElement('article');
+          card.className = 'sv-col-card';
+          card.setAttribute('data-sv-col-sku', it.sku_id || it.product_id || '');
+          if (it.lab_batch_id) card.setAttribute('data-sv-lab-batch', it.lab_batch_id);
+          if (it.model_id_v03) card.setAttribute('data-sv-model-id', it.model_id_v03);
+          card._svPool = String(it.pool_number);
+          card._svTags = Array.isArray(it.dietary_tags) && it.dietary_tags.length ? it.dietary_tags : (Array.isArray(it.dietary) ? it.dietary : []);
 
-        var thumb = document.createElement('div');
-        thumb.className = 'sv-col-card-thumb';
-        var img = document.createElement('img');
-        img.className = 'sv-real-photo';
-        img.src = (rt && typeof rt.resolveItemImage === 'function' ? rt.resolveItemImage(it) : '') || it.primary_image_url || it.image || (DEFAULT_ITEMS[idx % DEFAULT_ITEMS.length].image);
-        img.alt = it.title;
-        img.loading = 'lazy';
-        thumb.appendChild(img);
+          var thumb = document.createElement('div');
+          thumb.className = 'sv-col-card-thumb';
+          var img = document.createElement('img');
+          img.className = 'sv-real-photo';
+          var fbUrl = (it.pool_number >= 4 ? '/public/sv-copy/samples/pool5-monogram-4000k.webp' : '/public/sv-copy/samples/home-hero-4000k.webp');
+          var resolvedSrc = (rt && typeof rt.resolveItemImage === 'function' ? rt.resolveItemImage(it) : '') || it.primary_image_url || it.image || (DEFAULT_ITEMS[idx % DEFAULT_ITEMS.length].image) || fbUrl;
+          img.alt = it.title;
+          if (rt && typeof rt.apply4kResponsiveImage === 'function') {
+            rt.apply4kResponsiveImage(img, resolvedSrc, { role: 'grid-card', eager: idx < 4, sizes: colSizes, fallbackSrc: fbUrl });
+          } else {
+            img.src = resolvedSrc;
+            img.loading = idx < 4 ? 'eager' : 'lazy';
+            img.decoding = 'async';
+          }
+          thumb.appendChild(img);
 
-        var meta = document.createElement('div');
-        meta.className = 'sv-col-card-meta';
-        var tag = (rt && typeof rt.renderFulfillmentBadge === 'function')
-          ? rt.renderFulfillmentBadge(it.fulfillment_type || 'regular')
-          : document.createElement('span');
-        var poolLbl = document.createElement('span');
-        poolLbl.textContent = POOL_LABELS[it.pool_number] || 'Tabletop';
-        meta.appendChild(tag);
-        meta.appendChild(poolLbl);
+          var meta = document.createElement('div');
+          meta.className = 'sv-col-card-meta';
+          var tag = (rt && typeof rt.renderFulfillmentBadge === 'function')
+            ? rt.renderFulfillmentBadge(it.fulfillment_type || 'regular')
+            : document.createElement('span');
+          var poolLbl = document.createElement('span');
+          poolLbl.textContent = POOL_LABELS[it.pool_number] || 'Tabletop';
+          meta.appendChild(tag);
+          meta.appendChild(poolLbl);
 
-        var h2 = document.createElement('h2');
-        h2.textContent = it.title;
+          var h2 = document.createElement('h2');
+          h2.textContent = it.title;
 
-        var sub = null;
-        if (it.subtitle_sensory) {
-          sub = document.createElement('p');
-          sub.className = 'sv-col-card-sub';
-          sub.textContent = it.subtitle_sensory;
-        }
+          var sub = null;
+          if (it.subtitle_sensory) {
+            sub = document.createElement('p');
+            sub.className = 'sv-col-card-sub';
+            sub.textContent = it.subtitle_sensory;
+          }
 
-        var foot = document.createElement('div');
-        foot.className = 'sv-col-card-foot';
-        var price = document.createElement('strong');
-        price.textContent = it.price_minor ? s.formatMoney(it.price_minor, st.market) : 'DDP';
+          var foot = document.createElement('div');
+          foot.className = 'sv-col-card-foot';
+          var price = document.createElement('strong');
+          price.textContent = it.price_minor ? s.formatMoney(it.price_minor, st.market) : 'DDP';
 
-        var actions = document.createElement('div');
-        actions.className = 'sv-col-card-actions';
+          var actions = document.createElement('div');
+          actions.className = 'sv-col-card-actions';
 
-        var inspectBtn = document.createElement('button');
-        inspectBtn.type = 'button';
-        inspectBtn.className = 'sv-col-inspect-btn';
-        inspectBtn.textContent = it.model_id_v03 ? '3D Inspect' : 'Quick View';
-        inspectBtn.addEventListener('click', function () {
-          if (dialogTitle) dialogTitle.textContent = it.title + (it.lab_batch_id ? (' · Batch ' + it.lab_batch_id) : ' · Inspector');
-          if (dialog && typeof dialog.showModal === 'function') dialog.showModal();
-          else if (dialog) dialog.setAttribute('open', '');
+          var inspectBtn = document.createElement('button');
+          inspectBtn.type = 'button';
+          inspectBtn.className = 'sv-col-inspect-btn';
+          inspectBtn.setAttribute('data-sv-col-action', 'inspect');
+          inspectBtn.setAttribute('data-sv-col-idx', String(idx));
+          inspectBtn.textContent = it.model_id_v03 ? '3D Inspect' : 'Quick View';
+
+          var addBtn = document.createElement('button');
+          addBtn.type = 'button';
+          addBtn.className = 'sv-col-add-btn';
+          addBtn.setAttribute('data-sv-col-action', 'add');
+          addBtn.setAttribute('data-sv-col-idx', String(idx));
+          addBtn.textContent = '+ Box';
+
+          actions.appendChild(inspectBtn);
+          actions.appendChild(addBtn);
+          foot.appendChild(price);
+          foot.appendChild(actions);
+
+          card.appendChild(thumb);
+          card.appendChild(meta);
+          card.appendChild(h2);
+          if (sub) card.appendChild(sub);
+          card.appendChild(foot);
+          frag.appendChild(card);
         });
+        grid.replaceChildren(frag);
+      }
 
-        var addBtn = document.createElement('button');
-        addBtn.type = 'button';
-        addBtn.className = 'sv-col-add-btn';
-        addBtn.textContent = '+ Box';
-        addBtn.addEventListener('click', function () {
-          s.addSlot(it);
-        });
-
-        actions.appendChild(inspectBtn);
-        actions.appendChild(addBtn);
-        foot.appendChild(price);
-        foot.appendChild(actions);
-
-        card.appendChild(thumb);
-        card.appendChild(meta);
-        card.appendChild(h2);
-        if (sub) card.appendChild(sub);
-        card.appendChild(foot);
-        grid.appendChild(card);
-      });
+      var poolStr = String(slice.pool);
+      var dietStr = slice.diet;
+      for (var ci = 0; ci < grid.children.length; ci++) {
+        var cNode = grid.children[ci];
+        var matchPool = (poolStr === 'all' || cNode._svPool === poolStr);
+        var matchDiet = (!dietStr || (cNode._svTags && cNode._svTags.indexOf(dietStr) !== -1));
+        cNode.hidden = !(matchPool && matchDiet);
+      }
     }
 
     d.registerTemplate('collection-v2', {
@@ -174,13 +214,11 @@
           btn.addEventListener('click', function () {
             if (btn.disabled) return;
             s.dispatchSlice('collectionView', { type: 'SET_POOL', pool: btn.getAttribute('data-sv-col-pool') });
-            render();
           });
         });
         Array.prototype.forEach.call(root.querySelectorAll('[data-sv-col-diet]'), function (btn) {
           btn.addEventListener('click', function () {
             s.dispatchSlice('collectionView', { type: 'TOGGLE_DIET', diet: btn.getAttribute('data-sv-col-diet') });
-            render();
           });
         });
         var closeBtn = root.querySelector('[data-sv-col-dialog-close]');

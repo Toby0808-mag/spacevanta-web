@@ -33,6 +33,8 @@
     aspect-ratio: 4 / 3;
     min-height: 400px;
     max-height: 520px;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .sv-priv-visual svg,
@@ -79,6 +81,10 @@
     align-items: center;
     gap: 12px;
     font-size: 14px;
+    min-height: 28px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    overflow: hidden;
   }
 
   .sv-priv-cta-z1 {
@@ -236,7 +242,43 @@
     .sv-priv-hero-grid,
     .sv-priv-axis,
     .sv-priv-sample-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sv-priv-visual {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      min-height: 240px;
+    }
+  }
+
+  @media (max-width: 479px) {
+    .sv-priv-hero-meta [data-sv-shipping-dynamic="ddp-eta"] {
+      display: none;
+    }
+  }
+
+  /* Run 1-A R2: 4K warm-blend media + Zero-CLS below-fold scheduling */
+  .sv-priv-visual .sv-real-photo,
+  .sv-priv-sample-thumb .sv-real-photo {
+    filter: brightness(0.982) contrast(0.996);
+    mix-blend-mode: multiply;
+    background: var(--sv-surface-warm);
+  }
+
+  .sv-priv-hero-meta {
+    min-height: 24px;
+  }
+
+  .sv-priv-sample-grid {
+    min-height: 360px;
+  }
+
+  @media (max-height: 1200px) {
+    .sv-priv-seo-band {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 110px;
     }
   }
 }

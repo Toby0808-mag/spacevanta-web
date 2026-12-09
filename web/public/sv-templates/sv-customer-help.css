@@ -7,7 +7,7 @@
   .sv-help-fab {
     position: fixed;
     right: 20px;
-    bottom: var(--sv-help-fab-bottom, 20px);
+    bottom: 20px;
     z-index: 45;
     display: inline-flex;
     align-items: center;
@@ -22,6 +22,7 @@
     line-height: 1.2;
     box-shadow: var(--sv-shadow-warm);
     cursor: pointer;
+    transform: translate3d(0, var(--sv-help-fab-lift, 0px), 0);
     transition: none;
   }
 
@@ -273,8 +274,17 @@
   }
 
   @media (max-width: 959px) {
+    body:not([data-sv-trust-mode="policy-lite"]) {
+      padding-bottom: 48px;
+    }
+
+    footer[data-sv-section="sv-shell-footer"] {
+      padding-bottom: 124px;
+    }
+
     .sv-help-fab {
       right: 10px;
+      bottom: 10px;
       padding: 6px 10px;
       font-size: 11px;
     }

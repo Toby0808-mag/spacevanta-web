@@ -380,15 +380,19 @@
     }
   }
 
-  /* Zero-CLS floating Brand Logo placement inside frozen sv-shell-header on desktop */
+  /* Zero-CLS floating Brand Logo placement inside frozen sv-shell-header/footer on desktop */
   @media (min-width: 960px) {
     .sv-shell-header .sv-brand-wordmark,
-    .sv-shell-header .sv-brand-wordmark[data-sv-logo-mark] {
+    .sv-shell-header .sv-brand-wordmark[data-sv-logo-mark],
+    .sv-shell-footer .sv-brand-wordmark,
+    footer[data-sv-section="sv-shell-footer"] .sv-brand-wordmark {
       position: relative;
       padding: 0;
     }
 
-    .sv-shell-header .sv-brand-wordmark [data-sv-brand-img] {
+    .sv-shell-header .sv-brand-wordmark [data-sv-brand-img],
+    .sv-shell-footer .sv-brand-wordmark [data-sv-brand-img],
+    footer[data-sv-section="sv-shell-footer"] .sv-brand-wordmark [data-sv-brand-img] {
       position: absolute;
       left: -34px;
       top: 50%;
@@ -433,12 +437,13 @@
     }
 
     footer[data-sv-section="sv-shell-footer"] {
-      padding-bottom: 64px;
+      padding-bottom: 124px;
     }
   }
 
   @media (max-width: 479px) {
-    .sv-ddp-topbar [data-sv-shipping-dynamic="ddp-eta"] {
+    .sv-ddp-topbar [data-sv-shipping-dynamic="ddp-eta"],
+    .sv-z1-hud__summary [data-sv-shipping-dynamic="ddp-eta"] {
       display: none;
     }
   }

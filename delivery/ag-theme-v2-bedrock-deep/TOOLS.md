@@ -1,4 +1,4 @@
-TOOLS_USED: T01, T04
+TOOLS_USED: T01, T04, T05, T09
 BRANCH: ag/theme-v2-bedrock-deep
 DATE: 2026-12-09
 
@@ -39,3 +39,8 @@ DATE: 2026-12-09
 ## Batch 1 · Run 1-A (104KB Runtime Cold/Hot Split & 4K Performance Series Bedrock)
 - `T01` (`node`, `python3`, `git`, `bash`): `node --check`, gzip micro-kernel budget check (`37,601 B raw / 12,278 B gz`), bare Hex / priority override scan, `learning_log.py`, `code_checklist.py`, `delivery_manifest.py`, and `STRICT_HEX=1 bash scripts/check_gates.sh`.
 - `T04` (`playwright` Chromium + WebKit + CDP): `3840x2160` 4K Desktop & `375x812 @ DPR3` Mobile 4× CPU throttle telemetry (`CLS: 0`, `longTasksOver50msCount: 0`, `p95InpMs <= 100ms`), `SVAssetTierNegotiator` 4-tier + L1 step-down, P-C FX skip, Stage 4-B 3-market/4-postcode regression, and 4 PNG `0px #FFFFFF` audit.
+
+## Batch 1 · Run 1-A PATCH-RUN1A-R2 (Full 13-Template 4K Alignment & Mobile DPR3 Parity Matrix)
+- Authorized Tool Registry Scope: `T01, T04, T05, T09, T10, T12`.
+- `T01` (`node`, `python3`, `git`, `bash`): `node --check`, micro-kernel byte check (`37,903 B raw / 12,385 B gz <= 38.5 KB / 12.5 KB`), 31 zero-diff path verification (`sv-page-mto-v2.html = 0 B diff`), `learning_log.py`, `code_checklist.py submit`, `delivery_manifest.py make`, and `STRICT_HEX=1 bash scripts/check_gates.sh`.
+- `T04` + `T05` + `T09` (`playwright` Chromium CDP + WebKit): Full 13-template `Desktop 3840x2160 x Mobile 375x812@DPR3` matrix (`13/13 CLS=0`, `13/13 LT=0`, `13/13 INP<=76.7ms`, `13/13 OX=0`, `13/13 FAB=0/0`, `6/6` focal routes `3840w`, `consoleErrors=0`, `10/10` PNGs `0px #FFFFFF`).

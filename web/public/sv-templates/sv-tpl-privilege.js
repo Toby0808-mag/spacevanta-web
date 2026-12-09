@@ -39,13 +39,42 @@
       return prev;
     });
 
+    var heroImg = root.querySelector('.sv-priv-visual img.sv-real-photo');
+    if (heroImg && rt && typeof rt.apply4kResponsiveImage === 'function') {
+      rt.apply4kResponsiveImage(heroImg, heroImg.getAttribute('src') || '/public/sv-copy/samples/scene-choco-4000k.webp', {
+        role: 'hero',
+        isLcp: true,
+        fallbackSrc: '/public/sv-copy/samples/scene-choco-4000k.webp'
+      });
+    }
+
+    var privSizes = '(max-width: 959px) 340px, (min-width: 2200px) 1280px, 400px';
+    var lastSamplesSig = '';
+
     function render() {
       var slice = s.getSlice('privilegeView') || { samples: DEFAULT_SAMPLES, selectedSampleId: 'SV-PRIV-01' };
       var grid = root.querySelector('[data-sv-priv-grid]');
       var banner = root.querySelector('[data-sv-priv-selected]');
       if (!grid) return;
 
-      grid.innerHTML = '';
+      var sig = slice.samples.map(function (x) { return x.sample_id; }).join('|');
+      if (sig === lastSamplesSig && grid.children.length === slice.samples.length) {
+        for (var i = 0; i < slice.samples.length; i++) {
+          var sample = slice.samples[i];
+          var cardEl = grid.children[i];
+          var picked = sample.sample_id === slice.selectedSampleId;
+          cardEl.classList.toggle('is-picked', picked);
+          var pickBtn = cardEl.querySelector('[data-sv-priv-pick]');
+          if (pickBtn) pickBtn.textContent = picked ? 'Selected for Box' : 'Pre-Select ($0.00)';
+          if (picked && banner) {
+            banner.textContent = 'Active $0.00 tasting slot: ' + sample.title + ' (synced to Bundle & Cart).';
+          }
+        }
+        return;
+      }
+      lastSamplesSig = sig;
+
+      var frag = document.createDocumentFragment();
       slice.samples.forEach(function (sample, idx) {
         var picked = sample.sample_id === slice.selectedSampleId;
         var card = document.createElement('article');
@@ -55,9 +84,15 @@
         thumb.className = 'sv-priv-sample-thumb';
         var img = document.createElement('img');
         img.className = 'sv-real-photo';
-        img.src = sample.image || (DEFAULT_SAMPLES[idx % DEFAULT_SAMPLES.length].image);
+        var imgSrc = (rt && typeof rt.resolveItemImage === 'function' ? rt.resolveItemImage(sample) : '') || sample.image || (DEFAULT_SAMPLES[idx % DEFAULT_SAMPLES.length].image);
         img.alt = sample.title;
-        img.loading = 'lazy';
+        if (rt && typeof rt.apply4kResponsiveImage === 'function') {
+          rt.apply4kResponsiveImage(img, imgSrc, { role: 'grid-card', eager: idx < 3, sizes: privSizes, fallbackSrc: '/public/sv-copy/samples/scene-choco-4000k.webp' });
+        } else {
+          img.src = imgSrc;
+          img.loading = idx < 3 ? 'eager' : 'lazy';
+          img.decoding = 'async';
+        }
         thumb.appendChild(img);
 
         var h3 = document.createElement('h3');
@@ -81,7 +116,6 @@
         btn.addEventListener('click', function () {
           s.dispatchSlice('privilegeView', { type: 'PICK_SAMPLE', sampleId: sample.sample_id });
           try { global.localStorage.setItem('sv_privilege_sample', JSON.stringify(sample)); } catch (e) {}
-          render();
         });
 
         foot.appendChild(price);
@@ -90,12 +124,13 @@
         card.appendChild(h3);
         card.appendChild(desc);
         card.appendChild(foot);
-        grid.appendChild(card);
+        frag.appendChild(card);
 
         if (picked && banner) {
           banner.textContent = 'Active $0.00 tasting slot: ' + sample.title + ' (synced to Bundle & Cart).';
         }
       });
+      grid.replaceChildren(frag);
     }
 
     d.registerTemplate('privilege-v2', {
