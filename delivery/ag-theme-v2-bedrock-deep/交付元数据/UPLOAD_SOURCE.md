@@ -2,9 +2,9 @@ NODE: sv-theme/theme-v2-bedrock-deep/A/X/L5@v03/
 GENERATED_BY: antigravity
 UPLOADED_BY: antigravity
 UPLOAD_METHOD: GIT_BRANCH_PUSH
-UPLOAD_AT: 2026-12-09T04:45:00Z
+UPLOAD_AT: 2026-12-09T07:50:00Z
 UPLOAD_TIMEOUT: FILES
-SHA256SUMS: packages/Stage4A_WaveFX2_Bedrock_SHA256SUMS.txt
+SHA256SUMS: packages/Stage4B_LiveCutover_SHA256SUMS.txt
 THREE_END: GITHUB=yes DRIVE=pending CHAT=yes
 NOTE: Theme v2.0 唯一统一源地基主线（ag/theme-v2-bedrock-deep 三源融合完成态）：合入 ag/theme-v2-fx-wave1 纯 SFX-2 组件与 8 项 REGISTRY_EXT_v2.json 条目，补齐 4 项闭环联测（CLS=0、lcpDeltaMs=8.2ms、maxLongTaskMs=0ms、SFX-2-FEEDBACK-DRAWER 与 SFX-2-CARD-EMERGENCE 断言全绿、8 项 SFX-2 全开下 Bundle/MTO 3D 拖拽 SVFrameClock 优先让帧 17/15 帧且 500ms 自动停帧、SEO 漂移 0.0%、5/5 截图 0px 纯白、18 项 Stage 1 冻结地基 0 diff）。
 
@@ -42,3 +42,14 @@ NOTE: Theme v2.0 唯一统一源地基主线（ag/theme-v2-bedrock-deep 三源�
   - 主题根增量包: `delivery/ag-theme-v2-bedrock-deep/packages/Stage4A_WaveFX2_Bedrock_WebIncrement_b37dff1.zip`（`SHA-256: b483547328a63ab0dc1205fddccc467f2812878e162b20acc2a73522597bbd70`，`web/` 相对 `b37dff1304` 保持 `0 bytes diff`）
   - Stage 4-A → Stage 4-B 交接锚点: `delivery/ag-theme-v2-bedrock-deep/ANCHOR.md` & `verify/ag/ANCHOR_STAGE4A_WAVEFX2_TO_4B.md`
 - 隔离锁核验: 18 个冻结文件、`sv-fx-source-core.js`、`web/theme.config.json`、`web/sections/sv-page-bundle-v2.html`（NB-02 已还原）与 Bundle 只读资产全部 `0 bytes diff`
+
+## Stage 4-B & PATCH-S4B-R1 正式封账交付登记（FULL_PASS · 0c70156e67）
+- 上传人/施工方: Antigravity (FE)
+- 目标分支: `ag/theme-v2-bedrock-deep`（代码冻结 SHA `0c70156e67b3ca77322254b89e073cdbe1d45928`，叠加 `9768d9b` 收口门禁回执；未切 `main`，未 `push origin`）
+- 复核与并审状态: Stage 4-B + PATCH-S4B-R1 获 Gemini L4 `FULL_PASS`；Codex §4A.1-3 安全送审单 `verify/ag/REQ_CODEX_STAGE4B_SECURITY_R1.md` 已归档待正式发布前统一执行前后端数据链路安全并审
+- 纯前端增量包:
+  - 压缩包: `delivery/ag-theme-v2-bedrock-deep/packages/Stage4B_LiveCutover_WebIncrement_0c70156.zip`（区间 `7a4b32ad4d..0c70156e67`，统一地基 `7b25f17`，剥离 `web/` 前缀，新增 `2` / 替换 `9` / 删除 `0`，零 `verify/` / `delivery/` / `code-checklist/` / `.glb` / 密钥）
+  - 校验清单: `delivery/ag-theme-v2-bedrock-deep/packages/Stage4B_LiveCutover_SHA256SUMS.txt`（`SHA-256: fb1a5daea04f211e5d532f75a9e8d972b4a5f3cf74a053122d331a003fc82be6`）
+- 交付验证物: `verify/ag/VERIFY_STAGE4B_LIVE_CUTOVER.md`、`verify/ag/stage4b_cutover_report.json`、`verify/ag/GATE_AND_DIFF_RECEIPT_STAGE4B.txt`、`verify/ag/screenshots/stage4b/`（8 张双端 `0px #FFFFFF` 截图）
+- 跨阶段交接锚点: `delivery/ag-theme-v2-bedrock-deep/ANCHOR.md` & `verify/ag/ANCHOR_STAGE4B_TO_BATCH1.md`
+- 零差异锁核验: `git diff 0c70156e67..HEAD -- web/ links/LINKS.md` 为 `0 bytes diff`；18 个 Stage 1 冻结文件、`sv-fx-source-core.js`、`sv-page-bundle-v2.html`、Bundle P1-P2 只读资产、`workers/`、`contracts/`、`protected-data.json`、`design/`、`/checkout*` 全程 `0 bytes diff`

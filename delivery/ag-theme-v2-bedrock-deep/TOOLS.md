@@ -31,7 +31,7 @@ DATE: 2026-12-09
 - `python3` (`scripts/learning_log.py`, `scripts/code_checklist.py`, `scripts/delivery_manifest.py`, `scripts/delivery_final.py pack`)
 - `bash` (`STRICT_HEX=1 bash scripts/check_gates.sh main ag/theme-v2-bedrock-deep ag/theme-v2-bedrock-deep`)
 
-## Stage 4-B Frontend Live Cutover (Bundle-r004 × Shipping 001H-R47.1 × Postcode 4-State Gate × SVCustomerHelp)
-- `node` (`node --check` syntax checks + `verify_stage4b.mjs` dual-viewport live Worker integration, 4+1 modes, Remote surcharge under Free Base DDP, Restricted checkout lock + Cart Drawer sync + `reqSeq` unlock, 3000ms fault drill, 8 PNG pixel audit)
-- `python3` (`scripts/learning_log.py`, `scripts/code_checklist.py`, `scripts/delivery_manifest.py`)
-- `bash` (`STRICT_HEX=1 bash scripts/check_gates.sh main HEAD ag/theme-v2-bedrock-deep`)
+## Stage 4-B Frontend Live Cutover & PATCH-S4B-R1 Closeout (FULL_PASS @ 0c70156e67)
+- Authorized Tool Registry Scope: `T01, T04, T05, T09, T10, T12` (actually executed in this session: `T01, T04`).
+- `T01` (`node`, `python3`, `git`, `shasum`, `bash`): `node --check`, `delivery_final.py pack --strip web/ --scope web/ --kind chat` (`Stage4B_LiveCutover_WebIncrement_0c70156.zip`), `shasum -a 256` (`Stage4B_LiveCutover_SHA256SUMS.txt`), `learning_log.py`, `code_checklist.py`, `delivery_manifest.py make`, and `STRICT_HEX=1 bash scripts/check_gates.sh`.
+- `T04` (`playwright`): Dual-viewport `1440x900` & `375x812` live Worker integration verification (`us/gb/ca` repricing, 4+1 `/quote` modes, 4-state postcode & Remote surcharge, `SVCustomerHelp`, 3D `STATE_2_ASCENDED` FAB retreat, `3000ms` timeout drill, 8 PNG `0px #FFFFFF` audit).
