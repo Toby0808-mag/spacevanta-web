@@ -66,3 +66,10 @@ NOTE: Theme v2.0 唯一统一源地基主线（ag/theme-v2-bedrock-deep 三源�
 - 交付验证物: `verify/ag/VERIFY_RUN1B_VISUAL_P1.md`、`verify/ag/run1b_visual_p1_report.json`、`verify/ag/GATE_AND_DIFF_RECEIPT_RUN1B_VISUAL_P1.txt`、`verify/ag/screenshots/run1b-visual-p1/`（6 张双端 4K / DPR3 `0px #FFFFFF` 截图）
 - 跨阶段交接锚点: `delivery/ag-theme-v2-bedrock-deep/ANCHOR.md` & `verify/ag/ANCHOR_RUN1B_TO_RUN1C.md`
 - 隔离锁核验: 31 项硬零差异锁（含 18 个冻结文件、`sv-fx-source-core.js`、`web/theme.config.json`、`links/LINKS.md`、`sv-page-bundle-v2.html`、`sv-page-mto-v2.html`、只读 3D 资产、`workers/`、`contracts/`、`/checkout*`）全程 `0 bytes diff`；`sv-tpl-runtime.js` 与 `sv-customer-help.js` 全程 `0 bytes diff`
+
+## Batch 1 · Run 1-C（`R1B-NB-01..03` 归零 + Wave FX-3 Batch 1 `SFX-2-TACTILE-SYSTEM-V3` + `LOCK-Z1 >=16px`）交付登记
+- 上传人/施工方: Antigravity (FE)
+- 目标分支: `ag/theme-v2-bedrock-deep`（叠加于 Run 1-B 基线 `3086f60` / `d6d6589`，未切受保护主干分支）
+- 新增受控分片与注册表扩展: `web/public/sv-driver/fx/component/sv-fx-tactile-v3.js`（`19,782 B raw / 6,195 B gz <= 8 KB gz`）、`web/public/sv-driver/fx/REGISTRY_EXT_v2.json`（新增 `SFX-2-TACTILE-SYSTEM-V3`）
+- 交付验证物: `verify/ag/VERIFY_RUN1C_TACTILE_P2.md`、`verify/ag/run1c_tactile_p2_report.json`、`verify/ag/GATE_AND_DIFF_RECEIPT_RUN1C_TACTILE_P2.txt`、`verify/ag/ANCHOR_RUN1C_TO_BATCH2.md`、`verify/ag/screenshots/run1c-tactile-p2/`（5 张触感关键帧 `0px #FFFFFF` 实图）+ `verify/ag/screenshots/run1b-visual-p1/`（6 张复核全 `0px #FFFFFF`）
+- 隔离锁核验: 31+1 项硬零差异锁（含 18 个冻结文件含 `REGISTRY.json`、`sv-fx-source-core.js`、`web/theme.config.json`、`links/LINKS.md`、`sv-page-bundle-v2.html`、`sv-page-mto-v2.html`、`sv-tpl-runtime.js`、`sv-customer-help.js` 等）全程 `0 bytes diff`

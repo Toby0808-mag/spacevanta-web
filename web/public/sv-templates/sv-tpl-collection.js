@@ -164,6 +164,7 @@
           var foot = document.createElement('div');
           foot.className = 'sv-col-card-foot';
           var price = document.createElement('strong');
+          price.setAttribute('data-sv-zone', 'z1');
           price.textContent = it.price_minor ? s.formatMoney(it.price_minor, st.market) : 'DDP';
 
           var actions = document.createElement('div');

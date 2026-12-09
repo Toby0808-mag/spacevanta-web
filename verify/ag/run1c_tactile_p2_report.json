@@ -1,0 +1,546 @@
+{
+  "schema_version": "1.0.0",
+  "run": "Run 1-C (R1B-NB-01..03 Closeout + Wave FX-3 Batch 1 SFX-2-TACTILE-SYSTEM-V3 + LOCK-Z1 >=16px)",
+  "branch": "ag/theme-v2-bedrock-deep",
+  "generated_at": "2026-12-09T21:54:26.658Z",
+  "budgets": {
+    "sv_fx_tactile_v3_js": {
+      "rawBytes": 19834,
+      "gzipBytes": 6195,
+      "within8KbGz": true
+    },
+    "sv_fx_sfx2_components_css": {
+      "rawBytes": 19908,
+      "gzipBytes": 4235
+    },
+    "sv_tpl_runtime_js": {
+      "rawBytes": 37903,
+      "gzipBytes": 12385,
+      "within12_5KbGz": true
+    }
+  },
+  "r1b_nb_closeout": {
+    "desktop13MatrixAllClsZero": true,
+    "mobile13MatrixAllClsZero": true,
+    "nb01_peripheral_mobile_cls": {
+      "labReports": 0,
+      "about": 0,
+      "search": 0,
+      "trustPolicy": 0
+    },
+    "nb02_cart4b_loaded": {
+      "cls": 0.000469,
+      "shiftEntries": [
+        {
+          "t": 1163.5,
+          "val": 0.000469,
+          "srcs": [
+            {
+              "node": "undefined",
+              "prevY": 19,
+              "currY": 21,
+              "prevH": 28,
+              "currH": 28
+            }
+          ]
+        }
+      ],
+      "longTasksOver50ms": 0,
+      "longTasks": []
+    },
+    "nb03_ca_bundle": {
+      "cls": 0,
+      "longTasksOver50ms": 0,
+      "longTasks": [],
+      "loadLongTasksCount": 0,
+      "loadLongTasks": [],
+      "visibleImgCount": 2,
+      "allDomCurrentSrcHttps": true
+    }
+  },
+  "sfx2_tactile_v3": {
+    "pressDipHold": {
+      "activeAnims": 1,
+      "transform": "matrix(0.990198, 0, 0, 0.990198, 0, 0.980213)"
+    },
+    "pressDipRest": {
+      "restingTransform": "none",
+      "animsLeft": 0
+    },
+    "restingTransformIsNone": true,
+    "collectionFlip4x": {
+      "p95InpMs": 40.3,
+      "inpSamples": [
+        15.9,
+        16.8,
+        18.9,
+        19,
+        19.2,
+        23.4,
+        24,
+        25.1,
+        26.3,
+        40.3
+      ],
+      "longTasksOver50ms": 0,
+      "cls": 0,
+      "seamHeightPx": 1.5,
+      "seamParentPool": "5",
+      "v3Status": {
+        "version": "3.0.0",
+        "pluginId": "SFX-2-TACTILE-SYSTEM-V3",
+        "mounted": true,
+        "registered": true,
+        "policyLiteDetected": false,
+        "perfTier": "P-B",
+        "activeWaapiCount": 0,
+        "seamRailCount": 1,
+        "slotEchoCount": 1,
+        "metrics": {
+          "pressCount": 11,
+          "releaseCount": 11,
+          "flipCount": 0,
+          "drawerOpenCount": 0,
+          "drawerCloseCount": 0,
+          "slotEchoCount": 0,
+          "peakConcurrentWaapi": 3,
+          "peakConcurrentSlotEcho": 0,
+          "z1BlockedCount": 0,
+          "z1ProximityFusedCount": 0,
+          "minAnimatedDistanceToZ1Px": 547,
+          "lastFlipLayoutReads": 2,
+          "lastFlipDurationMs": 0,
+          "lastPressDurationMs": 84,
+          "lastReleaseDurationMs": 168,
+          "lastDrawerDurationMs": 0,
+          "lastSlotEchoMs": 0
+        }
+      }
+    },
+    "pdpMobileAudit": {
+      "seamTabActive": "gallery",
+      "addCartTransform": "none",
+      "addCartTransition": "0s",
+      "priceTransform": "none",
+      "v3Metrics": {
+        "pressCount": 0,
+        "releaseCount": 0,
+        "flipCount": 0,
+        "drawerOpenCount": 0,
+        "drawerCloseCount": 0,
+        "slotEchoCount": 0,
+        "peakConcurrentWaapi": 0,
+        "peakConcurrentSlotEcho": 0,
+        "z1BlockedCount": 0,
+        "z1ProximityFusedCount": 0,
+        "minAnimatedDistanceToZ1Px": 999,
+        "lastFlipLayoutReads": 0,
+        "lastFlipDurationMs": 0,
+        "lastPressDurationMs": 0,
+        "lastReleaseDurationMs": 0,
+        "lastDrawerDurationMs": 0,
+        "lastSlotEchoMs": 0
+      }
+    },
+    "drawerDampedCrisp": {
+      "openVisible": true,
+      "restingTransform": "none",
+      "activeAnims": 0,
+      "v3Metrics": {
+        "pressCount": 0,
+        "releaseCount": 0,
+        "flipCount": 0,
+        "drawerOpenCount": 0,
+        "drawerCloseCount": 0,
+        "slotEchoCount": 0,
+        "peakConcurrentWaapi": 0,
+        "peakConcurrentSlotEcho": 0,
+        "z1BlockedCount": 0,
+        "z1ProximityFusedCount": 0,
+        "minAnimatedDistanceToZ1Px": 999,
+        "lastFlipLayoutReads": 0,
+        "lastFlipDurationMs": 0,
+        "lastPressDurationMs": 0,
+        "lastReleaseDurationMs": 0,
+        "lastDrawerDurationMs": 0,
+        "lastSlotEchoMs": 0
+      }
+    },
+    "idleCheckAfter500ms": {
+      "fcStats": {
+        "state": "idle-paused",
+        "subscriberCount": 1,
+        "interactionActive": false,
+        "interactionOwner": null,
+        "yieldedAmbientCount": 0,
+        "medianFps": 60,
+        "l1ThresholdFps": 36,
+        "l2ThresholdFps": 24
+      },
+      "startIdleAttr": "paused",
+      "clockState": "idle-paused",
+      "rafIdleAttr": "paused",
+      "activeWaapiCount": 0,
+      "idleFrameTicksAfter500ms": 0
+    },
+    "slotDropBurstBundle": {
+      "version": "3.0.0",
+      "pluginId": "SFX-2-TACTILE-SYSTEM-V3",
+      "mounted": true,
+      "registered": true,
+      "policyLiteDetected": false,
+      "perfTier": "P-A",
+      "activeWaapiCount": 0,
+      "seamRailCount": 2,
+      "slotEchoCount": 1,
+      "metrics": {
+        "pressCount": 3,
+        "releaseCount": 3,
+        "flipCount": 0,
+        "drawerOpenCount": 0,
+        "drawerCloseCount": 0,
+        "slotEchoCount": 5,
+        "peakConcurrentWaapi": 2,
+        "peakConcurrentSlotEcho": 1,
+        "z1BlockedCount": 0,
+        "z1ProximityFusedCount": 0,
+        "minAnimatedDistanceToZ1Px": 32,
+        "lastFlipLayoutReads": 2,
+        "lastFlipDurationMs": 0,
+        "lastPressDurationMs": 84,
+        "lastReleaseDurationMs": 168,
+        "lastDrawerDurationMs": 0,
+        "lastSlotEchoMs": 210
+      }
+    }
+  },
+  "lock_z1_and_tiers": {
+    "collectionZ1Violations": 0,
+    "pdpZ1Violations": 0,
+    "cartZ1Violations": 0,
+    "waapiAnimationsOnZ1Count": 0,
+    "minDistanceToZ1Px": 32,
+    "syntheticProximityFuse": {
+      "near8px": {
+        "allowed": false,
+        "isZ1": false,
+        "fusedI0": true,
+        "minDistancePx": 8
+      },
+      "far30px": {
+        "allowed": true,
+        "isZ1": false,
+        "fusedI0": false,
+        "minDistancePx": 30
+      }
+    },
+    "pluginMountedOnPolicyLite": false,
+    "tierPBCheck": {
+      "tierPBApplied": true,
+      "slotSeamHighlightDisabledInPB": true
+    },
+    "reducedMotionCheck": {
+      "perfTier": "P-C",
+      "reducedMotionActiveWaapiCount": 0
+    },
+    "componentOffCheck": {
+      "version": "3.0.0",
+      "pluginId": "SFX-2-TACTILE-SYSTEM-V3",
+      "mounted": true,
+      "registered": true,
+      "policyLiteDetected": false,
+      "perfTier": "P-C",
+      "activeWaapiCount": 0,
+      "seamRailCount": 1,
+      "slotEchoCount": 1,
+      "metrics": {
+        "pressCount": 0,
+        "releaseCount": 0,
+        "flipCount": 0,
+        "drawerOpenCount": 0,
+        "drawerCloseCount": 0,
+        "slotEchoCount": 0,
+        "peakConcurrentWaapi": 0,
+        "peakConcurrentSlotEcho": 0,
+        "z1BlockedCount": 0,
+        "z1ProximityFusedCount": 0,
+        "minAnimatedDistanceToZ1Px": 999,
+        "lastFlipLayoutReads": 0,
+        "lastFlipDurationMs": 0,
+        "lastPressDurationMs": 0,
+        "lastReleaseDurationMs": 0,
+        "lastDrawerDurationMs": 0,
+        "lastSlotEchoMs": 0
+      }
+    }
+  },
+  "seo_4state_drift": {
+    "/": {
+      "sha3d": "6864653a8f610eb0fcebf371e1a1474cf2785c699ffb54d6fc52111b6e05d0b9",
+      "sha2d": "6864653a8f610eb0fcebf371e1a1474cf2785c699ffb54d6fc52111b6e05d0b9",
+      "driftPct": 0
+    },
+    "/pages/bundles": {
+      "sha3d": "9aa3640fd97969e4f8746ce8c2c9b167f8befc483975fd692d300a8693322494",
+      "sha2d": "9aa3640fd97969e4f8746ce8c2c9b167f8befc483975fd692d300a8693322494",
+      "driftPct": 0
+    },
+    "/cart": {
+      "sha3d": "77ecf48c577c51446b534214639f44ba6ddaa4b66314ab52a95027bda81bebb3",
+      "sha2d": "77ecf48c577c51446b534214639f44ba6ddaa4b66314ab52a95027bda81bebb3",
+      "driftPct": 0
+    },
+    "/pages/routines": {
+      "sha3d": "1f6004228483b69441ea949e43c0e3810215cb352e544ac6fd5fb87fc44a6611",
+      "sha2d": "1f6004228483b69441ea949e43c0e3810215cb352e544ac6fd5fb87fc44a6611",
+      "driftPct": 0
+    }
+  },
+  "desktop_13_matrix": [
+    {
+      "route": "/",
+      "cls": 0,
+      "longTasksOver50ms": 2,
+      "overflowX": 0
+    },
+    {
+      "route": "/pages/bundles",
+      "cls": 0,
+      "longTasksOver50ms": 0,
+      "overflowX": 0
+    },
+    {
+      "route": "/pages/mto",
+      "cls": 0,
+      "longTasksOver50ms": 1,
+      "overflowX": 0
+    },
+    {
+      "route": "/pages/routines",
+      "cls": 0,
+      "longTasksOver50ms": 2,
+      "overflowX": 0
+    },
+    {
+      "route": "/pages/privilege",
+      "cls": 0,
+      "longTasksOver50ms": 0,
+      "overflowX": 0
+    },
+    {
+      "route": "/collections/all",
+      "cls": 0,
+      "longTasksOver50ms": 1,
+      "overflowX": 0
+    },
+    {
+      "route": "/products/insulated-coffee-tumbler",
+      "cls": 0,
+      "longTasksOver50ms": 0,
+      "overflowX": 0
+    },
+    {
+      "route": "/cart",
+      "cls": 0,
+      "longTasksOver50ms": 0,
+      "overflowX": 0
+    },
+    {
+      "route": "/blogs/journal",
+      "cls": 0,
+      "longTasksOver50ms": 0,
+      "overflowX": 0
+    },
+    {
+      "route": "/pages/quality-lab-reports",
+      "cls": 0,
+      "longTasksOver50ms": 0,
+      "overflowX": 0
+    },
+    {
+      "route": "/pages/about",
+      "cls": 0,
+      "longTasksOver50ms": 0,
+      "overflowX": 0
+    },
+    {
+      "route": "/search",
+      "cls": 0,
+      "longTasksOver50ms": 0,
+      "overflowX": 0
+    },
+    {
+      "route": "/pages/trust-policy",
+      "cls": 0,
+      "longTasksOver50ms": 0,
+      "overflowX": 0
+    }
+  ],
+  "mobile_13_matrix": [
+    {
+      "route": "/",
+      "cls": 0,
+      "shiftEntries": [],
+      "longTasksOver50ms": 1,
+      "overflowX": 0
+    },
+    {
+      "route": "/pages/bundles",
+      "cls": 0,
+      "shiftEntries": [],
+      "longTasksOver50ms": 0,
+      "overflowX": 0
+    },
+    {
+      "route": "/pages/mto",
+      "cls": 0,
+      "shiftEntries": [],
+      "longTasksOver50ms": 0,
+      "overflowX": 0
+    },
+    {
+      "route": "/pages/routines",
+      "cls": 0,
+      "shiftEntries": [],
+      "longTasksOver50ms": 0,
+      "overflowX": 0
+    },
+    {
+      "route": "/pages/privilege",
+      "cls": 0,
+      "shiftEntries": [],
+      "longTasksOver50ms": 0,
+      "overflowX": 0
+    },
+    {
+      "route": "/collections/all",
+      "cls": 0,
+      "shiftEntries": [],
+      "longTasksOver50ms": 0,
+      "overflowX": 0
+    },
+    {
+      "route": "/products/insulated-coffee-tumbler",
+      "cls": 0,
+      "shiftEntries": [],
+      "longTasksOver50ms": 0,
+      "overflowX": 0
+    },
+    {
+      "route": "/cart",
+      "cls": 0,
+      "shiftEntries": [],
+      "longTasksOver50ms": 0,
+      "overflowX": 0
+    },
+    {
+      "route": "/blogs/journal",
+      "cls": 0,
+      "shiftEntries": [],
+      "longTasksOver50ms": 0,
+      "overflowX": 0
+    },
+    {
+      "route": "/pages/quality-lab-reports",
+      "cls": 0,
+      "shiftEntries": [],
+      "longTasksOver50ms": 0,
+      "overflowX": 0
+    },
+    {
+      "route": "/pages/about",
+      "cls": 0,
+      "shiftEntries": [],
+      "longTasksOver50ms": 0,
+      "overflowX": 0
+    },
+    {
+      "route": "/search",
+      "cls": 0,
+      "shiftEntries": [],
+      "longTasksOver50ms": 0,
+      "overflowX": 0
+    },
+    {
+      "route": "/pages/trust-policy",
+      "cls": 0,
+      "shiftEntries": [],
+      "longTasksOver50ms": 0,
+      "overflowX": 0
+    }
+  ],
+  "consoleErrorsCount": 0,
+  "pageErrorsCount": 0,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "screenshots_1c_zero_white_audit": {
+    "01_run1c_collection_flip_magnetic_seam_4k_desktop_3840x2160.jpg": {
+      "width": 3840,
+      "height": 2160,
+      "totalPixels": 8294400,
+      "pureWhitePixels": 0
+    },
+    "02_run1c_pdp_tabs_seam_and_z1_static_mobile_375x812_dpr3.jpg": {
+      "width": 1125,
+      "height": 2436,
+      "totalPixels": 2740500,
+      "pureWhitePixels": 0
+    },
+    "03_run1c_bundle_slot_drop_echo_desktop_1440x900.png": {
+      "width": 1440,
+      "height": 900,
+      "totalPixels": 1296000,
+      "pureWhitePixels": 0
+    },
+    "04_run1c_damped_drawer_resting_crisp_mobile_375x812_dpr3.jpg": {
+      "width": 1125,
+      "height": 2436,
+      "totalPixels": 2740500,
+      "pureWhitePixels": 0
+    },
+    "05_run1c_cart_z1_quarantine_and_reduced_motion_desktop_1440x900.png": {
+      "width": 1440,
+      "height": 900,
+      "totalPixels": 1296000,
+      "pureWhitePixels": 0
+    }
+  },
+  "screenshots_1b_zero_white_audit": {
+    "01_run1b_home_4k_architectural_desktop_3840x2160.jpg": {
+      "width": 3840,
+      "height": 2160,
+      "totalPixels": 8294400,
+      "pureWhitePixels": 0
+    },
+    "02_run1b_home_fullbleed_overlap_mobile_375x812_dpr3.jpg": {
+      "width": 1125,
+      "height": 2436,
+      "totalPixels": 2740500,
+      "pureWhitePixels": 0
+    },
+    "03_run1b_collection_4k_widescreen_desktop_3840x2160.jpg": {
+      "width": 3840,
+      "height": 2160,
+      "totalPixels": 8294400,
+      "pureWhitePixels": 0
+    },
+    "04_run1b_bundle_ca_pure_tabletop_desktop_1440x900.png": {
+      "width": 1440,
+      "height": 900,
+      "totalPixels": 1296000,
+      "pureWhitePixels": 0
+    },
+    "05_run1b_pdp_collection_p1_hotspots_mobile_375x812_dpr3.jpg": {
+      "width": 1125,
+      "height": 2436,
+      "totalPixels": 2740500,
+      "pureWhitePixels": 0
+    },
+    "06_run1b_cart_4b_p1_scanline_desktop_1440x900.png": {
+      "width": 1440,
+      "height": 900,
+      "totalPixels": 1296000,
+      "pureWhitePixels": 0
+    }
+  }
+}

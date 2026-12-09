@@ -518,10 +518,56 @@
       },
       "exclusion_locks": { "z0": true, "z1": true, "policyLite": true, "trustComponents": true },
       "status": "ACTIVE"
+    },
+    {
+      "id": "SFX-2-TACTILE-SYSTEM-V3",
+      "scope": "SFX-2",
+      "carrier_type": "inline",
+      "slot_id": "inline:tactile-system-v3",
+      "script": "/public/sv-driver/fx/component/sv-fx-tactile-v3.js",
+      "tier": "r2|r3",
+      "zone": "Z2-Z4-non-z1-components",
+      "intensity": "I1-tactile-waapi",
+      "c11": {
+        "layer_technique": "waapi-compositor-press-dip-flip-seam-rail-damped-drawer-slot-echo",
+        "dna_elements": ["1.5px-blue-seam-rail", "zeta-0.88-overdamped-spring", "transform-none-settle"]
+      },
+      "budget": {
+        "js_kb_gz_max": 8,
+        "concurrent_max": 3,
+        "press_dip_px_max": 4,
+        "press_dip_ms_max": 120,
+        "release_ms_max": 180,
+        "flip_seam_ms_max": 220,
+        "drawer_open_ms_range": [260, 300],
+        "drawer_close_ms_range": [180, 220],
+        "slot_echo_ms_max": 240,
+        "z1_min_clearance_px": 16,
+        "idle_freeze_ms": 500,
+        "cls": 0,
+        "webgl_contexts": 0,
+        "props": ["transform", "opacity"]
+      },
+      "degrade": {
+        "p_a": "full_press_flip_drawer_slot_echo",
+        "p_b": "press_flip_drawer_no_slot_seam_highlight",
+        "p_c": "static_i0_0ms_zero_waapi",
+        "reduced_motion": "static_i0_0ms_zero_waapi",
+        "save_data": "static_i0_0ms_zero_waapi",
+        "sv_fx_component_off": "static_i0_0ms_zero_waapi"
+      },
+      "exclusion_locks": {
+        "z0": true,
+        "z1": true,
+        "policyLite": true,
+        "cart4bSummary": true
+      },
+      "status": "ACTIVE_WAVE_FX3_BATCH1"
     }
   ],
   "unified_mainline_merged_at": "2026-12-08T05:29:27.593Z",
-  "sfx2_entries_count": 8,
+  "sfx2_entries_count": 9,
   "batch2_stagger_registered": true,
-  "wave_fx2_plugins_count": 5
+  "wave_fx2_plugins_count": 5,
+  "wave_fx3_batch1_tactile_p2": true
 }

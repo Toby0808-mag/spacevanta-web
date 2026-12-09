@@ -15,6 +15,7 @@
 (function (global) {
   'use strict';
 
+  var SELF_SCRIPT_SRC = (document.currentScript && document.currentScript.src) || '';
   var pathname = (global.location && global.location.pathname) || '';
   if (/^(\/[a-z]{2,3}-[a-z]{2})?\/checkout(\/|$)/i.test(pathname)) return;
   if (global.SVFxSfx2Components && global.SVFxSfx2Components.version === '2.0.0') return;
@@ -752,7 +753,26 @@
     });
   }
 
+  function ensureTactileV3Shard() {
+    if (isPolicyLitePage() || global.SVFxTactileSystemV3 || document.querySelector('script[data-sv-fx-tactile-v3]')) return;
+    var baseSrc = SELF_SCRIPT_SRC || '';
+    if (!baseSrc) {
+      var ref = document.querySelector('script[src*="sv-fx-sfx2-components.js"]');
+      baseSrc = (ref && ref.getAttribute('src')) || '';
+    }
+    var src = /sv-fx-sfx2-components\.js(\?.*)?$/i.test(baseSrc)
+      ? baseSrc.replace(/sv-fx-sfx2-components\.js(\?.*)?$/i, 'sv-fx-tactile-v3.js$1')
+      : '/public/sv-driver/fx/component/sv-fx-tactile-v3.js';
+    var sc = document.createElement('script');
+    sc.src = src;
+    sc.async = false;
+    sc.defer = true;
+    sc.setAttribute('data-sv-fx-tactile-v3', 'true');
+    (document.head || document.documentElement).appendChild(sc);
+  }
+
   function boot() {
+    ensureTactileV3Shard();
     registerAllPlugins();
     if (global.requestAnimationFrame) {
       global.requestAnimationFrame(function () { bindAllCarriers(document); });
@@ -771,7 +791,15 @@
     pluginIds: PLUGIN_IDS.slice(),
     updateFsp: updateFspTrack,
     handleWorkerTimeout: function () { return updateFspTrack({ timedOut: true }); },
-    rebind: function (rootEl) { registerAllPlugins(); bindAllCarriers(rootEl || document); return this.getStatus(); },
+    rebind: function (rootEl) {
+      ensureTactileV3Shard();
+      registerAllPlugins();
+      bindAllCarriers(rootEl || document);
+      if (global.SVFxTactileSystemV3 && typeof global.SVFxTactileSystemV3.rebindRails === 'function') {
+        global.SVFxTactileSystemV3.rebindRails();
+      }
+      return this.getStatus();
+    },
     getStatus: function () {
       return {
         version: '2.0.0',

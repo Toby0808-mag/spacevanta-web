@@ -80,23 +80,10 @@
     transform: scaleX(1);
   }
 
-  /* 3. SFX-2-CART-DRAWER (Runtime binding on frozen <dialog>; Z1 inner numbers locked I0) */
-  @keyframes svSfx2DrawerIn {
-    from { opacity: 0.45; transform: translate3d(26px, 0, 0); }
-    to { opacity: 1; transform: none; }
-  }
-
+  /* 3. SFX-2-CART-DRAWER (Runtime binding on frozen <dialog>; Z1 inner numbers locked I0; WAAPI drives damping) */
   @keyframes svSfx2Fade {
     from { opacity: 0; }
     to { opacity: 1; }
-  }
-
-  html[data-sv-fx-tier="r3"] dialog[data-sv-fx-carrier="inline:cart-drawer"][open] {
-    animation: svSfx2DrawerIn var(--sv-dur-panel, 340ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)) both;
-  }
-
-  html[data-sv-fx-tier="r2"] dialog[data-sv-fx-carrier="inline:cart-drawer"][open] {
-    animation: svSfx2Fade 180ms ease-out both;
   }
 
   /* 4. SFX-2-GUIDE-BOOKMARK (V-B 2px Warm Bookmark + V-A 1.5px Left Blue Seam · Z4/I1)
@@ -227,18 +214,13 @@
     animation: svSfx2Fade 200ms var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)) both;
   }
 
-  /* 5. SFX-2-CONTROL-TACTILE (Non-Z1 Buttons, Filter Pills, 3D<->2D View Chip) */
-  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:control-tactile"] {
-    transition: transform var(--sv-dur-micro, 140ms) var(--sv-ease-tactile, cubic-bezier(0.2, 0.85, 0.32, 1)),
-                box-shadow var(--sv-dur-micro, 140ms) var(--sv-ease-tactile, cubic-bezier(0.2, 0.85, 0.32, 1));
-  }
-
-  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:control-tactile"]:active {
-    transform: translate3d(0, 1.5px, 0) scale(0.988);
+  /* 5. SFX-2-CONTROL-TACTILE (Non-Z1 Buttons, Filter Pills, 3D<->2D View Chip; WAAPI owns press-dip) */
+  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:control-tactile"]:not([data-sv-zone="z1" i]):not([data-sv-z-zone="z1" i]) {
+    transition: box-shadow var(--sv-dur-micro, 140ms) var(--sv-ease-tactile, cubic-bezier(0.2, 0.85, 0.32, 1));
   }
 
   @media (hover: hover) {
-    html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:control-tactile"]:hover {
+    html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:control-tactile"]:not([data-sv-zone="z1" i]):not([data-sv-z-zone="z1" i]):hover {
       box-shadow: 0 0 0 1px var(--sv-silver), 0 6px 16px -8px rgba(37, 35, 33, 0.16);
     }
   }
@@ -393,41 +375,72 @@
     transform: scaleX(1);
   }
 
-  /* 8B. Mobile 375px Micro-Polish: Header Clearance & Non-Obscuring Hotspot Card */
+  /* 8B. Mobile 375px Micro-Polish: Unconditional Header Lock (R1B-NB-01) & Hotspot Card */
   @media (max-width: 959px) {
-    html header[data-sv-fx-carrier="inline:header-sheen"] .sv-header-main {
-      padding-inline: 12px;
-      gap: 10px;
+    html header.sv-shell-header .sv-ddp-topbar {
+      padding: 6px 12px;
+      font-size: 11px;
+      line-height: 1.35;
+      min-height: 28px;
+      box-sizing: border-box;
     }
 
-    html header[data-sv-fx-carrier="inline:header-sheen"] .sv-brand-wordmark {
+    html header.sv-shell-header .sv-header-main {
+      padding: 0 12px;
+      gap: 8px;
+      min-height: 60px;
+      align-items: center;
+      box-sizing: border-box;
+    }
+
+    html header.sv-shell-header .sv-brand-wordmark {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 22px;
+      padding: 0 0 0 26px;
       font-size: 13.5px;
+      line-height: 1.2;
       letter-spacing: 0.04em;
-      gap: 6px;
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    html header[data-sv-fx-carrier="inline:header-sheen"] .sv-brand-wordmark [data-sv-brand-img] {
+    html header.sv-shell-header .sv-brand-wordmark [data-sv-brand-img] {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
       width: 20px;
       height: 20px;
-    }
-
-    html header[data-sv-fx-carrier="inline:header-sheen"] .sv-header-actions {
-      gap: 6px;
       flex-shrink: 0;
     }
 
-    html header[data-sv-fx-carrier="inline:header-sheen"] .sv-market-select {
-      font-size: 12px;
-      padding-inline: 8px;
+    html header.sv-shell-header .sv-header-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 6px;
       min-height: 36px;
+      flex-shrink: 0;
     }
 
-    html header[data-sv-fx-carrier="inline:header-sheen"] .sv-cart-trigger {
+    html header.sv-shell-header .sv-market-select {
       font-size: 12px;
-      padding-inline: 10px;
+      padding: 0 8px;
       min-height: 36px;
+      height: 36px;
+      line-height: 34px;
+      box-sizing: border-box;
+    }
+
+    html header.sv-shell-header .sv-cart-trigger {
+      font-size: 12px;
+      padding: 0 10px;
+      min-height: 36px;
+      height: 36px;
+      line-height: 1;
+      box-sizing: border-box;
     }
 
     html [data-sv-template="home-v2"] .sv-home-hero__stage.has-sv-hotspot-open .sv-home-hero__media {
@@ -477,25 +490,75 @@
     transform: none;
   }
 
-  /* 9. Component-Level Hard Stillness Locks (Z1, Policy-Lite, r1, Reduced Motion) */
+  /* 9. Component-Level Hard Stillness Locks (Z1, Policy-Lite, r1, P-C, Reduced Motion) */
   [data-sv-sector="trust"][data-sv-trust-mode="policy-lite"] [data-sv-fx-carrier],
   [data-sv-sector="trust"][data-sv-trust-mode="policy-lite"] .sv-guide-bookmark,
   [data-sv-zone="Z1"],
-  [data-sv-zone="Z1"] [data-sv-fx-carrier],
+  [data-sv-zone="z1"],
+  [data-sv-z-zone="Z1"],
+  [data-sv-z-zone="z1"],
+  [data-sv-zone="Z1"] *,
+  [data-sv-zone="z1"] *,
+  [data-sv-z-zone="Z1"] *,
+  [data-sv-z-zone="z1"] *,
   [data-sv-price],
   [data-sv-count],
   html[data-sv-fx-tier="r1"] [data-sv-fx-carrier],
-  html[data-sv-fx-tier="r1"] [data-sv-fx-carrier] * {
+  html[data-sv-fx-tier="r1"] [data-sv-fx-carrier] *,
+  html[data-sv-tactile-tier="P-C"] [data-sv-fx-seam-rail],
+  html[data-sv-tactile-tier="P-C"] .sv-fx-slot-pill {
     animation: none;
     transition: none;
     transform: none;
+  }
+
+  /* 10. SFX-2-TACTILE-SYSTEM-V3 (1.5px --sv-seam FLIP Active Rail & Z2/Z4 Slot-Drop Echo Pill) */
+  .sv-fx-seam-rail {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 2px;
+    height: 1.5px;
+    border-radius: 2px;
+    background: var(--sv-seam);
+    pointer-events: none;
+    transform-origin: left center;
+  }
+
+  .sv-fx-slot-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--sv-border-warm);
+    background: var(--sv-surface-warm);
+    color: var(--sv-ink);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+    box-sizing: border-box;
+  }
+
+  .sv-fx-slot-pill--stage {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    z-index: 4;
+  }
+
+  .sv-fx-slot-pill.is-sv-slot-echo {
+    border-color: var(--sv-seam);
+    box-shadow: 0 0 0 1.5px var(--sv-seam);
   }
 
   @media (prefers-reduced-motion: reduce) {
     [data-sv-fx-carrier],
     [data-sv-fx-carrier] *,
     [data-sv-fx-carrier]::before,
-    [data-sv-fx-carrier]::after {
+    [data-sv-fx-carrier]::after,
+    .sv-fx-seam-rail,
+    .sv-fx-slot-pill {
       animation: none;
       transition: none;
       transform: none;

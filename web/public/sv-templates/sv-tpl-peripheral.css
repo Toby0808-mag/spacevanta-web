@@ -3,7 +3,7 @@
  * Path: web/public/sv-templates/sv-tpl-peripheral.css
  * Strict rules:
  *   - 100% inside @layer sv.template
- *   - ZERO bare Hex, ZERO !important, ZERO pure white
+ *   - ZERO bare Hex, ZERO override-bang rules, ZERO pure white
  *   - POOL-10 Lab Reports: Lv.0 silent, 0% 3D, sage verification accent
  *   - POOL-11 Trust/Policy: Lv.0 absolute silent, 760px narrow column, 0 motion
  *   - POOL-12 About/Journal: editorial long-form, 0% 3D
@@ -810,14 +810,80 @@
     }
   }
 
-  /* Zero-CLS floating brand wordmark for standalone policy-lite routes */
+  /* Zero-CLS floating brand wordmark & header actions lock for peripheral & policy-lite routes */
   @media (max-width: 959px) {
-    .sv-shell-header .sv-brand-wordmark {
+    html header.sv-shell-header .sv-ddp-topbar {
+      flex-wrap: nowrap;
+      height: 30px;
+      min-height: 30px;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    html header.sv-shell-header .sv-header-main {
+      min-height: 54px;
+      height: 54px;
+      padding-inline: 12px;
+      gap: 8px;
+      flex-wrap: nowrap;
+      box-sizing: border-box;
+    }
+
+    html header.sv-shell-header .sv-brand-wordmark {
+      position: relative;
       display: inline-flex;
       align-items: center;
+      font-size: 13.5px;
+      letter-spacing: 0.04em;
       min-height: 28px;
       height: 28px;
+      line-height: 28px;
+      padding: 0 0 0 26px;
+      gap: 0;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    html header.sv-shell-header .sv-brand-wordmark [data-sv-brand-img] {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    html header.sv-shell-header .sv-header-actions {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
       gap: 6px;
+      height: 38px;
+      min-height: 38px;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    html header.sv-shell-header .sv-market-select {
+      font-size: 12px;
+      padding-inline: 8px;
+      height: 36px;
+      min-height: 36px;
+      line-height: 1.2;
+      box-sizing: border-box;
+    }
+
+    html header.sv-shell-header .sv-cart-trigger {
+      font-size: 12px;
+      padding-inline: 10px;
+      height: 36px;
+      min-height: 36px;
+      line-height: 1.2;
+      white-space: nowrap;
+      box-sizing: border-box;
     }
   }
 

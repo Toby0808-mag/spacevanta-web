@@ -181,6 +181,8 @@
   }
 
   [data-sv-template="home-v2"] .sv-scene-pill {
+    position: relative;
+    overflow: visible;
     min-height: 40px;
     padding: 0 18px;
     font: inherit;

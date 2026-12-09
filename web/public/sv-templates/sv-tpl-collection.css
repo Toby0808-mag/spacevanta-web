@@ -82,6 +82,8 @@
 
   .sv-col-pill,
   .sv-col-diet {
+    position: relative;
+    overflow: visible;
     padding: 7px 13px;
     border-radius: 999px;
     border: 1px solid var(--sv-border-warm);
@@ -163,7 +165,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
+    gap: 16px;
     padding-top: 8px;
     border-top: 1px solid var(--sv-border-warm);
   }

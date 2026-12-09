@@ -346,6 +346,10 @@
   .sv-cart-thumb {
     width: 44px;
     height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    aspect-ratio: 1 / 1;
+    display: block;
     border-radius: 8px;
     object-fit: cover;
     background: var(--sv-paper-subtle);
@@ -770,5 +774,84 @@
   [data-sv-template="cart-v2"] :where(a, button, input, select, summary):focus-visible {
     outline: 2px solid var(--sv-ink);
     outline-offset: 2px;
+  }
+
+  /* Run 1-C (R1B-NB-02): Cart 4B Zero-CLS async hydration & Z1 I0 stillness lock */
+  .sv-cart-fsp-card {
+    min-height: 64px;
+    box-sizing: border-box;
+  }
+
+  [data-sv-template="cart-v2"]:not([data-sv-quote-timeout="true"]) .sv-cart-fsp-card[hidden] {
+    display: block;
+    visibility: hidden;
+    height: 64px;
+    min-height: 64px;
+    margin-bottom: 16px;
+    padding-block: 0;
+    border-width: 0;
+    overflow: hidden;
+  }
+
+  .sv-cart-sea-promo {
+    min-height: 48px;
+    box-sizing: border-box;
+  }
+
+  [data-sv-template="cart-v2"]:not([data-sv-quote-timeout="true"]) .sv-cart-sea-promo[data-sv-shipping-dynamic="carrier-resolution"][hidden] {
+    display: block;
+    visibility: hidden;
+    height: 48px;
+    min-height: 48px;
+    margin-bottom: 16px;
+    padding-block: 0;
+    border-width: 0;
+    overflow: hidden;
+  }
+
+  .sv-cart-row {
+    align-items: center;
+    min-height: 24px;
+  }
+
+  .sv-cart-row strong {
+    white-space: nowrap;
+  }
+
+  .sv-cart-ddp-line {
+    min-height: 18px;
+    line-height: 18px;
+  }
+
+  .sv-cart-ddp-line[hidden] {
+    display: block;
+    visibility: hidden;
+    height: 18px;
+    min-height: 18px;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  @media (min-width: 960px) {
+    [data-sv-cart-markers-card] {
+      min-height: 700px;
+    }
+  }
+
+  [data-sv-template="cart-v2"]:not([data-sv-cart-ready="true"]) .sv-cart-layout {
+    visibility: hidden;
+    min-height: 920px;
+  }
+
+  .sv-cart-postcode-head {
+    min-height: 28px;
+    align-items: center;
+  }
+
+  [data-sv-template="cart-v2"] [data-sv-zone="z1"],
+  [data-sv-template="cart-v2"] [data-sv-zone="Z1"],
+  [data-sv-template="cart-v2"] [data-sv-z-zone="Z1"] {
+    transition: none;
+    animation: none;
   }
 }

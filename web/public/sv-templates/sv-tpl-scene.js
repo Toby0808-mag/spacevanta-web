@@ -182,6 +182,7 @@
             titleSpan.textContent = it.title + ' · ' + (POOL_LABELS[it.pool_number] || '');
             left.appendChild(titleSpan);
             var right = document.createElement('strong');
+            right.setAttribute('data-sv-zone', 'z1');
             right.textContent = s.formatMoney(it.price_minor, st.market);
             li.appendChild(left);
             li.appendChild(right);

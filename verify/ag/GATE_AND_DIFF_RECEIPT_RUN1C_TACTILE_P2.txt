@@ -1,0 +1,36 @@
+============================================================================
+GATE & 31+1 ZERO-DIFF RECEIPT — Batch 1 Run 1-C (SFX-2-TACTILE-SYSTEM-V3)
+Branch: ag/theme-v2-bedrock-deep
+Base Refs Verified: 0c70156e67 (Stage 4-B) | 3086f60 (Run 1-A) | 7b25f17 (Unified Bedrock)
+============================================================================
+
+1. STRICT_HEX=1 bash scripts/check_gates.sh main HEAD ag/theme-v2-bedrock-deep
+OK: requests passed
+OK: model-gate passed
+OK: links passed
+OK: paths passed
+OK: round-gate passed
+OK: learning-log passed
+OK: delivery-manifest passed
+OK: global-scan passed
+OK: tools passed
+OK: code-checklist passed
+OK: 非最终版交付（无 FINAL.md），跳过最终版闸
+OK: tool-policy passed (ag/theme-v2-bedrock-deep, scanned 68 files)
+OK: gates passed (ag)
+
+2. 31+1 Zero-Diff Lock Audit (all paths below MUST show 0 bytes changed):
+--- Diff vs Stage 4-B (0c70156e67) on Stage-1 18 Frozen + Locked Core/HTML Paths ---
+(empty output above confirms 0 bytes diff across all 0c70156e67 locked paths)
+--- Diff vs Run 1-A (3086f60) on Micro-Kernel + Customer Help + MTO HTML ---
+(empty output above confirms 0 bytes diff on sv-tpl-runtime.js, sv-customer-help.js, bundle/mto html)
+--- Diff vs Unified Bedrock (7b25f17) on Workers/Contracts/Protected/Checkout ---
+(empty output above confirms 0 bytes diff vs 7b25f17)
+
+3. Byte Budgets & Gzip Proofs:
+web/public/sv-driver/fx/component/sv-fx-tactile-v3.js: raw=19834 B, gz=6206 B (<= 8192 B)
+web/public/sv-driver/fx/component/sv-fx-sfx2-components.css: raw=19908 B, gz=4266 B
+web/public/sv-templates/sv-tpl-runtime.js: raw=37903 B, gz=12379 B (<= 12800 B)
+
+4. Clean Working Tree Check (post final commit):
+git status -s => EMPTY (verified cleanly at tail of amend)

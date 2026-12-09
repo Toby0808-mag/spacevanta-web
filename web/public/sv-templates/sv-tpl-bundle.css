@@ -17,6 +17,8 @@
   }
 
   .sv-pool-chip {
+    position: relative;
+    overflow: visible;
     min-height: 30px;
     padding: 3px 10px;
     font: inherit;
@@ -72,7 +74,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 16px;
     font-size: 12px;
   }
 
@@ -226,6 +228,9 @@
     border-radius: 8px;
     object-fit: cover;
     border: 1px solid var(--sv-border-warm);
+    background: var(--sv-paper-subtle);
+    mix-blend-mode: multiply;
+    filter: brightness(0.98) contrast(0.996);
     flex-shrink: 0;
   }
 
@@ -325,5 +330,10 @@
     .sv-bundle-stage-backdrop--ca {
       padding: 16px 16px 96px;
     }
+  }
+
+  /* Run 1-C: >=16px physical clearance between non-Z1 ambient bar & Z1 quote strip */
+  .sv-spatial-ambient-bar {
+    margin-bottom: 18px;
   }
 }

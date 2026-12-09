@@ -1,0 +1,30 @@
+/* SpaceVanta · Bundle Series B (L3r2-B · L5@v03) PALETTE v1.3.0 Token Bridge
+ * Maps L5@v03 --svd-* semantic tokens directly from Theme v2.0 web/public/sv-dna/dna.css.
+ * STRICT_HEX=1 compliant: ZERO bare hex literals. */
+
+:root {
+  --svd-paper-2: var(--sv-paper-subtle);
+  --svd-white: var(--sv-surface-warm);
+  --svd-line: var(--sv-border-warm);
+  --svd-ink-soft: var(--sv-ink-muted);
+  --svd-deep-metal: color-mix(in srgb, var(--sv-gunmetal) 82%, var(--sv-ink));
+  --svd-pewter: color-mix(in srgb, var(--sv-silver) 76%, var(--sv-ink-muted));
+  --svd-slate: color-mix(in srgb, var(--sv-gunmetal) 58%, var(--sv-silver));
+  --svd-seam-deep: color-mix(in srgb, var(--sv-seam) 78%, var(--sv-ink));
+  --sv-sage-tint: var(--sv-verified-sage-bg);
+  --svd-s1: 4px;
+  --svd-s2: 8px;
+  --svd-s3: 14px;
+  --svd-s4: 20px;
+  --svd-r-sm: 8px;
+  --svd-r-md: 12px;
+  --svd-r-lg: 16px;
+  --svd-r-pill: 999px;
+  --svd-dur: 180ms;
+  --svd-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --svd-focus: 0 0 0 2px var(--sv-seam);
+}
+
+.sv-vf [hidden] {
+  display: none !important;
+}
