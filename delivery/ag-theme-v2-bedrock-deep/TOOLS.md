@@ -35,3 +35,7 @@ DATE: 2026-12-09
 - Authorized Tool Registry Scope: `T01, T04, T05, T09, T10, T12` (actually executed in this session: `T01, T04`).
 - `T01` (`node`, `python3`, `git`, `shasum`, `bash`): `node --check`, `delivery_final.py pack --strip web/ --scope web/ --kind chat` (`Stage4B_LiveCutover_WebIncrement_0c70156.zip`), `shasum -a 256` (`Stage4B_LiveCutover_SHA256SUMS.txt`), `learning_log.py`, `code_checklist.py`, `delivery_manifest.py make`, and `STRICT_HEX=1 bash scripts/check_gates.sh`.
 - `T04` (`playwright`): Dual-viewport `1440x900` & `375x812` live Worker integration verification (`us/gb/ca` repricing, 4+1 `/quote` modes, 4-state postcode & Remote surcharge, `SVCustomerHelp`, 3D `STATE_2_ASCENDED` FAB retreat, `3000ms` timeout drill, 8 PNG `0px #FFFFFF` audit).
+
+## Batch 1 · Run 1-A (104KB Runtime Cold/Hot Split & 4K Performance Series Bedrock)
+- `T01` (`node`, `python3`, `git`, `bash`): `node --check`, gzip micro-kernel budget check (`38,624 B raw / 12,186 B gz`), bare Hex / priority override scan, `learning_log.py`, `code_checklist.py`, `delivery_manifest.py`, and `STRICT_HEX=1 bash scripts/check_gates.sh`.
+- `T04` (`playwright` Chromium + WebKit + CDP): `3840x2160` 4K Desktop & `375x812 @ DPR3` Mobile 4× CPU throttle telemetry (`CLS: 0`, `longTasksOver50msCount: 0`, `p95InpMs <= 100ms`), `SVAssetTierNegotiator` 4-tier + L1 step-down, P-C FX skip, Stage 4-B 3-market/4-postcode regression, and 4 PNG `0px #FFFFFF` audit.

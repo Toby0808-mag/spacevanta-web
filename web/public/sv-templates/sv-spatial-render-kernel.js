@@ -339,9 +339,12 @@
       vp = d.acquireViewport(canvasHost, { stageId: stageId, allowHeadlessCanvasFallback: true });
       if (!vp || !vp.ok || !vp.canvas) return false;
       var mob = isMobile();
-      var dprCap = mob ? 1.5 : 1.75;
+      var neg = (global.SVAssetTierNegotiator && typeof global.SVAssetTierNegotiator.negotiate === 'function')
+        ? global.SVAssetTierNegotiator.negotiate()
+        : null;
+      var dprCap = neg ? neg.dprCap : 2.0;
       var fovDeg = mob ? 36 : 40;
-      var dpr = Math.min(global.devicePixelRatio || 1, dprCap);
+      var dpr = neg ? neg.effectiveWebglDpr : Math.min(global.devicePixelRatio || 1, dprCap);
       var rect = canvasHost.getBoundingClientRect();
       vp.canvas.width = Math.max(320, Math.round((rect.width || 640) * dpr));
       vp.canvas.height = Math.max(240, Math.round((rect.height || 360) * dpr));
@@ -673,7 +676,9 @@
           triangles: triCount,
           anisotropy: appliedAniso,
           rafState: canvasHost ? canvasHost.getAttribute('data-sv-raf-state') : 'idle-paused',
-          dprCap: isMobile() ? 1.5 : 1.75,
+          dprCap: (global.SVAssetTierNegotiator && typeof global.SVAssetTierNegotiator.negotiate === 'function')
+            ? global.SVAssetTierNegotiator.negotiate().dprCap
+            : 2.0,
           fovDeg: isMobile() ? 36 : 40,
           subjectWidthRatio: lastSubjectWidthRatio,
           lineageMProfile: prof,

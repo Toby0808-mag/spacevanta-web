@@ -6,10 +6,12 @@ REDELIVERY: no
 A|verify/ag/ANCHOR_STAGE4A_R1_V1.1.md
 A|verify/ag/ANCHOR_STAGE4A_WAVEFX2_TO_4B.md
 A|verify/ag/ANCHOR_STAGE4B_TO_BATCH1.md
+A|verify/ag/GATE_AND_DIFF_RECEIPT_RUN1A_PERF_4K.txt
 A|verify/ag/GATE_AND_DIFF_RECEIPT_STAGE4B.txt
 A|verify/ag/PATCH_R1_STAGE4A_BEDROCK.md
 A|verify/ag/PATCH_R2_STAGE4A_VISUAL.md
 A|verify/ag/REQ_CODEX_STAGE4B_SECURITY_R1.md
+A|verify/ag/VERIFY_RUN1A_PERF_4K.md
 A|verify/ag/VERIFY_STAGE4A_BATCH1_VISUAL_COPY_SEO.md
 A|verify/ag/VERIFY_STAGE4A_BATCH2_INTERACTION_3PROP.md
 A|verify/ag/VERIFY_STAGE4B_LIVE_CUTOVER.md
@@ -26,6 +28,11 @@ A|verify/ag/VERIFY_THEME_V2_STAGE4A_R2.md
 A|verify/ag/VERIFY_THEME_V2_UNIFIED_BEDROCK.md
 A|verify/ag/VERIFY_WAVE_FX1_SFX2_COMPONENTS.md
 A|verify/ag/VERIFY_WAVE_FX2_PAGE_3D_FUSION.md
+A|verify/ag/run1a_perf_4k_report.json
+A|verify/ag/screenshots/run1a-perf-4k/01_run1a_home_4k_desktop_3840x2160.png
+A|verify/ag/screenshots/run1a-perf-4k/02_run1a_home_retina4k_mobile_375x812_dpr3.png
+A|verify/ag/screenshots/run1a-perf-4k/03_run1a_bundle_4k_stage_desktop_1440x900.png
+A|verify/ag/screenshots/run1a-perf-4k/04_run1a_cart_zero_regression_desktop_1440x900.png
 A|verify/ag/screenshots/stage4a-batch1/01_home_en_us_desktop_1440x900.png
 A|verify/ag/screenshots/stage4a-batch1/02_home_en_ca_desktop_1440x900.png
 A|verify/ag/screenshots/stage4a-batch1/03_trust_policy_desktop_1440x900.png
@@ -201,6 +208,8 @@ A|web/public/sv-templates/sv-tpl-peripheral.css
 A|web/public/sv-templates/sv-tpl-peripheral.js
 A|web/public/sv-templates/sv-tpl-privilege.css
 A|web/public/sv-templates/sv-tpl-privilege.js
+A|web/public/sv-templates/sv-tpl-runtime-audit.js
+A|web/public/sv-templates/sv-tpl-runtime-commerce.js
 A|web/public/sv-templates/sv-tpl-runtime.js
 A|web/public/sv-templates/sv-tpl-scene.css
 A|web/public/sv-templates/sv-tpl-scene.js

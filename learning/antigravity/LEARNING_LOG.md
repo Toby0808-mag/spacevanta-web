@@ -22,6 +22,7 @@ REVIEW|2026-12-08 11:14|ag/theme-v2-bedrock-deep|debox,frame-clock,fx-source-v11
 REVIEW|2026-12-08 20:16|ag/theme-v2-bedrock-deep|batch1,copy-v22,palette-v2,pool12,seo-v25,visual|0
 REVIEW|2026-12-08 20:31|stage4a-batch2,sfx2,motion,frame-clock,bundle|-|0
 REVIEW|2026-12-09 14:05|ag/theme-v2-bedrock-deep|customer-help,postcode-gate,shipping-quote,stage4b,worker-cutover|0
+REVIEW|2026-12-09 19:22|ag/theme-v2-bedrock-deep|cdp-telemetry,code-split,perf-4k|0
 <!-- /REVIEWS -->
 
 ## 3. 尝试 TRIES（TRY|id|时间|分支|结果|标签|目标|要点（失败点/通过点）|与已失败路线的不同）
@@ -49,6 +50,7 @@ TRY|T0020|2026-12-09 11:37|ag/theme-v2-bedrock-deep|PASS|craft-portal-mobile,her
 TRY|T0021|2026-12-09 12:45|ag/theme-v2-bedrock-deep|PASS|anchor-4b,l5v03,stage4a-bedrock-pack,wave-fx2|Pack Stage 4-A + Wave FX-2 frozen web increment at b37dff1 and open Stage 4-A -> Stage 4-B handoff anchor|Packed 7b25f17..b37dff1 stripped web increment zip (4 added, 29 replaced, 0 deleted; sha256 b483547328a63ab0dc1205fddccc467f2812878e162b20acc2a73522597bbd70) with 0 bytes diff to web/ code, theme.config.json, and 18 frozen files; anchored Stage 4-B 6-worker cutover runway under allowed ag paths|-
 TRY|T0022|2026-12-09 14:37|ag/theme-v2-bedrock-deep|PASS|customer-help,postcode-gate,shipping-quote,stage4b,worker-cutover|Stage 4-B live Bundle + Shipping cutover, 4-state postcode gate with independent Remote surcharge, and global SVCustomerHelp drawer|Explicit worker origin allowlist without wildcards, reqSeq Fail-Open postcode gate, and dynamic-excluded SEO shell hashing keep all 12 gates green|-
 TRY|T0023|2026-12-09 15:19|ag/theme-v2-bedrock-deep|PASS|ascension-retreat,customer-help,patch-r1,repricing,stage4b|PATCH-S4B-R1: WhatsApp ink lock, help FAB hide on open and STATE_2_ASCENDED, bundle stage framing, CA dietary filter hide, 39-SKU image backfill, and cross-market GBP/CAD repricing|MutationObserver must guard idempotent hidden writes to prevent microtask infinite loop; CSS flex 0 0 460px keeps bundle stage framed above the fold|-
+TRY|T0024|2026-12-09 20:33|ag/theme-v2-bedrock-deep|PASS|cdp-telemetry,code-split,perf-4k|Run 1-A 104KB Runtime冷热剥离与全面4K性能系列底座|微核压缩至38624B raw/12186B gz，修复sv-customer-help全局MutationObserver重排与Hero局部contain布局隔离，双端4K响应式srcset与Negotiator锁定4K封存6K-12K，4x节流零长任务且全路由CLS=0|-
 <!-- /TRIES -->
 
 ## 4. 成功记录 SUCCESS（SUCC|id|时间|标签|下轮/其他方向可走）

@@ -461,14 +461,19 @@
           if (imgUrl) {
             var img = document.createElement('img');
             img.className = 'sv-cart-thumb';
-            img.src = imgUrl;
             img.alt = it.title;
-            img.onerror = function () {
-              if (!this.dataset.svFallbackTried) {
-                this.dataset.svFallbackTried = '1';
-                this.src = it.pool_number === 5 ? '/public/sv-copy/samples/pool5-monogram-4000k.webp' : '/public/sv-copy/samples/pool4-tabletop-4000k.webp';
-              }
-            };
+            var boxFb = it.pool_number === 5 ? '/public/sv-copy/samples/pool5-monogram-4000k.webp' : '/public/sv-copy/samples/pool4-tabletop-4000k.webp';
+            if (rt && typeof rt.apply4kResponsiveImage === 'function') {
+              rt.apply4kResponsiveImage(img, imgUrl, { slot: 'cart-thumb', fallbackSrc: boxFb });
+            } else {
+              img.src = imgUrl;
+              img.onerror = function () {
+                if (!this.dataset.svFallbackTried) {
+                  this.dataset.svFallbackTried = '1';
+                  this.src = boxFb;
+                }
+              };
+            }
             left.appendChild(img);
           }
           var txt = document.createElement('span');
@@ -501,14 +506,19 @@
           if (sImgUrl) {
             var sImg = document.createElement('img');
             sImg.className = 'sv-cart-thumb';
-            sImg.src = sImgUrl;
             sImg.alt = it.title;
-            sImg.onerror = function () {
-              if (!this.dataset.svFallbackTried) {
-                this.dataset.svFallbackTried = '1';
-                this.src = it.fulfillment_type === 'air_only' ? '/public/sv-copy/samples/scene-choco-4000k.webp' : '/public/sv-copy/samples/pool5-monogram-4000k.webp';
-              }
-            };
+            var stFb = it.fulfillment_type === 'air_only' ? '/public/sv-copy/samples/scene-choco-4000k.webp' : '/public/sv-copy/samples/pool5-monogram-4000k.webp';
+            if (rt && typeof rt.apply4kResponsiveImage === 'function') {
+              rt.apply4kResponsiveImage(sImg, sImgUrl, { slot: 'cart-thumb', fallbackSrc: stFb });
+            } else {
+              sImg.src = sImgUrl;
+              sImg.onerror = function () {
+                if (!this.dataset.svFallbackTried) {
+                  this.dataset.svFallbackTried = '1';
+                  this.src = stFb;
+                }
+              };
+            }
             left.appendChild(sImg);
           }
           var sTxt = document.createElement('span');

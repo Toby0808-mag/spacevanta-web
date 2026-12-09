@@ -131,6 +131,16 @@
     return isFinite(minGap) ? Math.round(minGap) : 24;
   }
 
+  var layoutEpoch = 0;
+  var epochListenersBound = false;
+  function ensureLayoutEpochListeners() {
+    if (epochListenersBound) return;
+    epochListenersBound = true;
+    var bump = function () { layoutEpoch++; };
+    global.addEventListener('scroll', bump, { passive: true });
+    global.addEventListener('resize', bump, { passive: true });
+  }
+
   /* ==========================================================================
    * 1. SFX-4-HERO-GLASS (Homepage Hero 4-Layer Optical Depth)
    * ========================================================================== */
@@ -139,6 +149,7 @@
     if (!stage || isPolicyLiteOrExcludedPage() || stage.getAttribute('data-sv-hero-glass-bound') === 'true') return;
     stage.setAttribute('data-sv-hero-glass-bound', 'true');
     state.heroGlass.mounted = true;
+    ensureLayoutEpochListeners();
 
     var tier = resolveTier();
     if (tier !== 'r3') {
@@ -153,16 +164,35 @@
     var curRx = 0, curRy = 0, curTx = 0, curTy = 0, curScroll = 0;
     var idleTimer = null;
     var clockId = 'sfx4-hero-glass';
+    var cachedRect = null;
+    var cachedRectEpoch = -1;
 
+    function getStageRect() {
+      if (!cachedRect || cachedRectEpoch !== layoutEpoch) {
+        cachedRect = stage.getBoundingClientRect();
+        cachedRectEpoch = layoutEpoch;
+      }
+      return cachedRect;
+    }
+
+    var lastAppliedSig = '';
     function applyVars() {
-      stage.style.setProperty('--sv-hg-rx', curRx.toFixed(2) + 'deg');
-      stage.style.setProperty('--sv-hg-ry', curRy.toFixed(2) + 'deg');
-      stage.style.setProperty('--sv-hg-tx', curTx.toFixed(2) + 'px');
-      stage.style.setProperty('--sv-hg-ty', curTy.toFixed(2) + 'px');
-      stage.style.setProperty('--sv-hg-scroll-y', curScroll.toFixed(2) + 'px');
-      state.heroGlass.lastRx = Number(curRx.toFixed(2));
-      state.heroGlass.lastRy = Number(curRy.toFixed(2));
-      state.heroGlass.lastScrollY = Number(curScroll.toFixed(2));
+      var rxS = curRx.toFixed(2);
+      var ryS = curRy.toFixed(2);
+      var txS = curTx.toFixed(2);
+      var tyS = curTy.toFixed(2);
+      var scS = curScroll.toFixed(2);
+      var sig = rxS + '|' + ryS + '|' + txS + '|' + tyS + '|' + scS;
+      if (sig === lastAppliedSig) return;
+      lastAppliedSig = sig;
+      stage.style.setProperty('--sv-hg-rx', rxS + 'deg');
+      stage.style.setProperty('--sv-hg-ry', ryS + 'deg');
+      stage.style.setProperty('--sv-hg-tx', txS + 'px');
+      stage.style.setProperty('--sv-hg-ty', tyS + 'px');
+      stage.style.setProperty('--sv-hg-scroll-y', scS + 'px');
+      state.heroGlass.lastRx = Number(rxS);
+      state.heroGlass.lastRy = Number(ryS);
+      state.heroGlass.lastScrollY = Number(scS);
     }
 
     function onClockTick() {
@@ -198,9 +228,15 @@
     }
 
     if (canHover()) {
+      stage.addEventListener('pointerenter', function () {
+        cachedRect = stage.getBoundingClientRect();
+        cachedRectEpoch = layoutEpoch;
+      }, { passive: true });
+
       stage.addEventListener('pointermove', function (e) {
         if (resolveTier() !== 'r3' || is3DStageBusy()) return;
-        var rect = stage.getBoundingClientRect();
+        if (e.target && e.target.closest && e.target.closest('button, a, [data-sv-hero-hp], [data-sv-hero-hp-card]')) return;
+        var rect = getStageRect();
         if (!rect.width || !rect.height) return;
         var nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
         var ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
@@ -212,6 +248,7 @@
       }, { passive: true });
 
       stage.addEventListener('pointerleave', function () {
+        cachedRect = null;
         targetRx = 0; targetRy = 0; targetTx = 0; targetTy = 0;
         curRx = 0; curRy = 0; curTx = 0; curTy = 0;
         applyVars();
@@ -222,10 +259,11 @@
     global.addEventListener('scroll', function () {
       if (resolveTier() !== 'r3' || is3DStageBusy()) return;
       var sy = Math.min(480, Math.max(0, global.scrollY || 0));
-      targetScroll = Math.max(-16, Math.min(16, (sy / 480) * 14));
-      curScroll = targetScroll;
+      var nextScroll = Math.max(-16, Math.min(16, (sy / 480) * 14));
+      if (Math.abs(nextScroll - curScroll) < 0.05) return;
+      targetScroll = nextScroll;
+      curScroll = nextScroll;
       applyVars();
-      pokeClock();
     }, { passive: true });
   }
 
@@ -234,6 +272,7 @@
    * ========================================================================== */
   function mountSpatialCards(root) {
     if (isPolicyLiteOrExcludedPage() || resolveTier() !== 'r3' || !canHover()) return;
+    ensureLayoutEpochListeners();
     var candidates = (root || document).querySelectorAll(
       '.sv-home-funnel__item, .sv-editorial-figure, .sv-journal-card, [data-sv-fx-carrier="inline:spatial-card-plane"]'
     );
@@ -246,23 +285,45 @@
       card.setAttribute('data-sv-fx-spatial-card', 'true');
       state.spatialCards.boundCount++;
 
+      var cardRect = null;
+      var cardEpoch = -1;
+      var rafPending = false;
+      var nextRx = 0;
+      var nextRy = 0;
+
+      card.addEventListener('pointerenter', function () {
+        cardRect = card.getBoundingClientRect();
+        cardEpoch = layoutEpoch;
+      }, { passive: true });
+
       card.addEventListener('pointermove', function (e) {
         if (resolveTier() !== 'r3' || is3DStageBusy()) return;
-        var rect = card.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        var nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-        var ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-        var ry = Math.max(-3, Math.min(3, nx * 2.8));
-        var rx = Math.max(-3, Math.min(3, -ny * 2.8));
-        card.style.setProperty('--sv-card-rx', rx.toFixed(2) + 'deg');
-        card.style.setProperty('--sv-card-ry', ry.toFixed(2) + 'deg');
-        if (!card.classList.contains('is-sv-card-tilting')) {
-          card.classList.add('is-sv-card-tilting');
-          state.spatialCards.activeTiltCount++;
+        if (!cardRect || cardEpoch !== layoutEpoch) {
+          cardRect = card.getBoundingClientRect();
+          cardEpoch = layoutEpoch;
+        }
+        if (!cardRect.width || !cardRect.height) return;
+        var nx = ((e.clientX - cardRect.left) / cardRect.width) * 2 - 1;
+        var ny = ((e.clientY - cardRect.top) / cardRect.height) * 2 - 1;
+        nextRy = Math.max(-3, Math.min(3, nx * 2.8));
+        nextRx = Math.max(-3, Math.min(3, -ny * 2.8));
+        if (!rafPending) {
+          rafPending = true;
+          global.requestAnimationFrame(function () {
+            rafPending = false;
+            card.style.setProperty('--sv-card-rx', nextRx.toFixed(2) + 'deg');
+            card.style.setProperty('--sv-card-ry', nextRy.toFixed(2) + 'deg');
+            if (!card.classList.contains('is-sv-card-tilting')) {
+              card.classList.add('is-sv-card-tilting');
+              state.spatialCards.activeTiltCount++;
+            }
+          });
         }
       }, { passive: true });
 
       card.addEventListener('pointerleave', function () {
+        cardRect = null;
+        rafPending = false;
         card.classList.remove('is-sv-card-tilting');
         card.style.removeProperty('--sv-card-rx');
         card.style.removeProperty('--sv-card-ry');

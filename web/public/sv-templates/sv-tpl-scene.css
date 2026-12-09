@@ -344,4 +344,15 @@
       text-align: center;
     }
   }
+
+  /* Run 1-A: Below-the-fold content-visibility: auto */
+  .sv-scene-mto-funnel {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 180px;
+  }
+
+  .sv-scene-seo-band {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 160px;
+  }
 }

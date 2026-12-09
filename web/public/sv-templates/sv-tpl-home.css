@@ -85,9 +85,14 @@
 
   [data-sv-template="home-v2"] .sv-home-hero__meta {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
+    min-height: 28px;
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     font-size: 12px;
     color: var(--sv-ink-muted);
     padding-top: 8px;
@@ -380,6 +385,7 @@
     z-index: 5;
     display: grid;
     gap: 6px;
+    contain: layout style paint;
   }
 
   [data-sv-template="home-v2"] .sv-home-hotspot-card[hidden] {
@@ -512,5 +518,37 @@
     [data-sv-template="home-v2"] .sv-home-seo-mobile {
       display: block;
     }
+  }
+
+  [data-sv-template="home-v2"] .sv-home-hero__media,
+  [data-sv-template="home-v2"] .sv-home-hotspots {
+    contain: layout style;
+  }
+
+  [data-sv-template="home-v2"] .sv-home-scene__visual,
+  [data-sv-template="home-v2"] .sv-home-scene__panel {
+    contain: layout style paint;
+  }
+
+  /* Run 1-A: Base sync button geometry for .sv-craft-portal-trigger (0 CLS on async FX CSS load) */
+  .sv-craft-portal-trigger {
+    margin-top: 14px;
+    appearance: none;
+    display: inline-block;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--sv-border-warm);
+    background: var(--sv-paper);
+    color: var(--sv-ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Run 1-A: Below-the-fold content-visibility: auto (static SEO grid, 0 footer layout shift) */
+  [data-sv-template="home-v2"] .sv-home-seo-desktop {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 130px;
   }
 }

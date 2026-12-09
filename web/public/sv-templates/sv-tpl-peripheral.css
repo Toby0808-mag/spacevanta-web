@@ -748,4 +748,28 @@
       min-height: 0;
     }
   }
+
+  /* Run 1-A: Below-the-fold content-visibility: auto */
+  .sv-about-step:nth-child(n+3) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 112px;
+  }
+
+  .sv-journal-card:nth-child(n+2) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 280px;
+  }
+
+  .sv-lab-row:nth-child(n+9) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 136px;
+  }
+
+  [data-sv-lab-count] {
+    min-height: 20px;
+  }
+
+  [data-sv-lab-grid] {
+    min-height: 860px;
+  }
 }

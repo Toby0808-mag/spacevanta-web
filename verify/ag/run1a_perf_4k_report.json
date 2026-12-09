@@ -1,0 +1,713 @@
+{
+  "schema_version": "1.0.0",
+  "run": "Run 1-A (4K Perf & Cold/Hot Split)",
+  "branch": "ag/theme-v2-bedrock-deep",
+  "generated_at": "2026-12-09T12:32:31.604Z",
+  "skills_and_automation_preflight": {
+    "active_skills_in_workspace": [
+      "sv-palette-v2-and-softfx",
+      "sv-perf-4k-cdp",
+      "sv-tactile-physics-p2",
+      "sv-vision-optical-fx3",
+      "sv-visual-oppression-p1"
+    ],
+    "workflow_active": ".agent/workflows/sv-precision-autorun.md",
+    "tool_policy_version": "v4.2",
+    "tool_policy_allowed_keys": [
+      "T01",
+      "T03",
+      "T04",
+      "T05",
+      "T07",
+      "T08"
+    ],
+    "local_cli_readonly_probe": {
+      "node": "v22.23.4",
+      "sips": "/usr/bin/sips",
+      "gltf_transform": "4.5.1"
+    }
+  },
+  "cold_hot_split_ledger": {
+    "sv_tpl_runtime_js": {
+      "baseline_0c70156": {
+        "rawBytes": 104294,
+        "gzipBytes": 24729
+      },
+      "micro_kernel_after": {
+        "rawBytes": 38624,
+        "gzipBytes": 12186
+      },
+      "rawReductionBytes": 65670,
+      "gzipReductionBytes": 12543,
+      "targetBudgetMet": true
+    },
+    "async_chunks": {
+      "sv-tpl-runtime-commerce.js": {
+        "rawBytes": 58796,
+        "gzipBytes": 13667
+      },
+      "sv-tpl-runtime-audit.js": {
+        "rawBytes": 5300,
+        "gzipBytes": 1964
+      }
+    },
+    "home_first_screen_js_total": {
+      "before": {
+        "rawBytes": 469901,
+        "gzipBytes": 119018
+      },
+      "after": {
+        "rawBytes": 404231,
+        "gzipBytes": 106475
+      },
+      "saved": {
+        "rawBytes": 65670,
+        "gzipBytes": 12543
+      }
+    },
+    "bundle_first_screen_js_total": {
+      "before": {
+        "rawBytes": 486877,
+        "gzipBytes": 121688
+      },
+      "after": {
+        "rawBytes": 421207,
+        "gzipBytes": 109145
+      },
+      "saved": {
+        "rawBytes": 65670,
+        "gzipBytes": 12543
+      }
+    },
+    "cart_first_screen_js_total": {
+      "before": {
+        "rawBytes": 280953,
+        "gzipBytes": 68749
+      },
+      "after": {
+        "rawBytes": 215283,
+        "gzipBytes": 56206
+      },
+      "saved": {
+        "rawBytes": 65670,
+        "gzipBytes": 12543
+      }
+    },
+    "deferred_out_of_pre_lcp": {
+      "sv-customer-help.js": {
+        "rawBytes": 21102,
+        "gzipBytes": 6226
+      },
+      "sv-tpl-runtime-audit.js": {
+        "rawBytes": 5300,
+        "gzipBytes": 1964
+      },
+      "sv-tpl-runtime-commerce.js_idle_on_home": {
+        "rawBytes": 58796,
+        "gzipBytes": 13667
+      },
+      "preLcpDeferredSkippedOnHome": true,
+      "preLcpScriptCountHome": 14
+    }
+  },
+  "cdp_4k_dual_end_telemetry": {
+    "cpu_throttle_rate": 4,
+    "desktop_3840x2160_home": {
+      "lcpMs": 541.8,
+      "cls": 0,
+      "shiftEntries": [],
+      "overflowX": 0,
+      "longTasksOver50msCount": 0,
+      "longTasks": [],
+      "p95InpMs": 63.5,
+      "cdpMetrics": {
+        "LayoutDuration": 0.100605,
+        "RecalcStyleDuration": 0.068791,
+        "ScriptDuration": 0.078904,
+        "TaskDuration": 0.8105,
+        "JSHeapUsedSize": 2444448,
+        "JSHeapTotalSize": 5029888
+      },
+      "heroImg": {
+        "currentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=3840&h=3840",
+        "srcset": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=640&h=640 640w, cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=1280&h=1280 1280w, cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=2048&h=2048 2048w, cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=3840&h=3840 3840w",
+        "sizes": "(max-width: 959px) 1280px, 100vw",
+        "loading": "eager",
+        "fetchpriority": "high",
+        "naturalWidth": 2048
+      },
+      "sceneImg": {
+        "currentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=3840&h=3840",
+        "loading": "lazy",
+        "naturalWidth": 2048
+      }
+    },
+    "mobile_375x812_dpr3_home": {
+      "lcpMs": 496.6,
+      "cls": 0,
+      "shiftEntries": [],
+      "overflowX": 0,
+      "longTasksOver50msCount": 0,
+      "longTasks": [],
+      "cdpMetrics": {
+        "LayoutDuration": 0.066891,
+        "RecalcStyleDuration": 0.084025,
+        "ScriptDuration": 0.040608,
+        "TaskDuration": 0.311501,
+        "JSHeapUsedSize": 2429000,
+        "JSHeapTotalSize": 5029888
+      },
+      "heroImg": {
+        "currentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=3840&h=3840",
+        "srcset": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=640&h=640 640w, cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=1280&h=1280 1280w, cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=2048&h=2048 2048w, cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=3840&h=3840 3840w",
+        "sizes": "(max-width: 959px) 1280px, 100vw",
+        "loading": "eager",
+        "fetchpriority": "high",
+        "naturalWidth": 682
+      },
+      "webkit_parity": {
+        "dpr": 3,
+        "overflowX": 0,
+        "heroCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=3840&h=3840"
+      }
+    },
+    "bundle_1440x900_4x_throttle": {
+      "cls": 0,
+      "shiftEntries": [],
+      "longTasksOver50msCount": 0,
+      "longTasks": [],
+      "p95InpMs": 33.9,
+      "stageThumb": {
+        "currentSrc": "http://127.0.0.1:57988/public/sv-copy/samples/home-hero-4000k.webp?w=640",
+        "loading": "lazy",
+        "decoding": "async",
+        "sizes": "(max-width: 959px) 72px, 96px"
+      }
+    },
+    "below_fold_content_visibility_cls": {
+      "/pages/routines": {
+        "cls": 0,
+        "shiftEntries": []
+      },
+      "/pages/about": {
+        "cls": 0,
+        "shiftEntries": []
+      },
+      "/blogs/journal": {
+        "cls": 0,
+        "shiftEntries": []
+      },
+      "/pages/quality-lab-reports": {
+        "cls": 0,
+        "shiftEntries": []
+      }
+    }
+  },
+  "negotiator_4k_series_proof": {
+    "desktop_PA": {
+      "performanceTier": "P-A",
+      "deviceClass": "desktop-pa",
+      "tier": "L3_SPATIAL_R3_R4_4K_SERIES",
+      "activePerformanceSeries": "4k",
+      "reservedFutureSeries": [
+        "6k",
+        "8k",
+        "12k"
+      ],
+      "allowAbove4k": false,
+      "allowedLod": "4k",
+      "maxTexturePx": 4096,
+      "allow8k12k": false,
+      "dprCap": 2,
+      "adaptiveWebglDprRange": [
+        1,
+        2
+      ],
+      "cssRetinaNativeDpr": 1,
+      "effectiveWebglDpr": 1,
+      "l1StepDownDpr": 1,
+      "skipExternalFxScripts": false,
+      "fovDeg": 40,
+      "rendererBackend": "webgl2",
+      "arSlot": {
+        "tier": "L4_AR_ENHANCED_RESERVED_EMPTY",
+        "supported": false,
+        "reserved": true
+      }
+    },
+    "mobile_PA": {
+      "performanceTier": "P-A",
+      "deviceClass": "mobile-pa",
+      "tier": "L3_SPATIAL_R3_R4_4K_SERIES",
+      "activePerformanceSeries": "4k",
+      "reservedFutureSeries": [
+        "6k",
+        "8k",
+        "12k"
+      ],
+      "allowAbove4k": false,
+      "allowedLod": "4k",
+      "maxTexturePx": 4096,
+      "allow8k12k": false,
+      "dprCap": 2,
+      "adaptiveWebglDprRange": [
+        1.5,
+        2
+      ],
+      "cssRetinaNativeDpr": 3,
+      "effectiveWebglDpr": 2,
+      "l1StepDownDpr": 1,
+      "skipExternalFxScripts": false,
+      "fovDeg": 36,
+      "rendererBackend": "webgl2",
+      "arSlot": {
+        "tier": "L4_AR_ENHANCED_RESERVED_EMPTY",
+        "supported": false,
+        "reserved": true
+      }
+    },
+    "mobile_PA_L1_step_down": {
+      "performanceTier": "P-A",
+      "deviceClass": "mobile-pa",
+      "tier": "L3_SPATIAL_R3_R4_4K_SERIES",
+      "activePerformanceSeries": "4k",
+      "reservedFutureSeries": [
+        "6k",
+        "8k",
+        "12k"
+      ],
+      "allowAbove4k": false,
+      "allowedLod": "4k",
+      "maxTexturePx": 4096,
+      "allow8k12k": false,
+      "dprCap": 2,
+      "adaptiveWebglDprRange": [
+        1.5,
+        2
+      ],
+      "cssRetinaNativeDpr": 3,
+      "effectiveWebglDpr": 1,
+      "l1StepDownDpr": 1,
+      "skipExternalFxScripts": false,
+      "fovDeg": 36,
+      "rendererBackend": "webgl2",
+      "arSlot": {
+        "tier": "L4_AR_ENHANCED_RESERVED_EMPTY",
+        "supported": false,
+        "reserved": true
+      }
+    },
+    "tier_PB": {
+      "performanceTier": "P-B",
+      "deviceClass": "mobile-pb",
+      "tier": "L2_HOTSPOT_R2",
+      "activePerformanceSeries": "4k",
+      "reservedFutureSeries": [
+        "6k",
+        "8k",
+        "12k"
+      ],
+      "allowAbove4k": false,
+      "allowedLod": "2k",
+      "maxTexturePx": 2048,
+      "allow8k12k": false,
+      "dprCap": 1.5,
+      "effectiveWebglDpr": 1.5,
+      "skipExternalFxScripts": false,
+      "fovDeg": 36,
+      "rendererBackend": "webgl2",
+      "arSlot": {
+        "tier": "L4_AR_ENHANCED_RESERVED_EMPTY",
+        "supported": false,
+        "reserved": true
+      }
+    },
+    "tier_PC": {
+      "performanceTier": "P-C",
+      "deviceClass": "mobile-pc",
+      "tier": "L1_BASE_R1",
+      "activePerformanceSeries": "4k",
+      "reservedFutureSeries": [
+        "6k",
+        "8k",
+        "12k"
+      ],
+      "allowAbove4k": false,
+      "allowedLod": "1k",
+      "maxTexturePx": 1024,
+      "allow8k12k": false,
+      "dprCap": 1,
+      "effectiveWebglDpr": 1,
+      "skipExternalFxScripts": true,
+      "fovDeg": 36,
+      "rendererBackend": "webgl2",
+      "arSlot": {
+        "tier": "L4_AR_ENHANCED_RESERVED_EMPTY",
+        "supported": false,
+        "reserved": true
+      }
+    },
+    "pc_physical_skip_verified": {
+      "skippedExternalFxScripts": true,
+      "domAttr": "p-c-tier",
+      "fxTier": "r1",
+      "heroHasAbove1280InSrcset": false
+    },
+    "above4kRequestsCount": 0
+  },
+  "stage4b_zero_regression": {
+    "bundle_markets": {
+      "en-us": {
+        "rowCount": 39,
+        "dietaryPills": 4,
+        "quoteStrip": "Active Box #1: 3/6 pieces · 5% Routine Saving (SV-ROUTINE-5) unlocked · Est. $135.85",
+        "z1Total": "$135.85",
+        "hasHkd": false,
+        "hasCocoa": false,
+        "stageThumb": {
+          "currentSrc": "http://127.0.0.1:57988/public/sv-copy/samples/home-hero-4000k.webp?w=640",
+          "loading": "lazy",
+          "decoding": "async",
+          "sizes": "(max-width: 959px) 72px, 96px"
+        }
+      },
+      "en-gb": {
+        "rowCount": 39,
+        "dietaryPills": 4,
+        "quoteStrip": "Active Box #1: 3/6 pieces · 5% Routine Saving (SV-ROUTINE-5) unlocked · Est. £108.68",
+        "z1Total": "£108.68",
+        "hasHkd": false,
+        "hasCocoa": false,
+        "stageThumb": {
+          "currentSrc": "http://127.0.0.1:57988/public/sv-copy/samples/home-hero-4000k.webp?w=640",
+          "loading": "lazy",
+          "decoding": "async",
+          "sizes": "(max-width: 959px) 72px, 96px"
+        }
+      },
+      "en-ca": {
+        "rowCount": 14,
+        "dietaryPills": 0,
+        "quoteStrip": "Active Box #1: 0/6 pieces · Drop 3 to 6 curated essentials into the 3D tray (Routine Saving 5%–10%) · Est. C$0.00",
+        "z1Total": "C$0.00",
+        "hasHkd": false,
+        "hasCocoa": false,
+        "stageThumb": {
+          "currentSrc": "http://127.0.0.1:57988/public/sv-copy/samples/pool4-tabletop-4000k.webp?w=640",
+          "loading": "lazy",
+          "decoding": "async",
+          "sizes": "(max-width: 959px) 72px, 96px"
+        }
+      }
+    },
+    "cart_us_standard": {
+      "market": "en-us",
+      "postcodeStatus": "standard",
+      "postalCode": "10001",
+      "reqSeq": 3,
+      "timedOutFallback": false,
+      "checkoutLocked": false,
+      "breakdown": {
+        "ok": true,
+        "isRestricted": false,
+        "isCombineConflict": false,
+        "isRemoteArea": false,
+        "areaState": "STANDARD",
+        "areaReason": "default-standard",
+        "unavailableMethodGroups": [],
+        "baseShippingMinor": 0,
+        "remoteSurchargeMinor": 0,
+        "allBaseFree": true,
+        "remoteFeeLookupRequired": false,
+        "remoteNotice": null,
+        "groupSummaries": [
+          {
+            "key": "regular",
+            "label": "Regular Parcel",
+            "serviceName": "Standard Sea Shipping",
+            "capability": "sea",
+            "etaLabel": "about 25 business days after sailing",
+            "baseMinor": 0,
+            "remoteMinor": 0,
+            "free": true,
+            "selectedMethod": "sea"
+          }
+        ],
+        "primaryTrack": {
+          "capability": "sea",
+          "thresholdUsdMinor": 5500,
+          "thresholdLocalMinor": 5500,
+          "remainingUsdMinor": 0,
+          "remainingLocalMinor": 0,
+          "unlocked": true,
+          "approximate": false,
+          "progress": 1,
+          "includedWeightKg": null,
+          "excessWeightKg": null
+        },
+        "etaSummary": "about 25 business days after sailing",
+        "bundleSeaPerk": {
+          "active": false,
+          "eligible": false,
+          "reason": "combined-sea-not-requested",
+          "combinedRequested": false,
+          "thresholdConfigured": true,
+          "tiers": [
+            {
+              "minUnits": 4,
+              "discountUsd": 2
+            },
+            {
+              "minUnits": 5,
+              "discountUsd": 5
+            },
+            {
+              "minUnits": 6,
+              "freeBaseSea": true
+            }
+          ],
+          "applied": null
+        },
+        "festival": {
+          "active": false
+        }
+      }
+    },
+    "cart_ca_remote": {
+      "diag": {
+        "market": "en-ca",
+        "postcodeStatus": "remote",
+        "postalCode": "Y1A 1A1",
+        "reqSeq": 3,
+        "timedOutFallback": false,
+        "checkoutLocked": false,
+        "breakdown": {
+          "ok": true,
+          "isRestricted": false,
+          "isCombineConflict": false,
+          "isRemoteArea": true,
+          "areaState": "REMOTE",
+          "areaReason": "ups-canada-domestic-area-postal-code",
+          "unavailableMethodGroups": [],
+          "baseShippingMinor": 0,
+          "remoteSurchargeMinor": 10000,
+          "allBaseFree": true,
+          "remoteFeeLookupRequired": false,
+          "remoteNotice": {
+            "message": "Remote-area carrier charges may need confirmation before dispatch. Confirmed UK air, Canada sea and Australia sea fees are included where applicable; US and UK sea fees require the carrier or forwarder lookup.",
+            "feeLookupRequired": false,
+            "feeLookupRequiredServices": [],
+            "feeIncludedServices": [
+              "sea"
+            ],
+            "country": "CA",
+            "remoteZone": "ca-ups-area"
+          },
+          "groupSummaries": [
+            {
+              "key": "regular",
+              "label": "Regular Parcel",
+              "serviceName": "Sea Freight",
+              "capability": "sea",
+              "etaLabel": "45–55 business days after sailing",
+              "baseMinor": 0,
+              "remoteMinor": 5000,
+              "free": true,
+              "selectedMethod": "sea"
+            },
+            {
+              "key": "onDemand",
+              "label": "MTO 7-Day Parcel",
+              "serviceName": "Sea Freight",
+              "capability": "sea",
+              "etaLabel": "Ships within 7 days · then 45–55 business days after sailing",
+              "baseMinor": 0,
+              "remoteMinor": 5000,
+              "free": true,
+              "selectedMethod": "sea"
+            }
+          ],
+          "primaryTrack": {
+            "capability": "sea",
+            "thresholdUsdMinor": 5500,
+            "thresholdLocalMinor": 7828,
+            "remainingUsdMinor": 0,
+            "remainingLocalMinor": 0,
+            "unlocked": true,
+            "approximate": true,
+            "progress": 1,
+            "includedWeightKg": null,
+            "excessWeightKg": null
+          },
+          "etaSummary": "45–55 business days after sailing",
+          "bundleSeaPerk": {
+            "active": false,
+            "eligible": false,
+            "reason": "combined-sea-not-requested",
+            "combinedRequested": false,
+            "thresholdConfigured": true,
+            "tiers": [
+              {
+                "minUnits": 4,
+                "discountUsd": 2
+              },
+              {
+                "minUnits": 5,
+                "discountUsd": 5
+              },
+              {
+                "minUnits": 6,
+                "freeBaseSea": true
+              }
+            ],
+            "applied": null
+          },
+          "festival": {
+            "active": false
+          }
+        }
+      },
+      "remoteRowText": "C$100.00"
+    },
+    "cart_us_restricted_and_help": {
+      "diag": {
+        "market": "en-us",
+        "postcodeStatus": "restricted",
+        "postalCode": "99501",
+        "reqSeq": 5,
+        "timedOutFallback": false,
+        "checkoutLocked": true,
+        "breakdown": {
+          "ok": true,
+          "isRestricted": true,
+          "isCombineConflict": false,
+          "isRemoteArea": false,
+          "areaState": "RESTRICTED",
+          "areaReason": "restricted-postcode",
+          "unavailableMethodGroups": [],
+          "baseShippingMinor": 0,
+          "remoteSurchargeMinor": 0,
+          "allBaseFree": false,
+          "remoteFeeLookupRequired": false,
+          "remoteNotice": null,
+          "groupSummaries": [],
+          "primaryTrack": null,
+          "etaSummary": "",
+          "bundleSeaPerk": {
+            "active": false,
+            "eligible": false,
+            "reason": "combined-sea-not-requested",
+            "combinedRequested": false,
+            "thresholdConfigured": true,
+            "tiers": [
+              {
+                "minUnits": 4,
+                "discountUsd": 2
+              },
+              {
+                "minUnits": 5,
+                "discountUsd": 5
+              },
+              {
+                "minUnits": 6,
+                "freeBaseSea": true
+              }
+            ],
+            "applied": null
+          },
+          "festival": null
+        }
+      },
+      "helpVersion": "1.0.0",
+      "helpOpen": true,
+      "thumbs": [
+        {
+          "currentSrc": "cdn://img.myshopline.com/image/store/1781249818214/01-main-8.jpg?w=640&h=640",
+          "loading": "lazy",
+          "decoding": "async",
+          "sizes": "(max-width: 959px) 64px, 72px"
+        },
+        {
+          "currentSrc": "cdn://img.myshopline.com/image/store/1781249818214/01-main-4.jpg?w=640&h=640",
+          "loading": "lazy",
+          "decoding": "async",
+          "sizes": "(max-width: 959px) 64px, 72px"
+        },
+        {
+          "currentSrc": "cdn://img.myshopline.com/image/store/1781249818214/01-main-3.jpg?w=640&h=640",
+          "loading": "lazy",
+          "decoding": "async",
+          "sizes": "(max-width: 959px) 64px, 72px"
+        },
+        {
+          "currentSrc": "http://127.0.0.1:57988/public/sv-copy/samples/pool4-tabletop-4000k.webp?w=640",
+          "loading": "lazy",
+          "decoding": "async",
+          "sizes": "(max-width: 959px) 64px, 72px"
+        },
+        {
+          "currentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mwdi4fw8-d2766f87.png?w=640&h=640",
+          "loading": "lazy",
+          "decoding": "async",
+          "sizes": "(max-width: 959px) 64px, 72px"
+        }
+      ]
+    },
+    "lock_z0_checkout": {
+      "hasRuntime": false,
+      "hasFoundation": false
+    },
+    "seo_4state_drift": {
+      "/": {
+        "sha3d": "653959f67d1ed9068d0ee0f0e94812ec8b6f2b27ffda194b2bf76b55f4137499",
+        "sha2d": "653959f67d1ed9068d0ee0f0e94812ec8b6f2b27ffda194b2bf76b55f4137499",
+        "driftPct": 0
+      },
+      "/pages/bundles": {
+        "sha3d": "9aa3640fd97969e4f8746ce8c2c9b167f8befc483975fd692d300a8693322494",
+        "sha2d": "9aa3640fd97969e4f8746ce8c2c9b167f8befc483975fd692d300a8693322494",
+        "driftPct": 0
+      },
+      "/cart": {
+        "sha3d": "77ecf48c577c51446b534214639f44ba6ddaa4b66314ab52a95027bda81bebb3",
+        "sha2d": "77ecf48c577c51446b534214639f44ba6ddaa4b66314ab52a95027bda81bebb3",
+        "driftPct": 0
+      },
+      "/pages/routines": {
+        "sha3d": "1f6004228483b69441ea949e43c0e3810215cb352e544ac6fd5fb87fc44a6611",
+        "sha2d": "1f6004228483b69441ea949e43c0e3810215cb352e544ac6fd5fb87fc44a6611",
+        "driftPct": 0
+      }
+    },
+    "consoleErrorsCount": 0,
+    "pageErrorsCount": 0,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  "screenshots_zero_white_audit": {
+    "01_run1a_home_4k_desktop_3840x2160.png": {
+      "width": 3840,
+      "height": 2160,
+      "totalPixels": 8294400,
+      "pureWhitePixels": 0
+    },
+    "02_run1a_home_retina4k_mobile_375x812_dpr3.png": {
+      "width": 1125,
+      "height": 2436,
+      "totalPixels": 2740500,
+      "pureWhitePixels": 0
+    },
+    "03_run1a_bundle_4k_stage_desktop_1440x900.png": {
+      "width": 1440,
+      "height": 900,
+      "totalPixels": 1296000,
+      "pureWhitePixels": 0
+    },
+    "04_run1a_cart_zero_regression_desktop_1440x900.png": {
+      "width": 1440,
+      "height": 900,
+      "totalPixels": 1296000,
+      "pureWhitePixels": 0
+    }
+  }
+}

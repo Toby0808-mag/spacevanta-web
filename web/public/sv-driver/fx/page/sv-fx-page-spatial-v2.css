@@ -55,8 +55,6 @@
       translate3d(calc(var(--sv-hg-tx, 0px) * 0.85), calc(var(--sv-hg-ty, 0px) * 0.85 + var(--sv-hg-scroll-y, 0px) * 0.55), 0)
       rotateX(calc(var(--sv-hg-rx, 0deg) * 0.65))
       rotateY(calc(var(--sv-hg-ry, 0deg) * 0.65));
-    transition: transform var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1));
-    will-change: transform;
   }
 
   html[data-sv-fx-tier="r3"] [data-sv-template="home-v2"] .sv-home-hero__stage[data-sv-hero-glass-active="true"] .sv-home-hero__card {
@@ -65,9 +63,7 @@
       rotateX(var(--sv-hg-rx, 0deg))
       rotateY(var(--sv-hg-ry, 0deg));
     box-shadow: var(--sv-fx-depth-shadow-soft);
-    transition: transform var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)),
-                box-shadow var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1));
-    will-change: transform;
+    transition: box-shadow var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1));
   }
 
   @media (max-width: 959px) {

@@ -400,4 +400,53 @@
       flex-shrink: 0;
     }
   }
+
+  /* Run 1-A Zero-CLS header topbar lock */
+  .sv-ddp-topbar {
+    flex-wrap: nowrap;
+    height: 36px;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .sv-ddp-topbar > div:first-child {
+    display: flex;
+    align-items: center;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 22px;
+    line-height: 22px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sv-ddp-topbar > div:last-child {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 959px) {
+    .sv-ddp-topbar {
+      height: 30px;
+    }
+  }
+
+  /* Run 1-A Zero-CLS Desktop 3-wing right-rail internal scroll lock */
+  @media (min-width: 960px) {
+    [data-sv-layout="studio-3wing"].sv-spatial-studio,
+    [data-sv-layout="studio-3wing"] .sv-spatial-studio {
+      height: clamp(680px, calc(100vh - 150px), 840px);
+    }
+
+    [data-sv-layout="studio-3wing"] .sv-studio-right-rail {
+      min-height: 0;
+      max-height: 100%;
+    }
+
+    [data-sv-layout="studio-3wing"] .sv-rail-header,
+    [data-sv-layout="studio-3wing"] .sv-rail-tabs {
+      flex-shrink: 0;
+    }
+  }
 }

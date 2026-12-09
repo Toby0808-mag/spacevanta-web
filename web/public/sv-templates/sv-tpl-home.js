@@ -169,9 +169,20 @@
           : leadEl.getAttribute('data-sv-default-lead');
       }
       var heroImg = root.querySelector('[data-sv-home-hero-img]');
-      if (heroImg && isCa && heroImg.getAttribute('src') !== '/public/sv-copy/samples/mto-matcha-4000k.webp') {
-        heroImg.setAttribute('src', '/public/sv-copy/samples/mto-matcha-4000k.webp');
-        heroImg.setAttribute('data-sv-fallback-src', '/public/sv-copy/samples/mto-matcha-4000k.webp');
+      if (heroImg) {
+        var rt = global.SVTemplateRuntime;
+        var heroFallback = isCa ? '/public/sv-copy/samples/mto-matcha-4000k.webp' : (heroImg.getAttribute('data-sv-fallback-src') || '/public/sv-copy/samples/home-hero-4000k.webp');
+        var preFailed = heroImg.dataset.svFallbackTried === '1' || (heroImg.complete && heroImg.naturalWidth === 0);
+        var targetHeroSrc = isCa ? '/public/sv-copy/samples/mto-matcha-4000k.webp' : (preFailed ? heroFallback : (heroImg.getAttribute('src') || heroFallback));
+        if (rt && typeof rt.apply4kResponsiveImage === 'function') {
+          if (heroImg.getAttribute('data-sv-4k-bound-src') !== targetHeroSrc) {
+            heroImg.setAttribute('data-sv-4k-bound-src', targetHeroSrc);
+            rt.apply4kResponsiveImage(heroImg, targetHeroSrc, { slot: 'hero', isLcp: true, fallbackSrc: heroFallback });
+          }
+        } else if (isCa && heroImg.getAttribute('src') !== '/public/sv-copy/samples/mto-matcha-4000k.webp') {
+          heroImg.setAttribute('src', '/public/sv-copy/samples/mto-matcha-4000k.webp');
+          heroImg.setAttribute('data-sv-fallback-src', '/public/sv-copy/samples/mto-matcha-4000k.webp');
+        }
       }
       var eyebrowEl = root.querySelector('[data-sv-home-hero-eyebrow]');
       if (eyebrowEl && isCa) {
@@ -286,7 +297,8 @@
         var handoffBtn = root.querySelector('[data-sv-home-scene-handoff]');
         var caNotice = root.querySelector('[data-sv-home-ca-notice]');
 
-        function renderActiveScene() {
+        var sceneTextInitialized = false;
+        function renderActiveScene(deferImgUpgrade) {
           var sl = s.getSlice('homeScene') || { activeSlug: 'morning-desk' };
           var scene = SCENES[sl.activeSlug] || SCENES['morning-desk'];
           var st = s.getState();
@@ -297,14 +309,33 @@
             btn.setAttribute('aria-selected', active ? 'true' : 'false');
           });
 
-          if (titleEl) titleEl.textContent = scene.title;
-          if (subEl) subEl.innerHTML = String(scene.subtitle || '').replace(/\b(Routine Saving|Bundle|MTO|Scene|Privilege|Lab-Verified|Space Vanta|SpaceVanta)\b/g, '<span translate="no" class="notranslate">$1</span>');
-          if (accentEl) accentEl.textContent = scene.accent;
-          if (sceneImgEl && scene.heroImage) {
-            sceneImgEl.setAttribute('data-sv-fallback-src', scene.heroFallback || '/public/sv-copy/samples/scene-coffee-4000k.webp');
-            delete sceneImgEl.dataset.svFallbackTried;
-            sceneImgEl.src = scene.heroImage;
-            sceneImgEl.alt = scene.title;
+          var skipStaticCopyRewrite = !sceneTextInitialized && scene.slug === 'morning-desk' && !isCa;
+          sceneTextInitialized = true;
+          if (!skipStaticCopyRewrite) {
+            if (titleEl) titleEl.textContent = scene.title;
+            if (subEl) subEl.innerHTML = String(scene.subtitle || '').replace(/\b(Routine Saving|Bundle|MTO|Scene|Privilege|Lab-Verified|Space Vanta|SpaceVanta)\b/g, '<span translate="no" class="notranslate">$1</span>');
+            if (accentEl) accentEl.textContent = scene.accent;
+          }
+          var caFlag = isCa ? '1' : '0';
+          if (sceneImgEl && scene.heroImage && (sceneImgEl.getAttribute('data-sv-4k-scene-slug') !== scene.slug || sceneImgEl.getAttribute('data-sv-4k-scene-ca') !== caFlag)) {
+            var fbScene = scene.heroFallback || '/public/sv-copy/samples/scene-coffee-4000k.webp';
+            sceneImgEl.setAttribute('data-sv-4k-scene-slug', scene.slug);
+            sceneImgEl.setAttribute('data-sv-4k-scene-ca', caFlag);
+            var applySceneImg = function () {
+              sceneImgEl.setAttribute('data-sv-fallback-src', fbScene);
+              delete sceneImgEl.dataset.svFallbackTried;
+              delete sceneImgEl.dataset.sv4kFb;
+              if (rt && typeof rt.apply4kResponsiveImage === 'function') {
+                rt.apply4kResponsiveImage(sceneImgEl, scene.heroImage, { slot: 'stage-focus', fallbackSrc: fbScene });
+              } else {
+                sceneImgEl.src = scene.heroImage;
+              }
+              sceneImgEl.alt = scene.title;
+            };
+            if (deferImgUpgrade) {
+              var sched = function () { setTimeout(applySceneImg, 40); };
+              if (global.requestAnimationFrame) global.requestAnimationFrame(sched); else setTimeout(applySceneImg, 40);
+            } else applySceneImg();
           }
           if (caNotice) caNotice.hidden = !isCa;
 
@@ -312,7 +343,7 @@
             return s.isPoolAllowed(it.pool_number, st.market);
           });
 
-          if (listEl) {
+          if (listEl && !skipStaticCopyRewrite) {
             var rows = eligibleItems.map(function (it) {
               var li = document.createElement('li');
               li.className = 'sv-scene-sku-row';
@@ -337,7 +368,7 @@
             if (rt) rt.triggerTactile(btn, 'tap');
             var slug = btn.getAttribute('data-sv-home-scene-tab');
             s.dispatchSlice('homeScene', { type: 'SELECT_SCENE', slug: slug });
-            renderActiveScene();
+            renderActiveScene(true);
           });
         });
 
@@ -358,7 +389,14 @@
         var syncHotspots = wireHeroHotspots(root, s);
         root._svSyncHotspots = syncHotspots;
         document.documentElement.setAttribute('data-sv-r-level', 'Lv.4_STEADY_WAVE');
-        if (rt) rt.fetchShippingV2();
+        if (rt && typeof rt.fetchShippingV2 === 'function') {
+          var schedHomeShip = function () {
+            if (global.requestIdleCallback) global.requestIdleCallback(function () { rt.fetchShippingV2(); }, { timeout: 2400 });
+            else setTimeout(function () { rt.fetchShippingV2(); }, 1800);
+          };
+          if (document.readyState === 'complete') setTimeout(schedHomeShip, 220);
+          else global.addEventListener('load', function () { setTimeout(schedHomeShip, 220); }, { once: true });
+        }
       },
       onStoreUpdate: function () {
         var root = document.querySelector('[data-sv-template="home-v2"]');

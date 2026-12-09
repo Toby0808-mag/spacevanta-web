@@ -499,38 +499,36 @@
       function clampHotspotCardWithinMedia() {
         if (!cardEl || cardEl.hidden || !mediaEl) return;
         if (global.innerWidth < 960) {
-          cardEl.style.left = '';
-          cardEl.style.right = '';
-          cardEl.style.top = '';
-          cardEl.style.bottom = '';
-          cardEl.setAttribute('data-sv-hotspot-clamped', 'mobile-bottom-slot');
+          if (cardEl.getAttribute('data-sv-hotspot-clamped') !== 'mobile-bottom-slot') {
+            cardEl.style.left = '';
+            cardEl.style.right = '';
+            cardEl.style.top = '';
+            cardEl.style.bottom = '';
+            cardEl.setAttribute('data-sv-hotspot-clamped', 'mobile-bottom-slot');
+          }
           return;
         }
-        var mr = mediaEl.getBoundingClientRect();
-        var cr = cardEl.getBoundingClientRect();
-        if (!mr.width || !cr.width) return;
-        var maxLeft = Math.max(DESKTOP_EDGE_INSET, mr.width - cr.width - DESKTOP_EDGE_INSET);
-        var relLeft = cr.left - mr.left;
-        var clampedLeft = Math.max(DESKTOP_EDGE_INSET, Math.min(maxLeft, relLeft));
-        var maxTop = Math.max(DESKTOP_EDGE_INSET, mr.height - cr.height - DESKTOP_EDGE_INSET);
-        var relTop = cr.top - mr.top;
-        var clampedTop = Math.max(DESKTOP_EDGE_INSET, Math.min(maxTop, relTop));
-        cardEl.style.left = Math.round(clampedLeft) + 'px';
-        cardEl.style.right = 'auto';
-        cardEl.style.top = Math.round(clampedTop) + 'px';
-        cardEl.style.bottom = 'auto';
-        cardEl.setAttribute('data-sv-hotspot-clamped', '12px');
+        if (cardEl.getAttribute('data-sv-hotspot-clamped') !== '12px') {
+          cardEl.setAttribute('data-sv-hotspot-clamped', '12px');
+        }
       }
 
       function syncStageOpenState() {
         if (!stageEl || !cardEl) return;
         var isOpen = !cardEl.hidden;
-        stageEl.classList.toggle('has-sv-hotspot-open', isOpen);
+        if (isOpen) clampHotspotCardWithinMedia();
+        if (global.innerWidth < 960) {
+          stageEl.classList.toggle('has-sv-hotspot-open', isOpen);
+        } else if (stageEl.classList.contains('has-sv-hotspot-open')) {
+          stageEl.classList.remove('has-sv-hotspot-open');
+        }
         Array.prototype.forEach.call(pins, function (p) {
           p.setAttribute('aria-expanded', isOpen && p.classList.contains('is-sv-active') ? 'true' : 'false');
         });
-        if (isOpen) clampHotspotCardWithinMedia();
       }
+      var schedStageSync = function () {
+        Promise.resolve().then(syncStageOpenState);
+      };
       var pins = el.querySelectorAll('[data-sv-hero-hp], .sv-home-hotspot-pin');
       Array.prototype.forEach.call(pins, function (pin) {
         var pinId = pin.getAttribute('data-sv-hero-hp') || '';
@@ -565,11 +563,13 @@
           });
         }
         pin.addEventListener('click', function () {
+          var prevT = hoverTimers.get(pin);
+          if (prevT) { clearTimeout(prevT); hoverTimers.delete(pin); }
           var hpId = pin.getAttribute('data-sv-hero-hp') || '';
           Array.prototype.forEach.call(pins, function (p) {
             p.classList.toggle('is-sv-active', p === pin);
           });
-          setTimeout(syncStageOpenState, 0);
+          schedStageSync();
           // Sync with ecosystem funnel strip
           var funnel = document.querySelector('[data-sv-fx-carrier="inline:hero-ecosystem-funnel"]');
           if (funnel) {
@@ -585,7 +585,7 @@
 
       if (closeBtn) {
         closeBtn.addEventListener('click', function () {
-          setTimeout(syncStageOpenState, 0);
+          schedStageSync();
         });
       }
 
@@ -593,7 +593,7 @@
         if (e && e.key === 'Escape') {
           if (closeBtn) closeBtn.click();
           Array.prototype.forEach.call(pins, function (p) { p.classList.remove('is-sv-active'); });
-          setTimeout(syncStageOpenState, 0);
+          schedStageSync();
         }
       });
     } else if (carrier === 'inline:hero-ecosystem-funnel') {

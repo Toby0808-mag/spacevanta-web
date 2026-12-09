@@ -22,8 +22,8 @@
   var HARD_TIMEOUT_MS = 3000;
   var DESKTOP_IDLE_FREEZE_MS = 500;
   var VIEW_PREF_KEY = 'sv_view_pref_v2';
-  var DESKTOP_DPR_CAP = 1.75;
-  var MOBILE_DPR_CAP = 1.5;
+  var DESKTOP_DPR_CAP = 2.0;
+  var MOBILE_DPR_CAP = 2.0;
   var MOBILE_FOV_DEG = 36;
   var DESKTOP_FOV_DEG = 40;
 
@@ -581,30 +581,106 @@
   };
 
   /* ==========================================================================
-   * 4. Abstract Interface #4: SVAssetTierNegotiator (Desktop 8K-12K / Mobile <=4K)
+   * 4. Abstract Interface #4: SVAssetTierNegotiator (4K Performance Series · 6K/8K/12K Reserved)
    * ========================================================================== */
   var SVAssetTierNegotiator = {
-    TIERS: ['L1_BASE_R1', 'L2_HOTSPOT_R2', 'L3_SPATIAL_R3_R4_8K_12K', 'L4_AR_ENHANCED_RESERVED_EMPTY'],
+    ACTIVE_PERFORMANCE_SERIES: '4k',
+    RESERVED_FUTURE_SERIES: ['6k', '8k', '12k'],
+    allowAbove4k: false,
+    TIERS: ['L1_BASE_R1', 'L2_HOTSPOT_R2', 'L3_SPATIAL_R3_R4_4K_SERIES', 'L4_AR_ENHANCED_RESERVED_EMPTY'],
     negotiate: function (deviceCapsOverride, viewportOverride) {
+      var ov = deviceCapsOverride || {};
       var d = getDriver();
       var vpMobile = viewportOverride !== undefined ? (Number(viewportOverride) <= 959) : isMobileViewport();
       var caps = (d && typeof d.getGpuCapabilities === 'function')
-        ? d.getGpuCapabilities(Object.assign({ isMobileViewport: vpMobile }, deviceCapsOverride || {}))
-        : { maxTextureSize: vpMobile ? 4096 : 16384, isMobileViewport: vpMobile, max_lod: vpMobile ? '4k' : '12k', allow_r4_spatial: !vpMobile };
+        ? d.getGpuCapabilities(Object.assign({ isMobileViewport: vpMobile }, ov))
+        : { maxTextureSize: 4096, isMobileViewport: vpMobile };
+      var rawMaxTex = ov.maxTextureSize !== undefined ? Number(ov.maxTextureSize) : Number(caps.maxTextureSize !== undefined ? caps.maxTextureSize : 4096);
+      var devMemory = ov.deviceMemory !== undefined ? Number(ov.deviceMemory) : safe(function () {
+        var m = global.navigator && global.navigator.deviceMemory;
+        return m !== undefined ? Number(m) : 8;
+      }, 8);
+      var saveDataFlag = ov.saveData !== undefined ? !!ov.saveData : safe(function () {
+        return !!(global.navigator && global.navigator.connection && global.navigator.connection.saveData);
+      }, false);
+      var reducedMotionFlag = ov.prefersReducedMotion !== undefined ? !!ov.prefersReducedMotion : !!(caps.prefersReducedMotion || prefersReducedMotion());
+      var nativeDpr = ov.dpr !== undefined ? Number(ov.dpr) : Number(global.devicePixelRatio || (vpMobile ? 3.0 : 1.0));
+      var breakerState = ov.breakerState || (document.documentElement && document.documentElement.getAttribute('data-sv-breaker-state')) || '';
+      var fxTierAttr = ov.fxTier || (document.documentElement && document.documentElement.getAttribute('data-sv-fx-tier')) || '';
+      var isL1Throttled = breakerState === 'L1-throttled';
+      var allowAbove4k = ov.allowAbove4k !== undefined ? !!ov.allowAbove4k : !!this.allowAbove4k;
 
-      var maxTex = vpMobile ? Math.min(4096, caps.maxTextureSize || 4096) : (caps.maxTextureSize || 8192);
-      var allowedLod = vpMobile ? (maxTex <= 2048 ? '2k' : '4k') : (caps.max_lod || '8k');
+      var perfTier = ov.performanceTier || '';
+      if (!perfTier) {
+        if (reducedMotionFlag || saveDataFlag || devMemory <= 2 || rawMaxTex <= 1024 || fxTierAttr === 'r1') {
+          perfTier = 'P-C';
+        } else if (rawMaxTex >= 4096 && devMemory >= 4) {
+          perfTier = 'P-A';
+        } else {
+          perfTier = 'P-B';
+        }
+      }
+
       var backend = this.getRendererBackend();
-      var tier = caps.prefersReducedMotion || maxTex === 0
-        ? 'L1_BASE_R1'
-        : (vpMobile ? 'L2_HOTSPOT_R2' : 'L3_SPATIAL_R3_R4_8K_12K');
+      if (perfTier === 'P-C') {
+        return {
+          performanceTier: 'P-C',
+          deviceClass: vpMobile ? 'mobile-pc' : 'desktop-pc',
+          tier: 'L1_BASE_R1',
+          activePerformanceSeries: this.ACTIVE_PERFORMANCE_SERIES,
+          reservedFutureSeries: this.RESERVED_FUTURE_SERIES.slice(),
+          allowAbove4k: false,
+          allowedLod: '1k',
+          maxTexturePx: rawMaxTex === 0 ? 0 : 1024,
+          allow8k12k: false,
+          dprCap: 1.0,
+          effectiveWebglDpr: 1.0,
+          skipExternalFxScripts: true,
+          fovDeg: vpMobile ? MOBILE_FOV_DEG : DESKTOP_FOV_DEG,
+          rendererBackend: backend,
+          arSlot: { tier: 'L4_AR_ENHANCED_RESERVED_EMPTY', supported: false, reserved: true }
+        };
+      }
 
+      if (perfTier === 'P-B') {
+        return {
+          performanceTier: 'P-B',
+          deviceClass: vpMobile ? 'mobile-pb' : 'desktop-pb',
+          tier: 'L2_HOTSPOT_R2',
+          activePerformanceSeries: this.ACTIVE_PERFORMANCE_SERIES,
+          reservedFutureSeries: this.RESERVED_FUTURE_SERIES.slice(),
+          allowAbove4k: false,
+          allowedLod: '2k',
+          maxTexturePx: 2048,
+          allow8k12k: false,
+          dprCap: 1.5,
+          effectiveWebglDpr: isL1Throttled ? 1.0 : Math.min(1.5, nativeDpr),
+          skipExternalFxScripts: false,
+          fovDeg: vpMobile ? MOBILE_FOV_DEG : DESKTOP_FOV_DEG,
+          rendererBackend: backend,
+          arSlot: { tier: 'L4_AR_ENHANCED_RESERVED_EMPTY', supported: false, reserved: true }
+        };
+      }
+
+      var effDpr = isL1Throttled
+        ? 1.0
+        : (vpMobile ? Math.min(MOBILE_DPR_CAP, Math.max(1.5, Math.min(nativeDpr, 2.0))) : Math.min(DESKTOP_DPR_CAP, nativeDpr));
       return {
-        tier: tier,
-        allowedLod: allowedLod,
-        maxTexturePx: vpMobile ? 4096 : (allowedLod === '12k' ? 12288 : (allowedLod === '8k' ? 8192 : 4096)),
-        allow8k12k: !vpMobile && (allowedLod === '8k' || allowedLod === '12k'),
+        performanceTier: 'P-A',
+        deviceClass: vpMobile ? 'mobile-pa' : 'desktop-pa',
+        tier: 'L3_SPATIAL_R3_R4_4K_SERIES',
+        activePerformanceSeries: this.ACTIVE_PERFORMANCE_SERIES,
+        reservedFutureSeries: this.RESERVED_FUTURE_SERIES.slice(),
+        allowAbove4k: allowAbove4k,
+        allowedLod: allowAbove4k ? '8k' : '4k',
+        maxTexturePx: allowAbove4k ? 8192 : 4096,
+        allow8k12k: allowAbove4k,
         dprCap: vpMobile ? MOBILE_DPR_CAP : DESKTOP_DPR_CAP,
+        adaptiveWebglDprRange: vpMobile ? [1.5, 2.0] : [1.0, 2.0],
+        cssRetinaNativeDpr: nativeDpr,
+        effectiveWebglDpr: effDpr,
+        l1StepDownDpr: 1.0,
+        skipExternalFxScripts: false,
         fovDeg: vpMobile ? MOBILE_FOV_DEG : DESKTOP_FOV_DEG,
         rendererBackend: backend,
         arSlot: { tier: 'L4_AR_ENHANCED_RESERVED_EMPTY', supported: false, reserved: true }
@@ -937,7 +1013,7 @@
       + '<div class="sv-asc-body">'
       + '  <div class="sv-asc-debug-hud" data-sv-debug-hud hidden>'
       + '    <span class="sv-spatial-badge" data-sv-asc-mode-badge>SV-Spatial-Source · Vertical Elevation</span>'
-      + '    <span class="sv-spatial-badge" data-sv-asc-lod-badge>Stage-B 8K Ready · DPR<=1.75</span>'
+      + '    <span class="sv-spatial-badge" data-sv-asc-lod-badge>4K Performance Series Ready · DPR<=2.0</span>'
       + '    <span class="sv-spatial-badge" data-sv-asc-formation-badge>GPU InstancedMesh · 38 Cards</span>'
       + '    <span class="sv-spatial-badge" data-sv-asc-raf-badge>RAF: idle-paused · llmCallsCount = 0</span>'
       + '  </div>'
@@ -1954,19 +2030,19 @@
     var neg = SVAssetTierNegotiator.negotiate();
     var lodBadge = overlay.querySelector('[data-sv-asc-lod-badge]');
     if (lodBadge) {
-      lodBadge.textContent = neg.allow8k12k
-        ? ('Desktop Stage-B ' + neg.allowedLod.toUpperCase() + ' Ready · DPR<=' + neg.dprCap)
-        : ('Mobile Clamped <=' + neg.allowedLod.toUpperCase() + ' · FOV ' + neg.fovDeg + 'deg');
+      lodBadge.textContent = neg.allowedLod === '4k'
+        ? ('4K Performance Series Ready · DPR<=' + Number(neg.dprCap).toFixed(1))
+        : ('Clamped <=' + neg.allowedLod.toUpperCase() + ' · DPR<=' + Number(neg.dprCap).toFixed(1));
     }
 
     abortStageBNow('RESTART');
-    if (neg.allow8k12k && typeof AbortController === 'function') {
+    if (neg.allowedLod === '4k' && typeof AbortController === 'function') {
       var ctl = new AbortController();
       ascensionState.stageBController = ctl;
-      ascensionState.stageBState = 'loading:' + neg.allowedLod;
+      ascensionState.stageBState = 'loading:2k->4k';
       overlay.setAttribute('data-sv-stage-b-lod', neg.allowedLod);
     } else {
-      ascensionState.stageBState = 'clamped-mobile-4k';
+      ascensionState.stageBState = 'clamped-' + neg.allowedLod;
       overlay.setAttribute('data-sv-stage-b-lod', neg.allowedLod);
     }
 
@@ -2120,15 +2196,15 @@
     abortStageBNow('DRILL_RESTART');
     var ctl = typeof AbortController === 'function' ? new AbortController() : { signal: { aborted: false }, abort: function () { this.signal.aborted = true; } };
     ascensionState.stageBController = ctl;
-    ascensionState.stageBState = 'loading:8k';
+    ascensionState.stageBState = 'loading:2k->4k';
     return new Promise(function (resolve) {
       var timer = setTimeout(function () {
         if (ctl.signal && ctl.signal.aborted) {
           resolve({ ok: false, aborted: true, elapsedMs: Math.round(performance.now() - t0), stageBState: ascensionState.stageBState });
           return;
         }
-        ascensionState.stageBState = 'upgraded:8k';
-        if (ascensionState.overlayEl) ascensionState.overlayEl.setAttribute('data-sv-stage-b-lod', '8k');
+        ascensionState.stageBState = 'upgraded:4k';
+        if (ascensionState.overlayEl) ascensionState.overlayEl.setAttribute('data-sv-stage-b-lod', '4k');
         resolve({ ok: true, aborted: false, killedBy3000ms: false, elapsedMs: Math.round(performance.now() - t0), stageBState: ascensionState.stageBState });
       }, delay);
       if (ctl.signal && typeof ctl.signal.addEventListener === 'function') {
@@ -2308,9 +2384,25 @@
     if (!isExcludedRoute()) {
       var st = getStore() && typeof getStore().getState === 'function' ? getStore().getState() : null;
       lastLoadedMarket = (st && st.market) || '';
-      loadDefaultC03(lastLoadedMarket).then(function () {
-        wireSpatialSources();
-      });
+      var isStudioActivePage = !!document.querySelector('[data-sv-spatial-studio], [data-sv-template="bundle-studio-v2"], [data-sv-template="mto-v2"], [data-sv-template="scene-v2"]');
+      var runFoundationInit = function () {
+        loadDefaultC03(lastLoadedMarket).then(function () {
+          setTimeout(wireSpatialSources, 0);
+        });
+      };
+      if (isStudioActivePage) {
+        setTimeout(runFoundationInit, 0);
+      } else {
+        var schedEditorial = function () {
+          if (typeof global.requestIdleCallback === 'function') {
+            global.requestIdleCallback(runFoundationInit, { timeout: 2200 });
+          } else {
+            setTimeout(runFoundationInit, 1600);
+          }
+        };
+        if (document.readyState === 'complete') setTimeout(schedEditorial, 240);
+        else global.addEventListener('load', function () { setTimeout(schedEditorial, 240); }, { once: true });
+      }
       global.addEventListener('sv:eco:change', function (e) {
         var nextMarket = e && e.detail && e.detail.state ? e.detail.state.market : '';
         if (nextMarket && nextMarket !== lastLoadedMarket) {

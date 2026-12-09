@@ -130,6 +130,18 @@
     ui.fabEl.style.setProperty('--sv-help-fab-bottom', bottomPx + 'px');
   }
 
+  function nodeTouchesAscensionOrHud(nodeList) {
+    if (!nodeList || !nodeList.length) return false;
+    for (var i = 0; i < nodeList.length; i++) {
+      var n = nodeList[i];
+      if (!n || n.nodeType !== 1) continue;
+      if (n.classList && (n.classList.contains('sv-ascension-layer') || n.classList.contains('sv-z1-hud'))) return true;
+      if (n.hasAttribute && (n.hasAttribute('data-sv-studio-right') || n.hasAttribute('data-sv-zone'))) return true;
+      if (n.querySelector && n.querySelector('.sv-ascension-layer, .sv-z1-hud, [data-sv-studio-right]')) return true;
+    }
+    return false;
+  }
+
   function syncAscensionRetreat(mutations) {
     if (!ui.fabEl) return;
     if (Array.isArray(mutations) && mutations.length > 0) {
@@ -138,7 +150,10 @@
         if (m.type === 'attributes') {
           return !!(m.target && m.target.classList && m.target.classList.contains('sv-ascension-layer'));
         }
-        return true;
+        if (m.type === 'childList') {
+          return nodeTouchesAscensionOrHud(m.addedNodes) || nodeTouchesAscensionOrHud(m.removedNodes);
+        }
+        return false;
       });
       if (!touchedRelevant) return;
     }

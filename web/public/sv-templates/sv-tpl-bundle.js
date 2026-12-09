@@ -102,6 +102,14 @@
         var root = ctx.rootEl;
         var catalogItems = FALLBACK_POOL_ITEMS.slice();
         var onDemandRaf = null;
+        var cachedStageEl = studio ? studio.querySelector('[data-sv-stage="3d-primary"]') : null;
+        var cachedQuoteStripEl = root.querySelector('[data-sv-bundle-quote-strip]');
+        var cachedCatalogPanelEl = studio ? studio.querySelector('[data-sv-rail-panel="catalog"]') : null;
+        var cachedScenePanelEl = studio ? studio.querySelector('[data-sv-rail-panel="scene"]') : null;
+        var cachedBoxesPanelEl = studio ? studio.querySelector('[data-sv-rail-panel="boxes"]') : null;
+        var cachedGrid2dEl = root.querySelector('[data-sv-bundle-2d-grid]');
+        var cachedDualEl = root.querySelector('[data-sv-bundle-dual-discount]');
+        var lastStripHtml = '';
 
         if (rt) {
           rt.runPreflightBreaker();
@@ -226,16 +234,20 @@
           var labelEsc = String(summary.label || 'Box #1').replace(/[<>&"]/g, '');
           var totalEsc = String(summary.formatted_total || '$0.00').replace(/[<>&"]/g, '');
           var codeBit = tierCode ? (' (' + String(tierCode).replace(/[<>&"]/g, '') + ')') : '';
-          strip.innerHTML = 'Active ' + labelEsc + ': ' + summary.count + '/' + summary.max_slots +
+          var nextHtml = 'Active ' + labelEsc + ': ' + summary.count + '/' + summary.max_slots +
             ' pieces · ' + (pct > 0
               ? (pct + '% <span translate="no" class="notranslate">Routine Saving</span>' + codeBit + ' unlocked')
               : 'Drop 3 to 6 curated essentials into the 3D tray (<span translate="no" class="notranslate">Routine Saving</span> 5%–10%)') +
             ' · Est. ' + totalEsc;
+          if (nextHtml !== lastStripHtml) {
+            lastStripHtml = nextHtml;
+            strip.innerHTML = nextHtml;
+          }
         }
 
         function renderStageOverlay() {
           if (!studio) return;
-          var stageEl = studio.querySelector('[data-sv-stage="3d-primary"]');
+          var stageEl = cachedStageEl || studio.querySelector('[data-sv-stage="3d-primary"]');
           if (!stageEl) return;
           var st = s.getState();
           var summary = getRepricedBoxSummary();
@@ -268,6 +280,10 @@
               '</div>' +
             '</div>' +
             '<button type="button" class="sv-bundle-stage-overlay__btn" data-sv-stage-open-asc>Open 3D Box Studio</button>';
+          var thumbImg = overlay.querySelector('.sv-bundle-stage-overlay__thumb');
+          if (thumbImg && rt && typeof rt.apply4kResponsiveImage === 'function') {
+            rt.apply4kResponsiveImage(thumbImg, thumbSrc, { slot: 'rail-thumb', fallbackSrc: thumbSrc });
+          }
           var openBtn = overlay.querySelector('[data-sv-stage-open-asc]');
           if (openBtn) {
             openBtn.addEventListener('click', function () {
@@ -279,7 +295,7 @@
         updateStageOverlay = renderStageOverlay;
 
         function renderQuoteStrip() {
-          var strip = root.querySelector('[data-sv-bundle-quote-strip]');
+          var strip = cachedQuoteStripEl || root.querySelector('[data-sv-bundle-quote-strip]');
           var summary = getRepricedBoxSummary();
           var sl = s.getSlice('bundleView') || {};
           var workerPct = Number(summary.discount_percent || 0);
@@ -293,7 +309,7 @@
 
         function renderCatalogPanel() {
           if (!studio) return;
-          var panel = studio.querySelector('[data-sv-rail-panel="catalog"]');
+          var panel = cachedCatalogPanelEl || studio.querySelector('[data-sv-rail-panel="catalog"]');
           if (!panel) return;
           var st = s.getState();
           var sl = s.getSlice('bundleView') || { activePool: 'all', activeDietary: '' };
@@ -433,7 +449,7 @@
 
         function renderSceneImportPanel() {
           if (!studio) return;
-          var panel = studio.querySelector('[data-sv-rail-panel="scene"]');
+          var panel = cachedScenePanelEl || studio.querySelector('[data-sv-rail-panel="scene"]');
           if (!panel) return;
           var frag = document.createDocumentFragment();
           Object.keys(SCENE_PRESETS).forEach(function (slug) {
@@ -466,7 +482,7 @@
 
         function renderBoxesPanel() {
           if (!studio) return;
-          var panel = studio.querySelector('[data-sv-rail-panel="boxes"]');
+          var panel = cachedBoxesPanelEl || studio.querySelector('[data-sv-rail-panel="boxes"]');
           if (!panel) return;
           var st = s.getState();
           var frag = document.createDocumentFragment();
@@ -561,7 +577,7 @@
         }
 
         function render2DParallelGrid() {
-          var grid = root.querySelector('[data-sv-bundle-2d-grid]');
+          var grid = cachedGrid2dEl || root.querySelector('[data-sv-bundle-2d-grid]');
           if (!grid) return;
           var st = s.getState();
           var activeBox = st.boxes.filter(function (b) { return b.box_id === st.active_box_id; })[0] || st.boxes[0];
@@ -607,13 +623,20 @@
           grid.replaceChildren.apply(grid, cards);
         }
 
+        var deferredPanelsTimer = 0;
         function renderAll() {
           renderQuoteStrip();
           renderCatalogPanel();
-          renderSceneImportPanel();
-          renderBoxesPanel();
-          render2DParallelGrid();
           requestBundleQuote();
+          var is2d = document.documentElement.getAttribute('data-sv-view-mode') === '2d';
+          if (is2d) render2DParallelGrid();
+          if (deferredPanelsTimer) clearTimeout(deferredPanelsTimer);
+          deferredPanelsTimer = setTimeout(function () {
+            deferredPanelsTimer = 0;
+            renderSceneImportPanel();
+            renderBoxesPanel();
+            if (!is2d) render2DParallelGrid();
+          }, 0);
         }
 
         function getActiveSlots() {
@@ -626,7 +649,7 @@
         function updateDualDiscountNote() {
           var bRoot = document.querySelector('[data-sv-template="bundle-studio-v2"]');
           if (!bRoot || !rt || typeof rt.evaluateDualDiscount !== 'function') return;
-          var dualEl = bRoot.querySelector('[data-sv-bundle-dual-discount]');
+          var dualEl = cachedDualEl || bRoot.querySelector('[data-sv-bundle-dual-discount]');
           if (!dualEl) return;
           var dd = rt.evaluateDualDiscount(getActiveSlots());
           dualEl.hidden = !dd.hasAirOnlyDecoupling;

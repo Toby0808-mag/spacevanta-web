@@ -278,6 +278,18 @@
 
     var sysRoot = document.querySelector('[data-sv-template="system-v2"]');
     if (sysRoot) bootSystemPage(sysRoot, rt, s);
+
+    if (rt && typeof rt.apply4kResponsiveImage === 'function') {
+      var periphRoot = labRoot || trustRoot || aboutRoot || journalRoot || sysRoot;
+      if (periphRoot) {
+        Array.prototype.forEach.call(periphRoot.querySelectorAll('img'), function (img) {
+          if (img.closest && img.closest('[data-sv-seo-shell="isolated"]')) return;
+          if (img.hasAttribute('data-sv-brand-img')) return;
+          var rawSrc = img.getAttribute('src');
+          if (rawSrc) rt.apply4kResponsiveImage(img, rawSrc, { slot: 'grid-card', fallbackSrc: img.getAttribute('data-sv-fallback-src') || rawSrc });
+        });
+      }
+    }
   }
 
   if (document.readyState !== 'loading') bootPeripheral();
