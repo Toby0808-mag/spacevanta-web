@@ -245,29 +245,38 @@
           }
         }
 
+        function isCaMarketState(st) {
+          var pathIsCa = /^\/en-ca(\/|$)/i.test((global.location && global.location.pathname) || '');
+          return !!(pathIsCa || (st && st.market === 'en-ca' && st.ca_month1_gate));
+        }
+
         function renderStageOverlay() {
           if (!studio) return;
           var stageEl = cachedStageEl || studio.querySelector('[data-sv-stage="3d-primary"]');
           if (!stageEl) return;
           var st = s.getState();
           var summary = getRepricedBoxSummary();
-          var isCa = st.market === 'en-ca' && st.ca_month1_gate;
+          var isCa = isCaMarketState(st);
+          stageEl.setAttribute('data-sv-bundle-market', isCa ? 'ca-tabletop' : 'global');
           var stageBg = stageEl.querySelector('[data-sv-bundle-stage-backdrop]');
           if (!stageBg) {
             stageBg = document.createElement('img');
             stageBg.className = 'sv-bundle-stage-backdrop sv-real-photo';
             stageBg.setAttribute('data-sv-bundle-stage-backdrop', 'true');
-            stageBg.alt = '';
+            stageBg.alt = isCa ? 'Pure Bar and Tabletop Hardware Showcase' : 'Morning Coffee Bar Bundle Showcase';
             stageBg.setAttribute('aria-hidden', 'true');
             stageEl.insertBefore(stageBg, stageEl.firstChild);
           }
           var stageSrc = isCa
             ? 'https://img.myshopline.com/image/store/1781249818214/01-main-17.jpg?w=2048&h=2048'
             : 'https://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=2048&h=2048';
-          var stageFb = isCa ? '/public/sv-copy/samples/pool5-monogram-4000k.webp' : '/public/sv-copy/samples/home-hero-4000k.webp';
+          var stageFb = isCa ? '/public/sv-copy/samples/pool4-tabletop-4000k.webp' : '/public/sv-copy/samples/home-hero-4000k.webp';
           stageBg.classList.toggle('sv-bundle-stage-backdrop--ca', !!isCa);
-          if (stageBg.getAttribute('data-sv-4k-bound-src') !== stageSrc) {
-            stageBg.setAttribute('data-sv-4k-bound-src', stageSrc);
+          var boundKey = stageSrc + '|' + (isCa ? 'ca' : 'gl');
+          if (stageBg.getAttribute('data-sv-4k-bound-src') !== boundKey) {
+            stageBg.setAttribute('data-sv-4k-bound-src', boundKey);
+            stageBg.loading = 'eager';
+            stageBg.decoding = 'sync';
             if (rt && typeof rt.apply4kResponsiveImage === 'function') {
               rt.apply4kResponsiveImage(stageBg, stageSrc, { role: 'stage-focus', isLcp: true, fallbackSrc: stageFb });
             } else {
@@ -335,7 +344,7 @@
           if (!panel) return;
           var st = s.getState();
           var sl = s.getSlice('bundleView') || { activePool: 'all', activeDietary: '' };
-          var isCa = st.market === 'en-ca' && st.ca_month1_gate;
+          var isCa = isCaMarketState(st);
           var activeBox = st.boxes.filter(function (b) { return b.box_id === st.active_box_id; })[0] || st.boxes[0];
           var inBoxSet = Object.create(null);
           activeBox.slots.forEach(function (it) { inBoxSet[it.sku_id] = true; });
@@ -606,7 +615,7 @@
           var inBoxSet = Object.create(null);
           activeBox.slots.forEach(function (it) { inBoxSet[it.sku_id] = true; });
 
-          var isCa = st.market === 'en-ca' && st.ca_month1_gate;
+          var isCa = isCaMarketState(st);
           var cards = catalogItems.filter(function (it) {
             if (isCa) {
               if (rt && typeof rt.isCaMonth1Allowed === 'function') {

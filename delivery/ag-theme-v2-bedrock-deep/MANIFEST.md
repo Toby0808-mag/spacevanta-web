@@ -4,15 +4,18 @@ REDELIVERY: no
 
 ## 新增
 A|verify/ag/ANCHOR_RUN1A_TO_RUN1B.md
+A|verify/ag/ANCHOR_RUN1B_TO_RUN1C.md
 A|verify/ag/ANCHOR_STAGE4A_R1_V1.1.md
 A|verify/ag/ANCHOR_STAGE4A_WAVEFX2_TO_4B.md
 A|verify/ag/ANCHOR_STAGE4B_TO_BATCH1.md
 A|verify/ag/GATE_AND_DIFF_RECEIPT_RUN1A_PERF_4K.txt
+A|verify/ag/GATE_AND_DIFF_RECEIPT_RUN1B_VISUAL_P1.txt
 A|verify/ag/GATE_AND_DIFF_RECEIPT_STAGE4B.txt
 A|verify/ag/PATCH_R1_STAGE4A_BEDROCK.md
 A|verify/ag/PATCH_R2_STAGE4A_VISUAL.md
 A|verify/ag/REQ_CODEX_STAGE4B_SECURITY_R1.md
 A|verify/ag/VERIFY_RUN1A_PERF_4K.md
+A|verify/ag/VERIFY_RUN1B_VISUAL_P1.md
 A|verify/ag/VERIFY_STAGE4A_BATCH1_VISUAL_COPY_SEO.md
 A|verify/ag/VERIFY_STAGE4A_BATCH2_INTERACTION_3PROP.md
 A|verify/ag/VERIFY_STAGE4B_LIVE_CUTOVER.md
@@ -30,6 +33,7 @@ A|verify/ag/VERIFY_THEME_V2_UNIFIED_BEDROCK.md
 A|verify/ag/VERIFY_WAVE_FX1_SFX2_COMPONENTS.md
 A|verify/ag/VERIFY_WAVE_FX2_PAGE_3D_FUSION.md
 A|verify/ag/run1a_perf_4k_report.json
+A|verify/ag/run1b_visual_p1_report.json
 A|verify/ag/screenshots/run1a-perf-4k/01_run1a_home_4k_desktop_3840x2160.png
 A|verify/ag/screenshots/run1a-perf-4k/02_run1a_home_retina4k_mobile_375x812_dpr3.png
 A|verify/ag/screenshots/run1a-perf-4k/03_run1a_bundle_4k_stage_desktop_1440x900.png
@@ -40,6 +44,12 @@ A|verify/ag/screenshots/run1a-perf-4k/07_run1a_collection_grid_4k_desktop_3840x2
 A|verify/ag/screenshots/run1a-perf-4k/08_run1a_collection_grid_retina4k_mobile_375x812_dpr3.png
 A|verify/ag/screenshots/run1a-perf-4k/09_run1a_scene_mto_4k_desktop_3840x2160.png
 A|verify/ag/screenshots/run1a-perf-4k/10_run1a_bundle_retina4k_mobile_375x812_dpr3.png
+A|verify/ag/screenshots/run1b-visual-p1/01_run1b_home_4k_architectural_desktop_3840x2160.jpg
+A|verify/ag/screenshots/run1b-visual-p1/02_run1b_home_fullbleed_overlap_mobile_375x812_dpr3.jpg
+A|verify/ag/screenshots/run1b-visual-p1/03_run1b_collection_4k_widescreen_desktop_3840x2160.jpg
+A|verify/ag/screenshots/run1b-visual-p1/04_run1b_bundle_ca_pure_tabletop_desktop_1440x900.png
+A|verify/ag/screenshots/run1b-visual-p1/05_run1b_pdp_collection_p1_hotspots_mobile_375x812_dpr3.jpg
+A|verify/ag/screenshots/run1b-visual-p1/06_run1b_cart_4b_p1_scanline_desktop_1440x900.png
 A|verify/ag/screenshots/stage4a-batch1/01_home_en_us_desktop_1440x900.png
 A|verify/ag/screenshots/stage4a-batch1/02_home_en_ca_desktop_1440x900.png
 A|verify/ag/screenshots/stage4a-batch1/03_trust_policy_desktop_1440x900.png

@@ -811,6 +811,16 @@
   }
 
   /* Zero-CLS floating brand wordmark for standalone policy-lite routes */
+  @media (max-width: 959px) {
+    .sv-shell-header .sv-brand-wordmark {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      height: 28px;
+      gap: 6px;
+    }
+  }
+
   @media (min-width: 960px) {
     .sv-shell-header .sv-brand-wordmark,
     .sv-shell-footer .sv-brand-wordmark,
@@ -832,5 +842,32 @@
       object-fit: contain;
       flex-shrink: 0;
     }
+  }
+
+  /* Run 1-B: Policy-lite strict tint strip + >=44px controls + Focus Rings (POOL-12 760px untouched) */
+  [data-sv-layout="policy-lite"],
+  [data-sv-template="trust-policy-v2"] {
+    --sv-ctx-surface: var(--sv-paper);
+    --sv-ctx-anchor: var(--sv-ink);
+    --sv-ctx-line: var(--sv-border-warm);
+  }
+
+  .sv-lab-chip,
+  .sv-lab-verify-btn,
+  .sv-lab-drawer__close {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  [data-sv-template="lab-reports-v2"] :where(a, button, input, select, summary):focus-visible,
+  [data-sv-template="trust-policy-v2"] :where(a, button, input, select, summary):focus-visible,
+  [data-sv-template="about-v2"] :where(a, button, input, select, summary):focus-visible,
+  [data-sv-template="journal-v2"] :where(a, button, input, select, summary):focus-visible,
+  [data-sv-template="system-v2"] :where(a, button, input, select, summary):focus-visible {
+    outline: 2px solid var(--sv-ink);
+    outline-offset: 2px;
   }
 }

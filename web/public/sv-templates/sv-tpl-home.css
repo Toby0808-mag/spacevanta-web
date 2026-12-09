@@ -577,4 +577,227 @@
       contain-intrinsic-size: auto 130px;
     }
   }
+
+  /* ============================================================================
+   * Run 1-B: Visual Presence, 4K Architectural Scale, Gunmetal-Deep & P1 Targets
+   * ============================================================================ */
+  [data-sv-template="home-v2"] {
+    overflow-x: clip;
+  }
+
+  /* P1 >= 44x44px Hit Targets & Card Clamping */
+  [data-sv-template="home-v2"] .sv-home-hotspot-pin {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+
+  [data-sv-template="home-v2"] .sv-home-hotspot-card {
+    left: 20px;
+    bottom: 20px;
+    width: min(340px, calc(100% - 176px));
+    z-index: 8;
+  }
+
+  [data-sv-template="home-v2"] .sv-home-hotspot-close,
+  [data-sv-template="home-v2"] .sv-home-hotspot-cta,
+  [data-sv-template="home-v2"] .sv-scene-pill,
+  [data-sv-template="home-v2"] .sv-home-funnel__item {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  [data-sv-template="home-v2"] .sv-home-hotspot-close,
+  [data-sv-template="home-v2"] .sv-home-hotspot-cta,
+  [data-sv-template="home-v2"] .sv-scene-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.28em;
+  }
+
+  /* Deep Gunmetal (--sv-gunmetal-deep) Structural Rhythm & Craft Entry Strip */
+  [data-sv-template="home-v2"] .sv-home-gunmetal {
+    --sv-gunmetal: var(--sv-gunmetal-deep);
+    background-color: var(--sv-gunmetal-deep);
+    color: var(--sv-paper);
+    border-top: 1px solid rgba(219, 217, 218, 0.24);
+    border-bottom: 1px solid rgba(219, 217, 218, 0.24);
+  }
+
+  [data-sv-template="home-v2"] .sv-home-gunmetal h2,
+  [data-sv-template="home-v2"] .sv-home-gunmetal .sv-section-h2 {
+    color: var(--sv-paper);
+  }
+
+  [data-sv-template="home-v2"] .sv-home-gunmetal .sv-eyebrow,
+  [data-sv-template="home-v2"] .sv-home-gunmetal p {
+    color: var(--sv-silver);
+  }
+
+  [data-sv-template="home-v2"] section[aria-label="Real Verification Bridge"] > .sv-editorial-band:last-child {
+    margin-top: clamp(20px, 2.2vw, 32px);
+    padding: 18px clamp(20px, 2.6vw, 36px);
+    border-radius: var(--sv-radius-md);
+    background-color: var(--sv-gunmetal-deep);
+    color: var(--sv-paper);
+    border: 1px solid rgba(219, 217, 218, 0.24);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  [data-sv-template="home-v2"] section[aria-label="Real Verification Bridge"] > .sv-editorial-band:last-child::before {
+    content: "DONGGUAN QC ARCHIVE · 0.2MM TOLERANCE · BATCH-VERIFIED LAYERS";
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--sv-silver);
+  }
+
+  [data-sv-template="home-v2"] .sv-craft-portal-trigger {
+    margin-top: 0;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 10px 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--sv-paper);
+    color: var(--sv-ink);
+    border-color: var(--sv-silver);
+  }
+
+  [data-sv-template="home-v2"] section[aria-label="Real Verification Bridge"] > .sv-editorial-band:last-child .sv-craft-portal-trigger:focus-visible {
+    outline: 2px solid var(--sv-paper);
+    outline-offset: 2px;
+  }
+
+  /* Desktop 1440px+ to 3840x2160 4K Architectural Scale */
+  @media (min-width: 1440px) {
+    [data-sv-template="home-v2"] .sv-home-hero__stage {
+      grid-template-columns: minmax(0, 1.42fr) minmax(0, 0.58fr);
+    }
+
+    [data-sv-template="home-v2"] .sv-home-hero__media {
+      min-height: clamp(460px, 52vh, 760px);
+    }
+
+    [data-sv-template="home-v2"] .sv-home-hero__card {
+      margin-inline-start: clamp(-148px, -6.5vw, -104px);
+      padding: clamp(28px, 3vw, 48px);
+    }
+
+    [data-sv-template="home-v2"] .sv-display-h1 {
+      font-size: clamp(2.4rem, 3.4vw, 4.4rem);
+    }
+
+    [data-sv-template="home-v2"] .sv-home-bridge__triptych {
+      gap: clamp(24px, 3vw, 48px);
+    }
+
+    [data-sv-template="home-v2"] .sv-home-scene__grid {
+      gap: clamp(32px, 4vw, 72px);
+    }
+  }
+
+  @media (min-width: 2400px) {
+    [data-sv-template="home-v2"] .sv-home-hero {
+      padding-block: 28px 40px;
+    }
+
+    [data-sv-template="home-v2"] .sv-wave-scene {
+      padding-block: clamp(32px, 2.2vw, 48px);
+    }
+
+    [data-sv-template="home-v2"] .sv-home-hero__media {
+      min-height: 620px;
+      max-height: 680px;
+    }
+
+    [data-sv-template="home-v2"] .sv-editorial-figure--offset {
+      margin-top: 24px;
+    }
+  }
+
+  /* Mobile 375px Full-Bleed 4K Proximity (78%-86% Subject Fill) + 16px Warm Overlap */
+  @media (max-width: 767px) {
+    [data-sv-template="home-v2"] .sv-home-hero {
+      padding-block: 0 36px;
+    }
+
+    [data-sv-template="home-v2"] .sv-home-hero__stage {
+      touch-action: pan-y;
+    }
+
+    html[data-sv-fx-tier] [data-sv-template="home-v2"] .sv-home-hero .sv-home-hero__stage .sv-home-hero__media,
+    [data-sv-template="home-v2"] .sv-home-hero__stage .sv-home-hero__media {
+      margin-inline: -16px;
+      width: calc(100% + 32px);
+      border-radius: 0;
+      aspect-ratio: auto;
+      height: clamp(360px, 44.5vh, 372px);
+      min-height: 360px;
+      position: relative;
+      z-index: 1;
+      transform: translate3d(0, 0, 0px);
+      touch-action: pan-y;
+    }
+
+    html[data-sv-fx-tier] [data-sv-template="home-v2"] .sv-home-hero .sv-home-hero__stage .sv-home-hero__card,
+    [data-sv-template="home-v2"] .sv-home-hero__stage .sv-home-hero__card {
+      position: relative;
+      z-index: 10;
+      transform: translate3d(0, 0, 16px);
+      margin-inline: 0;
+      margin-top: -16px;
+      margin-bottom: 0;
+      padding: 16px 16px 16px;
+      border-radius: 16px;
+      background: var(--sv-surface-warm);
+      box-shadow: var(--sv-fx-paper-lift-shadow, 0 -8px 28px -12px rgba(37, 35, 33, 0.14));
+      gap: 8px;
+    }
+
+    [data-sv-template="home-v2"] .sv-display-h1 {
+      font-size: clamp(27px, 7.2vw, 31px);
+      line-height: 1.08;
+      margin-bottom: 0;
+    }
+
+    [data-sv-template="home-v2"] .sv-home-hero__lead {
+      font-size: 13px;
+      line-height: 1.44;
+    }
+
+    [data-sv-template="home-v2"] .sv-home-hero__ctas {
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    [data-sv-template="home-v2"] .sv-home-hotspot-pin {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+      justify-content: center;
+    }
+
+    [data-sv-template="home-v2"] .sv-home-hotspot-card {
+      left: 16px;
+      right: 16px;
+      bottom: 28px;
+      width: auto;
+      max-height: calc(100% - 44px);
+      overflow-y: auto;
+      z-index: 8;
+    }
+
+    [data-sv-template="home-v2"] section[aria-label="Real Verification Bridge"] > .sv-editorial-band:last-child {
+      padding: 16px;
+      margin-top: 20px;
+    }
+  }
 }

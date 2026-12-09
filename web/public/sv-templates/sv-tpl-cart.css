@@ -10,9 +10,9 @@
   }
 
   .sv-cart-shell {
-    max-width: 1280px;
+    max-width: clamp(1280px, 82vw, 1960px);
     margin: 0 auto;
-    padding: 0 24px;
+    padding: 0 clamp(24px, 3vw, 48px);
   }
 
   .sv-cart-main {
@@ -590,6 +590,14 @@
   }
 
   @media (max-width: 959px) {
+    .sv-shell-header .sv-brand-wordmark {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      height: 28px;
+      gap: 6px;
+    }
+
     .sv-cart-shell {
       padding: 0 16px;
     }
@@ -659,7 +667,7 @@
     }
 
     [data-sv-cart-markers-card] {
-      min-height: 644px;
+      min-height: 676px;
       box-sizing: border-box;
     }
 
@@ -699,5 +707,68 @@
     [data-sv-cart-priv-wall] {
       min-height: 50px;
     }
+
+    .sv-cart-summary {
+      position: sticky;
+      top: 112px;
+      transition: none;
+      animation: none;
+    }
+  }
+
+  /* Run 1-B: Cart 4B Zero Category Tints + P1 >= 44x44px Hit Targets & Focus Ring */
+  [data-sv-template="cart-v2"] {
+    --sv-ctx-surface: var(--sv-paper);
+    --sv-ctx-anchor: var(--sv-ink);
+    --sv-ctx-line: var(--sv-border-warm);
+  }
+
+  .sv-cart-postcode-input {
+    min-height: 44px;
+    padding: 10px 12px;
+  }
+
+  .sv-cart-postcode-btn {
+    min-height: 44px;
+    min-width: 76px;
+    padding: 10px 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sv-cart-marker-opt {
+    min-height: 48px;
+    padding: 10px 14px;
+  }
+
+  .sv-cart-marker-opt select {
+    min-height: 44px;
+    padding: 8px 10px;
+  }
+
+  .sv-cart-notice-btn,
+  .sv-cart-edit-3d,
+  .sv-cart-priv-btn,
+  .sv-cart-restricted-btn,
+  .sv-cart-z4-dock a {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sv-cart-checkout-btn {
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: none;
+  }
+
+  [data-sv-template="cart-v2"] :where(a, button, input, select, summary):focus-visible {
+    outline: 2px solid var(--sv-ink);
+    outline-offset: 2px;
   }
 }

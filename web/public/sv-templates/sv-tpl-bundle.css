@@ -290,13 +290,40 @@
 
   .sv-bundle-stage-backdrop--ca {
     object-fit: contain;
-    padding: 20px 24px 104px;
+    padding: 24px 32px 116px;
     box-sizing: border-box;
+    background: var(--sv-paper-subtle);
     mix-blend-mode: multiply;
   }
 
   .sv-studio-stage-canvas[data-sv-stage="3d-primary"] > canvas {
     position: relative;
     z-index: 1;
+  }
+
+  /* Run 1-B: Bundle P1 >= 44x44px Hit Targets & 4K Stage Scaling */
+  .sv-pool-chip,
+  .sv-bundle-mini-btn,
+  .sv-bundle-stage-overlay__btn {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-block: 10px;
+  }
+
+  @media (min-width: 1920px) {
+    [data-sv-layout="studio-3wing"] .sv-studio-stage-canvas[data-sv-stage="3d-primary"] {
+      flex: 0 0 clamp(460px, 52vh, 680px);
+      height: clamp(460px, 52vh, 680px);
+      max-height: 680px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .sv-bundle-stage-backdrop--ca {
+      padding: 16px 16px 96px;
+    }
   }
 }

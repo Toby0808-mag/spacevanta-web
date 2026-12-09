@@ -53,3 +53,16 @@ NOTE: Theme v2.0 唯一统一源地基主线（ag/theme-v2-bedrock-deep 三源�
 - 交付验证物: `verify/ag/VERIFY_STAGE4B_LIVE_CUTOVER.md`、`verify/ag/stage4b_cutover_report.json`、`verify/ag/GATE_AND_DIFF_RECEIPT_STAGE4B.txt`、`verify/ag/screenshots/stage4b/`（8 张双端 `0px #FFFFFF` 截图）
 - 跨阶段交接锚点: `delivery/ag-theme-v2-bedrock-deep/ANCHOR.md` & `verify/ag/ANCHOR_STAGE4B_TO_BATCH1.md`
 - 零差异锁核验: `git diff 0c70156e67..HEAD -- web/ links/LINKS.md` 为 `0 bytes diff`；18 个 Stage 1 冻结文件、`sv-fx-source-core.js`、`sv-page-bundle-v2.html`、Bundle P1-P2 只读资产、`workers/`、`contracts/`、`protected-data.json`、`design/`、`/checkout*` 全程 `0 bytes diff`
+
+## Batch 1 · Run 1-A & PATCH-RUN1A-FINAL 交付登记（FULL_PASS @ 99e80f55df / 锚点 3086f60）
+- 上传人/施工方: Antigravity (FE)
+- 目标分支: `ag/theme-v2-bedrock-deep`
+- 交付验证物: `verify/ag/VERIFY_RUN1A_PERF_4K.md`、`verify/ag/run1a_perf_4k_report.json`、`verify/ag/GATE_AND_DIFF_RECEIPT_RUN1A_PERF_4K.txt`、`verify/ag/screenshots/run1a-perf-4k/*.png`（10 张 `0px #FFFFFF` 截图）
+- 核心收口: `sv-tpl-runtime.js` `37,903 B raw / 12,385 B gz`；`4K` 性能系列调度底座；`R1A-FIN-01..03` 全清
+
+## Batch 1 · Run 1-B（Visual Presence / 4K Widescreen / P1 Hotspots）交付登记
+- 上传人/施工方: Antigravity (FE)
+- 目标分支: `ag/theme-v2-bedrock-deep`（叠加于 Run 1-A 基线 `99e80f55df` / 锚点 `3086f60`，未切受保护主干分支）
+- 交付验证物: `verify/ag/VERIFY_RUN1B_VISUAL_P1.md`、`verify/ag/run1b_visual_p1_report.json`、`verify/ag/GATE_AND_DIFF_RECEIPT_RUN1B_VISUAL_P1.txt`、`verify/ag/screenshots/run1b-visual-p1/`（6 张双端 4K / DPR3 `0px #FFFFFF` 截图）
+- 跨阶段交接锚点: `delivery/ag-theme-v2-bedrock-deep/ANCHOR.md` & `verify/ag/ANCHOR_RUN1B_TO_RUN1C.md`
+- 隔离锁核验: 31 项硬零差异锁（含 18 个冻结文件、`sv-fx-source-core.js`、`web/theme.config.json`、`links/LINKS.md`、`sv-page-bundle-v2.html`、`sv-page-mto-v2.html`、只读 3D 资产、`workers/`、`contracts/`、`/checkout*`）全程 `0 bytes diff`；`sv-tpl-runtime.js` 与 `sv-customer-help.js` 全程 `0 bytes diff`

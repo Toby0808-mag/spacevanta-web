@@ -1,0 +1,56 @@
+=== BATCH 1 RUN 1-B VISUAL OPPRESSION & P1 HOTSPOTS GATE & ZERO-DIFF RECEIPT ===
+Branch: ag/theme-v2-bedrock-deep
+Bedrock Anchor: 7b25f17
+Stage 4-B Baseline SHA: 0c70156e67b3ca77322254b89e073cdbe1d45928
+Run 1-A Baseline SHA: 99e80f55df66662fa8825a1f61c53d6f8aed8422 (anchor 3086f60)
+
+=== 1. ZERO-DIFF PROOFS (LOCKED PATHS vs 0c70156e67 & 99e80f55df) ===
+web/layout/theme.html -> diff_vs_0c70156e67_bytes=0, diff_vs_99e80f55df_bytes=0
+web/theme.schema.json -> diff_vs_0c70156e67_bytes=0, diff_vs_99e80f55df_bytes=0
+web/public/sv-dna/dna.css -> diff_vs_0c70156e67_bytes=0, diff_vs_99e80f55df_bytes=0
+web/public/sv-core/sv-palette-v1.3.0.css -> diff_vs_0c70156e67_bytes=0, diff_vs_99e80f55df_bytes=0
+web/public/sv-core/sv-bedrock-v2.css -> diff_vs_0c70156e67_bytes=0, diff_vs_99e80f55df_bytes=0
+web/public/sv-core/sv-eco-store.js -> diff_vs_0c70156e67_bytes=0, diff_vs_99e80f55df_bytes=0
+web/public/sv-driver/sv-driver-core.js -> diff_vs_0c70156e67_bytes=0, diff_vs_99e80f55df_bytes=0
+web/public/sv-driver/fx/sv-fx-bedrock-v2.css -> diff_vs_0c70156e67_bytes=0, diff_vs_99e80f55df_bytes=0
+web/public/sv-driver/fx/REGISTRY.json -> diff_vs_0c70156e67_bytes=0, diff_vs_99e80f55df_bytes=0
+web/sections/header-group.json -> diff_vs_0c70156e67_bytes=0, diff_vs_99e80f55df_bytes=0
+web/sections/footer-group.json -> diff_vs_0c70156e67_bytes=0, diff_vs_99e80f55df_bytes=0
+web/sections/sv-shell-header.html -> diff_vs_0c70156e67_bytes=0, diff_vs_99e80f55df_bytes=0
+web/sections/sv-shell-footer.html -> diff_vs_0c70156e67_bytes=0, diff_vs_99e80f55df_bytes=0
+web/sections/sv-shell-cart-drawer.html -> diff_vs_0c70156e67_bytes=0, diff_vs_99e80f55df_bytes=0
+web/sections/sv-z1-hud.html -> diff_vs_0c70156e67_bytes=0, diff_vs_99e80f55df_bytes=0
+web/components/sv-fulfillment-tag.html -> diff_vs_0c70156e67_bytes=0, diff_vs_99e80f55df_bytes=0
+web/components/sv-dna-head.html -> diff_vs_0c70156e67_bytes=0, diff_vs_99e80f55df_bytes=0
+web/components/sv-dna-body.html -> diff_vs_0c70156e67_bytes=0, diff_vs_99e80f55df_bytes=0
+web/public/sv-driver/fx/sv-fx-source-core.js -> diff_vs_0c70156e67_bytes=0, diff_vs_99e80f55df_bytes=0
+web/theme.config.json -> diff_vs_0c70156e67_bytes=0, diff_vs_99e80f55df_bytes=0
+links/LINKS.md -> diff_vs_0c70156e67_bytes=0, diff_vs_99e80f55df_bytes=0
+web/sections/sv-page-bundle-v2.html -> diff_vs_0c70156e67_bytes=0, diff_vs_99e80f55df_bytes=0
+web/sections/sv-page-mto-v2.html -> diff_vs_0c70156e67_bytes=0, diff_vs_99e80f55df_bytes=0
+assets/3d/ecosystem/ag -> diff_vs_0c70156e67_bytes=0, diff_vs_99e80f55df_bytes=0
+web/public/sv-model/space -> diff_vs_0c70156e67_bytes=0, diff_vs_99e80f55df_bytes=0
+workers -> diff_vs_0c70156e67_bytes=0, diff_vs_99e80f55df_bytes=0
+contracts -> diff_vs_0c70156e67_bytes=0, diff_vs_99e80f55df_bytes=0
+protected-data.json -> diff_vs_0c70156e67_bytes=0, diff_vs_99e80f55df_bytes=0
+design -> diff_vs_0c70156e67_bytes=0, diff_vs_99e80f55df_bytes=0
+web/templates -> diff_vs_0c70156e67_bytes=0, diff_vs_99e80f55df_bytes=0
+tools/TOOL_POLICY.json -> diff_vs_0c70156e67_bytes=0, diff_vs_99e80f55df_bytes=0
+.gitignore -> diff_vs_0c70156e67_bytes=0, diff_vs_99e80f55df_bytes=0
+
+=== 2. RUN 1-A INHERITANCE LOCKS (0 B DIFF vs 99e80f55df) ===
+web/public/sv-templates/sv-tpl-runtime.js -> bytes=37903, diff_vs_99e80f55df_bytes=0
+web/public/sv-templates/sv-customer-help.js -> bytes=22363, diff_vs_99e80f55df_bytes=0
+OK: requests passed
+OK: model-gate passed
+OK: links passed
+OK: paths passed
+OK: round-gate passed
+OK: learning-log passed
+OK: delivery-manifest passed
+OK: global-scan passed
+OK: tools passed
+OK: code-checklist passed
+OK: 非最终版交付（无 FINAL.md），跳过最终版闸
+OK: tool-policy passed (ag/theme-v2-bedrock-deep, scanned 61 files)
+OK: gates passed (ag)

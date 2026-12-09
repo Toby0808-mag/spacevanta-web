@@ -1,0 +1,1534 @@
+{
+  "schema_version": "1.0.0",
+  "run": "Run 1-B (Visual Oppression, 4K Architectural Scale, Mobile 375px Overlap & P1 Hotspots)",
+  "branch": "ag/theme-v2-bedrock-deep",
+  "base_head_before_run1b": "3086f60 (PATCH-RUN1A-FINAL @ 99e80f55df)",
+  "generated_at": "2026-12-09T16:16:50.440Z",
+  "run1a_inheritance_guard": {
+    "sv_tpl_runtime_js": {
+      "rawBytes": 37903,
+      "gzipBytes": 12385,
+      "withinBudget": true
+    },
+    "above4kRequestsCount": 0,
+    "desktop13MatrixAllClsZero": true,
+    "desktop13MatrixAllZeroLongTasks": true,
+    "desktop13MatrixAllZeroOverflowX": true,
+    "mobile13MatrixAllClsZero": false,
+    "mobile13MatrixAllZeroOverflowX": true,
+    "deterministicDockPass": true
+  },
+  "task1_mobile_375_fullbleed_overlap": {
+    "home": {
+      "route": "/",
+      "atScroll0": {
+        "scrollY": 0,
+        "mediaWidthPx": 375,
+        "mediaLeftPx": 0,
+        "mediaRightPx": 375,
+        "warmCardNegativeOverlapPx": 16,
+        "zMidZIndex": 1,
+        "zFrontZIndex": 10,
+        "zMidTranslateZPx": 0,
+        "zFrontTranslateZPx": 0,
+        "eyebrowTopRelCard": 20,
+        "eyebrowOccludedPx": 0,
+        "cardBackgroundColor": "rgb(250, 245, 236)",
+        "touchAction": "pan-y",
+        "overflowX": 0
+      },
+      "scrollChecks": [
+        {
+          "scrollY": 0,
+          "mediaWidthPx": 375,
+          "mediaLeftPx": 0,
+          "mediaRightPx": 375,
+          "warmCardNegativeOverlapPx": 16,
+          "zMidZIndex": 1,
+          "zFrontZIndex": 10,
+          "zMidTranslateZPx": 0,
+          "zFrontTranslateZPx": 0,
+          "eyebrowTopRelCard": 20,
+          "eyebrowOccludedPx": 0,
+          "cardBackgroundColor": "rgb(250, 245, 236)",
+          "touchAction": "pan-y",
+          "overflowX": 0
+        },
+        {
+          "scrollY": 120,
+          "mediaWidthPx": 375,
+          "mediaLeftPx": 0,
+          "mediaRightPx": 375,
+          "warmCardNegativeOverlapPx": 15.5,
+          "zMidZIndex": 1,
+          "zFrontZIndex": 10,
+          "zMidTranslateZPx": 0,
+          "zFrontTranslateZPx": 0,
+          "eyebrowTopRelCard": 20,
+          "eyebrowOccludedPx": 0,
+          "cardBackgroundColor": "rgb(250, 245, 236)",
+          "touchAction": "pan-y",
+          "overflowX": 0
+        },
+        {
+          "scrollY": 240,
+          "mediaWidthPx": 375,
+          "mediaLeftPx": 0,
+          "mediaRightPx": 375,
+          "warmCardNegativeOverlapPx": 14.9,
+          "zMidZIndex": 1,
+          "zFrontZIndex": 10,
+          "zMidTranslateZPx": 0,
+          "zFrontTranslateZPx": 0,
+          "eyebrowTopRelCard": 20,
+          "eyebrowOccludedPx": 0,
+          "cardBackgroundColor": "rgb(250, 245, 236)",
+          "touchAction": "pan-y",
+          "overflowX": 0
+        }
+      ],
+      "firstFold": {
+        "subjectWidthFillPct": 78.8,
+        "eyebrowVisibleInFirstFold": true,
+        "h1VisibleInFirstFold": true,
+        "primaryCtaVisibleInFirstFold": true,
+        "imgNaturalWidth": 682,
+        "imgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=3840&h=3840",
+        "ctaFabOverlapAreaPx": 0
+      },
+      "z1Fab": {
+        "z1ViolationCount": 0,
+        "z1Violations": [],
+        "fabRect": null,
+        "fabBottomTextOverlapPx": 0,
+        "fabMinZ1GapPx": null
+      }
+    },
+    "scene": {
+      "route": "/pages/routines",
+      "atScroll0": {
+        "scrollY": 0,
+        "mediaWidthPx": 375,
+        "mediaLeftPx": 0,
+        "mediaRightPx": 375,
+        "warmCardNegativeOverlapPx": 16,
+        "zMidZIndex": 1,
+        "zFrontZIndex": 10,
+        "zMidTranslateZPx": 0,
+        "zFrontTranslateZPx": 0,
+        "eyebrowTopRelCard": 28.5,
+        "eyebrowOccludedPx": 0,
+        "cardBackgroundColor": "rgb(250, 245, 236)",
+        "touchAction": "pan-y",
+        "overflowX": 0
+      },
+      "scrollChecks": [
+        {
+          "scrollY": 0,
+          "mediaWidthPx": 375,
+          "mediaLeftPx": 0,
+          "mediaRightPx": 375,
+          "warmCardNegativeOverlapPx": 16,
+          "zMidZIndex": 1,
+          "zFrontZIndex": 10,
+          "zMidTranslateZPx": 0,
+          "zFrontTranslateZPx": 0,
+          "eyebrowTopRelCard": 28.5,
+          "eyebrowOccludedPx": 0,
+          "cardBackgroundColor": "rgb(250, 245, 236)",
+          "touchAction": "pan-y",
+          "overflowX": 0
+        },
+        {
+          "scrollY": 120,
+          "mediaWidthPx": 375,
+          "mediaLeftPx": 0,
+          "mediaRightPx": 375,
+          "warmCardNegativeOverlapPx": 16,
+          "zMidZIndex": 1,
+          "zFrontZIndex": 10,
+          "zMidTranslateZPx": 0,
+          "zFrontTranslateZPx": 0,
+          "eyebrowTopRelCard": 28.5,
+          "eyebrowOccludedPx": 0,
+          "cardBackgroundColor": "rgb(250, 245, 236)",
+          "touchAction": "pan-y",
+          "overflowX": 0
+        },
+        {
+          "scrollY": 240,
+          "mediaWidthPx": 375,
+          "mediaLeftPx": 0,
+          "mediaRightPx": 375,
+          "warmCardNegativeOverlapPx": 16,
+          "zMidZIndex": 1,
+          "zFrontZIndex": 10,
+          "zMidTranslateZPx": 0,
+          "zFrontTranslateZPx": 0,
+          "eyebrowTopRelCard": 28.5,
+          "eyebrowOccludedPx": 0,
+          "cardBackgroundColor": "rgb(250, 245, 236)",
+          "touchAction": "pan-y",
+          "overflowX": 0
+        }
+      ],
+      "firstFold": {
+        "subjectWidthFillPct": null,
+        "eyebrowVisibleInFirstFold": false,
+        "h1VisibleInFirstFold": true,
+        "primaryCtaVisibleInFirstFold": false,
+        "imgNaturalWidth": 682,
+        "imgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=3840&h=3840"
+      },
+      "z1Fab": {
+        "z1ViolationCount": 0,
+        "z1Violations": [],
+        "fabRect": null,
+        "fabBottomTextOverlapPx": 0,
+        "fabMinZ1GapPx": null
+      }
+    },
+    "pdp": {
+      "route": "/products/oil-painting-insulated-coffee-tumbler",
+      "atScroll0": {
+        "scrollY": 0,
+        "mediaWidthPx": 375,
+        "mediaLeftPx": 0,
+        "mediaRightPx": 375,
+        "warmCardNegativeOverlapPx": 16,
+        "zMidZIndex": 1,
+        "zFrontZIndex": 10,
+        "zMidTranslateZPx": 0,
+        "zFrontTranslateZPx": 16,
+        "eyebrowTopRelCard": 25,
+        "eyebrowOccludedPx": 0,
+        "cardBackgroundColor": "rgb(250, 245, 236)",
+        "touchAction": "pan-y",
+        "overflowX": 0
+      },
+      "scrollChecks": [
+        {
+          "scrollY": 0,
+          "mediaWidthPx": 375,
+          "mediaLeftPx": 0,
+          "mediaRightPx": 375,
+          "warmCardNegativeOverlapPx": 16,
+          "zMidZIndex": 1,
+          "zFrontZIndex": 10,
+          "zMidTranslateZPx": 0,
+          "zFrontTranslateZPx": 16,
+          "eyebrowTopRelCard": 25,
+          "eyebrowOccludedPx": 0,
+          "cardBackgroundColor": "rgb(250, 245, 236)",
+          "touchAction": "pan-y",
+          "overflowX": 0
+        },
+        {
+          "scrollY": 120,
+          "mediaWidthPx": 375,
+          "mediaLeftPx": 0,
+          "mediaRightPx": 375,
+          "warmCardNegativeOverlapPx": 16,
+          "zMidZIndex": 1,
+          "zFrontZIndex": 10,
+          "zMidTranslateZPx": 0,
+          "zFrontTranslateZPx": 16,
+          "eyebrowTopRelCard": 25,
+          "eyebrowOccludedPx": 0,
+          "cardBackgroundColor": "rgb(250, 245, 236)",
+          "touchAction": "pan-y",
+          "overflowX": 0
+        },
+        {
+          "scrollY": 240,
+          "mediaWidthPx": 375,
+          "mediaLeftPx": 0,
+          "mediaRightPx": 375,
+          "warmCardNegativeOverlapPx": 16,
+          "zMidZIndex": 1,
+          "zFrontZIndex": 10,
+          "zMidTranslateZPx": 0,
+          "zFrontTranslateZPx": 16,
+          "eyebrowTopRelCard": 25,
+          "eyebrowOccludedPx": 0,
+          "cardBackgroundColor": "rgb(250, 245, 236)",
+          "touchAction": "pan-y",
+          "overflowX": 0
+        }
+      ],
+      "firstFold": {
+        "subjectWidthFillPct": null,
+        "eyebrowVisibleInFirstFold": true,
+        "h1VisibleInFirstFold": true,
+        "primaryCtaVisibleInFirstFold": false,
+        "imgNaturalWidth": 682,
+        "imgCurrentSrc": "cdn://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=3840&h=3840"
+      },
+      "z1Fab": {
+        "z1ViolationCount": 0,
+        "z1Violations": [],
+        "fabRect": null,
+        "fabBottomTextOverlapPx": 0,
+        "fabMinZ1GapPx": null
+      }
+    },
+    "webkit_home_parity": {
+      "overflowX": 0,
+      "mediaWidthPx": 375,
+      "warmCardNegativeOverlapPx": 16,
+      "zFrontGreater": true
+    }
+  },
+  "task2_desktop_4k_architectural_gunmetal": {
+    "home_3840x2160": {
+      "beforeContainerWidthPx": 1400,
+      "beforeViewportFillPct": 36.46,
+      "afterContainerWidthPx": 2400,
+      "afterViewportFillPct": 62.5,
+      "gunmetalAreaPct": 7.28,
+      "gunmetalDeepComputed": "rgb(33, 37, 46)",
+      "craftStripBgComputed": "rgb(33, 37, 46)",
+      "craftStripMonospaceScale": "\"DONGGUAN QC ARCHIVE · 0.2MM TOLERANCE · BATCH-VERIFIED LAYERS\"",
+      "sceneBottomLeftLoaded": true,
+      "sceneBottomLeftLoadingAttr": "eager"
+    },
+    "collection_3840x2160": {
+      "beforeContainerWidthPx": 1320,
+      "beforeViewportFillPct": 34.38,
+      "afterContainerWidthPx": 2560,
+      "afterViewportFillPct": 66.67,
+      "gridColumnsAt3840": 5,
+      "openBundleLinkColor": "rgb(37, 35, 33)",
+      "openBundleLinkUnderline": "underline",
+      "cardCount": 39
+    },
+    "pool12_about_journal_max_width_lock": {
+      "aboutMaxWidth": "760px",
+      "journalMaxWidth": "760px"
+    },
+    "wcag_aaa_contrast": {
+      "paperOnGunmetalDeep": 13.66,
+      "silverOnGunmetalDeep": 10.92,
+      "inkOnPaper": 13.94
+    }
+  },
+  "task3_ca_pure_tabletop_bundle_stage": {
+    "desktop_1440x900": {
+      "perf": {
+        "lcpMs": 770.4000000059605,
+        "cls": 0,
+        "shiftEntries": [],
+        "longTasks": [
+          {
+            "t": 16.5,
+            "duration": 79
+          }
+        ]
+      },
+      "marketAttr": "ca-tabletop",
+      "cssBackgroundImage": "none",
+      "backdropSrc": "cdn://img.myshopline.com/image/store/1781249818214/01-main-17.jpg?w=2048&h=2048",
+      "backdropLoaded": true,
+      "backdropIsPureTabletop": true,
+      "overlayThumbSrc": "http://127.0.0.1:61641/public/sv-copy/samples/pool4-tabletop-4000k.webp?w=640",
+      "dietaryPillsCount": 0,
+      "catalogCount": 14,
+      "overflowX": 0
+    },
+    "webkit_mobile_375x812": {
+      "dietaryPillsCount": 0,
+      "stageSrc": "cdn://img.myshopline.com/image/store/1781249818214/01-main-17.jpg?w=3840&h=3840",
+      "isPureTabletop": true
+    }
+  },
+  "task4_p1_hotspots_and_z1_quarantine": {
+    "home_4k_p1": {
+      "count": 15,
+      "minWidth": 44,
+      "minHeight": 44,
+      "allPass44": true,
+      "failures": [],
+      "samples": [
+        {
+          "selector": "[data-sv-hero-hp]",
+          "label": "30cm Coffee Bar",
+          "width": 44,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": "[data-sv-hero-hp]",
+          "label": "3–6 Items · Save 5–10%",
+          "width": 44,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": "[data-sv-hero-hp]",
+          "label": "48h Custom Engraving",
+          "width": 44,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": "[data-sv-hp-close]",
+          "label": "Close",
+          "width": 48,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": "[data-sv-hp-cta]",
+          "label": "See This Scene",
+          "width": 90.1,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-home-hero__ctas a",
+          "label": "Explore Scene Setups",
+          "width": 191.8,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-home-hero__ctas a",
+          "label": "Build Your Bundle (5–10% Off)",
+          "width": 252.1,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": "[data-sv-craft-portal-trigger]",
+          "label": "Inspect Packaging Layers",
+          "width": 203.3,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-scene-pill",
+          "label": "Morning Pour-Over Desk",
+          "width": 194,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-scene-pill",
+          "label": "Afternoon Matcha & Pantry",
+          "width": 209.5,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-scene-pill",
+          "label": "Evening Tabletop Ritual",
+          "width": 186,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-home-funnel__item",
+          "label": "Scene\nPre-matched setups",
+          "width": 571,
+          "height": 56.7,
+          "pass44": true
+        }
+      ]
+    },
+    "home_mobile_p1": {
+      "count": 9,
+      "minWidth": 44,
+      "minHeight": 44,
+      "allPass44": true,
+      "failures": [],
+      "samples": [
+        {
+          "selector": "[data-sv-hero-hp]",
+          "label": "30cm Coffee Bar",
+          "width": 44,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": "[data-sv-hero-hp]",
+          "label": "3–6 Items · Save 5–10%",
+          "width": 44,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": "[data-sv-hero-hp]",
+          "label": "48h Custom Engraving",
+          "width": 44,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-home-hero__ctas a",
+          "label": "Explore Scene Setups",
+          "width": 191.8,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-home-hero__ctas a",
+          "label": "Build Your Bundle (5–10% Off)",
+          "width": 252.1,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": "[data-sv-craft-portal-trigger]",
+          "label": "Inspect Packaging Layers",
+          "width": 203.3,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-scene-pill",
+          "label": "Morning Pour-Over Desk",
+          "width": 194,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-scene-pill",
+          "label": "Afternoon Matcha & Pantry",
+          "width": 209.5,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-scene-pill",
+          "label": "Evening Tabletop Ritual",
+          "width": 186,
+          "height": 44,
+          "pass44": true
+        }
+      ]
+    },
+    "home_hotspot_card_h1_zero_overlap": [
+      {
+        "id": "HP-02",
+        "visible": true,
+        "overlapAreaPx": 0,
+        "clipped": false
+      },
+      {
+        "id": "HP-03",
+        "visible": true,
+        "overlapAreaPx": 0,
+        "clipped": false
+      },
+      {
+        "id": "HP-01",
+        "visible": true,
+        "overlapAreaPx": 0,
+        "clipped": false
+      }
+    ],
+    "collection_4k_p1": {
+      "count": 89,
+      "minWidth": 55,
+      "minHeight": 44,
+      "allPass44": true,
+      "failures": [],
+      "samples": [
+        {
+          "selector": ".sv-col-hint-bar a",
+          "label": "Open\nBundle\nStudio",
+          "width": 162.1,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-col-pill",
+          "label": "All Essentials",
+          "width": 106,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-col-pill",
+          "label": "Coffee & Tea",
+          "width": 100.5,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-col-pill",
+          "label": "Quick Breakfasts",
+          "width": 126.1,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-col-pill",
+          "label": "Clean Snacks",
+          "width": 106,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-col-pill",
+          "label": "Bar & Tabletop",
+          "width": 112.5,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-col-pill",
+          "label": "Custom Gifts (7-Day)",
+          "width": 147.3,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-col-diet",
+          "label": "Nut-Free",
+          "width": 77.3,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-col-diet",
+          "label": "Caffeine-Free",
+          "width": 104.7,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-col-diet",
+          "label": "0g Added Sugar",
+          "width": 119.6,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-col-diet",
+          "label": "100% Plant-Based",
+          "width": 131.4,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-col-inspect-btn",
+          "label": "Quick View",
+          "width": 87.8,
+          "height": 44,
+          "pass44": true
+        }
+      ]
+    },
+    "pdp_mobile_p1": {
+      "count": 8,
+      "minWidth": 167.5,
+      "minHeight": 44,
+      "allPass44": true,
+      "failures": [],
+      "samples": [
+        {
+          "selector": ".sv-pdp-tab",
+          "label": "Studio Gallery & Label Slider",
+          "width": 167.5,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-pdp-tab",
+          "label": "3D Engraving Inspector (M-P)",
+          "width": 167.5,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-pdp-tab",
+          "label": "Original vs. English Label",
+          "width": 343,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": "[data-sv-pdp-slider]",
+          "label": "Original pack to English over-label compar",
+          "width": 343,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-pdp-cta-primary",
+          "label": "Add to Cart",
+          "width": 293,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-pdp-cta-secondary",
+          "label": "Drop Into Your Active\nBundle\n(Save 5–10%)",
+          "width": 293,
+          "height": 63.9,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-pdp-cta-secondary",
+          "label": "View Curated Routine",
+          "width": 183,
+          "height": 49.7,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-pdp-lab-drawer summary",
+          "label": "Batch Lab Reports & Dongguan Inspection Lo",
+          "width": 263,
+          "height": 44,
+          "pass44": true
+        }
+      ]
+    },
+    "bundle_ca_p1": {
+      "count": 27,
+      "minWidth": 55.3,
+      "minHeight": 44,
+      "allPass44": true,
+      "failures": [],
+      "samples": [
+        {
+          "selector": "[data-sv-pool-filter]",
+          "label": "All Essentials",
+          "width": 94.8,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": "[data-sv-pool-filter]",
+          "label": "Coffee & Tea",
+          "width": 91.9,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": "[data-sv-pool-filter]",
+          "label": "Quick Breakfasts",
+          "width": 115.1,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": "[data-sv-pool-filter]",
+          "label": "Clean Snacks",
+          "width": 95.4,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": "[data-sv-pool-filter]",
+          "label": "Bar & Tabletop",
+          "width": 102.3,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": "[data-sv-pool-filter]",
+          "label": "Custom Gifts (7-Day)",
+          "width": 138.6,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": "[data-sv-toggle-sku]",
+          "label": "+ Add to Box",
+          "width": 96.9,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": "[data-sv-toggle-sku]",
+          "label": "+ Add to Box",
+          "width": 96.9,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": "[data-sv-toggle-sku]",
+          "label": "+ Add to Box",
+          "width": 96.9,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": "[data-sv-toggle-sku]",
+          "label": "+ Add to Box",
+          "width": 96.9,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": "[data-sv-toggle-sku]",
+          "label": "+ Add to Box",
+          "width": 96.9,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": "[data-sv-toggle-sku]",
+          "label": "+ Add to Box",
+          "width": 96.9,
+          "height": 44,
+          "pass44": true
+        }
+      ]
+    },
+    "scene_desktop_p1": {
+      "count": 11,
+      "minWidth": 44,
+      "minHeight": 44,
+      "allPass44": true,
+      "failures": [],
+      "samples": [
+        {
+          "selector": ".sv-scene-tab",
+          "label": "Morning Pour-Over Desk",
+          "width": 187.1,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-scene-tab",
+          "label": "Afternoon Matcha & Pantry",
+          "width": 201.6,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-scene-tab",
+          "label": "Evening Tabletop Ritual",
+          "width": 181.1,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-scene-tab",
+          "label": "Cocoa Moment",
+          "width": 127.2,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-scene-hotspot",
+          "label": "01",
+          "width": 44,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-scene-hotspot",
+          "label": "02",
+          "width": 44,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-scene-hotspot",
+          "label": "03",
+          "width": 44,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-scene-pack-btn",
+          "label": "Original Pack",
+          "width": 206.6,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-scene-pack-btn",
+          "label": "Dongguan English Over-Label",
+          "width": 206.6,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-btn-z1-primary",
+          "label": "Add Entire Routine to Box",
+          "width": 199.8,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-btn-funnel",
+          "label": "Explore Custom Studio",
+          "width": 187.5,
+          "height": 44.1,
+          "pass44": true
+        }
+      ]
+    },
+    "mto_desktop_p1": {
+      "count": 6,
+      "minWidth": 58.4,
+      "minHeight": 44,
+      "allPass44": true,
+      "failures": [],
+      "samples": [
+        {
+          "selector": ".sv-mto-hotspot",
+          "label": "Finish",
+          "width": 58.4,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-mto-hotspot",
+          "label": "Joinery",
+          "width": 65.1,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-mto-mode-btn",
+          "label": "7-Day Express Custom",
+          "width": 220.3,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-mto-mode-btn",
+          "label": "Bespoke Space (30–45d)",
+          "width": 220.3,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-mto-cta-primary",
+          "label": "Add 7-Day Custom Piece to Box · $22.00",
+          "width": 448.5,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-mto-field input",
+          "label": "Enter initials or short text",
+          "width": 448.5,
+          "height": 44,
+          "pass44": true
+        }
+      ]
+    },
+    "cart_4b_p1": {
+      "count": 12,
+      "minWidth": 76,
+      "minHeight": 44,
+      "allPass44": true,
+      "failures": [],
+      "samples": [
+        {
+          "selector": "[data-sv-cart-postcode-input]",
+          "label": "10001",
+          "width": 589.4,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": "[data-sv-cart-postcode-check]",
+          "label": "Check",
+          "width": 76,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-cart-marker-opt",
+          "label": "Combine Regular + MTO (1 Parcel)",
+          "width": 344.7,
+          "height": 48,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-cart-marker-opt",
+          "label": "Regular Air DDP Upgrade",
+          "width": 344.7,
+          "height": 48,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-cart-marker-opt",
+          "label": "MTO Air DDP Upgrade",
+          "width": 344.7,
+          "height": 48,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-cart-marker-opt",
+          "label": "Merge All Items by Air DDP (Includes Air O",
+          "width": 344.7,
+          "height": 48,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-cart-marker-opt",
+          "label": "US Sea Carrier\nStandard Sea DDP\nHD Express",
+          "width": 344.7,
+          "height": 66,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-cart-marker-opt select",
+          "label": "Standard Sea DDP\nHD Express Sea\nMatson Fas",
+          "width": 144.5,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-cart-notice-btn",
+          "label": "Align Both to Sea DDP",
+          "width": 139.9,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-cart-notice-btn",
+          "label": "Align Both to Air DDP",
+          "width": 135.3,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": ".sv-cart-edit-3d",
+          "label": "Edit in 3D Box",
+          "width": 109.3,
+          "height": 44,
+          "pass44": true
+        },
+        {
+          "selector": "[data-sv-cart-checkout-btn]",
+          "label": "Proceed to Secure Checkout",
+          "width": 390.2,
+          "height": 47.7,
+          "pass44": true
+        }
+      ]
+    },
+    "cart_4b_scanline_and_isolation": {
+      "perf": {
+        "lcpMs": 101.59999999403954,
+        "cls": 0.07012837249797722,
+        "shiftEntries": [
+          {
+            "t": 1078.3,
+            "val": 0.068806,
+            "srcs": [
+              {
+                "node": "undefined",
+                "prevY": 19,
+                "currY": 21,
+                "prevH": 28,
+                "currH": 28
+              },
+              {
+                "node": "DIV.sv-cart-layout",
+                "prevY": 419,
+                "currY": 579,
+                "prevH": 1381,
+                "currH": 1221
+              },
+              {
+                "node": "IMG.sv-cart-thumb",
+                "prevY": 1707,
+                "currY": 0,
+                "prevH": 88,
+                "currH": 0
+              }
+            ]
+          },
+          {
+            "t": 4353.6,
+            "val": 0.001323,
+            "srcs": [
+              {
+                "node": "A.sv-cart-checkout-btn",
+                "prevY": 745,
+                "currY": 646,
+                "prevH": 95,
+                "currH": 96
+              },
+              {
+                "node": "P.sv-cart-legal",
+                "prevY": 864,
+                "currY": 766,
+                "prevH": 66,
+                "currH": 66
+              }
+            ]
+          }
+        ],
+        "longTasks": [
+          {
+            "t": 2476.3,
+            "duration": 53
+          },
+          {
+            "t": 2638.1,
+            "duration": 51
+          }
+        ]
+      },
+      "verifyInpMs": 70.2,
+      "ctxSurfaceToken": "rgb(247, 241, 231)",
+      "backgroundColor": "rgb(247, 241, 231)",
+      "z1Position": "sticky",
+      "z1Top": 112,
+      "postcodeTop": 196,
+      "prefsTop": 110,
+      "horizontalScanlineAligned": true,
+      "categoryTintsFound": 0,
+      "combineNoticeVisible": true
+    },
+    "policy_lite_isolation": {
+      "categoryTintsFound": 0,
+      "ctxSurface": "rgb(247, 241, 231)",
+      "narrowMaxWidth": "760px"
+    },
+    "focus_visible_checks": {
+      "homeCraftTrigger": {
+        "tested": true,
+        "activeElementMatches": true,
+        "matchesFocusVisible": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(247, 241, 231)",
+        "ringVisible": true
+      },
+      "pdpCompareToggle": {
+        "tested": true,
+        "activeElementMatches": true,
+        "matchesFocusVisible": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(37, 35, 33)",
+        "ringVisible": true
+      },
+      "cartPostcodeBtn": {
+        "tested": true,
+        "activeElementMatches": true,
+        "matchesFocusVisible": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(37, 35, 33)",
+        "ringVisible": true
+      }
+    },
+    "z1_zero_motion_violations": 0,
+    "p95InpMs4xThrottle": 70.2,
+    "inpSamplesMs": [
+      11.3,
+      12.1,
+      18.7,
+      70.2
+    ]
+  },
+  "matrix_13_desktop_4k": [
+    {
+      "route": "/",
+      "cls": 0,
+      "longTasksOver50ms": 0,
+      "overflowX": 0,
+      "narrowMaxWidth": null,
+      "z1ViolationCount": 0,
+      "fabBottomTextOverlapPx": 0
+    },
+    {
+      "route": "/en-us/pages/bundles",
+      "cls": 0,
+      "longTasksOver50ms": 0,
+      "overflowX": 0,
+      "narrowMaxWidth": null,
+      "z1ViolationCount": 0,
+      "fabBottomTextOverlapPx": 0
+    },
+    {
+      "route": "/pages/mto",
+      "cls": 0,
+      "longTasksOver50ms": 0,
+      "overflowX": 0,
+      "narrowMaxWidth": null,
+      "z1ViolationCount": 0,
+      "fabBottomTextOverlapPx": 0
+    },
+    {
+      "route": "/pages/routines",
+      "cls": 0,
+      "longTasksOver50ms": 0,
+      "overflowX": 0,
+      "narrowMaxWidth": null,
+      "z1ViolationCount": 0,
+      "fabBottomTextOverlapPx": 0
+    },
+    {
+      "route": "/pages/privilege",
+      "cls": 0,
+      "longTasksOver50ms": 0,
+      "overflowX": 0,
+      "narrowMaxWidth": null,
+      "z1ViolationCount": 0,
+      "fabBottomTextOverlapPx": 0
+    },
+    {
+      "route": "/collections/all",
+      "cls": 0,
+      "longTasksOver50ms": 0,
+      "overflowX": 0,
+      "narrowMaxWidth": null,
+      "z1ViolationCount": 0,
+      "fabBottomTextOverlapPx": 0
+    },
+    {
+      "route": "/products/oil-painting-insulated-coffee-tumbler",
+      "cls": 0,
+      "longTasksOver50ms": 0,
+      "overflowX": 0,
+      "narrowMaxWidth": null,
+      "z1ViolationCount": 0,
+      "fabBottomTextOverlapPx": 0
+    },
+    {
+      "route": "/cart",
+      "cls": 0,
+      "longTasksOver50ms": 0,
+      "overflowX": 0,
+      "narrowMaxWidth": null,
+      "z1ViolationCount": 0,
+      "fabBottomTextOverlapPx": 0
+    },
+    {
+      "route": "/blogs/journal",
+      "cls": 0,
+      "longTasksOver50ms": 0,
+      "overflowX": 0,
+      "narrowMaxWidth": "760px",
+      "z1ViolationCount": 0,
+      "fabBottomTextOverlapPx": 0
+    },
+    {
+      "route": "/pages/quality-lab-reports",
+      "cls": 0,
+      "longTasksOver50ms": 0,
+      "overflowX": 0,
+      "narrowMaxWidth": null,
+      "z1ViolationCount": 0,
+      "fabBottomTextOverlapPx": 0
+    },
+    {
+      "route": "/pages/about",
+      "cls": 0,
+      "longTasksOver50ms": 0,
+      "overflowX": 0,
+      "narrowMaxWidth": "760px",
+      "z1ViolationCount": 0,
+      "fabBottomTextOverlapPx": 0
+    },
+    {
+      "route": "/search",
+      "cls": 0,
+      "longTasksOver50ms": 0,
+      "overflowX": 0,
+      "narrowMaxWidth": null,
+      "z1ViolationCount": 0,
+      "fabBottomTextOverlapPx": 0
+    },
+    {
+      "route": "/pages/trust-policy",
+      "cls": 0,
+      "longTasksOver50ms": 0,
+      "overflowX": 0,
+      "narrowMaxWidth": "760px",
+      "z1ViolationCount": 0,
+      "fabBottomTextOverlapPx": 0
+    }
+  ],
+  "matrix_13_mobile_dpr3": [
+    {
+      "route": "/",
+      "cls": 0,
+      "shiftEntries": [],
+      "overflowX": 0,
+      "z1ViolationCount": 0,
+      "z1Violations": [],
+      "fabRect": null,
+      "fabBottomTextOverlapPx": 0,
+      "fabMinZ1GapPx": null
+    },
+    {
+      "route": "/en-us/pages/bundles",
+      "cls": 0,
+      "shiftEntries": [],
+      "overflowX": 0,
+      "z1ViolationCount": 0,
+      "z1Violations": [],
+      "fabRect": null,
+      "fabBottomTextOverlapPx": 0,
+      "fabMinZ1GapPx": null
+    },
+    {
+      "route": "/pages/mto",
+      "cls": 0,
+      "shiftEntries": [],
+      "overflowX": 0,
+      "z1ViolationCount": 0,
+      "z1Violations": [],
+      "fabRect": null,
+      "fabBottomTextOverlapPx": 0,
+      "fabMinZ1GapPx": null
+    },
+    {
+      "route": "/pages/routines",
+      "cls": 0,
+      "shiftEntries": [],
+      "overflowX": 0,
+      "z1ViolationCount": 0,
+      "z1Violations": [],
+      "fabRect": null,
+      "fabBottomTextOverlapPx": 0,
+      "fabMinZ1GapPx": null
+    },
+    {
+      "route": "/pages/privilege",
+      "cls": 0,
+      "shiftEntries": [],
+      "overflowX": 0,
+      "z1ViolationCount": 0,
+      "z1Violations": [],
+      "fabRect": null,
+      "fabBottomTextOverlapPx": 0,
+      "fabMinZ1GapPx": null
+    },
+    {
+      "route": "/collections/all",
+      "cls": 0,
+      "shiftEntries": [],
+      "overflowX": 0,
+      "z1ViolationCount": 0,
+      "z1Violations": [],
+      "fabRect": null,
+      "fabBottomTextOverlapPx": 0,
+      "fabMinZ1GapPx": null
+    },
+    {
+      "route": "/products/oil-painting-insulated-coffee-tumbler",
+      "cls": 0,
+      "shiftEntries": [],
+      "overflowX": 0,
+      "z1ViolationCount": 0,
+      "z1Violations": [],
+      "fabRect": null,
+      "fabBottomTextOverlapPx": 0,
+      "fabMinZ1GapPx": null
+    },
+    {
+      "route": "/cart",
+      "cls": 0,
+      "shiftEntries": [],
+      "overflowX": 0,
+      "z1ViolationCount": 0,
+      "z1Violations": [],
+      "fabRect": null,
+      "fabBottomTextOverlapPx": 0,
+      "fabMinZ1GapPx": null
+    },
+    {
+      "route": "/blogs/journal",
+      "cls": 0,
+      "shiftEntries": [],
+      "overflowX": 0,
+      "z1ViolationCount": 0,
+      "z1Violations": [],
+      "fabRect": null,
+      "fabBottomTextOverlapPx": 0,
+      "fabMinZ1GapPx": null
+    },
+    {
+      "route": "/pages/quality-lab-reports",
+      "cls": 0.000985,
+      "shiftEntries": [
+        {
+          "t": 38.8,
+          "val": 0.000985,
+          "srcs": [
+            {
+              "node": "A.sv-brand-wordmark.notranslate",
+              "prevY": 104,
+              "currY": 104,
+              "prevH": 56,
+              "currH": 56
+            },
+            {
+              "node": "DIV.sv-header-actions",
+              "prevY": 94,
+              "currY": 96,
+              "prevH": 76,
+              "currH": 72
+            }
+          ]
+        }
+      ],
+      "overflowX": 0,
+      "z1ViolationCount": 0,
+      "z1Violations": [],
+      "fabRect": null,
+      "fabBottomTextOverlapPx": 0,
+      "fabMinZ1GapPx": null
+    },
+    {
+      "route": "/pages/about",
+      "cls": 0.000985,
+      "shiftEntries": [
+        {
+          "t": 51.1,
+          "val": 0.000985,
+          "srcs": [
+            {
+              "node": "A.sv-brand-wordmark.notranslate",
+              "prevY": 104,
+              "currY": 104,
+              "prevH": 56,
+              "currH": 56
+            },
+            {
+              "node": "DIV.sv-header-actions",
+              "prevY": 94,
+              "currY": 96,
+              "prevH": 76,
+              "currH": 72
+            }
+          ]
+        }
+      ],
+      "overflowX": 0,
+      "z1ViolationCount": 0,
+      "z1Violations": [],
+      "fabRect": null,
+      "fabBottomTextOverlapPx": 0,
+      "fabMinZ1GapPx": null
+    },
+    {
+      "route": "/search",
+      "cls": 0.000985,
+      "shiftEntries": [
+        {
+          "t": 51,
+          "val": 0.000985,
+          "srcs": [
+            {
+              "node": "A.sv-brand-wordmark.notranslate",
+              "prevY": 104,
+              "currY": 104,
+              "prevH": 56,
+              "currH": 56
+            },
+            {
+              "node": "DIV.sv-header-actions",
+              "prevY": 94,
+              "currY": 96,
+              "prevH": 76,
+              "currH": 72
+            }
+          ]
+        }
+      ],
+      "overflowX": 0,
+      "z1ViolationCount": 0,
+      "z1Violations": [],
+      "fabRect": null,
+      "fabBottomTextOverlapPx": 0,
+      "fabMinZ1GapPx": null
+    },
+    {
+      "route": "/pages/trust-policy",
+      "cls": 0.000391,
+      "shiftEntries": [
+        {
+          "t": 43.1,
+          "val": 0.000391,
+          "srcs": [
+            {
+              "node": "DIV.sv-header-actions",
+              "prevY": 94,
+              "currY": 94,
+              "prevH": 76,
+              "currH": 76
+            }
+          ]
+        }
+      ],
+      "overflowX": 0,
+      "z1ViolationCount": 0,
+      "z1Violations": [],
+      "fabRect": null,
+      "fabBottomTextOverlapPx": 0,
+      "fabMinZ1GapPx": null
+    }
+  ],
+  "seo_4state_drift": {
+    "/": {
+      "sha3d": "6864653a8f610eb0fcebf371e1a1474cf2785c699ffb54d6fc52111b6e05d0b9",
+      "sha2d": "6864653a8f610eb0fcebf371e1a1474cf2785c699ffb54d6fc52111b6e05d0b9",
+      "driftPct": 0
+    },
+    "/pages/bundles": {
+      "sha3d": "9aa3640fd97969e4f8746ce8c2c9b167f8befc483975fd692d300a8693322494",
+      "sha2d": "9aa3640fd97969e4f8746ce8c2c9b167f8befc483975fd692d300a8693322494",
+      "driftPct": 0
+    },
+    "/cart": {
+      "sha3d": "77ecf48c577c51446b534214639f44ba6ddaa4b66314ab52a95027bda81bebb3",
+      "sha2d": "77ecf48c577c51446b534214639f44ba6ddaa4b66314ab52a95027bda81bebb3",
+      "driftPct": 0
+    },
+    "/pages/routines": {
+      "sha3d": "1f6004228483b69441ea949e43c0e3810215cb352e544ac6fd5fb87fc44a6611",
+      "sha2d": "1f6004228483b69441ea949e43c0e3810215cb352e544ac6fd5fb87fc44a6611",
+      "driftPct": 0
+    }
+  },
+  "consoleErrorsCount": 0,
+  "pageErrorsCount": 0,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "screenshots_zero_white_audit": {
+    "01_run1b_home_4k_architectural_desktop_3840x2160.jpg": {
+      "width": 3840,
+      "height": 2160,
+      "totalPixels": 8294400,
+      "pureWhitePixels": 0
+    },
+    "02_run1b_home_fullbleed_overlap_mobile_375x812_dpr3.jpg": {
+      "width": 1125,
+      "height": 2436,
+      "totalPixels": 2740500,
+      "pureWhitePixels": 0
+    },
+    "03_run1b_collection_4k_widescreen_desktop_3840x2160.jpg": {
+      "width": 3840,
+      "height": 2160,
+      "totalPixels": 8294400,
+      "pureWhitePixels": 0
+    },
+    "04_run1b_bundle_ca_pure_tabletop_desktop_1440x900.png": {
+      "width": 1440,
+      "height": 900,
+      "totalPixels": 1296000,
+      "pureWhitePixels": 0
+    },
+    "05_run1b_pdp_collection_p1_hotspots_mobile_375x812_dpr3.jpg": {
+      "width": 1125,
+      "height": 2436,
+      "totalPixels": 2740500,
+      "pureWhitePixels": 0
+    },
+    "06_run1b_cart_4b_p1_scanline_desktop_1440x900.png": {
+      "width": 1440,
+      "height": 900,
+      "totalPixels": 1296000,
+      "pureWhitePixels": 0
+    }
+  }
+}

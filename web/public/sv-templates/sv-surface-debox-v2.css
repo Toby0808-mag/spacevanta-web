@@ -65,7 +65,7 @@
     min-height: 360px;
     border-radius: var(--sv-radius-md, 14px);
     overflow: hidden;
-    background: var(--sv-paper-subtle) url("/public/sv-copy/samples/home-hero-4000k.webp") center / cover no-repeat;
+    background: var(--sv-paper-subtle);
     box-shadow: var(--sv-fx-tactile-shadow, 0 12px 28px -12px rgba(37, 35, 33, 0.14));
   }
 
@@ -432,6 +432,14 @@
   }
 
   @media (max-width: 959px) {
+    .sv-shell-header .sv-brand-wordmark {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      height: 28px;
+      gap: 6px;
+    }
+
     .sv-ddp-topbar {
       height: 30px;
     }
@@ -464,5 +472,53 @@
     [data-sv-layout="studio-3wing"] .sv-rail-tabs {
       flex-shrink: 0;
     }
+  }
+
+  /* Run 1-B: Desktop 1440px+ to 3840px 4K Architectural Fluid Expansion (POOL-12 760px untouched) */
+  @media (min-width: 1440px) {
+    .sv-header-main,
+    .sv-footer-grid,
+    .sv-footer-legal,
+    .sv-editorial-band {
+      max-width: clamp(1360px, 84vw, 2400px);
+    }
+  }
+
+  @media (min-width: 1920px) {
+    [data-sv-layout="studio-3wing"].sv-spatial-studio,
+    [data-sv-layout="studio-3wing"] .sv-spatial-studio {
+      max-width: min(92vw, 2560px);
+      margin-inline: auto;
+      grid-template-columns: minmax(0, 1fr) clamp(360px, 22vw, 460px);
+      height: clamp(720px, calc(100vh - 150px), 1080px);
+    }
+
+    [data-sv-layout="studio-3wing"].sv-spatial-studio[data-sv-right-collapsed="true"],
+    [data-sv-layout="studio-3wing"] .sv-spatial-studio[data-sv-right-collapsed="true"] {
+      grid-template-columns: minmax(0, 1fr) 48px;
+    }
+  }
+
+  /* Run 1-B: P1 Hit-Target >= 44x44px & Universal Keyboard Focus Ring */
+  [data-sv-layout="studio-3wing"] .sv-hotspot-chip,
+  [data-sv-layout="studio-3wing"] .sv-rail-collapse-btn,
+  [data-sv-layout="studio-3wing"] .sv-rail-tab,
+  .sv-wb2d-slot-btn,
+  .sv-wb2d-card__action {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  [data-sv-v2-root] :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--sv-ink);
+    outline-offset: 2px;
+  }
+
+  [data-sv-v2-root] :is([data-sv-surface="gunmetal"], .sv-home-gunmetal, .sv-scene-mto-funnel) :where(a, button, input, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--sv-paper);
+    outline-offset: 2px;
   }
 }

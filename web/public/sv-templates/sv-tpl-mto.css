@@ -9,9 +9,9 @@
   }
 
   .sv-mto-shell {
-    max-width: 1360px;
+    max-width: clamp(1360px, 84vw, 2400px);
     margin: 0 auto;
-    padding: 0 24px;
+    padding: 0 clamp(24px, 3vw, 48px);
   }
 
   .sv-mto-studio {
@@ -303,5 +303,25 @@
       content-visibility: auto;
       contain-intrinsic-size: auto 110px;
     }
+  }
+
+  /* Run 1-B: MTO P1 >= 44x44px Hit Targets */
+  .sv-mto-hotspot,
+  .sv-mto-mode-btn,
+  .sv-mto-cta-primary,
+  .sv-mto-close-btn,
+  .sv-mto-field input,
+  .sv-mto-field select {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .sv-mto-hotspot,
+  .sv-mto-mode-btn,
+  .sv-mto-cta-primary,
+  .sv-mto-close-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 }
