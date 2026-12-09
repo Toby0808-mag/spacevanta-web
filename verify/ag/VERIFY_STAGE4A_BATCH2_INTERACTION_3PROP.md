@@ -15,7 +15,7 @@
 | `web/public/sv-driver/fx/sv-fx-source-core.js` | 只读不改（`10,738 B` gz） | `0 bytes diff`（`10,738 B` gz） | PASS |
 | `web/theme.config.json`（Stage 4-B 锁） | `0 bytes diff` | `0 bytes diff` | PASS |
 | 现存 Bundle P1/P2 只读压测靶机文件 Diff | `0 bytes` | `0 bytes` | PASS |
-| 新增插件轻量化（零第三方库/零 CDN） | `sv-fx-sfx2-components.js` + `sv-fx-editorial-stagger.js` | `8,653 B` gz + `2,387 B` gz | PASS |
+| 新增插件轻量化（零第三方库/零 CDN） | `sv-fx-sfx2-components.js` + `sv-fx-editorial-stagger.js` | `9,019 B` gz + `2,389 B` gz | PASS |
 | Console Errors / Page Errors | `0 / 0` | `0 / 0` | PASS |
 
 ---
@@ -50,7 +50,7 @@
 - **兼容性（Stage 4-B 跑道预铺，不改 `theme.config.json`）**：
   - `SVModelDataPort` 就绪（`dataPortReady: true`），`SVDriver.isTrustedWorkerUrl()` 白名单自检通过（`allowlistPresent: true`）；`catalog / shipping / bundle / promotion / mto / festival` 6 条 Stage 4-B 未配置端点均静默返回 `UNLINKED` 且零报错（`all6SilentUnlinked: true`）。
 - **扩容性（现存 Bundle P1/P2 舞台 + 8 项 SFX-2 + Batch 1/2 并发压测）**：
-  - Desktop：8 项 SFX-2 全开（`sfx2Count: 8`），升维拖拽期 `SVFrameClock.getStats()` 实测 `state: "running"` / `interactionActive: true`，静止 `>500ms` 自动 `state: "idle-paused"`（`frameClockIdlePaused: true`）；`maxContexts: 1`（`<= 1`）、`ascendCls: 0`。
+  - Desktop：8 项 SFX-2 全开（`sfx2Count: 8`），升维拖拽期 `SVFrameClock.getStats()` 实测 `state: "running"` / `interactionActive: true`，静止 `>500ms` 自动 `state: "idle-paused"`（`frameClockIdlePaused: true`）；`maxContexts: 1`（`<= 1`）、`abortTo2dMs: 2.1ms`、`maxLongTaskMs: 0ms`、`ascendCls: 0`。
   - Mobile `375px`：舞台容器实测 `stageSelectorFound: true`、`touchAction: "pan-y"`；`<36fps` 触发 `L1` (`THROTTLE_DPR1_NO_MSAA`)、`<24fps` 触发 `L2` (`FALLBACK_2D`, `viewMode: "2d"`)、`overflowX === 0`。
 - **延伸性（三方仲裁 + 命名空间保护 + SEO 零漂移）**：
   - Bundle 活跃态运行 `SVElevationArbiter`（`elevated-fx-carrier` 探针）+ `SVGlobalSmartShell` G-0 交接探针，原舞台与滚位无损恢复（`arbiterHandoverRestoreOk: true`、`smartShellG0Ready: true`）。

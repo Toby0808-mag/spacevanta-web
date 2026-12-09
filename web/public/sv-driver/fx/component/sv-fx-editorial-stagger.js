@@ -115,7 +115,13 @@
       el.style.setProperty('--sv-stagger-delay', delay + 'ms');
     });
 
+    var failsafeTimer = null;
+    var revealed = false;
+
     function triggerReveal(io) {
+      if (revealed) return;
+      revealed = true;
+      if (failsafeTimer) { clearTimeout(failsafeTimer); failsafeTimer = null; }
       items.forEach(function (el) {
         settleItem(el);
       });
@@ -134,11 +140,12 @@
             break;
           }
         }
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+      }, { rootMargin: '0px 0px -4% 0px', threshold: 0.02 });
       io.observe(sectionEl);
 
-      /* Hard 1200ms anti-invisibility failsafe */
-      setTimeout(function () {
+      /* Hard 1200ms anti-invisibility failsafe (only triggers if still opaque-hidden and never observed) */
+      failsafeTimer = setTimeout(function () {
+        if (revealed) return;
         var anyUnsettled = items.some(function (el) { return el.getAttribute('data-sv-stagger-state') !== 'settled'; });
         if (anyUnsettled) {
           state.failsafeTriggeredCount++;

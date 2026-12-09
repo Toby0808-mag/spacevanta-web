@@ -31,3 +31,10 @@ NOTE: Theme v2.0 唯一统一源地基主线（ag/theme-v2-bedrock-deep 三源�
 - 目标分支: `ag/theme-v2-bedrock-deep`（叠加于 Batch 1 + Batch 2 + PATCH_R1，未切 `main`，未 `push origin`）
 - 交付物: `verify/ag/PATCH_R2_STAGE4A_VISUAL.md`、同步刷新的 Batch 1/2 报告与 JSON、12 张拆散直传实机 PNG 原图（全量 20/20 实测 `0 px #FFFFFF`）
 - 隔离锁核验: 18 个 Stage 1 `L5@v02` 冻结文件 `0 bytes diff`、`sv-fx-source-core.js` `0 bytes diff`、`web/theme.config.json` `0 bytes diff`、现存 Bundle P1/P2 只读靶机核心文件 `0 bytes diff`
+
+## Wave FX-2 v1.1 交付登记
+- 上传人/施工方: Antigravity (FE)
+- 目标分支: `ag/theme-v2-bedrock-deep`（叠加于 `35972ad`，未切 `main`，未 `push origin`）
+- 新增全局插件: `web/public/sv-driver/fx/opening/sv-fx-opening-seam.js`、`web/public/sv-driver/fx/page/sv-fx-page-spatial-v2.css`、`web/public/sv-driver/fx/page/sv-fx-page-spatial-v2.js`（总 JS `9,609 B` gz，0 额外 WebGL）
+- 交付物: `verify/ag/VERIFY_WAVE_FX2_PAGE_3D_FUSION.md`、`verify/ag/wave_fx2_report.json`、`verify/ag/screenshots/wave-fx2/`（11 张双端 `0 px #FFFFFF` 拆散原图 PNG）
+- 隔离锁核验: 18 个冻结文件、`sv-fx-source-core.js`、`web/theme.config.json`、`web/sections/sv-page-bundle-v2.html`（NB-02 已还原）与 Bundle 只读资产全部 `0 bytes diff`

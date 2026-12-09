@@ -64,7 +64,7 @@
   - 带参路由 `?from=home-hero` 与 Bundle `history.pushState` 切换后，`<link rel="canonical">` 始终锁定洁净无参 URL（`canonical_query_immunity: true`、`canonical_pushstate_immunity: true`）。
   - SSR 输出 `en-US` / `en-GB` / `en-CA` / `x-default` 闭环 `hreflang`。
 - **CWV 与 LCP 护栏**：
-  - `CLS === 0`，唯一 `<h1 data-sv-lcp="true">` 首屏立即可见（`unique_h1_with_lcp_attr: true`），首屏 `lcp_ms: 551.9ms`。
+  - `CLS === 0`，唯一 `<h1 data-sv-lcp="true">` 首屏立即可见（`unique_h1_with_lcp_attr: true`），首屏 `lcp_ms: 621.4ms`。
 
 ---
 

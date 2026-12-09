@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.4.0",
+  "schema_version": "2.5.0",
   "engine_version": "1.1.0",
   "target_path": "web/public/sv-driver/fx/REGISTRY_EXT_v2.json",
   "extends_frozen": "web/public/sv-driver/fx/REGISTRY.json (kept 0 bytes diff)",
@@ -372,9 +372,156 @@
         "cart4b": true
       },
       "status": "BATCH2_R3_STAGGER_ACTIVE"
+    },
+    {
+      "id": "SFX-1-OPENING-SEAM",
+      "scope": "SFX-1",
+      "carrier_type": "inline",
+      "slot_id": "inline:opening-seam",
+      "tier": "r2|r3",
+      "zone": "Z2-global-top-axis",
+      "intensity": "I1-subtle",
+      "c11": {
+        "layer_technique": "top-axis-hairline-sweep",
+        "dna_elements": ["warm-paper", "1.5px-blue-seam", "sv-ease-origin"]
+      },
+      "budget": {
+        "desktop_ms_max": 900,
+        "mobile_ms_max": 700,
+        "lcp_delta_ms_max": 100,
+        "cls": 0,
+        "webgl_contexts": 0,
+        "props": ["transform", "opacity"]
+      },
+      "degrade": {
+        "r2": "seam_sweep_once_per_session",
+        "r1": "skip_100pct",
+        "reduced_motion": "skip_100pct",
+        "save_data": "skip_100pct"
+      },
+      "exclusion_locks": { "z0": true, "z1": true, "policyLite": true, "trustComponents": true },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "SFX-4-HERO-GLASS",
+      "scope": "SFX-4",
+      "carrier_type": "inline",
+      "slot_id": "inline:hero-glass",
+      "tier": "r2|r3",
+      "zone": "Z2-hero-optical-plane",
+      "intensity": "I2-spatial-depth",
+      "c11": {
+        "layer_technique": "four-layer-css-optical-parallax",
+        "dna_elements": ["4000k-studio-depth", "warm-pearl-float", "ambient-frame-clock"]
+      },
+      "budget": {
+        "rotate_deg_max": 2.5,
+        "shift_px_max": 8,
+        "scroll_px_max": 16,
+        "idle_pause_ms": 460,
+        "cls": 0,
+        "webgl_contexts": 0,
+        "props": ["transform", "opacity"]
+      },
+      "degrade": {
+        "r2": "opacity_fade_no_parallax",
+        "r1": "static_instant",
+        "reduced_motion": "static_instant",
+        "save_data": "static_instant"
+      },
+      "exclusion_locks": { "z0": true, "z1": true, "policyLite": true, "trustComponents": true },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "SFX-4-SPATIAL-CARD-PLANE",
+      "scope": "SFX-4",
+      "carrier_type": "inline",
+      "slot_id": "inline:spatial-card-plane",
+      "tier": "r3",
+      "zone": "Z2-editorial-cards",
+      "intensity": "I1-subtle-tilt",
+      "c11": {
+        "layer_technique": "hover-perspective-tilt-warm-sheen",
+        "dna_elements": ["sv-fx-warm-sheen", "warm-ground-shadow", "transform-none-reset"]
+      },
+      "budget": {
+        "rotate_deg_max": 3,
+        "reset_ms": 240,
+        "cls": 0,
+        "webgl_contexts": 0,
+        "props": ["transform", "opacity"]
+      },
+      "degrade": {
+        "r2": "static_surface",
+        "r1": "static_surface",
+        "reduced_motion": "static_surface",
+        "touch_device": "disabled_hover_only"
+      },
+      "exclusion_locks": { "z0": true, "z1": true, "policyLite": true, "pdp4a": true, "cart4b": true, "trustComponents": true },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "SFX-4-CRAFT-LAYERS-PORTAL",
+      "scope": "SFX-4",
+      "carrier_type": "elevated-fx-carrier",
+      "slot_id": "elevated:craft-layers-portal",
+      "tier": "r1|r2|r3",
+      "zone": "Z2-elevated-portal",
+      "intensity": "I2-exploded-layers",
+      "c11": {
+        "layer_technique": "css3d-three-layer-exploded-stack",
+        "dna_elements": ["1.5px-vertical-seam-datum", "warm-paper-plates", "arbiter-handover"]
+      },
+      "budget": {
+        "lazy_dom_before_click": 0,
+        "cls": 0,
+        "webgl_contexts": 0,
+        "props": ["transform", "opacity"]
+      },
+      "degrade": {
+        "r2": "click_tabs_no_pointer_tilt",
+        "r1": "static_three_layer_comparison",
+        "reduced_motion": "static_three_layer_comparison"
+      },
+      "exclusion_locks": { "z0": true, "z1": true, "policyLite": true, "trustComponents": true },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "SFX-4-WORKBENCH-2D-DEPTH",
+      "scope": "SFX-4",
+      "carrier_type": "inline",
+      "slot_id": "inline:workbench-2d-depth",
+      "tier": "r2|r3",
+      "zone": "Z2-2d-fallback-workbench",
+      "intensity": "I1-tactile-25d",
+      "c11": {
+        "layer_technique": "25d-sliding-seam-rail-warm-lift-pop",
+        "dna_elements": ["1.5px-blue-seam-rail", "warm-paper-lift", "sv-ease-tactile", "sv-fx-warm-sheen"]
+      },
+      "budget": {
+        "seam_ms_max": 240,
+        "lift_px_max": 4,
+        "pop_scale_max": 1.03,
+        "pop_ms_max": 200,
+        "handover_ms": 200,
+        "cls": 0,
+        "webgl_contexts": 0,
+        "props": ["transform", "opacity"]
+      },
+      "degrade": {
+        "r2": "depth_25d_active",
+        "r1": "static_i0_paper",
+        "p_c": "static_i0_paper",
+        "reduced_motion": "static_i0_paper",
+        "save_data": "static_i0_paper",
+        "l2_breaker": "static_i0_paper"
+      },
+      "exclusion_locks": { "z0": true, "z1": true, "policyLite": true, "trustComponents": true },
+      "status": "ACTIVE"
     }
   ],
   "unified_mainline_merged_at": "2026-12-08T05:29:27.593Z",
   "sfx2_entries_count": 8,
-  "batch2_stagger_registered": true
+  "batch2_stagger_registered": true,
+  "wave_fx2_plugins_count": 5
 }

@@ -20,6 +20,7 @@ A|verify/ag/VERIFY_THEME_V2_STAGE4A.md
 A|verify/ag/VERIFY_THEME_V2_STAGE4A_R2.md
 A|verify/ag/VERIFY_THEME_V2_UNIFIED_BEDROCK.md
 A|verify/ag/VERIFY_WAVE_FX1_SFX2_COMPONENTS.md
+A|verify/ag/VERIFY_WAVE_FX2_PAGE_3D_FUSION.md
 A|verify/ag/screenshots/stage4a-batch1/01_home_en_us_desktop_1440x900.png
 A|verify/ag/screenshots/stage4a-batch1/02_home_en_ca_desktop_1440x900.png
 A|verify/ag/screenshots/stage4a-batch1/03_trust_policy_desktop_1440x900.png
@@ -111,6 +112,17 @@ A|verify/ag/screenshots/wave-fx1-sfx2/02_sfx2_guide_bookmark_cart4b_care_desktop
 A|verify/ag/screenshots/wave-fx1-sfx2/03_sfx2_cart_drawer_fsp_desktop_1440x900.png
 A|verify/ag/screenshots/wave-fx1-sfx2/04_sfx2_home_hotspots_mobile_375x812.png
 A|verify/ag/screenshots/wave-fx1-sfx2/05_sfx2_guide_bookmark_mobile_375x812.png
+A|verify/ag/screenshots/wave-fx2/01_nb_cart_4b_top_fold_desktop_1440x900.png
+A|verify/ag/screenshots/wave-fx2/02_nb_customer_care_email_mobile_375x812.png
+A|verify/ag/screenshots/wave-fx2/03_fx2_opening_seam_desktop.png
+A|verify/ag/screenshots/wave-fx2/04_fx2_hero_glass_depth_desktop.png
+A|verify/ag/screenshots/wave-fx2/05_fx2_spatial_card_tilt_desktop.png
+A|verify/ag/screenshots/wave-fx2/06_fx2_craft_portal_3d_us_desktop.png
+A|verify/ag/screenshots/wave-fx2/07_fx2_craft_portal_ca_desktop.png
+A|verify/ag/screenshots/wave-fx2/08_fx2_hero_depth_mobile_375x812.png
+A|verify/ag/screenshots/wave-fx2/09_fx2_craft_portal_mobile_375x812.png
+A|verify/ag/screenshots/wave-fx2/10_fx2_reduced_motion_and_bundle_yield_desktop.png
+A|verify/ag/screenshots/wave-fx2/11_fx2_workbench_2d_depth_mobile_375x812.png
 A|verify/ag/stage4a_batch1_report.json
 A|verify/ag/stage4a_batch2_report.json
 A|verify/ag/stage4a_bedrock_deep_report.json
@@ -120,6 +132,7 @@ A|verify/ag/stage4a_r2_report.json
 A|verify/ag/stage4a_spatial_report.json
 A|verify/ag/unified_bedrock_regression.json
 A|verify/ag/wave_fx1_sfx2_report.json
+A|verify/ag/wave_fx2_report.json
 A|web/components/sv-seo-head.html
 A|web/components/sv-seo-jsonld.html
 A|web/public/sv-brand/BRAND_MARK_ARCHITECTURE_v1.json
@@ -146,6 +159,9 @@ A|web/public/sv-driver/fx/REGISTRY_EXT_v2.json
 A|web/public/sv-driver/fx/component/sv-fx-editorial-stagger.js
 A|web/public/sv-driver/fx/component/sv-fx-sfx2-components.css
 A|web/public/sv-driver/fx/component/sv-fx-sfx2-components.js
+A|web/public/sv-driver/fx/opening/sv-fx-opening-seam.js
+A|web/public/sv-driver/fx/page/sv-fx-page-spatial-v2.css
+A|web/public/sv-driver/fx/page/sv-fx-page-spatial-v2.js
 A|web/public/sv-driver/fx/sv-fx-source-core.js
 A|web/public/sv-driver/fx/sv-motion-dna-v2.css
 A|web/public/sv-templates/sv-spatial-foundation-v2.js

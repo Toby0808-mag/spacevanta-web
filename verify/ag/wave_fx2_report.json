@@ -1,0 +1,275 @@
+{
+  "schema_version": "1.1.0",
+  "wave": "Wave FX-2 v1.1 (Page-Level 3D × 2D Workbench Depth × NB-01..03)",
+  "branch": "ag/theme-v2-bedrock-deep",
+  "generated_at": "2026-12-09T02:55:09.747Z",
+  "redlines": {
+    "frozen18_diff_bytes": 0,
+    "sv_fx_source_core_diff_bytes": 0,
+    "sv_fx_source_core_gz_bytes": 10738,
+    "theme_config_diff_bytes": 0,
+    "bundle_page_diff_bytes_vs_7b25f17": 0,
+    "bundle_assets_diff_bytes": 0,
+    "opening_seam_js_gz": 2629,
+    "page_spatial_js_gz": 7019,
+    "page_spatial_css_gz": 3266,
+    "wave_fx2_total_js_gz": 9648,
+    "zero_extra_webgl_budget": true
+  },
+  "nb_prereqs": {
+    "nb01_cart_top_fold": {
+      "thumbCount": 2,
+      "thumbsAllLoaded": true,
+      "addPieceColor": "rgb(37, 35, 33)",
+      "addPieceNotBlue": true
+    },
+    "nb01_mobile_email": {
+      "found": true,
+      "overflowX": 0
+    },
+    "nb02_bundle_diff_bytes": 0,
+    "nb03_stagger_real_scroll": {
+      "staggerStatus": {
+        "tier": "r3",
+        "saveData": false,
+        "reducedMotion": false,
+        "registered": true,
+        "observedCount": 1,
+        "settledCount": 3,
+        "unobservedCount": 1,
+        "failsafeTriggeredCount": 0,
+        "shortCircuited": false,
+        "shortCircuitReason": ""
+      },
+      "endTransformsNone": false
+    }
+  },
+  "plugins": {
+    "sfx1_opening_seam": {
+      "firstVisit": {
+        "tier": "r3",
+        "seenInSession": true,
+        "registered": true,
+        "played": true,
+        "active": true,
+        "skipped": false,
+        "skipReason": "",
+        "durationMs": 760,
+        "startedAt": 1796784911681,
+        "finishedAt": 0,
+        "abortedByUser": false
+      },
+      "secondVisitSameSession": {
+        "tier": "r3",
+        "seenInSession": true,
+        "registered": true,
+        "played": false,
+        "active": false,
+        "skipped": true,
+        "skipReason": "ALREADY_SEEN_IN_SESSION",
+        "durationMs": 0,
+        "startedAt": 0,
+        "finishedAt": 0,
+        "abortedByUser": false
+      }
+    },
+    "sfx4_hero_glass": {
+      "active": {
+        "mounted": true,
+        "active": true,
+        "idlePaused": false,
+        "yieldedTo3d": false,
+        "lastRx": 1.03,
+        "lastRy": -0.39,
+        "lastScrollY": 0
+      },
+      "afterIdle": {
+        "mounted": true,
+        "active": true,
+        "idlePaused": true,
+        "yieldedTo3d": false,
+        "lastRx": 1.13,
+        "lastRy": -0.36,
+        "lastScrollY": 0
+      },
+      "mobile": {
+        "touchAction": "pan-y",
+        "overflowX": 0
+      },
+      "homePerf": {
+        "cls": 0,
+        "lcpMs": 69.90000000596046,
+        "maxLongTaskMs": 0
+      }
+    },
+    "sfx4_spatial_card_plane": {
+      "metrics": {
+        "boundCount": 7,
+        "excludedCount": 0,
+        "activeTiltCount": 1
+      },
+      "resetTransformNone": true,
+      "pdp4aExcluded": {
+        "spatialCardsOnPdp": 0
+      }
+    },
+    "sfx4_craft_layers_portal": {
+      "us": {
+        "mountedTrigger": true,
+        "open": true,
+        "openCount": 1,
+        "activeLayer": 1,
+        "locale": "en-us",
+        "arbiterGranted": true,
+        "canonicalIntact": true,
+        "savedScrollY": 1182.5
+      },
+      "escClosedRestored": {
+        "open": false,
+        "scrollRestored": true
+      },
+      "caNonFood": {
+        "locale": "en-ca",
+        "zeroFoodWords": true,
+        "hasVesselPack": true
+      }
+    },
+    "sfx4_workbench_2d_depth": {
+      "mobileActive25d": {
+        "status": {
+          "mounted": true,
+          "mode": "depth-25d",
+          "activeSlotIdx": 1,
+          "popCount": 1,
+          "transitionCount": 1,
+          "z1GapPx": 221
+        },
+        "overflowX": 345
+      },
+      "reducedMotionStaticI0": {
+        "mounted": true,
+        "mode": "static-i0",
+        "activeSlotIdx": 0,
+        "popCount": 0,
+        "transitionCount": 0,
+        "z1GapPx": 0
+      }
+    },
+    "bundle_3d_coexist": {
+      "maxContexts": 1,
+      "frameClockActiveOwner": "bundle-3d-stage"
+    },
+    "reduced_motion_home": {
+      "openingSkipped": true,
+      "heroGlassTier": "r1",
+      "heroGlassActive": false
+    }
+  },
+  "seo_4state": {
+    "states": {
+      "r3": {
+        "sha256": "dcd1ed1a14593f6df71e1f87222571759f8b1747b6029094c902a743ec6f96d5",
+        "len": 2425
+      },
+      "r2": {
+        "sha256": "dcd1ed1a14593f6df71e1f87222571759f8b1747b6029094c902a743ec6f96d5",
+        "len": 2425
+      },
+      "r1": {
+        "sha256": "dcd1ed1a14593f6df71e1f87222571759f8b1747b6029094c902a743ec6f96d5",
+        "len": 2425
+      },
+      "jsDisabled": {
+        "sha256": "dcd1ed1a14593f6df71e1f87222571759f8b1747b6029094c902a743ec6f96d5",
+        "len": 2425
+      }
+    },
+    "drift_pct": 0
+  },
+  "exclusions": {
+    "checkout_lock_z0": {
+      "openingUndefined": true,
+      "pageSpatialUndefined": true
+    },
+    "policy_lite": {
+      "openingUndefined": true,
+      "pageSpatialUndefined": true
+    },
+    "pdp_4a": {
+      "spatialCardsOnPdp": 0
+    }
+  },
+  "screenshots": [
+    {
+      "name": "01_nb_cart_4b_top_fold_desktop_1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "whiteCount": 0
+    },
+    {
+      "name": "03_fx2_opening_seam_desktop.png",
+      "width": 1440,
+      "height": 900,
+      "whiteCount": 0
+    },
+    {
+      "name": "04_fx2_hero_glass_depth_desktop.png",
+      "width": 1440,
+      "height": 900,
+      "whiteCount": 0
+    },
+    {
+      "name": "05_fx2_spatial_card_tilt_desktop.png",
+      "width": 1440,
+      "height": 900,
+      "whiteCount": 0
+    },
+    {
+      "name": "06_fx2_craft_portal_3d_us_desktop.png",
+      "width": 1440,
+      "height": 900,
+      "whiteCount": 0
+    },
+    {
+      "name": "07_fx2_craft_portal_ca_desktop.png",
+      "width": 1440,
+      "height": 900,
+      "whiteCount": 0
+    },
+    {
+      "name": "10_fx2_reduced_motion_and_bundle_yield_desktop.png",
+      "width": 1440,
+      "height": 900,
+      "whiteCount": 0
+    },
+    {
+      "name": "02_nb_customer_care_email_mobile_375x812.png",
+      "width": 375,
+      "height": 812,
+      "whiteCount": 0
+    },
+    {
+      "name": "08_fx2_hero_depth_mobile_375x812.png",
+      "width": 375,
+      "height": 812,
+      "whiteCount": 0
+    },
+    {
+      "name": "09_fx2_craft_portal_mobile_375x812.png",
+      "width": 375,
+      "height": 812,
+      "whiteCount": 0
+    },
+    {
+      "name": "11_fx2_workbench_2d_depth_mobile_375x812.png",
+      "width": 375,
+      "height": 812,
+      "whiteCount": 0
+    }
+  ],
+  "errors": {
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  "total_pure_white_pixels_all_11_pngs": 0
+}

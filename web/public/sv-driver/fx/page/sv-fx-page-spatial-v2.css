@@ -1,0 +1,526 @@
+/* ============================================================================
+ * Space Vanta — Wave FX-2 Page-Level 3D & 2D Workbench Depth Layer
+ * Target Path: web/public/sv-driver/fx/page/sv-fx-page-spatial-v2.css
+ * Architecture:
+ *   - Strictly @layer sv.template ONLY (0 @layer sv.locks, 0 !important)
+ *   - ZERO bare hex literals (STRICT_HEX=1), ZERO pure white, ZERO WebGL
+ *   - GPU transform / opacity ONLY; --sv-seam NEVER used for small body text/links
+ *   - Hard stillness locks for r1, P-C, prefers-reduced-motion, LOCK-Z0/Z1, policy-lite
+ * ============================================================================ */
+
+@layer sv.template {
+  :root {
+    --sv-fx-warm-sheen: linear-gradient(
+      122deg,
+      rgba(250, 245, 236, 0) 20%,
+      rgba(250, 245, 236, 0.44) 50%,
+      rgba(250, 245, 236, 0) 80%
+    );
+    --sv-fx-depth-shadow-soft: 0 18px 38px -18px rgba(37, 35, 33, 0.20),
+      0 3px 10px -2px rgba(37, 35, 33, 0.08);
+    --sv-fx-depth-shadow-float: 0 12px 26px -14px rgba(37, 35, 33, 0.16),
+      0 2px 6px rgba(37, 35, 33, 0.06);
+  }
+
+  /* ==========================================================================
+   * 2. SFX-4-HERO-GLASS (Homepage Hero 4-Layer Optical Depth)
+   * ========================================================================== */
+  [data-sv-template="home-v2"] .sv-home-hero__stage {
+    perspective: 1120px;
+    touch-action: pan-y;
+  }
+
+  html[data-sv-fx-tier="r3"] [data-sv-template="home-v2"] .sv-home-hero__stage[data-sv-hero-glass-active="true"] .sv-home-hero__media {
+    transform:
+      translate3d(calc(var(--sv-hg-tx, 0px) * 0.85), calc(var(--sv-hg-ty, 0px) * 0.85 + var(--sv-hg-scroll-y, 0px) * 0.55), 0)
+      rotateX(calc(var(--sv-hg-rx, 0deg) * 0.65))
+      rotateY(calc(var(--sv-hg-ry, 0deg) * 0.65));
+    transition: transform var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1));
+    will-change: transform;
+  }
+
+  html[data-sv-fx-tier="r3"] [data-sv-template="home-v2"] .sv-home-hero__stage[data-sv-hero-glass-active="true"] .sv-home-hero__card {
+    transform:
+      translate3d(calc(var(--sv-hg-tx, 0px) * -1.08), calc(var(--sv-hg-ty, 0px) * -1.08 + var(--sv-hg-scroll-y, 0px) * -0.45), 0)
+      rotateX(var(--sv-hg-rx, 0deg))
+      rotateY(var(--sv-hg-ry, 0deg));
+    box-shadow: var(--sv-fx-depth-shadow-soft);
+    transition: transform var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)),
+                box-shadow var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1));
+    will-change: transform;
+  }
+
+  html[data-sv-fx-tier="r3"] [data-sv-template="home-v2"] .sv-home-hero__stage[data-sv-hero-glass-settled="true"] .sv-home-hero__media,
+  html[data-sv-fx-tier="r3"] [data-sv-template="home-v2"] .sv-home-hero__stage[data-sv-hero-glass-settled="true"] .sv-home-hero__card {
+    transform: none;
+    will-change: auto;
+  }
+
+  html[data-sv-fx-tier="r2"] [data-sv-template="home-v2"] .sv-home-hero__card {
+    transition: opacity 200ms var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1));
+    transform: none;
+  }
+
+  /* ==========================================================================
+   * 3. SFX-4-SPATIAL-CARD-PLANE (Desktop Hover Optical Tilt <= 3deg + Warm Sheen)
+   * ========================================================================== */
+  @media (hover: hover) {
+    html[data-sv-fx-tier="r3"] [data-sv-fx-spatial-card="true"] {
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)),
+                  box-shadow var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1));
+    }
+
+    html[data-sv-fx-tier="r3"] [data-sv-fx-spatial-card="true"]::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--sv-fx-warm-sheen);
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(-32%, 0, 0);
+      transition: opacity var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)),
+                  transform var(--sv-dur-slow, 340ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1));
+    }
+
+    html[data-sv-fx-tier="r3"] [data-sv-fx-spatial-card="true"].is-sv-card-tilting {
+      transform: perspective(920px) rotateX(var(--sv-card-rx, 0deg)) rotateY(var(--sv-card-ry, 0deg)) translate3d(0, -3px, 0);
+      box-shadow: var(--sv-fx-depth-shadow-soft);
+    }
+
+    html[data-sv-fx-tier="r3"] [data-sv-fx-spatial-card="true"].is-sv-card-tilting::after {
+      opacity: 1;
+      transform: translate3d(28%, 0, 0);
+    }
+  }
+
+  /* ==========================================================================
+   * 4. SFX-4-CRAFT-LAYERS-PORTAL (Zero-WebGL CSS 3D 3-Layer Exploded Viewport)
+   * ========================================================================== */
+  .sv-craft-portal-trigger {
+    margin-top: 14px;
+    appearance: none;
+    display: inline-block;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--sv-border-warm);
+    background: var(--sv-paper);
+    color: var(--sv-ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform var(--sv-dur-micro, 140ms) var(--sv-ease-tactile, cubic-bezier(0.2, 0.85, 0.32, 1)),
+                box-shadow var(--sv-dur-micro, 140ms) var(--sv-ease-tactile, cubic-bezier(0.2, 0.85, 0.32, 1));
+  }
+
+  .sv-craft-portal-trigger:hover {
+    box-shadow: var(--sv-fx-depth-shadow-float);
+  }
+
+  .sv-craft-portal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1180;
+    display: grid;
+    place-items: center;
+    padding: clamp(16px, 4vw, 36px);
+    background: rgba(33, 37, 46, 0.72);
+    backdrop-filter: blur(8px);
+  }
+
+  .sv-craft-portal-dialog {
+    position: relative;
+    width: min(920px, 100%);
+    max-height: 90vh;
+    overflow: auto;
+    border-radius: var(--sv-radius-lg, 18px);
+    border: 1px solid var(--sv-border-warm);
+    background: var(--sv-paper);
+    color: var(--sv-ink);
+    padding: clamp(18px, 3vw, 32px);
+    box-shadow: 0 28px 64px -20px rgba(33, 37, 46, 0.38);
+  }
+
+  .sv-craft-portal-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  .sv-craft-portal-head h2 {
+    margin: 4px 0 0;
+    font-size: clamp(20px, 2.4vw, 28px);
+    line-height: 1.15;
+  }
+
+  .sv-craft-portal-close {
+    appearance: none;
+    border: 1px solid var(--sv-border-warm);
+    background: var(--sv-paper-subtle);
+    color: var(--sv-ink);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .sv-craft-portal-stage {
+    position: relative;
+    min-height: 330px;
+    padding: 24px 16px;
+    border-radius: var(--sv-radius-md, 14px);
+    background: radial-gradient(circle at 50% 45%, var(--sv-paper) 0%, var(--sv-paper-subtle) 100%);
+    perspective: 1100px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+
+  .sv-craft-portal-stage::before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    bottom: 18px;
+    left: 50%;
+    width: 1.5px;
+    background: var(--sv-seam);
+    opacity: 0.55;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .sv-craft-stack {
+    position: relative;
+    width: min(640px, 100%);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--sv-cp-rx, 6deg)) rotateY(var(--sv-cp-ry, -8deg));
+    transition: transform var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+
+  .sv-craft-layer-plate {
+    position: relative;
+    border-radius: 14px;
+    border: 1px solid var(--sv-border-warm);
+    background: rgba(250, 245, 236, 0.94);
+    padding: 16px;
+    display: grid;
+    gap: 8px;
+    box-shadow: var(--sv-fx-depth-shadow-float);
+    transition: transform var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)),
+                border-color var(--sv-dur-micro, 140ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1));
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .sv-craft-layer-plate[data-sv-layer-idx="0"] {
+    transform: translateZ(0px);
+  }
+
+  .sv-craft-layer-plate[data-sv-layer-idx="1"] {
+    transform: translateZ(26px) translateY(-6px);
+  }
+
+  .sv-craft-layer-plate[data-sv-layer-idx="2"] {
+    transform: translateZ(52px) translateY(-12px);
+  }
+
+  .sv-craft-layer-plate.is-active {
+    border-color: var(--sv-seam);
+    box-shadow: var(--sv-fx-depth-shadow-soft);
+  }
+
+  .sv-craft-layer-badge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sv-ink-muted);
+  }
+
+  .sv-craft-layer-plate h3 {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.3;
+    color: var(--sv-ink);
+  }
+
+  .sv-craft-layer-plate p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--sv-ink-muted);
+  }
+
+  .sv-craft-portal-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .sv-craft-portal-tab {
+    appearance: none;
+    border: 1px solid var(--sv-border-warm);
+    background: var(--sv-paper-subtle);
+    color: var(--sv-ink);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .sv-craft-portal-tab.is-active {
+    background: var(--sv-ink);
+    color: var(--sv-paper);
+    border-color: var(--sv-ink);
+  }
+
+  @media (max-width: 767px) {
+    .sv-craft-stack {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      transform: none;
+    }
+
+    .sv-craft-layer-plate[data-sv-layer-idx="0"],
+    .sv-craft-layer-plate[data-sv-layer-idx="1"],
+    .sv-craft-layer-plate[data-sv-layer-idx="2"] {
+      transform: none;
+    }
+
+    .sv-craft-layer-plate.is-active {
+      transform: translate3d(0, -2px, 0);
+    }
+  }
+
+  /* ==========================================================================
+   * 5. SFX-4-WORKBENCH-2D-DEPTH (2D Minimal Fallback 2.5D Tactile Workbench)
+   * ========================================================================== */
+  [data-sv-section="sv-spatial-studio-shell"],
+  [data-sv-template="mto-studio-v2"] {
+    max-width: 100vw;
+    overflow-x: clip;
+  }
+
+  [data-sv-2d-workbench="true"] {
+    position: relative;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: clip;
+    padding: 18px 16px 20px;
+    margin-top: 12px;
+    margin-bottom: 24px;
+    border-radius: var(--sv-radius-md, 14px);
+    background: var(--sv-paper-subtle);
+    box-shadow: var(--sv-fx-depth-shadow-float);
+    transition: opacity 200ms var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)),
+                transform 200ms var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+
+  [data-sv-2d-workbench="true"].is-sv-wb2d-entering {
+    opacity: 0.96;
+    transform: translate3d(0, 4px, 0);
+  }
+
+  .sv-wb2d-rail-wrap {
+    position: relative;
+    min-width: 0;
+    max-width: 100%;
+    margin: 12px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--sv-border-warm);
+  }
+
+  .sv-wb2d-rail-slots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .sv-wb2d-slot-btn {
+    appearance: none;
+    position: relative;
+    flex: 0 0 auto;
+    min-height: 36px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--sv-border-warm);
+    background: var(--sv-paper);
+    color: var(--sv-ink);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform var(--sv-dur-micro, 140ms) var(--sv-ease-tactile, cubic-bezier(0.2, 0.85, 0.32, 1)),
+                box-shadow var(--sv-dur-micro, 140ms) var(--sv-ease-tactile, cubic-bezier(0.2, 0.85, 0.32, 1));
+  }
+
+  .sv-wb2d-slot-btn.is-active {
+    background: var(--sv-ink);
+    color: var(--sv-paper);
+    border-color: var(--sv-ink);
+  }
+
+  .sv-wb2d-seam-track {
+    position: relative;
+    height: 2px;
+    margin-top: 8px;
+    background: rgba(37, 35, 33, 0.08);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .sv-wb2d-seam-indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 1.5px;
+    width: 100%;
+    background: var(--sv-seam);
+    transform-origin: left center;
+    transform: translate3d(0, 0, 0) scaleX(0.32);
+    transition: transform var(--sv-dur-ui, 240ms) var(--sv-ease-tactile, cubic-bezier(0.2, 0.85, 0.32, 1));
+  }
+
+  .sv-wb2d-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .sv-wb2d-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid var(--sv-border-warm);
+    background: var(--sv-paper);
+    padding: 14px;
+    display: grid;
+    gap: 6px;
+    box-shadow: var(--sv-fx-depth-shadow-float);
+    transition: transform var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)),
+                box-shadow var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+
+  .sv-wb2d-card.is-active {
+    transform: translate3d(0, -3px, 0);
+    box-shadow: var(--sv-fx-depth-shadow-soft);
+  }
+
+  @keyframes svWb2dPop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.028); }
+    100% { transform: none; }
+  }
+
+  .sv-wb2d-card.is-sv-wb2d-pop {
+    animation: svWb2dPop 180ms var(--sv-ease-tactile, cubic-bezier(0.2, 0.85, 0.32, 1)) both;
+  }
+
+  @media (hover: hover) {
+    [data-sv-2d-workbench="true"][data-sv-wb2d-mode="depth-25d"] .sv-wb2d-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--sv-fx-warm-sheen);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1));
+    }
+
+    [data-sv-2d-workbench="true"][data-sv-wb2d-mode="depth-25d"] .sv-wb2d-card:hover {
+      transform: translate3d(0, -3px, 0);
+      box-shadow: var(--sv-fx-depth-shadow-soft);
+    }
+
+    [data-sv-2d-workbench="true"][data-sv-wb2d-mode="depth-25d"] .sv-wb2d-card:hover::after {
+      opacity: 1;
+    }
+  }
+
+  .sv-wb2d-card__eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--sv-ink-muted);
+  }
+
+  .sv-wb2d-card__title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--sv-ink);
+  }
+
+  .sv-wb2d-card__desc {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--sv-ink-muted);
+  }
+
+  .sv-wb2d-card__action {
+    margin-top: 6px;
+    justify-self: start;
+    appearance: none;
+    border: 1px solid var(--sv-border-warm);
+    background: var(--sv-paper-subtle);
+    color: var(--sv-ink);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* ==========================================================================
+   * 6. Hard Stillness Locks (r1 / P-C / reduced-motion / breaker / Z1 / policy-lite)
+   * ========================================================================== */
+  html[data-sv-fx-tier="r1"] [data-sv-hero-glass-active],
+  html[data-sv-fx-tier="r1"] [data-sv-fx-spatial-card],
+  html[data-sv-fx-tier="r1"] .sv-craft-stack,
+  html[data-sv-fx-tier="r1"] .sv-craft-layer-plate,
+  html[data-sv-breaker-state="L2-fallback-2d"] [data-sv-2d-workbench],
+  html[data-sv-breaker-state="L2-fallback-2d"] [data-sv-2d-workbench] *,
+  [data-sv-2d-workbench][data-sv-wb2d-mode="static-i0"],
+  [data-sv-2d-workbench][data-sv-wb2d-mode="static-i0"] *,
+  [data-sv-trust-component="true"],
+  [data-sv-trust-component="true"] *,
+  [data-sv-zone="Z1"],
+  [data-sv-z-zone="Z1"] {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-sv-hero-glass-active],
+    [data-sv-hero-glass-active] *,
+    [data-sv-fx-spatial-card],
+    [data-sv-fx-spatial-card]::after,
+    .sv-craft-stack,
+    .sv-craft-layer-plate,
+    [data-sv-2d-workbench],
+    [data-sv-2d-workbench] * {
+      animation: none;
+      transition: none;
+      transform: none;
+    }
+  }
+}

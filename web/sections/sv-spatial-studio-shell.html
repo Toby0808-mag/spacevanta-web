@@ -102,9 +102,39 @@
       >Bespoke Spec</button>
     </div>
 
-    <div data-sv-fallback-only="true" class="sv-editorial-band">
+    <div data-sv-fallback-only="true" data-sv-2d-workbench="true" data-sv-fx-carrier="inline:workbench-2d-depth" class="sv-editorial-band">
       <h2 class="sv-section-h2">Quick Studio Selector</h2>
-      <p class="sv-muted">Streamlined catalog flow synchronized with your active box and market selection.</p>
+      <p class="sv-muted">Streamlined 2D craft workbench synchronized with your active box and market selection.</p>
+      <div class="sv-wb2d-rail-wrap">
+        <div class="sv-wb2d-rail-slots" role="tablist" aria-label="2D Workbench Slots">
+          <button type="button" class="sv-wb2d-slot-btn is-active" role="tab" aria-selected="true" data-sv-wb2d-slot="0">01 · Regular Essential</button>
+          <button type="button" class="sv-wb2d-slot-btn" role="tab" aria-selected="false" data-sv-wb2d-slot="1">02 · 7-Day Dispatch</button>
+          <button type="button" class="sv-wb2d-slot-btn" role="tab" aria-selected="false" data-sv-wb2d-slot="2">03 · Bespoke Spec</button>
+        </div>
+        <div class="sv-wb2d-seam-track" aria-hidden="true">
+          <span class="sv-wb2d-seam-indicator" data-sv-wb2d-seam-indicator></span>
+        </div>
+      </div>
+      <div class="sv-wb2d-cards">
+        <article class="sv-wb2d-card is-active" data-sv-wb2d-card="0">
+          <span class="sv-wb2d-card__eyebrow">SLOT 01 · READY IN 1–3 DAYS</span>
+          <h3 class="sv-wb2d-card__title">Curated Pantry &amp; Bar Tools</h3>
+          <p class="sv-wb2d-card__desc">Hand-checked in Dongguan with English over-labeling and consolidated DDP delivery.</p>
+          <button type="button" class="sv-wb2d-card__action" data-sv-wb2d-action="0">Select Slot 01</button>
+        </article>
+        <article class="sv-wb2d-card" data-sv-wb2d-card="1">
+          <span class="sv-wb2d-card__eyebrow">SLOT 02 · 7-DAY DISPATCH</span>
+          <h3 class="sv-wb2d-card__title">48h Engraved Studio Craft</h3>
+          <p class="sv-wb2d-card__desc">Monogrammed stoneware and compact bar vessels co-shipped inside your regular box.</p>
+          <button type="button" class="sv-wb2d-card__action" data-sv-wb2d-action="1">Select Slot 02</button>
+        </article>
+        <article class="sv-wb2d-card" data-sv-wb2d-card="2">
+          <span class="sv-wb2d-card__eyebrow">SLOT 03 · MADE TO MEASURE</span>
+          <h3 class="sv-wb2d-card__title">Bespoke Architectural Spec</h3>
+          <p class="sv-wb2d-card__desc">Tailored counter dimensions with $0 deposit and 72-hour engineer confirmation.</p>
+          <button type="button" class="sv-wb2d-card__action" data-sv-wb2d-action="2">Select Slot 03</button>
+        </article>
+      </div>
     </div>
   </div>
 
