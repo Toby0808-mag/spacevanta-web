@@ -11,7 +11,7 @@
   data-sv-section="sv-page-system-v2"
   data-sv-template="system-v2"
   data-sv-sector="functional"
-  data-sv-system-mode="{{ section.settings.mode | default: 'search' }}"
+  data-sv-system-mode="{{ section.settings.mode | default("search") }}"
   data-sv-r-level="Lv.1_FUNCTIONAL"
 >
   <div class="sv-periph-shell">
@@ -38,7 +38,7 @@
           </div>
         </article>
       </div>
-    {{#elif section.settings.mode == "not_found"}}
+    {{#else if section.settings.mode == "not_found" /}}
       <div class="sv-sys-404-wrap">
         <div class="sv-sys-404-brand" data-sv-logo-mark="sv-primary">
           <img src="/public/sv-brand/sv-logo-primary-transparent.png" alt="Space Vanta" width="34" height="34" decoding="async">
