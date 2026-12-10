@@ -1,0 +1,40 @@
+Space Vanta — Stage 4-B Privilege v2 Cutover & Bedrock 1.0 Gate Receipt
+============================================================================
+Branch: ag/theme-v2-bedrock-deep
+Baseline (Batch 2 Sealed): f7ab9fc7ec126e4ac62945fe61d343af3610c382 (f7ab9fc)
+Code Freeze Commit: 8adf894f86a68ffe3af414adb5878f7c6e0a8725 (8adf894)
+
+1. Dual Packages & SHA-256
+--------------------------
+131e39f7d026e5726a3ed3b71bef409b85cd6ef8fce4319e81dd558badc3c20a  delivery/ag-theme-v2-bedrock-deep/packages/Stage4B_PrivilegeV2_WebIncrement_8adf894.zip (67,676 B)
+d7c6db2b80213f92b0841238dbce4c3319403c6ff83796161174452547a7dee6  delivery/ag-theme-v2-bedrock-deep/packages/SpaceVanta_Bedrock_v1.0_ShoplineTest_8adf894.zip (1,119,739 B, 124 entries, 34/34 JSON valid, 0 missing assets, layout/theme.html at root)
+
+2. Strictly Preserved 31+ Hard Zero-Diff Locks + Batch 2 FX + P3 Exclusive Pages (vs f7ab9fc)
+----------------------------------------------------------------------------------------------
+Command:
+  git diff --stat f7ab9fc HEAD -- \
+    web/layout/theme.html web/public/sv-driver/sv-driver-core.js web/public/sv-driver/sv-eco-store.js \
+    web/public/sv-driver/fx/ web/public/sv-templates/sv-tpl-runtime.js web/public/sv-templates/sv-customer-help.js \
+    web/sections/sv-page-bundle-v2.html web/sections/sv-page-mto-v2.html \
+    assets/3d/ecosystem/ag web/public/sv-model/space workers/ contracts/ \
+    protected-data.json design/ web/templates/ tools/TOOL_POLICY.json .gitignore
+Output: <EMPTY — 0 bytes diff>
+
+Locked Sizes Verified:
+  web/public/sv-templates/sv-tpl-runtime.js: 37,903 B raw (0 B diff)
+  web/public/sv-templates/sv-customer-help.js: 22,363 B raw (0 B diff)
+  web/public/sv-driver/fx/** (incl. sv-fx-source-core.js): 0 B diff vs Batch 2 12,285 B / 12,288 B gz ceiling
+
+3. Forbidden Pattern Scan (web/)
+--------------------------------
+- space-vanta-catalog (active runtime/config): 0 matches (only negative guardrails in sv-driver-core.js / sv-spatial-foundation-v2.js / schema docs)
+- /admin/ (active runtime/config): 0 matches (only Shopline locale schema help links in web/i18n/*.schema.json)
+- /internal/: 0 matches
+- r2.dev (active runtime/config): 0 matches (only negative guardrails in sv-driver-core.js / sv-spatial-foundation-v2.js / theme.schema.json)
+- /api/promotion/proxy/draw: 0 matches
+- HK$/HKD (active currency output): 0 matches (only defensive regex guard/comments in sv-eco-store.js & sv-customer-help.js)
+- STRICT_HEX=1 (added CSS/HTML lines vs f7ab9fc): 0 bare hex matches
+
+4. Gate Script Execution (pending final manifest commit check — appended below)
+------------------------------------------------------------------------------
+Run: STRICT_HEX=1 bash scripts/check_gates.sh main HEAD ag/theme-v2-bedrock-deep

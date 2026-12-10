@@ -10,7 +10,9 @@ A|verify/ag/ANCHOR_RUN1C_TO_BATCH2.md
 A|verify/ag/ANCHOR_STAGE4A_R1_V1.1.md
 A|verify/ag/ANCHOR_STAGE4A_WAVEFX2_TO_4B.md
 A|verify/ag/ANCHOR_STAGE4B_TO_BATCH1.md
+A|verify/ag/BEDROCK_V1_SHOPLINE_TEST_GUIDE.md
 A|verify/ag/GATE_AND_DIFF_RECEIPT_BATCH2_VISION_FX3.txt
+A|verify/ag/GATE_AND_DIFF_RECEIPT_PRIVILEGE_V2.txt
 A|verify/ag/GATE_AND_DIFF_RECEIPT_RUN1A_PERF_4K.txt
 A|verify/ag/GATE_AND_DIFF_RECEIPT_RUN1B_VISUAL_P1.txt
 A|verify/ag/GATE_AND_DIFF_RECEIPT_RUN1C_TACTILE_P2.txt
@@ -25,6 +27,7 @@ A|verify/ag/VERIFY_RUN1C_TACTILE_P2.md
 A|verify/ag/VERIFY_STAGE4A_BATCH1_VISUAL_COPY_SEO.md
 A|verify/ag/VERIFY_STAGE4A_BATCH2_INTERACTION_3PROP.md
 A|verify/ag/VERIFY_STAGE4B_LIVE_CUTOVER.md
+A|verify/ag/VERIFY_STAGE4B_PRIVILEGE_V2_CUTOVER.md
 A|verify/ag/VERIFY_THEME_V2_BEDROCK_DEEP.md
 A|verify/ag/VERIFY_THEME_V2_STAGE2_CODEX_ALIGNMENT.md
 A|verify/ag/VERIFY_THEME_V2_STAGE2_SLICE1.md
@@ -90,6 +93,14 @@ A|verify/ag/screenshots/stage4a-batch2/07_cart_preview_drawer_bookmark_mobile_37
 A|verify/ag/screenshots/stage4a-batch2/08_bundle_3d_375px_fov36_mobile_375x812.png
 A|verify/ag/screenshots/stage4a-batch2/09_2d_fallback_arrival_echo_mobile_375x812.png
 A|verify/ag/screenshots/stage4a-batch2/10_customer_care_bookmark_mobile_375x812.png
+A|verify/ag/screenshots/stage4b-privilege-v2/01_s4b_priv_v2_hub_us_4k_desktop_3840x2160.jpg
+A|verify/ag/screenshots/stage4b-privilege-v2/02_s4b_priv_v2_hub_gb_desktop_1440x900.png
+A|verify/ag/screenshots/stage4b-privilege-v2/03_s4b_priv_v2_hub_ca_nonfood_mobile_375x812_dpr3.jpg
+A|verify/ag/screenshots/stage4b-privilege-v2/04_s4b_priv_bundle_option_a_live_desktop_1440x900.png
+A|verify/ag/screenshots/stage4b-privilege-v2/05_s4b_priv_active1_hydration_and_option_a_offer_desktop_1440x900.png
+A|verify/ag/screenshots/stage4b-privilege-v2/06_s4b_priv_sea_box_air_gift_guard_cart_desktop_1440x900.png
+A|verify/ag/screenshots/stage4b-privilege-v2/07_s4b_priv_s2_s3_blueprint_hydration_mobile_375x812_dpr3.jpg
+A|verify/ag/screenshots/stage4b-privilege-v2/08_s4b_priv_timeout_failopen_isolation_desktop_1440x900.png
 A|verify/ag/screenshots/stage4b/01_s4b_bundle_live_pool_us_desktop_1440x900.png
 A|verify/ag/screenshots/stage4b/02_s4b_bundle_live_ca_nonfood_desktop_1440x900.png
 A|verify/ag/screenshots/stage4b/03_s4b_cart_postcode_standard_and_4modes_desktop_1440x900.png
@@ -188,6 +199,7 @@ A|verify/ag/stage4a_r1_polish_report.json
 A|verify/ag/stage4a_r2_report.json
 A|verify/ag/stage4a_spatial_report.json
 A|verify/ag/stage4b_cutover_report.json
+A|verify/ag/stage4b_privilege_v2_cutover_report.json
 A|verify/ag/unified_bedrock_regression.json
 A|verify/ag/wave_fx1_sfx2_report.json
 A|verify/ag/wave_fx2_report.json

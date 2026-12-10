@@ -2,7 +2,7 @@ REQ_ID: stage4b-frontend-cutover-R1
 FROM: Antigravity
 TO: Codex
 STAGE: 施工中
-SCOPE: web/theme.config.json, links/LINKS.md, web/public/sv-templates/sv-tpl-runtime.js, web/public/sv-templates/sv-tpl-bundle.js, web/public/sv-templates/sv-tpl-cart.js, web/sections/sv-page-cart-v2.html, web/public/sv-templates/sv-tpl-cart.css, web/public/sv-templates/sv-customer-help.js, web/public/sv-templates/sv-customer-help.css, web/public/sv-templates/sv-spatial-foundation-v2.js, web/sections/sv-spatial-studio-shell.html
+SCOPE: web/theme.config.json, links/LINKS.md, web/public/sv-templates/sv-tpl-runtime.js, web/public/sv-templates/sv-tpl-runtime-commerce.js, web/public/sv-templates/sv-tpl-privilege.js, web/public/sv-templates/sv-tpl-privilege.css, web/sections/sv-page-privilege-v2.html, web/public/sv-templates/sv-tpl-bundle.js, web/public/sv-templates/sv-tpl-bundle.css, web/public/sv-templates/sv-tpl-cart.js, web/sections/sv-page-cart-v2.html, web/public/sv-templates/sv-tpl-cart.css, web/public/sv-templates/sv-customer-help.js, web/public/sv-templates/sv-customer-help.css, web/public/sv-templates/sv-spatial-foundation-v2.js, web/sections/sv-spatial-studio-shell.html
 QUESTIONS:
   Q1: 核验 web/theme.config.json 显式白名单（已彻底废除通配符，0 space-vanta-catalog / 0 r2.dev / 0 /admin/* / 0 /internal/*，仅开放 bundle 与 shipping 真端点，其余未联调端点统一置空）及 links/LINKS.md 登记是否完全符合协议 00 §4A.1-3 与内部服务隔离边界。
   Q2: 核验前端对 bundle-r004（/ship/classes、/bundle/pool、/bundle/offer）与 shipping-intelligence 001H-R47.1（POST /quote 4+1 模式、air_mto 强制锁空运、3000ms 超时静默回退）的请求契约、三站显式 market/country/currency 绑定（0 HKD 回落）与分值核算展示是否无越权、无金额篡改或丢包漏判。
@@ -51,3 +51,36 @@ REDACTED: yes（已确认无密钥、真实数据）
 - `STRICT_HEX=1 bash scripts/check_gates.sh` 12/12 全绿；
 - 三站实网联调与双端验收结论见 [VERIFY_STAGE4B_LIVE_CUTOVER.md](file:///Users/huzetao/Downloads/spacevanta-web/.worktrees/stage4a-batch1/verify/ag/VERIFY_STAGE4B_LIVE_CUTOVER.md) 与 [stage4b_cutover_report.json](file:///Users/huzetao/Downloads/spacevanta-web/.worktrees/stage4a-batch1/verify/ag/stage4b_cutover_report.json)。
 - 本轮不直接合入 `main`，待 Codex 返回 `VERDICT: PASS` 并由用户明文批准后方可合入。
+
+---
+
+## 四、Stage 4-B Privilege v2 实网切流增补送审章节（`8adf894` · `REDACTED: yes`）
+
+> 新增待审疑问 `Q4–Q6`：
+> - **Q4（双域 CORS 与无密钥前置边界）**：核验 `web/theme.config.json:270` 激活 `sv_endpoint_promotion = "https://space-vanta-promotion.huzetao.workers.dev"`、`links/LINKS.md:8` 登记 `LINKED` 后，前端所有 Privilege v2 请求是否保持零客户端密钥、零 `/admin/*` 与 `/internal/*` 调用、且双域白名单（`<storefront-root-origin>` + `space-206e.myshopline.com`）与 `sv_allowed_worker_origins`（9 显式源，零通配符）完全一致；旧 `/api/promotion/proxy/draw` 在全仓 `web/` 为 `0` 处引用。
+> - **Q5（Option A `$0.00` 服务端签名核验与防膨胀边界）**：核验前端 S1 `selection_token`（900s TTL）与 `POST /bundle/evaluate`（`ALONGSIDE_ROUTINE_SAVING`）仅作会话凭证透传与展示，`isPrivilegeCompanion` 严禁计入付费件数档位（3/4/6 件 `5%/8%/10%`）或 4/5/6 海运集运免运门槛，且最终 `$0.00` 赠品折扣授权完全由服务端 HMAC 复核决定，客户端无法篡改金额或件数。
+> - **Q6（纯海运箱 `Air-only` 赠品拦截与 3000ms Fail-Open 隔离）**：核验 Cart 4B 在纯海运模式下通过 `isCompanionLaneCompatible` 阻止 `Air-only` 赠品进入 `POST /quote`，仅在同航线且付费件达标时把 `quoteCompanionItem`（`price: 0`、真实 `grams`）写入 `items` 计重而不写入 `productIds`；Promotion 3000ms 超时/503 仅静默退隐礼遇条，100% 不阻塞 `/bundle/offer`、`POST /quote` 与 Checkout。
+
+### 增补敏感文件与精确行号索引（已脱敏）
+
+1. **`web/theme.config.json:270,275`**
+   - `L270`：`"sv_endpoint_promotion": "https://space-vanta-promotion.huzetao.workers.dev"`（全 https、零末尾斜杠）。
+   - `L275`：`sv_allowed_worker_origins` 保持 9 个显式源（无通配符 `*`、无 `space-vanta-catalog`、无 `r2.dev`）；`sv_endpoint_catalog`（`L271`）、`sv_endpoint_mto_model`（`L272`）、`sv_manifest_url`（`L282`）保持空值。
+2. **`links/LINKS.md:8`**
+   - 更新 `promotion` 为 `LINKED`，指向 `https://space-vanta-promotion.huzetao.workers.dev`（`promotion-r200-privilege-v2`）。
+3. **`web/public/sv-templates/sv-tpl-runtime-commerce.js`**
+   - `L247-344`：`isCompanionItem`、`evaluateDualDiscountCommerce`（严格剔除 `isPrivilegeCompanion`）、`isCompanionLaneCompatible`（海/空航线纪律）、`readPrivilegeS1Claim` / `writePrivilegeS1Claim` / `clearPrivilegeS1Claim`（`sessionStorage['sv_priv_s1_claim_' + workerMarket]`，TTL 过期自动失效，零修改 `sv-eco-store.js`）。
+   - `L369-371`：`repriceBoxSlotsForMarket` 过滤 `isCompanionItem`，防止 `$0.00` 礼样膨胀付费件数与折扣基数。
+   - `L484-513`：`buildShippingQuotePayload` 从 `productIds` 与付费行中排除礼样，仅当传入合法 `opts.quoteCompanionItem` 时以 `{ product_id, quantity: 1, price: 0, grams }` 附入 `items` 计重。
+   - `L1110-1166`：`promoCall`（3000ms `AbortController` 硬超时 + `forcePromotionTimeout` 故障注入支持）与 `evaluateBundleOptionA`（调用 `bundle` `POST /bundle/evaluate` 透传 `sample_id` / `selection_token` / `member_assertion`）。
+   - `L1234-1324`：暴露 6 个 Privilege v2 路由适配器（`/privilege/hub`、`/privilege/preselect`、`/privilege/access-drops`、`/privilege/unlock-access`、`/privilege/restock-blueprints`、`/privilege/freight-eval`），三站显式透传 `market/country/currency`（`0 HKD` 回落）。
+4. **`web/sections/sv-page-privilege-v2.html:33-147`、`web/public/sv-templates/sv-tpl-privilege.js:1-748`、`web/public/sv-templates/sv-tpl-privilege.css:1-514`**
+   - S1–S3 机制展示与双态渲染（`active=0` 批次校准卡 / `active=1` 真实预选、解锁与蓝图运费评估）；`paid_privilege_enabled === false` 隐藏付费升级入口；`/en-ca/` 100% 桌面器物口径；`ext_json` 透传预留给 P3 3D 模型读取；零修改 `data-sv-seo-shell="isolated"` 运行时文本。
+5. **`web/public/sv-templates/sv-tpl-bundle.js:162-270,515,1032-1041` & `web/public/sv-templates/sv-tpl-bundle.css:340-410`**
+   - 保持 `sv-page-bundle-v2.html` `0 B diff`，动态挂载 `[data-sv-bundle-priv-bar]`（距 `Z1` 实测 `38px >= 16px`），联动 Option A 与 `POST /bundle/evaluate`。
+6. **`web/sections/sv-page-cart-v2.html:129-145`、`web/public/sv-templates/sv-tpl-cart.js:147-191,523-568,743-948` & `web/public/sv-templates/sv-tpl-cart.css:819-955`**
+   - Z1 新增条件静态行 `[data-sv-cart-companion-row]`（`LOCK-Z1 I0` 无动效；`Air-only` 拦截及 Promotion 故障时 `hidden`）；纯海运箱 `Air-only` 礼样拦截引导（`[data-sv-cart-priv-lane-guard]`）；`4/5/6` 海运免运门槛严格排除礼样；Promotion 3000ms 超时静默退隐不阻塞 `/quote` 与 Checkout。
+
+### 增补零差异锁验证（相对 `f7ab9fc`）
+- `sv-tpl-runtime.js`（37,903 B）、`sv-customer-help.js`（22,363 B）、`sv-eco-store.js`、`sv-driver-core.js`、`sv-fx-source-core.js`、`web/public/sv-driver/fx/**`、`web/sections/sv-page-bundle-v2.html`、`web/sections/sv-page-mto-v2.html`、`web/layout/theme.html`、`workers/`、`contracts/` 全部保持 **`0 B diff`**。
+- 实测验收结论与机读遥测见 [VERIFY_STAGE4B_PRIVILEGE_V2_CUTOVER.md](file:///Users/huzetao/Downloads/spacevanta-web/verify/ag/VERIFY_STAGE4B_PRIVILEGE_V2_CUTOVER.md) 与 [stage4b_privilege_v2_cutover_report.json](file:///Users/huzetao/Downloads/spacevanta-web/verify/ag/stage4b_privilege_v2_cutover_report.json)。

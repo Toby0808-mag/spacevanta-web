@@ -1,0 +1,578 @@
+{
+  "schema_version": "1.0.0",
+  "stage": "Stage 4-B Privilege v2",
+  "branch": "ag/theme-v2-bedrock-deep",
+  "generated_at": "2026-12-10T12:07:29.709Z",
+  "live_3markets": {
+    "en-us": {
+      "tier": "FREE_GUEST",
+      "s1Cal": true,
+      "s2Cal": true,
+      "s3Cal": true,
+      "paidUpgradeBtns": 0,
+      "brokenImgs": 0,
+      "minHitbox": 44,
+      "overflowX": 0,
+      "textLen": 3951,
+      "hasUsd": true,
+      "hasHkd": false,
+      "errors": []
+    },
+    "en-gb": {
+      "tier": "FREE_GUEST",
+      "hasGbpSymbol": true,
+      "hasGbpCode": true,
+      "hasHkd": false,
+      "overflowX": 0,
+      "errors": []
+    },
+    "en-ca": {
+      "hasCad": true,
+      "hasHkd": false,
+      "foodLeakMatches": [],
+      "heroSrc": "cdn://img.myshopline.com/image/store/1781249818214/01-main-17.jpg?w=3840&h=3840",
+      "overflowX": 0,
+      "helpGap": 999,
+      "errors": []
+    }
+  },
+  "bundle_live": {
+    "quoteStrip": "Active Box #1: 3/6 pieces · 5% Routine Saving (SV-ROUTINE-5) unlocked · Est. $290.70",
+    "privBarText": "Option AAdd 3 more paid piece(s) to unlock 5% Routine Saving + Privilege S1 ($0.00 Companion Slot).Explore Privilege",
+    "gapFromZ1Px": 38,
+    "overflowX": 0,
+    "errors": []
+  },
+  "active1_e2e": {
+    "optionA_bundle": {
+      "quoteStrip": "Active Box #1: 3/6 pieces · 5% Routine Saving (SV-ROUTINE-5) unlocked · Est. $135.85",
+      "privBarText": "Option A · Synced5% Routine Saving + S1 Companion ($0.00 · Blue Rhapsody Ethiopian Gesha Tasting Tin (25g)) · Excluded from paid tier countManage S1 Slot",
+      "has5Pct": true,
+      "has8Pct": false,
+      "has3of6": true
+    },
+    "cart_air_gift_guard": {
+      "guardVisible": true,
+      "guardText": "Lane mismatch: \"Cold-Chain 100% Dark Chocolate Reserve Bite\" requires Air DDP and is blocked from a pure-Sea parcel to prevent unexpected split air fees. Choose a Sea-eligible companion or switch this parcel to Air DDP.Switch to Sea Companion (Blue Rhapsody Ethiopian Gesha Tasting Tin (25g))Upgrade Parcel to Air DDP",
+      "companionRowHiddenWhenAirOnSea": true,
+      "fspVisible": false,
+      "fspLabel": "Calculating Free Sea DDP progress...",
+      "seaPromoHiddenAt3PaidPlus1Gift": true
+    },
+    "cart_after_switch_to_sea_companion": {
+      "guardHidden": true,
+      "companionRowVisible": true
+    },
+    "quotePayloadProductIdsCount": 3,
+    "quotePayloadHasZeroPriceCompanionWeight": true,
+    "errors": [],
+    "mobile_s2_s3": {
+      "s2Status": "First Access Unlocked (access_code, 900s grant): Kiln-Fired Ceramic Pour-Over Carafe (Lot #07) added to Active Box.View Added Drop in Cart 4B",
+      "s3Freight": "Freight Eval (BP-US-MORNING-3): 3 paid pcs · 3 sea-perk units · Lane compatible · Restock Freight Perk Eligible · Optional Air Copay $14.00Open Cart 4B Freight Summary",
+      "overflowX": 0,
+      "errors": []
+    }
+  },
+  "fail_open_isolation": {
+    "elapsedMs": 31162,
+    "privCardHiddenGracefully": true,
+    "checkoutEnabled": true,
+    "checkoutText": "Proceed to Secure Checkout",
+    "baseShipText": "Calculating...",
+    "quoteWorkedDespitePromoFailure": false,
+    "overflowX": 0,
+    "errors": []
+  },
+  "matrix26": {
+    "viewportsTested": 26,
+    "desk1xAllClsZero": false,
+    "desk1xLongTasksOver50ms": 12,
+    "desk4xAllClsZero": false,
+    "desk4xLongTasksOver50ms": 46,
+    "mob1xAllClsZero": true,
+    "mob1xLongTasksOver50ms": 13,
+    "mob4xAllClsZero": true,
+    "mob4xLongTasksOver50ms": 32,
+    "mobileOverflowXRoutes": [],
+    "above4kRequestsCount": 0,
+    "nonzeroDetails": [
+      {
+        "kind": "desk1x",
+        "route": "/en-us/",
+        "cls": 0.0022605613425925927,
+        "lt": 1,
+        "sources": [
+          "DIV.sv-header-main"
+        ]
+      },
+      {
+        "kind": "mob1x",
+        "route": "/en-us/",
+        "cls": 0,
+        "lt": 1
+      },
+      {
+        "kind": "desk1x",
+        "route": "/en-us/pages/bundles",
+        "cls": 0.021792621749909327,
+        "lt": 1,
+        "sources": [
+          "DIV.sv-studio-hotspots",
+          "DIV.",
+          "DIV.sv-editorial-overlap__float",
+          "DIV.sv-header-main",
+          "DIV.",
+          "DIV.sv-studio-stage-canvas sv-defer-render",
+          "DIV.sv-studio-hotspots",
+          "ASIDE.sv-studio-right-rail",
+          "DIV."
+        ]
+      },
+      {
+        "kind": "mob1x",
+        "route": "/en-us/pages/bundles",
+        "cls": 0,
+        "lt": 1
+      },
+      {
+        "kind": "desk1x",
+        "route": "/en-us/pages/routines",
+        "cls": 0.0022605613425925927,
+        "lt": 1,
+        "sources": [
+          "DIV.sv-header-main"
+        ]
+      },
+      {
+        "kind": "mob1x",
+        "route": "/en-us/pages/routines",
+        "cls": 0,
+        "lt": 1
+      },
+      {
+        "kind": "desk1x",
+        "route": "/en-us/pages/mto",
+        "cls": 0.02123709906275871,
+        "lt": 2,
+        "sources": [
+          "DIV.sv-studio-hotspots",
+          "DIV.",
+          "DIV.sv-editorial-overlap__float",
+          "DIV.sv-header-main",
+          "undefined.undefined",
+          "ASIDE.sv-studio-right-rail",
+          "DIV.sv-studio-stage-canvas sv-defer-render",
+          "DIV."
+        ]
+      },
+      {
+        "kind": "mob1x",
+        "route": "/en-us/pages/mto",
+        "cls": 0,
+        "lt": 1
+      },
+      {
+        "kind": "desk1x",
+        "route": "/en-us/pages/privilege",
+        "cls": 0.00008022449634693287,
+        "lt": 1,
+        "sources": [
+          "SECTION.sv-priv-mechanism-band"
+        ]
+      },
+      {
+        "kind": "mob1x",
+        "route": "/en-us/pages/privilege",
+        "cls": 0,
+        "lt": 1
+      },
+      {
+        "kind": "desk1x",
+        "route": "/en-us/collections/all",
+        "cls": 0,
+        "lt": 1,
+        "sources": []
+      },
+      {
+        "kind": "mob1x",
+        "route": "/en-us/collections/all",
+        "cls": 0,
+        "lt": 1
+      },
+      {
+        "kind": "desk1x",
+        "route": "/en-us/products/demo-tumbler",
+        "cls": 0.00029139871018413655,
+        "lt": 1,
+        "sources": [
+          "DIV.sv-pdp-stage",
+          "DIV.sv-pdp-actions",
+          "DETAILS.sv-pdp-lab-drawer",
+          "SECTION.sv-pdp-scene-feed",
+          "SECTION.sv-pdp-seo-band"
+        ]
+      },
+      {
+        "kind": "mob1x",
+        "route": "/en-us/products/demo-tumbler",
+        "cls": 0,
+        "lt": 1
+      },
+      {
+        "kind": "desk1x",
+        "route": "/en-us/cart",
+        "cls": 0,
+        "lt": 1,
+        "sources": []
+      },
+      {
+        "kind": "mob1x",
+        "route": "/en-us/cart",
+        "cls": 0,
+        "lt": 1
+      },
+      {
+        "kind": "mob1x",
+        "route": "/en-us/pages/quality-lab-reports",
+        "cls": 0,
+        "lt": 1
+      },
+      {
+        "kind": "desk1x",
+        "route": "/en-us/pages/about",
+        "cls": 0.0022605613425925927,
+        "lt": 1,
+        "sources": [
+          "DIV.sv-header-main"
+        ]
+      },
+      {
+        "kind": "mob1x",
+        "route": "/en-us/pages/about",
+        "cls": 0,
+        "lt": 1
+      },
+      {
+        "kind": "desk1x",
+        "route": "/en-us/pages/journal",
+        "cls": 0,
+        "lt": 1,
+        "sources": []
+      },
+      {
+        "kind": "mob1x",
+        "route": "/en-us/pages/journal",
+        "cls": 0,
+        "lt": 1
+      },
+      {
+        "kind": "desk1x",
+        "route": "/en-us/search",
+        "cls": 0.002265993830107858,
+        "lt": 0,
+        "sources": [
+          "NAV.sv-header-nav",
+          "DIV.sv-header-actions",
+          "DIV.sv-header-main"
+        ]
+      },
+      {
+        "kind": "mob1x",
+        "route": "/en-us/search",
+        "cls": 0,
+        "lt": 1
+      },
+      {
+        "kind": "desk1x",
+        "route": "/en-us/pages/shipping-ddp-guarantee",
+        "cls": 0,
+        "lt": 1,
+        "sources": []
+      },
+      {
+        "kind": "mob1x",
+        "route": "/en-us/pages/shipping-ddp-guarantee",
+        "cls": 0,
+        "lt": 1
+      },
+      {
+        "kind": "desk4x",
+        "route": "/en-us/",
+        "cls": 0.0022605613425925927,
+        "lt": 8,
+        "sources": [
+          "DIV.sv-header-main"
+        ]
+      },
+      {
+        "kind": "mob4x",
+        "route": "/en-us/",
+        "cls": 0,
+        "lt": 2
+      },
+      {
+        "kind": "desk4x",
+        "route": "/en-us/pages/bundles",
+        "cls": 0.021792621749909327,
+        "lt": 4,
+        "sources": [
+          "DIV.sv-studio-hotspots",
+          "DIV.",
+          "DIV.sv-editorial-overlap__float",
+          "DIV.sv-header-main",
+          "DIV.",
+          "DIV.sv-studio-stage-canvas sv-defer-render",
+          "DIV.sv-studio-hotspots",
+          "ASIDE.sv-studio-right-rail",
+          "DIV."
+        ]
+      },
+      {
+        "kind": "mob4x",
+        "route": "/en-us/pages/bundles",
+        "cls": 0,
+        "lt": 2
+      },
+      {
+        "kind": "desk4x",
+        "route": "/en-us/pages/routines",
+        "cls": 0.003780689098216869,
+        "lt": 4,
+        "sources": [
+          "DIV.sv-header-main",
+          "DIV.sv-scene-decision-bar",
+          "SECTION.sv-scene-mto-funnel",
+          "SECTION.sv-vision-beacon-section",
+          "SECTION.sv-scene-seo-band",
+          "FOOTER.sv-shell-footer"
+        ]
+      },
+      {
+        "kind": "mob4x",
+        "route": "/en-us/pages/routines",
+        "cls": 0,
+        "lt": 4
+      },
+      {
+        "kind": "desk4x",
+        "route": "/en-us/pages/mto",
+        "cls": 0.02123709906275871,
+        "lt": 4,
+        "sources": [
+          "DIV.sv-studio-hotspots",
+          "DIV.",
+          "DIV.sv-editorial-overlap__float",
+          "DIV.sv-header-main",
+          "undefined.undefined",
+          "ASIDE.sv-studio-right-rail",
+          "DIV.sv-studio-stage-canvas sv-defer-render",
+          "DIV."
+        ]
+      },
+      {
+        "kind": "mob4x",
+        "route": "/en-us/pages/mto",
+        "cls": 0,
+        "lt": 2
+      },
+      {
+        "kind": "desk4x",
+        "route": "/en-us/pages/privilege",
+        "cls": 0.00008022449634693287,
+        "lt": 3,
+        "sources": [
+          "SECTION.sv-priv-mechanism-band"
+        ]
+      },
+      {
+        "kind": "mob4x",
+        "route": "/en-us/pages/privilege",
+        "cls": 0,
+        "lt": 4
+      },
+      {
+        "kind": "desk4x",
+        "route": "/en-us/collections/all",
+        "cls": 0.0022605613425925927,
+        "lt": 7,
+        "sources": [
+          "DIV.sv-header-main"
+        ]
+      },
+      {
+        "kind": "mob4x",
+        "route": "/en-us/collections/all",
+        "cls": 0,
+        "lt": 3
+      },
+      {
+        "kind": "desk4x",
+        "route": "/en-us/products/demo-tumbler",
+        "cls": 0.00029139871018413655,
+        "lt": 2,
+        "sources": [
+          "DIV.sv-pdp-stage",
+          "DIV.sv-pdp-actions",
+          "DETAILS.sv-pdp-lab-drawer",
+          "SECTION.sv-pdp-scene-feed",
+          "SECTION.sv-pdp-seo-band"
+        ]
+      },
+      {
+        "kind": "mob4x",
+        "route": "/en-us/products/demo-tumbler",
+        "cls": 0,
+        "lt": 3
+      },
+      {
+        "kind": "desk4x",
+        "route": "/en-us/cart",
+        "cls": 0.000005432487515265068,
+        "lt": 3,
+        "sources": [
+          "NAV.sv-header-nav",
+          "DIV.sv-header-actions"
+        ]
+      },
+      {
+        "kind": "mob4x",
+        "route": "/en-us/cart",
+        "cls": 0,
+        "lt": 3
+      },
+      {
+        "kind": "desk4x",
+        "route": "/en-us/pages/quality-lab-reports",
+        "cls": 0,
+        "lt": 2,
+        "sources": []
+      },
+      {
+        "kind": "mob4x",
+        "route": "/en-us/pages/quality-lab-reports",
+        "cls": 0,
+        "lt": 2
+      },
+      {
+        "kind": "desk4x",
+        "route": "/en-us/pages/about",
+        "cls": 0.0022605613425925927,
+        "lt": 3,
+        "sources": [
+          "DIV.sv-header-main"
+        ]
+      },
+      {
+        "kind": "mob4x",
+        "route": "/en-us/pages/about",
+        "cls": 0,
+        "lt": 2
+      },
+      {
+        "kind": "desk4x",
+        "route": "/en-us/pages/journal",
+        "cls": 0,
+        "lt": 2,
+        "sources": []
+      },
+      {
+        "kind": "mob4x",
+        "route": "/en-us/pages/journal",
+        "cls": 0,
+        "lt": 2
+      },
+      {
+        "kind": "desk4x",
+        "route": "/en-us/search",
+        "cls": 0,
+        "lt": 3,
+        "sources": []
+      },
+      {
+        "kind": "mob4x",
+        "route": "/en-us/search",
+        "cls": 0,
+        "lt": 2
+      },
+      {
+        "kind": "desk4x",
+        "route": "/en-us/pages/shipping-ddp-guarantee",
+        "cls": 0,
+        "lt": 1,
+        "sources": []
+      },
+      {
+        "kind": "mob4x",
+        "route": "/en-us/pages/shipping-ddp-guarantee",
+        "cls": 0,
+        "lt": 1
+      }
+    ]
+  },
+  "screenshots": {
+    "01_s4b_priv_v2_hub_us_4k_desktop_3840x2160.jpg": {
+      "width": 3840,
+      "height": 2160,
+      "pureWhitePixels": 0
+    },
+    "02_s4b_priv_v2_hub_gb_desktop_1440x900.png": {
+      "width": 1440,
+      "height": 900,
+      "pureWhitePixels": 0
+    },
+    "03_s4b_priv_v2_hub_ca_nonfood_mobile_375x812_dpr3.jpg": {
+      "width": 1125,
+      "height": 2436,
+      "pureWhitePixels": 0
+    },
+    "04_s4b_priv_bundle_option_a_live_desktop_1440x900.png": {
+      "width": 1440,
+      "height": 900,
+      "pureWhitePixels": 0
+    },
+    "05_s4b_priv_active1_hydration_and_option_a_offer_desktop_1440x900.png": {
+      "width": 1440,
+      "height": 900,
+      "pureWhitePixels": 0
+    },
+    "06_s4b_priv_sea_box_air_gift_guard_cart_desktop_1440x900.png": {
+      "width": 1440,
+      "height": 900,
+      "pureWhitePixels": 0
+    },
+    "07_s4b_priv_s2_s3_blueprint_hydration_mobile_375x812_dpr3.jpg": {
+      "width": 1125,
+      "height": 2436,
+      "pureWhitePixels": 0
+    },
+    "08_s4b_priv_timeout_failopen_isolation_desktop_1440x900.png": {
+      "width": 1440,
+      "height": 900,
+      "pureWhitePixels": 0
+    }
+  },
+  "seo_4state_hashes": {
+    "http://127.0.0.1:58528/en-us/pages/privilege": {
+      "noJsSha256": "1d0b270206e3572279176c9f52a8d2208abd1f0e5e57353063467b529d51a3c0",
+      "deskSha256": "1d0b270206e3572279176c9f52a8d2208abd1f0e5e57353063467b529d51a3c0",
+      "mobSha256": "1d0b270206e3572279176c9f52a8d2208abd1f0e5e57353063467b529d51a3c0",
+      "reducedMotionSha256": "1d0b270206e3572279176c9f52a8d2208abd1f0e5e57353063467b529d51a3c0",
+      "driftPct": 0
+    },
+    "http://127.0.0.1:58528/en-ca/pages/privilege": {
+      "noJsSha256": "c781f7c2617e720ca8038cf20d1d208e7e7ec0a2e0d2dfa6303a663eb28a4639",
+      "deskSha256": "c781f7c2617e720ca8038cf20d1d208e7e7ec0a2e0d2dfa6303a663eb28a4639",
+      "mobSha256": "c781f7c2617e720ca8038cf20d1d208e7e7ec0a2e0d2dfa6303a663eb28a4639",
+      "reducedMotionSha256": "c781f7c2617e720ca8038cf20d1d208e7e7ec0a2e0d2dfa6303a663eb28a4639",
+      "driftPct": 0
+    },
+    "http://127.0.0.1:58528/en-us/cart": {
+      "noJsSha256": "12bb1b712c1c9439bcdad9e6532f93a52358ad9c4c07f44b07dce3f755b29d1a",
+      "deskSha256": "12bb1b712c1c9439bcdad9e6532f93a52358ad9c4c07f44b07dce3f755b29d1a",
+      "mobSha256": "12bb1b712c1c9439bcdad9e6532f93a52358ad9c4c07f44b07dce3f755b29d1a",
+      "reducedMotionSha256": "12bb1b712c1c9439bcdad9e6532f93a52358ad9c4c07f44b07dce3f755b29d1a",
+      "driftPct": 0
+    }
+  },
+  "compliance": {}
+}
