@@ -1,3 +1,6 @@
+{{#var sv_gate_ok = "0" /}}
+{{#if section.settings.route_gate != "on"}}{{#set sv_gate_ok = "1" /}}{{#else if page.handle == "bundle" || page.handle == "bundles" || page.title == "Bundle" || page.title == "Bundles" || page.title == "BUNDLE" || page.title == "BUNDLES" || request.path == "/pages/bundle" || request.path == "/pages/bundles" /}}{{#set sv_gate_ok = "1" /}}{{/if}}
+{{#if sv_gate_ok == "1"}}
 <link rel="stylesheet" href="{{ "sv-dna/sv-palette-v2-ext.css" | asset_url() }}">
 <link rel="stylesheet" href="{{ "sv-driver/fx/sv-motion-dna-v2.css" | asset_url() }}">
 <link rel="stylesheet" href="{{ "sv-driver/fx/component/sv-fx-sfx2-components.css" | asset_url() }}">
@@ -9,6 +12,7 @@
 <script defer src="{{ "sv-driver/fx/component/sv-fx-sfx2-components.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-tpl-bundle.js" | asset_url() }}"></script>
+<script defer src="{{ "sv-model/space/sv-msp-ambient-boot.js" | asset_url() }}"></script>
 {{#component "sv-cdn-asset-map" /}}
 
 <section
@@ -25,16 +29,9 @@
   aria-label="Bundle Box Summary and 2D Parallel Selector"
 >
   <div class="sv-editorial-band">
-    <div class="sv-bundle-top-bar" data-sv-bundle-view-bar>
-      <div class="sv-bundle-top-bar__meta">
-        <span class="sv-bundle-kicker">BUNDLE BOX STUDIO · FRAMELESS STAGE</span>
-      </div>
-      <div class="sv-view-switch" role="group" aria-label="View mode switch">
-        <button type="button" class="sv-view-switch__btn" data-sv-view-switch="3d" aria-pressed="false">3D Stage</button>
-        <button type="button" class="sv-view-switch__btn is-active" data-sv-view-switch="2d" aria-pressed="true">2.5D Workbench</button>
-      </div>
-    </div>
+    <p class="sv-bundle-kicker">BUNDLE BOX STUDIO · ONE CONTINUOUS STAGE</p>
 
+    <div class="sv-stage-fusion" data-sv-stage-fusion>
     <div
       class="sv-msp-host sv-msp-host--frameless"
       data-sv-spatial-portal="true"
@@ -52,8 +49,9 @@
       data-sv-msp-poster-png="{{ "sv-model/space/posters/bundle-b-4000k-poster.png" | asset_url() }}"
       data-sv-msp-timeout-ms="3000"
       data-sv-model-space-state="STATE_0_AMBIENT"
+      data-sv-model-space-preset="{{ section.settings.model_space_preset | default("bundle-studio-v25") }}"
     >
-      <div class="sv-msp-ambient sv-msp-ambient--frameless" data-sv-ambient-state="poster">
+      <div class="sv-msp-ambient sv-msp-ambient--frameless" data-sv-model-space-ambient data-sv-stage="3d-primary" data-sv-ambient-state="poster">
         <picture class="sv-bundle-ambient-picture sv-glass-zback"><source type="image/webp" srcset="{{ "sv-model/space/posters/bundle-b-4000k-poster.webp" | asset_url() }}"><img class="sv-msp-ambient-poster" src="{{ "sv-model/space/posters/bundle-b-4000k-poster.png" | asset_url() }}" alt="" aria-hidden="true" width="1320" height="380" decoding="async"></picture>
         <div class="sv-msp-ambient-canvas sv-glass-zmid" data-sv-model-space-ambient-canvas data-sv-stage-id="sv-model-space-ambient"></div>
         <div class="sv-msp-ambient-meta sv-glass-zfront">
@@ -62,8 +60,8 @@
             <span>3–6 pieces · <span translate="no" class="notranslate">Routine Saving</span> 5%–10% · one consolidated Dongguan DDP parcel</span>
           </div>
           <div class="sv-msp-ambient-actions sv-glass-zpin">
-            <button type="button" class="sv-btn sv-btn--solid sv-tactile-target" data-sv-bundle-open-studio>
-              Open 3D Box Studio
+            <button type="button" class="sv-btn sv-btn--solid sv-tactile-target" data-sv-bundle-open-studio data-sv-model-space-trigger>
+              Open Spatial Box
             </button>
           </div>
         </div>
@@ -77,22 +75,18 @@
     <div class="sv-bundle-quote-strip" data-sv-shipping-dynamic="bundle-sea-promo" hidden></div>
     <div class="sv-dual-discount-note" data-sv-bundle-dual-discount hidden></div>
 
-    <div data-sv-spatial-portal="true" data-sv-fallback-only="true" class="sv-wb25-shell" aria-label="2.5D Stereoscopic Six-Slot Workbench and Parallel Catalog">
-      <div class="sv-wb25-head">
-        <div>
-          <span class="sv-wb25-eyebrow">2.5D STEREOSCOPIC WORKBENCH · ZERO-WEBGL PARALLEL STUDIO</span>
-          <h2 class="sv-section-h2" data-sv-editorial-display="true">2.5D Box Tray &amp; <span translate="no" class="notranslate">Bundle</span> Catalog</h2>
-          <p class="sv-muted">Recessed 6-slot stereoscopic tray synced live with 3D Stage, engraving &amp; finish telemetry, 1:1 compliance flip, and LOCK-Z1 settlement.</p>
-        </div>
-        <div class="sv-wb25-undo" data-sv-bundle-undo-bar hidden role="status">
-          <span data-sv-bundle-undo-msg>Removed slot · restorable for 3s</span>
-          <button type="button" class="sv-btn sv-btn--ghost" data-sv-bundle-undo-btn>Undo</button>
-        </div>
+    <div data-sv-spatial-portal="true" data-sv-fallback-only="true" class="sv-wb25-shell sv-wb25-shell--stage" aria-label="Six-slot stereoscopic box tray">
+      <div class="sv-wb25-undo" data-sv-bundle-undo-bar hidden role="status">
+        <span data-sv-bundle-undo-msg>Removed slot · restorable for 3s</span>
+        <button type="button" class="sv-btn sv-btn--ghost" data-sv-bundle-undo-btn>Undo</button>
       </div>
       <div class="sv-wb25-tray" data-sv-bundle-25d-workbench></div>
-      <h3 class="sv-wb25-catalog-title">Add or Swap Certified Pieces</h3>
-      <div class="sv-bundle-2d-grid" data-sv-bundle-2d-grid></div>
     </div>
+    </div>
+
+    <section class="sv-bundle-dock" data-sv-bundle-dock aria-label="Quick add dock">
+      <div class="sv-bundle-2d-grid" data-sv-bundle-2d-grid></div>
+    </section>
 
     <div class="sv-z1-hud" data-sv-zone="Z1" role="region" aria-label="Active Bundle Selection Summary">
       <div class="sv-z1-hud__summary">
@@ -137,11 +131,13 @@
     <div data-sv-fx-portal="true" aria-hidden="true" hidden></div>
   </div>
 </section>
+{{/if}}
 
 {{#schema}}
 {
   "name": "SV Page Bundle Studio v2 (Stage 2 Slice 1.5)",
   "settings": [
+    { "type": "select", "id": "route_gate", "label": "Route gate (page.json only)", "default": "off", "options": [ { "value": "off", "label": "Off (dedicated template)" }, { "value": "on", "label": "On (default page.json router)" } ] },
     {
       "type": "select",
       "id": "model_space_preset",

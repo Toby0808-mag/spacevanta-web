@@ -1,0 +1,31 @@
+@layer sv.template {
+  .sv-market-panel {
+    position: absolute;
+    right: 16px;
+    top: 100%;
+    z-index: 40;
+    max-width: 320px;
+    padding: 14px 16px;
+    background: var(--sv-paper);
+    color: var(--sv-ink);
+    border: 1px solid var(--sv-seam);
+    border-radius: 2px;
+    display: grid;
+    gap: 6px;
+  }
+  .sv-market-panel p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .sv-market-panel button {
+    justify-self: start;
+    min-height: 44px;
+    min-width: 44px;
+    background: transparent;
+    border: 0;
+    color: var(--sv-ink);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+}

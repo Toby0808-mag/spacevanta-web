@@ -984,8 +984,7 @@
           deferredCatalogTimer = setTimeout(function () {
             deferredCatalogTimer = 0;
             renderCatalogPanel();
-            var is2d = document.documentElement.getAttribute('data-sv-view-mode') === '2d';
-            if (is2d) render2DParallelGrid();
+            render2DParallelGrid();
           }, 24);
           if (deferredPanelsTimer) clearTimeout(deferredPanelsTimer);
           deferredPanelsTimer = setTimeout(function () {
@@ -1030,6 +1029,13 @@
         global.addEventListener('sv:eco:change', function (e) {
           var nextM = e && e.detail && e.detail.state ? e.detail.state.market : '';
           if (nextM && nextM !== activePoolMarket) loadLivePoolForMarket(nextM);
+        });
+        var ambientSyncTimer = 0;
+        global.addEventListener('sv:eco:change', function () {
+          var src = global.SVModelSpaceSource;
+          if (!src || typeof src.syncAmbient !== 'function') return;
+          if (ambientSyncTimer) clearTimeout(ambientSyncTimer);
+          ambientSyncTimer = setTimeout(function () { ambientSyncTimer = 0; src.syncAmbient({ animateDrop: true }); }, 60);
         });
         renderQuoteStrip();
         renderCatalogPanel();
@@ -1282,4 +1288,5 @@
 
   if (document.readyState !== 'loading') bootBundleTemplate();
   else document.addEventListener('DOMContentLoaded', bootBundleTemplate);
+
 })(window);

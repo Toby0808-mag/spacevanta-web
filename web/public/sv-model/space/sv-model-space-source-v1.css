@@ -1082,4 +1082,30 @@
   }
   [data-sv-section="sv-page-bundle-v2"] .sv-z1-hud,
   [data-sv-section="sv-page-mto-v2"] .sv-z1-hud { margin-top: 18px; }
+
+  /* Single continuous stage: live ambient 3D and same-container 2.5D tray share one grid cell */
+  .sv-stage-fusion { display: grid; min-height: 400px; }
+  .sv-stage-fusion > .sv-msp-host,
+  .sv-stage-fusion > .sv-wb25-shell { grid-area: 1 / 1; min-width: 0; }
+  .sv-stage-fusion > :not(.sv-msp-host):not(.sv-wb25-shell) { grid-column: 1; min-width: 0; }
+  .sv-wb25-shell--stage { align-self: stretch; padding-block: 12px 8px; }
+  [data-sv-template="bundle-studio-v2"] .sv-bundle-dock { display: block; border-top: 1px solid var(--sv-border-warm); margin-top: 8px; }
+  [data-sv-template="bundle-studio-v2"] .sv-bundle-dock .sv-bundle-2d-grid {
+    display: flex; gap: 12px; padding-block: 12px; overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain;
+  }
+  [data-sv-template="bundle-studio-v2"] .sv-bundle-dock .sv-bundle-2d-card { flex: 0 0 208px; scroll-snap-align: start; padding: 12px; }
+  @media (max-width: 959px) {
+    .sv-stage-fusion { min-height: 290px; }
+  }
+
+  /* State 2 Bundle: right-hand manual wall collapses to one quiet tier line that yields while the model is handled */
+  .sv-msp-layer[data-sv-model-space-layer="bundle-studio-v25"] .sv-msp-guide {
+    align-self: start; justify-self: end; width: auto; max-width: 420px; margin: 12px 24px 0 0;
+  }
+  .sv-msp-layer[data-sv-model-space-layer="bundle-studio-v25"] .sv-msp-guide-item:nth-child(n+2),
+  .sv-msp-layer[data-sv-model-space-layer="bundle-studio-v25"] .sv-msp-guide-item p,
+  .sv-msp-layer[data-sv-model-space-layer="bundle-studio-v25"] .sv-msp-guide-item h3 { display: none; }
+  .sv-msp-layer[data-sv-model-space-layer="bundle-studio-v25"] .sv-msp-guide-item { padding: 6px 0; border: 0; }
+  .sv-msp-layer[data-sv-model-space-layer="bundle-studio-v25"] .sv-msp-tiers { display: flex; gap: 14px; margin: 0; }
+  .sv-msp-layer[data-sv-model-space-layer="bundle-studio-v25"] .sv-msp-tiers li { gap: 6px; }
 }

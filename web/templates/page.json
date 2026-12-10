@@ -1,14 +1,80 @@
 {
   "sections": {
-    "page_policy": {
+    "r_scene": {
+      "type": "sv-page-scene-v2",
+      "settings": {
+        "route_gate": "on",
+        "seo_title_override": "",
+        "seo_desc_override": ""
+      }
+    },
+    "r_mto": {
+      "type": "sv-page-mto-v2",
+      "settings": {
+        "route_gate": "on",
+        "seo_title_override": "",
+        "seo_desc_override": "",
+        "model_space_preset": "mto-studio-v25"
+      }
+    },
+    "r_privilege": {
+      "type": "sv-page-privilege-v2",
+      "settings": {
+        "route_gate": "on",
+        "seo_title_override": "",
+        "seo_desc_override": ""
+      }
+    },
+    "r_bundle": {
+      "type": "sv-page-bundle-v2",
+      "settings": {
+        "route_gate": "on",
+        "seo_title_override": "",
+        "seo_desc_override": "",
+        "model_space_preset": "bundle-studio-v25"
+      }
+    },
+    "r_lab": {
+      "type": "sv-page-lab-reports-v2",
+      "settings": {
+        "route_gate": "on",
+        "seo_title_override": "",
+        "seo_desc_override": ""
+      }
+    },
+    "r_about": {
+      "type": "sv-page-about-v2",
+      "settings": {
+        "route_gate": "on",
+        "seo_title_override": "",
+        "seo_desc_override": ""
+      }
+    },
+    "r_contact": {
+      "type": "sv-page-contact-v2",
+      "settings": {
+        "route_gate": "on",
+        "seo_title_override": "",
+        "seo_desc_override": ""
+      }
+    },
+    "r_policy": {
       "type": "sv-page-trust-policy-v2",
       "settings": {
+        "route_gate": "on",
         "seo_title_override": "",
         "seo_desc_override": ""
       }
     }
   },
   "order": [
-    "page_policy"
+    "r_scene",
+    "r_mto",
+    "r_privilege",
+    "r_bundle",
+    "r_lab",
+    "r_about",
+    "r_contact",
+    "r_policy"
   ]
 }

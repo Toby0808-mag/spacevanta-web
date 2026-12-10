@@ -1,3 +1,6 @@
+{{#var sv_gate_ok = "0" /}}
+{{#if section.settings.route_gate != "on"}}{{#set sv_gate_ok = "1" /}}{{#else if page.handle == "scene" || page.handle == "scenes" || page.handle == "scene-setups" || page.handle == "routines" || page.title == "Scene" || page.title == "Scenes" || page.title == "SCENE" || page.title == "Scene Setups" || request.path == "/pages/scene" || request.path == "/pages/scenes" || request.path == "/pages/scene-setups" || request.path == "/pages/routines" /}}{{#set sv_gate_ok = "1" /}}{{/if}}
+{{#if sv_gate_ok == "1"}}
 <link rel="stylesheet" href="{{ "sv-dna/sv-palette-v2-ext.css" | asset_url() }}">
 <link rel="stylesheet" href="{{ "sv-driver/fx/sv-motion-dna-v2.css" | asset_url() }}">
 <link rel="stylesheet" href="{{ "sv-driver/fx/component/sv-fx-sfx2-components.css" | asset_url() }}">
@@ -141,11 +144,13 @@
     </div>
   </section>
 </div>
+{{/if}}
 
 {{#schema}}
 {
   "name": "SV Page Scene v2",
   "settings": [
+    { "type": "select", "id": "route_gate", "label": "Route gate (page.json only)", "default": "off", "options": [ { "value": "off", "label": "Off (dedicated template)" }, { "value": "on", "label": "On (default page.json router)" } ] },
     { "type": "text", "id": "seo_title_override", "label": "SEO Title Override", "default": "" },
     { "type": "text", "id": "seo_desc_override", "label": "SEO Description Override", "default": "" }
   ],
