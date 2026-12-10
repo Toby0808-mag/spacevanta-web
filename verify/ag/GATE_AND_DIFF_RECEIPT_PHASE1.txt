@@ -70,8 +70,8 @@ All 17 untouched Stage 1 frozen files + sv-fx-source-core.js + web/theme.config.
 
 5. DELIVERABLE ARCHIVE & GATES
 ------------------------------
-- Package Path: delivery/ag-theme-v2-bedrock-deep/packages/SpaceVanta_Bedrock_v1.2_Phase1Repair_ShoplineTest_f54c0d3.zip
-- Package Size: 3030491 bytes (151 entries; JSON errors=0; HTML /public/ refs=0; Missing asset_url targets=0)
-- Package SHA-256: 9852d8e8cd9d6e75eb1df9e27980d383408cc033829d807eab3230635c8dbce
-- Code Freeze Commit: f54c0d3 (ag/theme-v2-bedrock-deep)
+- Package Path: delivery/ag-theme-v2-bedrock-deep/packages/SpaceVanta_Bedrock_v1.2.1_Phase1Repair_ShoplineTest_22e55a1.zip
+- Package Size: 3030254 bytes (150 entries; OS 3.0 root whitelist only, README.md excluded; JSON errors=0; HTML /public/ refs=0; Missing asset_url targets=0; executable script Sline braces=0)
+- Package SHA-256: b5048e34320acbdab4f3a5e291be80fc3b4623d847d1004e5553a5f8e3adb48d
+- Code Freeze Commit: 22e55a1 (ag/theme-v2-bedrock-deep; includes hotfix escaping '\x7b\x7b' in sv-cdn-asset-map.html line 86)
 - Gate Command: STRICT_HEX=1 bash scripts/check_gates.sh main HEAD ag/theme-v2-bedrock-deep -> PASS (exit 0 · OK: gates passed (ag))

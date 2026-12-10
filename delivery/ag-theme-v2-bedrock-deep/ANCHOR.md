@@ -3,12 +3,12 @@
 > **[IMPORTANT · R2 实网探针实测提醒]**
 > **`R2_LIVE_23_PROBE @ 2026-12-10T15:09:48Z: 0/23 HTTP 200（edge HEAD 返回 404）`**：Playwright 在 Shopline CDN 隔离验收中已通过 Chromium 拦截路由将 `https://assets.spacevanta.com/` 映射至仓内已验签 `assets/3d/` 字节，端到端实测通过 4 次 GLB 加载、SHA-256 校验与 WebGL2 升维；上传 Shopline 真机预览前请确认 Cloudflare R2 公开自定义域 `assets.spacevanta.com` 对 23 个对象返回 `200 OK`，否则客户端将按预期触发 `2.5D Workbench` 零空白兜底回退。
 
-- **状态标牌**: `[READY_FOR_REVIEW @ f54c0d3] Phase-1 Bedrock Repair · 9-Skill Alignment × OS 3.0 Preset Templates × Shopline CDN Asset Map × Dual Model P3 + 2.5D Stereoscopic Workbench`
-- **生成时间**: `2026-12-10T23:25:00+08:00`
+- **状态标牌**: `[READY_FOR_REVIEW @ 22e55a1] Phase-1 Bedrock Repair (v1.2.1 Upload Hotfix) · 9-Skill Alignment × OS 3.0 Preset Templates × Shopline CDN Asset Map × Dual Model P3 + 2.5D Stereoscopic Workbench`
+- **生成时间**: `2026-12-11T06:05:00+08:00`
 - **智能体角色**: Antigravity (AG · 前端施工总方)
 - **GitHub 仓库**: `Toby0808-mag/spacevanta-web`
-- **当前签收分支**: `ag/theme-v2-bedrock-deep`（主仓库根目录：`/Users/huzetao/Downloads/spacevanta-web`；Phase-1 代码冻结提交 **`f54c0d3`**；前置双模型整合提交 `2d9709fbcf058e31bbd3d687fba2c7cd26719b10` / `2d9709f`；前置基线 `BASE_BEDROCK_SHA = 5058e28950a76dcd3430c1db132095675cf30e14` / `5058e28`；未切换或推送至受保护主干分支）
-- **最新可上传主题包**: `delivery/ag-theme-v2-bedrock-deep/packages/SpaceVanta_Bedrock_v1.2_Phase1Repair_ShoplineTest_f54c0d3.zip`（`151` 条目，`3,030,491` B，`SHA-256: 9852d8e8cd9d6e75eb1df9e27980d383408cc033829d807eab3230635c8dbce`）
+- **当前签收分支**: `ag/theme-v2-bedrock-deep`（主仓库根目录：`/Users/huzetao/Downloads/spacevanta-web`；Phase-1 代码冻结提交 **`22e55a1`**，含 Shopline 上传兼容热修：`README.md` 剔除 + `sv-cdn-asset-map.html` `\x7b\x7b` 转义；前置双模型整合提交 `2d9709fbcf058e31bbd3d687fba2c7cd26719b10` / `2d9709f`；前置基线 `BASE_BEDROCK_SHA = 5058e28950a76dcd3430c1db132095675cf30e14` / `5058e28`；未切换或推送至受保护主干分支）
+- **最新可上传主题包**: `delivery/ag-theme-v2-bedrock-deep/packages/SpaceVanta_Bedrock_v1.2.1_Phase1Repair_ShoplineTest_22e55a1.zip`（`150` 条目，`3,030,254` B，`SHA-256: b5048e34320acbdab4f3a5e291be80fc3b4623d847d1004e5553a5f8e3adb48d`）
 - **1:1 模版绑定清单**: `verify/ag/SHOPLINE_ADMIN_BINDING_CHECKLIST.md`（9 个 `/pages/*` 路由与 `templates/page.*.json` 精确对齐）
 - **隔离仿真与差份回执**: `verify/ag/BEDROCK_PHASE1_LIVE_SIM_REPORT.json`、`verify/ag/GATE_AND_DIFF_RECEIPT_PHASE1.txt`、`verify/ag/screenshots/bedrock-phase1/`（6 张 PNG 全 `0px #FFFFFF`）
 
