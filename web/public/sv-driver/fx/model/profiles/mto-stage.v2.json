@@ -1,0 +1,1166 @@
+{
+  "schema_version": "2.0.0",
+  "profile_id": "SFX-3-MODEL-MTO-STAGE-V2",
+  "registry_id": "SFX-3-MODEL-MTO-STAGE-V2",
+  "scope": "SFX-3",
+  "model_id": "SV_MODEL_MTO_STAGE",
+  "card_model_id": "SV_3D_CARD_BASE",
+  "baked_into_glb": false,
+  "shared_bundle_profile": "sv-driver/fx/model/profiles/bundle-tray-b.v2.json",
+  "model_sha256": "5b73efbfb6f98bebadab5060ccd1812efaec383d580137999d72d71a795674fd",
+  "lod_sha256": {
+    "lod0": "5b73efbfb6f98bebadab5060ccd1812efaec383d580137999d72d71a795674fd",
+    "lod1": "5822003c2b39c3c80227f3501bbe43f30ababf357e4002ffd57bd898ebd0aba5",
+    "lod2": "a3aec9a04f6b3ce1d81074e00a8edccc4c5edea7e89cb6ee6e5558427af0f1f6"
+  },
+  "guest_bundle_container": {
+    "model_id": "SV_MODEL_BUNDLE_B",
+    "hinge_name": "LID_HINGE",
+    "lod_sha256": {
+      "lod0": "19c13d0e3c52688b29bc38aa6c31ecab4def3b3292cdf6ba26464267d29f28c2",
+      "lod1": "f6bb48818a462498f70e57bab9a82376b086702643d548b3496d132d2a045773"
+    },
+    "lod_keys": {
+      "lod0": "sv-model/assets/bundle/v2/lod0/SV_MODEL_BUNDLE_B.glb",
+      "lod1": "sv-model/assets/bundle/v2/lod1/SV_MODEL_BUNDLE_B_lod1.glb"
+    },
+    "local_dev_paths": {
+      "lod0": "/assets/3d/ecosystem/ag/SV_MODEL_BUNDLE_B/lod0/SV_MODEL_BUNDLE_B.glb",
+      "lod1": "/assets/3d/ecosystem/ag/SV_MODEL_BUNDLE_B/lod1/SV_MODEL_BUNDLE_B_lod1.glb"
+    }
+  },
+  "card_model_sha256": "cb18053f087b994420954e1c580403b09733456288449a867004b8b8e4426308",
+  "product_sha256": {
+    "P505_lod0": "5fff6100b9114fed246b78ebb17be7fb3c4af022f2fa15f339c7ae09b28e3014",
+    "P505_lod1": "a66739f5ea919fa932aa8949c6969b074e25073d229e9dc6de20d662534114d0",
+    "P505_lod2": "b97306a4c5da6a7543ee754333fb3ae93946ee67047157bfe50bb1aeda3ca72c",
+    "P508_lod0": "0cfaf828d0b5aa0f5987eaaa7a7d808e13fd654430d91b50627850305e1068ad",
+    "P508_lod1": "c4ef5e9db63c320ed887d5bfc093d6b2bf7c1a40395aae4914ae38a4d7c80bda",
+    "P508_lod2": "957a23d820eb05131435e608f8ebc7074b8e1501ef2be624ca6d68d712868748",
+    "P504_lod0": "cfc2bd1315512bc19978193ed43dff6c9748b200edf37b68459bd229df911091",
+    "P504_lod1": "6a18d26873661bf9d831449c967c03878b09bd047b1f35a789f708cb7dc03819",
+    "P504_lod2": "4d506fcc516abeaaf58c409d7bf6770f36be6c451735fdb35037abcd16d8df72",
+    "CABINET_lod0": "87664c650a0a44b091953076fc0808b6b202563feec45d10dbf527230d4d6aab",
+    "CABINET_lod1": "c24cc6d4cc0eda04e328553c62dca0bcdb880d91fac98873acc53de42df70eb6",
+    "CABINET_lod2": "0d955444410a3f1d531344abfeeb02b3b28f203191a47df7568f20442eb8ed6d",
+    "CONSOLE_lod0": "9f74da955d0a6643335c92f4f991444859fb66681894e22f17419b4565205c18",
+    "CONSOLE_lod1": "86abc2df1cab54178382a829c475314281e3a885f2f823e0910de40e85404ee2",
+    "CONSOLE_lod2": "25947e73e0f37680723a0fd3c7cbb71a3fcd0a950a21343164f17762bf1a147f",
+    "PROXY": "2bfd1d5dbda7c434513c4ca889e5b53361cc4daae2e0dd18f5c46c10f7d58bf6"
+  },
+  "assets": {
+    "r2_origin": "https://assets.spacevanta.com/",
+    "lod_keys": {
+      "lod0": "sv-model/assets/mto/v3/lod0/SV_MODEL_MTO_STAGE.glb",
+      "lod1": "sv-model/assets/mto/v3/lod1/SV_MODEL_MTO_STAGE_lod1.glb",
+      "lod2": "sv-model/assets/mto/v3/lod2/SV_MODEL_MTO_STAGE_lod2.glb"
+    },
+    "card_key": "sv-model/assets/bundle/card/SV_3D_CARD_BASE.glb",
+    "product_keys": {
+      "P505_lod0": "sv-model/assets/mto/v3/products/SV_MTO_PROD_P505_v02.glb",
+      "P505_lod1": "sv-model/assets/mto/v3/products/SV_MTO_PROD_P505_v02_lod1.glb",
+      "P505_lod2": "sv-model/assets/mto/v3/products/SV_MTO_PROD_P505_v02_lod2.glb",
+      "P508_lod0": "sv-model/assets/mto/v3/products/SV_MTO_PROD_P508_v02.glb",
+      "P508_lod1": "sv-model/assets/mto/v3/products/SV_MTO_PROD_P508_v02_lod1.glb",
+      "P508_lod2": "sv-model/assets/mto/v3/products/SV_MTO_PROD_P508_v02_lod2.glb",
+      "P504_lod0": "sv-model/assets/mto/v3/products/SV_MTO_PROD_P504_v02.glb",
+      "P504_lod1": "sv-model/assets/mto/v3/products/SV_MTO_PROD_P504_v02_lod1.glb",
+      "P504_lod2": "sv-model/assets/mto/v3/products/SV_MTO_PROD_P504_v02_lod2.glb",
+      "CABINET_lod0": "sv-model/assets/mto/v3/products/SV_MTO_PROD_CABINET_v02.glb",
+      "CABINET_lod1": "sv-model/assets/mto/v3/products/SV_MTO_PROD_CABINET_v02_lod1.glb",
+      "CABINET_lod2": "sv-model/assets/mto/v3/products/SV_MTO_PROD_CABINET_v02_lod2.glb",
+      "CONSOLE_lod0": "sv-model/assets/mto/v3/products/SV_MTO_PROD_CONSOLE_v02.glb",
+      "CONSOLE_lod1": "sv-model/assets/mto/v3/products/SV_MTO_PROD_CONSOLE_v02_lod1.glb",
+      "CONSOLE_lod2": "sv-model/assets/mto/v3/products/SV_MTO_PROD_CONSOLE_v02_lod2.glb",
+      "PROXY": "sv-model/assets/mto/v3/products/SV_MTO_PROXY_PEDESTAL.glb"
+    },
+    "local_dev_paths": {
+      "lod0": "/assets/3d/ecosystem/ag/SV_MODEL_MTO_STAGE/lod0/SV_MODEL_MTO_STAGE.glb",
+      "lod1": "/assets/3d/ecosystem/ag/SV_MODEL_MTO_STAGE/lod1/SV_MODEL_MTO_STAGE_lod1.glb",
+      "lod2": "/assets/3d/ecosystem/ag/SV_MODEL_MTO_STAGE/lod2/SV_MODEL_MTO_STAGE_lod2.glb",
+      "card": "/assets/3d/ecosystem/ag/SV_3D_CARD_BASE/SV_3D_CARD_BASE.glb",
+      "P505_lod0": "/assets/3d/products/mto/SV_MTO_PROD_P505_v02.glb",
+      "P505_lod1": "/assets/3d/products/mto/SV_MTO_PROD_P505_v02_lod1.glb",
+      "P505_lod2": "/assets/3d/products/mto/SV_MTO_PROD_P505_v02_lod2.glb",
+      "P508_lod0": "/assets/3d/products/mto/SV_MTO_PROD_P508_v02.glb",
+      "P508_lod1": "/assets/3d/products/mto/SV_MTO_PROD_P508_v02_lod1.glb",
+      "P508_lod2": "/assets/3d/products/mto/SV_MTO_PROD_P508_v02_lod2.glb",
+      "P504_lod0": "/assets/3d/products/mto/SV_MTO_PROD_P504_v02.glb",
+      "P504_lod1": "/assets/3d/products/mto/SV_MTO_PROD_P504_v02_lod1.glb",
+      "P504_lod2": "/assets/3d/products/mto/SV_MTO_PROD_P504_v02_lod2.glb",
+      "CABINET_lod0": "/assets/3d/products/mto/SV_MTO_PROD_CABINET_v02.glb",
+      "CABINET_lod1": "/assets/3d/products/mto/SV_MTO_PROD_CABINET_v02_lod1.glb",
+      "CABINET_lod2": "/assets/3d/products/mto/SV_MTO_PROD_CABINET_v02_lod2.glb",
+      "CONSOLE_lod0": "/assets/3d/products/mto/SV_MTO_PROD_CONSOLE_v02.glb",
+      "CONSOLE_lod1": "/assets/3d/products/mto/SV_MTO_PROD_CONSOLE_v02_lod1.glb",
+      "CONSOLE_lod2": "/assets/3d/products/mto/SV_MTO_PROD_CONSOLE_v02_lod2.glb",
+      "PROXY": "/assets/3d/products/mto/SV_MTO_PROXY_PEDESTAL.glb"
+    },
+    "lod_by_tier": {
+      "r3": "lod0",
+      "r2": "lod1",
+      "r1": "lod2"
+    },
+    "mobile_lod": "lod1",
+    "forbidden_origins": [
+      "*.r2.dev",
+      "javascript:",
+      "data:"
+    ]
+  },
+  "required_anchors": [
+    "CENTER_PEDESTAL",
+    "HOLO_WORKBENCH_PLATE",
+    "STANDBY_HINGE",
+    "STANDBY_RELIEF_CORE",
+    "DATUM_PIN_01",
+    "DATUM_PIN_02",
+    "DATUM_PIN_03",
+    "DATUM_PIN_04",
+    "hero_mto_mount",
+    "RAIL_COL_L",
+    "RAIL_COL_R",
+    "RAIL_CURSOR_L",
+    "RAIL_CURSOR_R",
+    "SAT_WING_01",
+    "sat_mount_01",
+    "HS_MTO_01_SAT_01",
+    "SAT_WING_02",
+    "sat_mount_02",
+    "HS_MTO_01_SAT_02",
+    "SAT_WING_03",
+    "sat_mount_03",
+    "HS_MTO_01_SAT_03",
+    "SAT_WING_04",
+    "sat_mount_04",
+    "HS_MTO_01_SAT_04",
+    "CALIPER_01",
+    "CALIPER_02",
+    "CALIPER_03",
+    "CALIPER_04",
+    "RULER_ARM_X",
+    "RULER_ARM_Z",
+    "HS_SV_CREST",
+    "G0_ANCHOR",
+    "SVFX_pedestal_ack",
+    "SVFX_seam_spine_out",
+    "SVFX_RULER_AXIS"
+  ],
+  "articulated_nodes": [
+    "CENTER_PEDESTAL",
+    "HOLO_WORKBENCH_PLATE",
+    "STANDBY_HINGE",
+    "RAIL_COL_L",
+    "RAIL_COL_R",
+    "RAIL_CURSOR_L",
+    "RAIL_CURSOR_R",
+    "SAT_WING_01",
+    "SAT_WING_02",
+    "SAT_WING_03",
+    "SAT_WING_04",
+    "CALIPER_01",
+    "CALIPER_02",
+    "CALIPER_03",
+    "CALIPER_04",
+    "RULER_ARM_X",
+    "RULER_ARM_Z"
+  ],
+  "lineage_m": {
+    "profile": "M-MTO",
+    "zeta": 0.92,
+    "omega_rad_s": 12.8,
+    "morph_ms": 420,
+    "laser_sweep_ms": 340,
+    "crest_sweep_ms": 420,
+    "stage_glow_pct": 40,
+    "viewport_glow_pct": 20
+  },
+  "fabrication_palettes": {
+    "tabletop-object": {
+      "bodyTone": [
+        0.902,
+        0.875,
+        0.835
+      ],
+      "wireColor": [
+        0.305,
+        0.325,
+        0.365
+      ],
+      "wireStrength": 0.34,
+      "seamColor": [
+        0.114,
+        0.42,
+        1
+      ]
+    },
+    "express-custom": {
+      "bodyTone": [
+        0.945,
+        0.922,
+        0.888
+      ],
+      "wireColor": [
+        0.31,
+        0.322,
+        0.348
+      ],
+      "wireStrength": 0.3,
+      "seamColor": [
+        0.114,
+        0.42,
+        1
+      ]
+    },
+    "bespoke-mto": {
+      "bodyTone": [
+        0.925,
+        0.882,
+        0.82
+      ],
+      "wireColor": [
+        0.305,
+        0.318,
+        0.345
+      ],
+      "wireStrength": 0.34,
+      "seamColor": [
+        0.114,
+        0.42,
+        1
+      ]
+    }
+  },
+  "three_stage_morph_poses": {
+    "stage_1_overview_primary": {
+      "formation": "FORMATION_OVERVIEW",
+      "satellite_formation": "quadrant-square",
+      "palette_ctx": "tabletop-object",
+      "bg_rgb": "rgb(233, 230, 224)",
+      "CENTER_PEDESTAL": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rotDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "HOLO_WORKBENCH_PLATE": {
+        "pos": [
+          0,
+          0.0135,
+          0
+        ],
+        "rotDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "STANDBY_HINGE": {
+        "pos": [
+          0,
+          0.0145,
+          0
+        ],
+        "rotDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "RAIL_COL_L": {
+        "pos": [
+          -0.103,
+          0.0165,
+          -0.008
+        ],
+        "rotDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "RAIL_COL_R": {
+        "pos": [
+          0.103,
+          0.0165,
+          -0.008
+        ],
+        "rotDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "RAIL_CURSOR_L": {
+        "pos": [
+          -0.103,
+          0.0215,
+          -0.008
+        ],
+        "rotDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.01,
+          0.01,
+          0.01
+        ]
+      },
+      "RAIL_CURSOR_R": {
+        "pos": [
+          0.103,
+          0.0215,
+          -0.008
+        ],
+        "rotDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.01,
+          0.01,
+          0.01
+        ]
+      },
+      "SAT_WING_01": {
+        "pos": [
+          -0.168,
+          0.146,
+          0.012
+        ],
+        "rotDeg": [
+          80,
+          10,
+          0
+        ],
+        "scale": [
+          0.88,
+          0.88,
+          0.88
+        ]
+      },
+      "SAT_WING_02": {
+        "pos": [
+          0.168,
+          0.146,
+          0.012
+        ],
+        "rotDeg": [
+          80,
+          -10,
+          0
+        ],
+        "scale": [
+          0.88,
+          0.88,
+          0.88
+        ]
+      },
+      "SAT_WING_03": {
+        "pos": [
+          -0.168,
+          -0.008,
+          0.022
+        ],
+        "rotDeg": [
+          78,
+          10,
+          0
+        ],
+        "scale": [
+          0.88,
+          0.88,
+          0.88
+        ]
+      },
+      "SAT_WING_04": {
+        "pos": [
+          0.168,
+          -0.008,
+          0.022
+        ],
+        "rotDeg": [
+          78,
+          -10,
+          0
+        ],
+        "scale": [
+          0.88,
+          0.88,
+          0.88
+        ]
+      },
+      "CALIPER_01": {
+        "pos": [
+          0,
+          -0.03,
+          0
+        ],
+        "rotDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.01,
+          0.01,
+          0.01
+        ]
+      },
+      "CALIPER_02": {
+        "pos": [
+          0,
+          -0.03,
+          0
+        ],
+        "rotDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.01,
+          0.01,
+          0.01
+        ]
+      },
+      "CALIPER_03": {
+        "pos": [
+          0,
+          -0.03,
+          0
+        ],
+        "rotDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.01,
+          0.01,
+          0.01
+        ]
+      },
+      "CALIPER_04": {
+        "pos": [
+          0,
+          -0.03,
+          0
+        ],
+        "rotDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.01,
+          0.01,
+          0.01
+        ]
+      },
+      "RULER_ARM_X": {
+        "pos": [
+          0,
+          -0.03,
+          0
+        ],
+        "rotDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.01,
+          0.01,
+          0.01
+        ]
+      },
+      "RULER_ARM_Z": {
+        "pos": [
+          0,
+          -0.03,
+          0
+        ],
+        "rotDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.01,
+          0.01,
+          0.01
+        ]
+      }
+    },
+    "stage_2_track_a_dispatch": {
+      "formation": "FORMATION_WORKBENCH",
+      "satellite_formation": "quadrant-square",
+      "palette_ctx": "express-custom",
+      "bg_rgb": "rgb(243, 233, 220)",
+      "CENTER_PEDESTAL": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rotDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "HOLO_WORKBENCH_PLATE": {
+        "pos": [
+          0,
+          0.0135,
+          0
+        ],
+        "rotDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "STANDBY_HINGE": {
+        "pos": [
+          0,
+          0.0025,
+          0
+        ],
+        "rotDeg": [
+          -80,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          0.05
+        ]
+      },
+      "RAIL_COL_L": {
+        "pos": [
+          -0.103,
+          0.0165,
+          -0.008
+        ],
+        "rotDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "RAIL_COL_R": {
+        "pos": [
+          0.103,
+          0.0165,
+          -0.008
+        ],
+        "rotDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "RAIL_CURSOR_L": {
+        "pos": [
+          -0.103,
+          0.0215,
+          -0.008
+        ],
+        "rotDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "RAIL_CURSOR_R": {
+        "pos": [
+          0.103,
+          0.0215,
+          -0.008
+        ],
+        "rotDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "SAT_WING_01": {
+        "pos": [
+          -0.194,
+          0.162,
+          0.004
+        ],
+        "rotDeg": [
+          80,
+          10,
+          0
+        ],
+        "scale": [
+          0.88,
+          0.88,
+          0.88
+        ]
+      },
+      "SAT_WING_02": {
+        "pos": [
+          0.194,
+          0.162,
+          0.004
+        ],
+        "rotDeg": [
+          80,
+          -10,
+          0
+        ],
+        "scale": [
+          0.88,
+          0.88,
+          0.88
+        ]
+      },
+      "SAT_WING_03": {
+        "pos": [
+          -0.194,
+          -0.016,
+          0.014
+        ],
+        "rotDeg": [
+          78,
+          10,
+          0
+        ],
+        "scale": [
+          0.88,
+          0.88,
+          0.88
+        ]
+      },
+      "SAT_WING_04": {
+        "pos": [
+          0.194,
+          -0.016,
+          0.014
+        ],
+        "rotDeg": [
+          78,
+          -10,
+          0
+        ],
+        "scale": [
+          0.88,
+          0.88,
+          0.88
+        ]
+      },
+      "CALIPER_01": {
+        "pos": [
+          0,
+          -0.03,
+          0
+        ],
+        "rotDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.01,
+          0.01,
+          0.01
+        ]
+      },
+      "CALIPER_02": {
+        "pos": [
+          0,
+          -0.03,
+          0
+        ],
+        "rotDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.01,
+          0.01,
+          0.01
+        ]
+      },
+      "CALIPER_03": {
+        "pos": [
+          0,
+          -0.03,
+          0
+        ],
+        "rotDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.01,
+          0.01,
+          0.01
+        ]
+      },
+      "CALIPER_04": {
+        "pos": [
+          0,
+          -0.03,
+          0
+        ],
+        "rotDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.01,
+          0.01,
+          0.01
+        ]
+      },
+      "RULER_ARM_X": {
+        "pos": [
+          0,
+          -0.03,
+          0
+        ],
+        "rotDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.01,
+          0.01,
+          0.01
+        ]
+      },
+      "RULER_ARM_Z": {
+        "pos": [
+          0,
+          -0.03,
+          0
+        ],
+        "rotDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.01,
+          0.01,
+          0.01
+        ]
+      }
+    },
+    "stage_3_track_b_bespoke": {
+      "formation": "FORMATION_WORKBENCH",
+      "satellite_formation": "quadrant-square",
+      "palette_ctx": "bespoke-mto",
+      "bg_rgb": "rgb(231, 236, 242)",
+      "CENTER_PEDESTAL": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rotDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.08,
+          1,
+          1.06
+        ]
+      },
+      "HOLO_WORKBENCH_PLATE": {
+        "pos": [
+          0,
+          0.0135,
+          0
+        ],
+        "rotDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.08,
+          1,
+          1.06
+        ]
+      },
+      "STANDBY_HINGE": {
+        "pos": [
+          0,
+          0.0025,
+          0
+        ],
+        "rotDeg": [
+          -80,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          0.05
+        ]
+      },
+      "RAIL_COL_L": {
+        "pos": [
+          -0.105,
+          0.0165,
+          -0.008
+        ],
+        "rotDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "RAIL_COL_R": {
+        "pos": [
+          0.105,
+          0.0165,
+          -0.008
+        ],
+        "rotDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "RAIL_CURSOR_L": {
+        "pos": [
+          -0.105,
+          0.0215,
+          -0.008
+        ],
+        "rotDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "RAIL_CURSOR_R": {
+        "pos": [
+          0.105,
+          0.0215,
+          -0.008
+        ],
+        "rotDeg": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "SAT_WING_01": {
+        "pos": [
+          -0.214,
+          0.168,
+          0.004
+        ],
+        "rotDeg": [
+          80,
+          10,
+          0
+        ],
+        "scale": [
+          0.84,
+          0.84,
+          0.84
+        ]
+      },
+      "SAT_WING_02": {
+        "pos": [
+          0.214,
+          0.168,
+          0.004
+        ],
+        "rotDeg": [
+          80,
+          -10,
+          0
+        ],
+        "scale": [
+          0.84,
+          0.84,
+          0.84
+        ]
+      },
+      "SAT_WING_03": {
+        "pos": [
+          -0.214,
+          -0.018,
+          0.014
+        ],
+        "rotDeg": [
+          78,
+          10,
+          0
+        ],
+        "scale": [
+          0.84,
+          0.84,
+          0.84
+        ]
+      },
+      "SAT_WING_04": {
+        "pos": [
+          0.214,
+          -0.018,
+          0.014
+        ],
+        "rotDeg": [
+          78,
+          -10,
+          0
+        ],
+        "scale": [
+          0.84,
+          0.84,
+          0.84
+        ]
+      },
+      "ratchet_step_mm": 50,
+      "blueprint_grid_visible": true
+    }
+  },
+  "studio_rig": {
+    "color_temp_k": 4000,
+    "key_light": {
+      "dir": [
+        0.35,
+        0.82,
+        0.45
+      ],
+      "rgb_linear": [
+        1,
+        0.86,
+        0.71
+      ],
+      "intensity": 2.6
+    },
+    "rim_light_gunmetal": {
+      "dir": [
+        -0.55,
+        0.35,
+        -0.75
+      ],
+      "rgb_linear": [
+        0.62,
+        0.66,
+        0.74
+      ],
+      "intensity": 0.55
+    },
+    "hemisphere_fill": {
+      "sky_rgb": "rgb(247, 241, 231)",
+      "ground_rgb": "rgb(178, 170, 160)",
+      "intensity": 0.42
+    },
+    "pure_white_ffffff_px": 0,
+    "output_clamp_rgb": "rgb(250, 247, 241)",
+    "camera_presets": {
+      "stage_view": {
+        "yaw_deg": 0,
+        "pitch_deg": 16,
+        "fit_width_pct_desktop": 50,
+        "fit_width_pct_mobile": 80
+      },
+      "sv_crest": {
+        "yaw_deg": 0,
+        "pitch_deg": 18,
+        "target_anchor": "HS_SV_CREST",
+        "dolly": 0.36
+      },
+      "card_inspect": {
+        "yaw_deg": 0,
+        "pitch_deg": 16,
+        "dolly": 0.66
+      }
+    }
+  },
+  "p2_anti_misorbit_guard": {
+    "yaw_sensitivity_rad_per_px": 0.0038,
+    "yaw_clamp_deg": [
+      -24,
+      24
+    ],
+    "pitch_clamp_deg": [
+      -8,
+      10
+    ],
+    "drag_deadzone_px": 10,
+    "card_or_slider_hit_locks_orbit": true
+  },
+  "p2_tactile": {
+    "flip": {
+      "mode": "1:1 follow",
+      "min_lift_mm_before_rotation": 46,
+      "lift_mm": 48,
+      "axis": "card local Z",
+      "commit_threshold": 0.5
+    },
+    "pickup_shadow_ms": 80,
+    "magnet_px": 32,
+    "slot_drop_ms": 360,
+    "undo_ms": 3000
+  },
+  "r_tiers": {
+    "r3": "Full 3-stage articulated rigid-body morph (zeta=0.92), 4000K PBR + Fresnel + dual-phase laser sintering + recessed groove calipers + 1280ms Bezier cameo",
+    "r2": "Core 3-stage articulated rigid-body morph & simplified linear sintering + cameo settle (no full sweeps)",
+    "r1": "Static steady-state baseline GLB or 4000K warm poster + 2D minimal workbench (CLS=0)"
+  },
+  "p2_choreography": {
+    "t0_overview": {
+      "ascend_ms": 400,
+      "crest_sweep_ms": 420,
+      "window_breath_ms": 2800,
+      "window_breath_range": [
+        0.25,
+        0.85
+      ]
+    },
+    "t1_workbench": {
+      "total_ms": 420,
+      "standby_fold_window_ms": [
+        0,
+        260
+      ],
+      "rail_lock_window_ms": [
+        80,
+        340
+      ],
+      "sat_expand_window_ms": [
+        120,
+        420
+      ],
+      "active_push_mm": 18
+    },
+    "t2_calibration": {
+      "beat1_min_ms": 240,
+      "beat2_iso_slicing_ms": 820,
+      "beat2_contour_mm": 2.4,
+      "beat3_settle_ms": 380,
+      "idle_pause_ms": 500
+    },
+    "t3_interactions": {
+      "caliper_damping_ms": 90,
+      "engrave_sweep_ms": 340,
+      "engrave_turn_deg": 6,
+      "card_flip_ms": 320,
+      "reset_ms": 380
+    },
+    "t4_bundle_cameo": {
+      "total_ms": 1280,
+      "lid_open_deg": 72,
+      "lid_idle_deg": 12,
+      "ribbon_type": "cubic_bezier_strip"
+    }
+  },
+  "mobile_breakers": {
+    "l1_fps_below": 36,
+    "l1_action": "DPR 1.0 + disable sweeps",
+    "l2_fps_below": 24,
+    "l2_action": "silent retreat to 2D minimal workbench"
+  },
+  "dna_guard": {
+    "seam_token": "--sv-seam",
+    "paper_token": "--sv-paper",
+    "gunmetal_token": "--sv-gunmetal",
+    "bare_hex_literals": 0
+  }
+}

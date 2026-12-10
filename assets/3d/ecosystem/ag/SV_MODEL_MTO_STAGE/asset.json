@@ -1,0 +1,266 @@
+{
+  "id": "SV_MODEL_MTO_STAGE",
+  "schema": "SV-Model-Space-Source v1.1",
+  "sovereignModelPolicy": "NO_MOTHER_CHILD_SPLIT",
+  "deformationPolicy": "ARTICULATED_RIGID_BODY_KINEMATICS_ONLY",
+  "owner": "Antigravity",
+  "stage": "MTO P3 hardened integrated",
+  "retiredLegacyAssets": [
+    "assets/3d/ecosystem/mto/SV_MOTHER_MTO_v01.glb (retired)",
+    "assets/3d/ecosystem/mto/SV_MP_MTO_STAGE_V1C_v01..v02 (superseded by SV_MODEL_MTO_STAGE)"
+  ],
+  "preservedBaseFootprintMm": {
+    "w": 216,
+    "d": 180,
+    "h": 18,
+    "minY": 0
+  },
+  "paletteV2": {
+    "body_warm_paper": {
+      "rgb": "rgb(247, 241, 231)",
+      "roughness": 0.81,
+      "metalness": 0
+    },
+    "stone_ceramic_outer": {
+      "rgb": "rgb(237, 230, 218)",
+      "roughness": 0.82,
+      "metalness": 0
+    },
+    "wing_paper_subtle": {
+      "rgb": "rgb(237, 229, 216)",
+      "roughness": 0.83,
+      "metalness": 0
+    },
+    "chamfer_warm_sand": {
+      "rgb": "rgb(221, 211, 196)",
+      "roughness": 0.78,
+      "metalness": 0
+    },
+    "standby_ceramic": {
+      "rgb": "rgb(234, 226, 214)",
+      "roughness": 0.86,
+      "metalness": 0
+    },
+    "contour_charcoal": {
+      "rgb": "rgb(54, 59, 66)",
+      "roughness": 0.68,
+      "metalness": 0
+    },
+    "well_matte_slate": {
+      "rgb": "rgb(42, 46, 54)",
+      "roughness": 0.58,
+      "metalness": 0.16
+    },
+    "copper_grid_line": {
+      "rgb": "rgb(155, 118, 72)",
+      "roughness": 0.48,
+      "metalness": 0.15
+    },
+    "frame_gunmetal": {
+      "rgb": "rgb(49, 53, 64)",
+      "roughness": 0.38,
+      "metalness": 0.72
+    },
+    "frame_gunmetal_deep": {
+      "rgb": "rgb(33, 37, 46)",
+      "roughness": 0.44,
+      "metalness": 0.76
+    },
+    "bevel_silver_tail": {
+      "rgb": "rgb(219, 217, 218)",
+      "roughness": 0.3,
+      "metalness": 0.75
+    },
+    "crest_silver": {
+      "rgb": "rgb(219, 217, 218)",
+      "roughness": 0.24,
+      "metalness": 0.78
+    },
+    "crest_gunmetal": {
+      "rgb": "rgb(75, 79, 90)",
+      "roughness": 0.3,
+      "metalness": 0.75
+    },
+    "crest_wing": {
+      "rgb": "rgb(242, 241, 240)",
+      "roughness": 0.22,
+      "metalness": 0.78
+    },
+    "crest_seam_blue": {
+      "rgb": "rgb(29, 107, 255)",
+      "roughness": 0.32,
+      "metalness": 0.08
+    },
+    "seam_rail_static": {
+      "rgb": "rgb(74, 102, 150)",
+      "roughness": 0.42,
+      "metalness": 0.1
+    }
+  },
+  "lods": {
+    "lod0": {
+      "file": "SV_MODEL_MTO_STAGE.glb",
+      "id": "SV_MODEL_MTO_STAGE",
+      "r_tier": "r3",
+      "store": "R2",
+      "key": "sv-model/assets/mto/v3/lod0/SV_MODEL_MTO_STAGE.glb",
+      "sha256": "5b73efbfb6f98bebadab5060ccd1812efaec383d580137999d72d71a795674fd",
+      "bytes": 177360,
+      "l5_budget_bytes": 2621440,
+      "triangles": 3713,
+      "materials": 16,
+      "uv": true,
+      "in_repo": true,
+      "anchors": [
+        "CENTER_PEDESTAL",
+        "HOLO_WORKBENCH_PLATE",
+        "STANDBY_HINGE",
+        "STANDBY_RELIEF_CORE",
+        "DATUM_PIN_01",
+        "DATUM_PIN_02",
+        "DATUM_PIN_03",
+        "DATUM_PIN_04",
+        "RAIL_COL_L",
+        "RAIL_COL_R",
+        "RAIL_CURSOR_L",
+        "RAIL_CURSOR_R",
+        "hero_mto_mount",
+        "SAT_WING_01",
+        "sat_mount_01",
+        "HS_MTO_01_SAT_01",
+        "SAT_WING_02",
+        "sat_mount_02",
+        "HS_MTO_01_SAT_02",
+        "SAT_WING_03",
+        "sat_mount_03",
+        "HS_MTO_01_SAT_03",
+        "SAT_WING_04",
+        "sat_mount_04",
+        "HS_MTO_01_SAT_04",
+        "CALIPER_01",
+        "CALIPER_02",
+        "CALIPER_03",
+        "CALIPER_04",
+        "RULER_ARM_X",
+        "RULER_ARM_Z",
+        "HS_SV_CREST",
+        "G0_ANCHOR",
+        "SVFX_pedestal_ack",
+        "SVFX_seam_spine_out",
+        "SVFX_RULER_AXIS"
+      ],
+      "generator": "assets/3d/ecosystem/ag/_builders/sv_mto_stage_and_uv_builder.js",
+      "status": "P3_HARDENED_INTEGRATED"
+    },
+    "lod1": {
+      "file": "SV_MODEL_MTO_STAGE_lod1.glb",
+      "id": "SV_MODEL_MTO_STAGE_lod1",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/assets/mto/v3/lod1/SV_MODEL_MTO_STAGE_lod1.glb",
+      "sha256": "5822003c2b39c3c80227f3501bbe43f30ababf357e4002ffd57bd898ebd0aba5",
+      "bytes": 140208,
+      "l5_budget_bytes": 1048576,
+      "triangles": 2597,
+      "materials": 16,
+      "uv": true,
+      "in_repo": true,
+      "anchors": [
+        "CENTER_PEDESTAL",
+        "HOLO_WORKBENCH_PLATE",
+        "STANDBY_HINGE",
+        "STANDBY_RELIEF_CORE",
+        "DATUM_PIN_01",
+        "DATUM_PIN_02",
+        "DATUM_PIN_03",
+        "DATUM_PIN_04",
+        "RAIL_COL_L",
+        "RAIL_COL_R",
+        "RAIL_CURSOR_L",
+        "RAIL_CURSOR_R",
+        "hero_mto_mount",
+        "SAT_WING_01",
+        "sat_mount_01",
+        "HS_MTO_01_SAT_01",
+        "SAT_WING_02",
+        "sat_mount_02",
+        "HS_MTO_01_SAT_02",
+        "SAT_WING_03",
+        "sat_mount_03",
+        "HS_MTO_01_SAT_03",
+        "SAT_WING_04",
+        "sat_mount_04",
+        "HS_MTO_01_SAT_04",
+        "CALIPER_01",
+        "CALIPER_02",
+        "CALIPER_03",
+        "CALIPER_04",
+        "RULER_ARM_X",
+        "RULER_ARM_Z",
+        "HS_SV_CREST",
+        "G0_ANCHOR",
+        "SVFX_pedestal_ack",
+        "SVFX_seam_spine_out",
+        "SVFX_RULER_AXIS"
+      ],
+      "generator": "assets/3d/ecosystem/ag/_builders/sv_mto_stage_and_uv_builder.js",
+      "status": "P3_HARDENED_INTEGRATED"
+    },
+    "lod2": {
+      "file": "SV_MODEL_MTO_STAGE_lod2.glb",
+      "id": "SV_MODEL_MTO_STAGE_lod2",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "sv-model/assets/mto/v3/lod2/SV_MODEL_MTO_STAGE_lod2.glb",
+      "sha256": "a3aec9a04f6b3ce1d81074e00a8edccc4c5edea7e89cb6ee6e5558427af0f1f6",
+      "bytes": 117596,
+      "l5_budget_bytes": 524288,
+      "triangles": 1921,
+      "materials": 16,
+      "uv": true,
+      "in_repo": true,
+      "anchors": [
+        "CENTER_PEDESTAL",
+        "HOLO_WORKBENCH_PLATE",
+        "STANDBY_HINGE",
+        "STANDBY_RELIEF_CORE",
+        "DATUM_PIN_01",
+        "DATUM_PIN_02",
+        "DATUM_PIN_03",
+        "DATUM_PIN_04",
+        "RAIL_COL_L",
+        "RAIL_COL_R",
+        "RAIL_CURSOR_L",
+        "RAIL_CURSOR_R",
+        "hero_mto_mount",
+        "SAT_WING_01",
+        "sat_mount_01",
+        "HS_MTO_01_SAT_01",
+        "SAT_WING_02",
+        "sat_mount_02",
+        "HS_MTO_01_SAT_02",
+        "SAT_WING_03",
+        "sat_mount_03",
+        "HS_MTO_01_SAT_03",
+        "SAT_WING_04",
+        "sat_mount_04",
+        "HS_MTO_01_SAT_04",
+        "CALIPER_01",
+        "CALIPER_02",
+        "CALIPER_03",
+        "CALIPER_04",
+        "RULER_ARM_X",
+        "RULER_ARM_Z",
+        "HS_SV_CREST",
+        "G0_ANCHOR",
+        "SVFX_pedestal_ack",
+        "SVFX_seam_spine_out",
+        "SVFX_RULER_AXIS"
+      ],
+      "generator": "assets/3d/ecosystem/ag/_builders/sv_mto_stage_and_uv_builder.js",
+      "status": "P3_HARDENED_INTEGRATED"
+    }
+  },
+  "fxProfile": "web/public/sv-driver/fx/model/profiles/mto-stage.v2.json",
+  "cardModel": "assets/3d/ecosystem/ag/SV_3D_CARD_BASE/SV_3D_CARD_BASE.glb"
+}

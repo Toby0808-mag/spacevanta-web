@@ -101,6 +101,8 @@
       seen[id] = true;
       out.push({
         sku_id: id,
+        engraving_text: String(item.engraving_text || '').slice(0, 24),
+        finish: String(item.finish || '').slice(0, 32),
         handle: String(item.handle || ''),
         title: String(item.title || id),
         pool_number: Number(item.pool_number || 1),

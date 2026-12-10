@@ -1,0 +1,206 @@
+{
+  "id": "SV_MODEL_BUNDLE_B",
+  "schema": "SV-Model-Space-Source v1.0",
+  "sovereignModelPolicy": "NO_MOTHER_CHILD_SPLIT",
+  "owner": "Antigravity",
+  "stage": "P3 review candidate",
+  "retiredLegacyAssets": [
+    "assets/3d/ecosystem/ag/Bundle_MOTHER/Bundle_MOTHER.glb (retired from active runtime; archive kept on main)",
+    "assets/3d/ecosystem/ag/Child_Tray_B/lod0..lod2 (superseded by SV_MODEL_BUNDLE_B)",
+    "29x assets/3d/products/bundle_B_mproto/SV_MPROTO_P*_lod2.glb (retired)",
+    "5x Child_Tray_B/mproto-base generic shapes (retired; SV_MPROTO_BASE_tasting_sachet.glb optional Privilege $0 slot)"
+  ],
+  "preservedDimensionsMm": {
+    "bayInnerW": 80,
+    "bayInnerL": 86,
+    "bayInnerD": 28.5,
+    "bayCount": 6,
+    "outer": [
+      280,
+      210,
+      43
+    ],
+    "bayFloorY": 7.5,
+    "bodyTop": 36,
+    "lidThickness": 7
+  },
+  "lidAnglesDeg": {
+    "closed": 0,
+    "state0AmbientAjar": 12,
+    "state2AscendedOpen": 72
+  },
+  "paletteV2": {
+    "body_warm_paper": {
+      "rgb": "rgb(247, 241, 231)",
+      "roughness": 0.82,
+      "metalness": 0
+    },
+    "bay_liner_subtle": {
+      "rgb": "rgb(237, 229, 216)",
+      "roughness": 0.79,
+      "metalness": 0
+    },
+    "frame_gunmetal": {
+      "rgb": "rgb(49, 53, 64)",
+      "roughness": 0.4,
+      "metalness": 0.78
+    },
+    "frame_gunmetal_deep": {
+      "rgb": "rgb(33, 37, 46)",
+      "roughness": 0.48,
+      "metalness": 0.82
+    },
+    "bevel_silver_tail": {
+      "rgb": "rgb(219, 217, 218)",
+      "roughness": 0.34,
+      "metalness": 0.8
+    },
+    "crest_silver": {
+      "rgb": "rgb(219, 217, 218)",
+      "roughness": 0.24,
+      "metalness": 0.8
+    },
+    "crest_gunmetal": {
+      "rgb": "rgb(75, 79, 90)",
+      "roughness": 0.3,
+      "metalness": 0.78
+    },
+    "crest_wing": {
+      "rgb": "rgb(242, 241, 240)",
+      "roughness": 0.22,
+      "metalness": 0.8
+    },
+    "crest_seam_blue": {
+      "rgb": "rgb(29, 107, 255)",
+      "roughness": 0.32,
+      "metalness": 0.1
+    },
+    "seam_rail_static": {
+      "rgb": "rgb(74, 102, 150)",
+      "roughness": 0.42,
+      "metalness": 0.12
+    },
+    "card_front_photo_slot": {
+      "rgb": "rgb(247, 241, 231)",
+      "roughness": 0.62,
+      "metalness": 0
+    },
+    "card_back_overlabel_slot": {
+      "rgb": "rgb(237, 229, 216)",
+      "roughness": 0.7,
+      "metalness": 0
+    },
+    "card_rim_warm_gunmetal": {
+      "rgb": "rgb(138, 136, 134)",
+      "roughness": 0.43,
+      "metalness": 0.62
+    }
+  },
+  "foodZoneBlueBleedPct": 0,
+  "lods": {
+    "lod0": {
+      "file": "SV_MODEL_BUNDLE_B.glb",
+      "id": "SV_MODEL_BUNDLE_B",
+      "r_tier": "r3",
+      "store": "R2",
+      "key": "sv-model/assets/bundle/B/v2/lod0/SV_MODEL_BUNDLE_B.glb",
+      "sha256": "7eefd48060b1bbdd9dec9e2e5d1885c7cb17a3d74996297bca8cbcd76a754910",
+      "bytes": 94452,
+      "l5_budget_bytes": 2621440,
+      "triangles": 1749,
+      "materials": 10,
+      "in_repo": true,
+      "anchors": [
+        "SLOT_01",
+        "SLOT_02",
+        "SLOT_03",
+        "SLOT_04",
+        "SLOT_05",
+        "SLOT_06",
+        "HS_BAY_01",
+        "HS_BAY_02",
+        "HS_BAY_03",
+        "HS_BAY_04",
+        "HS_BAY_05",
+        "HS_BAY_06",
+        "HS_SV_CREST",
+        "HS_LID_SEAM",
+        "SVFX_SEAM_RAIL",
+        "SVFX_SEAL_AURA",
+        "G0_ANCHOR"
+      ],
+      "generator": "assets/3d/ecosystem/ag/_builders/sv_model_space_glb_builder.js",
+      "status": "P3_REVIEW_CANDIDATE"
+    },
+    "lod1": {
+      "file": "SV_MODEL_BUNDLE_B_lod1.glb",
+      "id": "SV_MODEL_BUNDLE_B_lod1",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/assets/bundle/B/v2/lod1/SV_MODEL_BUNDLE_B_lod1.glb",
+      "sha256": "5462c4fca48837aa7abc5b97c027d5fe36229cb83046d6ef1543ed3cb86c2140",
+      "bytes": 67228,
+      "l5_budget_bytes": 1048576,
+      "triangles": 1033,
+      "materials": 10,
+      "in_repo": true,
+      "anchors": [
+        "SLOT_01",
+        "SLOT_02",
+        "SLOT_03",
+        "SLOT_04",
+        "SLOT_05",
+        "SLOT_06",
+        "HS_BAY_01",
+        "HS_BAY_02",
+        "HS_BAY_03",
+        "HS_BAY_04",
+        "HS_BAY_05",
+        "HS_BAY_06",
+        "HS_SV_CREST",
+        "HS_LID_SEAM",
+        "SVFX_SEAM_RAIL",
+        "SVFX_SEAL_AURA",
+        "G0_ANCHOR"
+      ],
+      "generator": "assets/3d/ecosystem/ag/_builders/sv_model_space_glb_builder.js",
+      "status": "P3_REVIEW_CANDIDATE"
+    },
+    "lod2": {
+      "file": "SV_MODEL_BUNDLE_B_lod2.glb",
+      "id": "SV_MODEL_BUNDLE_B_lod2",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "sv-model/assets/bundle/B/v2/lod2/SV_MODEL_BUNDLE_B_lod2.glb",
+      "sha256": "f7dc00b1fbc9945e1bfc66245a7d650cd259a930c158257412a7d9e645fce093",
+      "bytes": 48524,
+      "l5_budget_bytes": 524288,
+      "triangles": 649,
+      "materials": 10,
+      "in_repo": true,
+      "anchors": [
+        "SLOT_01",
+        "SLOT_02",
+        "SLOT_03",
+        "SLOT_04",
+        "SLOT_05",
+        "SLOT_06",
+        "HS_BAY_01",
+        "HS_BAY_02",
+        "HS_BAY_03",
+        "HS_BAY_04",
+        "HS_BAY_05",
+        "HS_BAY_06",
+        "HS_SV_CREST",
+        "HS_LID_SEAM",
+        "SVFX_SEAM_RAIL",
+        "SVFX_SEAL_AURA",
+        "G0_ANCHOR"
+      ],
+      "generator": "assets/3d/ecosystem/ag/_builders/sv_model_space_glb_builder.js",
+      "status": "P3_REVIEW_CANDIDATE"
+    }
+  },
+  "fxProfile": "web/public/sv-driver/fx/model/profiles/bundle-tray-b.v2.json",
+  "cardModel": "assets/3d/ecosystem/ag/SV_3D_CARD_BASE/SV_3D_CARD_BASE.glb"
+}

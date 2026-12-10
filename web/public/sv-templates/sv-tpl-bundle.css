@@ -8,6 +8,15 @@
  * ============================================================================ */
 
 @layer sv.template {
+  .sv-bundle-ambient-picture { display: contents; }
+  [data-sv-model-space-layer="bundle-studio-v25"] .sv-msp-tick small {
+    display: inline-block;
+    max-inline-size: 6ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   .sv-bundle-pool-bar {
     display: flex;
     flex-wrap: wrap;

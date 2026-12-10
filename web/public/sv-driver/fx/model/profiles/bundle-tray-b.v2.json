@@ -1,0 +1,240 @@
+{
+  "schema_version": "2.1.0",
+  "effect_id": "svfx-bundle-tray-b-v2",
+  "registry_id": "SFX-3-MODEL-BUNDLE-TRAY-B-V2",
+  "registry_ref": "web/public/sv-driver/fx/REGISTRY_EXT_v2.json",
+  "scope": "SFX-3",
+  "carrier_type": "model-profile",
+  "source_mechanism": "SV-Model-Space-Source-v1.0",
+  "preset_id": "bundle-studio-v25",
+  "model_id": "SV_MODEL_BUNDLE_B",
+  "sovereign_model_policy": "NO_MOTHER_CHILD_SPLIT",
+  "retired_runtime_dependencies": [
+    "Bundle_MOTHER.glb",
+    "Child_Tray_B lod0-2",
+    "SV_MPROTO_P*_lod2.glb (29)",
+    "mproto-base generic shapes (5)"
+  ],
+  "model_sha256": "7eefd48060b1bbdd9dec9e2e5d1885c7cb17a3d74996297bca8cbcd76a754910",
+  "lod_sha256": {
+    "lod0": "7eefd48060b1bbdd9dec9e2e5d1885c7cb17a3d74996297bca8cbcd76a754910",
+    "lod1": "5462c4fca48837aa7abc5b97c027d5fe36229cb83046d6ef1543ed3cb86c2140",
+    "lod2": "f7dc00b1fbc9945e1bfc66245a7d650cd259a930c158257412a7d9e645fce093"
+  },
+  "card_model_sha256": "d0e8aceda565bba85569b1f439e428684a874374c300ec3448db21347d845cb1",
+  "assets": {
+    "r2_origin": "https://assets.spacevanta.com/",
+    "lod_keys": {
+      "lod0": "sv-model/assets/bundle/B/v2/lod0/SV_MODEL_BUNDLE_B.glb",
+      "lod1": "sv-model/assets/bundle/B/v2/lod1/SV_MODEL_BUNDLE_B_lod1.glb",
+      "lod2": "sv-model/assets/bundle/B/v2/lod2/SV_MODEL_BUNDLE_B_lod2.glb"
+    },
+    "card_key": "sv-model/assets/bundle/card/SV_3D_CARD_BASE.glb",
+    "local_dev_paths": {
+      "lod0": "/assets/3d/ecosystem/ag/SV_MODEL_BUNDLE_B/lod0/SV_MODEL_BUNDLE_B.glb",
+      "lod1": "/assets/3d/ecosystem/ag/SV_MODEL_BUNDLE_B/lod1/SV_MODEL_BUNDLE_B_lod1.glb",
+      "lod2": "/assets/3d/ecosystem/ag/SV_MODEL_BUNDLE_B/lod2/SV_MODEL_BUNDLE_B_lod2.glb",
+      "card": "/assets/3d/ecosystem/ag/SV_3D_CARD_BASE/SV_3D_CARD_BASE.glb"
+    },
+    "lod_by_tier": {
+      "r3": "lod0",
+      "r2": "lod1",
+      "r1": "lod2"
+    },
+    "mobile_lod": "lod1",
+    "forbidden_origins": [
+      "*.r2.dev",
+      "javascript:",
+      "data:"
+    ]
+  },
+  "required_anchors": [
+    "SLOT_01",
+    "SLOT_02",
+    "SLOT_03",
+    "SLOT_04",
+    "SLOT_05",
+    "SLOT_06",
+    "HS_BAY_01",
+    "HS_BAY_02",
+    "HS_BAY_03",
+    "HS_BAY_04",
+    "HS_BAY_05",
+    "HS_BAY_06",
+    "HS_SV_CREST",
+    "HS_LID_SEAM",
+    "SVFX_SEAM_RAIL",
+    "SVFX_SEAL_AURA",
+    "G0_ANCHOR"
+  ],
+  "lineage_m": {
+    "profile": "M-Bundle",
+    "zeta": 0.88,
+    "omega_rad_s": 14.25,
+    "lift_ms": 80,
+    "magnet_px": 32,
+    "slot_drop_ms": 360,
+    "flip_ms": 340,
+    "undo_ms": 3000,
+    "stage_glow_pct": 40,
+    "viewport_glow_pct": 20
+  },
+  "p1_hotspots": {
+    "HS_BAY": {
+      "min_touch_px_mobile_375": 44,
+      "hit_bounds_mm": [
+        88,
+        94
+      ],
+      "label_template": "Slot {nn}",
+      "action": "select-slot / open Zone-Info when filled"
+    },
+    "HS_SV_CREST": {
+      "label": "Space Vanta Crest",
+      "action": "single seam micro-sweep (big S still -> seam sweep -> small V settle)",
+      "sweep_ms": 420,
+      "camera_preset": "sv_crest"
+    },
+    "HS_LID_SEAM": {
+      "label": "Box Lid",
+      "action": "toggle lid 12 deg (ambient) <-> 72 deg (ascended)",
+      "min_touch_px_mobile_375": 44
+    }
+  },
+  "studio_rig": {
+    "color_temp_k": 4000,
+    "key_light": {
+      "dir": [
+        0.35,
+        0.82,
+        0.45
+      ],
+      "rgb_linear": [
+        1,
+        0.86,
+        0.71
+      ],
+      "intensity": 2.6
+    },
+    "rim_light_gunmetal": {
+      "dir": [
+        -0.55,
+        0.35,
+        -0.75
+      ],
+      "rgb_linear": [
+        0.62,
+        0.66,
+        0.74
+      ],
+      "intensity": 0.55
+    },
+    "hemisphere_fill": {
+      "sky_rgb": "rgb(247, 241, 231)",
+      "ground_rgb": "rgb(178, 170, 160)",
+      "intensity": 0.42
+    },
+    "contact_shadow": "analytic soft ellipse + per-card lift-scaled blur (expands with height)",
+    "pure_white_ffffff_px": 0,
+    "output_clamp_rgb": "rgb(250, 247, 241)",
+    "camera_presets": {
+      "tray_view": {
+        "yaw_deg": 0,
+        "pitch_deg": 48,
+        "fit_width_pct_desktop": 49,
+        "fit_width_pct_mobile": 80
+      },
+      "sv_crest": {
+        "yaw_deg": 0,
+        "pitch_deg": 58,
+        "target_anchor": "HS_SV_CREST",
+        "dolly": 0.36
+      },
+      "card_inspect": {
+        "yaw_deg": 0,
+        "pitch_deg": 46,
+        "dolly": 0.62
+      }
+    }
+  },
+  "p2_lid_ceremony": {
+    "closed_deg": 0,
+    "state0_ambient_ajar_deg": 12,
+    "state2_ascended_open_deg": 72,
+    "transition_ms": 400,
+    "solver": "analytic underdamped spring (zeta 0.88)",
+    "state0_seam_glow": {
+      "intensity": 0.22,
+      "color_token": "--sv-seam",
+      "flicker": false
+    },
+    "retreat_to_deg": 12
+  },
+  "p2_milestone_seal_ceremony": {
+    "milestones": [
+      3,
+      4,
+      6
+    ],
+    "saving_pct": {
+      "3": 5,
+      "4": 8,
+      "6": 10
+    },
+    "duration_ms_max": 600,
+    "path_anchor": "SVFX_SEAM_RAIL",
+    "aura_anchor": "SVFX_SEAL_AURA",
+    "glow_bounds": {
+      "max_stage_pct": 40,
+      "max_viewport_pct": 20
+    },
+    "z1_numbers_static": true,
+    "confetti": false,
+    "interrupts_input": false
+  },
+  "p2_anti_misorbit_guard": {
+    "yaw_sensitivity_rad_per_px": 0.0035,
+    "yaw_clamp_deg": [
+      -24,
+      24
+    ],
+    "pitch_clamp_deg": [
+      -8,
+      10
+    ],
+    "drag_deadzone_px": 10,
+    "card_or_slider_hit_locks_orbit": true
+  },
+  "p2_tactile": {
+    "flip": {
+      "mode": "1:1 follow",
+      "min_lift_mm_before_rotation": 46,
+      "lift_mm": 48,
+      "axis": "card local Z",
+      "commit_threshold": 0.5
+    },
+    "pickup_shadow_ms": 80,
+    "magnet_px": 32,
+    "slot_drop_ms": 360,
+    "flick_remove_velocity_px_ms": 0.9,
+    "undo_ms": 3000
+  },
+  "r_tiers": {
+    "r3": "Full lid 12->72 deg damping, 4000K PBR + Fresnel + contact shadow, bounded seal-ceremony glow at 3/4/6 pcs, full 1:1 follow flip & magnetic snap",
+    "r2": "Preserve core click/flip/slot interactions & C1/C2 gradients, disable extra sheen sweeps",
+    "r1": "Static baseline .glb or silent switch to 4000K warm poster + 2.5D minimal workbench (CLS=0)"
+  },
+  "mobile_breakers": {
+    "l1_fps_below": 36,
+    "l1_action": "DPR 1.0 + disable sweeps",
+    "l2_fps_below": 24,
+    "l2_action": "silent retreat to 2D minimal workbench"
+  },
+  "dna_guard": {
+    "food_zone_blue_bleed_pct": 0,
+    "seam_token": "--sv-seam",
+    "paper_token": "--sv-paper",
+    "gunmetal_token": "--sv-gunmetal",
+    "bare_hex_literals": 0
+  }
+}

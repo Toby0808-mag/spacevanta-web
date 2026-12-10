@@ -15,6 +15,59 @@
   var pathname = (global.location && global.location.pathname) || '';
   if (/^(\/[a-z]{2,3}-[a-z]{2})?\/checkout(\/|$)/i.test(pathname)) return;
 
+  // Only the Bundle section opts in. The shared source owns rendering and disposal.
+  var engineLoad;
+  function loadBundleEngine(host) {
+    if (global.SVModelSpaceSource) return Promise.resolve(global.SVModelSpaceSource);
+    if (!engineLoad) {
+      engineLoad = new Promise(function (resolve, reject) {
+        var script = document.createElement('script');
+        var timeoutMs = Number(host.dataset.svMspTimeoutMs);
+        if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) timeoutMs = 3000;
+        var timer = setTimeout(fail, Math.max(100, timeoutMs - 150));
+        function fail() {
+          clearTimeout(timer);
+          script.remove();
+          engineLoad = null;
+          reject(new Error('Bundle engine unavailable'));
+        }
+        script.onload = function () {
+          if (!global.SVModelSpaceSource) return fail();
+          clearTimeout(timer);
+          resolve(global.SVModelSpaceSource);
+        };
+        script.onerror = fail;
+        script.src = host.dataset.svMspEngine;
+        document.head.appendChild(script);
+      });
+    }
+    return engineLoad;
+  }
+
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest('[data-sv-bundle-open-studio]');
+    var host = button && button.closest('[data-sv-msp-lazy="declarative"]');
+    if (!host || host.dataset.loading === 'true') return;
+    host.dataset.loading = 'true';
+    host.dataset.svModelSpacePreset = host.dataset.svMspPreset;
+    loadBundleEngine(host).then(function (source) {
+      return source.loadPreset(host.dataset.svModelSpacePreset).then(function (preset) {
+        if (!preset || preset.fx_profile !== host.dataset.svMspProfile) throw new Error('Bundle profile mismatch');
+        if (!host.isConnected) return;
+        return source.ascend(host, { trigger: button }).then(function (result) {
+          if (!result.ok && !source.getSpace().layer) throw new Error('Bundle unavailable');
+        });
+      });
+    }).catch(function () {
+      var section = host.closest('section');
+      var catalog = section && section.querySelector('[data-sv-fallback-only]');
+      if (catalog) {
+        catalog.tabIndex = -1;
+        catalog.focus();
+      }
+    }).finally(function () { delete host.dataset.loading; });
+  });
+
   var POOL_NAMES = {
     'all': 'All Essentials',
     '1': 'Coffee & Tea',
@@ -476,7 +529,7 @@
             var openBtnInit = overlay.querySelector('[data-sv-stage-open-asc]');
             if (openBtnInit) {
               openBtnInit.addEventListener('click', function () {
-                var trg = document.querySelector('[data-sv-ascend-trigger]');
+                var trg = document.querySelector('[data-sv-bundle-open-studio], [data-sv-ascend-trigger]');
                 if (trg) trg.click();
               });
             }

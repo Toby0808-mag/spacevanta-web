@@ -3,16 +3,12 @@
 <link rel="stylesheet" href="{{ "sv-driver/fx/component/sv-fx-sfx2-components.css" | asset_url() }}">
 <link rel="stylesheet" href="{{ "sv-templates/sv-tpl-wave.css" | asset_url() }}">
 <link rel="stylesheet" href="{{ "sv-templates/sv-tpl-bundle.css" | asset_url() }}">
-<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-spatial-ascension.css" | asset_url() }}">
 <link rel="stylesheet" href="{{ "sv-templates/sv-surface-debox-v2.css" | asset_url() }}">
+<link rel="stylesheet" href="{{ "sv-model/space/sv-model-space-source-v1.css" | asset_url() }}">
 <script defer src="{{ "sv-driver/fx/sv-fx-source-core.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-driver/fx/component/sv-fx-sfx2-components.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-tpl-bundle.js" | asset_url() }}"></script>
-<script defer src="{{ "sv-templates/sv-spatial-render-kernel.js" | asset_url() }}"></script>
-<script defer src="{{ "sv-templates/sv-tactile-physics-kernel.js" | asset_url() }}"></script>
-<script defer src="{{ "sv-templates/sv-spatial-preset-registry.js" | asset_url() }}"></script>
-<script defer src="{{ "sv-templates/sv-spatial-foundation-v2.js" | asset_url() }}"></script>
 
 <section
   class="sv-mobile-stage-clearance"
@@ -29,18 +25,31 @@
 >
   <div class="sv-editorial-band">
     <div
-      class="sv-spatial-ambient-bar"
+      class="sv-msp-host"
       data-sv-spatial-portal="true"
       data-sv-spatial-source="vertical-elevation"
       data-sv-spatial-mode="bundle"
+      data-sv-msp-preset="{{ section.settings.model_space_preset | default("bundle-studio-v25") }}"
+      data-sv-msp-lazy="declarative"
+      data-sv-msp-engine="{{ "sv-model/space/sv-model-space-source-v1.js" | asset_url() }}"
+      data-sv-msp-renderer="{{ "sv-model/space/sv-model-space-renderer.js" | asset_url() }}"
+      data-sv-msp-profile="web/public/sv-driver/fx/model/profiles/bundle-tray-b.v2.json"
+      data-sv-msp-timeout-ms="3000"
+      data-sv-model-space-state="STATE_0_AMBIENT"
     >
-      <div class="sv-spatial-ambient-meta">
-        <span class="sv-spatial-badge">3D Box Studio</span>
-        <span>3–6 piece routine boxes (<span translate="no" class="notranslate">Routine Saving</span> 5%–10% · Consolidated Dongguan DDP)</span>
+      <div class="sv-msp-ambient" data-sv-ambient-state="poster">
+        <picture class="sv-bundle-ambient-picture"><source type="image/webp" srcset="{{ "sv-model/space/posters/bundle-b-4000k-poster.webp" | asset_url() }}"><img class="sv-msp-ambient-poster" src="{{ "sv-model/space/posters/bundle-b-4000k-poster.png" | asset_url() }}" alt="" aria-hidden="true" width="1320" height="380" decoding="async"></picture>
+        <div class="sv-msp-ambient-canvas" data-sv-model-space-ambient-canvas data-sv-stage-id="sv-model-space-ambient"></div>
+        <div class="sv-msp-ambient-meta">
+          <div class="sv-msp-ambient-copy">
+            <strong>Your six-slot everyday box</strong>
+            <span>3–6 pieces · <span translate="no" class="notranslate">Routine Saving</span> 5%–10% · one consolidated Dongguan DDP parcel</span>
+          </div>
+          <button type="button" class="sv-btn sv-btn--solid sv-tactile-target" data-sv-bundle-open-studio>
+            Open 3D Box Studio
+          </button>
+        </div>
       </div>
-      <button type="button" class="sv-btn sv-btn--solid sv-spatial-ascend-btn sv-tactile-target" data-sv-ascend-trigger="bundle">
-        Open 3D Box Studio
-      </button>
     </div>
 
     <div class="sv-bundle-quote-strip sv-wave-zpin" data-sv-zone="Z1" data-sv-trust-component="true" data-sv-bundle-quote-strip>
@@ -92,6 +101,15 @@
 {
   "name": "SV Page Bundle Studio v2 (Stage 2 Slice 1.5)",
   "settings": [
+    {
+      "type": "select",
+      "id": "model_space_preset",
+      "label": "SV-Model-Space-Source preset",
+      "options": [
+        { "value": "bundle-studio-v25", "label": "Bundle · SV_MODEL_BUNDLE_B (M-Bundle)" }
+      ],
+      "default": "bundle-studio-v25"
+    },
     {
       "type": "text",
       "id": "seo_title_override",

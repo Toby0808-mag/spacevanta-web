@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "source_id": "SV-Model-Space-Source-v1.0",
+  "preset_id": "bundle-studio-v25",
+  "status": "ACTIVE",
+  "mechanism": "bundle-tray",
+  "title": "Build Your Everyday Box",
+  "sovereign_model": "SV_MODEL_BUNDLE_B",
+  "card_model": "SV_3D_CARD_BASE",
+  "fx_profile": "web/public/sv-driver/fx/model/profiles/bundle-tray-b.v2.json",
+  "lineage_profile": "M-Bundle",
+  "default_palette_ctx": "coffee-ritual",
+  "palette_ctx_by_pool": { "all": "coffee-ritual", "1": "coffee-ritual", "2": "clean-pantry", "3": "clean-pantry", "4": "tabletop-object", "5": "express-custom" },
+  "zones": ["zone_center", "zone_rail", "zone_info", "zone_guide", "zone_dock", "zone_z1"],
+  "rail_mode": "01-06 slot anchors",
+  "dock_tabs": ["Current Pool", "Cross-Pool (5 Pools)", "+ Scene Items", "Multi-Box"],
+  "layout": {
+    "desktop_fit_width_pct": 50,
+    "ambient_fit_width_pct": 42,
+    "rail_height_px": 36,
+    "z1_height_px": 62,
+    "info_width_px": [280, 308],
+    "guide_width_px": [280, 300],
+    "info_clearance_above_rail_px": 16,
+    "mobile_fov_deg": 36,
+    "mobile_subject_width_pct": [75, 85],
+    "mobile_center_vh": [56, 60]
+  },
+  "data_port": "SVModelDataPort (static 5-pool C03 fixture + local 4000K samples; Codex registerProvider() later)",
+  "mto_homologous_extension": "presets/mto-studio-v25.json"
+}

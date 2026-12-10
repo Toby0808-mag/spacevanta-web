@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.1.0",
+  "source_id": "SV-Model-Space-Source-v1.1",
+  "preset_id": "mto-studio-v25",
+  "status": "ACTIVE",
+  "mechanism": "mto-stage",
+  "title": "Made-to-Order Craft Studio",
+  "sovereign_model": "SV_MODEL_MTO_STAGE",
+  "card_model": "SV_3D_CARD_BASE",
+  "fx_profile": "web/public/sv-driver/fx/model/profiles/mto-stage.v2.json",
+  "lineage_profile": "M-MTO",
+  "zeta": 0.92,
+  "default_palette_ctx": "tabletop-object",
+  "zones": ["zone_center", "zone_rail", "zone_info", "zone_guide", "zone_dock", "zone_z1"],
+  "reuses_shared": [
+    "four-state elevation", "zone_center", "zone_rail", "zone_info", "zone_guide",
+    "zone_dock", "zone_z1", "anti-misorbit guard", "SVFrameClock idle freeze",
+    "fault ladder", "SEO sentinel", "2D minimal workbench", "single WebGL context"
+  ],
+  "tracks": {
+    "stage_1_overview": { "formation": "FORMATION_OVERVIEW", "palette_ctx": "tabletop-object", "surface": "rgb(233, 230, 224)", "layout": "1+4 front specimens + standby relief + blue invite pulse" },
+    "stage_2_dispatch": { "formation": "FORMATION_WORKBENCH", "palette_ctx": "express-custom", "surface": "rgb(243, 233, 220)", "badge": "MTO · Ships in 7d", "macro": "340ms laser blue-seam sweep + 8deg light turn", "bus_intent": "MOVE_MTO_TO_BUNDLE" },
+    "stage_3_bespoke": { "formation": "FORMATION_WORKBENCH", "palette_ctx": "bespoke-mto", "surface": "rgb(231, 236, 242)", "macro": "4-corner millimeter calipers + blueprint grid", "ratchet_step_mm": 50, "quote": "$0.00 Deposit · 72h Feasibility Research" }
+  },
+  "rail_mode": "1+4 Stage / 7-Day Dispatch / Bespoke MTO",
+  "dock_tabs": ["7-Day Dispatch", "Gift Pairs", "Fill Request"],
+  "layout": {
+    "desktop_fit_width_pct": 50,
+    "ambient_fit_width_pct": 50,
+    "camera_pitch_deg": 16,
+    "satellite_formation": "quadrant-square",
+    "rail_height_px": 36,
+    "z1_height_px": 62,
+    "info_width_px": [280, 308],
+    "guide_width_px": [280, 300],
+    "info_clearance_above_rail_px": 16,
+    "mobile_fov_deg": 36,
+    "mobile_subject_width_pct": [75, 85],
+    "mobile_center_vh": [56, 58]
+  },
+  "z1": { "overview": "Open Workbench", "dispatch": "Add to Bundle", "bespoke": "Submit Request ($0.00)" }
+}

@@ -1,0 +1,42 @@
+{
+  "_说明": "SV_MODEL_BUNDLE_B lod1 — 单一自包含主权模型（废除母子拆分），PALETTE v2.0 配色 + 新 Logo 低浮雕镶嵌，零烘焙光晕/热点文案/贴图",
+  "models_base": "https://assets.spacevanta.com/",
+  "series": "B",
+  "version": "v2-P1P2",
+  "models": [
+    {
+      "file": "SV_MODEL_BUNDLE_B_lod1.glb",
+      "id": "SV_MODEL_BUNDLE_B_lod1",
+      "r_tier": "r2",
+      "store": "R2",
+      "key": "sv-model/assets/bundle/B/v2/lod1/SV_MODEL_BUNDLE_B_lod1.glb",
+      "sha256": "5462c4fca48837aa7abc5b97c027d5fe36229cb83046d6ef1543ed3cb86c2140",
+      "bytes": 67228,
+      "l5_budget_bytes": 1048576,
+      "triangles": 1033,
+      "materials": 10,
+      "in_repo": true,
+      "anchors": [
+        "SLOT_01",
+        "SLOT_02",
+        "SLOT_03",
+        "SLOT_04",
+        "SLOT_05",
+        "SLOT_06",
+        "HS_BAY_01",
+        "HS_BAY_02",
+        "HS_BAY_03",
+        "HS_BAY_04",
+        "HS_BAY_05",
+        "HS_BAY_06",
+        "HS_SV_CREST",
+        "HS_LID_SEAM",
+        "SVFX_SEAM_RAIL",
+        "SVFX_SEAL_AURA",
+        "G0_ANCHOR"
+      ],
+      "generator": "assets/3d/ecosystem/ag/_builders/sv_model_space_glb_builder.js",
+      "status": "P3_HARDENED_INTEGRATED"
+    }
+  ]
+}

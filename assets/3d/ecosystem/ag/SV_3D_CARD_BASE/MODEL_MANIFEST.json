@@ -1,0 +1,21 @@
+{
+  "_说明": "SV_3D_CARD_BASE — 72x78x6mm + 1.2mm 微倒角立体商品卡主体（GPU InstancedMesh 单 Draw Call，退役 29 款 M-Proto）",
+  "models_base": "https://assets.spacevanta.com/",
+  "models": [
+    {
+      "file": "SV_3D_CARD_BASE.glb",
+      "id": "SV_3D_CARD_BASE",
+      "r_tier": "r1",
+      "store": "R2",
+      "key": "sv-model/assets/bundle/card/SV_3D_CARD_BASE.glb",
+      "sha256": "d0e8aceda565bba85569b1f439e428684a874374c300ec3448db21347d845cb1",
+      "bytes": 7540,
+      "l5_budget_bytes": 65536,
+      "triangles": 92,
+      "materials": 3,
+      "in_repo": true,
+      "generator": "assets/3d/ecosystem/ag/_builders/sv_model_space_glb_builder.js",
+      "status": "P3_HARDENED_INTEGRATED"
+    }
+  ]
+}

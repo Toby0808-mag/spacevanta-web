@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0.0",
+  "source_id": "SV-Model-Space-Source-v1.0",
+  "issued_at": "2026-12-08T12:05:00+09:00",
+  "nature": "REUSABLE_SOURCE_MODEL_INTERACTIVE_MECHANISM (NOT a web page template, NOT a standalone route)",
+  "mother_child_abolished": true,
+  "bedrock_invariants": {
+    "stage1_18_frozen_files_diff_bytes": 0,
+    "max_webgl_contexts": 1,
+    "seo_isolation_shell": "data-sv-seo-shell=\"isolated\" (SHA-256 immutable)",
+    "excluded_zones": [
+      "LOCK-Z0 (/checkout*)",
+      "LOCK-Z1 (prices/counts/CTA)",
+      "policy-lite (Trust/Policy)",
+      "cart-4b"
+    ],
+    "llm_calls_count": 0,
+    "pure_white_FFFFFF_px": 0
+  },
+  "shared_spatial_zones": {
+    "zone_center": "Edge-to-edge frameless WebGL2/WebGPU canvas (zero outer padding, zero 1px rounded border frame)",
+    "zone_rail": "Minimal 34-40px architectural anchor rail above dock (replaces legacy 126px dashed slot boxes)",
+    "zone_info": "Left on-demand floating backdrop panel (hidden by default, bottom clearance >= 16px above zone_rail on desktop; inspector view on mobile)",
+    "zone_guide": "Right hairline typography rail (no thick SaaS cards; dims slightly during 3D drag)",
+    "zone_dock": "Bottom compact borderless 3D-feel quick cards WITH crisp product titles (subordinate to center 3D & left info)",
+    "zone_z1": "Fixed single-row 62px static Z1 Micro-HUD (@layer sv.locks, I0 zero motion, AAA .sv-btn--solid)"
+  },
+  "shared_anti_misorbit_guard": {
+    "yaw_sensitivity_rad_per_px": 0.0038,
+    "yaw_clamp_deg": [
+      -24,
+      24
+    ],
+    "pitch_clamp_deg": [
+      -8,
+      10
+    ],
+    "drag_deadzone_px": 10,
+    "card_or_slider_hit_locks_orbit": true
+  },
+  "homologous_model_extensions": {
+    "bundle": {
+      "preset_id": "bundle-studio-v25",
+      "sovereign_model": "SV_MODEL_BUNDLE_B.glb (LOD0/LOD1/LOD2, zero Mother/Child split)",
+      "card_model": "SV_3D_CARD_BASE.glb (GPU InstancedMesh, photo-only front, English Over-Label back)",
+      "lineage_profile": "M-Bundle (zeta=0.88)",
+      "lid_ceremony_deg": {
+        "state0_ambient": 12,
+        "state2_ascended": 72,
+        "closed_ref": 0
+      },
+      "milestone_confirmation": "Restrained <=600ms blue-seam seal-ceremony glow at 3 / 4-5 / 6 pcs (Z1 numbers static)",
+      "rail_mode": "01-06 slot anchors",
+      "dock_tabs": [
+        "Current Pool",
+        "Cross-Pool (5 Pools)",
+        "+ Scene Items",
+        "Multi-Box"
+      ]
+    },
+    "mto": {
+      "preset_id": "mto-studio-v25",
+      "sovereign_model": "SV_MODEL_MTO_STAGE.glb (planned next wave, zero Mother/Child split)",
+      "lineage_profile": "M-MTO (zeta=0.92)",
+      "tracks": {
+        "track_a_express": "express-custom context, 340ms laser blue-seam sweep + 8deg light turn, MOVE_MTO_TO_BUNDLE",
+        "track_b_bespoke": "bespoke-mto rgb(231,236,242) blueprint mist, 50mm ratchet sliders, $0 deposit 72h quote"
+      },
+      "rail_mode": "Craft focus ticks / Millimeter dimension readout"
+    }
+  },
+  "implementation": {
+    "runtime": "web/public/sv-model/space/sv-model-space-source-v1.js",
+    "styles": "web/public/sv-model/space/sv-model-space-source-v1.css",
+    "mechanisms": {
+      "bundle-tray": "web/public/sv-model/space/mechanisms/sv-msp-bundle-tray.js",
+      "mto-stage": "RESERVED_NEXT_WAVE"
+    },
+    "presets": {
+      "bundle-studio-v25": "web/public/sv-model/space/presets/bundle-studio-v25.json",
+      "mto-studio-v25": "web/public/sv-model/space/presets/mto-studio-v25.json"
+    },
+    "host_declaration": "<div data-sv-model-space-preset=\"<preset-id>\"> + optional [data-sv-model-space-ambient] State 0 stage + [data-sv-model-space-trigger]",
+    "theme_setting": "sv-page-bundle-v2 section setting model_space_preset (select)",
+    "public_api": [
+      "registerPreset",
+      "registerMechanism",
+      "loadPreset",
+      "ascend",
+      "retreat",
+      "switchTo2D",
+      "backTo3D",
+      "injectFault",
+      "getMetrics"
+    ],
+    "arbiter_owner": "SV-Spatial-Source (id model-space:<preset-id>)",
+    "fault_ladder": [
+      "MISSING_ANCHOR",
+      "SHA256_MISMATCH",
+      "MALFORMED_PROFILE",
+      "TIMEOUT_3000MS",
+      "WEBGL_CONTEXT_LOST",
+      "UNTRUSTED_R2_ORIGIN"
+    ],
+    "fallback": "4000K warm poster + 2D minimal workbench inside the same layer (CLS 0, store preserved)"
+  }
+}
