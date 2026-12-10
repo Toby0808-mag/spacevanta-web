@@ -781,28 +781,34 @@
           }
         }
 
+        var deferredCatalogTimer = 0;
         var deferredPanelsTimer = 0;
+        var deferredBoxesTimer = 0;
         var deferredAuxTimer = 0;
         function renderAll() {
           renderQuoteStrip();
-          if (global.requestAnimationFrame) {
-            global.requestAnimationFrame(function () { renderCatalogPanel(); });
-          } else {
+          if (deferredCatalogTimer) clearTimeout(deferredCatalogTimer);
+          deferredCatalogTimer = setTimeout(function () {
+            deferredCatalogTimer = 0;
             renderCatalogPanel();
-          }
-          var is2d = document.documentElement.getAttribute('data-sv-view-mode') === '2d';
-          if (is2d) render2DParallelGrid();
+            var is2d = document.documentElement.getAttribute('data-sv-view-mode') === '2d';
+            if (is2d) render2DParallelGrid();
+          }, 24);
           if (deferredPanelsTimer) clearTimeout(deferredPanelsTimer);
           deferredPanelsTimer = setTimeout(function () {
             deferredPanelsTimer = 0;
             renderSceneImportPanel();
+          }, 64);
+          if (deferredBoxesTimer) clearTimeout(deferredBoxesTimer);
+          deferredBoxesTimer = setTimeout(function () {
+            deferredBoxesTimer = 0;
             renderBoxesPanel();
-          }, 32);
+          }, 104);
           if (deferredAuxTimer) clearTimeout(deferredAuxTimer);
           deferredAuxTimer = setTimeout(function () {
             deferredAuxTimer = 0;
             requestBundleQuote();
-          }, 64);
+          }, 148);
         }
 
         function getActiveSlots() {

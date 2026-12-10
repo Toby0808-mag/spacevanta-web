@@ -741,7 +741,6 @@ hydrateGuideBookmarksFromCopy(root);
 function bindAllCarriersSliced(rootEl) {
 var root = rootEl || document;
 ensureGuideBookmarkContainers(root);
-bindCartDrawer(root.querySelector && root.querySelector('dialog.sv-cart-drawer[data-sv-cart-drawer], dialog[data-sv-section="sv-shell-cart-drawer"]'));
 var queue = [];
 PLUGIN_DEFS.forEach(function (def) {
 def.slotIds.forEach(function (slot) {
@@ -756,17 +755,13 @@ var start = (global.performance && global.performance.now) ? global.performance.
 while (queue.length) {
 var item = queue.shift();
 safe(function () { item.def.onMount(item.el); }, undefined);
-if (start && queue.length && (global.performance.now() - start) >= 14) {
-if (global.requestAnimationFrame) global.requestAnimationFrame(runSlice);
-else setTimeout(runSlice, 16);
+if (queue.length && (!start || (global.performance.now() - start) >= 8)) {
+setTimeout(runSlice, 20);
 return;
 }
 }
 }
-if (queue.length) {
-if (global.requestAnimationFrame) global.requestAnimationFrame(runSlice);
-else runSlice();
-}
+if (queue.length) setTimeout(runSlice, 20);
 }
 function ensureTactileV3Shard() {
 if (isPolicyLitePage() || global.SVFxTactileSystemV3 || document.querySelector('script[data-sv-fx-tactile-v3]')) return;
@@ -799,27 +794,16 @@ safe(function () { def.onMount(el); }, undefined);
 });
 });
 }
-function bindStaticVisionFallback(){if(isPolicyLitePage()||isCart4bPage())return;document.addEventListener('click',function(ev){var b=ev.target&&ev.target.closest?ev.target.closest('[data-sv-vision-portal-trigger]'):null;if(!b||(global.SVFxPageSpatialV2&&global.SVFxPageSpatialV2.openVisionPortal))return;ev.preventDefault();var o=0,s=b.getAttribute('data-sv-vision-portal-trigger')||'static',ok=!!document.querySelector('link[data-sv-fx-page-css]');var go=function(){if(!o&&global.SVFxVisionJourneyV3&&global.SVFxVisionJourneyV3.open){o=1;global.SVFxVisionJourneyV3.open(b,s);}};if(!ok){var l=document.createElement('link');l.rel='stylesheet';l.setAttribute('data-sv-fx-page-css','1');l.href='/public/sv-driver/fx/page/sv-fx-page-spatial-v2.css';l.onload=function(){ok=1;go();};(document.head||document.documentElement).appendChild(l);}if(!global.SVFxVisionJourneyV3&&!document.querySelector('script[data-sv-fx-vision-shard]')){var c=document.createElement('script');c.defer=true;c.setAttribute('data-sv-fx-vision-shard','1');c.src='/public/sv-driver/fx/page/sv-fx-vision-journey-v3.js';c.onload=function(){if(ok)go();else setTimeout(go,120);};(document.head||document.body||document.documentElement).appendChild(c);}else{if(ok)go();else setTimeout(go,120);}});}
+function bindStaticVisionFallback(){if(isPolicyLitePage()||isCart4bPage())return;document.addEventListener('click',function(ev){var b=ev.target&&ev.target.closest?ev.target.closest('[data-sv-vision-portal-trigger]'):null;if(!b||(global.SVFxPageSpatialV2&&global.SVFxPageSpatialV2.openVisionPortal))return;ev.preventDefault();var s=b.getAttribute('data-sv-vision-portal-trigger')||'static',h=document.head||document.documentElement,ld=function(t,a,v,u,fn){var n=document.createElement(t);n.setAttribute(a,v);if(t==='link'){n.rel='stylesheet';n.href=u;}else{n.defer=1;n.src=u;}n.onload=fn;h.appendChild(n);},go=function(){if(global.SVFxVisionJourneyV3&&document.querySelector('link[data-sv-fx-page-css]'))global.SVFxVisionJourneyV3.open(b,s);};if(!document.querySelector('link[data-sv-fx-page-css]'))ld('link','data-sv-fx-page-css','1','/public/sv-driver/fx/page/sv-fx-page-spatial-v2.css',go);if(!global.SVFxVisionJourneyV3&&!document.querySelector('script[data-sv-fx-vision-shard]'))ld('script','data-sv-fx-vision-shard','1','/public/sv-driver/fx/page/sv-fx-vision-journey-v3.js',go);else go();});}
 function boot() {
 bindStaticVisionFallback();
-var runFrame1 = function () {
-registerAllPlugins();
+bindCartDrawer(document.querySelector('dialog.sv-cart-drawer[data-sv-cart-drawer], dialog[data-sv-section="sv-shell-cart-drawer"]'));
+setTimeout(function () { registerAllPlugins(); }, 44);
 setTimeout(function () {
 ensureTactileV3Shard();
 bindHeaderSheen(document.querySelector('header.sv-shell-header[data-sv-section="sv-shell-header"]'));
-var finishRest = function () { bindAllCarriersSliced(document); };
-if (typeof global.requestIdleCallback === 'function') {
-global.requestIdleCallback(finishRest, { timeout: 260 });
-} else {
-setTimeout(finishRest, 56);
-}
-}, 20);
-};
-if (global.requestAnimationFrame) {
-global.requestAnimationFrame(runFrame1);
-} else {
-setTimeout(runFrame1, 0);
-}
+}, 88);
+setTimeout(function () { bindAllCarriersSliced(document); }, 132);
 }
 if (document.readyState !== 'loading') boot();
 else document.addEventListener('DOMContentLoaded', boot);

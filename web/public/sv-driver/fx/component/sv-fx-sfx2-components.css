@@ -516,6 +516,15 @@ font-variant-numeric: tabular-nums;
 position: relative;
 overflow: hidden;
 }
+.sv-fsp-fill {
+background: linear-gradient(
+90deg,
+var(--sv-seam, rgb(29, 107, 255)) 0%,
+var(--sv-seam-light, rgb(138, 184, 230)) 76%,
+var(--sv-seam-lock, rgb(229, 255, 255)) 100%
+);
+box-shadow: inset -2px 0 0 var(--sv-seam-lock, rgb(229, 255, 255));
+}
 .sv-fsp-lock-sheen {
 position: absolute;
 inset: 0;

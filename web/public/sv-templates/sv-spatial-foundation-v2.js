@@ -2396,7 +2396,7 @@
         if (foundationStarted) return Promise.resolve();
         foundationStarted = true;
         return loadDefaultC03(lastLoadedMarket).then(function () {
-          setTimeout(wireSpatialSources, 0);
+          setTimeout(wireSpatialSources, 32);
         });
       };
       if (isStudioActivePage) {
@@ -2412,21 +2412,10 @@
           });
         };
         document.addEventListener('click', onEarlyAscendClick, { capture: true, once: true });
-        if (typeof global.requestIdleCallback === 'function') {
-          global.requestIdleCallback(runFoundationInit, { timeout: 900 });
-        } else {
-          setTimeout(runFoundationInit, 180);
-        }
+        setTimeout(runFoundationInit, 540);
       } else {
-        var schedEditorial = function () {
-          if (typeof global.requestIdleCallback === 'function') {
-            global.requestIdleCallback(runFoundationInit, { timeout: 2200 });
-          } else {
-            setTimeout(runFoundationInit, 1600);
-          }
-        };
-        if (document.readyState === 'complete') setTimeout(schedEditorial, 240);
-        else global.addEventListener('load', function () { setTimeout(schedEditorial, 240); }, { once: true });
+        if (document.readyState === 'complete') setTimeout(runFoundationInit, 620);
+        else global.addEventListener('load', function () { setTimeout(runFoundationInit, 620); }, { once: true });
       }
       global.addEventListener('sv:eco:change', function (e) {
         var nextMarket = e && e.detail && e.detail.state ? e.detail.state.market : '';

@@ -193,16 +193,17 @@ document.querySelectorAll('[data-sv-fx-carrier="inline:editorial-stagger"], .sv-
 );
 function runSlice() {
 var start = (global.performance && global.performance.now) ? global.performance.now() : 0;
+var cnt = 0;
 while (sections.length) {
 mountSection(sections.shift());
-if (start && sections.length && (global.performance.now() - start) >= 14) {
-if (global.requestAnimationFrame) global.requestAnimationFrame(runSlice);
-else setTimeout(runSlice, 16);
+cnt++;
+if (sections.length && (cnt >= 2 || (start && (global.performance.now() - start) >= 8))) {
+setTimeout(runSlice, 20);
 return;
 }
 }
 }
-runSlice();
+if (sections.length) runSlice();
 }
 function boot() {
 if (isForbiddenZone(null)) {
@@ -210,19 +211,8 @@ state.shortCircuited = true;
 state.shortCircuitReason = 'FORBIDDEN_PAGE';
 return;
 }
-registerPlugin();
-var scheduleIdle = function () {
-if (typeof global.requestIdleCallback === 'function') {
-global.requestIdleCallback(mountSectionsSliced, { timeout: 420 });
-} else {
-setTimeout(mountSectionsSliced, 72);
-}
-};
-if (global.requestAnimationFrame) {
-global.requestAnimationFrame(scheduleIdle);
-} else {
-scheduleIdle();
-}
+setTimeout(function () { registerPlugin(); }, 28);
+setTimeout(mountSectionsSliced, 176);
 }
 if (document.readyState !== 'loading') boot();
 else document.addEventListener('DOMContentLoaded', boot);
