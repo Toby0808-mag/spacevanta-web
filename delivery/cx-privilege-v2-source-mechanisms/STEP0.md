@@ -1,6 +1,6 @@
 # Step 0 · 只读基线核查
 
-GitHub `main` 为 `913775a92337c1b83c9eb794dbd97221452ec463`。该基线仍跟踪旧 Bundle 与 Shipping 代码，未包含 Stage 4-B Worker 回归。上轮归档 `55e61112174efb39cc8d9a1c59d37b4f1d2c3634` 含用于 32 项测试的 r004、R47.1、Catalog 与合成夹具。候选仅恢复允许修改的 Bundle，保持 Shipping 零 diff。Bundle 旧 HK 显示符号统一为 ISO 格式 `HKD `，用于适配当前仓库字符门禁。Privilege 只使用三站市场。
+GitHub `main` 为 `913775a92337c1b83c9eb794dbd97221452ec463`。该基线仍跟踪旧 Bundle 与 Shipping 代码，未包含 Stage 4-B Worker 回归。上轮归档 `55e61112174efb39cc8d9a1c59d37b4f1d2c3634` 含用于 32 项测试的 r004、R47.1、Catalog 与合成夹具。候选仅恢复允许修改的 Bundle，保持 Shipping 零 diff。下表保留首轮基线，Option A 的现网复查见 [受控执行回执](LIVE_EXECUTION.md)。Bundle 旧 HK 显示符号统一为 ISO 格式 `HKD `，用于适配当前仓库字符门禁。Privilege 只使用三站市场。
 
 ## Cloudflare 元数据
 
@@ -31,4 +31,4 @@ Promotion 可见业务表：`privilege_campaigns`、`privilege_chance_ledger`、
 | space-vanta-promotion | `workers/promotion/src/index.js`、`privilege-mechanisms.js`、`privilege-policy.js` |
 | space-vanta-bundle | `workers/bundle/src/index.js`、`privilege-claim.js` |
 
-生产候选 TOML 与迁移均在仓库，控制台贴代码使用表中的三个 Promotion ES 模块。还需在授权发布中配置 Catalog / Bundle D1 与限流绑定、录入经核验的槽位及蓝图、检查折扣互斥配置与 S2 商品访问策略。增量 SQL 只建表/索引，四档权益在代码中定义，运营表可按档配置，现网槽位、通行码和补贴未填。硬核销的可信成单写路径不属于本轮试算与校验，账本保留给经批准的成单接入。回滚使用上一个已知版本，保留新增表供归档。
+生产候选 TOML 与迁移均在仓库，控制台贴代码使用表中的三个 Promotion ES 模块。Option A 已核实 Catalog / Bundle D1 绑定。启用前需检查 Shopline 满赠与 Routine Saving 的组合配置、候选商品结账状态、S2 商品访问策略和历史码限流。增量 SQL 只建表/索引，四档权益在代码中定义，运营表可按档配置，现网槽位、通行码和补贴未填。硬核销的可信成单写路径不属于本轮试算与校验，账本保留给经批准的成单接入。回滚使用上一个已知版本，保留新增表供归档。

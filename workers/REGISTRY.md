@@ -80,7 +80,7 @@ catalog（未开放）：设计目标是成为"商品识别与归属"的单一�
 ## Stage 4-B Privilege v2 · 2026-12-10 本地候选
 
 - Promotion 候选 `promotion-r200-privilege-v2` 提供 S1 随箱礼遇、S2 工坊首发、S3 补仓与运费试算。旧代理抽奖返回 `410 LOTTERY_RETIRED_V2`。线上版本与本节候选分别记录。
-- Promotion 现网 D1 绑定名 `PRIVILEGE_DB` 指向 `space-vanta-privilege`（`f3621f75-3c21-40c0-9b96-0eebab87063e`）。候选配置将同一数据库登记为 `DB`，源码兼容原绑定名。
-- 现网 Promotion 服务绑定为 `CATALOG`、`SHIPPING`，无 Cron。候选需要新增 `CATALOG_DB`、`BUNDLE_DB` 只读查询路径以及 S2 限频绑定 `PRIVILEGE_ACCESS_RATE_LIMIT`。
-- Bundle 使用既有 `PROMOTION` 服务绑定。仅在 `PROMOTION_V2_LIVE=true` 下发起新核销许可校验。保留 `AUTO_DISCOUNT_SYNC_ENABLED` 与 04:15 UTC Cron 分支。Catalog 仍为内部资源。
+- Promotion 现网 D1 绑定名 `PRIVILEGE_DB` 指向 `space-vanta-privilege`（`f3621f75-3c21-40c0-9b96-0eebab87063e`）。候选源码和归档配置均使用 `PRIVILEGE_DB`。
+- 现网 Promotion 服务绑定为 `CATALOG`、`SHIPPING`，无 Cron。已只读确认 `CATALOG_DB`、`BUNDLE_DB` 现网绑定。S2 历史码通道在限频绑定未配置时关闭。
+- Bundle 使用既有 `PROMOTION` 服务绑定。仅在 `PROMOTION_V2_LIVE=true` 下发起新核销许可校验。保留 `AUTO_DISCOUNT_SYNC_ENABLED` 与 04:15 UTC Cron 分支。Option A 保留原折扣并额外返回 S1 许可。Catalog 仍为内部资源。
 - [只读核对、Quick Edit 文件与发布依赖](../delivery/cx-privilege-v2-source-mechanisms/STEP0.md)

@@ -99,7 +99,7 @@ async function fixture(t) {
   }
   DB.sql.exec("INSERT INTO privilege_freight_policy VALUES ('us','USD',1,350)");
   let hits = 0;
-  const env = { DB, CATALOG_DB, BUNDLE_DB, PRIV_TOKEN_SIGNING_SECRET: signing, SHOPLINE_PROXY_APP_SECRET: proxySecret,
+  const env = { PRIVILEGE_DB: DB, CATALOG_DB, BUNDLE_DB, PRIV_TOKEN_SIGNING_SECRET: signing, SHOPLINE_PROXY_APP_SECRET: proxySecret,
     PRIVILEGE_ACCESS_RATE_LIMIT: { limit: async ({ key }) => ({ success: !key.startsWith("client") || ++hits <= 3 }) } };
   const request = async (path, body, headers = {}, method = body === undefined ? "GET" : "POST", target = promotion, bindings = env) => {
     const response = await target.fetch(new Request("https://fixture.invalid" + path, {
@@ -169,8 +169,8 @@ test("default market is us/USD, including with obsolete HK defaults", async (t) 
 
 test("v2 migration is idempotent and preserves lottery weight data", async (t) => {
   const { env } = await fixture(t);
-  assert.equal(env.DB.sql.prepare("SELECT probability_weight FROM privilege_prizes").get().probability_weight, 7);
-  assert.equal(env.DB.sql.prepare("SELECT count(*) AS n FROM privilege_catalog_slots").get().n, 16);
+  assert.equal(env.PRIVILEGE_DB.sql.prepare("SELECT probability_weight FROM privilege_prizes").get().probability_weight, 7);
+  assert.equal(env.PRIVILEGE_DB.sql.prepare("SELECT count(*) AS n FROM privilege_catalog_slots").get().n, 16);
 });
 
 test("old draw and suffix-stripped POST retire without storage", async (t) => {
@@ -180,7 +180,7 @@ test("old draw and suffix-stripped POST retire without storage", async (t) => {
     assert.equal(status, 410);
     assert.deepEqual(data, { ok: false, retired: true, code: "LOTTERY_RETIRED_V2", replacement: "/privilege/hub" });
   }
-  assert.equal(env.DB.writes, 0);
+  assert.equal(env.PRIVILEGE_DB.writes, 0);
 });
 
 test("valid App Proxy membership reaches the v2 core", async (t) => {
@@ -254,9 +254,9 @@ test("anonymous repeats never reserve inventory or write D1", async (t) => {
   const { env, request } = await fixture(t);
   const responses = await Promise.all(Array.from({ length: 32 }, () => request("/privilege/preselect", selected)));
   assert.ok(responses.every((entry) => entry.status === 200));
-  assert.equal(env.DB.writes, 0);
-  assert.equal(env.DB.sql.prepare("SELECT sum(stock_claimed) AS claims FROM privilege_catalog_slots").get().claims, 0);
-  assert.equal(env.DB.sql.prepare("SELECT count(*) AS n FROM privilege_claim_ledger").get().n, 0);
+  assert.equal(env.PRIVILEGE_DB.writes, 0);
+  assert.equal(env.PRIVILEGE_DB.sql.prepare("SELECT sum(stock_claimed) AS claims FROM privilege_catalog_slots").get().claims, 0);
+  assert.equal(env.PRIVILEGE_DB.sql.prepare("SELECT count(*) AS n FROM privilege_claim_ledger").get().n, 0);
 });
 
 test("companion also in active paid pool is withheld", async (t) => {
@@ -286,7 +286,7 @@ test("S2 full-box unlock verifies current products and quantities", async (t) =>
 test("S2 verified historical code is scoped to market, drop and expiry", async (t) => {
   const { request, env } = await fixture(t);
   const value = randomUUID();
-  env.DB.sql.prepare("INSERT INTO privilege_access_codes VALUES (?,'us','drop',?,1)")
+  env.PRIVILEGE_DB.sql.prepare("INSERT INTO privilege_access_codes VALUES (?,'us','drop',?,1)")
     .run(await hmac(signing, "privilege:access-code:us:drop", value), epoch() + 100);
   const route = "/privilege/unlock-access";
   assert.equal((await request(route, { drop_id: "drop", access_code: value })).data.channel, "access_code");
@@ -303,7 +303,7 @@ test("S2 limits invalid passcode attempts", async (t) => {
 test("restock history has current local price and same-pool substitute", async (t) => {
   const { request, env } = await fixture(t);
   const member = await hmac(signing, "privilege:member", "sandbox-member");
-  env.DB.sql.prepare("INSERT INTO privilege_restock_snapshots VALUES ('recent',?,'us',?,?)")
+  env.PRIVILEGE_DB.sql.prepare("INSERT INTO privilege_restock_snapshots VALUES ('recent',?,'us',?,?)")
     .run(member, JSON.stringify([{ product_id: id(8), variant_id: variant(8), quantity: 3, pool_id: "pool_4" }]), epoch());
   const { data } = await request(signedPath("restock-blueprints"));
   assert.equal(data.blueprints[0].blueprint_id, "recent_box");
@@ -375,13 +375,14 @@ test("refreshed internal claim invalidates after falling below the paid threshol
   const path = "/internal/privilege/validate-claim";
   const allowed = await request(path, claim, await claimHeaders(claim));
   assert.equal(allowed.data.permitted, true);
-  assert.equal(allowed.data.discount.stack_with_routine_saving, false);
+  assert.equal(allowed.data.discount.stack_with_routine_saving, true);
+  assert.equal(allowed.data.stacking_mode, "ALONGSIDE_ROUTINE_SAVING");
   assert.equal(allowed.data.discount.promotion_ref, "fixture-gift");
   const short = { ...claim, box_items: lines(2) };
   const reduced = await request(path, short, await claimHeaders(short));
   assert.equal(reduced.data.permitted, false);
   assert.equal(reduced.data.needed_count, 1);
-  assert.equal(env.DB.writes, 0);
+  assert.equal(env.PRIVILEGE_DB.writes, 0);
 });
 
 test("expired selections cannot authorize a claim", async (t) => {
@@ -391,7 +392,7 @@ test("expired selections cannot authorize a claim", async (t) => {
 });
 
 function bundleBindings(env) {
-  const keys = [1, 9, 10];
+  const keys = [1, 2, 5, 9, 10];
   const catalog = Object.fromEntries(keys.map((key) => ["SKU" + key, {
     skuId: "SKU" + key, title: "Sandbox", pool: "pool_4", shoplineProductId: id(key),
     variantId: variant(key), unitPriceCents: 1800, currency: "USD", checkoutReady: true, discountEligible: true
@@ -401,24 +402,38 @@ function bundleBindings(env) {
     PROMOTION: { fetch: (url, options) => promotion.fetch(new Request(url, options), env) } };
 }
 
-test("Bundle evaluation uses the binding and withholds Routine Saving with a valid gift", async (t) => {
+function giftTestBays(count) {
+  return [1, 1, 9, 9, 10, 10].slice(0, count).map((key) => ({ skuId: "SKU" + key }))
+    .concat({ skuId: "SKU2" });
+}
+
+test("Bundle keeps the valid companion alongside 5%, 8%, and 10% Routine Saving", async (t) => {
   const { request, env } = await fixture(t);
-  const { data } = await request("/privilege/preselect", selected);
-  const { data: evaluation } = await request("/bundle/evaluate", {
-    bays: [{ skuId: "sku1" }, { skuId: "sku1" }, { skuId: "sku9" }],
-    sample_id: "regular", selection_token: data.selection_token
-  }, {}, "POST", bundle, bundleBindings(env));
-  assert.equal(evaluation.companion.permitted, true);
-  assert.equal(evaluation.tier.discountPct, 0);
-  assert.equal(evaluation.cartPlan.autoApplyDiscountCode, null);
-  assert.equal(evaluation.cartPlan.clearDiscountCode, true);
+  const bindings = bundleBindings(env);
+  for (const [count, percent] of [[3, 5], [4, 8], [6, 10]]) {
+    const sampleId = count === 6 ? "tier-b" : "regular";
+    const { data } = await request("/privilege/preselect", { ...selected, sample_id: sampleId, box_eligible_count: count });
+    const giftBays = giftTestBays(count);
+    if (count === 6) giftBays[giftBays.length - 1] = { skuId: "SKU5" };
+    const { data: evaluation } = await request("/bundle/evaluate", {
+      bays: giftBays, sample_id: sampleId, selection_token: data.selection_token
+    }, {}, "POST", bundle, bindings);
+    assert.equal(evaluation.companion.permitted, true);
+    assert.equal(evaluation.companion.stacking_mode, "ALONGSIDE_ROUTINE_SAVING");
+    assert.equal(evaluation.tier.discountPct, percent);
+    assert.equal(evaluation.discountResolution.discountCode, "SV-ROUTINE-" + percent);
+    assert.equal(evaluation.cartPlan.clearDiscountCode, false);
+    assert.equal(evaluation.eligiblePaidCount, count);
+    assert.equal(evaluation.pricing.preDiscountSubtotalCents, count * 1800);
+    assert.equal(evaluation.pricing.discountAmountCents, count * 1800 * percent / 100);
+  }
 });
 
 test("Bundle evaluates two paid plus a gift below the 5% and claim thresholds", async (t) => {
   const { request, env } = await fixture(t);
   const { data } = await request("/privilege/preselect", selected);
   const { data: evaluation } = await request("/bundle/evaluate", {
-    bays: [{ skuId: "sku1" }, { skuId: "sku9" }],
+    bays: [{ skuId: "sku1" }, { skuId: "sku9" }, { skuId: "sku2" }],
     box_items: [...lines(3), { product_id: id(2), quantity: 1, price: 0 }],
     sample_id: "regular", selection_token: data.selection_token
   }, {}, "POST", bundle, bundleBindings(env));
@@ -426,13 +441,24 @@ test("Bundle evaluates two paid plus a gift below the 5% and claim thresholds", 
   assert.equal(evaluation.companion.permitted, false);
   assert.equal(evaluation.companion.needed_count, 1);
   assert.equal(evaluation.tier.discountPct, 0);
+  assert.equal(evaluation.pricing.preDiscountSubtotalCents, 3600);
+  const { data: cart } = await request("/bundle/match-cart", {
+    items: [
+      { sku: "SKU1", quantity: 1, price: 1800 },
+      { sku: "SKU9", quantity: 1, price: 1800 },
+      { sku: "SKU2", quantity: 1, price: 0 }
+    ]
+  }, {}, "POST", bundle, bundleBindings(env));
+  assert.equal(cart.counts.eligiblePaidUnits, 2);
+  assert.equal(cart.pricing.preDiscountSubtotalCents, 3600);
+  assert.equal(cart.tier.discountPct, 0);
 });
 
 test("paid feature flag keeps paid slots isolated and active pass unlocks without code change", async (t) => {
   const { request, env } = await fixture(t);
   const member = await hmac(signing, "privilege:member", "sandbox-member");
-  env.DB.sql.exec("INSERT INTO privilege_tiers VALUES ('PAID_PASS',1,1,600,1)");
-  env.DB.sql.prepare("INSERT INTO privilege_member_entitlements VALUES (?,'PAID_PASS','pass','active',?,?,NULL,'{}')")
+  env.PRIVILEGE_DB.sql.exec("INSERT INTO privilege_tiers VALUES ('PAID_PASS',1,1,600,1)");
+  env.PRIVILEGE_DB.sql.prepare("INSERT INTO privilege_member_entitlements VALUES (?,'PAID_PASS','pass','active',?,?,NULL,'{}')")
     .run(member, epoch() - 60, epoch() + 600);
   const path = signedPath("hub");
   const disabled = await request(path);
@@ -451,17 +477,24 @@ test("paid feature flag keeps paid slots isolated and active pass unlocks withou
 
 test("a missing Shopline gift mapping cannot suppress Routine Saving", async (t) => {
   const { request, env } = await fixture(t);
-  env.DB.sql.prepare("UPDATE privilege_catalog_slots SET shopline_promotion_ref = NULL WHERE sample_or_drop_id = 'regular'").run();
+  env.PRIVILEGE_DB.sql.prepare("UPDATE privilege_catalog_slots SET shopline_promotion_ref = NULL WHERE sample_or_drop_id = 'regular'").run();
   const { data } = await request("/privilege/preselect", selected);
   const claim = { sample_id: "regular", selection_token: data.selection_token, box_items: lines(3) };
   const rejected = await request("/internal/privilege/validate-claim", claim, await claimHeaders(claim));
   assert.equal(rejected.status, 409);
   assert.equal(rejected.data.code, "COMPANION_PROMOTION_UNCONFIGURED");
+  const { data: result } = await request("/bundle/evaluate", {
+    bays: giftTestBays(3), sample_id: "regular", selection_token: data.selection_token
+  }, {}, "POST", bundle, bundleBindings(env));
+  assert.equal(result.companion.permitted, false);
+  assert.equal(result.eligiblePaidCount, 3);
+  assert.equal(result.tier.discountPct, 5);
+  assert.equal(result.pricing.preDiscountSubtotalCents, 5400);
 });
 
 test("inconsistent class override is withheld before Shipping can split a gift", async (t) => {
   const { request, env } = await fixture(t);
-  env.DB.sql.prepare("UPDATE privilege_catalog_slots SET shipping_class_override = 'air_only' WHERE sample_or_drop_id = 'regular'").run();
+  env.PRIVILEGE_DB.sql.prepare("UPDATE privilege_catalog_slots SET shipping_class_override = 'air_only' WHERE sample_or_drop_id = 'regular'").run();
   const { data } = await request("/privilege/hub");
   assert.ok(data.samples.every((item) => item.sample_id !== "regular"));
 });

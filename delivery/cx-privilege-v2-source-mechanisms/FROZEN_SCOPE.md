@@ -1,6 +1,6 @@
 # 保护路径核证
 
-与 GitHub origin/main 913775a92337c1b83c9eb794dbd97221452ec463 对比。前端、资产、设计、Checkout、Shipping、脚本、保护配置及旧根 Worker diff 均为零。
+与 GitHub origin/main 5254a454ff41a162966c2314a280ceb7058b0263 对比。前端、资产、设计、Checkout、Shipping、脚本、保护配置及旧根 Worker diff 均为零。
 
 | 冻结文件 | 主干/候选 Git blob |
 |---|---|

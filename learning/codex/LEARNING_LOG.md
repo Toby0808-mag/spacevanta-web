@@ -28,3 +28,7 @@ TRY|T0001|2026-12-10 10:43|cx/privilege-v2-source-mechanisms|PARTIAL|d1,privileg
 - Promotion 现网 `PRIVILEGE_DB` 指向 `space-vanta-privilege`（`f3621f75-3c21-40c0-9b96-0eebab87063e`），服务绑定 `CATALOG`、`SHIPPING`，无 Cron。表、变量名和 Secret 键只读见交付 Step 0。
 - r004 旧席位查询、盒校验和成单扣减均受 `PROMOTION_V2_LIVE` 与服务绑定控制。折扣同步 Cron 为 `15 4 * * *`，由 `AUTO_DISCOUNT_SYNC_ENABLED` 控制。
 - R47.1 的报价计重与 Sea Perk 使用不同数据。在 Catalog 有分类记录但不属于活动 Bundle 付费池的礼遇品照常计重，减免不计该件。主干 Shipping 仍是更早版本。
+
+## 2026-12-10 · Option A 收口
+
+选项 A 保留同一付费盒的 S1 满赠和 5%／8%／10% Routine Saving。真实 SKU 种子从 Catalog 与 39 个活跃 Bundle 商品交叉核验，候选初始停用。签署的 CF 批准已找到，Cloudflare 连接仍拒绝生产 D1 写入。批准单回滚目标与当前 Promotion 活跃版本不同。申请单已在 GitHub 和 Drive 逐字节核对。

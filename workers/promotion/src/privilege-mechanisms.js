@@ -409,13 +409,19 @@ async function validateClaim(env, ctx, body) {
   const box = await evaluatedBox(env, ctx, body.box_items, entry.item);
   const prefs = preferences(body);
   if (box.invalid || !prefs) return error("INVALID_BOX_ITEMS_OR_LANE", 400);
+  const companion_item = { product_id: entry.item.product_id, variant_id: entry.item.variant_id };
+  const evaluated = { ...ctx, sample_id: selection.id, paid_eligible_count: box.count, companion_item };
   const needed = Math.max(0, entry.item.min_box_count - box.count);
-  if (needed) return result({ ok: true, ...ctx, permitted: false, code: "BOX_THRESHOLD_NOT_MET", needed_count: needed });
-  if (!laneAllowed(entry.item, boxLane(prefs), box)) return error("COMPANION_LANE_INCOMPATIBLE", 409);
-  if (!entry.row.shopline_promotion_ref) return error("COMPANION_PROMOTION_UNCONFIGURED", 409);
-  return result({ ok: true, ...ctx, permitted: true, sample_id: selection.id, paid_eligible_count: box.count,
+  if (needed) return result({ ok: true, ...evaluated, permitted: false, code: "BOX_THRESHOLD_NOT_MET", needed_count: needed });
+  if (!laneAllowed(entry.item, boxLane(prefs), box)) {
+    return { status: 409, body: { ok: false, ...evaluated, permitted: false, code: "COMPANION_LANE_INCOMPATIBLE" } };
+  }
+  if (!entry.row.shopline_promotion_ref) {
+    return { status: 409, body: { ok: false, ...evaluated, permitted: false, code: "COMPANION_PROMOTION_UNCONFIGURED" } };
+  }
+  return result({ ok: true, ...evaluated, permitted: true, stacking_mode: "ALONGSIDE_ROUTINE_SAVING",
     discount: { kind: "shopline_auto_gift", promotion_ref: entry.row.shopline_promotion_ref,
-      stack_with_routine_saving: false, product_id: entry.item.product_id, variant_id: entry.item.variant_id, quantity: 1 } });
+      stack_with_routine_saving: true, ...companion_item, quantity: 1 } });
 }
 
 async function authenticatedInternal(request, env, raw) {

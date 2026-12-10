@@ -1,6 +1,6 @@
 # Antigravity 代码清单：全局/驱动层共用代码
 
-PULLED_SHA: 913775a92337c1b83c9eb794dbd97221452ec463
+PULLED_SHA: 5254a454ff41a162966c2314a280ceb7058b0263
 UPDATED_AT: 2026-12-10
 UPDATED_BY: cx/privilege-v2-source-mechanisms
 
@@ -28,7 +28,7 @@ LOCK|cx/privilege-v2-source-mechanisms|contracts/ENDPOINTS.md|913775a923|2026-12
 
 ## 2. 文件台账
 <!-- FILES -->
-FILE|contracts/ENDPOINTS.md|327632a606be|913775a923|-|cx
+FILE|contracts/ENDPOINTS.md|f37cafbeb53d|913775a923|-|cx
 FILE|web/components/sv-dna-body.html|91203dc9c5a9|c887ff8|L5@v03|ag
 FILE|web/components/sv-dna-head.html|24f3dc5d9a00|c887ff8|L5@v03|ag
 FILE|web/components/sv-fulfillment-tag.html|55a4288e5398|b1165a8|L5@v03|ag
@@ -87,23 +87,24 @@ FILE|web/sections/footer-group.json|c955585290b8|b1165a8|L5@v03|ag
 FILE|web/sections/header-group.json|f0c34a0536da|b1165a8|L5@v03|ag
 FILE|web/theme.config.json|c959ade1a023|c887ff8|L5@v03|ag
 FILE|web/theme.schema.json|16f0f2eff8db|c887ff8|L5@v03|ag
-FILE|workers/CHANGE_NOTE.md|a75b7725ca4d|-|-|cx
+FILE|workers/CHANGE_NOTE.md|041f81b71603|-|-|cx
 FILE|workers/README.md|bf0b4b12515e|24aad72|L5@v03|cx
-FILE|workers/REGISTRY.md|e7457e1ce138|913775a923|-|cx
-FILE|workers/bundle/src/index.js|960a2facf616|913775a923|-|cx
-FILE|workers/bundle/src/privilege-claim.js|7510ce0b5324|-|-|cx
+FILE|workers/REGISTRY.md|f280dd6f119e|913775a923|-|cx
+FILE|workers/bundle/src/index.js|e6dea6aabfd9|913775a923|-|cx
+FILE|workers/bundle/src/privilege-claim.js|5d4469ea34c5|-|-|cx
 FILE|workers/index.js|5cdca308a2ae|b1a93cc|L5@v03|cx
 FILE|workers/market-festival/BRIEF.md|4cfa24096200|24aad72|L5@v03|cx
 FILE|workers/market-festival/src/index.js|eafb48e6490e|24aad72|L5@v03|cx
 FILE|workers/mto-status/MAINTENANCE.md|74fd9d85e5f1|24aad72|L5@v03|cx
 FILE|workers/mto-status/src/index.js|e3de1a1fd3dc|24aad72|L5@v03|cx
-FILE|workers/production/promotion/wrangler.toml|94840679b186|-|-|cx
+FILE|workers/production/promotion/wrangler.toml|e786c242539b|-|-|cx
 FILE|workers/promotion/BRIEF.md|18ff8297ed62|24aad72|L5@v03|cx
 FILE|workers/promotion/migrations/0001_privilege_v2_source_and_paid_reserve.sql|ad28bf915eae|-|-|cx
 FILE|workers/promotion/src/index.js|c9a5dc3eece7|913775a923|-|cx
-FILE|workers/promotion/src/privilege-mechanisms.js|0121b6344b91|-|-|cx
-FILE|workers/promotion/src/privilege-policy.js|f04ad9253c24|-|-|cx
+FILE|workers/promotion/src/privilege-mechanisms.js|e2d09bc76449|-|-|cx
+FILE|workers/promotion/src/privilege-policy.js|9e193837ceff|-|-|cx
 FILE|workers/shipping-intelligence/src/index.js|a4cd4208bfde|24aad72|L5@v03|cx
+FILE|workers/promotion/migrations/0002_seed_mvp_privilege_v2.sql|7ba2503037be|-|-|cx
 <!-- /FILES -->
 
 ## 3. 变更记录

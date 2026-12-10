@@ -21,7 +21,7 @@ enabled = true
 # SHOPLINE_STOREFRONT_ACCESS_TOKEN.
 
 [[d1_databases]]
-binding = "DB"
+binding = "PRIVILEGE_DB"
 database_name = "space-vanta-privilege"
 database_id = "f3621f75-3c21-40c0-9b96-0eebab87063e"
 migrations_dir = "../../promotion/migrations"
@@ -44,8 +44,3 @@ service = "space-vanta-catalog"
 [[services]]
 binding = "SHIPPING"
 service = "space-vanta-shipping-intelligence"
-
-[[ratelimits]]
-name = "PRIVILEGE_ACCESS_RATE_LIMIT"
-namespace_id = "20001"
-simple = { limit = 8, period = 60 }

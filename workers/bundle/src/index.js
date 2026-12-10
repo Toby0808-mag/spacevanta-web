@@ -1268,7 +1268,7 @@ async function evaluateBundleRequest(env, rawBody, assertionHeaders = null) {
   const resolvedMap = catalogData.resolved || {};
   const poolCatalog = catalogData.poolCatalog || [];
   const privilegeCandidates = catalogData.privilegeCandidates || [];
-  const paidBays = [];
+  let paidBays = [];
   let hadAttachedTastingLine = false;
   const unresolvedSkus = [];
   for (const bay of inputBays) {
@@ -1281,12 +1281,24 @@ async function evaluateBundleRequest(env, rawBody, assertionHeaders = null) {
       hadAttachedTastingLine = true;
       continue;
     }
+    if (companionRequested && !(Number(item.unitPriceCents) > 0)) continue;
     paidBays.push({
       bayIndex: bay.bayIndex,
       requestedSku: bay.skuId,
       engravingText: item.engraveEligible ? bay.engravingText : null,
       item
     });
+  }
+  // Resolve the selected product before deriving paid quantities and subtotal.
+  let companion = companionRequested ? await checkCompanionClaim(env, {
+    ...body, market,
+    box_items: paidBays.map(({ item }) => ({
+      product_id: item.shoplineProductId, variant_id: item.variantId, quantity: 1,
+      price: item.unitPriceCents, bundle_eligible: item.discountEligible !== false
+    }))
+  }) : null;
+  if (companion?.companion_item) {
+    paidBays = paidBays.filter(({ item }) => item.shoplineProductId !== companion.companion_item.product_id);
   }
   const paidCount = paidBays.length;
   const skuCounts = /* @__PURE__ */ new Map();
@@ -1491,26 +1503,17 @@ async function evaluateBundleRequest(env, rawBody, assertionHeaders = null) {
       };
     }
   }
-  let companion = null;
-  if (companionRequested) {
-    const guardrails = !handoffRequired && !crossPoolExceeded && maxPerSkuViolations.length === 0 &&
-      unresolvedSkus.length === 0 && paidBays.length <= 6 && paidBays.every((bay) => bay.item.checkoutReady);
-    companion = guardrails ? await checkCompanionClaim(env, {
-      ...body, market,
-      box_items: paidBays.map(({ item }) => ({
-        product_id: item.shoplineProductId, variant_id: item.variantId, quantity: 1,
-        price: item.unitPriceCents, bundle_eligible: item.discountEligible !== false
-      }))
-    }) : { ok: false, permitted: false, code: "BUNDLE_GUARDRAIL" };
+  if (companion?.permitted &&
+      (handoffRequired || crossPoolExceeded || maxPerSkuViolations.length || unresolvedSkus.length ||
+       paidBays.length > 6 || paidBays.some(({ item }) => !item.checkoutReady))) {
+    companion = { ok: false, permitted: false, code: "BUNDLE_GUARDRAIL" };
   }
   const tierRules = await loadTierRules(env);
   const eligiblePaidBays = paidBays.filter((b) => b.item.discountEligible !== false);
   const eligiblePaidCount = eligiblePaidBays.length;
   const sceneDiscountMode = sceneSpec?.discountMode || "tier_routine";
   const rawTier = selectTier(tierRules, eligiblePaidCount, privilegeClaimedActive && eligiblePaidCount === 5);
-  const tier = companion?.permitted ? {
-    currentCode: "T0_NONE", discountPct: 0, autoDiscountTag: null, progressHint: null
-  } : sceneDiscountMode === "none" || mode === "scene_standalone" && sceneDiscountMode === "scene_standalone_only" ? {
+  const tier = sceneDiscountMode === "none" || mode === "scene_standalone" && sceneDiscountMode === "scene_standalone_only" ? {
     currentCode: "T0_NONE",
     discountPct: 0,
     autoDiscountTag: null,
@@ -1759,6 +1762,9 @@ async function matchCartPurchaseEvent(env, rawBody, assertionHeaders = null) {
       });
       continue;
     }
+    const chargedPrice = li.price ?? li.price_minor ?? li.unitPriceCents;
+    if ((chargedPrice != null && chargedPrice !== "" && Number(chargedPrice) === 0) ||
+        (item && item.unitPriceCents != null && Number(item.unitPriceCents) === 0)) continue;
     if (!item || item.pool === "mto_bespoke" || item.discountEligible === false) {
       const unitCents = item ? Number(item.unitPriceCents || 0) : Math.max(0, Math.round(Number(li.price || 0)));
       excludedPaidLines.push({

@@ -10,7 +10,7 @@ export function marketContext(raw, country, env) {
   return { market, currency: CURRENCIES[market], caNonFoodOnly: market === "ca" };
 }
 
-export const privilegeDb = (env) => env.DB ?? env.PRIVILEGE_DB;
+export const privilegeDb = (env) => env.PRIVILEGE_DB;
 export const epoch = () => Math.floor(Date.now() / 1000);
 
 export async function hmac(secret, purpose, value) {
