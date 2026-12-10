@@ -337,7 +337,16 @@
    * -------------------------------------------------------------------------- */
   function hideDynamicShipping() {
     var nodes = document.querySelectorAll('[data-sv-shipping-dynamic]');
-    for (var i = 0; i < nodes.length; i++) nodes[i].hidden = true;
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.getAttribute('data-sv-shipping-dynamic') === 'fsp-track') {
+        if (global.SVFxSfx2Components && typeof global.SVFxSfx2Components.handleWorkerTimeout === 'function') {
+          global.SVFxSfx2Components.handleWorkerTimeout();
+        }
+        continue;
+      }
+      el.hidden = true;
+    }
   }
 
   function getActiveBoxSlots(s) {
@@ -559,17 +568,27 @@
         if (breakdown.isRestricted || !tr) el.hidden = true;
         else {
           var ratio = Math.min(1, Math.max(0, Number(tr.progress || 0)));
-          var fill = el.querySelector('.sv-fsp-fill');
-          var label = el.querySelector('[data-sv-fsp-label]');
+          var remLocal = Number(tr.remainingLocalMinor || 0);
+          var isUnlocked = tr.unlocked === true || remLocal <= 0;
+          var isRemote = !!breakdown.isRemoteArea;
           var capLabel = String(tr.capability || 'sea').toUpperCase() === 'AIR' ? 'Air DDP' : 'Sea DDP';
-          if (fill) fill.style.transform = 'scaleX(' + ratio.toFixed(3) + ')';
-          if (label) {
-            var remLocal = Number(tr.remainingLocalMinor || 0);
-            label.textContent = (tr.unlocked === true || remLocal <= 0)
-              ? ('Free Base ' + capLabel + ' unlocked')
-              : ('Add ' + fmt(remLocal) + ' more for Free Base ' + capLabel);
-          }
+          var fspText = isUnlocked
+            ? (isRemote ? 'Base DDP Free Unlocked · Remote Area Surcharge itemized separately' : ('Free Base ' + capLabel + ' unlocked'))
+            : ('Add ' + fmt(remLocal) + ' more for Free Base ' + capLabel);
           el.hidden = false;
+          if (global.SVFxSfx2Components && typeof global.SVFxSfx2Components.updateFsp === 'function') {
+            global.SVFxSfx2Components.updateFsp({
+              ratio: ratio,
+              unlocked: isUnlocked,
+              isRemoteArea: isRemote,
+              label: fspText
+            });
+          } else {
+            var fill = el.querySelector('.sv-fsp-fill');
+            var label = el.querySelector('[data-sv-fsp-label]');
+            if (fill) fill.style.transform = 'scaleX(' + ratio.toFixed(3) + ')';
+            if (label) label.textContent = fspText;
+          }
         }
       } else if (slotType === 'air-copay') {
         if (typeof data.air_copay_minor === 'number') {

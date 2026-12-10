@@ -346,13 +346,37 @@
     }, 'slot');
   }
 
+  function runPostPaintV3() {
+    var tasks = [
+      function () { bindRails(D); },
+      function () { obsDrawers(); },
+      function () {
+        syncEchoPills();
+        var cr = q('[data-sv-rail-panel="catalog"]');
+        if (cr && typeof MutationObserver === 'function') {
+          new MutationObserver(function () { bindRails(cr); }).observe(cr, { childList: true });
+        }
+      }
+    ];
+    function stepSlice() {
+      var start = (G.performance && G.performance.now) ? G.performance.now() : 0;
+      while (tasks.length) {
+        tasks.shift()();
+        if (start && tasks.length && (G.performance.now() - start) >= 12) {
+          if (G.requestAnimationFrame) G.requestAnimationFrame(stepSlice);
+          else setTimeout(stepSlice, 16);
+          return;
+        }
+      }
+    }
+    if (G.requestAnimationFrame) G.requestAnimationFrame(stepSlice);
+    else setTimeout(stepSlice, 16);
+  }
+
   function mountV3() {
     if (v3.mounted || isPL()) return;
     v3.mounted = true;
     sa(R, 'data-sv-tactile-tier', pTier());
-    bindRails(D);
-    obsDrawers();
-    syncEchoPills();
     on(D, 'pointerdown', function (e) { if (e.button && e.button !== 0) return; var t = cl(e.target, TSEL); if (t) pDip(t); }, { passive: true });
     on(D, 'pointerup', function () { pRel(); }, { passive: true });
     on(D, 'pointercancel', function () { pRel(); }, { passive: true });
@@ -376,8 +400,7 @@
       var mq = ok(function () { return G.matchMedia('(prefers-reduced-motion: reduce)'); }, null);
       if (mq && mq.addEventListener) on(mq, 'change', function () { var t = pTier(); sa(R, 'data-sv-tactile-tier', t); if (t === 'P-C') killAll(); });
     }
-    var cr = q('[data-sv-rail-panel="catalog"]');
-    if (cr && typeof MutationObserver === 'function') new MutationObserver(function () { bindRails(cr); }).observe(cr, { childList: true });
+    runPostPaintV3();
   }
 
   function regV3() {

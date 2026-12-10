@@ -8,12 +8,55 @@
   var pathname = (global.location && global.location.pathname) || '';
   if (/^(\/[a-z]{2,3}-[a-z]{2})?\/checkout(\/|$)/i.test(pathname)) return;
 
-  var HS_NOTES = {
-    HS_01: 'HS_01 · Brushed 304 stainless rim, laser-calibrated 0.2mm tolerance.',
-    HS_02: 'HS_02 · Matte oat stoneware-feel exterior coating, fingerprint-resistant.',
-    HS_03: 'HS_03 · Double-wall vacuum thermal core keeps pour-over warm for 4h.',
-    HS_04: 'HS_04 · Silicone acoustic base pad for silent tabletop placement.'
+  var HS_PROFILES = {
+    vessel: {
+      HS_01: {
+        label: '01 · Rim & Finish',
+        detail: '01 · Rim & Finish — Precision-beveled contact edge inspected for smooth daily pour and lip comfort.'
+      },
+      HS_02: {
+        label: '02 · Core Material',
+        detail: '02 · Core Material — Dense food-contact body engineered for thermal stability across daily table rituals.'
+      },
+      HS_03: {
+        label: '03 · Engraving Zone',
+        detail: '03 · Engraving Zone — Dedicated laser-mark safety window calibrated to preserve structural wall integrity.'
+      },
+      HS_04: {
+        label: '04 · CNAS Lot Seal',
+        detail: '04 · CNAS Lot Seal — Batch-linked heavy-metal release record verified prior to hub consolidation.'
+      }
+    },
+    pantry: {
+      HS_01: {
+        label: '01 · Aroma & Seal',
+        detail: '01 · Aroma & Seal — Nitrogen-flushed barrier seam locking volatile aromatics during ocean and air transit.'
+      },
+      HS_02: {
+        label: '02 · Origin Grade',
+        detail: '02 · Origin Grade — Single-harvest lot screened for moisture equilibrium and clean cup clarity.'
+      },
+      HS_03: {
+        label: '03 · Pouch Label',
+        detail: '03 · Pouch Label — Clear origin, brew ratio, and storage cadence printed on matte archival stock.'
+      },
+      HS_04: {
+        label: '04 · CNAS Lot Seal',
+        detail: '04 · CNAS Lot Seal — Independent pesticide and microbiology release certificate tied to this lot.'
+      }
+    }
   };
+
+  function resolveHotspotProfile(root) {
+    var mk = ((global.location && global.location.pathname) || '').toLowerCase();
+    if (mk.indexOf('/en-ca/') !== -1) return HS_PROFILES.vessel;
+    var ctx = ((root && root.getAttribute('data-sv-palette-ctx')) || '').toLowerCase();
+    var titleEl = root && root.querySelector('[data-sv-pdp-title]');
+    var titleText = ((titleEl && titleEl.textContent) || '').toLowerCase();
+    var isPantry = ctx === 'coffee-ritual' || ctx === 'clean-pantry' ||
+      (/\b(tea|matcha|beans|roast|cocoa|oat|snack|chocolate)\b/.test(titleText) && !/\b(tumbler|mug|cup|vessel|grinder|spoon|board)\b/.test(titleText));
+    return isPantry ? HS_PROFILES.pantry : HS_PROFILES.vessel;
+  }
 
   function resolveBundleEligible(root) {
     try {
@@ -112,8 +155,18 @@
       Array.prototype.forEach.call(root.querySelectorAll('[data-sv-pdp-panel]'), function (panel) {
         panel.hidden = panel.getAttribute('data-sv-pdp-panel') !== slice.view;
       });
+      var hsProfile = resolveHotspotProfile(root);
+      Array.prototype.forEach.call(root.querySelectorAll('[data-sv-pdp-hs]'), function (hsBtn) {
+        var code = hsBtn.getAttribute('data-sv-pdp-hs');
+        var item = hsProfile[code];
+        if (item) {
+          hsBtn.textContent = item.label;
+          hsBtn.setAttribute('aria-pressed', slice.activeHotspot === code ? 'true' : 'false');
+        }
+      });
       var readout = root.querySelector('[data-sv-pdp-hs-readout]');
-      if (readout) readout.textContent = HS_NOTES[slice.activeHotspot] || HS_NOTES.HS_01;
+      var activeInfo = hsProfile[slice.activeHotspot] || hsProfile.HS_01;
+      if (readout && activeInfo) readout.textContent = activeInfo.detail;
 
       var priceEl = root.querySelector('[data-sv-pdp-price]');
       if (priceEl) priceEl.textContent = s.formatMoney(2800, s.getState().market);

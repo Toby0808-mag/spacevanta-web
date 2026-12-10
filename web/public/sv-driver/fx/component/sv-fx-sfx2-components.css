@@ -14,6 +14,7 @@
 
 @layer sv.template {
   :root {
+    --sv-seam-lock: var(--sv-seam-aura, rgb(229, 255, 255));
     --sv-sfx2-guide-dur: 180ms;
     --sv-sfx2-seam-vert: linear-gradient(180deg, rgb(138, 184, 230) 0%, rgb(229, 255, 255) 48%, rgb(29, 107, 255) 100%);
   }
@@ -589,15 +590,54 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* 9. SFX-2-FSP v2 (Non-Z1 Progress Track Dual-Layer Sheen Sweep <= 580ms) */
+  .sv-fsp-track {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sv-fsp-lock-sheen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--sv-seam, rgb(29, 107, 255)) 28%,
+      var(--sv-seam-lock, var(--sv-seam-aura, rgb(229, 255, 255))) 52%,
+      transparent 100%
+    );
+    transform: translate3d(-105%, 0, 0);
+  }
+
+  html[data-sv-perf-tier="P-C"] .sv-fsp-lock-sheen {
+    display: none;
+    opacity: 0;
+    transform: none;
+  }
+
+  html[data-sv-fx-tier="r1"] .sv-fsp-fill,
+  html[data-sv-perf-tier="P-C"] .sv-fsp-fill {
+    transition: none;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     [data-sv-fx-carrier],
     [data-sv-fx-carrier] *,
     [data-sv-fx-carrier]::before,
     [data-sv-fx-carrier]::after,
     .sv-fx-seam-rail,
-    .sv-fx-slot-pill {
+    .sv-fx-slot-pill,
+    .sv-fsp-fill {
       animation: none;
       transition: none;
+      transform: none;
+    }
+
+    .sv-fsp-lock-sheen {
+      display: none;
+      opacity: 0;
       transform: none;
     }
   }

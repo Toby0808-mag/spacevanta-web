@@ -17,6 +17,7 @@
     --sv-ink-muted-v2: rgb(90, 84, 78);
     --sv-gunmetal-deep: rgb(33, 37, 46);
     --sv-seam-light: rgb(138, 184, 230);
+    --sv-seam-lock: var(--sv-seam-aura, rgb(229, 255, 255));
 
     /* PALETTE v2.0 Soft-FX Additions */
     --sv-fx-darkroom-vignette: radial-gradient(
@@ -145,5 +146,114 @@
     --sv-ctx-surface: rgb(230, 239, 234);
     --sv-ctx-anchor: rgb(34, 73, 54);
     --sv-ctx-line: rgb(61, 115, 87);
+  }
+
+  /* Calm Base Layer 0 Portal Beacon Geometry (Head-critical so CLS === 0) */
+  [data-sv-optical-rim-band] {
+    position: relative;
+    isolation: isolate;
+  }
+
+  [data-sv-optical-rim-band="gunmetal"] {
+    background-color: var(--sv-gunmetal-deep, rgb(33, 37, 46));
+    color: var(--sv-paper);
+    border-top: 1px solid rgba(219, 217, 218, 0.24);
+    border-bottom: 1px solid rgba(219, 217, 218, 0.18);
+  }
+
+  .sv-vision-beacon-section {
+    margin: 24px 0;
+    padding: 18px 0;
+  }
+
+  .sv-vision-beacon-band {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+  }
+
+  [data-sv-optical-rim-band] > .sv-vision-beacon-band {
+    padding-block: 14px;
+  }
+
+  section.sv-home-gunmetal > .sv-vision-beacon-band {
+    border-top: 1px solid rgba(219, 217, 218, 0.16);
+    margin-top: 16px;
+    padding-bottom: 4px;
+  }
+
+  [data-sv-optical-rim-band="warm-band"],
+  .sv-vision-beacon-bar {
+    background-color: var(--sv-surface-warm, var(--sv-paper-subtle, rgb(245, 239, 234)));
+    color: var(--sv-ink);
+    border: 1px solid var(--sv-silver, rgb(219, 217, 218));
+    border-radius: 14px;
+    padding: 12px 18px;
+    margin: 16px 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 18px;
+  }
+
+  .sv-vision-beacon-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.45;
+    letter-spacing: 0.02em;
+    color: inherit;
+    opacity: 0.9;
+  }
+
+  .sv-vision-portal-trigger {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    text-decoration: none;
+    appearance: none;
+  }
+
+  [data-sv-optical-rim-band="gunmetal"] .sv-vision-portal-trigger {
+    background-color: rgba(49, 53, 64, 0.78);
+    color: var(--sv-paper);
+    border: 1px solid rgba(219, 217, 218, 0.38);
+  }
+
+  [data-sv-optical-rim-band="warm-band"] .sv-vision-portal-trigger {
+    background-color: var(--sv-paper);
+    color: var(--sv-ink);
+    border: 1px solid var(--sv-border-warm, rgba(49, 53, 64, 0.22));
+  }
+
+  .sv-vision-portal-trigger:focus-visible {
+    outline: 2px solid var(--sv-seam);
+    outline-offset: 3px;
+  }
+
+  .sv-vision-portal-trigger__seam {
+    display: inline-block;
+    width: 16px;
+    height: 1.5px;
+    border-radius: 99px;
+    background-color: var(--sv-seam);
+    box-shadow: 0 0 0 1px rgba(229, 255, 255, 0.18);
+    flex-shrink: 0;
+    pointer-events: none;
   }
 }

@@ -583,6 +583,7 @@
   /* ==========================================================================
    * 4. Abstract Interface #4: SVAssetTierNegotiator (4K Performance Series · 6K/8K/12K Reserved)
    * ========================================================================== */
+  var cachedLazyMaxTex = null;
   var SVAssetTierNegotiator = {
     ACTIVE_PERFORMANCE_SERIES: '4k',
     RESERVED_FUTURE_SERIES: ['6k', '8k', '12k'],
@@ -592,9 +593,12 @@
       var ov = deviceCapsOverride || {};
       var d = getDriver();
       var vpMobile = viewportOverride !== undefined ? (Number(viewportOverride) <= 959) : isMobileViewport();
+      var safeTexFallback = cachedLazyMaxTex !== null ? cachedLazyMaxTex : 4096;
+      var probeArgs = Object.assign({ isMobileViewport: vpMobile }, ov);
+      if (probeArgs.maxTextureSize === undefined) probeArgs.maxTextureSize = safeTexFallback;
       var caps = (d && typeof d.getGpuCapabilities === 'function')
-        ? d.getGpuCapabilities(Object.assign({ isMobileViewport: vpMobile }, ov))
-        : { maxTextureSize: 4096, isMobileViewport: vpMobile };
+        ? d.getGpuCapabilities(probeArgs)
+        : { maxTextureSize: safeTexFallback, isMobileViewport: vpMobile };
       var rawMaxTex = ov.maxTextureSize !== undefined ? Number(ov.maxTextureSize) : Number(caps.maxTextureSize !== undefined ? caps.maxTextureSize : 4096);
       var devMemory = ov.deviceMemory !== undefined ? Number(ov.deviceMemory) : safe(function () {
         var m = global.navigator && global.navigator.deviceMemory;
@@ -2387,13 +2391,32 @@
       var st = getStore() && typeof getStore().getState === 'function' ? getStore().getState() : null;
       lastLoadedMarket = (st && st.market) || '';
       var isStudioActivePage = !!document.querySelector('[data-sv-spatial-studio], [data-sv-template="bundle-studio-v2"], [data-sv-template="mto-v2"], [data-sv-template="scene-v2"]');
+      var foundationStarted = false;
       var runFoundationInit = function () {
-        loadDefaultC03(lastLoadedMarket).then(function () {
+        if (foundationStarted) return Promise.resolve();
+        foundationStarted = true;
+        return loadDefaultC03(lastLoadedMarket).then(function () {
           setTimeout(wireSpatialSources, 0);
         });
       };
       if (isStudioActivePage) {
-        setTimeout(runFoundationInit, 0);
+        var onEarlyAscendClick = function (ev) {
+          var trig = ev.target && ev.target.closest ? ev.target.closest('[data-sv-ascend-trigger]') : null;
+          if (!trig || foundationStarted) return;
+          runFoundationInit().then(function () {
+            setTimeout(function () {
+              if (!ascensionState.state || ascensionState.state === 'STATE_0_INLINE') {
+                try { trig.click(); } catch (_) {}
+              }
+            }, 24);
+          });
+        };
+        document.addEventListener('click', onEarlyAscendClick, { capture: true, once: true });
+        if (typeof global.requestIdleCallback === 'function') {
+          global.requestIdleCallback(runFoundationInit, { timeout: 900 });
+        } else {
+          setTimeout(runFoundationInit, 180);
+        }
       } else {
         var schedEditorial = function () {
           if (typeof global.requestIdleCallback === 'function') {

@@ -376,31 +376,33 @@
     {
       "id": "SFX-1-OPENING-SEAM",
       "scope": "SFX-1",
+      "version": "2.0.0",
       "carrier_type": "inline",
       "slot_id": "inline:opening-seam",
       "tier": "r2|r3",
       "zone": "Z2-global-top-axis",
-      "intensity": "I1-subtle",
+      "intensity": "I1-subtle-dual-rail",
       "c11": {
-        "layer_technique": "top-axis-hairline-sweep",
-        "dna_elements": ["warm-paper", "1.5px-blue-seam", "sv-ease-origin"]
+        "layer_technique": "dual-rail-convergence-lock-micro-flash",
+        "dna_elements": ["1.5px-blue-seam", "sv-seam-lock", "waapi-compositor-only"]
       },
       "budget": {
-        "desktop_ms_max": 900,
-        "mobile_ms_max": 700,
-        "lcp_delta_ms_max": 100,
+        "desktop_ms_max": 1150,
+        "mobile_ms_max": 900,
+        "interrupt_teardown_ms_max": 16,
+        "lcp_delta_ms_max": 50,
         "cls": 0,
         "webgl_contexts": 0,
         "props": ["transform", "opacity"]
       },
       "degrade": {
-        "r2": "seam_sweep_once_per_session",
+        "r2": "dual_rail_once_per_session",
         "r1": "skip_100pct",
         "reduced_motion": "skip_100pct",
         "save_data": "skip_100pct"
       },
-      "exclusion_locks": { "z0": true, "z1": true, "policyLite": true, "trustComponents": true },
-      "status": "ACTIVE"
+      "exclusion_locks": { "z0": true, "z1": true, "policyLite": true, "cart4b": true, "trustComponents": true },
+      "status": "ACTIVE_SFX1_V2"
     },
     {
       "id": "SFX-4-HERO-GLASS",
@@ -563,11 +565,73 @@
         "cart4bSummary": true
       },
       "status": "ACTIVE_WAVE_FX3_BATCH1"
+    },
+    {
+      "id": "SFX-2-FSP",
+      "scope": "SFX-2",
+      "version": "2.0.0",
+      "carrier_type": "inline",
+      "slot_id": "inline:fsp-track-v2",
+      "script": "/public/sv-driver/fx/component/sv-fx-sfx2-components.js",
+      "tier": "r2|r3",
+      "zone": "Z4-cart-free-shipping-track",
+      "intensity": "I1-single-lock-sweep",
+      "c11": {
+        "layer_technique": "seam-to-seam-lock-sheen-sweep-and-remote-dual-layer",
+        "dna_elements": ["sv-seam", "sv-seam-lock", "z1-16px-quarantine"]
+      },
+      "budget": {
+        "sweep_ms_max": 580,
+        "z1_min_clearance_px": 16,
+        "cls": 0,
+        "webgl_contexts": 0,
+        "props": ["transform", "opacity"]
+      },
+      "degrade": {
+        "r2": "lock_sweep_and_remote_copy",
+        "r1": "static_progress_bar",
+        "reduced_motion": "static_progress_bar",
+        "worker_timeout": "static_fallback_zero_errors"
+      },
+      "exclusion_locks": { "z0": true, "z1": true, "policyLite": true, "cart4b": false },
+      "status": "ACTIVE_SFX2_FSP_V2"
+    },
+    {
+      "id": "SFX-4-OPTICAL-RIM",
+      "scope": "SFX-4",
+      "version": "2.0.0",
+      "carrier_type": "inline",
+      "slot_id": "inline:optical-rim-beacon",
+      "script": "/public/sv-driver/fx/page/sv-fx-page-spatial-v2.js",
+      "tier": "r2|r3",
+      "zone": "Z2-narrative-bands-only",
+      "intensity": "I1-1px-directional-rim",
+      "c11": {
+        "layer_technique": "two-tier-calm-base-and-1px-optical-rim-beacon",
+        "dna_elements": ["sv-gunmetal-deep", "sv-silver", "sv-seam-lock", "portal-trigger-44px"]
+      },
+      "budget": {
+        "rim_height_px": 1,
+        "optical_overlay_on_product_img_count": 0,
+        "active_beacon_animations": 0,
+        "cls": 0,
+        "webgl_contexts": 0
+      },
+      "degrade": {
+        "p_a": "1px_optical_rim_and_portal_beacon",
+        "p_b": "1px_optical_rim_and_portal_beacon",
+        "p_c": "calm_static_oat_gunmetal_base",
+        "reduced_motion": "calm_static_oat_gunmetal_base",
+        "save_data": "calm_static_oat_gunmetal_base"
+      },
+      "exclusion_locks": { "z0": true, "z1": true, "policyLite": true, "cart4b": true, "pdp4a": true, "collection": true, "trustComponents": true },
+      "status": "ACTIVE_WAVE_FX3_BATCH2_STEP2"
     }
   ],
   "unified_mainline_merged_at": "2026-12-08T05:29:27.593Z",
-  "sfx2_entries_count": 9,
+  "sfx2_entries_count": 10,
   "batch2_stagger_registered": true,
   "wave_fx2_plugins_count": 5,
-  "wave_fx3_batch1_tactile_p2": true
+  "wave_fx3_batch1_tactile_p2": true,
+  "wave_fx3_batch2_step2_optical_beacon": true
 }

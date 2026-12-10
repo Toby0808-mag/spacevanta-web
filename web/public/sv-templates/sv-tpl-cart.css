@@ -37,7 +37,14 @@
     line-height: 1.15;
   }
 
-  .sv-cart-fsp-card,
+  .sv-cart-fsp-card {
+    background: var(--sv-surface-warm);
+    border: 1px solid var(--sv-border-warm);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+  }
+
   .sv-cart-uk-ruler {
     background: var(--sv-surface-warm);
     border: 1px solid var(--sv-border-warm);
@@ -787,7 +794,7 @@
     visibility: hidden;
     height: 64px;
     min-height: 64px;
-    margin-bottom: 16px;
+    margin-bottom: 18px;
     padding-block: 0;
     border-width: 0;
     overflow: hidden;

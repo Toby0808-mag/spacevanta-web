@@ -10,6 +10,7 @@
 
 @layer sv.template {
   :root {
+    --sv-seam-lock: var(--sv-seam-aura, rgb(229, 255, 255));
     --sv-fx2-card-sheen: linear-gradient(
       122deg,
       rgba(250, 245, 236, 0) 20%,
@@ -673,10 +674,61 @@
     .sv-craft-stack,
     .sv-craft-layer-plate,
     [data-sv-2d-workbench],
-    [data-sv-2d-workbench] * {
+    [data-sv-2d-workbench] *,
+    .sv-vision-portal-trigger {
       animation: none;
       transition: none;
       transform: none;
     }
+
+    [data-sv-optical-rim-band]::before {
+      content: none;
+      display: none;
+      opacity: 0;
+    }
+  }
+
+  /* ==========================================================================
+   * 7. SFX-4-OPTICAL-RIM Layer 1 (P-A & P-B State 0 ONLY; Calm Base is in sv-palette-v2-ext.css)
+   * ========================================================================== */
+  .sv-vision-portal-trigger {
+    transition: border-color var(--sv-dur-ui, 200ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)),
+      background-color var(--sv-dur-ui, 200ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+
+  html[data-sv-fx-optical-rim="on"] [data-sv-optical-rim-band]::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgba(219, 217, 218, 0.12) 0%,
+      var(--sv-silver) 34%,
+      var(--sv-seam-lock) 50%,
+      var(--sv-silver) 66%,
+      rgba(219, 217, 218, 0.12) 100%
+    );
+    opacity: 0.88;
+    transform: translateZ(0);
+  }
+
+  html[data-sv-fx-tier="r1"] [data-sv-optical-rim-band]::before,
+  html[data-sv-perf-tier="P-C"] [data-sv-optical-rim-band]::before,
+  body[data-sv-fx-sector="policy-lite"] [data-sv-optical-rim-band]::before,
+  body[data-sv-fx-sector="cart"] [data-sv-optical-rim-band]::before {
+    content: none;
+    display: none;
+    opacity: 0;
+  }
+
+  html[data-sv-fx-tier="r1"] .sv-vision-portal-trigger,
+  html[data-sv-perf-tier="P-C"] .sv-vision-portal-trigger {
+    transition: none;
+    animation: none;
+    transform: none;
   }
 }

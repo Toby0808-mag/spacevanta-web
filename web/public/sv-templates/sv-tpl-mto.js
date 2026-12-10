@@ -199,14 +199,16 @@
 
         render();
         if (rt) {
-          rt.fetchCatalogV2(s.getState().market, '5');
-          rt.fetchShippingV2();
-          rt.fetchMtoManifestV2('mto-workbench-r3').then(function (m) {
-            var pill = root.querySelector('[data-sv-mto-manifest-status]');
-            if (pill && m && m.deferred) {
-              pill.setAttribute('data-sv-mto-manifest-ready', 'true');
-            }
-          });
+          setTimeout(function () {
+            rt.fetchCatalogV2(s.getState().market, '5');
+            rt.fetchShippingV2();
+            rt.fetchMtoManifestV2('mto-workbench-r3').then(function (m) {
+              var pill = root.querySelector('[data-sv-mto-manifest-status]');
+              if (pill && m && m.deferred) {
+                pill.setAttribute('data-sv-mto-manifest-ready', 'true');
+              }
+            });
+          }, 90);
         }
       },
       onStoreUpdate: render

@@ -247,12 +247,24 @@
   }
 
   .sv-pdp-ddp-passport {
+    min-height: 40px;
+    box-sizing: border-box;
     padding: 10px 12px;
     border-radius: 10px;
     border-left: 3px solid var(--sv-seam);
     background: var(--sv-paper-subtle);
     font-size: 12px;
+    line-height: 1.45;
     font-weight: 600;
+  }
+
+  .sv-pdp-ddp-passport[hidden] {
+    display: block;
+    visibility: hidden;
+    min-height: 40px;
+    height: 40px;
+    padding-block: 0;
+    overflow: hidden;
   }
 
   .sv-pdp-actions {

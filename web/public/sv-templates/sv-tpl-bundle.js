@@ -306,7 +306,7 @@
           if (stageBg.getAttribute('data-sv-4k-bound-src') !== boundKey) {
             stageBg.setAttribute('data-sv-4k-bound-src', boundKey);
             stageBg.loading = 'eager';
-            stageBg.decoding = 'sync';
+            stageBg.decoding = 'async';
             if (rt && typeof rt.apply4kResponsiveImage === 'function') {
               rt.apply4kResponsiveImage(stageBg, stageSrc, { role: 'stage-focus', isLcp: true, fallbackSrc: stageFb });
             } else {

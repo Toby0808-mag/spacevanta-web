@@ -83,3 +83,9 @@ NOTE: Theme v2.0 唯一统一源地基主线（ag/theme-v2-bedrock-deep 三源�
 - 更新字节与实测指纹: `sv-fx-tactile-v3.js` `20,414 B raw / 6,323 B gz <= 8 KB gz`；Collection 4× CPU 11× FLIP `p95InpMs = 28.6 ms`（`longTasksOver50ms = 0`, `cls = 0`）；`minDistanceToZ1Px = 63px >= 16px`；`B1-FIX-01..03`（PDP 同品对照与清除 `(M-P)` + 顶部 Tabs 蓝缝、CA `0/6` 纯器物缩略图 + `.is-sv-slot-echo` 脉冲定格、全局顶栏 `Cart N` 同步）全部实证全绿。
 - 刷新复验回传物: `04_run1b`、`05_run1b`、`02_run1c`、`03_run1c`、`05_run1c`（5 张受影响实图全 `0px #FFFFFF`）+ `run1c_tactile_p2_report.json` + `VERIFY_RUN1C_TACTILE_P2.md` + `GATE_AND_DIFF_RECEIPT_RUN1C_TACTILE_P2.txt` + `delivery/ag-theme-v2-bedrock-deep/ANCHOR.md`。
 - 后置零变动核验: `git diff 5ead491..HEAD -- web/` 保持 `0 bytes diff`。
+
+## Batch 2 · Step 2/3 阶段登记（B2-PRE-01 × NB-PDP-HS01 × Calm Base × SFX-1 v2 × SFX-2-FSP v2）
+- 上传人/施工方: Antigravity (FE)
+- 目标分支: `ag/theme-v2-bedrock-deep`（叠加于 Batch 1 封账基线 `5ead491` / 锚点 `b0e7829`；本地阶段提交，未切 `main`，未 `push origin`）
+- 本步核心产出: `B2-PRE-01` 多插件冷启动分帧错峰调度（26/26 双端 1×/4× `CLS=0` & `longTasksOver50ms=0`）、`NB-PDP-HS01` PDP 买手热点友好命名（无重叠、`>=44x44px`）、Calm Base 极简静默基底 + `SFX-4-OPTICAL-RIM` `1px` 光学折射门户引信（5 叙事页就位 / 6 禁区隔离 / 4 态 SEO 漂移 `0.0%`）、`SFX-1 v2` 双轨开屏校准缝（Desktop `880ms` / Mobile `720ms` / `0.3ms <= 16ms` 瞬毁）、`SFX-2-FSP v2` Cart Z4 免运双层扫轨（`Y1A 1A1` 实测 `520ms` 单次扫光 + 独立远程附加费双层提示 + 距 Z1 `66px >= 16px`）。
+- 零差异锁核验: 全部 33 项硬零差异锁（18 冻结文件含 `REGISTRY.json`、`sv-fx-source-core.js`、`sv-tpl-runtime.js`、`sv-customer-help.js`、`theme.config.json`、`links/LINKS.md`、`sv-page-bundle-v2.html`、`sv-page-mto-v2.html`、只读 3D 资产、`workers/`、`contracts/`、`protected-data.json`、`design/`、`web/templates/`、`tools/TOOL_POLICY.json`、`.gitignore`）全程 `0 bytes diff`。

@@ -20,6 +20,7 @@
 
   var state = {
     registered: [],
+    opticalRim: { mounted: false, quarantined: false, bandsCount: 0, triggersCount: 0, opticalOverlayOnProductImgCount: 0, activeBeaconAnimations: 0, lastTriggeredSource: '' },
     heroGlass: { mounted: false, active: false, idlePaused: false, yieldedTo3d: false, lastRx: 0, lastRy: 0, lastScrollY: 0 },
     spatialCards: { boundCount: 0, excludedCount: 0, activeTiltCount: 0 },
     craftPortal: { mountedTrigger: false, open: false, openCount: 0, activeLayer: 0, locale: 'en-us', arbiterGranted: false, canonicalIntact: true, savedScrollY: 0 },
@@ -35,7 +36,7 @@
       var ds = (document.body && document.body.dataset) || {};
       if (ds.svFxEnabled === 'false' || ds.svFxPage === 'false') return true;
       var q = (global.location && global.location.search) || '';
-      if (/(?:^|[?&])sv_(?:fx|page|season)=off(?:&|$)/i.test(q)) return true;
+      if (/(?:^|[?&])sv_(?:fx|fx_page|page|season)=off(?:&|$)/i.test(q)) return true;
       return false;
     }, false);
   }
@@ -641,7 +642,59 @@
   /* ==========================================================================
    * 5. Registration, Global Listeners & Boot
    * ========================================================================== */
+  function isForbiddenOpticalRimPage() {
+    if (isPolicyLiteOrExcludedPage()) return true;
+    var p = (global.location && global.location.pathname) || '';
+    if (/^(\/[a-z]{2,3}-[a-z]{2})?\/(cart|products|collections)(\/|$)/i.test(p)) return true;
+    return !!document.querySelector('[data-sv-template="cart-v2"], [data-sv-template="pdp-v2"], [data-sv-template="collection-v2"], [data-sv-sub-layer="4A"], [data-sv-sub-layer="4B"]');
+  }
+
+  var beaconListenerBound = false;
+  function mountOpticalRimAndBeacon() {
+    var rootEl = document.documentElement;
+    var bands = document.querySelectorAll('[data-sv-optical-rim-band]');
+    var triggers = document.querySelectorAll('[data-sv-vision-portal-trigger]');
+    state.opticalRim.bandsCount = bands.length;
+    state.opticalRim.triggersCount = triggers.length;
+    state.opticalRim.activeBeaconAnimations = 0;
+
+    var imgOverlayCount = 0;
+    Array.prototype.forEach.call(bands, function (band) {
+      if (band.querySelector && band.querySelector('img')) imgOverlayCount++;
+    });
+    state.opticalRim.opticalOverlayOnProductImgCount = imgOverlayCount;
+
+    var tier = resolveTier();
+    var perfTier = (rootEl && rootEl.getAttribute('data-sv-perf-tier')) || '';
+    if (isForbiddenOpticalRimPage() || isSwitchDisabled() || tier === 'r1' || perfTier === 'P-C' || !bands.length) {
+      if (rootEl) rootEl.removeAttribute('data-sv-fx-optical-rim');
+      state.opticalRim.mounted = false;
+      state.opticalRim.quarantined = isForbiddenOpticalRimPage();
+      return;
+    }
+
+    if (rootEl) rootEl.setAttribute('data-sv-fx-optical-rim', 'on');
+    state.opticalRim.mounted = true;
+    state.opticalRim.quarantined = false;
+
+    if (!beaconListenerBound) {
+      beaconListenerBound = true;
+      document.addEventListener('click', function (ev) {
+        var btn = ev.target && ev.target.closest ? ev.target.closest('[data-sv-vision-portal-trigger]') : null;
+        if (!btn) return;
+        var src = btn.getAttribute('data-sv-vision-portal-trigger') || 'narrative';
+        btn.setAttribute('data-sv-portal-ready', 'step2-beacon');
+        state.opticalRim.lastTriggeredSource = src;
+        global.dispatchEvent(new CustomEvent('sv:vision-portal:request', {
+          bubbles: true,
+          detail: { source: src, trigger: btn }
+        }));
+      });
+    }
+  }
+
   var PLUGIN_DEFS = [
+    { id: 'SFX-4-OPTICAL-RIM', scope: 'SFX-4', carrierType: 'inline', slotId: 'inline:optical-rim-beacon', tier: 'r2|r3', onMount: mountOpticalRimAndBeacon },
     { id: 'SFX-4-HERO-GLASS', scope: 'SFX-4', carrierType: 'inline', slotId: 'inline:hero-glass', tier: 'r2|r3', onMount: mountHeroGlass },
     { id: 'SFX-4-SPATIAL-CARD-PLANE', scope: 'SFX-4', carrierType: 'inline', slotId: 'inline:spatial-card-plane', tier: 'r3', onMount: mountSpatialCards },
     { id: 'SFX-4-CRAFT-LAYERS-PORTAL', scope: 'SFX-4', carrierType: 'elevated-fx-carrier', slotId: 'elevated:craft-layers-portal', tier: 'r1|r2|r3', onMount: mountCraftPortalTrigger },
@@ -668,12 +721,11 @@
   }
 
   function boot() {
-    if (isSwitchDisabled() || isPolicyLiteOrExcludedPage()) return;
-    registerAll();
-    mountHeroGlass();
-    mountSpatialCards(document);
-    mountCraftPortalTrigger();
-    mountWorkbench2D();
+    if (isSwitchDisabled() || isPolicyLiteOrExcludedPage()) {
+      if (document.documentElement) document.documentElement.removeAttribute('data-sv-fx-optical-rim');
+      state.opticalRim.quarantined = true;
+      return;
+    }
 
     document.addEventListener('keydown', function (e) {
       if (e && e.key === 'Escape' && state.craftPortal.open) {
@@ -683,6 +735,45 @@
     global.addEventListener('popstate', function () {
       if (state.craftPortal.open) closeCraftPortal(true);
     });
+
+    var slices = [
+      function () {
+        registerAll();
+        mountOpticalRimAndBeacon();
+      },
+      function () { mountHeroGlass(); },
+      function () { mountSpatialCards(document); },
+      function () {
+        mountCraftPortalTrigger();
+        mountWorkbench2D();
+      }
+    ];
+
+    function runNextSlice() {
+      var start = (global.performance && global.performance.now) ? global.performance.now() : 0;
+      while (slices.length) {
+        safe(slices.shift(), undefined);
+        if (start && slices.length && (global.performance.now() - start) >= 16) {
+          if (global.requestAnimationFrame) global.requestAnimationFrame(runNextSlice);
+          else setTimeout(runNextSlice, 16);
+          return;
+        }
+      }
+    }
+
+    var scheduleSliced = function () {
+      if (typeof global.requestIdleCallback === 'function') {
+        global.requestIdleCallback(function () {
+          if (global.requestAnimationFrame) global.requestAnimationFrame(runNextSlice);
+          else runNextSlice();
+        }, { timeout: 480 });
+      } else {
+        setTimeout(runNextSlice, 84);
+      }
+    };
+
+    if (global.requestAnimationFrame) global.requestAnimationFrame(scheduleSliced);
+    else scheduleSliced();
   }
 
   if (document.readyState !== 'loading') boot();
@@ -698,6 +789,7 @@
         version: '2.0.0',
         tier: resolveTier(),
         registered: state.registered.slice(),
+        opticalRim: Object.assign({}, state.opticalRim),
         heroGlass: Object.assign({}, state.heroGlass),
         spatialCards: Object.assign({}, state.spatialCards),
         craftPortal: Object.assign({}, state.craftPortal),

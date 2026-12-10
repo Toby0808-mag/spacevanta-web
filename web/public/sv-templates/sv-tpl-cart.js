@@ -757,6 +757,9 @@
           quoteState.breakdown = null;
           quoteState.rawQuote = null;
           quoteState.timedOutFallback = true;
+          if (global.SVFxSfx2Components && typeof global.SVFxSfx2Components.handleWorkerTimeout === 'function') {
+            global.SVFxSfx2Components.handleWorkerTimeout();
+          }
           scheduleRender();
           return res;
         }
