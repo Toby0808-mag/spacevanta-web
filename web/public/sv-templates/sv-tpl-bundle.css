@@ -338,15 +338,18 @@
   }
 
   .sv-bundle-priv-bar[hidden] {
-    display: none;
+    display: flex;
+    visibility: hidden;
+    pointer-events: none;
   }
 
   .sv-bundle-priv-bar {
     margin-top: 16px;
     margin-bottom: 16px;
     padding: 12px 16px;
-    min-height: 52px;
+    min-height: 68px;
     box-sizing: border-box;
+    contain: layout style;
     border-radius: 12px;
     border: 1px solid var(--sv-border-warm);
     border-left: 3px solid var(--sv-seam);

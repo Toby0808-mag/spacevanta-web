@@ -33,8 +33,8 @@
         <div class="sv-priv-visual sv-wave-z0" data-sv-spatial-portal="true">
           <img
             class="sv-real-photo"
-            src="https://img.myshopline.com/image/store/1781249818214/img-mvz06zqu-aa8962cc.png?w=2048&h=2048"
-            alt="Handmade Filled Chocolate Gift Box seasonal tasting showcase"
+            src="{{#if request.locale.iso_code == "en-CA"}}https://img.myshopline.com/image/store/1781249818214/01-main-17.jpg?w=2048&h=2048{{#else /}}https://img.myshopline.com/image/store/1781249818214/img-mvz06zqu-aa8962cc.png?w=2048&h=2048{{/if}}"
+            alt="{{#if request.locale.iso_code == "en-CA"}}Curated Bar and Tabletop Hardware Showcase{{#else /}}Handmade Filled Chocolate Gift Box seasonal tasting showcase{{/if}}"
             width="960"
             height="680"
             fetchpriority="high"
@@ -44,13 +44,13 @@
 
         <div class="sv-priv-hero-card sv-wave-z2" data-sv-seo-shell="isolated">
           <p class="sv-priv-kicker"><span translate="no" class="notranslate">Privilege</span> · <span translate="no" class="notranslate">Season</span> · ZERO SUBSCRIPTION · ZERO EXTRA SHIPPING</p>
-          <h1 class="sv-priv-h1 sv-copy-reveal is-settled" data-sv-editorial-display="true" data-sv-lcp="true">Try Something New in Every Box, On Us.</h1>
-          <p class="sv-priv-lead">Enjoy a $0.00 seasonal tasting slot, micro-lot first access, and 30-second pantry restock alongside <span translate="no" class="notranslate">Routine Saving</span> tiers—no membership fees, ever.</p>
+          <h1 class="sv-priv-h1 sv-copy-reveal is-settled" data-sv-editorial-display="true" data-sv-lcp="true">{{#if request.locale.iso_code == "en-CA"}}Add a Curated Tabletop Piece in Every Box, On Us.{{#else /}}Try Something New in Every Box, On Us.{{/if}}</h1>
+          <p class="sv-priv-lead">{{#if request.locale.iso_code == "en-CA"}}Enjoy a $0.00 tabletop hardware companion slot, micro-lot first access, and 30-second studio restock alongside <span translate="no" class="notranslate">Routine Saving</span> tiers—no membership fees, ever.{{#else /}}Enjoy a $0.00 seasonal tasting slot, micro-lot first access, and 30-second pantry restock alongside <span translate="no" class="notranslate">Routine Saving</span> tiers—no membership fees, ever.{{/if}}</p>
           <div class="sv-priv-hero-meta" data-sv-z-zone="Z1" data-sv-trust-component="true">
             <strong>$0.00 Included</strong>
             <span data-sv-shipping-dynamic="ddp-eta" hidden></span>
           </div>
-          <a class="sv-priv-cta-z1" data-sv-z-zone="Z1" href="#sv-privilege-samples">Select Your $0.00 Tasting Sample</a>
+          <a class="sv-priv-cta-z1" data-sv-z-zone="Z1" href="#sv-privilege-samples">{{#if request.locale.iso_code == "en-CA"}}Select Your $0.00 Companion Piece{{#else /}}Select Your $0.00 Tasting Sample{{/if}}</a>
         </div>
       </div>
     </div>
@@ -61,17 +61,17 @@
       <div class="sv-priv-axis">
         <article class="sv-priv-pillar sv-copy-reveal is-settled" style="transition-delay: 0ms;">
           <span class="sv-priv-step">01</span>
-          <h2>$0.00 Bonus Tasting Slot</h2>
-          <p>Pre-select one seasonal micro-lot pouch to ride along inside your routine box with zero extra freight.</p>
+          <h2>{{#if request.locale.iso_code == "en-CA"}}$0.00 Bonus Companion Slot{{#else /}}$0.00 Bonus Tasting Slot{{/if}}</h2>
+          <p>{{#if request.locale.iso_code == "en-CA"}}Pre-select one seasonal barware or tabletop piece to ride along inside your routine box with zero extra freight.{{#else /}}Pre-select one seasonal micro-lot pouch to ride along inside your routine box with zero extra freight.{{/if}}</p>
         </article>
         <article class="sv-priv-pillar sv-copy-reveal is-settled" style="transition-delay: 60ms;">
           <span class="sv-priv-step">02</span>
           <h2>Micro-Lot First Access</h2>
-          <p>Early access to small-batch harvests and kiln-fired stoneware editions before general catalog release.</p>
+          <p>{{#if request.locale.iso_code == "en-CA"}}Early access to small-batch ceramic vessels and kiln-fired stoneware editions before general catalog release.{{#else /}}Early access to small-batch harvests and kiln-fired stoneware editions before general catalog release.{{/if}}</p>
         </article>
         <article class="sv-priv-pillar sv-copy-reveal is-settled" style="transition-delay: 120ms;">
           <span class="sv-priv-step">03</span>
-          <h2>30-Second Pantry Restock</h2>
+          <h2>{{#if request.locale.iso_code == "en-CA"}}30-Second Studio Restock{{#else /}}30-Second Pantry Restock{{/if}}</h2>
           <p>Reorder your exact past box with one tap—no subscriptions, no auto-billing, no lock-in.</p>
         </article>
       </div>
@@ -88,12 +88,12 @@
     </div>
   </section>
 
-  <section id="sv-privilege-samples" class="sv-priv-samples-band" aria-label="Seasonal Zero-Dollar Tasting Wall">
+  <section id="sv-privilege-samples" class="sv-priv-samples-band" aria-label="Privilege S1 Companion Wall">
     <div class="sv-priv-shell">
       <div class="sv-priv-samples-head" data-sv-seo-shell="isolated">
-        <p class="sv-priv-kicker">THIS SEASON'S <span translate="no" class="notranslate">Privilege</span> TASTING WALL</p>
-        <h2>Choose 1 Complimentary Sample for Your Active Box</h2>
-        <p class="sv-priv-selected-banner" data-sv-priv-selected>Selected sample syncs automatically to <span translate="no" class="notranslate">Bundle</span> Studio &amp; Cart.</p>
+        <p class="sv-priv-kicker">{{#if request.locale.iso_code == "en-CA"}}THIS SEASON'S <span translate="no" class="notranslate">Privilege</span> COMPANION WALL{{#else /}}THIS SEASON'S <span translate="no" class="notranslate">Privilege</span> TASTING WALL{{/if}}</p>
+        <h2>{{#if request.locale.iso_code == "en-CA"}}Choose 1 Complimentary Piece for Your Active Box{{#else /}}Choose 1 Complimentary Sample for Your Active Box{{/if}}</h2>
+        <p class="sv-priv-selected-banner" data-sv-priv-selected>{{#if request.locale.iso_code == "en-CA"}}Selected tabletop piece syncs automatically to <span translate="no" class="notranslate">Bundle</span> Studio &amp; Cart.{{#else /}}Selected sample syncs automatically to <span translate="no" class="notranslate">Bundle</span> Studio &amp; Cart.{{/if}}</p>
       </div>
       <div class="sv-priv-entitlement-bar" data-sv-priv-entitlement-bar></div>
       <div class="sv-priv-status-banner" data-sv-priv-s1-status hidden></div>
@@ -129,7 +129,7 @@
     <div class="sv-priv-shell">
       <details class="sv-seo-fold" open>
         <summary>How <span translate="no" class="notranslate">Privilege</span> Works with DDP Consolidation</summary>
-        <p><span translate="no" class="notranslate">Privilege</span> complimentary tasting slots ship consolidated inside your <span translate="no" class="notranslate">Space Vanta</span> box from Dongguan under Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (USCC: 91441900MAD1567G0A) with zero subscription fees and zero extra shipping charges.</p>
+        <p>{{#if request.locale.iso_code == "en-CA"}}<span translate="no" class="notranslate">Privilege</span> complimentary companion slots ship consolidated inside your <span translate="no" class="notranslate">Space Vanta</span> box from our affiliated Dongguan hub under Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (USCC: 91441900MAD1567G0A) with zero subscription fees and zero extra shipping charges.{{#else /}}<span translate="no" class="notranslate">Privilege</span> complimentary tasting slots ship consolidated inside your <span translate="no" class="notranslate">Space Vanta</span> box from Dongguan under Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (USCC: 91441900MAD1567G0A) with zero subscription fees and zero extra shipping charges.{{/if}}</p>
       </details>
     </div>
   </section>

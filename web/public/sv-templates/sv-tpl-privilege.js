@@ -201,7 +201,7 @@
       var paidSlots = getActivePaidSlots(s, rtApi);
       var paidCount = countPaidUnits(paidSlots);
       var ruleCopy = isCa
-        ? 'Option A: 3 / 4 / 6 paid bar & tabletop pieces unlock 5% / 8% / 10% Routine Saving alongside $0.00 S1 Companion (excluded from paid tier count & 4/5/6 sea threshold; non-food hardware only).'
+        ? 'Option A: 3 / 4 / 6 paid barware, stoneware, and tabletop pieces unlock 5% / 8% / 10% Routine Saving alongside $0.00 S1 Companion (excluded from paid tier count & 4/5/6 sea threshold; tabletop hardware only).'
         : 'Option A: 3 / 4 / 6 paid pieces unlock 5% / 8% / 10% Routine Saving alongside $0.00 S1 Companion (excluded from paid tier count & 4/5/6 sea threshold; matching shipping lane required).';
       bar.innerHTML = '' +
         '<div class="sv-priv-entitlement-meta">' +
@@ -214,7 +214,6 @@
 
     function renderS1Section(rtApi, slice, mctx, isCa) {
       var grid = root.querySelector('[data-sv-priv-grid]');
-      var banner = root.querySelector('[data-sv-priv-selected]');
       var statusEl = root.querySelector('[data-sv-priv-s1-status]');
       if (!grid) return;
 
@@ -249,11 +248,6 @@
       }
 
       if (!samples.length) {
-        if (banner) {
-          banner.innerHTML = wrapBrandTerms(isCa
-            ? 'S1 Companion Slot calibrates curated bar & tabletop hardware lots (' + zeroMoney + ') alongside 5% / 8% / 10% Routine Saving.'
-            : 'S1 Companion Slot calibrates curated micro-lots (' + zeroMoney + ') alongside 5% / 8% / 10% Routine Saving.');
-        }
         grid.replaceChildren(makeCalibrationCard({
           mechanism: 's1',
           tierBadge: mctx.country + ' · ' + mctx.currency + ' · ' + String(slice.entitlement.tier_code || 'FREE_GUEST'),
@@ -266,11 +260,6 @@
           ctaLabel: 'Build Your Routine Bundle'
         }));
         return;
-      }
-
-      if (banner) {
-        var pickedSample = samples.filter(function (x) { return x.sample_id === (slice.selectedSampleId || (activeClaim && activeClaim.sample_id)); })[0] || samples[0];
-        banner.innerHTML = wrapBrandTerms('Active ' + zeroMoney + ' S1 companion wall (' + samples.length + ' available): ' + (pickedSample ? pickedSample.title : '') + ' · Option A syncs with Bundle Studio & Cart.');
       }
 
       var frag = document.createDocumentFragment();
@@ -537,7 +526,7 @@
           tierBadge: '3 / 4 / 6-Piece Restock',
           title: isCa ? 'S3 30-Second Hardware Restock Blueprints (Calibrating)' : 'S3 30-Second Routine Restock Blueprints (Calibrating)',
           description: isCa
-            ? 'Curated 3, 4, and 6-piece tabletop hardware blueprints pre-checked for Canadian non-food DDP compliance and sea consolidation thresholds. Zero automatic billing.'
+            ? 'Curated 3, 4, and 6-piece tabletop hardware blueprints pre-checked for Canadian Month-1 tabletop compliance and sea consolidation thresholds. Zero automatic billing.'
             : 'Curated 3, 4, and 6-piece pantry & tabletop restock blueprints with deterministic lane validation and freight perk check. Zero subscriptions or auto-billing.',
           ruleNote: 'Manual One-Tap Load · Shipping R47.1 Aligned',
           ctaHref: routeHref(mctx.routeMarket, '/pages/bundles'),

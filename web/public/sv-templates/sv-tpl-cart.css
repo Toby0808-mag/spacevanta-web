@@ -864,9 +864,18 @@
 
   .sv-cart-priv-wall {
     margin-top: 10px;
+    min-height: 76px;
+    box-sizing: border-box;
+    contain: layout style;
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
+  }
+
+  [data-sv-cart-privilege] {
+    min-height: 164px;
+    box-sizing: border-box;
+    contain: layout style;
   }
 
   .sv-cart-priv-btn {
