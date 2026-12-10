@@ -1,644 +1,560 @@
 /* ============================================================================
- * Space Vanta — Wave FX-1 Pure SFX-2 Global Components CSS (L5@v02 Immutable)
- * Target Path: web/public/sv-driver/fx/component/sv-fx-sfx2-components.css
- * Approved Variant: V-B (Warm-Paper Bookmark) + V-A (1.5px Left Blue Seam)
- * Upstream Dependency: SV-FX-Source v1.1 (runs with Theme Bedrock; read-only)
- * Strict Boundaries:
- * - Pure SFX-2 global component styles ONLY (zero SFX-1/3/4, zero bedrock portals)
- * - 100% inside @layer sv.template; 0 edits to 18 Stage 1 L5@v02 frozen files
- * - ZERO private templates; ZERO bare hex literals; ZERO pure white
- * - Permanent I0 stillness locks on LOCK-Z0, LOCK-Z1, policy-lite, r1 & reduced-motion
- * ============================================================================ */
-
+* Space Vanta — Wave FX-1 Pure SFX-2 Global Components CSS (L5@v02 Immutable)
+* Target Path: web/public/sv-driver/fx/component/sv-fx-sfx2-components.css
+* Approved Variant: V-B (Warm-Paper Bookmark) + V-A (1.5px Left Blue Seam)
+* Upstream Dependency: SV-FX-Source v1.1 (runs with Theme Bedrock; read-only)
+* Strict Boundaries:
+* - Pure SFX-2 global component styles ONLY (zero SFX-1/3/4, zero bedrock portals)
+* - 100% inside @layer sv.template; 0 edits to 18 Stage 1 L5@v02 frozen files
+* - ZERO private templates; ZERO bare hex literals; ZERO pure white
+* - Permanent I0 stillness locks on LOCK-Z0, LOCK-Z1, policy-lite, r1 & reduced-motion
+* ============================================================================ */
 @layer sv.tokens, sv.bedrock, sv.layout, sv.template, sv.locks;
-
 @layer sv.template {
-  :root {
-    --sv-seam-lock: var(--sv-seam-aura, rgb(229, 255, 255));
-    --sv-sfx2-guide-dur: 180ms;
-    --sv-sfx2-seam-vert: linear-gradient(180deg, rgb(138, 184, 230) 0%, rgb(229, 255, 255) 48%, rgb(29, 107, 255) 100%);
-  }
-
-  /* 1. SFX-2-BRAND-LOGO-SEAM (Big S steady + 420ms fracture seam + Small V micro-shift) */
-  @keyframes svSfx2LogoSeam {
-    0% { opacity: 0.68; }
-    45% { opacity: 1; }
-    100% { opacity: 0.92; }
-  }
-
-  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:brand-logo-seam"]:hover [data-sv-logo-seam],
-  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:brand-logo-seam"].is-sv-sweeping [data-sv-logo-seam] {
-    animation: svSfx2LogoSeam 420ms var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)) 1;
-  }
-
-  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:brand-logo-seam"] [data-sv-logo-v] {
-    transition: transform var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1));
-  }
-
-  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:brand-logo-seam"]:hover [data-sv-logo-v],
-  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:brand-logo-seam"].is-sv-sweeping [data-sv-logo-v] {
-    transform: translate3d(1.5px, -0.5px, 0);
-  }
-
-  /* 2. SFX-2-HEADER-SHEEN (Runtime binding on frozen Header; cart count locked I0) */
-  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:header-sheen"] {
-    transition: background var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)),
-                box-shadow var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1));
-  }
-
-  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:header-sheen"].is-sv-scrolled {
-    background: var(--sv-fx-warm-sheen);
-    box-shadow: 0 10px 26px -14px rgba(37, 35, 33, 0.14);
-    backdrop-filter: blur(8px);
-  }
-
-  html[data-sv-fx-tier="r2"] [data-sv-fx-carrier="inline:header-sheen"].is-sv-scrolled {
-    background: var(--sv-surface-warm);
-  }
-
-  [data-sv-fx-carrier="inline:header-sheen"] .sv-header-nav a {
-    position: relative;
-  }
-
-  [data-sv-fx-carrier="inline:header-sheen"] .sv-header-nav a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 1.5px;
-    background: var(--sv-fx-seam-energy, var(--sv-fx-seam-grad));
-    transform: scaleX(0);
-    transform-origin: left center;
-  }
-
-  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:header-sheen"] .sv-header-nav a::after {
-    transition: transform var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1));
-  }
-
-  [data-sv-fx-carrier="inline:header-sheen"] .sv-header-nav a:hover::after,
-  [data-sv-fx-carrier="inline:header-sheen"] .sv-header-nav a[aria-current="page"]::after {
-    transform: scaleX(1);
-  }
-
-  /* 3. SFX-2-CART-DRAWER (Runtime binding on frozen <dialog>; Z1 inner numbers locked I0; WAAPI drives damping) */
-  @keyframes svSfx2Fade {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
-  /* 4. SFX-2-GUIDE-BOOKMARK (V-B 2px Warm Bookmark + V-A 1.5px Left Blue Seam · Z4/I1)
-   *    Scope: Cart Preview, Cart 4B, Customer Care (strictly >=16px gap from Z1) */
-  [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark {
-    position: relative;
-    background: var(--sv-surface-warm);
-    border: 1px solid var(--sv-border-warm);
-    border-radius: 12px;
-  }
-
-  [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 10px;
-    bottom: 10px;
-    width: 1.5px;
-    border-radius: 99px;
-    background: var(--sv-sfx2-seam-vert);
-    transform: scaleY(0);
-    transform-origin: top center;
-    opacity: 0;
-  }
-
-  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark {
-    transition: transform var(--sv-sfx2-guide-dur) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)),
-                box-shadow var(--sv-sfx2-guide-dur) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)),
-                background-color var(--sv-sfx2-guide-dur) ease,
-                opacity var(--sv-sfx2-guide-dur) ease;
-  }
-
-  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark::before {
-    transition: transform var(--sv-sfx2-guide-dur) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)),
-                opacity var(--sv-sfx2-guide-dur) ease;
-  }
-
-  html[data-sv-fx-tier="r2"] [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark::before {
-    transform: scaleY(1);
-    transition: opacity var(--sv-sfx2-guide-dur) ease;
-  }
-
-  @media (hover: hover) {
-    html[data-sv-fx-tier="r3"] [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark:hover {
-      transform: translate3d(0, -2px, 0);
-      box-shadow: var(--sv-fx-paper-lift-shadow);
-      background: var(--sv-paper);
-    }
-  }
-
-  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark.is-sv-active {
-    transform: translate3d(0, -2px, 0);
-    box-shadow: var(--sv-fx-paper-lift-shadow);
-    background: var(--sv-paper);
-  }
-
-  [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark:hover::before,
-  [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark.is-sv-active::before,
-  [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark:focus-within::before {
-    transform: scaleY(1);
-    opacity: 1;
-  }
-
-  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier^="inline:guide-"].has-sv-active .sv-guide-bookmark:not(.is-sv-active):not(:hover) {
-    opacity: 0.84;
-  }
-
-  @keyframes svSfx2GuideReveal {
-    from { opacity: 0; transform: translate3d(0, 4px, 0); }
-    to { opacity: 1; transform: none; }
-  }
-
-  [data-sv-fx-carrier^="inline:guide-"] {
-    margin-block-start: 20px;
-    display: grid;
-    gap: 10px;
-  }
-
-  [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark {
-    padding: 0;
-    border-radius: var(--sv-radius-sm, 10px);
-    overflow: hidden;
-  }
-
-  [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark > button[data-sv-guide-trigger] {
-    appearance: none;
-    background: transparent;
-    border: 0;
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 12px;
-    color: var(--sv-ink);
-    font: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    text-align: left;
-    cursor: pointer;
-  }
-
-  [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark .sv-guide-body {
-    padding: 0 12px 12px;
-    font-size: 12.5px;
-    line-height: 1.55;
-    color: var(--sv-ink-muted);
-  }
-
-  /* V-02: Prevent flex gap double-spacing around <span class="notranslate"> inside CTA buttons */
-  .sv-btn,
-  .sv-ascension-layer .sv-btn,
-  .sv-btn-z1-primary,
-  .sv-btn-z1-secondary,
-  .sv-btn-z1-ghost {
-    display: inline-block;
-    padding: 11px 20px;
-    line-height: 1.35;
-    text-align: center;
-    vertical-align: middle;
-  }
-
-  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark.is-sv-active .sv-guide-body {
-    animation: svSfx2GuideReveal var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)) both;
-  }
-
-  html[data-sv-fx-tier="r2"] [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark.is-sv-active .sv-guide-body {
-    animation: svSfx2Fade 200ms var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)) both;
-  }
-
-  /* 5. SFX-2-CONTROL-TACTILE (Non-Z1 Buttons, Filter Pills, 3D<->2D View Chip; WAAPI owns press-dip) */
-  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:control-tactile"]:not([data-sv-zone="z1" i]):not([data-sv-z-zone="z1" i]) {
-    transition: box-shadow var(--sv-dur-micro, 140ms) var(--sv-ease-tactile, cubic-bezier(0.2, 0.85, 0.32, 1));
-  }
-
-  @media (hover: hover) {
-    html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:control-tactile"]:not([data-sv-zone="z1" i]):not([data-sv-z-zone="z1" i]):hover {
-      box-shadow: 0 0 0 1px var(--sv-silver), 0 6px 16px -8px rgba(37, 35, 33, 0.16);
-    }
-  }
-
-  /* 6. SFX-2-FEEDBACK-DRAWER (3s Undo Recovery Toast & Archive Drawer) */
-  @keyframes svSfx2ToastIn {
-    from { opacity: 0; transform: translate3d(0, 10px, 0); }
-    to { opacity: 1; transform: none; }
-  }
-
-  @keyframes svSfx2UndoDrain {
-    from { transform: scaleX(1); }
-    to { transform: scaleX(0); }
-  }
-
-  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:undo-toast"]:not([hidden]) {
-    animation: svSfx2ToastIn var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)) both;
-  }
-
-  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:undo-toast"]:not([hidden]) .sv-undo-bar {
-    transform-origin: left center;
-    animation: svSfx2UndoDrain 3000ms var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)) forwards;
-  }
-
-  /* 7. SFX-2-CARD-EMERGENCE (De-Boxed Non-Z1 Cards, Desktop Hover Only) */
-  @media (hover: hover) {
-    html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:card-surface"] {
-      transition: transform var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)),
-                  box-shadow var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1));
-    }
-
-    html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:card-surface"]:hover {
-      transform: translate3d(0, -2px, 0);
-      box-shadow: var(--sv-fx-paper-lift-shadow);
-    }
-  }
-
-  /* 8. SFX-2-HERO-HOTSPOTS & SFX-2-TYPO-SEAM (Component-Level Pins & Tab Seam) */
-  @keyframes svSfx2PinBreath {
-    0%, 100% { transform: scale(0.92); opacity: 0.10; }
-    50% { transform: scale(1.24); opacity: 0.30; }
-  }
-
-  /* Physical separation: 44x44px transparent hit-area + centered quiet-luxury micro-pearl */
-  html [data-sv-template="home-v2"] [data-sv-fx-carrier="inline:hero-hotspots"] .sv-home-hotspot-pin {
-    width: 44px;
-    height: 44px;
-    min-width: 44px;
-    min-height: 44px;
-    padding: 0;
-    gap: 0;
-    display: grid;
-    place-items: center;
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    border-radius: 99px;
-  }
-
-  html [data-sv-template="home-v2"] [data-sv-fx-carrier="inline:hero-hotspots"] .sv-home-hotspot-lbl {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-    pointer-events: none;
-  }
-
-  html [data-sv-template="home-v2"] [data-sv-fx-carrier="inline:hero-hotspots"] .sv-home-hotspot-dot.sv-hotspot-core {
-    position: relative;
-    width: 13px;
-    height: 13px;
-    border-radius: 99px;
-    display: grid;
-    place-items: center;
-    background: rgba(250, 245, 236, 0.72);
-    border: 1px solid rgba(37, 35, 33, 0.24);
-    box-shadow: none;
-    transition: transform var(--sv-dur-micro, 140ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)),
-                border-color var(--sv-dur-micro, 140ms) var(--sv-ease-tactile, cubic-bezier(0.2, 0.85, 0.32, 1)),
-                background-color var(--sv-dur-micro, 140ms) var(--sv-ease-tactile, cubic-bezier(0.2, 0.85, 0.32, 1));
-  }
-
-  html [data-sv-template="home-v2"] [data-sv-fx-carrier="inline:hero-hotspots"] .sv-home-hotspot-dot.sv-hotspot-core::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 99px;
-    background: var(--sv-ink);
-    transition: transform var(--sv-dur-micro, 140ms) var(--sv-ease-tactile, cubic-bezier(0.2, 0.85, 0.32, 1)),
-                background-color var(--sv-dur-micro, 140ms) var(--sv-ease-tactile, cubic-bezier(0.2, 0.85, 0.32, 1));
-  }
-
-  html [data-sv-template="home-v2"] [data-sv-fx-carrier="inline:hero-hotspots"] .sv-home-hotspot-dot.sv-hotspot-core::after {
-    content: "";
-    position: absolute;
-    inset: -4px;
-    border-radius: 99px;
-    border: 1px solid var(--sv-seam);
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  html [data-sv-template="home-v2"] [data-sv-fx-carrier="inline:hero-hotspots"] .sv-home-hotspot-pin.is-sv-active .sv-home-hotspot-dot.sv-hotspot-core {
-    transform: scale(1.38);
-    background: rgba(250, 245, 236, 0.42);
-    border: 1px solid rgba(29, 107, 255, 0.56);
-  }
-
-  html [data-sv-template="home-v2"] [data-sv-fx-carrier="inline:hero-hotspots"] .sv-home-hotspot-pin.is-sv-active .sv-home-hotspot-dot.sv-hotspot-core::before {
-    transform: scale(0.85);
-    background: var(--sv-seam);
-  }
-
-  html[data-sv-fx-tier="r3"] [data-sv-template="home-v2"] [data-sv-fx-carrier="inline:hero-hotspots"] .sv-home-hotspot-pin.is-sv-active .sv-home-hotspot-dot.sv-hotspot-core::after {
-    animation: svSfx2PinBreath 2.8s var(--sv-ease-breath, cubic-bezier(0.37, 0, 0.63, 1)) infinite;
-  }
-
-  html [data-sv-template="home-v2"] [data-sv-fx-carrier="inline:hero-hotspots"] .sv-home-hotspot-pin:focus-visible .sv-home-hotspot-dot.sv-hotspot-core {
-    outline: 2px solid var(--sv-ink);
-    outline-offset: 3px;
-  }
-
-  [data-sv-fx-carrier="inline:hero-ecosystem-funnel"] [data-sv-funnel-item],
-  [data-sv-fx-carrier="inline:typo-seam"] {
-    position: relative;
-  }
-
-  [data-sv-fx-carrier="inline:hero-ecosystem-funnel"] [data-sv-funnel-item]::after,
-  [data-sv-fx-carrier="inline:typo-seam"]::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 1.5px;
-    background: var(--sv-fx-seam-energy, var(--sv-fx-seam-grad));
-    transform: scaleX(0);
-    transform-origin: left center;
-  }
-
-  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:hero-ecosystem-funnel"] [data-sv-funnel-item]::after,
-  html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:typo-seam"]::after {
-    transition: transform var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1));
-  }
-
-  [data-sv-fx-carrier="inline:hero-ecosystem-funnel"] [data-sv-funnel-item]:hover::after,
-  [data-sv-fx-carrier="inline:hero-ecosystem-funnel"] [data-sv-funnel-item].is-sv-active::after,
-  [data-sv-fx-carrier="inline:typo-seam"][aria-selected="true"]::after,
-  [data-sv-fx-carrier="inline:typo-seam"].is-sv-active::after {
-    transform: scaleX(1);
-  }
-
-  /* 8B. Mobile 375px Micro-Polish: Unconditional Header Lock (R1B-NB-01) & Hotspot Card */
-  @media (max-width: 959px) {
-    html header.sv-shell-header .sv-ddp-topbar {
-      padding: 6px 12px;
-      font-size: 11px;
-      line-height: 1.35;
-      min-height: 28px;
-      box-sizing: border-box;
-    }
-
-    html header.sv-shell-header .sv-header-main {
-      padding: 0 12px;
-      gap: 8px;
-      min-height: 60px;
-      align-items: center;
-      box-sizing: border-box;
-    }
-
-    html header.sv-shell-header .sv-brand-wordmark {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      min-height: 22px;
-      padding: 0 0 0 26px;
-      font-size: 13.5px;
-      line-height: 1.2;
-      letter-spacing: 0.04em;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    html header.sv-shell-header .sv-brand-wordmark [data-sv-brand-img] {
-      position: absolute;
-      left: 0;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
-    }
-
-    html header.sv-shell-header .sv-header-actions {
-      display: flex;
-      align-items: center;
-      flex-wrap: nowrap;
-      gap: 6px;
-      min-height: 36px;
-      flex-shrink: 0;
-    }
-
-    html header.sv-shell-header .sv-market-select {
-      font-size: 12px;
-      padding: 0 8px;
-      min-height: 36px;
-      height: 36px;
-      line-height: 34px;
-      box-sizing: border-box;
-    }
-
-    html header.sv-shell-header .sv-cart-trigger {
-      font-size: 12px;
-      padding: 0 10px;
-      min-height: 36px;
-      height: 36px;
-      line-height: 1;
-      box-sizing: border-box;
-    }
-
-    html [data-sv-template="home-v2"] .sv-home-hero__stage.has-sv-hotspot-open .sv-home-hero__media {
-      overflow: visible;
-      contain: none;
-      clip-path: none;
-      margin-bottom: 168px;
-    }
-
-    html [data-sv-template="home-v2"] .sv-home-hero__stage.has-sv-hotspot-open .sv-home-hotspots {
-      overflow: visible;
-      contain: none;
-    }
-
-    html [data-sv-template="home-v2"] .sv-home-hero__stage.has-sv-hotspot-open .sv-home-hero__media > img {
-      border-radius: var(--sv-radius-lg, 16px);
-    }
-
-    html [data-sv-template="home-v2"] .sv-home-hero__stage.has-sv-hotspot-open [data-sv-fx-carrier="inline:hero-hotspots"] .sv-home-hotspot-card {
-      top: calc(100% + 12px);
-      bottom: auto;
-      left: 0;
-      right: 0;
-      width: 100%;
-      padding: 12px 14px;
-      gap: 4px;
-      z-index: 8;
-    }
-
-    html [data-sv-template="home-v2"] .sv-home-hero__stage.has-sv-hotspot-open .sv-home-hero__card {
-      margin-top: 14px;
-    }
-  }
-
-  /* 8C. SFX-4-EDITORIAL-STAGGER (r3 60ms Step <= 550ms; r2 Pure 200ms Opacity; Settled transform:none) */
-  @keyframes svSfx4StaggerIn {
-    from { opacity: 0; transform: translate3d(0, 10px, 0); }
-    to { opacity: 1; transform: none; }
-  }
-
-  html[data-sv-fx-tier="r3"] [data-sv-stagger-item="true"].is-sv-stagger-settled {
-    animation: svSfx4StaggerIn var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)) var(--sv-stagger-delay, 0ms) both;
-  }
-
-  html[data-sv-fx-tier="r2"] [data-sv-stagger-item="true"].is-sv-stagger-settled {
-    animation: svSfx2Fade 200ms var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)) both;
-    transform: none;
-  }
-
-  /* 9. Component-Level Hard Stillness Locks (Z1, Policy-Lite, r1, P-C, Reduced Motion) */
-  [data-sv-sector="trust"][data-sv-trust-mode="policy-lite"] [data-sv-fx-carrier],
-  [data-sv-sector="trust"][data-sv-trust-mode="policy-lite"] .sv-guide-bookmark,
-  [data-sv-zone="Z1"],
-  [data-sv-zone="z1"],
-  [data-sv-z-zone="Z1"],
-  [data-sv-z-zone="z1"],
-  [data-sv-zone="Z1"] *,
-  [data-sv-zone="z1"] *,
-  [data-sv-z-zone="Z1"] *,
-  [data-sv-z-zone="z1"] *,
-  [data-sv-price],
-  [data-sv-count],
-  html[data-sv-fx-tier="r1"] [data-sv-fx-carrier],
-  html[data-sv-fx-tier="r1"] [data-sv-fx-carrier] *,
-  html[data-sv-tactile-tier="P-C"] [data-sv-fx-seam-rail],
-  html[data-sv-tactile-tier="P-C"] .sv-fx-slot-pill {
-    animation: none;
-    transition: none;
-    transform: none;
-  }
-
-  /* 10. SFX-2-TACTILE-SYSTEM-V3 (1.5px --sv-seam FLIP Active Rail & Z2/Z4 Slot-Drop Echo Pill) */
-  .sv-fx-seam-rail {
-    position: absolute;
-    left: 10px;
-    right: 10px;
-    bottom: 2px;
-    height: 1.5px;
-    border-radius: 2px;
-    background: var(--sv-seam);
-    pointer-events: none;
-    transform-origin: left center;
-  }
-
-  .sv-fx-slot-pill {
-    display: inline-flex;
-    align-items: center;
-    padding: 4px 10px;
-    border-radius: 999px;
-    border: 1px solid var(--sv-border-warm);
-    background: var(--sv-surface-warm);
-    color: var(--sv-ink);
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 1.3;
-    white-space: nowrap;
-    box-sizing: border-box;
-  }
-
-  .sv-fx-slot-pill--stage {
-    position: absolute;
-    right: 14px;
-    bottom: 14px;
-    z-index: 4;
-  }
-
-  .sv-fx-slot-pill.is-sv-slot-echo {
-    border-color: var(--sv-seam);
-    box-shadow: 0 0 0 1.5px var(--sv-seam), 0 0 0 4px rgba(59, 108, 168, 0.18);
-  }
-
-  [data-sv-studio-mode="bundle"] .sv-studio-hotspots {
-    position: relative;
-    min-height: 44px;
-    align-items: center;
-  }
-
-  @media (min-width: 960px) {
-    [data-sv-studio-mode="bundle"] .sv-studio-hotspots .sv-fx-slot-pill {
-      position: absolute;
-      right: 16px;
-      top: calc(50% - 12px);
-      z-index: 4;
-    }
-  }
-
-  @media (max-width: 959px) {
-    [data-sv-studio-mode="bundle"] .sv-studio-hotspots .sv-fx-slot-pill {
-      position: absolute;
-      top: -46px;
-      right: 12px;
-      z-index: 4;
-    }
-  }
-
-  .sv-hotspot-chip.is-sv-slot-filled {
-    border-color: var(--sv-seam);
-    background: var(--sv-surface-warm);
-    color: var(--sv-ink);
-  }
-
-  .sv-cart-trigger [data-sv-cart-count] {
-    display: inline-block;
-    min-width: 1.25em;
-    text-align: center;
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* 9. SFX-2-FSP v2 (Non-Z1 Progress Track Dual-Layer Sheen Sweep <= 580ms) */
-  .sv-fsp-track {
-    position: relative;
-    overflow: hidden;
-  }
-
-  .sv-fsp-lock-sheen {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0;
-    background: linear-gradient(
-      90deg,
-      transparent 0%,
-      var(--sv-seam, rgb(29, 107, 255)) 28%,
-      var(--sv-seam-lock, var(--sv-seam-aura, rgb(229, 255, 255))) 52%,
-      transparent 100%
-    );
-    transform: translate3d(-105%, 0, 0);
-  }
-
-  html[data-sv-perf-tier="P-C"] .sv-fsp-lock-sheen {
-    display: none;
-    opacity: 0;
-    transform: none;
-  }
-
-  html[data-sv-fx-tier="r1"] .sv-fsp-fill,
-  html[data-sv-perf-tier="P-C"] .sv-fsp-fill {
-    transition: none;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    [data-sv-fx-carrier],
-    [data-sv-fx-carrier] *,
-    [data-sv-fx-carrier]::before,
-    [data-sv-fx-carrier]::after,
-    .sv-fx-seam-rail,
-    .sv-fx-slot-pill,
-    .sv-fsp-fill {
-      animation: none;
-      transition: none;
-      transform: none;
-    }
-
-    .sv-fsp-lock-sheen {
-      display: none;
-      opacity: 0;
-      transform: none;
-    }
-  }
+:root {
+--sv-seam-lock: var(--sv-seam-aura, rgb(229, 255, 255));
+--sv-sfx2-guide-dur: 180ms;
+--sv-sfx2-seam-vert: linear-gradient(180deg, rgb(138, 184, 230) 0%, rgb(229, 255, 255) 48%, rgb(29, 107, 255) 100%);
+}
+/* 1. SFX-2-BRAND-LOGO-SEAM (Big S steady + 420ms fracture seam + Small V micro-shift) */
+@keyframes svSfx2LogoSeam {
+0% { opacity: 0.68; }
+45% { opacity: 1; }
+100% { opacity: 0.92; }
+}
+html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:brand-logo-seam"]:hover [data-sv-logo-seam],
+html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:brand-logo-seam"].is-sv-sweeping [data-sv-logo-seam] {
+animation: svSfx2LogoSeam 420ms var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)) 1;
+}
+html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:brand-logo-seam"] [data-sv-logo-v] {
+transition: transform var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1));
+}
+html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:brand-logo-seam"]:hover [data-sv-logo-v],
+html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:brand-logo-seam"].is-sv-sweeping [data-sv-logo-v] {
+transform: translate3d(1.5px, -0.5px, 0);
+}
+/* 2. SFX-2-HEADER-SHEEN (Runtime binding on frozen Header; cart count locked I0) */
+html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:header-sheen"] {
+transition: background var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)),
+box-shadow var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1));
+}
+html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:header-sheen"].is-sv-scrolled {
+background: var(--sv-fx-warm-sheen);
+box-shadow: 0 10px 26px -14px rgba(37, 35, 33, 0.14);
+backdrop-filter: blur(8px);
+}
+html[data-sv-fx-tier="r2"] [data-sv-fx-carrier="inline:header-sheen"].is-sv-scrolled {
+background: var(--sv-surface-warm);
+}
+[data-sv-fx-carrier="inline:header-sheen"] .sv-header-nav a {
+position: relative;
+}
+[data-sv-fx-carrier="inline:header-sheen"] .sv-header-nav a::after {
+content: "";
+position: absolute;
+left: 0;
+right: 0;
+bottom: 0;
+height: 1.5px;
+background: var(--sv-fx-seam-energy, var(--sv-fx-seam-grad));
+transform: scaleX(0);
+transform-origin: left center;
+}
+html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:header-sheen"] .sv-header-nav a::after {
+transition: transform var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1));
+}
+[data-sv-fx-carrier="inline:header-sheen"] .sv-header-nav a:hover::after,
+[data-sv-fx-carrier="inline:header-sheen"] .sv-header-nav a[aria-current="page"]::after {
+transform: scaleX(1);
+}
+/* 3. SFX-2-CART-DRAWER (Runtime binding on frozen <dialog>; Z1 inner numbers locked I0; WAAPI drives damping) */
+@keyframes svSfx2Fade {
+from { opacity: 0; }
+to { opacity: 1; }
+}
+/* 4. SFX-2-GUIDE-BOOKMARK (V-B 2px Warm Bookmark + V-A 1.5px Left Blue Seam · Z4/I1)
+*    Scope: Cart Preview, Cart 4B, Customer Care (strictly >=16px gap from Z1) */
+[data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark {
+position: relative;
+background: var(--sv-surface-warm);
+border: 1px solid var(--sv-border-warm);
+border-radius: 12px;
+}
+[data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark::before {
+content: "";
+position: absolute;
+left: 0;
+top: 10px;
+bottom: 10px;
+width: 1.5px;
+border-radius: 99px;
+background: var(--sv-sfx2-seam-vert);
+transform: scaleY(0);
+transform-origin: top center;
+opacity: 0;
+}
+html[data-sv-fx-tier="r3"] [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark {
+transition: transform var(--sv-sfx2-guide-dur) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)),
+box-shadow var(--sv-sfx2-guide-dur) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)),
+background-color var(--sv-sfx2-guide-dur) ease,
+opacity var(--sv-sfx2-guide-dur) ease;
+}
+html[data-sv-fx-tier="r3"] [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark::before {
+transition: transform var(--sv-sfx2-guide-dur) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)),
+opacity var(--sv-sfx2-guide-dur) ease;
+}
+html[data-sv-fx-tier="r2"] [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark::before {
+transform: scaleY(1);
+transition: opacity var(--sv-sfx2-guide-dur) ease;
+}
+@media (hover: hover) {
+html[data-sv-fx-tier="r3"] [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark:hover {
+transform: translate3d(0, -2px, 0);
+box-shadow: var(--sv-fx-paper-lift-shadow);
+background: var(--sv-paper);
+}
+}
+html[data-sv-fx-tier="r3"] [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark.is-sv-active {
+transform: translate3d(0, -2px, 0);
+box-shadow: var(--sv-fx-paper-lift-shadow);
+background: var(--sv-paper);
+}
+[data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark:hover::before,
+[data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark.is-sv-active::before,
+[data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark:focus-within::before {
+transform: scaleY(1);
+opacity: 1;
+}
+html[data-sv-fx-tier="r3"] [data-sv-fx-carrier^="inline:guide-"].has-sv-active .sv-guide-bookmark:not(.is-sv-active):not(:hover) {
+opacity: 0.84;
+}
+@keyframes svSfx2GuideReveal {
+from { opacity: 0; transform: translate3d(0, 4px, 0); }
+to { opacity: 1; transform: none; }
+}
+[data-sv-fx-carrier^="inline:guide-"] {
+margin-block-start: 20px;
+display: grid;
+gap: 10px;
+}
+[data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark {
+padding: 0;
+border-radius: var(--sv-radius-sm, 10px);
+overflow: hidden;
+}
+[data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark > button[data-sv-guide-trigger] {
+appearance: none;
+background: transparent;
+border: 0;
+width: 100%;
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 12px;
+padding: 10px 12px;
+color: var(--sv-ink);
+font: inherit;
+font-size: 13px;
+font-weight: 600;
+text-align: left;
+cursor: pointer;
+}
+[data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark .sv-guide-body {
+padding: 0 12px 12px;
+font-size: 12.5px;
+line-height: 1.55;
+color: var(--sv-ink-muted);
+}
+/* V-02: Prevent flex gap double-spacing around <span class="notranslate"> inside CTA buttons */
+.sv-btn,
+.sv-ascension-layer .sv-btn,
+.sv-btn-z1-primary,
+.sv-btn-z1-secondary,
+.sv-btn-z1-ghost {
+display: inline-block;
+padding: 11px 20px;
+line-height: 1.35;
+text-align: center;
+vertical-align: middle;
+}
+html[data-sv-fx-tier="r3"] [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark.is-sv-active .sv-guide-body {
+animation: svSfx2GuideReveal var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+html[data-sv-fx-tier="r2"] [data-sv-fx-carrier^="inline:guide-"] .sv-guide-bookmark.is-sv-active .sv-guide-body {
+animation: svSfx2Fade 200ms var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+/* 5. SFX-2-CONTROL-TACTILE (Non-Z1 Buttons, Filter Pills, 3D<->2D View Chip; WAAPI owns press-dip) */
+html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:control-tactile"]:not([data-sv-zone="z1" i]):not([data-sv-z-zone="z1" i]) {
+transition: box-shadow var(--sv-dur-micro, 140ms) var(--sv-ease-tactile, cubic-bezier(0.2, 0.85, 0.32, 1));
+}
+@media (hover: hover) {
+html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:control-tactile"]:not([data-sv-zone="z1" i]):not([data-sv-z-zone="z1" i]):hover {
+box-shadow: 0 0 0 1px var(--sv-silver), 0 6px 16px -8px rgba(37, 35, 33, 0.16);
+}
+}
+/* 6. SFX-2-FEEDBACK-DRAWER (3s Undo Recovery Toast & Archive Drawer) */
+@keyframes svSfx2ToastIn {
+from { opacity: 0; transform: translate3d(0, 10px, 0); }
+to { opacity: 1; transform: none; }
+}
+@keyframes svSfx2UndoDrain {
+from { transform: scaleX(1); }
+to { transform: scaleX(0); }
+}
+html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:undo-toast"]:not([hidden]) {
+animation: svSfx2ToastIn var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:undo-toast"]:not([hidden]) .sv-undo-bar {
+transform-origin: left center;
+animation: svSfx2UndoDrain 3000ms var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)) forwards;
+}
+/* 7. SFX-2-CARD-EMERGENCE (De-Boxed Non-Z1 Cards, Desktop Hover Only) */
+@media (hover: hover) {
+html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:card-surface"] {
+transition: transform var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)),
+box-shadow var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1));
+}
+html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:card-surface"]:hover {
+transform: translate3d(0, -2px, 0);
+box-shadow: var(--sv-fx-paper-lift-shadow);
+}
+}
+/* 8. SFX-2-HERO-HOTSPOTS & SFX-2-TYPO-SEAM (Component-Level Pins & Tab Seam) */
+@keyframes svSfx2PinBreath {
+0%, 100% { transform: scale(0.92); opacity: 0.10; }
+50% { transform: scale(1.24); opacity: 0.30; }
+}
+/* Physical separation: 44x44px transparent hit-area + centered quiet-luxury micro-pearl */
+html [data-sv-template="home-v2"] [data-sv-fx-carrier="inline:hero-hotspots"] .sv-home-hotspot-pin {
+width: 44px;
+height: 44px;
+min-width: 44px;
+min-height: 44px;
+padding: 0;
+gap: 0;
+display: grid;
+place-items: center;
+background: transparent;
+border: none;
+box-shadow: none;
+border-radius: 99px;
+}
+html [data-sv-template="home-v2"] [data-sv-fx-carrier="inline:hero-hotspots"] .sv-home-hotspot-lbl {
+position: absolute;
+width: 1px;
+height: 1px;
+overflow: hidden;
+clip-path: inset(50%);
+white-space: nowrap;
+pointer-events: none;
+}
+html [data-sv-template="home-v2"] [data-sv-fx-carrier="inline:hero-hotspots"] .sv-home-hotspot-dot.sv-hotspot-core {
+position: relative;
+width: 13px;
+height: 13px;
+border-radius: 99px;
+display: grid;
+place-items: center;
+background: rgba(250, 245, 236, 0.72);
+border: 1px solid rgba(37, 35, 33, 0.24);
+box-shadow: none;
+transition: transform var(--sv-dur-micro, 140ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)),
+border-color var(--sv-dur-micro, 140ms) var(--sv-ease-tactile, cubic-bezier(0.2, 0.85, 0.32, 1)),
+background-color var(--sv-dur-micro, 140ms) var(--sv-ease-tactile, cubic-bezier(0.2, 0.85, 0.32, 1));
+}
+html [data-sv-template="home-v2"] [data-sv-fx-carrier="inline:hero-hotspots"] .sv-home-hotspot-dot.sv-hotspot-core::before {
+content: "";
+width: 6px;
+height: 6px;
+border-radius: 99px;
+background: var(--sv-ink);
+transition: transform var(--sv-dur-micro, 140ms) var(--sv-ease-tactile, cubic-bezier(0.2, 0.85, 0.32, 1)),
+background-color var(--sv-dur-micro, 140ms) var(--sv-ease-tactile, cubic-bezier(0.2, 0.85, 0.32, 1));
+}
+html [data-sv-template="home-v2"] [data-sv-fx-carrier="inline:hero-hotspots"] .sv-home-hotspot-dot.sv-hotspot-core::after {
+content: "";
+position: absolute;
+inset: -4px;
+border-radius: 99px;
+border: 1px solid var(--sv-seam);
+opacity: 0;
+pointer-events: none;
+}
+html [data-sv-template="home-v2"] [data-sv-fx-carrier="inline:hero-hotspots"] .sv-home-hotspot-pin.is-sv-active .sv-home-hotspot-dot.sv-hotspot-core {
+transform: scale(1.38);
+background: rgba(250, 245, 236, 0.42);
+border: 1px solid rgba(29, 107, 255, 0.56);
+}
+html [data-sv-template="home-v2"] [data-sv-fx-carrier="inline:hero-hotspots"] .sv-home-hotspot-pin.is-sv-active .sv-home-hotspot-dot.sv-hotspot-core::before {
+transform: scale(0.85);
+background: var(--sv-seam);
+}
+html[data-sv-fx-tier="r3"] [data-sv-template="home-v2"] [data-sv-fx-carrier="inline:hero-hotspots"] .sv-home-hotspot-pin.is-sv-active .sv-home-hotspot-dot.sv-hotspot-core::after {
+animation: svSfx2PinBreath 2.8s var(--sv-ease-breath, cubic-bezier(0.37, 0, 0.63, 1)) infinite;
+}
+html [data-sv-template="home-v2"] [data-sv-fx-carrier="inline:hero-hotspots"] .sv-home-hotspot-pin:focus-visible .sv-home-hotspot-dot.sv-hotspot-core {
+outline: 2px solid var(--sv-ink);
+outline-offset: 3px;
+}
+[data-sv-fx-carrier="inline:hero-ecosystem-funnel"] [data-sv-funnel-item],
+[data-sv-fx-carrier="inline:typo-seam"] {
+position: relative;
+}
+[data-sv-fx-carrier="inline:hero-ecosystem-funnel"] [data-sv-funnel-item]::after,
+[data-sv-fx-carrier="inline:typo-seam"]::after {
+content: "";
+position: absolute;
+left: 0;
+right: 0;
+bottom: -1px;
+height: 1.5px;
+background: var(--sv-fx-seam-energy, var(--sv-fx-seam-grad));
+transform: scaleX(0);
+transform-origin: left center;
+}
+html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:hero-ecosystem-funnel"] [data-sv-funnel-item]::after,
+html[data-sv-fx-tier="r3"] [data-sv-fx-carrier="inline:typo-seam"]::after {
+transition: transform var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1));
+}
+[data-sv-fx-carrier="inline:hero-ecosystem-funnel"] [data-sv-funnel-item]:hover::after,
+[data-sv-fx-carrier="inline:hero-ecosystem-funnel"] [data-sv-funnel-item].is-sv-active::after,
+[data-sv-fx-carrier="inline:typo-seam"][aria-selected="true"]::after,
+[data-sv-fx-carrier="inline:typo-seam"].is-sv-active::after {
+transform: scaleX(1);
+}
+/* 8B. Mobile 375px Micro-Polish: Unconditional Header Lock (R1B-NB-01) & Hotspot Card */
+@media (max-width: 959px) {
+html header.sv-shell-header .sv-ddp-topbar {
+padding: 6px 12px;
+font-size: 11px;
+line-height: 1.35;
+min-height: 28px;
+box-sizing: border-box;
+}
+html header.sv-shell-header .sv-header-main {
+padding: 0 12px;
+gap: 8px;
+min-height: 60px;
+align-items: center;
+box-sizing: border-box;
+}
+html header.sv-shell-header .sv-brand-wordmark {
+position: relative;
+display: inline-flex;
+align-items: center;
+min-height: 22px;
+padding: 0 0 0 26px;
+font-size: 13.5px;
+line-height: 1.2;
+letter-spacing: 0.04em;
+white-space: nowrap;
+flex-shrink: 0;
+}
+html header.sv-shell-header .sv-brand-wordmark [data-sv-brand-img] {
+position: absolute;
+left: 0;
+top: 50%;
+transform: translateY(-50%);
+width: 20px;
+height: 20px;
+flex-shrink: 0;
+}
+html header.sv-shell-header .sv-header-actions {
+display: flex;
+align-items: center;
+flex-wrap: nowrap;
+gap: 6px;
+min-height: 36px;
+flex-shrink: 0;
+}
+html header.sv-shell-header .sv-market-select {
+font-size: 12px;
+padding: 0 8px;
+min-height: 36px;
+height: 36px;
+line-height: 34px;
+box-sizing: border-box;
+}
+html header.sv-shell-header .sv-cart-trigger {
+font-size: 12px;
+padding: 0 10px;
+min-height: 36px;
+height: 36px;
+line-height: 1;
+box-sizing: border-box;
+}
+html [data-sv-template="home-v2"] .sv-home-hero__stage.has-sv-hotspot-open .sv-home-hero__media {
+overflow: visible;
+contain: none;
+clip-path: none;
+margin-bottom: 168px;
+}
+html [data-sv-template="home-v2"] .sv-home-hero__stage.has-sv-hotspot-open .sv-home-hotspots {
+overflow: visible;
+contain: none;
+}
+html [data-sv-template="home-v2"] .sv-home-hero__stage.has-sv-hotspot-open .sv-home-hero__media > img {
+border-radius: var(--sv-radius-lg, 16px);
+}
+html [data-sv-template="home-v2"] .sv-home-hero__stage.has-sv-hotspot-open [data-sv-fx-carrier="inline:hero-hotspots"] .sv-home-hotspot-card {
+top: calc(100% + 12px);
+bottom: auto;
+left: 0;
+right: 0;
+width: 100%;
+padding: 12px 14px;
+gap: 4px;
+z-index: 8;
+}
+html [data-sv-template="home-v2"] .sv-home-hero__stage.has-sv-hotspot-open .sv-home-hero__card {
+margin-top: 14px;
+}
+}
+/* 8C. SFX-4-EDITORIAL-STAGGER (r3 60ms Step <= 550ms; r2 Pure 200ms Opacity; Settled transform:none) */
+@keyframes svSfx4StaggerIn {
+from { opacity: 0; transform: translate3d(0, 10px, 0); }
+to { opacity: 1; transform: none; }
+}
+html[data-sv-fx-tier="r3"] [data-sv-stagger-item="true"].is-sv-stagger-settled {
+animation: svSfx4StaggerIn var(--sv-dur-ui, 240ms) var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)) var(--sv-stagger-delay, 0ms) both;
+}
+html[data-sv-fx-tier="r2"] [data-sv-stagger-item="true"].is-sv-stagger-settled {
+animation: svSfx2Fade 200ms var(--sv-ease-origin, cubic-bezier(0.22, 1, 0.36, 1)) both;
+transform: none;
+}
+/* 9. Component-Level Hard Stillness Locks (Z1, Policy-Lite, r1, P-C, Reduced Motion) */
+[data-sv-sector="trust"][data-sv-trust-mode="policy-lite"] [data-sv-fx-carrier],
+[data-sv-sector="trust"][data-sv-trust-mode="policy-lite"] .sv-guide-bookmark,
+[data-sv-zone="Z1"],
+[data-sv-zone="z1"],
+[data-sv-z-zone="Z1"],
+[data-sv-z-zone="z1"],
+[data-sv-zone="Z1"] *,
+[data-sv-zone="z1"] *,
+[data-sv-z-zone="Z1"] *,
+[data-sv-z-zone="z1"] *,
+[data-sv-price],
+[data-sv-count],
+html[data-sv-fx-tier="r1"] [data-sv-fx-carrier],
+html[data-sv-fx-tier="r1"] [data-sv-fx-carrier] *,
+html[data-sv-tactile-tier="P-C"] [data-sv-fx-seam-rail],
+html[data-sv-tactile-tier="P-C"] .sv-fx-slot-pill {
+animation: none;
+transition: none;
+transform: none;
+}
+/* 10. SFX-2-TACTILE-SYSTEM-V3 (1.5px --sv-seam FLIP Active Rail & Z2/Z4 Slot-Drop Echo Pill) */
+.sv-fx-seam-rail {
+position: absolute;
+left: 10px;
+right: 10px;
+bottom: 2px;
+height: 1.5px;
+border-radius: 2px;
+background: var(--sv-seam);
+pointer-events: none;
+transform-origin: left center;
+}
+.sv-fx-slot-pill {
+display: inline-flex;
+align-items: center;
+padding: 4px 10px;
+border-radius: 999px;
+border: 1px solid var(--sv-border-warm);
+background: var(--sv-surface-warm);
+color: var(--sv-ink);
+font-size: 11px;
+font-weight: 700;
+line-height: 1.3;
+white-space: nowrap;
+box-sizing: border-box;
+}
+.sv-fx-slot-pill--stage {
+position: absolute;
+right: 14px;
+bottom: 14px;
+z-index: 4;
+}
+.sv-fx-slot-pill.is-sv-slot-echo {
+border-color: var(--sv-seam);
+box-shadow: 0 0 0 1.5px var(--sv-seam), 0 0 0 4px rgba(59, 108, 168, 0.18);
+}
+[data-sv-studio-mode="bundle"] .sv-studio-hotspots {
+position: relative;
+min-height: 44px;
+align-items: center;
+}
+@media (min-width: 960px) {
+[data-sv-studio-mode="bundle"] .sv-studio-hotspots .sv-fx-slot-pill {
+position: absolute;
+right: 16px;
+top: calc(50% - 12px);
+z-index: 4;
+}
+}
+@media (max-width: 959px) {
+[data-sv-studio-mode="bundle"] .sv-studio-hotspots .sv-fx-slot-pill {
+position: absolute;
+top: -46px;
+right: 12px;
+z-index: 4;
+}
+}
+.sv-hotspot-chip.is-sv-slot-filled {
+border-color: var(--sv-seam);
+background: var(--sv-surface-warm);
+color: var(--sv-ink);
+}
+.sv-cart-trigger [data-sv-cart-count] {
+display: inline-block;
+min-width: 1.25em;
+text-align: center;
+font-variant-numeric: tabular-nums;
+}
+/* 9. SFX-2-FSP v2 (Non-Z1 Progress Track Dual-Layer Sheen Sweep <= 580ms) */
+.sv-fsp-track {
+position: relative;
+overflow: hidden;
+}
+.sv-fsp-lock-sheen {
+position: absolute;
+inset: 0;
+pointer-events: none;
+opacity: 0;
+background: linear-gradient(
+90deg,
+transparent 0%,
+var(--sv-seam, rgb(29, 107, 255)) 28%,
+var(--sv-seam-lock, var(--sv-seam-aura, rgb(229, 255, 255))) 52%,
+transparent 100%
+);
+transform: translate3d(-105%, 0, 0);
+}
+html[data-sv-perf-tier="P-C"] .sv-fsp-lock-sheen {
+display: none;
+opacity: 0;
+transform: none;
+}
+html[data-sv-fx-tier="r1"] .sv-fsp-fill,
+html[data-sv-perf-tier="P-C"] .sv-fsp-fill {
+transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+[data-sv-fx-carrier],
+[data-sv-fx-carrier] *,
+[data-sv-fx-carrier]::before,
+[data-sv-fx-carrier]::after,
+.sv-fx-seam-rail,
+.sv-fx-slot-pill,
+.sv-fsp-fill {
+animation: none;
+transition: none;
+transform: none;
+}
+.sv-fsp-lock-sheen {
+display: none;
+opacity: 0;
+transform: none;
+}
+}
 }

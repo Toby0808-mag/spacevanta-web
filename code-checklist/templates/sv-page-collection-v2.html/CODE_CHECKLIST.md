@@ -1,7 +1,7 @@
 # Antigravity 代码清单：模板「sv-page-collection-v2.html」内部代码
 
 PULLED_SHA: d9f29f2904cc92796f9d493cdaba0802cdf4b26f
-UPDATED_AT: 2026-12-10 11:28
+UPDATED_AT: 2026-12-10 12:49
 UPDATED_BY: ag/theme-v2-bedrock-deep
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
@@ -14,16 +14,16 @@ LOCK|ag/theme-v2-bedrock-deep|web/sections/sv-page-collection-v2.html|d9f29f2904
 
 ## 2. 文件台账
 <!-- FILES -->
-FILE|web/sections/sv-page-collection-v2.html|a6e1dfc7d10b|ffa5a73|L5@v03|ag
+FILE|web/sections/sv-page-collection-v2.html|a6e1dfc7d10b|ffa5a73|-|ag
 <!-- /FILES -->
 
 ## 3. 变更记录
 <!-- CHANGES -->
-CHG|2026-12-09 22:51|ag/theme-v2-bedrock-deep|L5@v03|A:web/sections/sv-page-collection-v2.html
 CHG|2026-12-09 23:31|ag/theme-v2-bedrock-deep|L5@v03|A:web/sections/sv-page-collection-v2.html
 CHG|2026-12-10 05:55|ag/theme-v2-bedrock-deep|L5@v03|A:web/sections/sv-page-collection-v2.html
 CHG|2026-12-10 06:44|ag/theme-v2-bedrock-deep|L5@v03|A:web/sections/sv-page-collection-v2.html
 CHG|2026-12-10 11:28|ag/theme-v2-bedrock-deep|L5@v03|A:web/sections/sv-page-collection-v2.html
+CHG|2026-12-10 12:49|ag/theme-v2-bedrock-deep|-|A:web/sections/sv-page-collection-v2.html
 <!-- /CHANGES -->
 
 ## 4. 拉取记录
