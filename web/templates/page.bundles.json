@@ -1,26 +1,15 @@
 {
   "sections": {
-    "studio": {
-      "type": "sv-spatial-studio-shell",
-      "settings": {
-        "studio_mode": "bundle"
-      }
-    },
     "bundle_v2": {
       "type": "sv-page-bundle-v2",
       "settings": {
+        "model_space_preset": "bundle-studio-v25",
         "seo_title_override": "",
         "seo_desc_override": ""
       }
-    },
-    "hud": {
-      "type": "sv-z1-hud",
-      "settings": {}
     }
   },
   "order": [
-    "studio",
-    "bundle_v2",
-    "hud"
+    "bundle_v2"
   ]
 }

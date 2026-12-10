@@ -21,7 +21,7 @@
     "subline_mobile": "Specialty coffee, clean breakfasts, and compact bar tools in one duties-paid box.",
     "primary_cta": {
       "label": "Explore Scene Setups",
-      "href": "/pages/routines?from=home-hero"
+      "href": "/pages/scene?from=home-hero"
     },
     "secondary_cta": {
       "label": "Build Your Bundle (5–10% Off)",
@@ -42,12 +42,12 @@
         "title": "A full coffee bar on 30cm of counter.",
         "copy": "Paired single-origin beans, a 40-step burr grinder, and a ceramic tumbler. Take the full setup or swap any piece.",
         "cta_label": "See This Scene",
-        "href": "/pages/routines?preset=morning-desk&from=home-hero",
+        "href": "/pages/scene?preset=morning-desk&from=home-hero",
         "ca_month1_override": {
           "pin_label": "30cm Bar Tools",
           "title": "Compact tools built for narrow counters.",
           "copy": "Manual burr grinder, stoneware vessels, and quick-dry mats sized for apartment counters.",
-          "href": "/pages/routines?preset=evening-tabletop&from=home-hero"
+          "href": "/pages/scene?preset=evening-tabletop&from=home-hero"
         }
       },
       {
@@ -81,7 +81,7 @@
         "id": "funnel-scene",
         "label": "Scene",
         "sub": "Pre-matched setups",
-        "href": "/pages/routines?from=home-hero"
+        "href": "/pages/scene?from=home-hero"
       },
       {
         "id": "funnel-bundle",
@@ -113,7 +113,7 @@
       "buyer_question": "Is this a faceless dropshipping warehouse?",
       "trust_copy": "Every box is inspected, labeled in English, and sealed by our own Dongguan team before departure.",
       "link_label": "Inspect Batch Lab Reports",
-      "link_href": "/pages/quality-lab-reports"
+      "link_href": "/pages/lab-reports"
     },
     "03_scene_routines": {
       "buyer_question": "Will foreign food packs arrive with unreadable labels?",

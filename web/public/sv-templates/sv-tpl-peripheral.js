@@ -206,7 +206,7 @@
             var im = document.createElement('img');
             im.className = 'sv-real-photo';
             im.alt = it.title || '';
-            var fb = '/public/sv-copy/samples/pool5-monogram-4000k.webp';
+            var fb = (typeof global.__svResolveCdnAsset === 'function') ? global.__svResolveCdnAsset('sv-copy/samples/pool5-monogram-4000k.webp') : 'sv-copy/samples/pool5-monogram-4000k.webp';
             if (rt && typeof rt.apply4kResponsiveImage === 'function') {
               rt.apply4kResponsiveImage(im, imgUrl, { role: 'rail-thumb', eager: idx < 4, fallbackSrc: fb });
             } else {

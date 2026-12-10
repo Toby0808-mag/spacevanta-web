@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "page_policy": {
+      "type": "sv-page-trust-policy-v2",
+      "settings": {
+        "seo_title_override": "",
+        "seo_desc_override": ""
+      }
+    }
+  },
+  "order": [
+    "page_policy"
+  ]
+}

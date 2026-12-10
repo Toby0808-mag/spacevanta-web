@@ -134,14 +134,15 @@
       var heroImgSrc = (rt && typeof rt.resolveItemImage === 'function' ? rt.resolveItemImage(activeItem) : '') || (activeItem && (activeItem.clean_override_url || activeItem.primary_image_url || activeItem.image));
       function applySceneHeavyUpdates() {
         if (heroImg && activeItem && heroImgSrc) {
+          var cdnAsset = function (p) { return (typeof global.__svResolveCdnAsset === 'function') ? global.__svResolveCdnAsset(p) : p; };
           var fallbackMap = {
-            1: '/public/sv-copy/samples/scene-coffee-4000k.webp',
-            2: '/public/sv-copy/samples/scene-choco-4000k.webp',
-            3: '/public/sv-copy/samples/scene-choco-4000k.webp',
-            4: '/public/sv-copy/samples/scene-coffee-4000k.webp',
-            5: activeItem.fulfillment_type === 'air_only' ? '/public/sv-copy/samples/scene-choco-4000k.webp' : '/public/sv-copy/samples/home-hero-4000k.webp'
+            1: cdnAsset('sv-copy/samples/scene-coffee-4000k.webp'),
+            2: cdnAsset('sv-copy/samples/scene-choco-4000k.webp'),
+            3: cdnAsset('sv-copy/samples/scene-choco-4000k.webp'),
+            4: cdnAsset('sv-copy/samples/scene-coffee-4000k.webp'),
+            5: cdnAsset(activeItem.fulfillment_type === 'air_only' ? 'sv-copy/samples/scene-choco-4000k.webp' : 'sv-copy/samples/home-hero-4000k.webp')
           };
-          var fbUrl = fallbackMap[activeItem.pool_number] || '/public/sv-copy/samples/scene-coffee-4000k.webp';
+          var fbUrl = fallbackMap[activeItem.pool_number] || cdnAsset('sv-copy/samples/scene-coffee-4000k.webp');
           heroImg.alt = activeItem.title;
           if (heroImg.getAttribute('data-sv-4k-bound-src') !== heroImgSrc) {
             heroImg.setAttribute('data-sv-4k-bound-src', heroImgSrc);
@@ -170,7 +171,9 @@
               var cImg = document.createElement('img');
               cImg.className = 'sv-scene-item-thumb sv-real-photo';
               cImg.alt = it.title;
-              var cFb = it.fulfillment_type === 'air_only' ? '/public/sv-copy/samples/scene-choco-4000k.webp' : '/public/sv-copy/samples/pool5-monogram-4000k.webp';
+              var cFb = (typeof global.__svResolveCdnAsset === 'function')
+                ? global.__svResolveCdnAsset(it.fulfillment_type === 'air_only' ? 'sv-copy/samples/scene-choco-4000k.webp' : 'sv-copy/samples/pool5-monogram-4000k.webp')
+                : (it.fulfillment_type === 'air_only' ? 'sv-copy/samples/scene-choco-4000k.webp' : 'sv-copy/samples/pool5-monogram-4000k.webp');
               if (rt && typeof rt.apply4kResponsiveImage === 'function') {
                 rt.apply4kResponsiveImage(cImg, cImgUrl, { role: 'grid-card', eager: true, sizes: '(max-width: 959px) 64px, 72px', fallbackSrc: cFb });
               } else {

@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "scene_v2": {
+      "type": "sv-page-scene-v2",
+      "settings": {
+        "seo_title_override": "",
+        "seo_desc_override": ""
+      }
+    }
+  },
+  "order": [
+    "scene_v2"
+  ]
+}

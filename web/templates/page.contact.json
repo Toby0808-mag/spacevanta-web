@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "contact": {
+      "type": "sv-page-contact-v2",
+      "settings": {
+        "seo_title_override": "",
+        "seo_desc_override": ""
+      }
+    }
+  },
+  "order": [
+    "contact"
+  ]
+}

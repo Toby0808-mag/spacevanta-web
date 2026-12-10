@@ -21,6 +21,10 @@
     5: 'Custom Gifts (7-Day)'
   };
 
+  function cdnAsset(p) {
+    return (typeof global.__svResolveCdnAsset === 'function') ? global.__svResolveCdnAsset(p) : p;
+  }
+
   var SCENES = {
     'morning-desk': {
       slug: 'morning-desk',
@@ -28,7 +32,7 @@
       subtitle: 'Specialty coffee beans paired with our 40-setting manual grinder. Preview English over-labels and unlock 5%–10% Routine Saving inside one Dongguan parcel.',
       accent: 'Sunlit Desk Setup',
       heroImage: 'https://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=1200&h=1200',
-      heroFallback: '/public/sv-copy/samples/scene-coffee-4000k.webp',
+      heroFallback: cdnAsset('sv-copy/samples/scene-coffee-4000k.webp'),
       items: [
         { sku_id: '16076259261661764230551170', title: 'Organic Peruvian Specialty Coffee Beans', pool_number: 1, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 2200, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvxcclrd-0dbc5b9b.png?w=2048&h=2048' },
         { sku_id: '16077342851613744237041170', title: 'Manual Coffee Grinder (40 Grind Settings)', pool_number: 5, fulfillment_type: 'mto_express', bundle_eligible: true, price_minor: 4200, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=2048&h=2048' },
@@ -41,7 +45,7 @@
       subtitle: 'Balanced afternoon ritual uniting aged Chenpi dark roast, multi-fruit oat clusters, and clean snacks.',
       accent: 'Warm Linen Tea Tray',
       heroImage: 'https://img.myshopline.com/image/store/1781249818214/img-mwdnrrsu-7112b88d.png?w=1200&h=1200',
-      heroFallback: '/public/sv-copy/samples/scene-choco-4000k.webp',
+      heroFallback: cdnAsset('sv-copy/samples/scene-choco-4000k.webp'),
       items: [
         { sku_id: '16077709827590704380401170', title: 'Aged Chenpi Coffee (Dark Roast)', pool_number: 1, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 1900, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvyi9jtp-19bc292c.png?w=2048&h=2048' },
         { sku_id: '16077709396489066329681170', title: 'Multi-Fruit Oat Clusters (Portion Packs)', pool_number: 2, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 1800, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvygoydz-8a22f03c.png?w=2048&h=2048' },
@@ -54,7 +58,7 @@
       subtitle: 'Calm tabletop vessels, handmade filled chocolate, and zero-clutter dining pieces for US, UK, and Canada homes.',
       accent: 'Low-Glare Tabletop Living',
       heroImage: 'https://img.myshopline.com/image/store/1781249818214/img-mvz06zqu-aa8962cc.png?w=1200&h=1200',
-      heroFallback: '/public/sv-copy/samples/scene-choco-4000k.webp',
+      heroFallback: cdnAsset('sv-copy/samples/scene-choco-4000k.webp'),
       items: [
         { sku_id: '16077605699530158264661170', title: 'Sea Salt & Black Pepper Grinder Set', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, price_minor: 2600, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvyqdf0f-bb4d901e.png?w=2048&h=2048' },
         { sku_id: '16077342851613744237041170', title: 'Manual Coffee Grinder (40 Grind Settings)', pool_number: 5, fulfillment_type: 'mto_express', bundle_eligible: true, price_minor: 4200, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=2048&h=2048' },
@@ -102,7 +106,7 @@
         return src.replace(/\/sv-templates\/sv-tpl-home\.js.*$/, '/sv-copy/hero-and-trust-copy-v2.json');
       }
     }
-    return '/public/sv-copy/hero-and-trust-copy-v2.json';
+    return cdnAsset('sv-copy/hero-and-trust-copy-v2.json');
   }
 
   function wireHeroHotspots(root, store) {
@@ -119,12 +123,12 @@
         id: 'HP-01', pin_label: '30cm Coffee Bar', eyebrow: 'SCENE · READY TO LIVE',
         title: 'A full coffee bar on 30cm of counter.',
         copy: 'Paired single-origin beans, a 40-step burr grinder, and a ceramic tumbler. Take the full setup or swap any piece.',
-        cta_label: 'See This Scene', href: '/pages/routines?preset=morning-desk&from=home-hero',
+        cta_label: 'See This Scene', href: '/pages/scene?preset=morning-desk&from=home-hero',
         ca_month1_override: {
           pin_label: '30cm Bar Tools',
           title: 'Compact tools built for narrow counters.',
           copy: 'Manual burr grinder, stoneware vessels, and quick-dry mats sized for apartment counters.',
-          href: '/pages/routines?preset=evening-tabletop&from=home-hero'
+          href: '/pages/scene?preset=evening-tabletop&from=home-hero'
         }
       },
       {
@@ -171,17 +175,18 @@
       var heroImg = root.querySelector('[data-sv-home-hero-img]');
       if (heroImg) {
         var rt = global.SVTemplateRuntime;
-        var heroFallback = isCa ? '/public/sv-copy/samples/mto-matcha-4000k.webp' : (heroImg.getAttribute('data-sv-fallback-src') || '/public/sv-copy/samples/home-hero-4000k.webp');
+        var caPoster = cdnAsset('sv-copy/samples/mto-matcha-4000k.webp');
+        var heroFallback = isCa ? caPoster : (heroImg.getAttribute('data-sv-fallback-src') || cdnAsset('sv-copy/samples/home-hero-4000k.webp'));
         var preFailed = heroImg.dataset.svFallbackTried === '1' || (heroImg.complete && heroImg.naturalWidth === 0);
-        var targetHeroSrc = isCa ? '/public/sv-copy/samples/mto-matcha-4000k.webp' : (preFailed ? heroFallback : (heroImg.getAttribute('src') || heroFallback));
+        var targetHeroSrc = isCa ? caPoster : (preFailed ? heroFallback : (heroImg.getAttribute('src') || heroFallback));
         if (rt && typeof rt.apply4kResponsiveImage === 'function') {
           if (heroImg.getAttribute('data-sv-4k-bound-src') !== targetHeroSrc) {
             heroImg.setAttribute('data-sv-4k-bound-src', targetHeroSrc);
             rt.apply4kResponsiveImage(heroImg, targetHeroSrc, { slot: 'hero', isLcp: true, fallbackSrc: heroFallback });
           }
-        } else if (isCa && heroImg.getAttribute('src') !== '/public/sv-copy/samples/mto-matcha-4000k.webp') {
-          heroImg.setAttribute('src', '/public/sv-copy/samples/mto-matcha-4000k.webp');
-          heroImg.setAttribute('data-sv-fallback-src', '/public/sv-copy/samples/mto-matcha-4000k.webp');
+        } else if (isCa && heroImg.getAttribute('src') !== caPoster) {
+          heroImg.setAttribute('src', caPoster);
+          heroImg.setAttribute('data-sv-fallback-src', caPoster);
         }
       }
       var eyebrowEl = root.querySelector('[data-sv-home-hero-eyebrow]');
@@ -250,19 +255,19 @@
   var CLEAN_BRIDGE_MEDIA = [
     {
       url: 'https://img.myshopline.com/image/store/1781249818214/img-mvz06zqu-aa8962cc.png?w=2048&h=2048',
-      fallback: '/public/sv-copy/samples/scene-choco-4000k.webp',
+      fallback: cdnAsset('sv-copy/samples/scene-choco-4000k.webp'),
       alt: 'Batch-tested handmade filled chocolate box on 4000K warm tabletop',
       studioBlend: false
     },
     {
       url: 'https://img.myshopline.com/image/store/1781249818214/01-main-22.jpg?w=2048&h=2048',
-      fallback: '/public/sv-copy/samples/pool5-monogram-4000k.webp',
+      fallback: cdnAsset('sv-copy/samples/pool5-monogram-4000k.webp'),
       alt: 'Minimalist ceramic-lined oat insulated tumbler inspected for English labeling',
       studioBlend: true
     },
     {
       url: 'https://img.myshopline.com/image/store/1781249818214/01-main-17.jpg?w=2048&h=2048',
-      fallback: '/public/sv-copy/samples/home-hero-4000k.webp',
+      fallback: cdnAsset('sv-copy/samples/home-hero-4000k.webp'),
       alt: 'Compact two-tier bamboo coffee counter shelf packed in one parcel',
       studioBlend: true
     }
@@ -359,7 +364,7 @@
           }
           var caFlag = isCa ? '1' : '0';
           if (sceneImgEl && scene.heroImage && (sceneImgEl.getAttribute('data-sv-4k-scene-slug') !== scene.slug || sceneImgEl.getAttribute('data-sv-4k-scene-ca') !== caFlag)) {
-            var fbScene = scene.heroFallback || '/public/sv-copy/samples/scene-coffee-4000k.webp';
+            var fbScene = scene.heroFallback || cdnAsset('sv-copy/samples/scene-coffee-4000k.webp');
             sceneImgEl.setAttribute('data-sv-4k-scene-slug', scene.slug);
             sceneImgEl.setAttribute('data-sv-4k-scene-ca', caFlag);
             var applySceneImg = function () {

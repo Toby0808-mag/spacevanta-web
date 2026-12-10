@@ -48,6 +48,7 @@
     }, function (prev, action) {
       if (action.type === 'SET_POOL') return Object.assign({}, prev, { pool: action.pool });
       if (action.type === 'TOGGLE_DIET') return Object.assign({}, prev, { diet: prev.diet === action.diet ? '' : action.diet });
+      if (action.type === 'RESET_FILTERS') return Object.assign({}, prev, { pool: 'all', diet: '' });
       if (action.type === 'SET_ITEMS') return Object.assign({}, prev, { items: action.items });
       return prev;
     });
@@ -129,7 +130,8 @@
           thumb.className = 'sv-col-card-thumb';
           var img = document.createElement('img');
           img.className = 'sv-real-photo';
-          var fbUrl = (it.pool_number >= 4 ? '/public/sv-copy/samples/pool5-monogram-4000k.webp' : '/public/sv-copy/samples/home-hero-4000k.webp');
+          var rawFb = it.pool_number >= 4 ? 'sv-copy/samples/pool5-monogram-4000k.webp' : 'sv-copy/samples/home-hero-4000k.webp';
+          var fbUrl = (typeof global.__svResolveCdnAsset === 'function') ? global.__svResolveCdnAsset(rawFb) : rawFb;
           var resolvedSrc = (rt && typeof rt.resolveItemImage === 'function' ? rt.resolveItemImage(it) : '') || it.primary_image_url || it.image || (DEFAULT_ITEMS[idx % DEFAULT_ITEMS.length].image) || fbUrl;
           img.alt = it.title;
           if (rt && typeof rt.apply4kResponsiveImage === 'function') {
@@ -203,11 +205,32 @@
       var dietStr = slice.diet;
       function applyGridSlice() {
         grid._svFilterRaf = 0;
+        var visCount = 0;
         for (var ci = 0; ci < grid.children.length; ci++) {
           var cNode = grid.children[ci];
+          if (cNode.hasAttribute && cNode.hasAttribute('data-sv-col-empty')) continue;
           var matchPool = (poolStr === 'all' || cNode._svPool === poolStr);
           var matchDiet = (!dietStr || (cNode._svTags && cNode._svTags.indexOf(dietStr) !== -1));
-          cNode.hidden = !(matchPool && matchDiet);
+          var show = !!(matchPool && matchDiet);
+          cNode.hidden = !show;
+          if (show) visCount++;
+        }
+        var emptyEl = grid.querySelector('[data-sv-col-empty]');
+        if (visCount === 0) {
+          if (!emptyEl) {
+            emptyEl = document.createElement('div');
+            emptyEl.className = 'sv-col-empty';
+            emptyEl.setAttribute('data-sv-col-empty', 'true');
+            emptyEl.innerHTML = '<span><strong>No matching items in this filter combination.</strong> Reset category &amp; dietary chips to view the full Space Vanta catalog.</span>'
+              + '<button type="button" class="sv-btn sv-btn--solid" data-sv-col-reset>Reset All Filters</button>';
+            emptyEl.querySelector('[data-sv-col-reset]').addEventListener('click', function () {
+              s.dispatchSlice('collectionView', { type: 'RESET_FILTERS' });
+            });
+            grid.appendChild(emptyEl);
+          }
+          emptyEl.hidden = false;
+        } else if (emptyEl) {
+          emptyEl.hidden = true;
         }
       }
       if (grid.getAttribute('data-sv-col-mounted') === 'true' && global.requestAnimationFrame) {

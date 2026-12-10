@@ -111,6 +111,22 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
+    align-content: start;
+    grid-auto-rows: max-content;
+  }
+
+  .sv-col-empty {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 24px 28px;
+    border-radius: 14px;
+    border: 1px dashed var(--sv-border-warm);
+    background: var(--sv-surface-warm);
+    color: var(--sv-ink);
   }
 
   .sv-col-card {
@@ -257,12 +273,14 @@
 
   /* Run 1-A: Zero-CLS grid reservation + below-the-fold content-visibility: auto */
   .sv-col-grid {
-    min-height: 920px;
+    min-height: 360px;
+    align-content: start;
+    grid-auto-rows: max-content;
   }
 
   @media (min-width: 960px) {
     .sv-col-grid {
-      min-height: 2200px;
+      min-height: 560px;
     }
   }
 

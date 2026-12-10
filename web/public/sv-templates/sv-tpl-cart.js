@@ -15,13 +15,17 @@
   var pathname = (global.location && global.location.pathname) || '';
   if (/^(\/[a-z]{2,3}-[a-z]{2})?\/checkout(\/|$)/i.test(pathname)) return;
 
+  function cdnAsset(p) {
+    return (typeof global.__svResolveCdnAsset === 'function') ? global.__svResolveCdnAsset(p) : p;
+  }
+
   var DEFAULT_STANDALONE = [
-    { sku_id: 'SV-MTO-NICHE-01', title: 'Wall Niche Display Cabinet (Bespoke)', fulfillment_type: 'mto_bespoke', bundle_eligible: false, price_minor: 0, image: '/public/sv-copy/samples/pool4-tabletop-4000k.webp' },
+    { sku_id: 'SV-MTO-NICHE-01', title: 'Wall Niche Display Cabinet (Bespoke)', fulfillment_type: 'mto_bespoke', bundle_eligible: false, price_minor: 0, image: cdnAsset('sv-copy/samples/pool4-tabletop-4000k.webp') },
     { sku_id: '16077872741237729594831170', product_id: '16077872741237729594831170', title: '100% Dark Chocolate', fulfillment_type: 'air_only', bundle_eligible: false, price_minor: 1600, grams: 220, image: 'https://img.myshopline.com/image/store/1781249818214/img-mwdi4fw8-d2766f87.png?w=640&h=640' }
   ];
 
   var DEFAULT_CA_STANDALONE = [
-    { sku_id: 'SV-MTO-NICHE-01', title: 'Wall Niche Display Cabinet (Bespoke)', fulfillment_type: 'mto_bespoke', bundle_eligible: false, price_minor: 0, image: '/public/sv-copy/samples/pool4-tabletop-4000k.webp' }
+    { sku_id: 'SV-MTO-NICHE-01', title: 'Wall Niche Display Cabinet (Bespoke)', fulfillment_type: 'mto_bespoke', bundle_eligible: false, price_minor: 0, image: cdnAsset('sv-copy/samples/pool4-tabletop-4000k.webp') }
   ];
 
   function bootCartTemplate() {
@@ -117,12 +121,12 @@
         : [];
       var items = liveSlots.length ? liveSlots : (st.market === 'en-ca'
         ? [
-            { product_id: '16077903942110866329511170', sku_id: '16077903942110866329511170', title: 'Oil Painting Insulated Coffee Tumbler – 480ml', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: 3860, grams: 420, image: '/public/sv-copy/samples/pool5-monogram-4000k.webp' },
-            { product_id: '16078190337850230773211170', sku_id: '16078190337850230773211170', title: '0.1g Compact Pour-Over Coffee Scale with Timer', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: 13520, grams: 450, image: '/public/sv-copy/samples/home-hero-4000k.webp' }
+            { product_id: '16077903942110866329511170', sku_id: '16077903942110866329511170', title: 'Oil Painting Insulated Coffee Tumbler – 480ml', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: 3860, grams: 420, image: cdnAsset('sv-copy/samples/pool5-monogram-4000k.webp') },
+            { product_id: '16078190337850230773211170', sku_id: '16078190337850230773211170', title: '0.1g Compact Pour-Over Coffee Scale with Timer', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: 13520, grams: 450, image: cdnAsset('sv-copy/samples/home-hero-4000k.webp') }
           ]
         : [
-            { product_id: '16077903942110866329511170', sku_id: '16077903942110866329511170', title: 'Oil Painting Insulated Coffee Tumbler – 480ml', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: st.market === 'en-gb' ? 2240 : 2800, grams: 420, image: '/public/sv-copy/samples/scene-coffee-4000k.webp' },
-            { product_id: '16077872741237729594831170', sku_id: '16077872741237729594831170', title: '100% Dark Chocolate', pool_number: 5, fulfillment_type: 'air_only', bundle_eligible: true, freight_discount_eligible: false, price_minor: st.market === 'en-gb' ? 1280 : 1600, grams: 220, image: '/public/sv-copy/samples/scene-choco-4000k.webp' }
+            { product_id: '16077903942110866329511170', sku_id: '16077903942110866329511170', title: 'Oil Painting Insulated Coffee Tumbler – 480ml', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: st.market === 'en-gb' ? 2240 : 2800, grams: 420, image: cdnAsset('sv-copy/samples/scene-coffee-4000k.webp') },
+            { product_id: '16077872741237729594831170', sku_id: '16077872741237729594831170', title: '100% Dark Chocolate', pool_number: 5, fulfillment_type: 'air_only', bundle_eligible: true, freight_discount_eligible: false, price_minor: st.market === 'en-gb' ? 1280 : 1600, grams: 220, image: cdnAsset('sv-copy/samples/scene-choco-4000k.webp') }
           ]);
       if (rt && typeof rt.repriceBoxSlotsForMarket === 'function') {
         return rt.repriceBoxSlotsForMarket(items, st.market).slots;
@@ -457,7 +461,7 @@
           imgNode.alt = it.title || '';
           imgNode.width = 44;
           imgNode.height = 44;
-          var fb = it.fulfillment_type === 'air_only' ? '/public/sv-copy/samples/scene-choco-4000k.webp' : '/public/sv-copy/samples/pool5-monogram-4000k.webp';
+          var fb = cdnAsset(it.fulfillment_type === 'air_only' ? 'sv-copy/samples/scene-choco-4000k.webp' : 'sv-copy/samples/pool5-monogram-4000k.webp');
           if (imgNode.getAttribute('data-sv-bound-url') !== imgUrl) {
             imgNode.setAttribute('data-sv-bound-url', imgUrl);
             if (rt && typeof rt.apply4kResponsiveImage === 'function') {
@@ -676,7 +680,7 @@
           var resolvedBoxRows = boxItems.map(function (it) {
             var imgUrl = (rt && typeof rt.resolveItemImage === 'function') ? rt.resolveItemImage(it) : it.image;
             var resolvedFt = (rt && typeof rt.resolveItemFulfillment === 'function') ? rt.resolveItemFulfillment(it) : it.fulfillment_type;
-            return { it: it, imgUrl: imgUrl || '/public/sv-copy/samples/pool5-monogram-4000k.webp', ft: resolvedFt };
+            return { it: it, imgUrl: imgUrl || cdnAsset('sv-copy/samples/pool5-monogram-4000k.webp'), ft: resolvedFt };
           });
           var boxSig = resolvedBoxRows.map(function (r, idx) {
             return [idx < 6 ? 'E' : 'L', r.it.sku_id, r.it.price_minor, r.ft, r.imgUrl, st.market].join(':');
@@ -696,7 +700,7 @@
               ? (rt.repriceBoxSlotsForMarket([rawStIt], st.market).slots[0] || rawStIt)
               : rawStIt;
             var sImgUrl = (rt && typeof rt.resolveItemImage === 'function') ? rt.resolveItemImage(it) : it.image;
-            return { it: it, imgUrl: sImgUrl || (it.fulfillment_type === 'air_only' ? '/public/sv-copy/samples/scene-choco-4000k.webp' : '/public/sv-copy/samples/pool5-monogram-4000k.webp') };
+            return { it: it, imgUrl: sImgUrl || cdnAsset(it.fulfillment_type === 'air_only' ? 'sv-copy/samples/scene-choco-4000k.webp' : 'sv-copy/samples/pool5-monogram-4000k.webp') };
           });
           var standaloneSig = resolvedStandaloneRows.map(function (r, idx) {
             return [(visibleThumbIdx + idx) < 6 ? 'E' : 'L', r.it.sku_id, r.it.price_minor, r.it.fulfillment_type, r.imgUrl, st.market].join(':');

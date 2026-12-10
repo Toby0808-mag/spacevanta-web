@@ -1,0 +1,76 @@
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-peripheral.css" | asset_url() }}">
+<script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
+<script defer src="{{ "sv-templates/sv-tpl-peripheral.js" | asset_url() }}"></script>
+{{#component "sv-cdn-asset-map" /}}
+<script>
+(function () {
+  var mc = document.getElementById('MainContent');
+  if (!mc) return;
+  mc.setAttribute('data-sv-template', 'contact-v2');
+  mc.setAttribute('data-sv-layout', 'editorial-calm');
+  mc.setAttribute('data-sv-trust-mode', 'contact');
+})();
+</script>
+
+<div
+  data-sv-section="sv-page-contact-v2"
+  data-sv-template="contact-v2"
+  data-sv-sector="trust"
+  data-sv-r-level="Lv.1_EDITORIAL_CALM"
+  data-sv-editorial-width="760px"
+>
+  <div data-sv-seo-shell="isolated">
+    {{#component "sv-seo-head" seo_page_kind="trust-policy" seo_title=section.settings.seo_title_override seo_description=section.settings.seo_desc_override /}}
+  </div>
+
+  <div class="sv-periph-shell sv-periph-shell--editorial-760" data-sv-seo-shell="isolated">
+    <p class="sv-periph-kicker">CUSTOMER CARE · REAL PEOPLE, REAL HELP (12-HOUR REPLY)</p>
+    <h1 class="sv-periph-h1" data-sv-lcp="true">{{ page.title | default("Direct Customer Care & Dongguan Support Desk") }}</h1>
+
+    {{#if page.content && page.content != ""}}
+      <div class="sv-periph-richtext" data-sv-page-dynamic-content="true">
+        {{{ page.content }}}
+      </div>
+    {{#else /}}
+      <p class="sv-periph-lead">
+        Reach the <span translate="no" class="notranslate">Space Vanta</span> Dongguan fulfillment and craft desk directly for batch traceability lookups, DDP parcel updates, 7-day engraving requests, or transit claim resolution within 12 hours (Mon–Sat).
+      </p>
+
+      <div class="sv-policy-contact-grid">
+        <div class="sv-periph-callout" data-sv-trust-component="true">
+          <strong>Email Support</strong>
+          <p class="sv-support-email" style="margin: 6px 0 4px;">customer_service_center@spacevanta.com</p>
+          <p style="margin: 0; color: var(--sv-ink-muted); font-size: 14px;">Handled directly by our Dongguan customer-care desk within 12 hours (Mon–Sat).</p>
+        </div>
+        <div class="sv-periph-callout" data-sv-trust-component="true">
+          <strong>WhatsApp Direct Desk</strong>
+          <p style="margin: 6px 0 0; font-size: 14px; color: var(--sv-ink-muted);"><strong>+86 13377730863</strong> · Photo inspection for package seals, custom engraving proofs, and MTO dimension checks.</p>
+        </div>
+      </div>
+
+      <div class="sv-periph-callout" data-sv-trust-component="true" style="margin-top: 20px;">
+        <h2 style="margin: 0 0 8px; font-size: 18px;">Operating Entity &amp; Direct Claim Commitment</h2>
+        <p style="margin: 0; font-size: 14px; line-height: 1.7; color: var(--sv-ink-muted);">
+          Operated exclusively by <strong>Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd.</strong> (Dongguan, China · USCC: <strong>91441900MAD1567G0A</strong>). Verified transit damage or quality issues receive a direct refund without return shipping.
+        </p>
+      </div>
+    {{/if}}
+
+    <div class="sv-journal-links" style="border-top: none; padding-top: 16px;">
+      <a href="/pages/policies-international-shipping">Shipping &amp; DDP Guide</a>
+      <a href="/pages/lab-reports">Inspect Batch Lab Reports</a>
+      <a href="/pages/bundles">Build Your <span translate="no" class="notranslate">Bundle</span> Box</a>
+    </div>
+  </div>
+</div>
+
+{{#schema}}
+{
+  "name": "SV Page Contact v2",
+  "settings": [
+    { "type": "text", "id": "seo_title_override", "label": "SEO Title Override", "default": "" },
+    { "type": "text", "id": "seo_desc_override", "label": "SEO Description Override", "default": "" }
+  ],
+  "presets": [{ "name": "SV Page Contact v2" }]
+}
+{{/schema}}

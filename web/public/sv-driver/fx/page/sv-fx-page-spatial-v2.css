@@ -105,7 +105,7 @@
   html[data-sv-fx-tier="r1"] .sv-vision-portal-trigger, html[data-sv-perf-tier="P-C"] .sv-vision-portal-trigger { transition: none; animation: none; transform: none; }
   html[data-sv-vision-elevated="true"] { overflow: hidden; }
   html[data-sv-vision-elevated="true"] :is([data-sv-sfx2-hotspot], .sv-vision-portal-trigger *) { animation-play-state: paused; }
-  .sv-vision-chamber.sv-ascension-layer { position: fixed; inset: 0; z-index: 120; display: grid; grid-template-rows: auto 1fr; contain: layout paint style; background: radial-gradient(ellipse 64% 54% at 48% 46%, rgba(247, 241, 231, 0.11), transparent 72%), radial-gradient(circle, transparent 48%, rgba(29, 107, 255, 0.08)), var(--sv-gunmetal-deep); color: var(--sv-paper); overflow: hidden; touch-action: pan-y; padding: clamp(14px, 2.2vw, 32px) clamp(16px, 3.6vw, 56px); box-sizing: border-box; }
+  .sv-vision-chamber.sv-ascension-layer { position: fixed; inset: 0; z-index: 120; display: grid; grid-template-rows: auto 1fr; contain: strict; isolation: isolate; backface-visibility: hidden; background: var(--sv-gunmetal-deep); color: var(--sv-paper); overflow: hidden; touch-action: pan-y; padding: clamp(14px, 2.2vw, 32px) clamp(16px, 3.6vw, 56px); box-sizing: border-box; }
   [data-sv-vision-mode="static"].sv-vision-chamber { overflow-y: auto; }
   [data-sv-vision-phase="entering"] { opacity: 0; transform: translate3d(0, 14px, 0); transition: opacity 400ms var(--sv-ease-origin), transform 400ms var(--sv-ease-origin); }
   [data-sv-vision-phase="active"], [data-sv-vision-mode="static"] { opacity: 1; transform: none; }
@@ -136,7 +136,7 @@
   .svv-svg { width: 100%; height: 100%; overflow: hidden; display: block; }
   [data-sv-el="emblem"]:not([hidden]) { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
   .svv-st > [data-sv-z] > .svv-svg, .svv-st [data-sv-el] { position: absolute; inset: 0; margin: auto; }
-  @media (max-width: 2559px) { .sv-vision-chamber [data-sv-el] { will-change: transform, opacity; } }
+  @media (max-width: 2559px) { .sv-vision-chamber[data-sv-vision-open="true"]:not([data-sv-vision-settled="true"]) [data-sv-el] { will-change: transform, opacity; } }
   .sv-vision-chamber [hidden], .svv-st > [data-sv-z][hidden], [data-sv-vision-act="4"] :is([data-sv-z="orbit"], [data-sv-z="hero"] > :not([data-sv-el="emblem"])) { display: none; }
   .svv-dh { opacity: 0.24; }
   .svv-cp { display: grid; gap: 10px; justify-items: center; text-align: center; max-width: 72ch; margin: 0 auto; }

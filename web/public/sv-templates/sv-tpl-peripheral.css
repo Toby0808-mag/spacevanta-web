@@ -931,9 +931,43 @@
   [data-sv-template="lab-reports-v2"] :where(a, button, input, select, summary):focus-visible,
   [data-sv-template="trust-policy-v2"] :where(a, button, input, select, summary):focus-visible,
   [data-sv-template="about-v2"] :where(a, button, input, select, summary):focus-visible,
+  [data-sv-template="contact-v2"] :where(a, button, input, select, summary):focus-visible,
   [data-sv-template="journal-v2"] :where(a, button, input, select, summary):focus-visible,
   [data-sv-template="system-v2"] :where(a, button, input, select, summary):focus-visible {
     outline: 2px solid var(--sv-ink);
     outline-offset: 2px;
+  }
+
+  [data-sv-template="contact-v2"] {
+    background: var(--sv-paper);
+    color: var(--sv-ink);
+    padding: 36px 0 64px;
+  }
+
+  .sv-periph-richtext {
+    font-size: 15px;
+    line-height: 1.72;
+    color: var(--sv-ink);
+    display: grid;
+    gap: 14px;
+  }
+
+  .sv-periph-richtext :where(h2, h3) {
+    margin: 14px 0 4px;
+    color: var(--sv-ink);
+  }
+
+  .sv-periph-richtext :where(p, ul, ol) {
+    margin: 0;
+  }
+
+  .sv-periph-richtext a {
+    color: var(--sv-seam);
+    text-underline-offset: 3px;
+  }
+
+  .sv-brand-mark-svg {
+    display: block;
+    flex-shrink: 0;
   }
 }

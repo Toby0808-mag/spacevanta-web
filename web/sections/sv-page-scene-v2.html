@@ -13,6 +13,7 @@
 <script defer src="{{ "sv-templates/sv-tactile-physics-kernel.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-spatial-preset-registry.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-spatial-foundation-v2.js" | asset_url() }}"></script>
+{{#component "sv-cdn-asset-map" /}}
 
 <div
   data-sv-section="sv-page-scene-v2"
@@ -57,7 +58,7 @@
             class="sv-real-photo"
             data-sv-scene-hero-img
             src="https://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=1200&h=1200"
-            data-sv-fallback-src="/public/sv-copy/samples/scene-coffee-4000k.webp"
+            data-sv-fallback-src="{{ "sv-copy/samples/scene-coffee-4000k.webp" | asset_url() }}"
             onerror="if(this.dataset.svFallbackSrc&&!this.dataset.svFallbackTried){this.dataset.svFallbackTried='1';this.src=this.dataset.svFallbackSrc;}"
             alt="Sunlit lifestyle tabletop routine showcase"
             width="1280"

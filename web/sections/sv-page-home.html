@@ -13,6 +13,7 @@
 <script defer src="{{ "sv-templates/sv-tactile-physics-kernel.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-spatial-preset-registry.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-spatial-foundation-v2.js" | asset_url() }}"></script>
+{{#component "sv-cdn-asset-map" /}}
 
 <div
   data-sv-section="sv-page-home"
@@ -34,7 +35,7 @@
             <img
               class="sv-real-photo"
               src="{{ section.settings.hero_image_url }}"
-              data-sv-fallback-src="/public/sv-copy/samples/home-hero-4000k.webp"
+              data-sv-fallback-src="{{ "sv-copy/samples/home-hero-4000k.webp" | asset_url() }}"
               onerror="if(this.dataset.svFallbackSrc&&!this.dataset.svFallbackTried){this.dataset.svFallbackTried='1';this.src=this.dataset.svFallbackSrc;}"
               alt="Sunlit Space Vanta tabletop stoneware and pantry living"
               width="1200"
@@ -46,8 +47,8 @@
             <img
               class="sv-real-photo"
               data-sv-home-hero-img
-              src="{{#if request.locale.iso_code == "en-CA"}}/public/sv-copy/samples/mto-matcha-4000k.webp{{#else /}}https://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=1200&h=1200{{/if}}"
-              data-sv-fallback-src="{{#if request.locale.iso_code == "en-CA"}}/public/sv-copy/samples/mto-matcha-4000k.webp{{#else /}}/public/sv-copy/samples/home-hero-4000k.webp{{/if}}"
+              src="{{#if request.locale.iso_code == "en-CA"}}{{ "sv-copy/samples/mto-matcha-4000k.webp" | asset_url() }}{{#else /}}https://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=1200&h=1200{{/if}}"
+              data-sv-fallback-src="{{#if request.locale.iso_code == "en-CA"}}{{ "sv-copy/samples/mto-matcha-4000k.webp" | asset_url() }}{{#else /}}{{ "sv-copy/samples/home-hero-4000k.webp" | asset_url() }}{{/if}}"
               onerror="if(this.dataset.svFallbackSrc&&!this.dataset.svFallbackTried){this.dataset.svFallbackTried='1';this.src=this.dataset.svFallbackSrc;}"
               alt="{{#if request.locale.iso_code == "en-CA"}}Handcrafted ceramic matcha bowl, bamboo whisk, and compact bar tools on warm tabletop{{#else /}}Manual Coffee Grinder and sunlit morning tabletop setup{{/if}}"
               width="1200"
@@ -76,14 +77,14 @@
               </div>
               <h3 data-sv-hp-title>A full coffee bar on 30cm of counter.</h3>
               <p data-sv-hp-copy>Paired single-origin beans, a 40-step burr grinder, and a ceramic tumbler. Take the full setup or swap any piece.</p>
-              <a class="sv-home-hotspot-cta" data-sv-hp-cta href="/pages/routines?preset=morning-desk&amp;from=home-hero">See This <span translate="no" class="notranslate">Scene</span></a>
+              <a class="sv-home-hotspot-cta" data-sv-hp-cta href="/pages/scene?preset=morning-desk&amp;from=home-hero">See This <span translate="no" class="notranslate">Scene</span></a>
             </div>
           </div>
         </div>
 
         <div class="sv-home-hero__card sv-wave-z2 sv-glass-zfront" data-sv-depth="L2-float" data-sv-seo-shell="isolated">
           <div class="sv-home-hero__brand" data-sv-logo-mark="sv-primary" data-sv-fx-carrier="inline:brand-logo-seam">
-            <img src="/public/sv-brand/sv-logo-primary-transparent.png" alt="Space Vanta" width="28" height="28" decoding="async">
+            <svg class="sv-brand-mark-svg" viewBox="250 195 650 705" width="28" height="28" role="img" aria-label="Space Vanta" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="svHomeG1" x1="20%" y1="0%" x2="80%" y2="100%"><stop offset="0%" stop-color="rgb(219, 217, 218)"/><stop offset="45%" stop-color="rgb(176, 180, 189)"/><stop offset="100%" stop-color="rgb(111, 115, 127)"/></linearGradient><linearGradient id="svHomeG2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="rgb(75, 79, 90)"/><stop offset="100%" stop-color="rgb(49, 53, 64)"/></linearGradient><linearGradient id="svHomeG3" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="rgb(242, 241, 240)"/><stop offset="100%" stop-color="rgb(162, 166, 176)"/></linearGradient><linearGradient id="svHomeSeam" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="rgb(229, 255, 255)"/><stop offset="55%" stop-color="rgb(29, 107, 255)"/><stop offset="100%" stop-color="rgb(10, 108, 245)"/></linearGradient></defs><polygon points="270,350 475,212 752,212 872,330 622,422 440,390" fill="url(#svHomeG1)"/><polygon points="270,350 440,390 622,422 490,468 270,404" fill="url(#svHomeG2)"/><polygon points="482,456 628,414 868,360 868,690 688,880 510,880 398,748 530,680 688,630" fill="url(#svHomeG3)"/><polygon points="348,602 478,602 585,786 672,626 738,626 600,880 510,880" fill="url(#svHomeG2)"/><path d="M 332,374 L 626,422 L 848,378" fill="none" stroke="url(#svHomeSeam)" stroke-width="4" stroke-linecap="round"/><path d="M 412,616 L 560,842 L 708,616" fill="none" stroke="rgb(229, 255, 255)" stroke-width="2" stroke-opacity="0.72" stroke-linecap="round"/></svg>
             <p class="sv-eyebrow" data-sv-home-hero-eyebrow style="margin:0;"><span translate="no" class="notranslate">SpaceVanta</span> · {{#if request.locale.iso_code == "en-CA"}}DONGGUAN TABLETOP &amp; CRAFT STUDIO{{#else /}}DONGGUAN PANTRY &amp; TABLETOP STUDIO{{/if}}</p>
           </div>
           <h1 class="sv-display-h1 sv-copy-reveal is-settled" data-sv-editorial-display="true" data-sv-lcp="true">Good mornings, packed into one box.</h1>
@@ -91,7 +92,7 @@
             {{#if request.locale.iso_code == "en-CA"}}Compact bar tools, stoneware vessels, and 48-hour custom studio pieces built for real apartment counters.{{#else /}}Specialty coffee, clean-label breakfasts, and compact bar tools that fit real apartment counters.{{/if}}
           </p>
           <div class="sv-home-hero__ctas sv-wave-zpin sv-glass-zpin" data-sv-zone="Z1">
-            <a class="sv-btn sv-btn--solid sv-tactile-target" href="/pages/routines?from=home-hero">Explore <span translate="no" class="notranslate">Scene</span> Setups</a>
+            <a class="sv-btn sv-btn--solid sv-tactile-target" href="/pages/scene?from=home-hero">Explore <span translate="no" class="notranslate">Scene</span> Setups</a>
             <a class="sv-btn sv-btn--ghost sv-tactile-target" href="/pages/bundles?from=home-hero">Build Your <span translate="no" class="notranslate">Bundle</span> (5–10% Off)</a>
           </div>
           <div class="sv-home-hero__meta" data-sv-trust-component="true">
@@ -102,7 +103,7 @@
       </div>
 
       <nav class="sv-home-funnel" data-sv-fx-carrier="inline:hero-ecosystem-funnel" data-sv-home-funnel aria-label="Space Vanta Ecosystem">
-        <a class="sv-home-funnel__item" href="/pages/routines?from=home-hero">
+        <a class="sv-home-funnel__item" href="/pages/scene?from=home-hero">
           <strong translate="no" class="notranslate">Scene</strong>
           <span>Pre-matched setups</span>
         </a>
@@ -130,7 +131,7 @@
           <h2 class="sv-section-h2 sv-copy-reveal" data-sv-editorial-display="true" data-sv-fx="typo-curtain">Checked by Hand. Labeled in English. Verified by Batch.</h2>
         </div>
         <p class="sv-muted sv-copy-reveal" data-sv-fx="typo-stagger">
-          Every box is inspected, labeled in English, and sealed by our own Dongguan team before departure. <a href="/pages/quality-lab-reports">Inspect Batch Lab Reports</a>.
+          Every box is inspected, labeled in English, and sealed by our own Dongguan team before departure. <a href="/pages/lab-reports">Inspect Batch Lab Reports</a>.
         </p>
       </div>
 
@@ -140,7 +141,7 @@
             <img
               class="sv-real-photo"
               src="https://img.myshopline.com/image/store/1781249818214/img-mvz06zqu-aa8962cc.png?w=2048&h=2048"
-              data-sv-fallback-src="/public/sv-copy/samples/scene-choco-4000k.webp"
+              data-sv-fallback-src="{{ "sv-copy/samples/scene-choco-4000k.webp" | asset_url() }}"
               onerror="if(this.dataset.svFallbackSrc&&!this.dataset.svFallbackTried){this.dataset.svFallbackTried='1';this.src=this.dataset.svFallbackSrc;}"
               alt="Batch-tested handmade filled chocolate box on 4000K warm tabletop"
               width="480"
@@ -149,7 +150,7 @@
             >
           </div>
           <h3>01 · Batch-Tested Quality</h3>
-          <p>Independent CNAS &amp; PONY reports open to inspect by batch on our <a href="/pages/quality-lab-reports">Lab Reports Archive</a>.</p>
+          <p>Independent CNAS &amp; PONY reports open to inspect by batch on our <a href="/pages/lab-reports">Lab Reports Archive</a>.</p>
         </figure>
 
         <figure class="sv-editorial-figure sv-editorial-figure--offset">
@@ -157,7 +158,7 @@
             <img
               class="sv-real-photo sv-real-photo--clean-studio"
               src="https://img.myshopline.com/image/store/1781249818214/01-main-22.jpg?w=2048&h=2048"
-              data-sv-fallback-src="/public/sv-copy/samples/pool5-monogram-4000k.webp"
+              data-sv-fallback-src="{{ "sv-copy/samples/pool5-monogram-4000k.webp" | asset_url() }}"
               onerror="if(this.dataset.svFallbackSrc&&!this.dataset.svFallbackTried){this.dataset.svFallbackTried='1';this.src=this.dataset.svFallbackSrc;}"
               alt="Minimalist ceramic-lined oat insulated tumbler inspected for English labeling"
               width="480"
@@ -174,7 +175,7 @@
             <img
               class="sv-real-photo sv-real-photo--clean-studio"
               src="https://img.myshopline.com/image/store/1781249818214/01-main-17.jpg?w=2048&h=2048"
-              data-sv-fallback-src="/public/sv-copy/samples/home-hero-4000k.webp"
+              data-sv-fallback-src="{{ "sv-copy/samples/home-hero-4000k.webp" | asset_url() }}"
               onerror="if(this.dataset.svFallbackSrc&&!this.dataset.svFallbackTried){this.dataset.svFallbackTried='1';this.src=this.dataset.svFallbackSrc;}"
               alt="Compact two-tier bamboo coffee counter shelf packed in one parcel"
               width="480"
@@ -211,7 +212,7 @@
             class="sv-real-photo"
             data-sv-home-scene-img
             src="https://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=1200&h=1200"
-            data-sv-fallback-src="/public/sv-copy/samples/scene-coffee-4000k.webp"
+            data-sv-fallback-src="{{ "sv-copy/samples/scene-coffee-4000k.webp" | asset_url() }}"
             onerror="if(this.dataset.svFallbackSrc&&!this.dataset.svFallbackTried){this.dataset.svFallbackTried='1';this.src=this.dataset.svFallbackSrc;}"
             alt="Sunlit Space Vanta morning pour-over tabletop scene"
             width="800"
@@ -284,7 +285,7 @@
             Engraved in 48 hours at our Dongguan workshop and co-shipped in your 7-day <span translate="no" class="notranslate">Bundle</span> box, or request bespoke work with $0 deposit and 72-hour engineer confirmation.
           </p>
           <div>
-            <a class="sv-btn sv-btn--ghost sv-tactile-target" href="/pages/mto">Open Custom Studio</a>
+            <a class="sv-btn sv-btn--ghost sv-tactile-target" href="/pages/made-to-order">Open Custom Studio</a>
           </div>
         </div>
 

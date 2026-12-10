@@ -10,9 +10,13 @@
   var pathname = (global.location && global.location.pathname) || '';
   if (/^(\/[a-z]{2,3}-[a-z]{2})?\/checkout(\/|$)/i.test(pathname)) return;
 
+  function cdnAsset(p) {
+    return (typeof global.__svResolveCdnAsset === 'function') ? global.__svResolveCdnAsset(p) : p;
+  }
+
   var CA_NONFOOD_HERO_SRC = 'https://img.myshopline.com/image/store/1781249818214/01-main-17.jpg?w=2048&h=2048';
-  var CA_NONFOOD_FALLBACK = '/public/sv-copy/samples/pool4-tabletop-4000k.webp';
-  var GLOBAL_HERO_FALLBACK = '/public/sv-copy/samples/scene-choco-4000k.webp';
+  var CA_NONFOOD_FALLBACK = cdnAsset('sv-copy/samples/pool4-tabletop-4000k.webp');
+  var GLOBAL_HERO_FALLBACK = cdnAsset('sv-copy/samples/scene-choco-4000k.webp');
 
   function wrapBrandTerms(text) {
     var safe = String(text || '')

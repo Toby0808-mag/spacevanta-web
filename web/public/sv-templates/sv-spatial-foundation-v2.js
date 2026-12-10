@@ -132,7 +132,7 @@
       fulfillment_type: 'mto_express',
       price_minor: 2200,
       image: 'https://img.myshopline.com/image/store/1781249818214/01-main-22.jpg?w=1024&h=1024',
-      fallback: '/public/sv-copy/samples/pool5-monogram-4000k.webp'
+      fallback: 'sv-copy/samples/pool5-monogram-4000k.webp'
     },
     {
       sku_id: '16078190337955927227031170',
@@ -142,7 +142,7 @@
       fulfillment_type: 'mto_express',
       price_minor: 3600,
       image: 'https://img.myshopline.com/image/store/1781249818214/01-main-25.jpg?w=1024&h=1024',
-      fallback: '/public/sv-copy/samples/mto-matcha-4000k.webp'
+      fallback: 'sv-copy/samples/mto-matcha-4000k.webp'
     },
     {
       sku_id: '16077342851613744237041170',
@@ -152,7 +152,7 @@
       fulfillment_type: 'mto_express',
       price_minor: 4200,
       image: 'https://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=1024&h=1024',
-      fallback: '/public/sv-copy/samples/home-hero-4000k.webp'
+      fallback: 'sv-copy/samples/home-hero-4000k.webp'
     }
   ];
 
@@ -204,21 +204,22 @@
   }
 
   function resolveLocalSample(item, skuId) {
+    var cdnAsset = function (p) { return (typeof global.__svResolveCdnAsset === 'function') ? global.__svResolveCdnAsset(p) : p; };
     var it = item || {};
-    if (it.fallback) return it.fallback;
+    if (it.fallback) return cdnAsset(it.fallback);
     var title = String(it.title || '').toLowerCase();
     var id = String(skuId || it.product_id || it.sku_id || '');
-    if (title.indexOf('tumbler') !== -1 && title.indexOf('monogram') !== -1) return '/public/sv-copy/samples/pool5-monogram-4000k.webp';
-    if (title.indexOf('oil painting') !== -1 || id === '16077903942110866329511170') return '/public/sv-copy/samples/scene-coffee-4000k.webp';
-    if (title.indexOf('chocolate') !== -1 || id === '16075695105851478577721170' || id === '16077872741237729594831170') return '/public/sv-copy/samples/scene-choco-4000k.webp';
-    if (title.indexOf('matcha') !== -1 && title.indexOf('dehua') !== -1) return '/public/sv-copy/samples/mto-matcha-4000k.webp';
+    if (title.indexOf('tumbler') !== -1 && title.indexOf('monogram') !== -1) return cdnAsset('sv-copy/samples/pool5-monogram-4000k.webp');
+    if (title.indexOf('oil painting') !== -1 || id === '16077903942110866329511170') return cdnAsset('sv-copy/samples/scene-coffee-4000k.webp');
+    if (title.indexOf('chocolate') !== -1 || id === '16075695105851478577721170' || id === '16077872741237729594831170') return cdnAsset('sv-copy/samples/scene-choco-4000k.webp');
+    if (title.indexOf('matcha') !== -1 && title.indexOf('dehua') !== -1) return cdnAsset('sv-copy/samples/mto-matcha-4000k.webp');
     var p = Number(it.pool_number || 0);
-    if (p === 1) return '/public/sv-copy/samples/pool1-coffee-4000k.webp';
-    if (p === 2) return '/public/sv-copy/samples/pool2-oats-4000k.webp';
-    if (p === 3) return '/public/sv-copy/samples/pool3-snack-4000k.webp';
-    if (p === 4) return '/public/sv-copy/samples/pool4-tabletop-4000k.webp';
-    if (p === 5) return '/public/sv-copy/samples/home-hero-4000k.webp';
-    return '/public/sv-copy/samples/home-hero-4000k.webp';
+    if (p === 1) return cdnAsset('sv-copy/samples/pool1-coffee-4000k.webp');
+    if (p === 2) return cdnAsset('sv-copy/samples/pool2-oats-4000k.webp');
+    if (p === 3) return cdnAsset('sv-copy/samples/pool3-snack-4000k.webp');
+    if (p === 4) return cdnAsset('sv-copy/samples/pool4-tabletop-4000k.webp');
+    if (p === 5) return cdnAsset('sv-copy/samples/home-hero-4000k.webp');
+    return cdnAsset('sv-copy/samples/home-hero-4000k.webp');
   }
 
   function buildThumbHtml(cls, item, skuId, altText) {
@@ -709,16 +710,16 @@
    * 5. Spatial Render Layout & Sub-Kernel Bridge (SVSpatialRenderKernel v2.5.0)
    * ========================================================================== */
   var ATLAS_TILES = [
-    { tile: 0, label: 'COFFEE ROAST', src: '/public/sv-copy/samples/pool1-coffee-4000k.webp', bg: 'rgb(239, 228, 214)', ink: 'rgb(58, 39, 29)' },
-    { tile: 1, label: 'MORNING OATS', src: '/public/sv-copy/samples/pool2-oats-4000k.webp', bg: 'rgb(239, 236, 226)', ink: 'rgb(69, 63, 48)' },
-    { tile: 2, label: 'CLEAN SNACKS', src: '/public/sv-copy/samples/pool3-snack-4000k.webp', bg: 'rgb(239, 236, 226)', ink: 'rgb(69, 63, 48)' },
-    { tile: 3, label: 'TABLETOP BAR', src: '/public/sv-copy/samples/pool4-tabletop-4000k.webp', bg: 'rgb(233, 230, 224)', ink: 'rgb(54, 59, 66)' },
-    { tile: 4, label: 'ARTISAN TUMBLER', src: '/public/sv-copy/samples/scene-coffee-4000k.webp', bg: 'rgb(239, 228, 214)', ink: 'rgb(58, 39, 29)' },
-    { tile: 5, label: 'COCOA GIFT BOX', src: '/public/sv-copy/samples/scene-choco-4000k.webp', bg: 'rgb(243, 233, 220)', ink: 'rgb(92, 64, 32)' },
-    { tile: 6, label: 'DEHUA MATCHA', src: '/public/sv-copy/samples/mto-matcha-4000k.webp', bg: 'rgb(243, 233, 220)', ink: 'rgb(92, 64, 32)' },
-    { tile: 7, label: 'MONOGRAM CUP', src: '/public/sv-copy/samples/pool5-monogram-4000k.webp', bg: 'rgb(243, 233, 220)', ink: 'rgb(92, 64, 32)' },
-    { tile: 8, label: 'BURR GRINDER', src: '/public/sv-copy/samples/home-hero-4000k.webp', bg: 'rgb(233, 230, 224)', ink: 'rgb(37, 35, 33)' }
-  ];
+    { tile: 0, label: 'COFFEE ROAST', src: 'sv-copy/samples/pool1-coffee-4000k.webp', bg: 'rgb(239, 228, 214)', ink: 'rgb(58, 39, 29)' },
+    { tile: 1, label: 'MORNING OATS', src: 'sv-copy/samples/pool2-oats-4000k.webp', bg: 'rgb(239, 236, 226)', ink: 'rgb(69, 63, 48)' },
+    { tile: 2, label: 'CLEAN SNACKS', src: 'sv-copy/samples/pool3-snack-4000k.webp', bg: 'rgb(239, 236, 226)', ink: 'rgb(69, 63, 48)' },
+    { tile: 3, label: 'TABLETOP BAR', src: 'sv-copy/samples/pool4-tabletop-4000k.webp', bg: 'rgb(233, 230, 224)', ink: 'rgb(54, 59, 66)' },
+    { tile: 4, label: 'ARTISAN TUMBLER', src: 'sv-copy/samples/scene-coffee-4000k.webp', bg: 'rgb(239, 228, 214)', ink: 'rgb(58, 39, 29)' },
+    { tile: 5, label: 'COCOA GIFT BOX', src: 'sv-copy/samples/scene-choco-4000k.webp', bg: 'rgb(243, 233, 220)', ink: 'rgb(92, 64, 32)' },
+    { tile: 6, label: 'DEHUA MATCHA', src: 'sv-copy/samples/mto-matcha-4000k.webp', bg: 'rgb(243, 233, 220)', ink: 'rgb(92, 64, 32)' },
+    { tile: 7, label: 'MONOGRAM CUP', src: 'sv-copy/samples/pool5-monogram-4000k.webp', bg: 'rgb(243, 233, 220)', ink: 'rgb(92, 64, 32)' },
+    { tile: 8, label: 'BURR GRINDER', src: 'sv-copy/samples/home-hero-4000k.webp', bg: 'rgb(233, 230, 224)', ink: 'rgb(37, 35, 33)' }
+  ].map(function (t) { return Object.assign({}, t, { src: (typeof global.__svResolveCdnAsset === 'function') ? global.__svResolveCdnAsset(t.src) : t.src }); });
 
   function resolveTileIdForItem(item, skuId) {
     var sSample = resolveLocalSample(item, skuId);
@@ -1007,7 +1008,7 @@
     el.innerHTML = ''
       + '<header class="sv-asc-topbar">'
       + '  <div class="sv-asc-title-group">'
-      + '    <span data-sv-logo-mark="sv-primary" data-sv-fx-carrier="inline:brand-logo-seam" style="padding:2px;"><img src="/public/sv-brand/sv-logo-primary-transparent.png" alt="" aria-hidden="true" width="22" height="22" style="width:22px;height:22px;object-fit:contain;"></span>'
+      + '    <span data-sv-logo-mark="sv-primary" data-sv-fx-carrier="inline:brand-logo-seam" style="padding:2px;display:inline-flex;align-items:center;"><svg class="sv-brand-mark-svg" viewBox="250 195 650 705" width="22" height="22" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><polygon points="270,350 475,212 752,212 872,330 622,422 440,390" fill="rgb(176, 180, 189)"/><polygon points="270,350 440,390 622,422 490,468 270,404" fill="rgb(49, 53, 64)"/><polygon points="482,456 628,414 868,360 868,690 688,880 510,880 398,748 530,680 688,630" fill="rgb(242, 241, 240)"/><polygon points="348,602 478,602 585,786 672,626 738,626 600,880 510,880" fill="rgb(49, 53, 64)"/><path d="M 332,374 L 626,422 L 848,378" fill="none" stroke="rgb(29, 107, 255)" stroke-width="4" stroke-linecap="round"/></svg></span>'
       + '    <h2 class="sv-asc-title" data-sv-editorial-display="true" data-sv-asc-heading>Build Your Everyday Box</h2>'
       + '    <div class="sv-asc-top-switcher" data-sv-asc-top-switcher></div>'
       + '  </div>'
@@ -2318,8 +2319,8 @@
 
     SVGlobalSmartShell.init();
     SVGlobalSmartShell.registerEcoModule('bundle', ['3d-tray', 'instanced-38-cards', 'drag-snap-flick'], 'bundleView', ['/pages/bundles']);
-    SVGlobalSmartShell.registerEcoModule('mto', ['3d-workbench', '7day-express-to-bundle', 'bespoke-quote'], 'mtoDraft', ['/pages/mto', '/pages/made-to-order']);
-    SVGlobalSmartShell.registerEcoModule('scene', ['1-hero-plus-n-cards', 'overlabel-inspector'], 'sceneView', ['/pages/routines', '/pages/scene']);
+    SVGlobalSmartShell.registerEcoModule('mto', ['3d-workbench', '7day-express-to-bundle', 'bespoke-quote'], 'mtoDraft', ['/pages/made-to-order']);
+    SVGlobalSmartShell.registerEcoModule('scene', ['1-hero-plus-n-cards', 'overlabel-inspector'], 'sceneView', ['/pages/scene']);
 
     var triggers = document.querySelectorAll('[data-sv-ascend-trigger]');
     Array.prototype.forEach.call(triggers, function (btn) {

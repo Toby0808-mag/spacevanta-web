@@ -7,6 +7,7 @@
 <script defer src="{{ "sv-driver/fx/component/sv-fx-sfx2-components.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-tpl-peripheral.js" | asset_url() }}"></script>
+{{#component "sv-cdn-asset-map" /}}
 
 <div
   data-sv-section="sv-page-journal-v2"
@@ -49,7 +50,7 @@
     <div class="sv-journal-grid" data-sv-fx-carrier="inline:editorial-stagger">
       <article class="sv-journal-card">
         <div class="sv-journal-card__media">
-          <img src="/public/sv-copy/samples/home-hero-4000k.webp" alt="Compact 30cm countertop pour-over coffee grinder station" width="320" height="240" decoding="async">
+          <img src="{{ "sv-copy/samples/home-hero-4000k.webp" | asset_url() }}" alt="Compact 30cm countertop pour-over coffee grinder station" width="320" height="240" decoding="async">
         </div>
         <div class="sv-journal-card__body">
           <p class="sv-periph-kicker">GUIDE 01 · 30CM NARROW COUNTERTOP</p>
@@ -58,7 +59,7 @@
             Pair a vertical 40-setting manual burr grinder, a tailored water-repellent bar runner, and compact stoneware vessels to keep clutter off tight urban counters while preserving warm morning workflow calm.
           </p>
           <div class="sv-journal-links">
-            <a href="/pages/routines">Shop Morning <span translate="no" class="notranslate">Scene</span></a>
+            <a href="/pages/scene">Shop Morning <span translate="no" class="notranslate">Scene</span></a>
             <a href="/pages/bundles">Load into <span translate="no" class="notranslate">Bundle</span></a>
           </div>
         </div>
@@ -66,7 +67,7 @@
 
       <article class="sv-journal-card">
         <div class="sv-journal-card__media">
-          <img src="/public/sv-copy/samples/mto-matcha-4000k.webp" alt="Embossed stoneware tea bowl and bamboo whisk studio set" width="320" height="240" decoding="async">
+          <img src="{{ "sv-copy/samples/mto-matcha-4000k.webp" | asset_url() }}" alt="Embossed stoneware tea bowl and bamboo whisk studio set" width="320" height="240" decoding="async">
         </div>
         <div class="sv-journal-card__body">
           <p class="sv-periph-kicker">GUIDE 02 · 30-SECOND BREW RITUAL</p>
@@ -75,7 +76,7 @@
             How single-origin Ethiopian Gesha drip bags, aged Chenpi dark roast sachets, and portion-packed oat clusters turn rushed mornings into a repeatable, zero-added-sugar ritual.
           </p>
           <div class="sv-journal-links">
-            <a href="/pages/routines">View <span translate="no" class="notranslate">Scene</span> Routines</a>
+            <a href="/pages/scene">View <span translate="no" class="notranslate">Scene</span> Routines</a>
             <a href="/pages/bundles">Customize in <span translate="no" class="notranslate">Bundle</span></a>
           </div>
         </div>
@@ -83,7 +84,7 @@
 
       <article class="sv-journal-card">
         <div class="sv-journal-card__media">
-          <img src="/public/sv-copy/samples/scene-choco-4000k.webp" alt="Handmade dark chocolate tasting box in warm studio light" width="320" height="240" decoding="async">
+          <img src="{{ "sv-copy/samples/scene-choco-4000k.webp" | asset_url() }}" alt="Handmade dark chocolate tasting box in warm studio light" width="320" height="240" decoding="async">
         </div>
         <div class="sv-journal-card__body">
           <p class="sv-periph-kicker">GUIDE 03 · SAVORY HIGH-FIBER PANTRY</p>
@@ -92,7 +93,7 @@
             Skip sugar spikes with 100% plant-based oat bran sachets, black sesame snack balls, and matcha nut crisps, batch-tested under CNAS/PONY standards and consolidated into one DDP parcel.
           </p>
           <div class="sv-journal-links">
-            <a href="/pages/routines">Explore Afternoon <span translate="no" class="notranslate">Scene</span></a>
+            <a href="/pages/scene">Explore Afternoon <span translate="no" class="notranslate">Scene</span></a>
             <a href="/pages/bundles">Build 3–6 pc <span translate="no" class="notranslate">Bundle</span></a>
           </div>
         </div>

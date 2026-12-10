@@ -211,8 +211,12 @@
     return normalizeFulfillmentType(enriched.fulfillment_type || enriched.fulfillmentType || enriched.shippingClass);
   }
 
+  function cdnAsset(p) {
+    return (typeof global.__svResolveCdnAsset === 'function') ? global.__svResolveCdnAsset(p) : p;
+  }
+
   function resolveItemImage(it) {
-    if (!it || typeof it !== 'object') return '/public/sv-copy/samples/pool5-monogram-4000k.webp';
+    if (!it || typeof it !== 'object') return cdnAsset('sv-copy/samples/pool5-monogram-4000k.webp');
     var pid = String(it.product_id || it.sku_id || it.skuId || '');
     var handle = String(it.handle || '');
     var portItem = (global.SVModelDataPort && typeof global.SVModelDataPort.getItemById === 'function' && pid)
@@ -238,10 +242,10 @@
     }
     var poolNum = Number(it.pool_number || (live && live.pool_number) || (c03 && c03.pool_number) || 4);
     var ft = String(it.fulfillment_type || (live && live.fulfillment_type) || '');
-    if (ft === 'air_only' || poolNum === 2 || poolNum === 3) return '/public/sv-copy/samples/scene-choco-4000k.webp';
-    if (poolNum === 1) return '/public/sv-copy/samples/scene-coffee-4000k.webp';
-    if (poolNum === 5 || ft === 'mto_express') return '/public/sv-copy/samples/pool5-monogram-4000k.webp';
-    return '/public/sv-copy/samples/pool5-monogram-4000k.webp';
+    if (ft === 'air_only' || poolNum === 2 || poolNum === 3) return cdnAsset('sv-copy/samples/scene-choco-4000k.webp');
+    if (poolNum === 1) return cdnAsset('sv-copy/samples/scene-coffee-4000k.webp');
+    if (poolNum === 5 || ft === 'mto_express') return cdnAsset('sv-copy/samples/pool5-monogram-4000k.webp');
+    return cdnAsset('sv-copy/samples/pool5-monogram-4000k.webp');
   }
 
   function isCompanionItem(it) {

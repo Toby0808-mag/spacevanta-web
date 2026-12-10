@@ -204,14 +204,19 @@
       }, !!instant);
     }
 
+    function cdnAsset(p) {
+      return (typeof global.__svResolveCdnAsset === 'function') ? global.__svResolveCdnAsset(p) : (PUBLIC_BASE + String(p || '').replace(/^\/+/, ''));
+    }
+
     function satCardsForCurrentState() {
       var p = port();
       var mk = function (prod, id, fbRel, title, sens, batch) {
         var it = p && p.getItemById ? p.getItemById(id) : null;
+        var resolvedUrl = cdnAsset(fbRel);
         var item = Object.assign({
-          sku_id: id, title: title, subtitle_sensory: sens, lab_batch_id: batch, is_food: false, clean_override_url: PUBLIC_BASE + fbRel
-        }, it || {}, { clean_override_url: PUBLIC_BASE + fbRel });
-        var url = PUBLIC_BASE + fbRel;
+          sku_id: id, title: title, subtitle_sensory: sens, lab_batch_id: batch, is_food: false, clean_override_url: resolvedUrl
+        }, it || {}, { clean_override_url: resolvedUrl });
+        var url = resolvedUrl;
         return { sku: id, key: prod.key, primaryUrl: url, fallbackUrl: url, item: item, flipped: !!st.flipped[id] };
       };
       var s1 = mk(PRODUCTS.P505, PRODUCTS.P505.sku_id, PRODUCTS.P505.sample, PRODUCTS.P505.title, PRODUCTS.P505.material, 'CNAS-P505-26');
@@ -416,11 +421,17 @@
       var prof = (space && space.profile) || (space && space.assets && space.assets.profile) || {};
       var guest = prof.guest_bundle_container || {};
       var lod = isMobile() ? 'lod1' : 'lod0';
+      var dnaEl = document.querySelector('[data-sv-dna]');
+      var modelsBase = (dnaEl && dnaEl.dataset && dnaEl.dataset.modelsBase) ? String(dnaEl.dataset.modelsBase).trim() : '';
+      if (modelsBase && modelsBase.slice(-1) !== '/') modelsBase += '/';
+      var key = (guest.lod_keys && guest.lod_keys[lod]) || 'sv-model/assets/bundle/B/v2/lod0/SV_MODEL_BUNDLE_B.glb';
       var h = (global.location && global.location.hostname) || '';
       var isLocal = h === 'localhost' || h === '127.0.0.1' || h === '[::1]';
-      var path = isLocal && guest.local_dev_paths && guest.local_dev_paths[lod]
-        ? guest.local_dev_paths[lod]
-        : ('https://assets.spacevanta.com/' + ((guest.lod_keys && guest.lod_keys[lod]) || 'sv-model/assets/bundle/v2/lod0/SV_MODEL_BUNDLE_B.glb'));
+      var path = modelsBase
+        ? (modelsBase + key)
+        : (isLocal && guest.local_dev_paths && guest.local_dev_paths[lod]
+          ? guest.local_dev_paths[lod]
+          : ('https://assets.spacevanta.com/' + key));
       var sha = (guest.lod_sha256 && guest.lod_sha256[lod]) || '';
       return { url: path, sha256: sha, hingeName: guest.hinge_name || 'LID_HINGE' };
     }
@@ -1171,7 +1182,7 @@
           fb.innerHTML = ''
             + '<div class="sv-msp-fb-inner">'
             + '  <div class="sv-msp-poster-bar" data-sv-msp-poster>'
-            + '    <picture><source type="image/webp" srcset="' + PUBLIC_BASE + 'sv-model/space/posters/mto-stage-4000k-poster.webp"><img src="' + PUBLIC_BASE + 'sv-model/space/posters/mto-stage-4000k-poster.png" alt="MTO Studio 4000K view" width="360" height="125"></picture>'
+            + '    <picture><source type="image/webp" srcset="' + cdnAsset('sv-model/space/posters/mto-stage-4000k-poster.webp') + '"><img src="' + cdnAsset('sv-model/space/posters/mto-stage-4000k-poster.png') + '" alt="MTO Studio 4000K view" width="360" height="125"></picture>'
             + '    <div><strong>Studio 2D Minimal Workbench</strong><p>Choose a specimen to review its specifications.</p></div>'
             + '  </div>'
             + '  <div class="sv-msp-fb-grid" data-sv-msp-workbench>'
@@ -1191,11 +1202,11 @@
       id: 'mto-stage',
       sampleTiles: function () {
         return [
-          PUBLIC_BASE + PRODUCTS.P505.sample,
-          PUBLIC_BASE + PRODUCTS.P508.sample,
-          PUBLIC_BASE + PRODUCTS.P504.sample,
-          PUBLIC_BASE + PRODUCTS.CABINET.sample,
-          PUBLIC_BASE + PRODUCTS.CONSOLE.sample
+          cdnAsset(PRODUCTS.P505.sample),
+          cdnAsset(PRODUCTS.P508.sample),
+          cdnAsset(PRODUCTS.P504.sample),
+          cdnAsset(PRODUCTS.CABINET.sample),
+          cdnAsset(PRODUCTS.CONSOLE.sample)
         ];
       },
       onRendererReady: function (space, r, info) {

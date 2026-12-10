@@ -579,7 +579,10 @@ if (v && v.open) { vp.shardLoaded = true; if (cb) cb(v); return; }
 if (cb) visionShardCallbacks.push(cb);
 if (vp.shardLoading) return;
 vp.shardLoading = true;
-var sc = document.createElement('script'); sc.defer = true; sc.setAttribute('data-sv-fx-vision-shard', 'true'); sc.src = '/public/sv-driver/fx/page/sv-fx-vision-journey-v3.js';
+var sc = document.createElement('script'); sc.defer = true; sc.setAttribute('data-sv-fx-vision-shard', 'true');
+sc.src = (typeof global.__svResolveCdnAsset === 'function')
+  ? global.__svResolveCdnAsset('sv-driver/fx/page/sv-fx-vision-journey-v3.js')
+  : 'sv-driver/fx/page/sv-fx-vision-journey-v3.js';
 sc.onload = function () { vp.shardLoading = false; vp.shardLoaded = true; visionShardCallbacks.splice(0).forEach(function (fn) { safe(function () { fn(global.SVFxVisionJourneyV3); }); }); };
 sc.onerror = function () { vp.shardLoading = false; visionShardCallbacks.length = 0; };
 (document.head || document.body || document.documentElement).appendChild(sc);
@@ -607,6 +610,7 @@ global.dispatchEvent(new CustomEvent('sv:vision-portal:request', { bubbles: true
 openVisionPortal(btn, src);
 });
 D.addEventListener('pointerenter', function (ev) { var b = ev.target && ev.target.closest ? ev.target.closest('[data-sv-vision-portal-trigger]') : null; if (b && !state.visionPortal.shardLoaded) ensureVisionJourneyShard(); }, { capture: true, passive: true });
+setTimeout(function () { ensureVisionJourneyShard(); }, 16);
 }
 function mountOpticalRimAndBeacon() {
 var D = document, r = D.documentElement, bs = D.querySelectorAll('[data-sv-optical-rim-band]'), ts = D.querySelectorAll('[data-sv-vision-portal-trigger]'), oR = state.opticalRim, imgC = 0;
@@ -628,6 +632,9 @@ var PLUGIN_DEFS = [
 ];
 function registerAll() {
 var fx = global.SVFxSource;
+if (fx && fx.frameClock && !fx.frameClock.priorityYield && typeof fx.frameClock.setInteractionActive === 'function') {
+  fx.frameClock.priorityYield = function (active, owner) { return fx.frameClock.setInteractionActive(!!active, owner || 'spatial-3d'); };
+}
 PLUGIN_DEFS.forEach(function (def) {
 if (state.registered.indexOf(def.id) !== -1) return;
 if (fx && typeof fx.registerPlugin === 'function') {

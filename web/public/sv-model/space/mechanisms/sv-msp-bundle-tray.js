@@ -63,10 +63,14 @@
       if (p >= 1 && p <= 4) return p - 1;
       return 8;
     }
+    function cdnAsset(p) {
+      return (typeof global.__svResolveCdnAsset === 'function') ? global.__svResolveCdnAsset(p) : (PUBLIC_BASE + String(p || '').replace(/^\/+/, ''));
+    }
+
     function resolveImgUrls(item, id) {
       var p = port();
       if (p && typeof p.resolveItemImage === 'function') return p.resolveItemImage(item, id);
-      var fb = PUBLIC_BASE + SAMPLES[sampleIndexFor(item, id)];
+      var fb = cdnAsset(SAMPLES[sampleIndexFor(item, id)]);
       var raw = (item && (item.clean_override_url || item.primary_image_url || item.image)) || '';
       var ok = raw && !/^javascript:/i.test(raw) && !/^data:/i.test(raw) && !/\.r2\.dev(\/|$|:)/i.test(raw);
       return { primaryUrl: ok ? String(raw) : fb, fallbackUrl: fb };
@@ -318,7 +322,7 @@
       var reason = space.fallbackReason || 'USER_2D';
       var userChosen = reason === 'USER_2D';
       el.hidden = false;
-      el.innerHTML = '<figure class="sv-msp-poster" data-sv-msp-poster><picture><source type="image/webp" srcset="' + PUBLIC_BASE + 'sv-model/space/posters/bundle-b-4000k-poster.webp"><img src="' + PUBLIC_BASE + 'sv-model/space/posters/bundle-b-4000k-poster.png" alt="Space Vanta six-slot gunmetal box, warm 4000K studio light" width="1320" height="380" decoding="async"></picture></figure>'
+      el.innerHTML = '<figure class="sv-msp-poster" data-sv-msp-poster><picture><source type="image/webp" srcset="' + cdnAsset('sv-model/space/posters/bundle-b-4000k-poster.webp') + '"><img src="' + cdnAsset('sv-model/space/posters/bundle-b-4000k-poster.png') + '" alt="Space Vanta six-slot gunmetal box, warm 4000K studio light" width="1320" height="380" decoding="async"></picture></figure>'
         + '<div class="sv-msp-workbench" data-sv-msp-workbench><div class="sv-msp-wb-head"><h3>' + (userChosen ? 'List workbench' : 'Box workbench') + '</h3>'
         + '<button type="button" class="sv-msp-hairline-btn" data-msp-retry3d>' + (userChosen ? 'Back to 3D' : 'Try 3D again') + '</button></div>'
         + '<ol class="sv-msp-wb-list">' + rows + '</ol></div>';
@@ -514,7 +518,7 @@
     }
 
     var mech = {
-      sampleTiles: function () { return SAMPLES.map(function (s) { return PUBLIC_BASE + s; }); },
+      sampleTiles: function () { return SAMPLES.map(function (s) { return cdnAsset(s); }); },
       render: render,
       syncRenderer: syncRenderer,
       onStoreChange: onStoreChange,

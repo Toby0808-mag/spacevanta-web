@@ -57,7 +57,7 @@
 
     /* Mount template-layer real photography poster into above-the-fold MTO stage (0 edits to frozen bedrock / sv-page-mto-v2.html) */
     var mtoFocalSrc = 'https://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=2048&h=2048';
-    var mtoFocalFb = '/public/sv-copy/samples/home-hero-4000k.webp';
+    var mtoFocalFb = (typeof global.__svResolveCdnAsset === 'function') ? global.__svResolveCdnAsset('sv-copy/samples/home-hero-4000k.webp') : 'sv-copy/samples/home-hero-4000k.webp';
     var mtoStudioStage = document.querySelector('[data-sv-spatial-studio] [data-sv-stage="3d-primary"]');
     if (mtoStudioStage && !mtoStudioStage.querySelector('.sv-mto-studio-poster')) {
       var poster = document.createElement('img');

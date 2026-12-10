@@ -191,7 +191,8 @@
   function renderDrawerContent() {
     if (!ui.drawerEl) return;
     var mctx = resolveRouteMarket(ui.market);
-    var basePath = '/' + mctx.routeMarket;
+    var pMatch = /^\/(en-gb|en-ca)(?=\/|$)/i.exec((global.location && global.location.pathname) || '');
+    var basePath = pMatch ? ('/' + pMatch[1].toLowerCase()) : ((mctx.routeMarket === 'en-gb' || mctx.routeMarket === 'en-ca') ? ('/' + mctx.routeMarket) : '');
     var tabs = ui.drawerEl.querySelectorAll('[data-sv-help-tab]');
     Array.prototype.forEach.call(tabs, function (btn) {
       var t = btn.getAttribute('data-sv-help-tab');
@@ -213,9 +214,9 @@
     }
 
     var trustLink = ui.drawerEl.querySelector('[data-sv-help-trust-link]');
-    if (trustLink) trustLink.setAttribute('href', basePath + '/pages/trust-policy');
+    if (trustLink) trustLink.setAttribute('href', basePath + '/pages/customer-care');
     var labLink = ui.drawerEl.querySelector('[data-sv-help-lab-link]');
-    if (labLink) labLink.setAttribute('href', basePath + '/pages/quality-lab-reports');
+    if (labLink) labLink.setAttribute('href', basePath + '/pages/lab-reports');
   }
 
   function copyInquiryText(btn, statusEl) {
@@ -303,8 +304,8 @@
       '  <h3>Orders, Batch Lab Reports &amp; General Support</h3>',
       '  <p>Inspect independent <span translate="no" class="notranslate">Lab-Verified</span> CNAS &amp; PONY batch reports or review our transparent shipping and refund policies directly below.</p>',
       '  <div class="sv-help-links">',
-      '    <a data-sv-help-lab-link href="/en-us/pages/quality-lab-reports">Quality Lab Reports</a>',
-      '    <a data-sv-help-trust-link href="/en-us/pages/trust-policy">Customer Care &amp; Policies</a>',
+      '    <a data-sv-help-lab-link href="/pages/lab-reports">Quality Lab Reports</a>',
+      '    <a data-sv-help-trust-link href="/pages/customer-care">Customer Care &amp; Policies</a>',
       '  </div>',
       '</section>',
       '<div class="sv-help-contact-card">',

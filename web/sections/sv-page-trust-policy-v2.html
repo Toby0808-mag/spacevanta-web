@@ -1,6 +1,7 @@
 <link rel="stylesheet" href="{{ "sv-templates/sv-tpl-peripheral.css" | asset_url() }}">
 <script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-tpl-peripheral.js" | asset_url() }}"></script>
+{{#component "sv-cdn-asset-map" /}}
 
 <div
   data-sv-section="sv-page-trust-policy-v2"
@@ -17,7 +18,18 @@
 
   <div class="sv-periph-shell--narrow" data-sv-seo-shell="isolated">
     <p class="sv-periph-kicker">SHIPPING, DDP CUSTOMS &amp; DIRECT SUPPORT</p>
-    <h1 class="sv-periph-h1" data-sv-lcp="true">Duties-Paid Delivery, Direct Refunds &amp; Legal Disclosure</h1>
+    <h1 class="sv-periph-h1" data-sv-lcp="true">{{ page.title | default("Duties-Paid Delivery, Direct Refunds & Legal Disclosure") }}</h1>
+
+    {{#if page.content && page.content != ""}}
+      <div class="sv-periph-richtext" data-sv-page-dynamic-content="true">
+        {{{ page.content }}}
+      </div>
+      <div class="sv-journal-links" style="border-top: none; padding-top: 16px;">
+        <a href="/pages/policies-international-shipping">Shipping &amp; DDP Guide</a>
+        <a href="/pages/policies-business-information-legal-documents">Legal Entity Disclosure</a>
+        <a href="/pages/customer-care">Customer Care</a>
+      </div>
+    {{#else /}}
 
     <section class="sv-policy-section" aria-label="US UK CA DDP Comparison">
       <h2>1. US · UK · Canada DDP Timelines &amp; Direct Refund Guarantee</h2>
@@ -147,6 +159,7 @@
         </div>
       </div>
     </section>
+    {{/if}}
   </div>
 </div>
 

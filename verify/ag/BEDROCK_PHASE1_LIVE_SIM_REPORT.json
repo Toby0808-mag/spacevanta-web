@@ -1,0 +1,558 @@
+{
+  "timestamp": "2026-12-10T15:09:48.733Z",
+  "cdnIsolation": {
+    "rawPublicBlockedWith404": true,
+    "rawAssets3dBlockedWith404": true,
+    "blockedHitCount": 0,
+    "blockedHits": [],
+    "cdn404Urls": []
+  },
+  "liveR2Probe": {
+    "totalKeys": 23,
+    "liveOkCount": 0,
+    "firstStatus": {
+      "key": "sv-model/assets/bundle/B/v2/lod0/SV_MODEL_BUNDLE_B.glb",
+      "status": 404,
+      "ok": false
+    }
+  },
+  "routes": {
+    "/": {
+      "status": 200,
+      "ok": true,
+      "brokenImagesCount": 0,
+      "brandSvgCount": 3
+    },
+    "/pages/bundles": {
+      "status": 200,
+      "ok": true,
+      "brokenImagesCount": 0,
+      "brandSvgCount": 2
+    },
+    "/pages/scene": {
+      "status": 200,
+      "ok": true,
+      "brokenImagesCount": 0,
+      "brandSvgCount": 2
+    },
+    "/pages/made-to-order": {
+      "status": 200,
+      "ok": true,
+      "brokenImagesCount": 0,
+      "brandSvgCount": 2
+    },
+    "/pages/privilege": {
+      "status": 200,
+      "ok": true,
+      "brokenImagesCount": 0,
+      "brandSvgCount": 2
+    },
+    "/pages/lab-reports": {
+      "status": 200,
+      "ok": true,
+      "brokenImagesCount": 0,
+      "brandSvgCount": 2
+    },
+    "/pages/about-us": {
+      "status": 200,
+      "ok": true,
+      "brokenImagesCount": 0,
+      "brandSvgCount": 3
+    },
+    "/pages/customer-care": {
+      "status": 200,
+      "ok": true,
+      "brokenImagesCount": 0,
+      "brandSvgCount": 2
+    },
+    "/pages/policies-international-shipping": {
+      "status": 200,
+      "ok": true,
+      "brokenImagesCount": 0,
+      "brandSvgCount": 2
+    },
+    "/pages/policies-business-information-legal-documents": {
+      "status": 200,
+      "ok": true,
+      "brokenImagesCount": 0,
+      "brandSvgCount": 2
+    },
+    "/collections/all": {
+      "status": 200,
+      "ok": true,
+      "brokenImagesCount": 0,
+      "brandSvgCount": 2
+    },
+    "/products/sample": {
+      "status": 200,
+      "ok": true,
+      "brokenImagesCount": 0,
+      "brandSvgCount": 2
+    },
+    "/cart": {
+      "status": 200,
+      "ok": true,
+      "brokenImagesCount": 0,
+      "brandSvgCount": 2
+    },
+    "/404": {
+      "status": 404,
+      "ok": true,
+      "brokenImagesCount": 0,
+      "brandSvgCount": 3
+    },
+    "/checkout": {
+      "status": 200,
+      "ok": true,
+      "brokenImagesCount": 0,
+      "brandSvgCount": 0
+    }
+  },
+  "linkAudit": {
+    "totalUniqueInternalLinks": 18,
+    "brokenLinks": [],
+    "staleLinks": []
+  },
+  "vision4xCpu": {
+    "visionGeometry": {
+      "found": true,
+      "width": 250,
+      "height": 44,
+      "hClearance": 545,
+      "overlappingFab": false
+    },
+    "openMs": 407,
+    "fps": 60,
+    "p95": 17.5,
+    "p99": 17.6,
+    "dropClusters": 0,
+    "probe": {
+      "version": "3.0.0",
+      "open": true,
+      "mode": "animated",
+      "act": 2,
+      "settled": false,
+      "paused": false,
+      "elapsedMs": 5200,
+      "tickCount": 0,
+      "scrubCount": 0,
+      "parallaxMoved": false,
+      "canvasCount": 0,
+      "activeWaapiCount": 11,
+      "clockStats": {
+        "state": "idle-paused",
+        "subscriberCount": 0,
+        "interactionActive": false,
+        "interactionOwner": null,
+        "yieldedAmbientCount": 0,
+        "medianFps": 60,
+        "l1ThresholdFps": 36,
+        "l2ThresholdFps": 24
+      },
+      "customerHelpHidden": true
+    }
+  },
+  "bundleStage": {
+    "bundleState0": {
+      "hasStudioDuplicate": false,
+      "hasEngineScript": false,
+      "loadedGlbs": 0
+    },
+    "echoesP3Ceramic": true,
+    "bundle3dMetrics": {
+      "version": "1.1.0",
+      "state": "STATE_2_ASCENDED",
+      "preset": "bundle-studio-v25",
+      "mode": "3d",
+      "tier": "r3",
+      "fallbackReason": "",
+      "lastRendererError": null,
+      "faults": [],
+      "metrics": {
+        "lastAscendInpMs": 17,
+        "lastAbortMs": 0,
+        "loadMs": 15
+      },
+      "renderer": {
+        "drawCalls": 5,
+        "triangles": 1845,
+        "instanceCount": 1,
+        "trisPerCard": 92,
+        "flipClipViolations": 0,
+        "flipMinClearanceMm": 999,
+        "glowStagePct": 0,
+        "glowViewportPct": 0,
+        "subjectWidthRatio": 0.462,
+        "lastFrameMs": 16.6,
+        "fps": 60,
+        "breaker": "none",
+        "atlasPx": 2048,
+        "lod": "lod0",
+        "anisotropy": 4,
+        "crestSweepCount": 0,
+        "crestSweepMs": 420,
+        "usingFrameClock": true,
+        "dynamicFrontSources": {
+          "0": {
+            "url": "/__cdn/bfcb31c7-pool5-monogram-4000k.webp",
+            "status": "local-4000k"
+          }
+        },
+        "activeHeroId": null,
+        "heroDisposedCount": 0,
+        "heroAnchors": {},
+        "inputOrbitLocked": false,
+        "orbitLockReasons": [],
+        "paletteCtx": "coffee-ritual",
+        "engraveText": "",
+        "engraveSweepCount": 0,
+        "lastEngraveSweepMs": 0,
+        "engraveFinish": "gunmetal",
+        "blueprintGridVisible": false,
+        "blueprintDimsMm": null,
+        "satelliteReusingCardBase": true,
+        "satelliteDrawCalls": 0,
+        "satelliteUniqueFrontUrls": 0,
+        "fabMode": "settled",
+        "fabCutY": 1,
+        "fabShowCage": false,
+        "invitePulse": 0,
+        "isoSliceShaderActive": true,
+        "guestVisible": false,
+        "guestLidDeg": 12,
+        "guestDisposedCount": 0,
+        "mtoFlipCount": 0,
+        "glbCacheHits": 0,
+        "fullStageSatelliteOverlapPx": 0,
+        "stageB": "loading:4k-atlas",
+        "dpr": 1,
+        "subjectHeightRatio": 0.92,
+        "lidDeg": 72,
+        "glbCacheEntries": 2,
+        "rafState": "running",
+        "fovDeg": 40,
+        "usingWebGL2": true,
+        "contextLost": false,
+        "cameraPitchDeg": 48,
+        "yawDeg": 0,
+        "pitchOffsetDeg": 0,
+        "bayMinTouchPx": 112,
+        "bayRawProjectedPx": 112,
+        "lidTargetDeg": 72,
+        "cardsFlipped": 0,
+        "standbyVisible": false,
+        "railCursorsVisible": false
+      },
+      "lod": "lod0",
+      "modelSha256": "7eefd48060b1bbdd9dec9e2e5d1885c7cb17a3d74996297bca8cbcd76a754910",
+      "webglContexts": 1,
+      "seo": {
+        "initialized": true,
+        "shellCount": 1,
+        "hashMatched": true,
+        "driftPct": 0,
+        "baselineSha256": "e6b6196bca5d82299185f4f35d45c94fd3189e3bf84dc9976f5aff8c38acfbc2",
+        "nestedPortals": 0,
+        "lcpVisibleAtT0": true,
+        "violationsBlocked": 5,
+        "violations": [
+          {
+            "ts": 1796915396617,
+            "type": "TRACK_A_MUTATION_BLOCKED",
+            "mutationType": "childList",
+            "attribute": "",
+            "targetTag": "DIV",
+            "pluginId": "UNKNOWN_MUTATOR"
+          },
+          {
+            "ts": 1796915396617,
+            "type": "TRACK_A_MUTATION_BLOCKED",
+            "mutationType": "childList",
+            "attribute": "",
+            "targetTag": "DIV",
+            "pluginId": "UNKNOWN_MUTATOR"
+          },
+          {
+            "ts": 1796915396617,
+            "type": "TRACK_A_MUTATION_BLOCKED",
+            "mutationType": "childList",
+            "attribute": "",
+            "targetTag": "DIV",
+            "pluginId": "UNKNOWN_MUTATOR"
+          },
+          {
+            "ts": 1796915396617,
+            "type": "TRACK_A_MUTATION_BLOCKED",
+            "mutationType": "childList",
+            "attribute": "",
+            "targetTag": "DIV",
+            "pluginId": "UNKNOWN_MUTATOR"
+          },
+          {
+            "ts": 1796915396617,
+            "type": "TRACK_A_MUTATION_BLOCKED",
+            "mutationType": "childList",
+            "attribute": "",
+            "targetTag": "DIV",
+            "pluginId": "UNKNOWN_MUTATOR"
+          }
+        ]
+      },
+      "arbiter": {
+        "activeOwner": "SV-Spatial-Source",
+        "activeId": "model-space:bundle-studio-v25",
+        "activeCount": 1,
+        "suspendedCount": 0,
+        "maxContexts": 1
+      },
+      "llmCallsCount": 0,
+      "presets": [
+        {
+          "id": "bundle-studio-v25",
+          "mechanism": "bundle-tray",
+          "status": "ACTIVE"
+        }
+      ],
+      "mechanisms": [
+        "bundle-tray"
+      ]
+    },
+    "flippedAttr": "true",
+    "undoVisible": true,
+    "prefSaved": "2d-minimal",
+    "z1Audit": {
+      "countText": "1/6",
+      "transitionDuration": "0s",
+      "animationName": "none"
+    }
+  },
+  "mtoStage": {
+    "mtoState0": {
+      "hasStudioDuplicate": false,
+      "hasEngineScript": false,
+      "loadedGlbs": 0
+    },
+    "bespokeReceipt": "Logged $0.00 Track B Feasibility Request (dimension-spec.step · ceramic) · Engineer review within 72h / 3 business days.",
+    "mto3dStats": {
+      "metrics": {
+        "version": "1.1.0",
+        "state": "STATE_2_ASCENDED",
+        "preset": "mto-studio-v25",
+        "mode": "3d",
+        "tier": "r3",
+        "fallbackReason": "",
+        "lastRendererError": null,
+        "faults": [],
+        "metrics": {
+          "lastAscendInpMs": 16,
+          "lastAbortMs": 0,
+          "loadMs": 16
+        },
+        "renderer": {
+          "drawCalls": 3,
+          "triangles": 4091,
+          "instanceCount": 4,
+          "trisPerCard": 92,
+          "flipClipViolations": 0,
+          "flipMinClearanceMm": 999,
+          "glowStagePct": 0,
+          "glowViewportPct": 0,
+          "subjectWidthRatio": 0.9,
+          "lastFrameMs": 15.7,
+          "fps": 60,
+          "breaker": "none",
+          "atlasPx": 2048,
+          "lod": "lod0",
+          "anisotropy": 4,
+          "crestSweepCount": 1,
+          "crestSweepMs": 420,
+          "usingFrameClock": true,
+          "dynamicFrontSources": {
+            "0": {
+              "url": "/__cdn/bfcb31c7-pool5-monogram-4000k.webp",
+              "status": "local-4000k"
+            },
+            "1": {
+              "url": "/__cdn/8e1b465a-mto-matcha-4000k.webp",
+              "status": "local-4000k"
+            },
+            "2": {
+              "url": "/__cdn/ce25afec-mto-card-p504-4000k.webp",
+              "status": "local-4000k"
+            },
+            "3": {
+              "url": "/__cdn/4313a7b2-mto-card-cabinet-4000k.webp",
+              "status": "local-4000k"
+            }
+          },
+          "activeHeroId": null,
+          "heroDisposedCount": 0,
+          "heroAnchors": {},
+          "inputOrbitLocked": false,
+          "orbitLockReasons": [],
+          "paletteCtx": "tabletop-object",
+          "engraveText": "",
+          "engraveSweepCount": 0,
+          "lastEngraveSweepMs": 0,
+          "engraveFinish": "gunmetal",
+          "blueprintGridVisible": false,
+          "blueprintDimsMm": null,
+          "satelliteReusingCardBase": true,
+          "satelliteDrawCalls": 1,
+          "satelliteUniqueFrontUrls": 4,
+          "fabMode": "settled",
+          "fabCutY": 1,
+          "fabShowCage": false,
+          "invitePulse": 0.29,
+          "isoSliceShaderActive": true,
+          "guestVisible": false,
+          "guestLidDeg": 12,
+          "guestDisposedCount": 0,
+          "mtoFlipCount": 0,
+          "glbCacheHits": 0,
+          "fullStageSatelliteOverlapPx": 0,
+          "stageB": "loading:4k-atlas",
+          "dpr": 1,
+          "subjectHeightRatio": 0.619,
+          "lidDeg": 12,
+          "glbCacheEntries": 2,
+          "rafState": "running",
+          "fovDeg": 40,
+          "usingWebGL2": true,
+          "contextLost": false,
+          "cameraPitchDeg": 16,
+          "yawDeg": 0,
+          "pitchOffsetDeg": 0,
+          "bayMinTouchPx": 73,
+          "bayRawProjectedPx": 73,
+          "lidTargetDeg": 12,
+          "cardsFlipped": 0,
+          "standbyVisible": true,
+          "railCursorsVisible": false
+        },
+        "lod": "lod0",
+        "modelSha256": "5b73efbfb6f98bebadab5060ccd1812efaec383d580137999d72d71a795674fd",
+        "webglContexts": 1,
+        "seo": {
+          "initialized": true,
+          "shellCount": 4,
+          "hashMatched": true,
+          "driftPct": 0,
+          "baselineSha256": "8eb1e00afb2b45d0c708afbd99378b8d20d820163be9b90327ecefc964e6dce7",
+          "nestedPortals": 0,
+          "lcpVisibleAtT0": true,
+          "violationsBlocked": 5,
+          "violations": [
+            {
+              "ts": 1796915393547,
+              "type": "TRACK_A_MUTATION_BLOCKED",
+              "mutationType": "childList",
+              "attribute": "",
+              "targetTag": "DIV",
+              "pluginId": "UNKNOWN_MUTATOR"
+            },
+            {
+              "ts": 1796915393547,
+              "type": "TRACK_A_MUTATION_BLOCKED",
+              "mutationType": "childList",
+              "attribute": "",
+              "targetTag": "DIV",
+              "pluginId": "UNKNOWN_MUTATOR"
+            },
+            {
+              "ts": 1796915393547,
+              "type": "TRACK_A_MUTATION_BLOCKED",
+              "mutationType": "childList",
+              "attribute": "",
+              "targetTag": "DIV",
+              "pluginId": "UNKNOWN_MUTATOR"
+            },
+            {
+              "ts": 1796915393547,
+              "type": "TRACK_A_MUTATION_BLOCKED",
+              "mutationType": "childList",
+              "attribute": "",
+              "targetTag": "DIV",
+              "pluginId": "UNKNOWN_MUTATOR"
+            },
+            {
+              "ts": 1796915393547,
+              "type": "TRACK_A_MUTATION_BLOCKED",
+              "mutationType": "childList",
+              "attribute": "",
+              "targetTag": "DIV",
+              "pluginId": "UNKNOWN_MUTATOR"
+            }
+          ]
+        },
+        "arbiter": {
+          "activeOwner": "SV-Spatial-Source",
+          "activeId": "model-space:mto-studio-v25",
+          "activeCount": 1,
+          "suspendedCount": 0,
+          "maxContexts": 1
+        },
+        "llmCallsCount": 0,
+        "presets": [
+          {
+            "id": "mto-studio-v25",
+            "mechanism": "mto-stage",
+            "status": "ACTIVE"
+          }
+        ],
+        "mechanisms": [
+          "mto-stage"
+        ]
+      },
+      "loadedGlbs": [
+        "https://assets.spacevanta.com/sv-model/assets/mto/v3/lod0/SV_MODEL_MTO_STAGE.glb",
+        "https://assets.spacevanta.com/sv-model/assets/bundle/card/SV_3D_CARD_BASE.glb"
+      ]
+    }
+  },
+  "dynamicCms": {
+    "labLayout": "archive-calm",
+    "aboutLayout": "editorial-calm",
+    "contactLayout": "editorial-calm",
+    "richTextRendered": true,
+    "fallbackPolicyRendered": true,
+    "policyWebgl": 0
+  },
+  "collectionGuard": {
+    "emptyShown": true,
+    "afterResetCount": 39,
+    "onePoolCardMaxH": 554
+  },
+  "mobileCheck": {
+    "mobBundleHealth": {
+      "overflowX": false,
+      "wbVisible": true
+    },
+    "mobMtoHealth": {
+      "overflowX": false,
+      "wbVisible": true
+    }
+  },
+  "screenshots": {
+    "01_home_logo_vision_elevated.png": {
+      "pureWhitePx": 0
+    },
+    "02_bundles_state0_and_3d_open.png": {
+      "pureWhitePx": 0
+    },
+    "03_bundles_25d_stereoscopic_workbench.png": {
+      "pureWhitePx": 0
+    },
+    "04_mto_3d_and_25d_workbench.png": {
+      "pureWhitePx": 0
+    },
+    "05_scene_and_privilege_rendered.png": {
+      "pureWhitePx": 0
+    },
+    "06_lab_reports_and_policy_richtext.png": {
+      "pureWhitePx": 0
+    }
+  },
+  "failures": [],
+  "r2BrowserInterceptCount": 4
+}

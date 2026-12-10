@@ -705,7 +705,8 @@ if (b && item.body) b.textContent = item.body;
 };
 if (guideCopyCache) { apply(guideCopyCache); return; }
 if (typeof global.fetch === 'function') {
-global.fetch('/public/sv-copy/copy-v2.json', { headers: { Accept: 'application/json' } })
+var copyUrl = (typeof global.__svResolveCdnAsset === 'function') ? global.__svResolveCdnAsset('sv-copy/copy-v2.json') : 'sv-copy/copy-v2.json';
+global.fetch(copyUrl, { headers: { Accept: 'application/json' } })
 .then(function (r) { return r && r.ok ? r.json() : null; })
 .then(function (d) {
 var gb = d && d.fixed_copy_en_us && d.fixed_copy_en_us.guide_bookmarks;
@@ -770,9 +771,11 @@ if (!baseSrc) {
 var ref = document.querySelector('script[src*="sv-fx-sfx2-components.js"]');
 baseSrc = (ref && ref.getAttribute('src')) || '';
 }
-var src = /sv-fx-sfx2-components\.js(\?.*)?$/i.test(baseSrc)
+var src = (typeof global.__svResolveCdnAsset === 'function')
+? global.__svResolveCdnAsset('sv-driver/fx/component/sv-fx-tactile-v3.js')
+: (/sv-fx-sfx2-components\.js(\?.*)?$/i.test(baseSrc)
 ? baseSrc.replace(/sv-fx-sfx2-components\.js(\?.*)?$/i, 'sv-fx-tactile-v3.js$1')
-: '/public/sv-driver/fx/component/sv-fx-tactile-v3.js';
+: 'sv-fx-tactile-v3.js');
 var sc = document.createElement('script');
 sc.src = src;
 sc.async = false;
@@ -794,7 +797,7 @@ safe(function () { def.onMount(el); }, undefined);
 });
 });
 }
-function bindStaticVisionFallback(){if(isPolicyLitePage()||isCart4bPage())return;document.addEventListener('click',function(ev){var b=ev.target&&ev.target.closest?ev.target.closest('[data-sv-vision-portal-trigger]'):null;if(!b||(global.SVFxPageSpatialV2&&global.SVFxPageSpatialV2.openVisionPortal))return;ev.preventDefault();var s=b.getAttribute('data-sv-vision-portal-trigger')||'static',h=document.head||document.documentElement,ld=function(t,a,v,u,fn){var n=document.createElement(t);n.setAttribute(a,v);if(t==='link'){n.rel='stylesheet';n.href=u;}else{n.defer=1;n.src=u;}n.onload=fn;h.appendChild(n);},go=function(){if(global.SVFxVisionJourneyV3&&document.querySelector('link[data-sv-fx-page-css]'))global.SVFxVisionJourneyV3.open(b,s);};if(!document.querySelector('link[data-sv-fx-page-css]'))ld('link','data-sv-fx-page-css','1','/public/sv-driver/fx/page/sv-fx-page-spatial-v2.css',go);if(!global.SVFxVisionJourneyV3&&!document.querySelector('script[data-sv-fx-vision-shard]'))ld('script','data-sv-fx-vision-shard','1','/public/sv-driver/fx/page/sv-fx-vision-journey-v3.js',go);else go();});}
+function bindStaticVisionFallback(){if(isPolicyLitePage()||isCart4bPage())return;var ra=function(p){return typeof global.__svResolveCdnAsset==='function'?global.__svResolveCdnAsset(p):p;};document.addEventListener('click',function(ev){var b=ev.target&&ev.target.closest?ev.target.closest('[data-sv-vision-portal-trigger]'):null;if(!b||(global.SVFxPageSpatialV2&&global.SVFxPageSpatialV2.openVisionPortal))return;ev.preventDefault();var s=b.getAttribute('data-sv-vision-portal-trigger')||'static',h=document.head||document.documentElement,ld=function(t,a,v,u,fn){var n=document.createElement(t);n.setAttribute(a,v);if(t==='link'){n.rel='stylesheet';n.href=u;}else{n.defer=1;n.src=u;}n.onload=fn;h.appendChild(n);},go=function(){if(global.SVFxVisionJourneyV3&&document.querySelector('link[data-sv-fx-page-css]'))global.SVFxVisionJourneyV3.open(b,s);};if(!document.querySelector('link[data-sv-fx-page-css]'))ld('link','data-sv-fx-page-css','1',ra('sv-driver/fx/page/sv-fx-page-spatial-v2.css'),go);if(!global.SVFxVisionJourneyV3&&!document.querySelector('script[data-sv-fx-vision-shard]'))ld('script','data-sv-fx-vision-shard','1',ra('sv-driver/fx/page/sv-fx-vision-journey-v3.js'),go);else go();});}
 function boot() {
 bindStaticVisionFallback();
 bindCartDrawer(document.querySelector('dialog.sv-cart-drawer[data-sv-cart-drawer], dialog[data-sv-section="sv-shell-cart-drawer"]'));

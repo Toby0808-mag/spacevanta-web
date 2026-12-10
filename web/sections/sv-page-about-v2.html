@@ -7,6 +7,16 @@
 <script defer src="{{ "sv-driver/fx/component/sv-fx-sfx2-components.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-tpl-peripheral.js" | asset_url() }}"></script>
+{{#component "sv-cdn-asset-map" /}}
+<script>
+(function () {
+  var mc = document.getElementById('MainContent');
+  if (!mc) return;
+  mc.setAttribute('data-sv-template', 'about-v2');
+  mc.setAttribute('data-sv-layout', 'editorial-calm');
+  mc.setAttribute('data-sv-trust-mode', 'about');
+})();
+</script>
 
 <div
   data-sv-section="sv-page-about-v2"
@@ -21,7 +31,10 @@
 
   <div class="sv-periph-shell sv-periph-shell--editorial-760" data-sv-seo-shell="isolated">
     <p class="sv-periph-kicker">ABOUT <span translate="no" class="notranslate">Space Vanta</span> · DONGGUAN QC &amp; ECOSYSTEM VISION</p>
-    <h1 class="sv-periph-h1" data-sv-lcp="true">Hand-Checked in Dongguan. Built for Everyday Tabletop Living.</h1>
+    <h1 class="sv-periph-h1" data-sv-lcp="true">{{ page.title | default("Hand-Checked in Dongguan. Built for Everyday Tabletop Living.") }}</h1>
+    {{#if page.content && page.content != ""}}
+      <div class="sv-periph-richtext" data-sv-page-dynamic-content="true">{{{ page.content }}}</div>
+    {{#else /}}
     <p class="sv-periph-lead">
       We started <span translate="no" class="notranslate">Space Vanta</span> inside a working cross-border logistics and craft studio in Dongguan, bringing together independent coffee roasters, <span translate="no" class="notranslate">Lab-Verified</span> pantry makers, and compact bar-tool workshops into one transparent, duties-paid box.
     </p>
@@ -34,7 +47,7 @@
     </div>
 
     <div class="sv-about-brand-head" data-sv-logo-mark="sv-primary" data-sv-fx-carrier="inline:brand-logo-seam" style="margin-bottom:14px;">
-      <img src="/public/sv-brand/sv-logo-primary-transparent.png" alt="Space Vanta Big S and Small V Brand Mark" width="42" height="42" decoding="async">
+      <svg class="sv-brand-mark-svg" viewBox="250 195 650 705" width="42" height="42" role="img" aria-label="Space Vanta Big S and Small V Brand Mark" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="svAboutG1" x1="20%" y1="0%" x2="80%" y2="100%"><stop offset="0%" stop-color="rgb(219, 217, 218)"/><stop offset="45%" stop-color="rgb(176, 180, 189)"/><stop offset="100%" stop-color="rgb(111, 115, 127)"/></linearGradient><linearGradient id="svAboutG2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="rgb(75, 79, 90)"/><stop offset="100%" stop-color="rgb(49, 53, 64)"/></linearGradient><linearGradient id="svAboutG3" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="rgb(242, 241, 240)"/><stop offset="100%" stop-color="rgb(162, 166, 176)"/></linearGradient><linearGradient id="svAboutSeam" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="rgb(229, 255, 255)"/><stop offset="55%" stop-color="rgb(29, 107, 255)"/><stop offset="100%" stop-color="rgb(10, 108, 245)"/></linearGradient></defs><polygon points="270,350 475,212 752,212 872,330 622,422 440,390" fill="url(#svAboutG1)"/><polygon points="270,350 440,390 622,422 490,468 270,404" fill="url(#svAboutG2)"/><polygon points="482,456 628,414 868,360 868,690 688,880 510,880 398,748 530,680 688,630" fill="url(#svAboutG3)"/><polygon points="348,602 478,602 585,786 672,626 738,626 600,880 510,880" fill="url(#svAboutG2)"/><path d="M 332,374 L 626,422 L 848,378" fill="none" stroke="url(#svAboutSeam)" stroke-width="4" stroke-linecap="round"/><path d="M 412,616 L 560,842 L 708,616" fill="none" stroke="rgb(229, 255, 255)" stroke-width="2" stroke-opacity="0.72" stroke-linecap="round"/></svg>
       <div class="sv-about-brand-meta">
         <strong><span translate="no" class="notranslate">Space</span> × <span translate="no" class="notranslate">Space Vanta</span></strong>
         <span>Crafted in Dongguan · Delivered duties-paid to US, UK &amp; Canada</span>
@@ -81,10 +94,11 @@
         </div>
       </article>
     </div>
+    {{/if}}
 
     <div class="sv-journal-links" style="border-top: none; padding-top: 0;">
-      <a href="/pages/quality-lab-reports">Inspect 43 Lab Report Batches</a>
-      <a href="/pages/routines">Explore Tabletop <span translate="no" class="notranslate">Scene</span> Routines</a>
+      <a href="/pages/lab-reports">Inspect 43 Lab Report Batches</a>
+      <a href="/pages/scene">Explore Tabletop <span translate="no" class="notranslate">Scene</span> Routines</a>
       <a href="/pages/bundles">Build Your <span translate="no" class="notranslate">Bundle</span> Box</a>
     </div>
   </div>

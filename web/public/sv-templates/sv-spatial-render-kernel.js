@@ -17,17 +17,18 @@
   if (global.SVSpatialRenderKernel && global.SVSpatialRenderKernel.version === '2.5.0') return;
 
   function safe(fn, fb) { try { return fn(); } catch (e) { return fb; } }
+  function cdnAsset(p) { return (typeof global.__svResolveCdnAsset === 'function') ? global.__svResolveCdnAsset(p) : p; }
 
   var ATLAS_TILES = [
-    { tile: 0, label: 'COFFEE ROAST', src: '/public/sv-copy/samples/pool1-coffee-4000k.webp', bg: 'rgb(238, 224, 210)' },
-    { tile: 1, label: 'MORNING OATS', src: '/public/sv-copy/samples/pool2-oats-4000k.webp', bg: 'rgb(245, 236, 224)' },
-    { tile: 2, label: 'CLEAN SNACKS', src: '/public/sv-copy/samples/pool3-snack-4000k.webp', bg: 'rgb(239, 234, 222)' },
-    { tile: 3, label: 'TABLETOP BAR', src: '/public/sv-copy/samples/pool4-tabletop-4000k.webp', bg: 'rgb(234, 231, 226)' },
-    { tile: 4, label: 'POUR-OVER SET', src: '/public/sv-copy/samples/scene-coffee-4000k.webp', bg: 'rgb(243, 232, 218)' },
-    { tile: 5, label: 'COCOA GIFT BOX', src: '/public/sv-copy/samples/scene-choco-4000k.webp', bg: 'rgb(241, 228, 220)' },
-    { tile: 6, label: 'DEHUA MATCHA', src: '/public/sv-copy/samples/mto-matcha-4000k.webp', bg: 'rgb(244, 237, 225)' },
-    { tile: 7, label: 'MONOGRAM CUP', src: '/public/sv-copy/samples/pool5-monogram-4000k.webp', bg: 'rgb(243, 233, 220)' },
-    { tile: 8, label: 'BURR GRINDER', src: '/public/sv-copy/samples/home-hero-4000k.webp', bg: 'rgb(233, 230, 224)' }
+    { tile: 0, label: 'COFFEE ROAST', src: cdnAsset('sv-copy/samples/pool1-coffee-4000k.webp'), bg: 'rgb(238, 224, 210)' },
+    { tile: 1, label: 'MORNING OATS', src: cdnAsset('sv-copy/samples/pool2-oats-4000k.webp'), bg: 'rgb(245, 236, 224)' },
+    { tile: 2, label: 'CLEAN SNACKS', src: cdnAsset('sv-copy/samples/pool3-snack-4000k.webp'), bg: 'rgb(239, 234, 222)' },
+    { tile: 3, label: 'TABLETOP BAR', src: cdnAsset('sv-copy/samples/pool4-tabletop-4000k.webp'), bg: 'rgb(234, 231, 226)' },
+    { tile: 4, label: 'POUR-OVER SET', src: cdnAsset('sv-copy/samples/scene-coffee-4000k.webp'), bg: 'rgb(243, 232, 218)' },
+    { tile: 5, label: 'COCOA GIFT BOX', src: cdnAsset('sv-copy/samples/scene-choco-4000k.webp'), bg: 'rgb(241, 228, 220)' },
+    { tile: 6, label: 'DEHUA MATCHA', src: cdnAsset('sv-copy/samples/mto-matcha-4000k.webp'), bg: 'rgb(244, 237, 225)' },
+    { tile: 7, label: 'MONOGRAM CUP', src: cdnAsset('sv-copy/samples/pool5-monogram-4000k.webp'), bg: 'rgb(243, 233, 220)' },
+    { tile: 8, label: 'BURR GRINDER', src: cdnAsset('sv-copy/samples/home-hero-4000k.webp'), bg: 'rgb(233, 230, 224)' }
   ];
 
   var assetSourceState = {

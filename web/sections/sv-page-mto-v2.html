@@ -8,6 +8,7 @@
 <script defer src="{{ "sv-driver/fx/component/sv-fx-sfx2-components.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-model/space/sv-mto-lazy.js" | asset_url() }}"></script>
+{{#component "sv-cdn-asset-map" /}}
 
 <section
   class="sv-mobile-stage-clearance"
@@ -32,22 +33,37 @@
       </header>
     </div>
 
+    <div class="sv-bundle-top-bar" data-sv-mto-view-bar>
+      <div class="sv-bundle-top-bar__meta">
+        <span class="sv-bundle-kicker">MADE-TO-ORDER 1+4 WORKBENCH · TRACK A &amp; B</span>
+      </div>
+      <div class="sv-view-switch" role="group" aria-label="View mode switch">
+        <button type="button" class="sv-view-switch__btn" data-sv-view-switch="3d" aria-pressed="false">3D Stage</button>
+        <button type="button" class="sv-view-switch__btn is-active" data-sv-view-switch="2d" aria-pressed="true">2.5D Workbench</button>
+      </div>
+    </div>
+
     <div
       class="sv-msp-host sv-msp-host--frameless"
       data-sv-spatial-portal="true"
       data-sv-spatial-source="vertical-elevation"
       data-sv-spatial-mode="mto"
+      data-sv-upgrade-slot="mto-stage-4k"
       data-sv-msp-lazy="declarative"
       data-sv-msp-engine="{{ "sv-model/space/sv-model-space-source-v1.js" | asset_url() }}"
       data-sv-msp-mechanism="{{ "sv-model/space/mechanisms/sv-msp-mto-stage.js" | asset_url() }}"
       data-sv-msp-renderer="{{ "sv-model/space/sv-model-space-renderer.js" | asset_url() }}"
+      data-sv-msp-preset-url="{{ "sv-model/space/presets/mto-studio-v25.json" | asset_url() }}"
+      data-sv-msp-profile="{{ "sv-driver/fx/model/profiles/mto-stage.v2.json" | asset_url() }}"
+      data-sv-msp-poster-webp="{{ "sv-model/space/posters/mto-stage-4000k-poster.webp" | asset_url() }}"
+      data-sv-msp-poster-png="{{ "sv-model/space/posters/mto-stage-4000k-poster.png" | asset_url() }}"
       data-sv-msp-timeout-ms="3000"
       data-sv-required-anchor="CENTER_PEDESTAL"
       data-sv-model-space-preset="{{ section.settings.model_space_preset | default("mto-studio-v25") }}"
       data-sv-model-space-state="STATE_0_AMBIENT"
     >
       <div class="sv-msp-ambient sv-msp-ambient--frameless" data-sv-model-space-ambient data-sv-ambient-state="poster">
-        <picture><source type="image/webp" srcset="{{ "sv-model/space/posters/mto-stage-4000k-poster.webp" | asset_url() }}">
+        <picture class="sv-glass-zback"><source type="image/webp" srcset="{{ "sv-model/space/posters/mto-stage-4000k-poster.webp" | asset_url() }}">
         <img
           class="sv-msp-ambient-poster"
           src="{{ "sv-model/space/posters/mto-stage-4000k-poster.png" | asset_url() }}"
@@ -56,13 +72,13 @@
           height="460"
           decoding="async"
         ></picture>
-        <div class="sv-msp-ambient-canvas" data-sv-model-space-ambient-canvas data-sv-stage-id="sv-model-space-ambient-mto"></div>
-        <div class="sv-msp-ambient-meta sv-msp-ambient-meta--centered">
+        <div class="sv-msp-ambient-canvas sv-glass-zmid" data-sv-model-space-ambient-canvas data-sv-stage-id="sv-model-space-ambient-mto"></div>
+        <div class="sv-msp-ambient-meta sv-msp-ambient-meta--centered sv-glass-zfront">
           <div class="sv-msp-ambient-copy">
             <strong>1+4 Frameless Specimen &amp; Architectural Stage</strong>
             <span>7-Day Dispatch engraving · Bespoke tolerances checked within 72h / 3 business days · $0.00 charged at submission</span>
           </div>
-          <button type="button" class="sv-btn sv-btn--solid sv-tactile-target" data-sv-model-space-trigger="mto-studio-v25">
+          <button type="button" class="sv-btn sv-btn--solid sv-tactile-target sv-glass-zpin" data-sv-model-space-trigger="mto-studio-v25">
             Enter 3D Craft Studio
           </button>
         </div>
@@ -71,6 +87,33 @@
 
     <div class="sv-bundle-quote-strip sv-wave-zpin" data-sv-zone="Z1" data-sv-trust-component="true" data-sv-mto-quote-strip>
       <strong>$0.00 Deposit at Submission</strong> · 7-Day Dispatch pieces hand off to carrier within 7 days; bespoke requests enter up to 3 business days of engineering feasibility research.
+    </div>
+
+    <div data-sv-spatial-portal="true" data-sv-fallback-only="true" class="sv-wb25-shell sv-wb25-shell--mto" aria-label="2.5D Stereoscopic Made-to-Order Workbench">
+      <div class="sv-wb25-head">
+        <div>
+          <span class="sv-wb25-eyebrow">2.5D STEREOSCOPIC 1+4 STAGE · ZERO-WEBGL PARALLEL STUDIO</span>
+          <h2 class="sv-section-h2" data-sv-editorial-display="true">2.5D Craft Workbench · Track A &amp; Track B</h2>
+          <p class="sv-muted">Inspect specimen tolerances, choose finish &amp; laser engraving, flip 1:1 to view CNAS food-contact / tolerance cards, or submit a $0.00 CAD/STEP bespoke request.</p>
+        </div>
+        <div class="sv-wb25-undo" data-sv-mto-undo-bar hidden role="status">
+          <span data-sv-mto-undo-msg>Draft updated · restorable for 3s</span>
+          <button type="button" class="sv-btn sv-btn--ghost" data-sv-mto-undo-btn>Undo</button>
+        </div>
+      </div>
+      <div data-sv-mto-25d-workbench></div>
+    </div>
+
+    <div class="sv-z1-hud" data-sv-zone="Z1" role="region" aria-label="Active Selection Summary">
+      <div class="sv-z1-hud__summary">
+        <strong>Active Box</strong>
+        <span data-sv-count data-sv-box-count>0/6</span>
+        <strong data-sv-price data-sv-box-total>$0.00</strong>
+        <span hidden data-sv-shipping-dynamic="ddp-eta" class="sv-muted"></span>
+      </div>
+      <div class="sv-z1-hud__actions">
+        <button type="button" class="sv-btn sv-btn--solid" data-sv-cart-open>Add Box to Cart</button>
+      </div>
     </div>
 
     <div class="sv-mto-seo-cards" aria-label="Made-to-Order Craft & Compliance Standards">

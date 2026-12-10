@@ -17,19 +17,19 @@
     "model_id": "SV_MODEL_BUNDLE_B",
     "hinge_name": "LID_HINGE",
     "lod_sha256": {
-      "lod0": "19c13d0e3c52688b29bc38aa6c31ecab4def3b3292cdf6ba26464267d29f28c2",
-      "lod1": "f6bb48818a462498f70e57bab9a82376b086702643d548b3496d132d2a045773"
+      "lod0": "7eefd48060b1bbdd9dec9e2e5d1885c7cb17a3d74996297bca8cbcd76a754910",
+      "lod1": "5462c4fca48837aa7abc5b97c027d5fe36229cb83046d6ef1543ed3cb86c2140"
     },
     "lod_keys": {
-      "lod0": "sv-model/assets/bundle/v2/lod0/SV_MODEL_BUNDLE_B.glb",
-      "lod1": "sv-model/assets/bundle/v2/lod1/SV_MODEL_BUNDLE_B_lod1.glb"
+      "lod0": "sv-model/assets/bundle/B/v2/lod0/SV_MODEL_BUNDLE_B.glb",
+      "lod1": "sv-model/assets/bundle/B/v2/lod1/SV_MODEL_BUNDLE_B_lod1.glb"
     },
     "local_dev_paths": {
       "lod0": "/assets/3d/ecosystem/ag/SV_MODEL_BUNDLE_B/lod0/SV_MODEL_BUNDLE_B.glb",
       "lod1": "/assets/3d/ecosystem/ag/SV_MODEL_BUNDLE_B/lod1/SV_MODEL_BUNDLE_B_lod1.glb"
     }
   },
-  "card_model_sha256": "cb18053f087b994420954e1c580403b09733456288449a867004b8b8e4426308",
+  "card_model_sha256": "d0e8aceda565bba85569b1f439e428684a874374c300ec3448db21347d845cb1",
   "product_sha256": {
     "P505_lod0": "5fff6100b9114fed246b78ebb17be7fb3c4af022f2fa15f339c7ae09b28e3014",
     "P505_lod1": "a66739f5ea919fa932aa8949c6969b074e25073d229e9dc6de20d662534114d0",

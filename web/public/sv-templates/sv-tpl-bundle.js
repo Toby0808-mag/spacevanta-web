@@ -16,6 +16,10 @@
   if (/^(\/[a-z]{2,3}-[a-z]{2})?\/checkout(\/|$)/i.test(pathname)) return;
 
   // Only the Bundle section opts in. The shared source owns rendering and disposal.
+  function cdnAsset(p) {
+    return (typeof global.__svResolveCdnAsset === 'function') ? global.__svResolveCdnAsset(p) : p;
+  }
+
   var engineLoad;
   function loadBundleEngine(host) {
     if (global.SVModelSpaceSource) return Promise.resolve(global.SVModelSpaceSource);
@@ -37,7 +41,7 @@
           resolve(global.SVModelSpaceSource);
         };
         script.onerror = fail;
-        script.src = host.dataset.svMspEngine;
+        script.src = cdnAsset(host.dataset.svMspEngine || 'sv-model/space/sv-model-space-source-v1.js');
         document.head.appendChild(script);
       });
     }
@@ -47,18 +51,25 @@
   document.addEventListener('click', function (event) {
     var button = event.target.closest('[data-sv-bundle-open-studio]');
     var host = button && button.closest('[data-sv-msp-lazy="declarative"]');
-    if (!host || host.dataset.loading === 'true') return;
+    if (!host) return;
+    event.preventDefault();
+    if (host.dataset.loading === 'true') return;
     host.dataset.loading = 'true';
-    host.dataset.svModelSpacePreset = host.dataset.svMspPreset;
+    host.dataset.svModelSpacePreset = host.dataset.svMspPreset || 'bundle-studio-v25';
+    try { localStorage.setItem('sv_view_pref_v2', '3d-spatial'); } catch (_) {}
     loadBundleEngine(host).then(function (source) {
       return source.loadPreset(host.dataset.svModelSpacePreset).then(function (preset) {
-        if (!preset || preset.fx_profile !== host.dataset.svMspProfile) throw new Error('Bundle profile mismatch');
+        var pid = preset && (preset.id || preset.preset_id);
+        if (!preset || (pid && pid !== host.dataset.svModelSpacePreset)) throw new Error('Bundle profile mismatch');
         if (!host.isConnected) return;
-        return source.ascend(host, { trigger: button }).then(function (result) {
+        return source.ascend(host, { trigger: button, profileUrlOverride: host.dataset.svMspProfile || '' }).then(function (result) {
           if (!result.ok && !source.getSpace().layer) throw new Error('Bundle unavailable');
         });
       });
     }).catch(function () {
+      try { localStorage.setItem('sv_view_pref_v2', '2d-minimal'); } catch (_) {}
+      if (global.SVEcoStore && typeof global.SVEcoStore.setViewMode === 'function') global.SVEcoStore.setViewMode('2d');
+      else document.documentElement.setAttribute('data-sv-view-mode', '2d');
       var section = host.closest('section');
       var catalog = section && section.querySelector('[data-sv-fallback-only]');
       if (catalog) {
@@ -481,7 +492,7 @@
           var stageSrc = isCa
             ? 'https://img.myshopline.com/image/store/1781249818214/01-main-17.jpg?w=2048&h=2048'
             : 'https://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=2048&h=2048';
-          var stageFb = isCa ? '/public/sv-copy/samples/pool4-tabletop-4000k.webp' : '/public/sv-copy/samples/home-hero-4000k.webp';
+          var stageFb = cdnAsset(isCa ? 'sv-copy/samples/pool4-tabletop-4000k.webp' : 'sv-copy/samples/home-hero-4000k.webp');
           stageBg.classList.toggle('sv-bundle-stage-backdrop--ca', !!isCa);
           var boundKey = stageSrc + '|' + (isCa ? 'ca' : 'gl');
           if (stageBg.getAttribute('data-sv-4k-bound-src') !== boundKey) {
@@ -504,7 +515,7 @@
           var thumbSrc = isCa
             ? 'https://img.myshopline.com/image/store/1781249818214/01-main-17.jpg?w=640'
             : 'https://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=640';
-          var thumbFb = isCa ? '/public/sv-copy/samples/pool4-tabletop-4000k.webp' : '/public/sv-copy/samples/home-hero-4000k.webp';
+          var thumbFb = cdnAsset(isCa ? 'sv-copy/samples/pool4-tabletop-4000k.webp' : 'sv-copy/samples/home-hero-4000k.webp');
           var mktLabel = isCa
             ? ('CA · CAD · ' + catalogItems.length + ' Non-Food Pieces')
             : ((st.market === 'en-gb' ? 'UK · GBP · ' : 'US · USD · ') + catalogItems.length + ' Live Essentials');
@@ -884,7 +895,7 @@
           wrap.appendChild(note);
 
           var batchLink = document.createElement('a');
-          batchLink.href = '/pages/quality-lab-reports';
+          batchLink.href = '/pages/lab-reports';
           batchLink.textContent = 'Inspect Public Batch Archive';
           wrap.appendChild(batchLink);
 
@@ -1023,17 +1034,189 @@
         renderQuoteStrip();
         renderCatalogPanel();
         updateDualDiscountNote();
+        var lastRemovedItem = null;
+        var lastRemovedTimer = 0;
+        var flippedBays = Object.create(null);
+
+        function escHtml(v) {
+          return String(v || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function syncBundleViewChips() {
+          var pref = '';
+          try { pref = localStorage.getItem('sv_view_pref_v2') || ''; } catch (_) {}
+          var vm = document.documentElement.getAttribute('data-sv-view-mode');
+          var is2d = vm === '2d' || (vm !== '3d' && pref === '2d-minimal');
+          Array.prototype.forEach.call(root.querySelectorAll('[data-sv-bundle-view-bar] [data-sv-view-switch]'), function (btn) {
+            var want3d = btn.getAttribute('data-sv-view-switch') === '3d';
+            var active = want3d === !is2d;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+        }
+
+        function render25dWorkbench() {
+          var wb = root.querySelector('[data-sv-bundle-25d-workbench]');
+          if (!wb) return;
+          var st = s.getState();
+          var activeBox = (typeof s.getActiveBox === 'function' ? s.getActiveBox() : null) || st.boxes[0] || { slots: [] };
+          var slots = Array.isArray(activeBox.slots) ? activeBox.slots : [];
+          var cardsHtml = [];
+          for (var b = 0; b < 6; b++) {
+            var it = slots[b] || null;
+            if (!it) {
+              cardsHtml.push(
+                '<article class="sv-wb25-slot sv-wb25-slot--empty" data-sv-wb25-slot="' + b + '">'
+                + '<div class="sv-wb25-slot-inner">'
+                + '  <div class="sv-wb25-face sv-wb25-face--front">'
+                + '    <div class="sv-wb25-slot-top"><span>SLOT 0' + (b + 1) + '</span><span>EMPTY RECESS</span></div>'
+                + '    <p class="sv-muted" style="margin:0;font-size:12.5px;">Recessed tray bay ready — add a pantry staple, bar tool, or 7-day engraved piece below.</p>'
+                + '    <div class="sv-wb25-slot-actions"><button type="button" class="sv-wb25-btn" data-sv-wb25-focus-catalog>Pick Item</button></div>'
+                + '  </div>'
+                + '</div>'
+                + '</article>'
+              );
+              continue;
+            }
+            var pid = String(it.sku_id || it.product_id || '');
+            var flipped = !!flippedBays[b + ':' + pid];
+            var img = (rt && typeof rt.resolveItemImage === 'function' ? rt.resolveItemImage(it) : '') || it.image || cdnAsset('sv-copy/samples/pool5-monogram-4000k.webp');
+            var engr = String(it.engraving_text || '').trim();
+            var fin = String(it.finish || '').trim();
+            var telemetry = (engr || fin) ? [engr, fin].filter(Boolean).join(' · ') : '';
+            var priceStr = s.formatMoney(Number(it.price_minor || 0), st.market);
+            var batch = it.lab_batch_id || 'CNAS-2026-SV0' + (b + 1);
+            var backNote = it.fulfillment_type === 'mto_express'
+              ? '7-Day Dongguan Studio Over-Label · Laser check + DDP consolidated parcel.'
+              : 'English Nutrition & Allergen Over-Label verified in Dongguan facility.';
+            cardsHtml.push(
+              '<article class="sv-wb25-slot sv-wb25-slot--filled" data-sv-wb25-slot="' + b + '" data-flipped="' + (flipped ? 'true' : 'false') + '">'
+              + '<div class="sv-wb25-slot-inner">'
+              + '  <div class="sv-wb25-face sv-wb25-face--front">'
+              + '    <div class="sv-wb25-slot-top"><span>SLOT 0' + (b + 1) + '</span><strong>' + escHtml(priceStr) + '</strong></div>'
+              + '    <div class="sv-wb25-slot-media">'
+              + '      <img src="' + escHtml(img) + '" alt="' + escHtml(it.title || 'Bundle piece') + '" width="56" height="56" decoding="async">'
+              + '      <div style="min-width:0;">'
+              + '        <h3 class="sv-wb25-slot-title">' + escHtml(it.title || 'Space Vanta Essential') + '</h3>'
+              + (telemetry ? '<span class="sv-wb25-slot-telemetry" data-sv-wb25-telemetry>' + escHtml(telemetry) + '</span>' : '')
+              + '      </div>'
+              + '    </div>'
+              + '    <div class="sv-wb25-slot-actions">'
+              + '      <button type="button" class="sv-wb25-btn" data-sv-wb25-flip="' + b + '">Flip 1:1</button>'
+              + '      <button type="button" class="sv-wb25-btn" data-sv-wb25-remove="' + b + '">Remove</button>'
+              + '    </div>'
+              + '  </div>'
+              + '  <div class="sv-wb25-face sv-wb25-face--back">'
+              + '    <div class="sv-wb25-slot-top"><span>OVER-LABEL · ' + escHtml(batch) + '</span><span>1:1 BACK</span></div>'
+              + '    <p style="margin:0;font-size:12px;line-height:1.45;">' + escHtml(backNote) + (telemetry ? (' Spec: ' + escHtml(telemetry) + '.') : '') + '</p>'
+              + '    <div class="sv-wb25-slot-actions"><button type="button" class="sv-wb25-btn" data-sv-wb25-flip="' + b + '">Front View</button></div>'
+              + '  </div>'
+              + '</div>'
+              + '</article>'
+            );
+          }
+          wb.innerHTML = cardsHtml.join('');
+        }
+
+        var wbEl = root.querySelector('[data-sv-bundle-25d-workbench]');
+        if (wbEl && !wbEl.getAttribute('data-sv-wb25-bound')) {
+          wbEl.setAttribute('data-sv-wb25-bound', 'true');
+          wbEl.addEventListener('click', function (ev) {
+            var flipBtn = ev.target.closest('[data-sv-wb25-flip]');
+            if (flipBtn) {
+              var bIdx = Number(flipBtn.getAttribute('data-sv-wb25-flip'));
+              var stNow = s.getState();
+              var boxNow = (typeof s.getActiveBox === 'function' ? s.getActiveBox() : null) || stNow.boxes[0] || { slots: [] };
+              var slotItem = boxNow.slots[bIdx];
+              if (!slotItem) return;
+              var fKey = bIdx + ':' + String(slotItem.sku_id || slotItem.product_id || '');
+              flippedBays[fKey] = !flippedBays[fKey];
+              render25dWorkbench();
+              return;
+            }
+            var rmBtn = ev.target.closest('[data-sv-wb25-remove]');
+            if (rmBtn) {
+              var rIdx = Number(rmBtn.getAttribute('data-sv-wb25-remove'));
+              var stR = s.getState();
+              var boxR = (typeof s.getActiveBox === 'function' ? s.getActiveBox() : null) || stR.boxes[0] || { slots: [] };
+              var targetItem = boxR.slots[rIdx];
+              if (!targetItem) return;
+              lastRemovedItem = Object.assign({}, targetItem);
+              s.removeSlot(targetItem.sku_id || targetItem.product_id);
+              var undoBar = root.querySelector('[data-sv-bundle-undo-bar]');
+              var undoMsg = root.querySelector('[data-sv-bundle-undo-msg]');
+              if (undoMsg) undoMsg.textContent = 'Removed "' + String(targetItem.title || 'item') + '" · restorable for 3s';
+              if (undoBar) undoBar.hidden = false;
+              if (lastRemovedTimer) clearTimeout(lastRemovedTimer);
+              lastRemovedTimer = setTimeout(function () {
+                if (undoBar) undoBar.hidden = true;
+                lastRemovedItem = null;
+              }, 3000);
+              return;
+            }
+            if (ev.target.closest('[data-sv-wb25-focus-catalog]')) {
+              var g = root.querySelector('[data-sv-bundle-2d-grid]');
+              if (g) g.scrollIntoView({ behavior: 'auto', block: 'nearest' });
+            }
+          });
+        }
+
+        var undoActionBtn = root.querySelector('[data-sv-bundle-undo-btn]');
+        if (undoActionBtn && !undoActionBtn.getAttribute('data-sv-bound')) {
+          undoActionBtn.setAttribute('data-sv-bound', 'true');
+          undoActionBtn.addEventListener('click', function () {
+            if (!lastRemovedItem) return;
+            var restored = Object.assign({}, lastRemovedItem);
+            lastRemovedItem = null;
+            if (lastRemovedTimer) clearTimeout(lastRemovedTimer);
+            var undoBar = root.querySelector('[data-sv-bundle-undo-bar]');
+            if (undoBar) undoBar.hidden = true;
+            s.addSlot(restored);
+          });
+        }
+
+        Array.prototype.forEach.call(root.querySelectorAll('[data-sv-bundle-view-bar] [data-sv-view-switch]'), function (btn) {
+          if (btn.getAttribute('data-sv-bound') === 'true') return;
+          btn.setAttribute('data-sv-bound', 'true');
+          btn.addEventListener('click', function () {
+            var targetMode = btn.getAttribute('data-sv-view-switch') === '3d' ? '3d' : '2d';
+            try { localStorage.setItem('sv_view_pref_v2', targetMode === '3d' ? '3d-spatial' : '2d-minimal'); } catch (_) {}
+            if (s.setViewMode) s.setViewMode(targetMode);
+            syncBundleViewChips();
+            if (targetMode === '3d') {
+              var trg = root.querySelector('[data-sv-bundle-open-studio]');
+              if (trg) trg.click();
+            } else {
+              if (global.SVModelSpaceSource && typeof global.SVModelSpaceSource.switchTo2D === 'function' && global.SVModelSpaceSource.getSpace().layer) {
+                global.SVModelSpaceSource.switchTo2D('USER_2D');
+              }
+              render25dWorkbench();
+              render2DParallelGrid();
+              var wbWrap = root.querySelector('[data-sv-fallback-only]');
+              if (wbWrap) { wbWrap.tabIndex = -1; wbWrap.focus(); }
+            }
+          });
+        });
+
+        global.__svRefreshBundle25d = render25dWorkbench;
+        render25dWorkbench();
+        syncBundleViewChips();
+        render2DParallelGrid();
+
         if (typeof MutationObserver === 'function' && !root.__svBundleViewObs) {
           root.__svBundleViewObs = true;
           new MutationObserver(function () {
-            if (document.documentElement.getAttribute('data-sv-view-mode') === '2d') render2DParallelGrid();
+            syncBundleViewChips();
+            render25dWorkbench();
+            render2DParallelGrid();
           }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-sv-view-mode'] });
         }
         setTimeout(function () { enhanceLeftInspector(); }, 24);
         setTimeout(function () { renderSceneImportPanel(); renderBoxesPanel(); }, 52);
         setTimeout(function () { requestBundleQuote(); if (rt) rt.fetchShippingV2(); }, 84);
         setTimeout(function () {
-          if (document.documentElement.getAttribute('data-sv-view-mode') === '2d') render2DParallelGrid();
+          render25dWorkbench();
+          render2DParallelGrid();
           d.loadR2Model({
             stageId: 'studio-bundle',
             allowHeadlessCanvasFallback: true
@@ -1052,6 +1235,10 @@
         if (rt && typeof rt.syncBoxTotalDisplays === 'function') {
           rt.syncBoxTotalDisplays(repriced);
         }
+        Array.prototype.forEach.call(root.querySelectorAll('[data-sv-box-count]'), function (el) { el.textContent = repriced.count + '/6'; });
+        Array.prototype.forEach.call(root.querySelectorAll('[data-sv-box-total]'), function (el) { el.textContent = repriced.formatted_total; });
+        var wbSlotHost = root.querySelector('[data-sv-bundle-25d-workbench]');
+        if (wbSlotHost && typeof global.__svRefreshBundle25d === 'function') global.__svRefreshBundle25d();
         var strip = root.querySelector('[data-sv-bundle-quote-strip]');
         if (strip) {
           var workerPct = Number(repriced.discount_percent || 0);

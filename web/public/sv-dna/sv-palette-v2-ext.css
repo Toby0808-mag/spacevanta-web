@@ -168,11 +168,14 @@
   }
 
   .sv-vision-beacon-band {
+    position: relative;
+    z-index: 46;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px 20px;
+    justify-content: flex-start;
+    gap: 12px 24px;
+    padding-right: clamp(20px, 18vw, 240px);
   }
 
   [data-sv-optical-rim-band] > .sv-vision-beacon-band {
@@ -212,9 +215,13 @@
   }
 
   .sv-vision-portal-trigger {
+    position: relative;
+    z-index: 47;
+    pointer-events: auto;
     min-height: 44px;
     min-width: 44px;
     padding: 10px 18px;
+    margin-right: auto;
     border-radius: 999px;
     display: inline-flex;
     align-items: center;
