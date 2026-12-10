@@ -816,6 +816,10 @@
     overflow: hidden;
   }
 
+  .sv-cart-row[hidden] {
+    display: none;
+  }
+
   .sv-cart-row {
     align-items: center;
     min-height: 24px;

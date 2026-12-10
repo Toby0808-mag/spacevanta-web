@@ -98,7 +98,7 @@
     var cta = document.createElement('a');
     cta.className = 'sv-priv-link-btn';
     cta.href = opts.ctaHref;
-    cta.innerHTML = wrapBrandTerms(opts.ctaLabel);
+    cta.innerHTML = '<span>' + wrapBrandTerms(opts.ctaLabel) + '</span>';
     foot.appendChild(rule);
     foot.appendChild(cta);
 
@@ -233,7 +233,7 @@
           var bLink = document.createElement('a');
           bLink.className = 'sv-priv-link-btn';
           bLink.href = routeHref(mctx.routeMarket, '/pages/bundles');
-          bLink.innerHTML = wrapBrandTerms('Open Bundle Studio');
+          bLink.innerHTML = '<span>' + wrapBrandTerms('Open Bundle Studio') + '</span>';
           var cLink = document.createElement('a');
           cLink.className = 'sv-priv-link-btn sv-priv-link-btn--ghost';
           cLink.href = routeHref(mctx.routeMarket, '/cart');

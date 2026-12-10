@@ -182,7 +182,7 @@
                   '<span class="sv-bundle-priv-bar__badge">Option A</span>' +
                   '<span>Add ' + need + ' more paid piece(s) to unlock 5% <span translate="no" class="notranslate">Routine Saving</span> + <span translate="no" class="notranslate">Privilege</span> S1 (' + zeroMoney + ' Companion Slot).</span>' +
                 '</div>' +
-                '<a class="sv-bundle-priv-bar__link" href="' + privHrefForMarket(st.market) + '">Explore <span translate="no" class="notranslate">Privilege</span></a>';
+                '<a class="sv-bundle-priv-bar__link" href="' + privHrefForMarket(st.market) + '"><span>Explore <span translate="no" class="notranslate">Privilege</span></span></a>';
               return;
             }
 
@@ -212,7 +212,7 @@
             var hasSamples = !!(hubEntry && Array.isArray(hubEntry.samples) && hubEntry.samples.length > 0);
             privBarEl.innerHTML = hasSamples
               ? ('<div class="sv-bundle-priv-bar__meta"><span class="sv-bundle-priv-bar__badge">Option A Ready</span><span>' + discPct + '% <span translate="no" class="notranslate">Routine Saving</span> unlocked · Select 1 ' + zeroMoney + ' S1 Companion Slot alongside your box.</span></div><a class="sv-bundle-priv-bar__link" href="' + privHrefForMarket(st.market) + '">Select S1 (' + zeroMoney + ')</a>')
-              : ('<div class="sv-bundle-priv-bar__meta"><span class="sv-bundle-priv-bar__badge">Option A</span><span><span translate="no" class="notranslate">Routine Saving</span> Active (' + discPct + '%) · Companion Lot Calibrating (excluded from paid tier count).</span></div><a class="sv-bundle-priv-bar__link" href="' + privHrefForMarket(st.market) + '">View <span translate="no" class="notranslate">Privilege</span></a>');
+              : ('<div class="sv-bundle-priv-bar__meta"><span class="sv-bundle-priv-bar__badge">Option A</span><span><span translate="no" class="notranslate">Routine Saving</span> Active (' + discPct + '%) · Companion Lot Calibrating (excluded from paid tier count).</span></div><a class="sv-bundle-priv-bar__link" href="' + privHrefForMarket(st.market) + '"><span>View <span translate="no" class="notranslate">Privilege</span></span></a>');
           });
         }
 
