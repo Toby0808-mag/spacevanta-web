@@ -1,7 +1,7 @@
 # Antigravity 代码清单：全局/驱动层共用代码
 
 PULLED_SHA: 9fa332377ad944303a2d410b74ec473ce53ab943
-UPDATED_AT: 2026-12-11 07:14
+UPDATED_AT: 2026-12-11 07:18
 UPDATED_BY: ag/theme-v2-bedrock-deep
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
@@ -34,8 +34,8 @@ LOCK|ag/theme-v2-bedrock-deep|web/public/sv-copy/hero-and-trust-copy-v2.json|9fa
 ## 2. 文件台账
 <!-- FILES -->
 FILE|contracts/ENDPOINTS.md|e014d7491779|4427640|Bedrock-V11-Production|cx
-FILE|web/components/sv-brand-logo.html|3a9254089ada|-|Bedrock-V11-Production|ag
-FILE|web/components/sv-cdn-asset-map.html|36d726b4c1d4|22e55a1|Bedrock-V11-Production|ag
+FILE|web/components/sv-brand-logo.html|3a9254089ada|c562c4c|Bedrock-V11-Production|ag
+FILE|web/components/sv-cdn-asset-map.html|81912ca7d4e6|c562c4c|Bedrock-V11-Production|ag
 FILE|web/components/sv-dna-body.html|91203dc9c5a9|c887ff8|Bedrock-V11-Production|ag
 FILE|web/components/sv-dna-head.html|24f3dc5d9a00|c887ff8|Bedrock-V11-Production|ag
 FILE|web/components/sv-fulfillment-tag.html|55a4288e5398|b1165a8|Bedrock-V11-Production|ag
@@ -91,29 +91,29 @@ FILE|web/public/sv-driver/fx/sv-fx-bedrock-v2.css|de7469d2e865|c887ff8|Bedrock-V
 FILE|web/public/sv-driver/fx/sv-fx-source-core.js|f6299192d270|bafabf5|Bedrock-V11-Production|ag
 FILE|web/public/sv-driver/fx/sv-motion-dna-v2.css|f791d5d6d2d6|f4ab274|Bedrock-V11-Production|ag
 FILE|web/public/sv-driver/sv-driver-core.js|1cf898fd6d57|c4c88e0|Bedrock-V11-Production|ag
-FILE|web/public/sv-model/assets/bundle/B/v2/lod0/SV_MODEL_BUNDLE_B.glb|7eefd48060b1|-|Bedrock-V11-Production|ag
-FILE|web/public/sv-model/assets/bundle/B/v2/lod1/SV_MODEL_BUNDLE_B_lod1.glb|5462c4fca488|-|Bedrock-V11-Production|ag
-FILE|web/public/sv-model/assets/bundle/B/v2/lod2/SV_MODEL_BUNDLE_B_lod2.glb|f7dc00b1fbc9|-|Bedrock-V11-Production|ag
-FILE|web/public/sv-model/assets/bundle/card/SV_3D_CARD_BASE.glb|d0e8aceda565|-|Bedrock-V11-Production|ag
-FILE|web/public/sv-model/assets/mto/v3/lod0/SV_MODEL_MTO_STAGE.glb|5b73efbfb6f9|-|Bedrock-V11-Production|ag
-FILE|web/public/sv-model/assets/mto/v3/lod1/SV_MODEL_MTO_STAGE_lod1.glb|5822003c2b39|-|Bedrock-V11-Production|ag
-FILE|web/public/sv-model/assets/mto/v3/lod2/SV_MODEL_MTO_STAGE_lod2.glb|a3aec9a04f6b|-|Bedrock-V11-Production|ag
-FILE|web/public/sv-model/assets/mto/v3/products/SV_MTO_PROD_CABINET_v02.glb|87664c650a0a|-|Bedrock-V11-Production|ag
-FILE|web/public/sv-model/assets/mto/v3/products/SV_MTO_PROD_CABINET_v02_lod1.glb|c24cc6d4cc0e|-|Bedrock-V11-Production|ag
-FILE|web/public/sv-model/assets/mto/v3/products/SV_MTO_PROD_CABINET_v02_lod2.glb|0d955444410a|-|Bedrock-V11-Production|ag
-FILE|web/public/sv-model/assets/mto/v3/products/SV_MTO_PROD_CONSOLE_v02.glb|9f74da955d0a|-|Bedrock-V11-Production|ag
-FILE|web/public/sv-model/assets/mto/v3/products/SV_MTO_PROD_CONSOLE_v02_lod1.glb|86abc2df1cab|-|Bedrock-V11-Production|ag
-FILE|web/public/sv-model/assets/mto/v3/products/SV_MTO_PROD_CONSOLE_v02_lod2.glb|25947e73e0f3|-|Bedrock-V11-Production|ag
-FILE|web/public/sv-model/assets/mto/v3/products/SV_MTO_PROD_P504_v02.glb|cfc2bd131551|-|Bedrock-V11-Production|ag
-FILE|web/public/sv-model/assets/mto/v3/products/SV_MTO_PROD_P504_v02_lod1.glb|6a18d2687366|-|Bedrock-V11-Production|ag
-FILE|web/public/sv-model/assets/mto/v3/products/SV_MTO_PROD_P504_v02_lod2.glb|4d506fcc516a|-|Bedrock-V11-Production|ag
-FILE|web/public/sv-model/assets/mto/v3/products/SV_MTO_PROD_P505_v02.glb|5fff6100b911|-|Bedrock-V11-Production|ag
-FILE|web/public/sv-model/assets/mto/v3/products/SV_MTO_PROD_P505_v02_lod1.glb|a66739f5ea91|-|Bedrock-V11-Production|ag
-FILE|web/public/sv-model/assets/mto/v3/products/SV_MTO_PROD_P505_v02_lod2.glb|b97306a4c5da|-|Bedrock-V11-Production|ag
-FILE|web/public/sv-model/assets/mto/v3/products/SV_MTO_PROD_P508_v02.glb|0cfaf828d0b5|-|Bedrock-V11-Production|ag
-FILE|web/public/sv-model/assets/mto/v3/products/SV_MTO_PROD_P508_v02_lod1.glb|c4ef5e9db63c|-|Bedrock-V11-Production|ag
-FILE|web/public/sv-model/assets/mto/v3/products/SV_MTO_PROD_P508_v02_lod2.glb|957a23d820eb|-|Bedrock-V11-Production|ag
-FILE|web/public/sv-model/assets/mto/v3/products/SV_MTO_PROXY_PEDESTAL.glb|2bfd1d5dbda7|-|Bedrock-V11-Production|ag
+FILE|web/public/sv-model/assets/bundle/B/v2/lod0/SV_MODEL_BUNDLE_B.glb|7eefd48060b1|c562c4c|Bedrock-V11-Production|ag
+FILE|web/public/sv-model/assets/bundle/B/v2/lod1/SV_MODEL_BUNDLE_B_lod1.glb|5462c4fca488|c562c4c|Bedrock-V11-Production|ag
+FILE|web/public/sv-model/assets/bundle/B/v2/lod2/SV_MODEL_BUNDLE_B_lod2.glb|f7dc00b1fbc9|c562c4c|Bedrock-V11-Production|ag
+FILE|web/public/sv-model/assets/bundle/card/SV_3D_CARD_BASE.glb|d0e8aceda565|c562c4c|Bedrock-V11-Production|ag
+FILE|web/public/sv-model/assets/mto/v3/lod0/SV_MODEL_MTO_STAGE.glb|5b73efbfb6f9|c562c4c|Bedrock-V11-Production|ag
+FILE|web/public/sv-model/assets/mto/v3/lod1/SV_MODEL_MTO_STAGE_lod1.glb|5822003c2b39|c562c4c|Bedrock-V11-Production|ag
+FILE|web/public/sv-model/assets/mto/v3/lod2/SV_MODEL_MTO_STAGE_lod2.glb|a3aec9a04f6b|c562c4c|Bedrock-V11-Production|ag
+FILE|web/public/sv-model/assets/mto/v3/products/SV_MTO_PROD_CABINET_v02.glb|87664c650a0a|c562c4c|Bedrock-V11-Production|ag
+FILE|web/public/sv-model/assets/mto/v3/products/SV_MTO_PROD_CABINET_v02_lod1.glb|c24cc6d4cc0e|c562c4c|Bedrock-V11-Production|ag
+FILE|web/public/sv-model/assets/mto/v3/products/SV_MTO_PROD_CABINET_v02_lod2.glb|0d955444410a|c562c4c|Bedrock-V11-Production|ag
+FILE|web/public/sv-model/assets/mto/v3/products/SV_MTO_PROD_CONSOLE_v02.glb|9f74da955d0a|c562c4c|Bedrock-V11-Production|ag
+FILE|web/public/sv-model/assets/mto/v3/products/SV_MTO_PROD_CONSOLE_v02_lod1.glb|86abc2df1cab|c562c4c|Bedrock-V11-Production|ag
+FILE|web/public/sv-model/assets/mto/v3/products/SV_MTO_PROD_CONSOLE_v02_lod2.glb|25947e73e0f3|c562c4c|Bedrock-V11-Production|ag
+FILE|web/public/sv-model/assets/mto/v3/products/SV_MTO_PROD_P504_v02.glb|cfc2bd131551|c562c4c|Bedrock-V11-Production|ag
+FILE|web/public/sv-model/assets/mto/v3/products/SV_MTO_PROD_P504_v02_lod1.glb|6a18d2687366|c562c4c|Bedrock-V11-Production|ag
+FILE|web/public/sv-model/assets/mto/v3/products/SV_MTO_PROD_P504_v02_lod2.glb|4d506fcc516a|c562c4c|Bedrock-V11-Production|ag
+FILE|web/public/sv-model/assets/mto/v3/products/SV_MTO_PROD_P505_v02.glb|5fff6100b911|c562c4c|Bedrock-V11-Production|ag
+FILE|web/public/sv-model/assets/mto/v3/products/SV_MTO_PROD_P505_v02_lod1.glb|a66739f5ea91|c562c4c|Bedrock-V11-Production|ag
+FILE|web/public/sv-model/assets/mto/v3/products/SV_MTO_PROD_P505_v02_lod2.glb|b97306a4c5da|c562c4c|Bedrock-V11-Production|ag
+FILE|web/public/sv-model/assets/mto/v3/products/SV_MTO_PROD_P508_v02.glb|0cfaf828d0b5|c562c4c|Bedrock-V11-Production|ag
+FILE|web/public/sv-model/assets/mto/v3/products/SV_MTO_PROD_P508_v02_lod1.glb|c4ef5e9db63c|c562c4c|Bedrock-V11-Production|ag
+FILE|web/public/sv-model/assets/mto/v3/products/SV_MTO_PROD_P508_v02_lod2.glb|957a23d820eb|c562c4c|Bedrock-V11-Production|ag
+FILE|web/public/sv-model/assets/mto/v3/products/SV_MTO_PROXY_PEDESTAL.glb|2bfd1d5dbda7|c562c4c|Bedrock-V11-Production|ag
 FILE|web/public/sv-model/space/SV_MODEL_SPACE_SOURCE_CONTRACT_v1.0.json|981b1d1cf80b|2d9709f|Bedrock-V11-Production|ag
 FILE|web/public/sv-model/space/mechanisms/sv-msp-bundle-tray.js|1ad884d82488|f54c0d3|Bedrock-V11-Production|ag
 FILE|web/public/sv-model/space/mechanisms/sv-msp-mto-stage.js|d8bca4d21db1|f54c0d3|Bedrock-V11-Production|ag
@@ -130,21 +130,21 @@ FILE|web/public/sv-model/space/posters/mto-stage-4000k-poster.webp|03bb06bc0abe|
 FILE|web/public/sv-model/space/presets/bundle-studio-v25.json|b3b26d46b41d|2d9709f|Bedrock-V11-Production|ag
 FILE|web/public/sv-model/space/presets/mto-studio-v25.json|7a8b96887604|2d9709f|Bedrock-V11-Production|ag
 FILE|web/public/sv-model/space/sv-model-space-renderer.js|751f313da364|2d9709f|Bedrock-V11-Production|ag
-FILE|web/public/sv-model/space/sv-model-space-source-v1.css|aeffd50ad457|f54c0d3|Bedrock-V11-Production|ag
-FILE|web/public/sv-model/space/sv-model-space-source-v1.js|28826eb5334b|f54c0d3|Bedrock-V11-Production|ag
-FILE|web/public/sv-model/space/sv-msp-ambient-boot.js|43ddb79ae6d2|-|Bedrock-V11-Production|ag
+FILE|web/public/sv-model/space/sv-model-space-source-v1.css|aeffd50ad457|c562c4c|Bedrock-V11-Production|ag
+FILE|web/public/sv-model/space/sv-model-space-source-v1.js|28826eb5334b|c562c4c|Bedrock-V11-Production|ag
+FILE|web/public/sv-model/space/sv-msp-ambient-boot.js|43ddb79ae6d2|c562c4c|Bedrock-V11-Production|ag
 FILE|web/public/sv-model/space/sv-mto-lazy.js|3ad09b16dd23|f54c0d3|Bedrock-V11-Production|ag
 FILE|web/public/sv-templates/sv-customer-help.css|00c1d9ea2cac|54b350d|Bedrock-V11-Production|ag
 FILE|web/public/sv-templates/sv-customer-help.js|09276170e927|f54c0d3|Bedrock-V11-Production|ag
-FILE|web/public/sv-templates/sv-markets.css|7b8e54d0ee53|-|Bedrock-V11-Production|ag
-FILE|web/public/sv-templates/sv-markets.js|3c810792ac69|-|Bedrock-V11-Production|ag
-FILE|web/public/sv-templates/sv-spatial-foundation-v2.js|817e7bb7ee6b|f54c0d3|Bedrock-V11-Production|ag
+FILE|web/public/sv-templates/sv-regions.css|7b8e54d0ee53|-|Bedrock-V11-Production|ag
+FILE|web/public/sv-templates/sv-regions.js|3c810792ac69|-|Bedrock-V11-Production|ag
+FILE|web/public/sv-templates/sv-spatial-foundation-v2.js|817e7bb7ee6b|c562c4c|Bedrock-V11-Production|ag
 FILE|web/public/sv-templates/sv-spatial-preset-registry.js|53b69393f7a7|bafabf5|Bedrock-V11-Production|ag
 FILE|web/public/sv-templates/sv-spatial-render-kernel.js|c424fc012d24|f54c0d3|Bedrock-V11-Production|ag
 FILE|web/public/sv-templates/sv-surface-debox-v2.css|bbed1f3f58b0|d6d6589|Bedrock-V11-Production|ag
 FILE|web/public/sv-templates/sv-tactile-physics-kernel.js|3a38984673c3|bafabf5|Bedrock-V11-Production|ag
 FILE|web/public/sv-templates/sv-tpl-bundle.css|1a9bbe947a49|2d9709f|Bedrock-V11-Production|ag
-FILE|web/public/sv-templates/sv-tpl-bundle.js|f0d6ab8b5f09|f54c0d3|Bedrock-V11-Production|ag
+FILE|web/public/sv-templates/sv-tpl-bundle.js|f0d6ab8b5f09|c562c4c|Bedrock-V11-Production|ag
 FILE|web/public/sv-templates/sv-tpl-cart.css|834f13c05deb|8adf894|Bedrock-V11-Production|ag
 FILE|web/public/sv-templates/sv-tpl-cart.js|e09789aaa2c2|f54c0d3|Bedrock-V11-Production|ag
 FILE|web/public/sv-templates/sv-tpl-collection.css|9ec53a3d70fb|f54c0d3|Bedrock-V11-Production|ag
@@ -185,11 +185,11 @@ FILE|workers/shipping-intelligence/src/index.js|a4cd4208bfde|24aad72|Bedrock-V11
 
 ## 3. 变更记录
 <!-- CHANGES -->
-CHG|2026-12-10 15:42|ag/theme-v2-bedrock-deep|-|A:web/components/sv-seo-head.html A:web/components/sv-seo-jsonld.html D:web/public/bundle-child-cold/SV_COLD_B_4000K_empty_tray_6bay_desktop.webp D:web/public/bundle-child-cold/SV_COLD_B_4000K_empty_tray_6bay_mobile.webp D:web/public/bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_01.webp D:web/public/bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_02.webp D:web/public/bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_03.webp D:web/public/bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_04.webp D:web/public/bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_seasonal_warm.webp D:web/public/bundle-child-cold/cold-p2-01.png D:web/public/bundle-child-cold/cold-p2-02.png D:web/public/bundle-child-cold/cold-p2-03.png D:web/public/bundle-child-cold/cold-p2-04.png D:web/public/bundle-child-cold/cold-p2-05.png D:web/public/bundle-child-cold/cold-p2-06.png A:web/public/sv-brand/BRAND_MARK_ARCHITECTURE_v1.json A:web/public/sv-brand/sv-favicon-sv.svg A:web/public/sv-brand/sv-logo-mono-ink.svg A:web/public/sv-brand/sv-logo-primary-transparent.png A:web/public/sv-brand/sv-logo-primary.svg A:web/public/sv-brand/sv-logo-reversed-paper.svg D:web/public/sv-bundle-cold2d/bay-projection.desktop.json D:web/public/sv-bundle-cold2d/bay-projection.mobile.json D:web/public/sv-bundle-cold2d/sv-bundle-cold2d-map.css D:web/public/sv-bundle-cold2d/sv-bundle-cold2d-map.js D:web/public/sv-bundle/README_P3_BASELINE.md D:web/public/sv-bundle/bundle-l5v03-baseline.html D:web/public/sv-bundle/serve-baseline.mjs D:web/public/sv-bundle/sline-ref/home-core-showcase.html D:web/public/sv-bundle/sline-ref/sv-bundle-workspace.html D:web/public/sv-bundle/sv-bundle-float-shell.css D:web/public/sv-bundle/sv-bundle-float-shell.js D:web/public/sv-bundle/sv-bundle-p2-app.css D:web/public/sv-bundle/sv-bundle-p2-app.js D:web/public/sv-bundle/sv-bundle-tokens-bridge.css D:web/public/sv-bundle/sv-bundle-unified-driver.bundle.js D:web/public/sv-bundle/sv-bundle-unified-driver.mjs A:web/public/sv-copy/copy-v2.
 CHG|2026-12-10 21:06|ag/theme-v2-bedrock-deep|L5@v03|A:web/components/sv-seo-head.html A:web/components/sv-seo-jsonld.html A:web/public/sv-brand/BRAND_MARK_ARCHITECTURE_v1.json A:web/public/sv-brand/sv-favicon-sv.svg A:web/public/sv-brand/sv-logo-mono-ink.svg A:web/public/sv-brand/sv-logo-primary-transparent.png A:web/public/sv-brand/sv-logo-primary.svg A:web/public/sv-brand/sv-logo-reversed-paper.svg A:web/public/sv-copy/copy-v2.json A:web/public/sv-copy/hero-and-trust-copy-v2.json A:web/public/sv-copy/media-v3.json A:web/public/sv-copy/metadata-c03-v1.json A:web/public/sv-copy/samples/home-hero-4000k.webp A:web/public/sv-copy/samples/mto-matcha-4000k.webp A:web/public/sv-copy/samples/pool1-coffee-4000k.webp A:web/public/sv-copy/samples/pool2-oats-4000k.webp A:web/public/sv-copy/samples/pool3-snack-4000k.webp A:web/public/sv-copy/samples/pool4-tabletop-4000k.webp A:web/public/sv-copy/samples/pool5-monogram-4000k.webp A:web/public/sv-copy/samples/scene-choco-4000k.webp A:web/public/sv-copy/samples/scene-coffee-4000k.webp M:web/public/sv-core/sv-eco-store.js A:web/public/sv-dna/sv-palette-v2-ext.css A:web/public/sv-driver/fx/REGISTRY_EXT_v2.json A:web/public/sv-driver/fx/component/sv-fx-editorial-stagger.js A:web/public/sv-driver/fx/component/sv-fx-sfx2-components.css A:web/public/sv-driver/fx/component/sv-fx-sfx2-components.js A:web/public/sv-driver/fx/component/sv-fx-tactile-v3.js A:web/public/sv-driver/fx/model/profiles/bundle-tray-b.v2.json A:web/public/sv-driver/fx/model/profiles/mto-stage.v2.json A:web/public/sv-driver/fx/opening/sv-fx-opening-seam.js A:web/public/sv-driver/fx/page/sv-fx-page-spatial-v2.css A:web/public/sv-driver/fx/page/sv-fx-page-spatial-v2.js A:web/public/sv-driver/fx/page/sv-fx-vision-journey-v3.js A:web/public/sv-driver/fx/sv-fx-source-core.js A:web/public/sv-driver/fx/sv-motion-dna-v2.css A:web/public/sv-model/space/SV_MODEL_SPACE_SOURCE_CONTRACT_v1.0.json A:web/public/sv-model/space/mechanisms/sv-msp-bundle-tray.js A:web/public/sv-model/space/mechanisms/sv-msp-mto-stage.js A:web/public/sv-
 CHG|2026-12-10 23:12|ag/theme-v2-bedrock-deep|Phase1-Bedrock-Repair|M:contracts/ENDPOINTS.md A:web/components/sv-seo-head.html A:web/components/sv-seo-jsonld.html A:web/public/sv-brand/BRAND_MARK_ARCHITECTURE_v1.json A:web/public/sv-brand/sv-favicon-sv.svg A:web/public/sv-brand/sv-logo-mono-ink.svg A:web/public/sv-brand/sv-logo-primary-transparent.png A:web/public/sv-brand/sv-logo-primary.svg A:web/public/sv-brand/sv-logo-reversed-paper.svg A:web/public/sv-copy/copy-v2.json A:web/public/sv-copy/hero-and-trust-copy-v2.json A:web/public/sv-copy/media-v3.json A:web/public/sv-copy/metadata-c03-v1.json A:web/public/sv-copy/samples/home-hero-4000k.webp A:web/public/sv-copy/samples/mto-matcha-4000k.webp A:web/public/sv-copy/samples/pool1-coffee-4000k.webp A:web/public/sv-copy/samples/pool2-oats-4000k.webp A:web/public/sv-copy/samples/pool3-snack-4000k.webp A:web/public/sv-copy/samples/pool4-tabletop-4000k.webp A:web/public/sv-copy/samples/pool5-monogram-4000k.webp A:web/public/sv-copy/samples/scene-choco-4000k.webp A:web/public/sv-copy/samples/scene-coffee-4000k.webp M:web/public/sv-core/sv-eco-store.js A:web/public/sv-dna/sv-palette-v2-ext.css A:web/public/sv-driver/fx/REGISTRY_EXT_v2.json A:web/public/sv-driver/fx/component/sv-fx-editorial-stagger.js A:web/public/sv-driver/fx/component/sv-fx-sfx2-components.css A:web/public/sv-driver/fx/component/sv-fx-sfx2-components.js A:web/public/sv-driver/fx/component/sv-fx-tactile-v3.js A:web/public/sv-driver/fx/model/profiles/bundle-tray-b.v2.json A:web/public/sv-driver/fx/model/profiles/mto-stage.v2.json A:web/public/sv-driver/fx/opening/sv-fx-opening-seam.js A:web/public/sv-driver/fx/page/sv-fx-page-spatial-v2.css A:web/public/sv-driver/fx/page/sv-fx-page-spatial-v2.js A:web/public/sv-driver/fx/page/sv-fx-vision-journey-v3.js A:web/public/sv-driver/fx/sv-fx-source-core.js A:web/public/sv-driver/fx/sv-motion-dna-v2.css A:web/public/sv-model/space/SV_MODEL_SPACE_SOURCE_CONTRACT_v1.0.json A:web/public/sv-model/space/mechanisms/sv-msp-bundle-tray.js A:web/public/sv-model/space/mechanisms/sv-msp-mto-
 CHG|2026-12-11 06:02|ag/theme-v2-bedrock-deep|Phase1-Bedrock-Repair|M:contracts/ENDPOINTS.md A:web/components/sv-cdn-asset-map.html A:web/components/sv-seo-head.html A:web/components/sv-seo-jsonld.html A:web/public/sv-brand/BRAND_MARK_ARCHITECTURE_v1.json A:web/public/sv-brand/sv-favicon-sv.svg A:web/public/sv-brand/sv-logo-mono-ink.svg A:web/public/sv-brand/sv-logo-primary-transparent.png A:web/public/sv-brand/sv-logo-primary.svg A:web/public/sv-brand/sv-logo-reversed-paper.svg A:web/public/sv-copy/copy-v2.json A:web/public/sv-copy/hero-and-trust-copy-v2.json A:web/public/sv-copy/media-v3.json A:web/public/sv-copy/metadata-c03-v1.json A:web/public/sv-copy/samples/home-hero-4000k.webp A:web/public/sv-copy/samples/mto-matcha-4000k.webp A:web/public/sv-copy/samples/pool1-coffee-4000k.webp A:web/public/sv-copy/samples/pool2-oats-4000k.webp A:web/public/sv-copy/samples/pool3-snack-4000k.webp A:web/public/sv-copy/samples/pool4-tabletop-4000k.webp A:web/public/sv-copy/samples/pool5-monogram-4000k.webp A:web/public/sv-copy/samples/scene-choco-4000k.webp A:web/public/sv-copy/samples/scene-coffee-4000k.webp M:web/public/sv-core/sv-eco-store.js A:web/public/sv-dna/sv-palette-v2-ext.css A:web/public/sv-driver/fx/REGISTRY_EXT_v2.json A:web/public/sv-driver/fx/component/sv-fx-editorial-stagger.js A:web/public/sv-driver/fx/component/sv-fx-sfx2-components.css A:web/public/sv-driver/fx/component/sv-fx-sfx2-components.js A:web/public/sv-driver/fx/component/sv-fx-tactile-v3.js A:web/public/sv-driver/fx/model/profiles/bundle-tray-b.v2.json A:web/public/sv-driver/fx/model/profiles/mto-stage.v2.json A:web/public/sv-driver/fx/opening/sv-fx-opening-seam.js A:web/public/sv-driver/fx/page/sv-fx-page-spatial-v2.css A:web/public/sv-driver/fx/page/sv-fx-page-spatial-v2.js A:web/public/sv-driver/fx/page/sv-fx-vision-journey-v3.js A:web/public/sv-driver/fx/sv-fx-source-core.js A:web/public/sv-driver/fx/sv-motion-dna-v2.css A:web/public/sv-model/space/SV_MODEL_SPACE_SOURCE_CONTRACT_v1.0.json A:web/public/sv-model/space/mechanisms/sv-msp-bundle-tray.js A:web/publi
 CHG|2026-12-11 07:14|ag/theme-v2-bedrock-deep|Bedrock-V11-Production|M:contracts/ENDPOINTS.md A:web/components/sv-brand-logo.html A:web/components/sv-cdn-asset-map.html A:web/components/sv-seo-head.html A:web/components/sv-seo-jsonld.html D:web/public/bundle-child-cold/SV_COLD_B_4000K_empty_tray_6bay_desktop.webp D:web/public/bundle-child-cold/SV_COLD_B_4000K_empty_tray_6bay_mobile.webp D:web/public/bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_01.webp D:web/public/bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_02.webp D:web/public/bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_03.webp D:web/public/bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_04.webp D:web/public/bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_seasonal_warm.webp D:web/public/bundle-child-cold/cold-p2-01.png D:web/public/bundle-child-cold/cold-p2-02.png D:web/public/bundle-child-cold/cold-p2-03.png D:web/public/bundle-child-cold/cold-p2-04.png D:web/public/bundle-child-cold/cold-p2-05.png D:web/public/bundle-child-cold/cold-p2-06.png A:web/public/sv-brand/BRAND_MARK_ARCHITECTURE_v1.json A:web/public/sv-brand/sv-favicon-sv.svg A:web/public/sv-brand/sv-logo-mono-ink.svg A:web/public/sv-brand/sv-logo-primary-transparent.png A:web/public/sv-brand/sv-logo-primary.svg A:web/public/sv-brand/sv-logo-reversed-paper.svg D:web/public/sv-bundle-cold2d/bay-projection.desktop.json D:web/public/sv-bundle-cold2d/bay-projection.mobile.json D:web/public/sv-bundle-cold2d/sv-bundle-cold2d-map.css D:web/public/sv-bundle-cold2d/sv-bundle-cold2d-map.js D:web/public/sv-bundle/README_P3_BASELINE.md D:web/public/sv-bundle/bundle-l5v03-baseline.html D:web/public/sv-bundle/serve-baseline.mjs D:web/public/sv-bundle/sline-ref/home-core-showcase.html D:web/public/sv-bundle/sline-ref/sv-bundle-workspace.html D:web/public/sv-bundle/sv-bundle-float-shell.css D:web/public/sv-bundle/sv-bundle-float-shell.js D:web/public/sv-bundle/sv-bundle-p2-app.css D:web/public/sv-bundle/sv-bundle-p2-app.js D:web/public/sv-bundle/sv-bundle-tokens-bridge.css D:web/public/sv-bundle/sv-bundle-unifie
+CHG|2026-12-11 07:18|ag/theme-v2-bedrock-deep|Bedrock-V11-Production|M:contracts/ENDPOINTS.md A:web/components/sv-brand-logo.html A:web/components/sv-cdn-asset-map.html A:web/components/sv-seo-head.html A:web/components/sv-seo-jsonld.html A:web/public/sv-brand/BRAND_MARK_ARCHITECTURE_v1.json A:web/public/sv-brand/sv-favicon-sv.svg A:web/public/sv-brand/sv-logo-mono-ink.svg A:web/public/sv-brand/sv-logo-primary-transparent.png A:web/public/sv-brand/sv-logo-primary.svg A:web/public/sv-brand/sv-logo-reversed-paper.svg A:web/public/sv-copy/copy-v2.json A:web/public/sv-copy/hero-and-trust-copy-v2.json A:web/public/sv-copy/media-v3.json A:web/public/sv-copy/metadata-c03-v1.json A:web/public/sv-copy/samples/home-hero-4000k.webp A:web/public/sv-copy/samples/mto-matcha-4000k.webp A:web/public/sv-copy/samples/pool1-coffee-4000k.webp A:web/public/sv-copy/samples/pool2-oats-4000k.webp A:web/public/sv-copy/samples/pool3-snack-4000k.webp A:web/public/sv-copy/samples/pool4-tabletop-4000k.webp A:web/public/sv-copy/samples/pool5-monogram-4000k.webp A:web/public/sv-copy/samples/scene-choco-4000k.webp A:web/public/sv-copy/samples/scene-coffee-4000k.webp M:web/public/sv-core/sv-eco-store.js A:web/public/sv-dna/sv-palette-v2-ext.css A:web/public/sv-driver/fx/REGISTRY_EXT_v2.json A:web/public/sv-driver/fx/component/sv-fx-editorial-stagger.js A:web/public/sv-driver/fx/component/sv-fx-sfx2-components.css A:web/public/sv-driver/fx/component/sv-fx-sfx2-components.js A:web/public/sv-driver/fx/component/sv-fx-tactile-v3.js A:web/public/sv-driver/fx/model/profiles/bundle-tray-b.v2.json A:web/public/sv-driver/fx/model/profiles/mto-stage.v2.json A:web/public/sv-driver/fx/opening/sv-fx-opening-seam.js A:web/public/sv-driver/fx/page/sv-fx-page-spatial-v2.css A:web/public/sv-driver/fx/page/sv-fx-page-spatial-v2.js A:web/public/sv-driver/fx/page/sv-fx-vision-journey-v3.js A:web/public/sv-driver/fx/sv-fx-source-core.js A:web/public/sv-driver/fx/sv-motion-dna-v2.css A:web/public/sv-model/assets/bundle/B/v2/lod0/SV_MODEL_BUNDLE_B.glb A:web/public/sv-model/assets/bundle/B
 <!-- /CHANGES -->
 
 ## 4. 拉取记录
@@ -207,18 +207,6 @@ PULL|ag/theme-v2-bedrock-deep|9fa332377a|2026-12-10 22:34|无重叠
 
 ## 6. 已保留的源实现（SRC|批次|分支|路径|修改前基线SHA|KEPT/HOLD；仅全局/驱动层）
 <!-- SOURCES -->
-SRC|20261210-231228_ag-theme-v2-bedrock-deep|ag/theme-v2-bedrock-deep|contracts/ENDPOINTS.md|9fa332377a|KEPT
-SRC|20261210-231228_ag-theme-v2-bedrock-deep|ag/theme-v2-bedrock-deep|web/public/sv-core/sv-eco-store.js|9fa332377a|KEPT
-SRC|20261210-231228_ag-theme-v2-bedrock-deep|ag/theme-v2-bedrock-deep|web/theme.config.json|9fa332377a|KEPT
-SRC|20261210-231228_ag-theme-v2-bedrock-deep|ag/theme-v2-bedrock-deep|workers/REGISTRY.md|9fa332377a|KEPT
-SRC|20261210-231228_ag-theme-v2-bedrock-deep|ag/theme-v2-bedrock-deep|workers/bundle/src/index.js|9fa332377a|KEPT
-SRC|20261210-231228_ag-theme-v2-bedrock-deep|ag/theme-v2-bedrock-deep|workers/bundle/src/privilege-claim.js|9fa332377a|KEPT
-SRC|20261210-231228_ag-theme-v2-bedrock-deep|ag/theme-v2-bedrock-deep|workers/production/promotion/wrangler.toml|9fa332377a|KEPT
-SRC|20261210-231228_ag-theme-v2-bedrock-deep|ag/theme-v2-bedrock-deep|workers/promotion/migrations/0001_privilege_v2_source_and_paid_reserve.sql|9fa332377a|KEPT
-SRC|20261210-231228_ag-theme-v2-bedrock-deep|ag/theme-v2-bedrock-deep|workers/promotion/migrations/0002_seed_mvp_privilege_v2.sql|9fa332377a|KEPT
-SRC|20261210-231228_ag-theme-v2-bedrock-deep|ag/theme-v2-bedrock-deep|workers/promotion/src/index.js|9fa332377a|KEPT
-SRC|20261210-231228_ag-theme-v2-bedrock-deep|ag/theme-v2-bedrock-deep|workers/promotion/src/privilege-mechanisms.js|9fa332377a|KEPT
-SRC|20261210-231228_ag-theme-v2-bedrock-deep|ag/theme-v2-bedrock-deep|workers/promotion/src/privilege-policy.js|9fa332377a|KEPT
 SRC|20261211-060248_ag-theme-v2-bedrock-deep|ag/theme-v2-bedrock-deep|contracts/ENDPOINTS.md|9fa332377a|KEPT
 SRC|20261211-060248_ag-theme-v2-bedrock-deep|ag/theme-v2-bedrock-deep|web/public/sv-core/sv-eco-store.js|9fa332377a|KEPT
 SRC|20261211-060248_ag-theme-v2-bedrock-deep|ag/theme-v2-bedrock-deep|web/theme.config.json|9fa332377a|KEPT
@@ -265,6 +253,12 @@ SRC|20261211-071452_ag-theme-v2-bedrock-deep|ag/theme-v2-bedrock-deep|web/theme.
 SRC|20261211-071452_ag-theme-v2-bedrock-deep|ag/theme-v2-bedrock-deep|workers/REGISTRY.md|9fa332377a|KEPT
 SRC|20261211-071452_ag-theme-v2-bedrock-deep|ag/theme-v2-bedrock-deep|workers/bundle/src/index.js|9fa332377a|KEPT
 SRC|20261211-071452_ag-theme-v2-bedrock-deep|ag/theme-v2-bedrock-deep|workers/promotion/src/index.js|9fa332377a|KEPT
+SRC|20261211-071848_ag-theme-v2-bedrock-deep|ag/theme-v2-bedrock-deep|contracts/ENDPOINTS.md|9fa332377a|KEPT
+SRC|20261211-071848_ag-theme-v2-bedrock-deep|ag/theme-v2-bedrock-deep|web/public/sv-core/sv-eco-store.js|9fa332377a|KEPT
+SRC|20261211-071848_ag-theme-v2-bedrock-deep|ag/theme-v2-bedrock-deep|web/theme.config.json|9fa332377a|KEPT
+SRC|20261211-071848_ag-theme-v2-bedrock-deep|ag/theme-v2-bedrock-deep|workers/REGISTRY.md|9fa332377a|KEPT
+SRC|20261211-071848_ag-theme-v2-bedrock-deep|ag/theme-v2-bedrock-deep|workers/bundle/src/index.js|9fa332377a|KEPT
+SRC|20261211-071848_ag-theme-v2-bedrock-deep|ag/theme-v2-bedrock-deep|workers/promotion/src/index.js|9fa332377a|KEPT
 <!-- /SOURCES -->
 
 ## 7. 异常与人工备注

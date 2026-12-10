@@ -1,30 +1,30 @@
-# Antigravity 代码清单：模板「sv-page-bundle-v2.html」内部代码
+# Antigravity 代码清单：模板「sv-page-mto-v2.html」内部代码
 
 PULLED_SHA: 9fa332377ad944303a2d410b74ec473ce53ab943
-UPDATED_AT: 2026-12-10 23:12
+UPDATED_AT: 2026-12-11 07:14
 UPDATED_BY: ag/theme-v2-bedrock-deep
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
 
 ## 1. 在途施工锁
 <!-- LOCKS -->
-LOCK|ag/theme-v2-stage2|web/sections/sv-page-bundle-v2.html|3898a60725|2026-12-05 12:35|DONE
-LOCK|ag/theme-v2-stage4a|web/sections/sv-page-bundle-v2.html|d9f29f2904|2026-12-07 12:28|DONE
-LOCK|ag/theme-v2-bedrock-deep|web/sections/sv-page-bundle-v2.html|9fa332377a|2026-12-10 22:34|DONE
+LOCK|ag/theme-v2-stage2|web/sections/sv-page-mto-v2.html|3898a60725|2026-12-05 14:46|DONE
+LOCK|ag/theme-v2-stage4a|web/sections/sv-page-mto-v2.html|d9f29f2904|2026-12-07 12:28|DONE
+LOCK|ag/theme-v2-bedrock-deep|web/sections/sv-page-mto-v2.html|9fa332377a|2026-12-10 22:34|DONE
 <!-- /LOCKS -->
 
 ## 2. 文件台账
 <!-- FILES -->
-FILE|web/sections/sv-page-bundle-v2.html|805d089ec2c8|2d9709f|Phase1-Bedrock-Repair|ag
+FILE|web/sections/sv-page-mto-v2.html|a1d3595df5dc|f54c0d3|Bedrock-V11-Production|ag
 <!-- /FILES -->
 
 ## 3. 变更记录
 <!-- CHANGES -->
-CHG|2026-12-10 11:28|ag/theme-v2-bedrock-deep|L5@v03|A:web/sections/sv-page-bundle-v2.html
-CHG|2026-12-10 12:49|ag/theme-v2-bedrock-deep|-|A:web/sections/sv-page-bundle-v2.html
-CHG|2026-12-10 15:42|ag/theme-v2-bedrock-deep|-|A:web/sections/sv-page-bundle-v2.html
-CHG|2026-12-10 21:06|ag/theme-v2-bedrock-deep|L5@v03|A:web/sections/sv-page-bundle-v2.html
-CHG|2026-12-10 23:12|ag/theme-v2-bedrock-deep|Phase1-Bedrock-Repair|A:web/sections/sv-page-bundle-v2.html
+CHG|2026-12-10 15:42|ag/theme-v2-bedrock-deep|-|A:web/sections/sv-page-mto-v2.html
+CHG|2026-12-10 21:06|ag/theme-v2-bedrock-deep|L5@v03|A:web/sections/sv-page-mto-v2.html
+CHG|2026-12-10 23:12|ag/theme-v2-bedrock-deep|Phase1-Bedrock-Repair|A:web/sections/sv-page-mto-v2.html
+CHG|2026-12-11 06:02|ag/theme-v2-bedrock-deep|Phase1-Bedrock-Repair|A:web/sections/sv-page-mto-v2.html
+CHG|2026-12-11 07:14|ag/theme-v2-bedrock-deep|Bedrock-V11-Production|A:web/sections/sv-page-mto-v2.html
 <!-- /CHANGES -->
 
 ## 4. 拉取记录

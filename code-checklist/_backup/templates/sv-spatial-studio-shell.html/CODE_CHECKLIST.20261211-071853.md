@@ -1,7 +1,7 @@
 # Antigravity 代码清单：模板「sv-spatial-studio-shell.html」内部代码
 
 PULLED_SHA: d9f29f2904cc92796f9d493cdaba0802cdf4b26f
-UPDATED_AT: 2026-12-10 23:12
+UPDATED_AT: 2026-12-11 07:14
 UPDATED_BY: ag/theme-v2-bedrock-deep
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
@@ -14,16 +14,16 @@ LOCK|ag/theme-v2-bedrock-deep|web/sections/sv-spatial-studio-shell.html|d9f29f29
 
 ## 2. 文件台账
 <!-- FILES -->
-FILE|web/sections/sv-spatial-studio-shell.html|8e354f10c93b|2a8dba1|Phase1-Bedrock-Repair|ag
+FILE|web/sections/sv-spatial-studio-shell.html|8e354f10c93b|2a8dba1|Bedrock-V11-Production|ag
 <!-- /FILES -->
 
 ## 3. 变更记录
 <!-- CHANGES -->
-CHG|2026-12-10 11:28|ag/theme-v2-bedrock-deep|L5@v03|M:web/sections/sv-spatial-studio-shell.html
-CHG|2026-12-10 12:49|ag/theme-v2-bedrock-deep|-|M:web/sections/sv-spatial-studio-shell.html
 CHG|2026-12-10 15:42|ag/theme-v2-bedrock-deep|-|M:web/sections/sv-spatial-studio-shell.html
 CHG|2026-12-10 21:06|ag/theme-v2-bedrock-deep|L5@v03|M:web/sections/sv-spatial-studio-shell.html
 CHG|2026-12-10 23:12|ag/theme-v2-bedrock-deep|Phase1-Bedrock-Repair|M:web/sections/sv-spatial-studio-shell.html
+CHG|2026-12-11 06:02|ag/theme-v2-bedrock-deep|Phase1-Bedrock-Repair|M:web/sections/sv-spatial-studio-shell.html
+CHG|2026-12-11 07:14|ag/theme-v2-bedrock-deep|Bedrock-V11-Production|M:web/sections/sv-spatial-studio-shell.html
 <!-- /CHANGES -->
 
 ## 4. 拉取记录
