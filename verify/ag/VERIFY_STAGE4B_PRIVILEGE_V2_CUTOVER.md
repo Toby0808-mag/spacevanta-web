@@ -2,9 +2,9 @@
 
 - **执行分支**: `ag/theme-v2-bedrock-deep`
 - **前置封账基线**: Stage 4-A+FX2 `b37dff1304` -> Stage 4-B Base `0c70156e67` -> Batch 1 `5ead491` -> Batch 2 Freeze `f7ab9fc`
-- **本轮代码冻结提交**: `8adf894` (`8adf894f86a68ffe3af414adb5878f7c6e0a8725`)
-- **纯前端增量交付包**: `delivery/ag-theme-v2-bedrock-deep/packages/Stage4B_PrivilegeV2_WebIncrement_8adf894.zip` (`67,676 B`，SHA-256: `131e39f7d026e5726a3ed3b71bef409b85cd6ef8fce4319e81dd558badc3c20a`)
-- **地基 1.0 Shopline 测试完整源文件包（非正式发版，无 `FINAL.md`）**: `delivery/ag-theme-v2-bedrock-deep/packages/SpaceVanta_Bedrock_v1.0_ShoplineTest_8adf894.zip` (`1,119,739 B` / `1.0679 MB`，`124` 条目，SHA-256: `d7c6db2b80213f92b0841238dbce4c3319403c6ff83796161174452547a7dee6`)
+- **本轮代码冻结提交**: `d596630` (`d596630c4cdea5c0d720169296fb32d26bcef50e`；含 `8adf894` 业务封账 + `sv-page-system-v2.html` Sline 语法对齐)
+- **纯前端增量交付包**: `delivery/ag-theme-v2-bedrock-deep/packages/Stage4B_PrivilegeV2_WebIncrement_d596630.zip` (`69,940 B`，按 SHOPLINE OS 3.0 `sections/<name>/<name>.html` 打包，SHA-256: `bf48b05a925e246e6ebe4b4ed72114e32b29b6b99a674e2306acd20dd0fd68ae`)
+- **地基 1.0 Shopline 测试完整源文件包（非正式发版，无 `FINAL.md`）**: `delivery/ag-theme-v2-bedrock-deep/packages/SpaceVanta_Bedrock_v1.0_ShoplineTest_d596630.zip` (`1,120,531 B` / `1.0686 MB`，`124` 条目，22 个 section 全部映射为 `sections/<name>/<name>.html`，SHA-256: `bfe6c7bcd5c56355c0b0dbba9502e088a6331af75c3dd57ba0b0bc6478ee8560`)
 - **机读遥测与安全送审**: [stage4b_privilege_v2_cutover_report.json](file:///Users/huzetao/Downloads/spacevanta-web/verify/ag/stage4b_privilege_v2_cutover_report.json) / [REQ_CODEX_STAGE4B_SECURITY_R1.md](file:///Users/huzetao/Downloads/spacevanta-web/verify/ag/REQ_CODEX_STAGE4B_SECURITY_R1.md)
 
 ---

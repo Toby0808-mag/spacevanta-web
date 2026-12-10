@@ -1,14 +1,14 @@
 # Space Vanta「地基 1.0（Shopline 实机测试版）」上传与双端巡检指南
 
 - **性质说明**：非正式发版实机测试基座（本仓库严禁创建 `FINAL.md`），用于 `space-206e.myshopline.com` 双端实机跑测、板块精细化调优与承接下一棒 Codex Bundle P3 / MTO P3 模型合流。
-- **ZIP 包精确路径**: `delivery/ag-theme-v2-bedrock-deep/packages/SpaceVanta_Bedrock_v1.0_ShoplineTest_8adf894.zip`
-- **对应代码冻结 SHA**: `8adf894` (`8adf894f86a68ffe3af414adb5878f7c6e0a8725`)
+- **ZIP 包精确路径**: `delivery/ag-theme-v2-bedrock-deep/packages/SpaceVanta_Bedrock_v1.0_ShoplineTest_d596630.zip`
+- **对应代码冻结 SHA**: `d596630` (`d596630c4cdea5c0d720169296fb32d26bcef50e`)
 - **ZIP 校验指标**:
-  - 条目总数：`124` 个文件（已剥离 `web/` 前缀，`layout/theme.html` 位于 ZIP 根目录；`0` 个 `.md`、`0` 个 `.DS_Store`、`0` 个 `__MACOSX`、`0` 个 `*.map`）
-  - 压缩包体积：`1,119,739 bytes`（`1.0679 MB`，远低于 Shopline 50 MB 上限）
-  - JSON 语法预检：`34 / 34` 合法（`templates/*.json`、`theme.config.json`、`theme.schema.json`、`i18n/*.json`、`public/**/*.json`）
+  - 条目总数：`124` 个文件（已剥离 `web/` 前缀，`layout/theme.html` 位于 ZIP 根目录；全部 22 个 section 已按 SHOPLINE OS 3.0 规范映射为 `sections/<name>/<name>.html`，`sections/header-group.json` 与 `sections/footer-group.json` 保留于 `sections/` 根级；`0` 个平铺 `sections/*.html`、`0` 个 `.md`、`0` 个 `.DS_Store`、`0` 个 `__MACOSX`、`0` 个 `*.map`）
+  - 压缩包体积：`1,120,531 bytes`（`1.0686 MB`，远低于 Shopline 50 MB 上限）
+  - JSON & Sline 模板语法预检：`34 / 34` JSON 合法、`0` 项非 Sline 语法残留（已同步修正 `sv-page-system-v2.html` 的 `default("search")` 与 `{{#else if ... /}}`）
   - 静态资源引用校验：`0` 断链
-  - **SHA-256**: `d7c6db2b80213f92b0841238dbce4c3319403c6ff83796161174452547a7dee6`
+  - **SHA-256**: `bfe6c7bcd5c56355c0b0dbba9502e088a6331af75c3dd57ba0b0bc6478ee8560`
 
 ---
 
@@ -16,7 +16,7 @@
 
 1. 登录测试店铺后台 `space-206e.myshopline.com` -> **Online Store** -> **Themes**。
 2. 点击 **Add theme** / **Upload theme**，选择本地文件：
-   `delivery/ag-theme-v2-bedrock-deep/packages/SpaceVanta_Bedrock_v1.0_ShoplineTest_8adf894.zip`
+   `delivery/ag-theme-v2-bedrock-deep/packages/SpaceVanta_Bedrock_v1.0_ShoplineTest_d596630.zip`
 3. 等待主题解析完成（约 10–20 秒；包内无任何根级 `.md` 或 `.map` 阻断文件）。
 4. 点击 **Preview**（先不要 Publish 到线上主主题），依次分别在桌面浏览器及手机真机（Safari / Chrome）切入 `/en-us/`、`/en-gb/`、`/en-ca/` 三站路径进行实机验证。
 

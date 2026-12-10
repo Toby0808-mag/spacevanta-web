@@ -2,12 +2,12 @@ Space Vanta — Stage 4-B Privilege v2 Cutover & Bedrock 1.0 Gate Receipt
 ============================================================================
 Branch: ag/theme-v2-bedrock-deep
 Baseline (Batch 2 Sealed): f7ab9fc7ec126e4ac62945fe61d343af3610c382 (f7ab9fc)
-Code Freeze Commit: 8adf894f86a68ffe3af414adb5878f7c6e0a8725 (8adf894)
+Code Freeze Commit: d596630c4cdea5c0d720169296fb32d26bcef50e (d596630)
 
 1. Dual Packages & SHA-256
 --------------------------
-131e39f7d026e5726a3ed3b71bef409b85cd6ef8fce4319e81dd558badc3c20a  delivery/ag-theme-v2-bedrock-deep/packages/Stage4B_PrivilegeV2_WebIncrement_8adf894.zip (67,676 B)
-d7c6db2b80213f92b0841238dbce4c3319403c6ff83796161174452547a7dee6  delivery/ag-theme-v2-bedrock-deep/packages/SpaceVanta_Bedrock_v1.0_ShoplineTest_8adf894.zip (1,119,739 B, 124 entries, 34/34 JSON valid, 0 missing assets, layout/theme.html at root)
+bf48b05a925e246e6ebe4b4ed72114e32b29b6b99a674e2306acd20dd0fd68ae  delivery/ag-theme-v2-bedrock-deep/packages/Stage4B_PrivilegeV2_WebIncrement_d596630.zip (69,940 B; SHOPLINE OS 3.0 sections/<name>/<name>.html)
+bfe6c7bcd5c56355c0b0dbba9502e088a6331af75c3dd57ba0b0bc6478ee8560  delivery/ag-theme-v2-bedrock-deep/packages/SpaceVanta_Bedrock_v1.0_ShoplineTest_d596630.zip (1,120,531 B, 124 entries, 22/22 nested sections/<name>/<name>.html, 0 flat sections/*.html, 34/34 JSON valid, 0 Sline syntax issues, 0 missing assets, layout/theme.html at root)
 
 2. Strictly Preserved 31+ Hard Zero-Diff Locks + Batch 2 FX + P3 Exclusive Pages (vs f7ab9fc)
 ----------------------------------------------------------------------------------------------
