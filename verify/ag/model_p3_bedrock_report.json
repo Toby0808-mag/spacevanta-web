@@ -1,0 +1,1043 @@
+{
+  "generatedAt": "2026-12-10T13:02:58.273Z",
+  "r2LiveProbe": {
+    "total": 23,
+    "http_200_count": 0,
+    "sha_matched_count": 0,
+    "r2_live_23_verified": "pending_cfops_upload",
+    "results": [
+      {
+        "track": "bundle",
+        "slot": "lod0",
+        "key": "sv-model/assets/bundle/B/v2/lod0/SV_MODEL_BUNDLE_B.glb",
+        "http_status": 404,
+        "local_bytes": 94452,
+        "remote_bytes": null,
+        "expected_sha256": "7eefd48060b1bbdd9dec9e2e5d1885c7cb17a3d74996297bca8cbcd76a754910",
+        "remote_sha256": null,
+        "sha_match": false,
+        "cors": "cdn://myshopline-sanitized"
+      },
+      {
+        "track": "bundle",
+        "slot": "lod1",
+        "key": "sv-model/assets/bundle/B/v2/lod1/SV_MODEL_BUNDLE_B_lod1.glb",
+        "http_status": 404,
+        "local_bytes": 67228,
+        "remote_bytes": null,
+        "expected_sha256": "5462c4fca48837aa7abc5b97c027d5fe36229cb83046d6ef1543ed3cb86c2140",
+        "remote_sha256": null,
+        "sha_match": false,
+        "cors": "cdn://myshopline-sanitized"
+      },
+      {
+        "track": "bundle",
+        "slot": "lod2",
+        "key": "sv-model/assets/bundle/B/v2/lod2/SV_MODEL_BUNDLE_B_lod2.glb",
+        "http_status": 404,
+        "local_bytes": 48524,
+        "remote_bytes": null,
+        "expected_sha256": "f7dc00b1fbc9945e1bfc66245a7d650cd259a930c158257412a7d9e645fce093",
+        "remote_sha256": null,
+        "sha_match": false,
+        "cors": "cdn://myshopline-sanitized"
+      },
+      {
+        "track": "bundle",
+        "slot": "card",
+        "key": "sv-model/assets/bundle/card/SV_3D_CARD_BASE.glb",
+        "http_status": 404,
+        "local_bytes": 7540,
+        "remote_bytes": null,
+        "expected_sha256": "d0e8aceda565bba85569b1f439e428684a874374c300ec3448db21347d845cb1",
+        "remote_sha256": null,
+        "sha_match": false,
+        "cors": "cdn://myshopline-sanitized"
+      },
+      {
+        "track": "mto",
+        "slot": "lod0",
+        "key": "sv-model/assets/mto/v3/lod0/SV_MODEL_MTO_STAGE.glb",
+        "http_status": 404,
+        "local_bytes": 177360,
+        "remote_bytes": null,
+        "expected_sha256": "5b73efbfb6f98bebadab5060ccd1812efaec383d580137999d72d71a795674fd",
+        "remote_sha256": null,
+        "sha_match": false,
+        "cors": "cdn://myshopline-sanitized"
+      },
+      {
+        "track": "mto",
+        "slot": "lod1",
+        "key": "sv-model/assets/mto/v3/lod1/SV_MODEL_MTO_STAGE_lod1.glb",
+        "http_status": 404,
+        "local_bytes": 140208,
+        "remote_bytes": null,
+        "expected_sha256": "5822003c2b39c3c80227f3501bbe43f30ababf357e4002ffd57bd898ebd0aba5",
+        "remote_sha256": null,
+        "sha_match": false,
+        "cors": "cdn://myshopline-sanitized"
+      },
+      {
+        "track": "mto",
+        "slot": "lod2",
+        "key": "sv-model/assets/mto/v3/lod2/SV_MODEL_MTO_STAGE_lod2.glb",
+        "http_status": 404,
+        "local_bytes": 117596,
+        "remote_bytes": null,
+        "expected_sha256": "a3aec9a04f6b3ce1d81074e00a8edccc4c5edea7e89cb6ee6e5558427af0f1f6",
+        "remote_sha256": null,
+        "sha_match": false,
+        "cors": "cdn://myshopline-sanitized"
+      },
+      {
+        "track": "mto",
+        "slot": "P505_lod0",
+        "key": "sv-model/assets/mto/v3/products/SV_MTO_PROD_P505_v02.glb",
+        "http_status": 404,
+        "local_bytes": 71100,
+        "remote_bytes": null,
+        "expected_sha256": "5fff6100b9114fed246b78ebb17be7fb3c4af022f2fa15f339c7ae09b28e3014",
+        "remote_sha256": null,
+        "sha_match": false,
+        "cors": "cdn://myshopline-sanitized"
+      },
+      {
+        "track": "mto",
+        "slot": "P505_lod1",
+        "key": "sv-model/assets/mto/v3/products/SV_MTO_PROD_P505_v02_lod1.glb",
+        "http_status": 404,
+        "local_bytes": 49976,
+        "remote_bytes": null,
+        "expected_sha256": "a66739f5ea919fa932aa8949c6969b074e25073d229e9dc6de20d662534114d0",
+        "remote_sha256": null,
+        "sha_match": false,
+        "cors": "cdn://myshopline-sanitized"
+      },
+      {
+        "track": "mto",
+        "slot": "P505_lod2",
+        "key": "sv-model/assets/mto/v3/products/SV_MTO_PROD_P505_v02_lod2.glb",
+        "http_status": 404,
+        "local_bytes": 26992,
+        "remote_bytes": null,
+        "expected_sha256": "b97306a4c5da6a7543ee754333fb3ae93946ee67047157bfe50bb1aeda3ca72c",
+        "remote_sha256": null,
+        "sha_match": false,
+        "cors": "cdn://myshopline-sanitized"
+      },
+      {
+        "track": "mto",
+        "slot": "P508_lod0",
+        "key": "sv-model/assets/mto/v3/products/SV_MTO_PROD_P508_v02.glb",
+        "http_status": 404,
+        "local_bytes": 57876,
+        "remote_bytes": null,
+        "expected_sha256": "0cfaf828d0b5aa0f5987eaaa7a7d808e13fd654430d91b50627850305e1068ad",
+        "remote_sha256": null,
+        "sha_match": false,
+        "cors": "cdn://myshopline-sanitized"
+      },
+      {
+        "track": "mto",
+        "slot": "P508_lod1",
+        "key": "sv-model/assets/mto/v3/products/SV_MTO_PROD_P508_v02_lod1.glb",
+        "http_status": 404,
+        "local_bytes": 46172,
+        "remote_bytes": null,
+        "expected_sha256": "c4ef5e9db63c320ed887d5bfc093d6b2bf7c1a40395aae4914ae38a4d7c80bda",
+        "remote_sha256": null,
+        "sha_match": false,
+        "cors": "cdn://myshopline-sanitized"
+      },
+      {
+        "track": "mto",
+        "slot": "P508_lod2",
+        "key": "sv-model/assets/mto/v3/products/SV_MTO_PROD_P508_v02_lod2.glb",
+        "http_status": 404,
+        "local_bytes": 23884,
+        "remote_bytes": null,
+        "expected_sha256": "957a23d820eb05131435e608f8ebc7074b8e1501ef2be624ca6d68d712868748",
+        "remote_sha256": null,
+        "sha_match": false,
+        "cors": "cdn://myshopline-sanitized"
+      },
+      {
+        "track": "mto",
+        "slot": "P504_lod0",
+        "key": "sv-model/assets/mto/v3/products/SV_MTO_PROD_P504_v02.glb",
+        "http_status": 404,
+        "local_bytes": 72704,
+        "remote_bytes": null,
+        "expected_sha256": "cfc2bd1315512bc19978193ed43dff6c9748b200edf37b68459bd229df911091",
+        "remote_sha256": null,
+        "sha_match": false,
+        "cors": "cdn://myshopline-sanitized"
+      },
+      {
+        "track": "mto",
+        "slot": "P504_lod1",
+        "key": "sv-model/assets/mto/v3/products/SV_MTO_PROD_P504_v02_lod1.glb",
+        "http_status": 404,
+        "local_bytes": 50648,
+        "remote_bytes": null,
+        "expected_sha256": "6a18d26873661bf9d831449c967c03878b09bd047b1f35a789f708cb7dc03819",
+        "remote_sha256": null,
+        "sha_match": false,
+        "cors": "cdn://myshopline-sanitized"
+      },
+      {
+        "track": "mto",
+        "slot": "P504_lod2",
+        "key": "sv-model/assets/mto/v3/products/SV_MTO_PROD_P504_v02_lod2.glb",
+        "http_status": 404,
+        "local_bytes": 18232,
+        "remote_bytes": null,
+        "expected_sha256": "4d506fcc516abeaaf58c409d7bf6770f36be6c451735fdb35037abcd16d8df72",
+        "remote_sha256": null,
+        "sha_match": false,
+        "cors": "cdn://myshopline-sanitized"
+      },
+      {
+        "track": "mto",
+        "slot": "CABINET_lod0",
+        "key": "sv-model/assets/mto/v3/products/SV_MTO_PROD_CABINET_v02.glb",
+        "http_status": 404,
+        "local_bytes": 149204,
+        "remote_bytes": null,
+        "expected_sha256": "87664c650a0a44b091953076fc0808b6b202563feec45d10dbf527230d4d6aab",
+        "remote_sha256": null,
+        "sha_match": false,
+        "cors": "cdn://myshopline-sanitized"
+      },
+      {
+        "track": "mto",
+        "slot": "CABINET_lod1",
+        "key": "sv-model/assets/mto/v3/products/SV_MTO_PROD_CABINET_v02_lod1.glb",
+        "http_status": 404,
+        "local_bytes": 121812,
+        "remote_bytes": null,
+        "expected_sha256": "c24cc6d4cc0eda04e328553c62dca0bcdb880d91fac98873acc53de42df70eb6",
+        "remote_sha256": null,
+        "sha_match": false,
+        "cors": "cdn://myshopline-sanitized"
+      },
+      {
+        "track": "mto",
+        "slot": "CABINET_lod2",
+        "key": "sv-model/assets/mto/v3/products/SV_MTO_PROD_CABINET_v02_lod2.glb",
+        "http_status": 404,
+        "local_bytes": 18768,
+        "remote_bytes": null,
+        "expected_sha256": "0d955444410a3f1d531344abfeeb02b3b28f203191a47df7568f20442eb8ed6d",
+        "remote_sha256": null,
+        "sha_match": false,
+        "cors": "cdn://myshopline-sanitized"
+      },
+      {
+        "track": "mto",
+        "slot": "CONSOLE_lod0",
+        "key": "sv-model/assets/mto/v3/products/SV_MTO_PROD_CONSOLE_v02.glb",
+        "http_status": 404,
+        "local_bytes": 118808,
+        "remote_bytes": null,
+        "expected_sha256": "9f74da955d0a6643335c92f4f991444859fb66681894e22f17419b4565205c18",
+        "remote_sha256": null,
+        "sha_match": false,
+        "cors": "cdn://myshopline-sanitized"
+      },
+      {
+        "track": "mto",
+        "slot": "CONSOLE_lod1",
+        "key": "sv-model/assets/mto/v3/products/SV_MTO_PROD_CONSOLE_v02_lod1.glb",
+        "http_status": 404,
+        "local_bytes": 82976,
+        "remote_bytes": null,
+        "expected_sha256": "86abc2df1cab54178382a829c475314281e3a885f2f823e0910de40e85404ee2",
+        "remote_sha256": null,
+        "sha_match": false,
+        "cors": "cdn://myshopline-sanitized"
+      },
+      {
+        "track": "mto",
+        "slot": "CONSOLE_lod2",
+        "key": "sv-model/assets/mto/v3/products/SV_MTO_PROD_CONSOLE_v02_lod2.glb",
+        "http_status": 404,
+        "local_bytes": 17072,
+        "remote_bytes": null,
+        "expected_sha256": "25947e73e0f37680723a0fd3c7cbb71a3fcd0a950a21343164f17762bf1a147f",
+        "remote_sha256": null,
+        "sha_match": false,
+        "cors": "cdn://myshopline-sanitized"
+      },
+      {
+        "track": "mto",
+        "slot": "PROXY",
+        "key": "sv-model/assets/mto/v3/products/SV_MTO_PROXY_PEDESTAL.glb",
+        "http_status": 404,
+        "local_bytes": 9924,
+        "remote_bytes": null,
+        "expected_sha256": "2bfd1d5dbda7c434513c4ca889e5b53361cc4daae2e0dd18f5c46c10f7d58bf6",
+        "remote_sha256": null,
+        "sha_match": false,
+        "cors": "cdn://myshopline-sanitized"
+      }
+    ]
+  },
+  "glbValidator": {
+    "count": 23,
+    "errs": 0,
+    "warns": 0,
+    "results": [
+      {
+        "path": "/assets/3d/ecosystem/ag/SV_3D_CARD_BASE/SV_3D_CARD_BASE.glb",
+        "bytes": 7540,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 3
+      },
+      {
+        "path": "/assets/3d/ecosystem/ag/SV_MODEL_BUNDLE_B/lod0/SV_MODEL_BUNDLE_B.glb",
+        "bytes": 94452,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 14
+      },
+      {
+        "path": "/assets/3d/ecosystem/ag/SV_MODEL_BUNDLE_B/lod1/SV_MODEL_BUNDLE_B_lod1.glb",
+        "bytes": 67228,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 14
+      },
+      {
+        "path": "/assets/3d/ecosystem/ag/SV_MODEL_BUNDLE_B/lod2/SV_MODEL_BUNDLE_B_lod2.glb",
+        "bytes": 48524,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 14
+      },
+      {
+        "path": "/assets/3d/ecosystem/ag/SV_MODEL_MTO_STAGE/lod0/SV_MODEL_MTO_STAGE.glb",
+        "bytes": 177360,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 63
+      },
+      {
+        "path": "/assets/3d/ecosystem/ag/SV_MODEL_MTO_STAGE/lod1/SV_MODEL_MTO_STAGE_lod1.glb",
+        "bytes": 140208,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 62
+      },
+      {
+        "path": "/assets/3d/ecosystem/ag/SV_MODEL_MTO_STAGE/lod2/SV_MODEL_MTO_STAGE_lod2.glb",
+        "bytes": 117596,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 62
+      },
+      {
+        "path": "/assets/3d/products/mto/SV_MTO_PROD_CABINET_v02.glb",
+        "bytes": 149204,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 9
+      },
+      {
+        "path": "/assets/3d/products/mto/SV_MTO_PROD_CABINET_v02_lod1.glb",
+        "bytes": 121812,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 9
+      },
+      {
+        "path": "/assets/3d/products/mto/SV_MTO_PROD_CABINET_v02_lod2.glb",
+        "bytes": 18768,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 9
+      },
+      {
+        "path": "/assets/3d/products/mto/SV_MTO_PROD_CONSOLE_v02.glb",
+        "bytes": 118808,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 9
+      },
+      {
+        "path": "/assets/3d/products/mto/SV_MTO_PROD_CONSOLE_v02_lod1.glb",
+        "bytes": 82976,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 9
+      },
+      {
+        "path": "/assets/3d/products/mto/SV_MTO_PROD_CONSOLE_v02_lod2.glb",
+        "bytes": 17072,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 9
+      },
+      {
+        "path": "/assets/3d/products/mto/SV_MTO_PROD_P504_v02.glb",
+        "bytes": 72704,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 8
+      },
+      {
+        "path": "/assets/3d/products/mto/SV_MTO_PROD_P504_v02_lod1.glb",
+        "bytes": 50648,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 8
+      },
+      {
+        "path": "/assets/3d/products/mto/SV_MTO_PROD_P504_v02_lod2.glb",
+        "bytes": 18232,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 7
+      },
+      {
+        "path": "/assets/3d/products/mto/SV_MTO_PROD_P505_v02.glb",
+        "bytes": 71100,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 7
+      },
+      {
+        "path": "/assets/3d/products/mto/SV_MTO_PROD_P505_v02_lod1.glb",
+        "bytes": 49976,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 7
+      },
+      {
+        "path": "/assets/3d/products/mto/SV_MTO_PROD_P505_v02_lod2.glb",
+        "bytes": 26992,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 7
+      },
+      {
+        "path": "/assets/3d/products/mto/SV_MTO_PROD_P508_v02.glb",
+        "bytes": 57876,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 8
+      },
+      {
+        "path": "/assets/3d/products/mto/SV_MTO_PROD_P508_v02_lod1.glb",
+        "bytes": 46172,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 8
+      },
+      {
+        "path": "/assets/3d/products/mto/SV_MTO_PROD_P508_v02_lod2.glb",
+        "bytes": 23884,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 8
+      },
+      {
+        "path": "/assets/3d/products/mto/SV_MTO_PROXY_PEDESTAL.glb",
+        "bytes": 9924,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 8
+      }
+    ]
+  },
+  "state0": {
+    "bundle": {
+      "hasHost": true,
+      "hasRendererAttr": true,
+      "rendererAttr": "/public/sv-model/space/sv-model-space-renderer.js",
+      "engineAttr": "/public/sv-model/space/sv-model-space-source-v1.js",
+      "profileAttr": "web/public/sv-driver/fx/model/profiles/bundle-tray-b.v2.json",
+      "posterCurrentSrc": "http://127.0.0.1:61628/public/sv-model/space/posters/bundle-b-4000k-poster.webp",
+      "posterNaturalW": 1320,
+      "privBarVisible": true,
+      "privBarText": "Option AAdd 3 more paid piece(s) to unlock 5% Routine Saving + Privilege S1 ($0.00 Companion Slot).Explore Privilege",
+      "openBtnSize": {
+        "w": 179,
+        "h": 44
+      },
+      "cls": 0,
+      "clsEntries": [],
+      "seoDrift": {
+        "initialized": true,
+        "shellCount": 1,
+        "hashMatched": true,
+        "driftPct": 0,
+        "baselineSha256": "e6b6196bca5d82299185f4f35d45c94fd3189e3bf84dc9976f5aff8c38acfbc2",
+        "nestedPortals": 0,
+        "lcpVisibleAtT0": true,
+        "violationsBlocked": 5,
+        "violations": [
+          {
+            "ts": 1796907778467,
+            "type": "TRACK_A_MUTATION_BLOCKED",
+            "mutationType": "childList",
+            "attribute": "",
+            "targetTag": "DIV",
+            "pluginId": "UNKNOWN_MUTATOR"
+          },
+          {
+            "ts": 1796907778467,
+            "type": "TRACK_A_MUTATION_BLOCKED",
+            "mutationType": "childList",
+            "attribute": "",
+            "targetTag": "DIV",
+            "pluginId": "UNKNOWN_MUTATOR"
+          },
+          {
+            "ts": 1796907778467,
+            "type": "TRACK_A_MUTATION_BLOCKED",
+            "mutationType": "childList",
+            "attribute": "",
+            "targetTag": "DIV",
+            "pluginId": "UNKNOWN_MUTATOR"
+          },
+          {
+            "ts": 1796907778467,
+            "type": "TRACK_A_MUTATION_BLOCKED",
+            "mutationType": "childList",
+            "attribute": "",
+            "targetTag": "DIV",
+            "pluginId": "UNKNOWN_MUTATOR"
+          },
+          {
+            "ts": 1796907778467,
+            "type": "TRACK_A_MUTATION_BLOCKED",
+            "mutationType": "childList",
+            "attribute": "",
+            "targetTag": "DIV",
+            "pluginId": "UNKNOWN_MUTATOR"
+          }
+        ]
+      },
+      "engineJsRequests": 0,
+      "rendererJsRequests": 0,
+      "glbRequests": 0,
+      "webpLoaded": true
+    },
+    "mto": {
+      "hasHost": true,
+      "hasRendererAttr": true,
+      "hostTopY": 1585,
+      "posterCurrentSrc": "http://127.0.0.1:61628/public/sv-model/space/posters/mto-stage-4000k-poster.webp",
+      "has7DayDispatch": true,
+      "hasForbidden7DayExpress": false,
+      "hasForbiddenInternalTerms": false,
+      "cls": 0,
+      "engineJsRequests": 0,
+      "rendererJsRequests": 0,
+      "glbRequests": 0,
+      "webpLoaded": true
+    }
+  },
+  "dynamicModuleLoad": {
+    "mto": {
+      "engineLoaded": true,
+      "rendererLoaded": true,
+      "mechanismLoaded": true,
+      "glbsLoaded": [
+        "SV_3D_CARD_BASE.glb",
+        "SV_MODEL_MTO_STAGE.glb"
+      ]
+    },
+    "bundle": {
+      "engineLoaded": true,
+      "rendererLoaded": true,
+      "mechanismLoaded": true,
+      "glbsLoaded": [
+        "SV_MODEL_BUNDLE_B.glb",
+        "SV_3D_CARD_BASE.glb"
+      ]
+    }
+  },
+  "mtoStudio": {
+    "overview": {
+      "version": "1.1.0",
+      "state": "STATE_2_ASCENDED",
+      "mode": "3d",
+      "webglContexts": 1,
+      "drawCalls": 3,
+      "profileCardSha": "d0e8aceda565bba85569b1f439e428684a874374c300ec3448db21347d845cb1",
+      "guestBundleLod0Sha": "7eefd48060b1bbdd9dec9e2e5d1885c7cb17a3d74996297bca8cbcd76a754910",
+      "llmCallsCount": 0,
+      "seoDrift": {
+        "initialized": true,
+        "shellCount": 4,
+        "hashMatched": true,
+        "driftPct": 0,
+        "baselineSha256": "8eb1e00afb2b45d0c708afbd99378b8d20d820163be9b90327ecefc964e6dce7",
+        "nestedPortals": 0,
+        "lcpVisibleAtT0": true,
+        "violationsBlocked": 5,
+        "violations": [
+          {
+            "ts": 1796907781751,
+            "type": "TRACK_A_MUTATION_BLOCKED",
+            "mutationType": "childList",
+            "attribute": "",
+            "targetTag": "DIV",
+            "pluginId": "UNKNOWN_MUTATOR"
+          },
+          {
+            "ts": 1796907781751,
+            "type": "TRACK_A_MUTATION_BLOCKED",
+            "mutationType": "childList",
+            "attribute": "",
+            "targetTag": "DIV",
+            "pluginId": "UNKNOWN_MUTATOR"
+          },
+          {
+            "ts": 1796907781751,
+            "type": "TRACK_A_MUTATION_BLOCKED",
+            "mutationType": "childList",
+            "attribute": "",
+            "targetTag": "DIV",
+            "pluginId": "UNKNOWN_MUTATOR"
+          },
+          {
+            "ts": 1796907781751,
+            "type": "TRACK_A_MUTATION_BLOCKED",
+            "mutationType": "childList",
+            "attribute": "",
+            "targetTag": "DIV",
+            "pluginId": "UNKNOWN_MUTATOR"
+          },
+          {
+            "ts": 1796907781751,
+            "type": "TRACK_A_MUTATION_BLOCKED",
+            "mutationType": "childList",
+            "attribute": "",
+            "targetTag": "DIV",
+            "pluginId": "UNKNOWN_MUTATOR"
+          }
+        ]
+      }
+    },
+    "metalOverview": {
+      "ok": true,
+      "canvasW": 1440,
+      "canvasH": 824,
+      "metalPct": 0,
+      "pureWhiteCanvasPx": 0
+    },
+    "metalBeat2": {
+      "ok": true,
+      "canvasW": 1440,
+      "canvasH": 742,
+      "metalPct": 0,
+      "pureWhiteCanvasPx": 0
+    },
+    "t4Cameo": {
+      "webglContexts": 1,
+      "drawCalls": 6,
+      "cameoVisible": true,
+      "llmCallsCount": 0,
+      "mtoDraft": {
+        "track": "mto_express",
+        "sku_id": "16078190337932942440441170",
+        "engraving_text": "P3 STUDIO",
+        "scale_mm": 180,
+        "deposit_minor": 0,
+        "sla_hours": 72
+      },
+      "savedSlots": [
+        {
+          "sku_id": "16078190337932942440441170",
+          "title": "Laser-Monogrammed Ceramic-Lined Tumbler (480ml) [P3 STUDIO]",
+          "engraving_text": "P3 STUDIO",
+          "finish": "ceramic"
+        }
+      ]
+    },
+    "trackB": {
+      "hasZeroDeposit3Days72h": true,
+      "hasForbidden100PctCustom": false,
+      "hasForbidden7DayExpress": false,
+      "hasForbiddenInternalWords": false,
+      "caliperOmegaRadS": 66,
+      "usKitchenTariffBlocked": true,
+      "caKitchenTariffBlocked": true,
+      "gbKitchenAllowed": true
+    },
+    "afterCloseWebglContexts": 1
+  },
+  "crossModelEcho": {
+    "bundle3D": {
+      "railSmall": "P3 STUDIO · ceramic",
+      "railAria": "Slot 1: Laser-Monogrammed Ceramic-Lined Tumbler (480ml) [P3 STUDIO] · P3 STUDIO · ceramic",
+      "railHasEcho": true,
+      "infoHasEcho": true,
+      "infoTextSnippet": "SLOT 01 · 7-DAY CUSTOM\nClose\nLaser-Monogrammed Ceramic-Lined Tumbler (480ml)\n\nTrue kiln-glazed ceramic interior for pure, odor-free coffee taste—custom engraved in 48 hours.\n\nP3 STUDIO · ceramic\n\nMATERIALS\nTrue kiln-glazed ceramic interior for pure, odor-free ",
+      "webglContexts": 1,
+      "drawCalls": 5,
+      "modelSha256": "7eefd48060b1bbdd9dec9e2e5d1885c7cb17a3d74996297bca8cbcd76a754910"
+    },
+    "bundleMetal3D": {
+      "ok": true,
+      "canvasW": 1440,
+      "canvasH": 662,
+      "metalPct": 0,
+      "pureWhiteCanvasPx": 0
+    },
+    "workbench2D": {
+      "visible": true,
+      "hasEcho": true,
+      "snippet": "List workbench\nBack to 3D\n01\nLaser-Monogrammed Ceramic-Lined Tumbler (480ml)\nTrue kiln-glazed ceramic interior for pure, odor-free coffee taste—custom engraved in 48 hours.\nP3 STUDIO · ceramic\nFlip\nDetails\nRemove\n02\nEmpty slot · add from the dock below\n03\nEmpt"
+    },
+    "undo3s": {
+      "skipped": false,
+      "beforeCount": 1,
+      "afterRemoveCount": 0,
+      "undoVisible": true,
+      "afterUndoCount": 1,
+      "restoredEngravingAndFinish": true
+    }
+  },
+  "bundleStudio": {},
+  "disposeStability": {
+    "rounds": [
+      {
+        "round": 1,
+        "openContexts": 1,
+        "closedContexts": 0
+      },
+      {
+        "round": 2,
+        "openContexts": 1,
+        "closedContexts": 0
+      },
+      {
+        "round": 3,
+        "openContexts": 1,
+        "closedContexts": 0
+      },
+      {
+        "round": 4,
+        "openContexts": 1,
+        "closedContexts": 0
+      },
+      {
+        "round": 5,
+        "openContexts": 1,
+        "closedContexts": 0
+      }
+    ],
+    "maxContextsSeen": 1,
+    "zeroLeakAfterEveryRound": true
+  },
+  "faultInjections": [
+    {
+      "fault": "MISSING_ANCHOR",
+      "reason": "MISSING_ANCHOR",
+      "fallbackMode": "2d-minimal",
+      "posterVisible": true,
+      "workbenchVisible": true,
+      "storePreserved": true,
+      "elapsedMs": 34,
+      "webglContexts": 0,
+      "z1Static": true,
+      "recoveredSilently": true
+    },
+    {
+      "fault": "SHA256_MISMATCH",
+      "reason": "SHA256_MISMATCH",
+      "fallbackMode": "2d-minimal",
+      "posterVisible": true,
+      "workbenchVisible": true,
+      "storePreserved": true,
+      "elapsedMs": 30,
+      "webglContexts": 0,
+      "z1Static": true,
+      "recoveredSilently": true
+    },
+    {
+      "fault": "MALFORMED_PROFILE",
+      "reason": "MALFORMED_PROFILE",
+      "fallbackMode": "2d-minimal",
+      "posterVisible": true,
+      "workbenchVisible": true,
+      "storePreserved": true,
+      "elapsedMs": 10,
+      "webglContexts": 0,
+      "z1Static": true,
+      "recoveredSilently": true
+    },
+    {
+      "fault": "TIMEOUT_3000MS",
+      "reason": "TIMEOUT_3000MS",
+      "fallbackMode": "2d-minimal",
+      "posterVisible": true,
+      "workbenchVisible": true,
+      "storePreserved": true,
+      "elapsedMs": 2432,
+      "webglContexts": 0,
+      "z1Static": true,
+      "recoveredSilently": true,
+      "withinHardTimeout": true
+    },
+    {
+      "fault": "UNTRUSTED_R2_ORIGIN",
+      "reason": "UNTRUSTED_R2_ORIGIN",
+      "fallbackMode": "2d-minimal",
+      "posterVisible": true,
+      "workbenchVisible": true,
+      "storePreserved": true,
+      "elapsedMs": 24,
+      "webglContexts": 0,
+      "z1Static": true,
+      "recoveredSilently": true
+    },
+    {
+      "fault": "WEBGL_CONTEXT_LOST",
+      "reason": "WEBGL_CONTEXT_LOST",
+      "fallbackMode": "2d-minimal",
+      "posterVisible": true,
+      "workbenchVisible": true,
+      "storePreserved": true,
+      "elapsedMs": 94,
+      "webglContexts": 0,
+      "z1Static": true,
+      "recoveredSilently": true
+    }
+  ],
+  "cpu4xTelemetry": {
+    "idleLongTasksOver50ms": 0,
+    "seoFourStateDriftPercent": 0,
+    "seoReport": {
+      "initialized": true,
+      "shellCount": 1,
+      "hashMatched": true,
+      "driftPct": 0,
+      "baselineSha256": "e6b6196bca5d82299185f4f35d45c94fd3189e3bf84dc9976f5aff8c38acfbc2",
+      "nestedPortals": 0,
+      "lcpVisibleAtT0": true,
+      "violationsBlocked": 5,
+      "violations": [
+        {
+          "ts": 1796907789151,
+          "type": "TRACK_A_MUTATION_BLOCKED",
+          "mutationType": "childList",
+          "attribute": "",
+          "targetTag": "DIV",
+          "pluginId": "UNKNOWN_MUTATOR"
+        },
+        {
+          "ts": 1796907789151,
+          "type": "TRACK_A_MUTATION_BLOCKED",
+          "mutationType": "childList",
+          "attribute": "",
+          "targetTag": "DIV",
+          "pluginId": "UNKNOWN_MUTATOR"
+        },
+        {
+          "ts": 1796907789151,
+          "type": "TRACK_A_MUTATION_BLOCKED",
+          "mutationType": "childList",
+          "attribute": "",
+          "targetTag": "DIV",
+          "pluginId": "UNKNOWN_MUTATOR"
+        },
+        {
+          "ts": 1796907789151,
+          "type": "TRACK_A_MUTATION_BLOCKED",
+          "mutationType": "childList",
+          "attribute": "",
+          "targetTag": "DIV",
+          "pluginId": "UNKNOWN_MUTATOR"
+        },
+        {
+          "ts": 1796907789151,
+          "type": "TRACK_A_MUTATION_BLOCKED",
+          "mutationType": "childList",
+          "attribute": "",
+          "targetTag": "DIV",
+          "pluginId": "UNKNOWN_MUTATOR"
+        }
+      ]
+    }
+  },
+  "bedrockRegressions": {
+    "visionArbiter": {
+      "triggerPresent": true,
+      "arbiter": {
+        "activeOwner": "SV-FX-Source",
+        "activeId": "SFX-4-VISION-JOURNEY-SPACE",
+        "activeCount": 1,
+        "suspendedCount": 0,
+        "maxContexts": 0
+      },
+      "webglContexts": 0,
+      "arbitrationPass": true
+    },
+    "privilegeHub": {
+      "loaded": true,
+      "hasS1S2S3": true,
+      "noLegacyDraw": true,
+      "noHkd": true
+    },
+    "caNonFoodBundle": {
+      "stageBackdropSrc": "cdn://img.myshopline.com/image/store/1781249818214/01-main-17.jpg?w=2048&h=2048|ca",
+      "uses01Main17": true,
+      "caBannerVisible": false,
+      "cadCurrency": true,
+      "privBarVisible": true,
+      "noHkd": true
+    },
+    "cart4bShipping": {
+      "loaded": true,
+      "hasShippingQuoteUI": true,
+      "hasFspElement": true,
+      "waapiAnimationsOnZ1Count": 0,
+      "noHkd": true
+    }
+  },
+  "mobile375": {
+    "mtoOverflowX": 0,
+    "mtoMetal": {
+      "ok": true,
+      "canvasW": 563,
+      "canvasH": 682,
+      "metalPct": 0,
+      "pureWhiteCanvasPx": 0
+    },
+    "bundle3D": {
+      "smallText": "P3 STUDIO · ceramic",
+      "maxInlineSize": "36.642px",
+      "textOverflow": "ellipsis",
+      "overflowX": 0,
+      "webglContexts": 1
+    },
+    "bundleMetal": {
+      "ok": true,
+      "canvasW": 563,
+      "canvasH": 660,
+      "metalPct": 0,
+      "pureWhiteCanvasPx": 0
+    },
+    "fallback2D": {
+      "workbenchVisible": true,
+      "hasEcho": true,
+      "posterCurrentSrc": "http://127.0.0.1:61628/public/sv-model/space/posters/bundle-b-4000k-poster.webp",
+      "z1Static": true,
+      "overflowX": 0,
+      "webglContexts": 0
+    }
+  },
+  "webpPostersAudit": {
+    "bundle-b-4000k-poster.webp": {
+      "bytes": 12526,
+      "width": 1320,
+      "height": 380,
+      "totalPixels": 501600,
+      "pureWhitePixels": 0
+    },
+    "mto-stage-4000k-poster.webp": {
+      "bytes": 27016,
+      "width": 1320,
+      "height": 460,
+      "totalPixels": 607200,
+      "pureWhitePixels": 0
+    },
+    "mto-card-p504-4000k.webp": {
+      "bytes": 12104,
+      "width": 640,
+      "height": 640,
+      "totalPixels": 409600,
+      "pureWhitePixels": 0
+    },
+    "mto-card-cabinet-4000k.webp": {
+      "bytes": 22214,
+      "width": 640,
+      "height": 640,
+      "totalPixels": 409600,
+      "pureWhitePixels": 0
+    },
+    "mto-card-console-4000k.webp": {
+      "bytes": 19606,
+      "width": 640,
+      "height": 640,
+      "totalPixels": 409600,
+      "pureWhitePixels": 0
+    }
+  },
+  "screenshotsAudit": {
+    "01_bedrock_bundle_state0_webp_and_s1_banner_1440x900.png": {
+      "width": 1440,
+      "height": 900,
+      "totalPixels": 1296000,
+      "pureWhitePixels": 0
+    },
+    "03_bedrock_mto_overview_and_beat2_sintering_1440x900.png": {
+      "width": 1440,
+      "height": 900,
+      "totalPixels": 1296000,
+      "pureWhitePixels": 0
+    },
+    "04_bedrock_mto_t4_bundle_cameo_clean_1440x900.png": {
+      "width": 1440,
+      "height": 900,
+      "totalPixels": 1296000,
+      "pureWhitePixels": 0
+    },
+    "02_bedrock_bundle_3d_open_and_engraving_echo_1440x900.png": {
+      "width": 1440,
+      "height": 900,
+      "totalPixels": 1296000,
+      "pureWhitePixels": 0
+    },
+    "05_bedrock_bundle_ca_nonfood_and_cart4b_privilege_1440x900.png": {
+      "width": 1440,
+      "height": 900,
+      "totalPixels": 1296000,
+      "pureWhitePixels": 0
+    },
+    "07_bedrock_mto_mobile375_beat2_and_calipers.png": {
+      "width": 1125,
+      "height": 2436,
+      "totalPixels": 2740500,
+      "pureWhitePixels": 0
+    },
+    "06_bedrock_bundle_mobile375_flip_and_echo.png": {
+      "width": 1125,
+      "height": 2436,
+      "totalPixels": 2740500,
+      "pureWhitePixels": 0
+    },
+    "08_bedrock_2d_fallback_and_z1_static_mobile375.png": {
+      "width": 1125,
+      "height": 2436,
+      "totalPixels": 2740500,
+      "pureWhitePixels": 0
+    }
+  },
+  "runtimeErrors": {
+    "pageErrors": [],
+    "consoleErrorsCount": 0,
+    "consoleErrorsSample": []
+  },
+  "summary": {
+    "state0ZeroJsAndGlbPass": true,
+    "dynamicAssetUrlLoadPass": true,
+    "crossModelEchoPass": true,
+    "dispose5RoundPass": true,
+    "faultInjections6Pass": true,
+    "cpu4xAndSeoPass": true,
+    "trackBCompliancePass": true,
+    "mobileEchoAndZeroOverflowPass": true,
+    "bedrockZeroRegressionPass": true,
+    "glb23ZeroErrorsPass": true,
+    "totalPureWhitePx": 0,
+    "pageErrorsCount": 0
+  }
+}

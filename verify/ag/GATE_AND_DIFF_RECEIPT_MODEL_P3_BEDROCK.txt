@@ -1,0 +1,148 @@
+================================================================================
+SPACE VANTA THEME v2.0 — DUAL MODEL P3 + BEDROCK FUSION GATE & DIFF RECEIPT
+================================================================================
+Branch: ag/theme-v2-bedrock-deep
+BASE_BEDROCK_SHA: 5058e28950a76dcd3430c1db132095675cf30e14 (5058e28)
+ATOMIC_CODE_COMMIT: 2d9709fbcf058e31bbd3d687fba2c7cd26719b10 (2d9709f)
+R2_LIVE_23_VERIFIED: pending_cfops_upload (0/23 online on assets.spacevanta.com; upload via CFOPS before live Shopline preview)
+Targeted Unlock (APPROVED_BY: user): web/public/sv-core/sv-eco-store.js (+2/-0 lines in dedupeSlots; re-locked on seal)
+
+--------------------------------------------------------------------------------
+1. EXACT git diff 5058e28..2d9709f -- web/public/sv-core/sv-eco-store.js
+--------------------------------------------------------------------------------
+diff --git a/web/public/sv-core/sv-eco-store.js b/web/public/sv-core/sv-eco-store.js
+index cad68b3..0c1650f 100644
+--- a/web/public/sv-core/sv-eco-store.js
++++ b/web/public/sv-core/sv-eco-store.js
+@@ -101,6 +101,8 @@
+       seen[id] = true;
+       out.push({
+         sku_id: id,
++        engraving_text: String(item.engraving_text || '').slice(0, 24),
++        finish: String(item.finish || '').slice(0, 32),
+         handle: String(item.handle || ''),
+         title: String(item.title || id),
+         pool_number: Number(item.pool_number || 1),
+
+--------------------------------------------------------------------------------
+2. HARD ZERO-DIFF LOCK VERIFICATION (5058e28..2d9709f)
+--------------------------------------------------------------------------------
+0 B diff | web/layout/theme.html
+0 B diff | web/components/sv-dna-head.html
+0 B diff | web/components/sv-dna-body.html
+0 B diff | web/components/sv-fulfillment-tag.html
+0 B diff | web/components/sv-seo-head.html
+0 B diff | web/components/sv-seo-jsonld.html
+0 B diff | web/public/sv-dna/dna.css
+0 B diff | web/public/sv-dna/sv-core.js
+0 B diff | web/public/sv-core/sv-palette-v1.3.0.css
+0 B diff | web/public/sv-core/sv-bedrock-v2.css
+0 B diff | web/public/sv-driver/sv-driver-core.js
+0 B diff | web/public/sv-driver/fx/sv-fx-bedrock-v2.css
+0 B diff | web/public/sv-driver/fx/REGISTRY.json
+0 B diff | web/public/sv-driver/fx/sv-fx-source-core.js
+0 B diff | web/public/sv-templates/sv-tpl-runtime.js
+0 B diff | web/public/sv-templates/sv-customer-help.js
+0 B diff | web/theme.config.json
+0 B diff | links/LINKS.md
+0 B diff | protected-data.json
+0 B diff | tools/TOOL_POLICY.json
+0 B diff | .gitignore
+0 B diff | workers/**
+0 B diff | contracts/**
+0 B diff | design/**
+0 B diff | web/templates/**
+0 B diff | /checkout* (LOCK-Z0 physical 0% intrusion; checkout guard enforced in sv-tpl-bundle.js, sv-model-space-source-v1.js, sv-mto-lazy.js)
+
+--------------------------------------------------------------------------------
+3. FULL git diff --stat 5058e28..2d9709f
+--------------------------------------------------------------------------------
+.../ag/SV_3D_CARD_BASE/MODEL_MANIFEST.json         |   21 +
+ .../3d/ecosystem/ag/SV_3D_CARD_BASE/SHA256SUMS.txt |    1 +
+ .../ag/SV_3D_CARD_BASE/SV_3D_CARD_BASE.glb         |  Bin 0 -> 7540 bytes
+ .../ecosystem/ag/SV_MODEL_BUNDLE_B/SHA256SUMS.txt  |    3 +
+ .../3d/ecosystem/ag/SV_MODEL_BUNDLE_B/asset.json   |  206 +++
+ .../ag/SV_MODEL_BUNDLE_B/lod0/MODEL_MANIFEST.json  |   42 +
+ .../SV_MODEL_BUNDLE_B/lod0/SV_MODEL_BUNDLE_B.glb   |  Bin 0 -> 94452 bytes
+ .../ag/SV_MODEL_BUNDLE_B/lod1/MODEL_MANIFEST.json  |   42 +
+ .../lod1/SV_MODEL_BUNDLE_B_lod1.glb                |  Bin 0 -> 67228 bytes
+ .../ag/SV_MODEL_BUNDLE_B/lod2/MODEL_MANIFEST.json  |   42 +
+ .../lod2/SV_MODEL_BUNDLE_B_lod2.glb                |  Bin 0 -> 48524 bytes
+ .../ecosystem/ag/SV_MODEL_MTO_STAGE/SHA256SUMS.txt |    3 +
+ .../3d/ecosystem/ag/SV_MODEL_MTO_STAGE/asset.json  |  266 ++++
+ .../ag/SV_MODEL_MTO_STAGE/lod0/MODEL_MANIFEST.json |   61 +
+ .../SV_MODEL_MTO_STAGE/lod0/SV_MODEL_MTO_STAGE.glb |  Bin 0 -> 177360 bytes
+ .../ag/SV_MODEL_MTO_STAGE/lod1/MODEL_MANIFEST.json |   61 +
+ .../lod1/SV_MODEL_MTO_STAGE_lod1.glb               |  Bin 0 -> 140208 bytes
+ .../ag/SV_MODEL_MTO_STAGE/lod2/MODEL_MANIFEST.json |   61 +
+ .../lod2/SV_MODEL_MTO_STAGE_lod2.glb               |  Bin 0 -> 117596 bytes
+ .../ag/_builders/sv_model_space_glb_builder.js     |  727 ++++++++++
+ .../ag/_builders/sv_mto_stage_and_uv_builder.js    | 1371 ++++++++++++++++++
+ assets/3d/products/mto/MODEL_MANIFEST.json         |  393 ++++++
+ assets/3d/products/mto/SHA256SUMS.txt              |   16 +
+ assets/3d/products/mto/SV_MTO_PROD_CABINET_v02.glb |  Bin 0 -> 149204 bytes
+ .../products/mto/SV_MTO_PROD_CABINET_v02_lod1.glb  |  Bin 0 -> 121812 bytes
+ .../products/mto/SV_MTO_PROD_CABINET_v02_lod2.glb  |  Bin 0 -> 18768 bytes
+ assets/3d/products/mto/SV_MTO_PROD_CONSOLE_v02.glb |  Bin 0 -> 118808 bytes
+ .../products/mto/SV_MTO_PROD_CONSOLE_v02_lod1.glb  |  Bin 0 -> 82976 bytes
+ .../products/mto/SV_MTO_PROD_CONSOLE_v02_lod2.glb  |  Bin 0 -> 17072 bytes
+ assets/3d/products/mto/SV_MTO_PROD_P504_v02.glb    |  Bin 0 -> 72704 bytes
+ .../3d/products/mto/SV_MTO_PROD_P504_v02_lod1.glb  |  Bin 0 -> 50648 bytes
+ .../3d/products/mto/SV_MTO_PROD_P504_v02_lod2.glb  |  Bin 0 -> 18232 bytes
+ assets/3d/products/mto/SV_MTO_PROD_P505_v02.glb    |  Bin 0 -> 71100 bytes
+ .../3d/products/mto/SV_MTO_PROD_P505_v02_lod1.glb  |  Bin 0 -> 49976 bytes
+ .../3d/products/mto/SV_MTO_PROD_P505_v02_lod2.glb  |  Bin 0 -> 26992 bytes
+ assets/3d/products/mto/SV_MTO_PROD_P508_v02.glb    |  Bin 0 -> 57876 bytes
+ .../3d/products/mto/SV_MTO_PROD_P508_v02_lod1.glb  |  Bin 0 -> 46172 bytes
+ .../3d/products/mto/SV_MTO_PROD_P508_v02_lod2.glb  |  Bin 0 -> 23884 bytes
+ assets/3d/products/mto/SV_MTO_PROXY_PEDESTAL.glb   |  Bin 0 -> 9924 bytes
+ web/public/sv-core/sv-eco-store.js                 |    2 +
+ .../fx/model/profiles/bundle-tray-b.v2.json        |  240 ++++
+ .../sv-driver/fx/model/profiles/mto-stage.v2.json  | 1166 +++++++++++++++
+ .../space/SV_MODEL_SPACE_SOURCE_CONTRACT_v1.0.json |  107 ++
+ .../space/mechanisms/sv-msp-bundle-tray.js         |  612 ++++++++
+ .../sv-model/space/mechanisms/sv-msp-mto-stage.js  | 1480 ++++++++++++++++++++
+ .../space/posters/bundle-b-4000k-poster.png        |  Bin 0 -> 44347 bytes
+ .../space/posters/bundle-b-4000k-poster.webp       |  Bin 0 -> 12526 bytes
+ .../space/posters/mto-card-cabinet-4000k.png       |  Bin 0 -> 379544 bytes
+ .../space/posters/mto-card-cabinet-4000k.webp      |  Bin 0 -> 22214 bytes
+ .../space/posters/mto-card-console-4000k.png       |  Bin 0 -> 371471 bytes
+ .../space/posters/mto-card-console-4000k.webp      |  Bin 0 -> 19606 bytes
+ .../sv-model/space/posters/mto-card-p504-4000k.png |  Bin 0 -> 356533 bytes
+ .../space/posters/mto-card-p504-4000k.webp         |  Bin 0 -> 12104 bytes
+ .../space/posters/mto-stage-4000k-poster.png       |  Bin 0 -> 554797 bytes
+ .../space/posters/mto-stage-4000k-poster.webp      |  Bin 0 -> 27016 bytes
+ .../sv-model/space/presets/bundle-studio-v25.json  |   31 +
+ .../sv-model/space/presets/mto-studio-v25.json     |   42 +
+ .../sv-model/space/sv-model-space-renderer.js      |  184 +++
+ .../sv-model/space/sv-model-space-source-v1.css    |  857 ++++++++++++
+ .../sv-model/space/sv-model-space-source-v1.js     |    1 +
+ web/public/sv-model/space/sv-mto-lazy.js           |   52 +
+ web/public/sv-templates/sv-tpl-bundle.css          |    9 +
+ web/public/sv-templates/sv-tpl-bundle.js           |   55 +-
+ web/sections/sv-page-bundle-v2.html                |   42 +-
+ web/sections/sv-page-mto-v2.html                   |  206 ++-
+ 65 files changed, 8268 insertions(+), 134 deletions(-)
+
+--------------------------------------------------------------------------------
+4. DELIVERY PACKAGES SHA-256
+--------------------------------------------------------------------------------
+0a36e1682a2d5c4567ee072fdffb2de36b5f6e1d55470c03cb0dbb0906633a6b  SpaceVanta_Bedrock_v1.1_ModelP3_ShoplineTest_2d9709f.zip
+54b4d8aa8b2606c07266cde32a12f9c8170e0c95482997a8a0b40c79cfdff027  ModelP3_BedrockFusion_WebIncrement_2d9709f.zip
+
+--------------------------------------------------------------------------------
+5. GATE LOG (STRICT_HEX=1 bash scripts/check_gates.sh main HEAD ag/theme-v2-bedrock-deep)
+--------------------------------------------------------------------------------
+OK: requests passed
+OK: model-gate passed
+OK: links passed
+OK: paths passed
+OK: round-gate passed
+OK: learning-log passed
+OK: delivery-manifest passed
+OK: global-scan passed
+OK: tools passed
+OK: code-checklist passed
+OK: 非最终版交付（无 FINAL.md），跳过最终版闸
+OK: tool-policy passed (ag/theme-v2-bedrock-deep, scanned 85 files)
+OK: gates passed (ag)

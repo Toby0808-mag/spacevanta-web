@@ -1,45 +1,57 @@
-# SpaceVanta Theme v2.0 — 跨阶段交接锚点（Batch 2 `PATCH-BATCH2-R1` · Vision FX-3 → Codex Bundle P3 & MTO P3 吸收 → 终版文案 SEO 重封）
+# SpaceVanta Theme v2.0 — 跨阶段交接锚点（Dual Model P3 + Bedrock Fusion · Bundle P3 & MTO P3 统一单源引擎总整合）
 
-- **状态标牌**: `[READY_FOR_REVIEW @ f7ab9fc] Batch 2 · PATCH-BATCH2-R1 全量精修收口（>=60fps WAAPI + 4K 多阶金属暗房 + 极简 <=9 词文案 + 双端 26 路由 1×/4× 全 0 长任务）`
-- **生成时间**: `2026-12-10T15:42:00+08:00`
+> **[IMPORTANT · R2 上云前置提醒]**
+> **`R2_LIVE_23_VERIFIED: pending_cfops_upload`**（2026-12-10 只读探针实测 `assets.spacevanta.com` 对 23 个 P3 `.glb` 键均返回 HTTP `404`，CORS 已放行 `space-206e.myshopline.com`）。**须待 CFOPS 完成 23 件 R2 上传验签后再上传 Shopline 真机预览**，以免线上 `SHA256_MISMATCH` 触发 3D 静默回退至 4000K WebP 海报 + 2D 工作台。
+
+- **状态标牌**: `[READY_FOR_REVIEW @ 2d9709f] Dual Model P3 + Bedrock Fusion（Bundle P3 + MTO P3 统一分片单源引擎 + 23/23 GLB 0E/0W + 跨页刻字/饰面回显 + Stage 4-B/Batch 1+2 零回归）`
+- **生成时间**: `2026-12-10T21:05:00+08:00`
 - **智能体角色**: Antigravity (AG · 前端施工总方)
 - **GitHub 仓库**: `Toby0808-mag/spacevanta-web`
-- **当前签收分支**: `ag/theme-v2-bedrock-deep`（主仓库根目录：`/Users/huzetao/Downloads/spacevanta-web`；代码冻结提交 `f7ab9fc7ec126e4ac62945fe61d343af3610c382` / 短号 `f7ab9fc`；前置基线 `5ead491`；未切换或推送至受保护主干分支）
-- **锚点路径合规说明**: 本交接锚点由 AG 权威落盘于 `delivery/ag-theme-v2-bedrock-deep/ANCHOR.md` 并镜像留存于 `verify/ag/ANCHOR_BATCH2_VISION_FX3.md`。
-- **三端归档节点（协议 11 v2.1）**: `sv-theme/theme-v2-bedrock-deep/A/X/L5@v03/正式交付/`
-- **里程碑基线链条**: 统一地基 `7b25f17` → Stage 4-A + FX2 `b37dff1` → Stage 4-B `0c70156e67` → Batch 1 Sealed (`5ead491`) → Batch 2 (`4c9af75`) → **Batch 2 `PATCH-BATCH2-R1` Code Freeze (`f7ab9fc`)**
-- **Batch 2 纯前端合流增量包（`5ead491..f7ab9fc`）**:
-  - 增量包路径: `delivery/ag-theme-v2-bedrock-deep/packages/Batch2_VisionFXSpace_WebIncrement_f7ab9fc.zip`
-  - 条目统计: **`新增 1 / 替换 22 / 删除 0`**（含 `INCREMENT_MANIFEST.md` 共 **`24` 个条目**；剥离 `web/` 前缀；零冻结文件、零 `verify/`、零 `.glb`）
-  - 校验摘要 (`Batch2_VisionFXSpace_SHA256SUMS.txt`): **`80c69f7e354fa0797d88cb3d26e48040b27a96ac5c9b40fcd0490553ee0abf4c`**
-- **Batch 2 `PATCH-BATCH2-R1` 核心交付与量化指纹**:
-  - **6 枚本地专精 Skills**: `sv-palette-v2-and-softfx`, `sv-perf-4k-cdp`, `sv-visual-oppression-p1`, `sv-tactile-physics-p2`, `sv-vision-optical-fx3`, `sv-narrative-choreography-4k`（全部在位且 `.git/info/exclude` 隔离）；
-  - **FX Gzip 净增量（`5ead491..f7ab9fc`）**: **`12,285 B gz` (`12.00 KB gz <= 12,288 B gz`)**；
-  - **真 `60fps` 4× CPU 交互光学空间**: 无外框 4K 深岩枪灰暗房（中央 4000K 暖晕 + 外缘冷缝暗角 + 多阶金属礼盒/5 切面主标）、`31vh` `SFX-1 v2` 校准微闪、单幕 `<= 9` 词极简文案、Mobile `80.3%` 闭合礼盒近景、桌面 3D 视差（`1.13deg`）与实时时间轴擦洗、`Skip -> Explore` `0.8ms` / `Escape` `10.8ms` / `3D 抢占` `8.4ms`、`reduced-motion` 零重复三步图解；
-  - **全站回归**: Desktop 4K & Mobile DPR3 在 `1×` 与 `4×` CPU 模式下全部 26 视口 **`CLS === 0` 且 `longTasksOver50ms === 0`**、`SFX-2-FSP v2` `remoteDualAttr === "true"` (`minDistanceToZ1Px = 82px`, `waapiAnimationsOnZ1Count = 0`)、`seoFourStateDriftPercent = 0.0%`、7/7 截图 `pureWhitePixels === 0`。
+- **当前签收分支**: `ag/theme-v2-bedrock-deep`（主仓库根目录：`/Users/huzetao/Downloads/spacevanta-web`；单一原子代码整合提交 **`2d9709fbcf058e31bbd3d687fba2c7cd26719b10` / 短号 `2d9709f`**；前置基线 `BASE_BEDROCK_SHA = 5058e28950a76dcd3430c1db132095675cf30e14` / `5058e28`；未切换或推送至受保护主干分支）
+- **锚点路径合规说明**: 因 `scripts/check_gates.sh` 路径所有权禁止 `ag` 写入 `handoff/*`，本交接锚点由 AG 权威落盘于 `delivery/ag-theme-v2-bedrock-deep/ANCHOR.md` 并镜像留存于 `verify/ag/ANCHOR_MODEL_P3_BEDROCK.md`。
+- **用户批注定向解锁留痕（已立即恢复冻结锁）**:
+  - `[APPROVED_BY: user]` 仅对 Stage 1 `L5@v02` 冻结文件 `web/public/sv-core/sv-eco-store.js` 的 `dedupeSlots` 执行极窄 `+2 / -0` 行新增（保留 `engraving_text` `<= 24` 字与 `finish` `<= 32` 字），随 `2d9709f` 封账后**立即恢复冻结锁**；其余 17 个 Stage 1 `L5@v02` 冻结文件及全部硬锁路径相对 `5058e28` 严格 `0 bytes diff`。
+- **原子回滚命令**: 如真机预览异常，直接对单一整合提交执行 `git revert 2d9709f` 即可原子复原至 `BASE_BEDROCK_SHA = 5058e28` 并同步恢复 `sv-eco-store.js` 冻结态；R2 侧保留全部 `v3/` 与旧 `v2/` 对象不删除不覆盖。
 
 ---
 
-## 1. 已闭环与待审里程碑链条
+## 1. 合并输入源与交付包清单
+
+| 项目 | 标识 / 路径 | 校验摘要 (SHA-256) | 说明 |
+| :--- | :--- | :--- | :--- |
+| **Bundle P3 冻结补丁** | `cx-p3/bundle-B-v2-hardening` (`478dbc3d70` + `P3_PATCH.diff`, 13 路径) | `6e26f6812764c8e44aece79014cf0ea37624dead88a0987254bee7a4d05bced9` | 仓库外 `/tmp/sv_p3_expand/bundle` 展开后无损并入 |
+| **MTO P3 冻结补丁** | `cx-p3/mto-A-v2-hardening` (`5b291439ab` + `P3_PATCH.diff`, 23 路径) | `aaffe9325b0876d5535924aad42802236fbc1ff4e48b58fb29cf5d6dbbfab4ce` | 仓库外 `/tmp/sv_p3_expand/mto` 展开后无损并入 |
+| **Shopline OS 3.0 预览全量包** | `delivery/ag-theme-v2-bedrock-deep/packages/SpaceVanta_Bedrock_v1.1_ModelP3_ShoplineTest_2d9709f.zip` | `0a36e1682a2d5c4567ee072fdffb2de36b5f6e1d55470c03cb0dbb0906633a6b` | `145` 条目 / `2.86 MB` / `22` sections 映射 `sections/<name>/<name>.html` / `39/39` JSON 合法（**待 CFOPS 上传 23 件 R2 后真机预览**） |
+| **纯前端增量包 (`5058e28..2d9709f`)** | `delivery/ag-theme-v2-bedrock-deep/packages/ModelP3_BedrockFusion_WebIncrement_2d9709f.zip` | `54b4d8aa8b2606c07266cde32a12f9c8170e0c95482997a8a0b40c79cfdff027` | 新增 `21` / 替换 `5` / 删除 `0`（含 `INCREMENT_MANIFEST.md`） |
+
+---
+
+## 2. 已闭环里程碑链条
 
 | 阶段节点 | 关键提交 SHA | 状态 | 核心收口内容 |
 | :--- | :---: | :---: | :--- |
 | **统一源地基融合** | `7b25f17` | `FULL_PASS` | R2.5 去框化底座 + `SV-Spatial-Kernel v2.5` + `SV-FX-Source v1.1` + 8 项纯 `SFX-2` 全局组件融合 |
 | **Stage 4-A + Wave FX-2 收口** | `b37dff1` | `FULL_PASS` | PALETTE v2.0、文案字典 v2.2、SEO 隔离墙 v2.5、Wave FX-2 5 项插件与 3D 升维底座 |
-| **Stage 4-B 实网切流** | `0c70156e67` | `FULL_PASS` | 显式白名单收口、`bundle-r004` 3 路由、`POST /quote` 4+1 模式、邮编四态、全局 `SVCustomerHelp` |
-| **Batch 1 · Run 1-A/B/C 封账** | `3086f60` → `5ead491` | `DONE · FULL_PASS & SEALED` | `12.5 KB` 微核拆分、4K/DPR3 架构尺度、触感微物理 `SFX-2-TACTILE-SYSTEM-V3`、`LOCK-Z1 >= 16px` |
-| **Batch 2 · Step 1–3 + `PATCH-BATCH2-R1`** | `2a8dba1` → `f7ab9fc` | **`READY_FOR_REVIEW`** | `B2-PRE-01`、`NB-PDP-HS01`、60fps 光学暗房、`SFX-1 v2`、`SFX-2-FSP v2`、极简四幕 & 13s 游标擦洗 |
+| **Stage 4-B 实网切流 (Base)** | `0c70156e67` | `FULL_PASS` | 显式白名单收口、`bundle-r004` 3 路由、`POST /quote` 4+1 模式、邮编四态、全局 `SVCustomerHelp` |
+| **Batch 1 · Run 1-A/B/C 封账** | `3086f60` → `5ead491` | `DONE · SEALED` | `12.5 KB` 微核拆分、4K/DPR3 架构尺度、触感微物理 `SFX-2-TACTILE-SYSTEM-V3`、`LOCK-Z1 >= 16px` |
+| **Batch 2 · Vision FX-3 封账** | `2a8dba1` → `f7ab9fc` | `DONE · SEALED` | 60fps 光学暗房、`SFX-1 v2`、`SFX-2-FSP v2`、极简四幕 & 13s 游标擦洗 |
+| **Stage 4-B Privilege v2 & OS 3.0** | `8adf894` → `5058e28` | `DONE · SEALED` | Promotion v2 切流、S1–S3 源机制、Option A + Shipping R47.1 联动、Shopline OS 3.0 打包校验 |
+| **Dual Model P3 + Bedrock Fusion** | **`2d9709f`** | **`READY_FOR_REVIEW`** | Bundle P3 + MTO P3 统一分片单源引擎 (`source-v1.js` + `renderer.js` ESM)、23/23 GLB 0E/0W、2 行 `sv-eco-store.js` 刻字/饰面持久化解锁并重锁、12/12 实机断言全绿 |
 
 ---
 
-## 2. 冻结红线与 33 项零差异锁
+## 3. 核心实测指纹（`verify/ag/model_p3_bedrock_report.json`）
 
-- **33 项硬零差异锁（相对 `5ead491` / `0c70156e67` / `7b25f17`）**: 18 个 Stage 1 `L5@v02` 冻结文件（含 `REGISTRY.json`）、`sv-fx-source-core.js`、`web/theme.config.json`、`links/LINKS.md`、`web/sections/sv-page-bundle-v2.html`、`web/sections/sv-page-mto-v2.html`、`sv-tpl-runtime.js`、`sv-customer-help.js`、只读 3D 资产、`workers/`、`contracts/`、`protected-data.json`、`design/`、`web/templates/`、`tools/TOOL_POLICY.json`、`.gitignore`、`/checkout*`（`LOCK-Z0`）全程 **`0 bytes diff`**。
+- **纯声明式 State 0 首屏**: `/en-us/bundles` & `/en-us/mto` 均为 `0` 引擎 JS、`0` 渲染模块、`0` GLB、`CLS === 0`；点击开台后 `sv-model-space-source-v1.js` 与 `sv-model-space-renderer.js` 均经 `asset_url()` 加载 HTTP `200` 有效 JS MIME。
+- **跨模型三性回显与 3s Undo**: MTO Track A 写入 `"P3 STUDIO"` + `"ceramic"` 触发 T4 单上下文客串 (`drawCalls: 6 <= 8`, `llmCallsCount === 0`, `webglContexts: 1`) → 切至 `/en-us/bundles`，3D 槽位轨 (`P3 S...` `6ch` 省略 + 完整 `aria-label`)、Info 抽屉、2D 工作台三处均完整转义回显 `"P3 STUDIO · ceramic"`，删除后 3 秒 Undo 完整恢复刻字与饰面。
+- **稳定性、6 故障与 CPU 4×**: 5 轮 `dispose()` 零泄漏 (`maxContextsSeen === 1`, 每次收台 `closedContexts === 0`)；6 类故障 (`MISSING_ANCHOR` 34ms / `SHA256_MISMATCH` 30ms / `MALFORMED_PROFILE` 10ms / `TIMEOUT_3000MS` 2432ms / `UNTRUSTED_R2_ORIGIN` 24ms / `WEBGL_CONTEXT_LOST` 94ms) 全在 `<= 3000ms` 静默退守 2D 并保留购物车；CPU 4× 空闲 `>50ms` 长任务 `=== 0`；SEO 4 态漂移 `0.0%`。
+- **画质与地基零回归**: 23/23 GLB `gltf-validator` `0 errors / 0 warnings`；8 张实机截图 + 5 张 WebP 海报/图版 `totalPureWhitePx === 0`；视口金属 `<= 8%`；Stage 4-B Privilege v2、`/en-ca/` 纯器物 `01-main-17.jpg`、Cart 4B、Batch 1 & Batch 2 Vision 仲裁全绿。
 
 ---
 
-## 3. 下一顺位入口（Codex Bundle P3 & MTO P3 吸收 → 终版发布前置锁）
+## 4. 下一顺位前置锁
 
-1. **下一顺位（Batch 2 审签后）**: **Codex Bundle P3 & MTO P3 吸收**（合入与接管 Codex 后端 3D/P3 契约与资源管线强化成果，严格不回退 Batch 1 & Batch 2 前端表现）。
-2. **发版前必过总收口门（显式队列登记）**:
-   `[QUEUED · FINAL BEDROCK COPY & SEO RE-BASELINE]: Unify affiliated Dongguan hub & live-vs-horizon copy across SSR static HTML + 4 JSON-LD schemas and re-seal SEO SHA-256 baseline upon user approval.`
+1. **CFOPS R2 23 文件上云验签**: 按 `assets/3d/` `MODEL_MANIFEST.json` 与双 Profile (`bundle-tray-b.v2.json` / `mto-stage.v2.json`) 键名上传 4 件 Bundle + 19 件 MTO `v3/` GLB 至 `assets.spacevanta.com`（保留全部旧 `v2/` 不覆盖不删除），随后即可将 `SpaceVanta_Bedrock_v1.1_ModelP3_ShoplineTest_2d9709f.zip` 上传至 `space-206e.myshopline.com` 进行真机双端实测。
+2. **发版前必过总收口门**:
+   - `verify/ag/REQ_CODEX_STAGE4B_SECURITY_R1.md`（总协议 00 §4A.1-3 安全并审）
+   - `[QUEUED · FINAL BEDROCK COPY & SEO RE-BASELINE]: Unify affiliated Dongguan hub & live-vs-horizon copy across SSR static HTML + 4 JSON-LD schemas and re-seal SEO SHA-256 baseline upon user approval.`
