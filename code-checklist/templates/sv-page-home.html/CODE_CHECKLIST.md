@@ -1,7 +1,7 @@
 # Antigravity 代码清单：模板「sv-page-home.html」内部代码
 
 PULLED_SHA: 9fa332377ad944303a2d410b74ec473ce53ab943
-UPDATED_AT: 2026-12-10 23:12
+UPDATED_AT: 2026-12-11 06:02
 UPDATED_BY: ag/theme-v2-bedrock-deep
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
@@ -15,16 +15,16 @@ LOCK|ag/theme-v2-bedrock-deep|web/sections/sv-page-home.html|9fa332377a|2026-12-
 
 ## 2. 文件台账
 <!-- FILES -->
-FILE|web/sections/sv-page-home.html|7cfd280009e4|2a8dba1|Phase1-Bedrock-Repair|ag
+FILE|web/sections/sv-page-home.html|7cfd280009e4|f54c0d3|Phase1-Bedrock-Repair|ag
 <!-- /FILES -->
 
 ## 3. 变更记录
 <!-- CHANGES -->
-CHG|2026-12-10 11:28|ag/theme-v2-bedrock-deep|L5@v03|A:web/sections/sv-page-home.html
 CHG|2026-12-10 12:49|ag/theme-v2-bedrock-deep|-|A:web/sections/sv-page-home.html
 CHG|2026-12-10 15:42|ag/theme-v2-bedrock-deep|-|A:web/sections/sv-page-home.html
 CHG|2026-12-10 21:06|ag/theme-v2-bedrock-deep|L5@v03|A:web/sections/sv-page-home.html
 CHG|2026-12-10 23:12|ag/theme-v2-bedrock-deep|Phase1-Bedrock-Repair|A:web/sections/sv-page-home.html
+CHG|2026-12-11 06:02|ag/theme-v2-bedrock-deep|Phase1-Bedrock-Repair|A:web/sections/sv-page-home.html
 <!-- /CHANGES -->
 
 ## 4. 拉取记录

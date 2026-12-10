@@ -83,7 +83,7 @@
     if (!s || /^https?:\/\//i.test(s) || /^data:/i.test(s) || /^blob:/i.test(s)) return s;
     var clean = s.split('?')[0].split('#')[0].replace(/^\.\//, '').replace(/^\/+/, '').replace(/^web\/+/, '').replace(/^public\/+/, '');
     var map = readMap();
-    if (map && map[clean] && String(map[clean]).indexOf('{{') === -1) {
+    if (map && map[clean] && String(map[clean]).indexOf('\x7b\x7b') === -1) {
       return map[clean];
     }
     return s;
