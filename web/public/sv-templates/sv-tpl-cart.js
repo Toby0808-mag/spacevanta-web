@@ -15,18 +15,6 @@
   var pathname = (global.location && global.location.pathname) || '';
   if (/^(\/[a-z]{2,3}-[a-z]{2})?\/checkout(\/|$)/i.test(pathname)) return;
 
-  var DEFAULT_SAMPLES = [
-    { sample_id: 'SV-PRIV-01', title: 'Yunnan Honey-Process Micro-Lot (25g)' },
-    { sample_id: 'SV-PRIV-02', title: 'Organic Peruvian Specialty Coffee Sachet' },
-    { sample_id: 'SV-PRIV-03', title: 'Stone-Milled Matcha Tasting Tin (15g)' }
-  ];
-
-  var DEFAULT_CA_SAMPLES = [
-    { sample_id: 'SV-PRIV-CA-01', title: 'Engraved Stainless Dosing Scoop (15g)' },
-    { sample_id: 'SV-PRIV-CA-02', title: 'Cotton Bar Towel & Care Card' },
-    { sample_id: 'SV-PRIV-CA-03', title: 'Ceramic Tasting Cup (90ml)' }
-  ];
-
   var DEFAULT_STANDALONE = [
     { sku_id: 'SV-MTO-NICHE-01', title: 'Wall Niche Display Cabinet (Bespoke)', fulfillment_type: 'mto_bespoke', bundle_eligible: false, price_minor: 0, image: '/public/sv-copy/samples/pool4-tabletop-4000k.webp' },
     { sku_id: '16077872741237729594831170', product_id: '16077872741237729594831170', title: '100% Dark Chocolate', fulfillment_type: 'air_only', bundle_eligible: false, price_minor: 1600, grams: 220, image: 'https://img.myshopline.com/image/store/1781249818214/img-mwdi4fw8-d2766f87.png?w=640&h=640' }
@@ -61,10 +49,12 @@
 
     var initialMarket = s.getState().market || 'en-us';
     var isInitCa = initialMarket === 'en-ca';
+    var rtReady = rt && typeof rt.ensureCommerceReady === 'function' ? rt.ensureCommerceReady() : Promise.resolve(rt);
+    var privState = { failOpen: false, freightEval: null };
 
     s.registerSlice('cartView', {
-      samples: isInitCa ? DEFAULT_CA_SAMPLES : DEFAULT_SAMPLES,
-      selectedSampleId: isInitCa ? 'SV-PRIV-CA-01' : 'SV-PRIV-01',
+      samples: [],
+      selectedSampleId: '',
       standalone: isInitCa ? DEFAULT_CA_STANDALONE : DEFAULT_STANDALONE,
       bundleQuote: null,
       markers: {
@@ -122,7 +112,9 @@
     function getEffectiveBoxItems(st) {
       var ab = typeof s.getActiveBox === 'function' ? s.getActiveBox() : null;
       var activeBox = ab || (st.boxes && st.boxes.filter(function (b) { return b && b.box_id === st.active_box_id; })[0]) || (st.boxes && st.boxes[0]);
-      var liveSlots = (activeBox && Array.isArray(activeBox.slots) && activeBox.slots.length) ? activeBox.slots : [];
+      var liveSlots = (activeBox && Array.isArray(activeBox.slots) && activeBox.slots.length)
+        ? activeBox.slots.filter(function (it) { return it && it.isPrivilegeCompanion !== true && it.is_privilege_companion !== true; })
+        : [];
       var items = liveSlots.length ? liveSlots : (st.market === 'en-ca'
         ? [
             { product_id: '16077903942110866329511170', sku_id: '16077903942110866329511170', title: 'Oil Painting Insulated Coffee Tumbler – 480ml', pool_number: 4, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: 3860, grams: 420, image: '/public/sv-copy/samples/pool5-monogram-4000k.webp' },
@@ -139,6 +131,50 @@
         return items.map(rt.enrichSlotWithLiveMeta);
       }
       return items;
+    }
+
+    function resolveCartShippingPrefs(markers) {
+      markers = markers || {};
+      var mergeAll = !!markers.mergeAllByAir;
+      return {
+        regularMethod: (markers.regAir || mergeAll) ? 'air' : 'sea',
+        mtoMethod: (markers.mtoAir || mergeAll) ? 'air' : 'sea',
+        combineNonAir: !!(markers.combine && !mergeAll),
+        mergeAllByAir: mergeAll
+      };
+    }
+
+    function getActiveCompanionState(st, slice, paidBoxItems) {
+      var claim = (rt && typeof rt.readPrivilegeS1Claim === 'function') ? rt.readPrivilegeS1Claim(st.market) : null;
+      var samples = Array.isArray(slice.samples) ? slice.samples : [];
+      var targetId = slice.selectedSampleId || (claim && claim.sample_id) || '';
+      var sample = null;
+      for (var i = 0; i < samples.length; i++) {
+        if (samples[i] && samples[i].sample_id === targetId) { sample = samples[i]; break; }
+      }
+      if (!sample && claim && claim.sample && (!targetId || claim.sample_id === targetId)) {
+        sample = claim.sample;
+      }
+      var paidCount = (paidBoxItems || []).reduce(function (n, it) {
+        return n + Math.max(1, Number((it && (it.qty || it.quantity)) || 1));
+      }, 0);
+      var minCount = Number((sample && sample.min_box_count) || 3);
+      var prefs = resolveCartShippingPrefs(slice.markers);
+      var compatible = !sample || !rt || typeof rt.isCompanionLaneCompatible !== 'function'
+        ? true
+        : rt.isCompanionLaneCompatible(sample, prefs, paidBoxItems);
+      var active = !!(sample && (claim || slice.selectedSampleId));
+      var eligible = !!(active && !privState.failOpen && compatible && paidCount >= minCount);
+      return {
+        active: active,
+        compatible: compatible,
+        eligible: eligible,
+        paidCount: paidCount,
+        minCount: minCount,
+        sample: sample,
+        claim: claim,
+        prefs: prefs
+      };
     }
 
     function computeActiveMarkerIds(markers, market) {
@@ -474,9 +510,8 @@
       }
       if (st.market !== lastMarketSeen) {
         lastMarketSeen = st.market;
-        var isCaNow = st.market === 'en-ca';
-        s.dispatchSlice('cartView', { type: 'SET_SAMPLES', samples: isCaNow ? DEFAULT_CA_SAMPLES : DEFAULT_SAMPLES });
-        s.dispatchSlice('cartView', { type: 'PICK_SAMPLE', sampleId: isCaNow ? 'SV-PRIV-CA-01' : 'SV-PRIV-01' });
+        s.dispatchSlice('cartView', { type: 'SET_SAMPLES', samples: [] });
+        s.dispatchSlice('cartView', { type: 'PICK_SAMPLE', sampleId: '' });
         lastOfferSig = '';
         quoteState.postalCode = rt && typeof rt.readSessionPostcode === 'function' ? rt.readSessionPostcode(st.market) : '';
         quoteState.status = 'unverified';
@@ -485,18 +520,20 @@
         if (rt && typeof rt.fetchBundlePoolLive === 'function') {
           rt.fetchBundlePoolLive(st.market, 4).then(function () { render(); });
         }
+        hydrateCartPrivilege(st.market);
       }
 
       root.setAttribute('data-sv-quote-timeout', quoteState.timedOutFallback ? 'true' : 'false');
 
       var slice = s.getSlice('cartView') || {
-        samples: st.market === 'en-ca' ? DEFAULT_CA_SAMPLES : DEFAULT_SAMPLES,
-        selectedSampleId: st.market === 'en-ca' ? 'SV-PRIV-CA-01' : 'SV-PRIV-01',
+        samples: [],
+        selectedSampleId: '',
         standalone: st.market === 'en-ca' ? DEFAULT_CA_STANDALONE : DEFAULT_STANDALONE,
         markers: { combine: false, regAir: false, mtoAir: false, mergeAllByAir: false, seaCarrier: '' }
       };
 
       var boxItems = getEffectiveBoxItems(st);
+      var compState = getActiveCompanionState(st, slice, boxItems);
       var standaloneItems = st.market === 'en-ca'
         ? (slice.standalone || []).filter(function (it) { return it && it.fulfillment_type !== 'air_only'; })
         : (slice.standalone || DEFAULT_STANDALONE);
@@ -545,6 +582,8 @@
 
       var subEl = root.querySelector('[data-sv-cart-subtotal]');
       var discEl = root.querySelector('[data-sv-cart-discount]');
+      var compRowEl = root.querySelector('[data-sv-cart-companion-row]');
+      var compPriceEl = root.querySelector('[data-sv-cart-companion-price]');
       var baseShipEl = root.querySelector('[data-sv-cart-base-shipping]');
       var remoteRowEl = root.querySelector('[data-sv-cart-remote-row]');
       var remoteValEl = root.querySelector('[data-sv-cart-remote-surcharge]');
@@ -553,6 +592,8 @@
 
       if (subEl) subEl.textContent = s.formatMoney(subtotalMinor, st.market);
       if (discEl) discEl.textContent = '-' + s.formatMoney(discountMinor, st.market);
+      if (compRowEl) compRowEl.hidden = !compState.eligible;
+      if (compPriceEl && compState.eligible) compPriceEl.textContent = s.formatMoney(0, st.market);
       if (baseShipEl) {
         if (quoteState.status === 'restricted') {
           baseShipEl.textContent = 'Unavailable';
@@ -686,24 +727,109 @@
           }
         }
 
+        var privGroup = root.querySelector('[data-sv-cart-privilege]');
         var privWall = root.querySelector('[data-sv-cart-priv-wall]');
-        if (privWall) {
-          var privSig = st.market + '|' + slice.selectedSampleId + '|' + slice.samples.map(function (x) { return x.sample_id; }).join(',');
+        var privGuard = root.querySelector('[data-sv-cart-priv-lane-guard]');
+        var privStatus = root.querySelector('[data-sv-cart-priv-status]');
+        if (privGroup) {
+          privGroup.hidden = !!privState.failOpen;
+        }
+        if (!privState.failOpen && privStatus) {
+          var zStr = s.formatMoney(0, st.market);
+          if (compState.eligible && compState.sample) {
+            privStatus.textContent = 'Option A active: ' + compState.sample.title + ' (' + zStr + ') ships inside Box #1 alongside Routine Saving (excluded from 4/5/6 sea-perk threshold).';
+          } else if (compState.active && !compState.compatible) {
+            privStatus.textContent = 'Lane check paused companion dispatch until shipping lane matches.';
+          } else if (compState.active && compState.paidCount < compState.minCount) {
+            privStatus.textContent = 'Pre-selected ' + compState.sample.title + ' (' + zStr + '). Add ' + (compState.minCount - compState.paidCount) + ' more paid piece(s) to unlock.';
+          } else {
+            privStatus.textContent = 'Option A: syncs alongside 5% / 8% / 10% Routine Saving without counting toward paid tier or 4/5/6 sea thresholds.';
+          }
+        }
+        if (!privState.failOpen && privGuard) {
+          var showGuard = !!(compState.active && !compState.compatible && compState.sample);
+          privGuard.hidden = !showGuard;
+          if (showGuard) {
+            var guardSig = st.market + '|' + compState.sample.sample_id + '|' + (slice.samples || []).length;
+            if (privGuard.getAttribute('data-sv-guard-sig') !== guardSig) {
+              privGuard.setAttribute('data-sv-guard-sig', guardSig);
+              privGuard.innerHTML = '';
+              var gText = document.createElement('span');
+              gText.textContent = 'Lane mismatch: "' + compState.sample.title + '" requires Air DDP and is blocked from a pure-Sea parcel to prevent unexpected split air fees. Choose a Sea-eligible companion or switch this parcel to Air DDP.';
+              var gActs = document.createElement('div');
+              gActs.className = 'sv-cart-priv-lane-actions';
+              var seaAlt = (slice.samples || []).filter(function (cand) {
+                return cand && cand.sample_id !== compState.sample.sample_id &&
+                  rt && typeof rt.isCompanionLaneCompatible === 'function' &&
+                  rt.isCompanionLaneCompatible(cand, compState.prefs, boxItems);
+              })[0] || null;
+              var swBtn = document.createElement('button');
+              swBtn.type = 'button';
+              swBtn.className = 'sv-cart-priv-btn is-active';
+              swBtn.setAttribute('data-sv-priv-switch-sea', 'true');
+              swBtn.textContent = seaAlt ? ('Switch to Sea Companion (' + seaAlt.title + ')') : 'Remove Air-Only Companion';
+              swBtn.addEventListener('click', function () {
+                if (seaAlt) {
+                  preselectCartSample(seaAlt, st.market, boxItems, slice.markers);
+                } else {
+                  if (rt && typeof rt.clearPrivilegeS1Claim === 'function') rt.clearPrivilegeS1Claim(st.market);
+                  s.dispatchSlice('cartView', { type: 'PICK_SAMPLE', sampleId: '' });
+                  scheduleRender();
+                  setTimeout(function () { triggerCartShippingQuote(true); }, 0);
+                }
+              });
+              var airBtn = document.createElement('button');
+              airBtn.type = 'button';
+              airBtn.className = 'sv-cart-priv-btn';
+              airBtn.setAttribute('data-sv-priv-upgrade-air', 'true');
+              airBtn.textContent = 'Upgrade Parcel to Air DDP';
+              airBtn.addEventListener('click', function () {
+                s.dispatchSlice('cartView', { type: 'SET_MARKERS_BATCH', patch: { mergeAllByAir: true } });
+                syncMarkerCheckboxesDom(s.getSlice('cartView').markers);
+                scheduleRender();
+                setTimeout(function () { triggerCartShippingQuote(true); }, 0);
+              });
+              gActs.appendChild(swBtn);
+              gActs.appendChild(airBtn);
+              privGuard.appendChild(gText);
+              privGuard.appendChild(gActs);
+            }
+          }
+        }
+        if (!privState.failOpen && privWall) {
+          var wallSamples = (Array.isArray(slice.samples) ? slice.samples : []).slice();
+          if (compState.sample && !wallSamples.some(function (x) { return x && x.sample_id === compState.sample.sample_id; })) {
+            wallSamples.unshift(compState.sample);
+          }
+          var privSig = st.market + '|' + (compState.sample ? compState.sample.sample_id : '') + '|' + wallSamples.map(function (x) { return x.sample_id; }).join(',');
           if (privWall.getAttribute('data-sv-priv-sig') !== privSig) {
             privWall.setAttribute('data-sv-priv-sig', privSig);
             privWall.innerHTML = '';
             var zeroText = s.formatMoney(0, st.market);
-            slice.samples.forEach(function (sample) {
-              var btn = document.createElement('button');
-              btn.type = 'button';
-              btn.className = 'sv-cart-priv-btn' + (sample.sample_id === slice.selectedSampleId ? ' is-active' : '');
-              btn.textContent = sample.title + ' (' + zeroText + ')';
-              btn.addEventListener('click', function () {
-                s.dispatchSlice('cartView', { type: 'PICK_SAMPLE', sampleId: sample.sample_id });
-                scheduleRender();
+            if (!wallSamples.length) {
+              var cal = document.createElement('div');
+              cal.className = 'sv-cart-priv-calibration';
+              var calTxt = document.createElement('span');
+              calTxt.textContent = 'Batch Calibration · Next Market Lot in Preparation — ' + zeroText + ' S1 companions attach automatically once open.';
+              var calLink = document.createElement('a');
+              calLink.href = (st.market === 'en-gb' || st.market === 'en-ca') ? ('/' + st.market + '/pages/privilege') : '/pages/privilege';
+              calLink.textContent = 'View Privilege Hub';
+              cal.appendChild(calTxt);
+              cal.appendChild(calLink);
+              privWall.appendChild(cal);
+            } else {
+              wallSamples.forEach(function (sample) {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'sv-cart-priv-btn' + (compState.sample && sample.sample_id === compState.sample.sample_id ? ' is-active' : '');
+                btn.setAttribute('data-sv-cart-priv-pick', sample.sample_id);
+                btn.textContent = sample.title + ' (' + zeroText + ')';
+                btn.addEventListener('click', function () {
+                  preselectCartSample(sample, st.market, boxItems, slice.markers);
+                });
+                privWall.appendChild(btn);
               });
-              privWall.appendChild(btn);
-            });
+            }
           }
         }
 
@@ -731,6 +857,67 @@
       }
     }
 
+    function preselectCartSample(sample, market, boxItems, markers) {
+      if (!sample) return;
+      rtReady.then(function (rta) {
+        var activeRt = rta || rt;
+        var mctx = activeRt.resolveMarketContext(market);
+        var prefs = resolveCartShippingPrefs(markers);
+        var lane = (prefs.mergeAllByAir || prefs.regularMethod === 'air') ? 'air' : 'sea';
+        var paidCount = (boxItems || []).reduce(function (n, it) { return n + Math.max(1, Number((it && (it.qty || it.quantity)) || 1)); }, 0);
+        if (!activeRt.postPrivilegePreselect) return;
+        activeRt.postPrivilegePreselect({
+          market: mctx.workerMarket,
+          country: mctx.country,
+          currency: mctx.currency,
+          sample_id: sample.sample_id,
+          box_eligible_count: paidCount,
+          box_shipping_lane: lane,
+          idempotency_key: 'svcart_' + mctx.workerMarket + '_' + sample.sample_id + '_' + Date.now()
+        }).then(function (res) {
+          if (res && res.ok && res.data && res.data.ok) {
+            if (typeof activeRt.writePrivilegeS1Claim === 'function') {
+              activeRt.writePrivilegeS1Claim(mctx.routeMarket, Object.assign({}, res.data, { sample: sample, ext_json: sample.ext_json }));
+            }
+            s.dispatchSlice('cartView', { type: 'PICK_SAMPLE', sampleId: sample.sample_id });
+            scheduleRender();
+            setTimeout(function () { triggerCartShippingQuote(true); }, 0);
+          } else if (res && res.status === 409) {
+            s.dispatchSlice('cartView', { type: 'PICK_SAMPLE', sampleId: sample.sample_id });
+            scheduleRender();
+          } else {
+            privState.failOpen = true;
+            scheduleRender();
+          }
+        });
+      });
+    }
+
+    function hydrateCartPrivilege(market) {
+      rtReady.then(function (rta) {
+        var activeRt = rta || rt;
+        if (!activeRt || typeof activeRt.fetchPrivilegeHub !== 'function') return;
+        var existingClaim = typeof activeRt.readPrivilegeS1Claim === 'function' ? activeRt.readPrivilegeS1Claim(market) : null;
+        activeRt.fetchPrivilegeHub(market).then(function (res) {
+          if (res && res.ok && res.data && res.data.ok) {
+            privState.failOpen = false;
+            var samples = Array.isArray(res.data.samples) ? res.data.samples : [];
+            s.dispatchSlice('cartView', { type: 'SET_SAMPLES', samples: samples });
+            if (existingClaim && existingClaim.sample_id) {
+              s.dispatchSlice('cartView', { type: 'PICK_SAMPLE', sampleId: existingClaim.sample_id });
+              setTimeout(function () { triggerCartShippingQuote(true); }, 0);
+            }
+          } else {
+            privState.failOpen = true;
+          }
+          scheduleRender();
+        }).catch(function () {
+          privState.failOpen = true;
+          scheduleRender();
+        });
+      });
+    }
+
     function triggerCartShippingQuote(immediate, extraOpts) {
       if (!rt || typeof rt.fetchShippingV2 !== 'function') return Promise.resolve({ ok: false });
       extraOpts = extraOpts || {};
@@ -738,6 +925,10 @@
       var slice = s.getSlice('cartView') || { markers: {} };
       var markersObj = slice.markers || {};
       var boxItems = getEffectiveBoxItems(st);
+      var compState = getActiveCompanionState(st, slice, boxItems);
+      var quoteCompanionItem = (compState.eligible && compState.sample && compState.sample.product_id)
+        ? { product_id: compState.sample.product_id, quantity: 1, price: 0, grams: Number(compState.sample.grams || 200) }
+        : null;
       var trimmedPostcode = String(quoteState.postalCode || '').replace(/\s+/g, ' ').trim();
       var seq = ++quoteState.reqSeq;
 
@@ -747,6 +938,7 @@
         market: st.market,
         postalCode: trimmedPostcode,
         items: boxItems,
+        quoteCompanionItem: quoteCompanionItem,
         markers: global.__svCartActiveMarkerIds || [],
         markersObj: markersObj,
         seaCarrier: markersObj.seaCarrier || ''
@@ -937,6 +1129,10 @@
           global.addEventListener('sv:commerce:hydrated', function () { scheduleRender(); });
           global.addEventListener('sv:dataport:hydrated', function () { scheduleRender(); });
         }
+        global.addEventListener('sv:privilege:claim-changed', function () {
+          scheduleRender();
+          setTimeout(function () { triggerCartShippingQuote(true); }, 0);
+        });
         if (rt && typeof rt.fetchBundlePoolLive === 'function') {
           rt.fetchBundlePoolLive(s.getState().market, 4).then(function () {
             scheduleRender();
@@ -945,14 +1141,7 @@
         } else {
           setTimeout(function () { triggerCartShippingQuote(true); }, 0);
         }
-        if (rt && typeof rt.fetchPrivilegeSamplesV2 === 'function') {
-          rt.fetchPrivilegeSamplesV2(s.getState().market).then(function (res) {
-            if (res && res.ok && res.data && Array.isArray(res.data.samples) && res.data.samples.length) {
-              s.dispatchSlice('cartView', { type: 'SET_SAMPLES', samples: res.data.samples });
-              scheduleRender();
-            }
-          });
-        }
+        hydrateCartPrivilege(s.getState().market);
       },
       onStoreUpdate: function () { scheduleRender(); }
     });

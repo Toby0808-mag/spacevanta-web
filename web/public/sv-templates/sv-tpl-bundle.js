@@ -140,6 +140,134 @@
         var cachedGrid2dEl = root.querySelector('[data-sv-bundle-2d-grid]');
         var cachedDualEl = root.querySelector('[data-sv-bundle-dual-discount]');
         var lastStripHtml = '';
+        var rtReady = rt && typeof rt.ensureCommerceReady === 'function' ? rt.ensureCommerceReady() : Promise.resolve(rt);
+        var privHubCacheByMarket = Object.create(null);
+        var privEvalState = { sig: '', companion: null, failOpen: false };
+        var privBarEl = root.querySelector('[data-sv-bundle-priv-bar]');
+        if (!privBarEl) {
+          privBarEl = document.createElement('div');
+          privBarEl.className = 'sv-bundle-priv-bar';
+          privBarEl.setAttribute('data-sv-bundle-priv-bar', 'true');
+          if (cachedDualEl && cachedDualEl.parentNode) {
+            cachedDualEl.parentNode.insertBefore(privBarEl, cachedDualEl.nextSibling);
+          } else if (cachedQuoteStripEl && cachedQuoteStripEl.parentNode) {
+            cachedQuoteStripEl.parentNode.insertBefore(privBarEl, cachedQuoteStripEl.nextSibling);
+          }
+        }
+
+        function privHrefForMarket(mkt) {
+          return (mkt === 'en-gb' || mkt === 'en-ca') ? ('/' + mkt + '/pages/privilege') : '/pages/privilege';
+        }
+
+        function renderPrivilegeCompanionBar(summary, st) {
+          if (!privBarEl) return;
+          var zeroMoney = s.formatMoney(0, st.market);
+          var paidCount = Number(summary.count || 0);
+          var discPct = Number(summary.discount_percent || 0);
+          rtReady.then(function (activeRt) {
+            var rta = activeRt || rt;
+            var claim = rta && typeof rta.readPrivilegeS1Claim === 'function' ? rta.readPrivilegeS1Claim(st.market) : null;
+            var hubEntry = privHubCacheByMarket[st.market] || null;
+
+            if (privEvalState.failOpen) {
+              privBarEl.hidden = true;
+              return;
+            }
+            privBarEl.hidden = false;
+
+            if (paidCount < 3) {
+              var need = Math.max(1, 3 - paidCount);
+              privBarEl.innerHTML = '' +
+                '<div class="sv-bundle-priv-bar__meta">' +
+                  '<span class="sv-bundle-priv-bar__badge">Option A</span>' +
+                  '<span>Add ' + need + ' more paid piece(s) to unlock 5% <span translate="no" class="notranslate">Routine Saving</span> + <span translate="no" class="notranslate">Privilege</span> S1 (' + zeroMoney + ' Companion Slot).</span>' +
+                '</div>' +
+                '<a class="sv-bundle-priv-bar__link" href="' + privHrefForMarket(st.market) + '">Explore <span translate="no" class="notranslate">Privilege</span></a>';
+              return;
+            }
+
+            if (claim && claim.sample_id) {
+              var titleEsc = String((claim.sample && claim.sample.title) || claim.sample_id).replace(/[<>&"]/g, '');
+              var comp = privEvalState.companion;
+              var badgeText = (comp && comp.permitted) ? 'Option A · Verified' : 'Option A · Synced';
+              var msgText = (comp && comp.permitted)
+                ? (discPct + '% <span translate="no" class="notranslate">Routine Saving</span> + S1 Companion (' + zeroMoney + ' · ' + titleEsc + ') · Excluded from paid tier count')
+                : (comp && comp.ok === false && comp.code === 'COMPANION_LANE_INCOMPATIBLE'
+                  ? (discPct + '% <span translate="no" class="notranslate">Routine Saving</span> active · S1 Companion (' + titleEsc + ') requires Air DDP lane in Cart 4B')
+                  : (discPct + '% <span translate="no" class="notranslate">Routine Saving</span> + S1 Companion (' + zeroMoney + ' · ' + titleEsc + ') ready'));
+              privBarEl.innerHTML = '' +
+                '<div class="sv-bundle-priv-bar__meta">' +
+                  '<span class="sv-bundle-priv-bar__badge">' + badgeText + '</span>' +
+                  '<span>' + msgText + '</span>' +
+                '</div>' +
+                '<a class="sv-bundle-priv-bar__link" href="' + privHrefForMarket(st.market) + '">Manage S1 Slot</a>';
+              return;
+            }
+
+            if (hubEntry && hubEntry.failOpen) {
+              privBarEl.hidden = true;
+              return;
+            }
+
+            var hasSamples = !!(hubEntry && Array.isArray(hubEntry.samples) && hubEntry.samples.length > 0);
+            privBarEl.innerHTML = hasSamples
+              ? ('<div class="sv-bundle-priv-bar__meta"><span class="sv-bundle-priv-bar__badge">Option A Ready</span><span>' + discPct + '% <span translate="no" class="notranslate">Routine Saving</span> unlocked · Select 1 ' + zeroMoney + ' S1 Companion Slot alongside your box.</span></div><a class="sv-bundle-priv-bar__link" href="' + privHrefForMarket(st.market) + '">Select S1 (' + zeroMoney + ')</a>')
+              : ('<div class="sv-bundle-priv-bar__meta"><span class="sv-bundle-priv-bar__badge">Option A</span><span><span translate="no" class="notranslate">Routine Saving</span> Active (' + discPct + '%) · Companion Lot Calibrating (excluded from paid tier count).</span></div><a class="sv-bundle-priv-bar__link" href="' + privHrefForMarket(st.market) + '">View <span translate="no" class="notranslate">Privilege</span></a>');
+          });
+        }
+
+        function syncPrivilegeOptionA(summary, st) {
+          rtReady.then(function (activeRt) {
+            var rta = activeRt || rt;
+            if (!rta) return;
+            if (!privHubCacheByMarket[st.market] && typeof rta.fetchPrivilegeHub === 'function') {
+              privHubCacheByMarket[st.market] = { pending: true, samples: [], failOpen: false };
+              rta.fetchPrivilegeHub(st.market, { boxCount: Math.min(6, Number(summary.count || 0)) }).then(function (res) {
+                if (res && res.ok && res.data && res.data.ok) {
+                  privHubCacheByMarket[st.market] = {
+                    pending: false,
+                    samples: Array.isArray(res.data.samples) ? res.data.samples : [],
+                    failOpen: false
+                  };
+                } else {
+                  privHubCacheByMarket[st.market] = { pending: false, samples: [], failOpen: true };
+                }
+                renderPrivilegeCompanionBar(getRepricedBoxSummary(), s.getState());
+              }).catch(function () {
+                privHubCacheByMarket[st.market] = { pending: false, samples: [], failOpen: true };
+                renderPrivilegeCompanionBar(getRepricedBoxSummary(), s.getState());
+              });
+            }
+            var claim = typeof rta.readPrivilegeS1Claim === 'function' ? rta.readPrivilegeS1Claim(st.market) : null;
+            if (claim && summary.count >= 3 && typeof rta.evaluateBundleOptionA === 'function') {
+              var paidIds = (summary.slots || []).map(function (it) { return it.sku_id || it.product_id; }).join(',');
+              var evalSig = st.market + '|' + paidIds + '|' + claim.sample_id;
+              if (privEvalState.sig !== evalSig) {
+                privEvalState.sig = evalSig;
+                rta.evaluateBundleOptionA({
+                  market: st.market,
+                  items: summary.slots,
+                  sample_id: claim.sample_id,
+                  selection_token: claim.selection_token,
+                  member_assertion: claim.member_assertion
+                }).then(function (res) {
+                  if (res && res.ok && res.data) {
+                    privEvalState.companion = res.data.companion || null;
+                    privEvalState.failOpen = false;
+                  } else {
+                    privEvalState.companion = null;
+                  }
+                  renderPrivilegeCompanionBar(getRepricedBoxSummary(), s.getState());
+                }).catch(function () {
+                  privEvalState.companion = null;
+                });
+              }
+            } else {
+              privEvalState.companion = null;
+            }
+            renderPrivilegeCompanionBar(summary, st);
+          });
+        }
 
         if (rt) {
           rt.runPreflightBreaker();
@@ -384,6 +512,7 @@
           if (rt && typeof rt.syncBoxTotalDisplays === 'function') {
             rt.syncBoxTotalDisplays(summary);
           }
+          syncPrivilegeOptionA(summary, s.getState());
           renderStageOverlay();
         }
 
@@ -830,6 +959,10 @@
           }
         }
 
+        global.addEventListener('sv:privilege:claim-changed', function () {
+          privEvalState.sig = '';
+          renderQuoteStrip();
+        });
         global.addEventListener('sv:eco:change', function (e) {
           var nextM = e && e.detail && e.detail.state ? e.detail.state.market : '';
           if (nextM && nextM !== activePoolMarket) loadLivePoolForMarket(nextM);
@@ -891,6 +1024,16 @@
           dualEl.hidden = !dd.hasAirOnlyDecoupling;
           if (dd.hasAirOnlyDecoupling) {
             dualEl.textContent = 'Dual-Discount Rule (' + dd.productEligibleCount + ' pcs toward 5–10% Box savings · ' + dd.freightEligibleCount + ' sea-eligible pcs toward Sea Consolidated Credit): ' + dd.decouplingNotice;
+          }
+        }
+        var pBar = root.querySelector('[data-sv-bundle-priv-bar]');
+        if (pBar && rt && typeof rt.readPrivilegeS1Claim === 'function') {
+          var pClaim = rt.readPrivilegeS1Claim(st.market);
+          if (pClaim && repriced.count >= 3) {
+            var zMoney = s.formatMoney(0, st.market);
+            pBar.hidden = false;
+            var tEsc = String((pClaim.sample && pClaim.sample.title) || pClaim.sample_id).replace(/[<>&"]/g, '');
+            pBar.innerHTML = '<div class="sv-bundle-priv-bar__meta"><span class="sv-bundle-priv-bar__badge">Option A · Synced</span><span>' + Number(repriced.discount_percent || 0) + '% <span translate="no" class="notranslate">Routine Saving</span> + S1 Companion (' + zMoney + ' · ' + tEsc + ') · Excluded from paid tier count</span></div><a class="sv-bundle-priv-bar__link" href="' + ((st.market === 'en-gb' || st.market === 'en-ca') ? ('/' + st.market + '/pages/privilege') : '/pages/privilege') + '">Manage S1 Slot</a>';
           }
         }
       }

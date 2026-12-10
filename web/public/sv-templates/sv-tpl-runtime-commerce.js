@@ -244,6 +244,108 @@
     return '/public/sv-copy/samples/pool5-monogram-4000k.webp';
   }
 
+  function isCompanionItem(it) {
+    return !!(it && (it.isPrivilegeCompanion === true || it.is_privilege_companion === true));
+  }
+
+  function evaluateDualDiscountCommerce(items) {
+    var list = Array.isArray(items) ? items : [];
+    var p = 0, f = 0, a = 0;
+    for (var i = 0; i < list.length; i++) {
+      var raw = list[i];
+      if (!raw || isCompanionItem(raw)) continue;
+      var it = enrichSlotWithLiveMeta(raw);
+      var q = Math.max(1, Number(it.qty || it.quantity || 1));
+      var ft = resolveItemFulfillment(it);
+      var be = it.bundle_eligible !== false;
+      if (be) p += q;
+      if (be && ft !== 'air_only' && it.requiredMethod !== 'air' && it.freight_discount_eligible !== false) f += q;
+      if (ft === 'air_only') a += q;
+    }
+    return {
+      productEligibleCount: p,
+      freightEligibleCount: f,
+      airOnlyCount: a,
+      productDiscountPct: p >= 6 ? 10 : (p >= 4 ? 8 : (p >= 3 ? 5 : 0)),
+      seaPerkThresholdMet: f >= 4,
+      hasAirOnlyDecoupling: a > 0,
+      decouplingNotice: a > 0 ? 'Air Only items count toward 5–10% Box savings but ship independently by Air DDP.' : ''
+    };
+  }
+
+  function isCompanionLaneCompatible(sample, shippingPrefs, paidItems) {
+    if (!sample) return true;
+    var prefs = shippingPrefs || {};
+    var sc = String(sample.effective_shipping_class || '').toLowerCase();
+    var ft = String(sample.fulfillment_type || '').toLowerCase();
+    var airReq = sample.airOnly === true || sample.air_only === true || sample.requiredMethod === 'air' ||
+      sc === 'air_only' || sc === 'air_mto' || ft === 'air_only';
+    var mtoReq = sc === 'on_demand' || sc === 'air_mto' || ft === 'mto_express' || ft === 'mto_bespoke';
+    if (prefs.mergeAllByAir === true) return true;
+    var regularMethod = prefs.regularMethod === 'air' ? 'air' : 'sea';
+    var mtoMethod = prefs.mtoMethod === 'air' ? 'air' : (prefs.mtoMethod === 'sea' ? 'sea' : regularMethod);
+    if (airReq) {
+      if (regularMethod === 'air' || mtoMethod === 'air') return true;
+      var hasPaidAir = Array.isArray(paidItems) && paidItems.some(function (it) {
+        return resolveItemFulfillment(it) === 'air_only';
+      });
+      return hasPaidAir && (regularMethod === 'air' || prefs.mergeAllByAir === true);
+    }
+    if (mtoReq) return mtoMethod === 'air' || mtoMethod === 'sea';
+    return regularMethod === 'sea' || regularMethod === 'air' || prefs.combineNonAir === true;
+  }
+
+  function privClaimStorageKey(market) {
+    return 'sv_priv_s1_claim_' + resolveMarketContext(market).workerMarket;
+  }
+
+  function readPrivilegeS1Claim(market) {
+    try {
+      if (!global.sessionStorage) return null;
+      var raw = global.sessionStorage.getItem(privClaimStorageKey(market));
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object' || !parsed.sample_id || !parsed.selection_token) return null;
+      if (parsed.expires_at && Date.now() > Number(parsed.expires_at)) {
+        global.sessionStorage.removeItem(privClaimStorageKey(market));
+        return null;
+      }
+      return parsed;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writePrivilegeS1Claim(market, claim) {
+    var mctx = resolveMarketContext(market);
+    if (!claim || typeof claim !== 'object' || !claim.sample_id || !claim.selection_token) return null;
+    var ttlSec = Math.max(60, Number(claim.expires_in || 900));
+    var record = Object.assign({}, claim, {
+      market: mctx.workerMarket,
+      currency: mctx.currency,
+      expires_at: claim.expires_at || (Date.now() + ttlSec * 1000)
+    });
+    try {
+      if (global.sessionStorage) {
+        global.sessionStorage.setItem(privClaimStorageKey(mctx.routeMarket), JSON.stringify(record));
+      }
+    } catch (e) {}
+    try {
+      global.dispatchEvent(new CustomEvent('sv:privilege:claim-changed', { detail: { market: mctx.workerMarket, claim: record } }));
+    } catch (e) {}
+    return record;
+  }
+
+  function clearPrivilegeS1Claim(market) {
+    var mctx = resolveMarketContext(market);
+    try {
+      if (global.sessionStorage) global.sessionStorage.removeItem(privClaimStorageKey(mctx.routeMarket));
+    } catch (e) {}
+    try {
+      global.dispatchEvent(new CustomEvent('sv:privilege:claim-changed', { detail: { market: mctx.workerMarket, claim: null } }));
+    } catch (e) {}
+  }
+
   function repriceBoxSlotsForMarket(slots, market, liveQuote, extraCatalog) {
     var mctx = resolveMarketContext(market);
     var extraMap = Object.create(null);
@@ -265,7 +367,7 @@
 
     var repricedSlots = [], excludedSlots = [], subtotalMinor = 0, eligibleCount = 0, hasMtoExpress = false;
     (Array.isArray(slots) ? slots : []).forEach(function (raw) {
-      if (!raw) return;
+      if (!raw || isCompanionItem(raw)) return;
       var pid = String(raw.product_id || raw.sku_id || raw.skuId || '');
       var handle = String(raw.handle || '');
       var marketHit = (pid && (extraMap[pid] || marketMap[pid])) || (handle && (extraMap[handle] || marketMap[handle])) || null;
@@ -379,7 +481,9 @@
     var normalizedPostcode = String(rawPostcode || '').replace(/\s+/g, ' ').trim();
     var effectivePostalCode = normalizedPostcode || mctx.urbanBaselinePostcode;
 
-    var sourceItems = (Array.isArray(opts.items) && opts.items.length) ? opts.items : getActiveBoxSlots(s);
+    var sourceItems = ((Array.isArray(opts.items) && opts.items.length) ? opts.items : getActiveBoxSlots(s)).filter(function (it) {
+      return !isCompanionItem(it);
+    });
     var mappedItems = [], productIds = [];
     sourceItems.forEach(function (raw) {
       var it = enrichSlotWithLiveMeta(raw);
@@ -397,6 +501,16 @@
       var fallbackPrice = mctx.workerMarket === 'ca' ? 3800 : 2800;
       productIds.push(fallbackPid);
       mappedItems.push({ product_id: fallbackPid, quantity: 1, price: fallbackPrice, grams: 400 });
+    }
+
+    var comp = opts.quoteCompanionItem;
+    if (comp && comp.product_id && /^\d{6,}$/.test(String(comp.product_id))) {
+      mappedItems.push({
+        product_id: String(comp.product_id),
+        quantity: 1,
+        price: 0,
+        grams: Math.max(1, Number(comp.grams || 200))
+      });
     }
 
     return {
@@ -543,7 +657,7 @@
     var r47Perk = data.bundleSeaPerk || null;
     var seaPromo = data.bundle_sea_promo || data.bundleSeaPromo || null;
     var carrierRes = data.notices && data.notices.carrierRestrictionResolution;
-    var dualEval = evaluateDualDiscount(getActiveBoxSlots(s));
+    var dualEval = evaluateDualDiscountCommerce(getActiveBoxSlots(s));
     var isNarrow = !!(global.innerWidth && global.innerWidth <= 959);
 
     for (var i = 0; i < nodes.length; i++) {
@@ -676,7 +790,8 @@
     var built = buildShippingQuotePayload(opts);
     var p = built.payload, sp = p.shippingPreferences;
     var itemsSig = p.items.map(function (it) { return it.product_id + 'x' + it.quantity + '@' + it.price; }).join(',');
-    var key = [p.country, p.currency, String(p.postalCode || '').toUpperCase(), itemsSig, sp.regularMethod, sp.mtoMethod, sp.combineNonAir ? '1' : '0', sp.mergeAllByAir ? '1' : '0', built.meta.seaCarrier].join('|');
+    var compSig = (opts.quoteCompanionItem && opts.quoteCompanionItem.product_id) ? String(opts.quoteCompanionItem.product_id) : '';
+    var key = [p.country, p.currency, String(p.postalCode || '').toUpperCase(), itemsSig, compSig, sp.regularMethod, sp.mtoMethod, sp.combineNonAir ? '1' : '0', sp.mergeAllByAir ? '1' : '0', built.meta.seaCarrier].join('|');
     var hit = shared.shippingCache[key];
     if (hit && (Date.now() - hit.ts) < SHIPPING_CACHE_TTL_MS && !opts.bypassCache) {
       var s = getStore();
@@ -996,10 +1111,56 @@
     var d = getDriver();
     var hasEp = d && d.getEndpoint && (d.getEndpoint('promotion') || d.getEndpoint('privilege'));
     if (!hasEp) return Promise.resolve({ ok: false, status: 0, reason: 'UNLINKED', data: null });
+    if (shared.faultInjection.forceTimeout || shared.faultInjection.forcePromotionTimeout) {
+      return withHardTimeout(new Promise(function () {}), WORKER_TIMEOUT_MS, 'TIMEOUT_3000MS');
+    }
     var opts = { method: method, timeoutMs: WORKER_TIMEOUT_MS };
     if (method === 'GET') opts.query = payloadOrQuery;
     else { opts.headers = { 'Content-Type': 'application/json', Accept: 'application/json' }; opts.body = payloadOrQuery; }
     return withHardTimeout(d.fetchWorker('promotion', path, opts), WORKER_TIMEOUT_MS, 'TIMEOUT_3000MS');
+  }
+
+  function evaluateBundleOptionA(opts) {
+    opts = opts || {};
+    var d = getDriver();
+    var mctx = resolveMarketContext(opts.market);
+    if (!d || !d.getEndpoint || !d.getEndpoint('bundle')) {
+      return Promise.resolve({ ok: false, reason: 'UNLINKED', data: null });
+    }
+    if (shared.faultInjection.forceTimeout || shared.faultInjection.forceBundleTimeout) {
+      return withHardTimeout(new Promise(function () {}), WORKER_TIMEOUT_MS, 'TIMEOUT_3000MS');
+    }
+    var paidSlots = (Array.isArray(opts.items) ? opts.items : []).filter(function (it) { return it && !isCompanionItem(it); });
+    var bays = [];
+    var idx = 1;
+    paidSlots.forEach(function (it) {
+      var qty = Math.max(1, Math.min(6, Number(it.qty || it.quantity || 1)));
+      var sku = String(it.sku_id || it.product_id || it.skuId || '').trim();
+      for (var q = 0; q < qty && idx <= 6; q++) {
+        bays.push({ bayIndex: idx++, skuId: sku, engravingText: it.engravingText || null });
+      }
+    });
+    var payload = {
+      market: mctx.workerMarket,
+      country: mctx.country,
+      currency: mctx.currency,
+      mode: 'bundle_standalone',
+      bays: bays,
+      shippingPreferences: opts.shippingPreferences || { regularMethod: 'sea', mtoMethod: 'sea', combineNonAir: false, mergeAllByAir: false }
+    };
+    if (opts.sample_id) payload.sample_id = String(opts.sample_id);
+    if (opts.selection_token) payload.selection_token = String(opts.selection_token);
+    if (opts.member_assertion) payload.member_assertion = String(opts.member_assertion);
+    return withHardTimeout(
+      d.fetchWorker('bundle', '/bundle/evaluate', {
+        method: 'POST',
+        timeoutMs: WORKER_TIMEOUT_MS,
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: payload
+      }),
+      WORKER_TIMEOUT_MS,
+      'TIMEOUT_3000MS'
+    );
   }
 
   function createLiveBundleDataPortProvider() {
@@ -1071,7 +1232,20 @@
   rt.__installCommerceChunk({
     syncHeaderCartCount: syncHeaderCartCount,
     createLiveBundleDataPortProvider: createLiveBundleDataPortProvider,
-    evaluateDualDiscount: evaluateDualDiscount,
+    evaluateDualDiscount: evaluateDualDiscountCommerce,
+    isCompanionItem: isCompanionItem,
+    isCompanionLaneCompatible: isCompanionLaneCompatible,
+    readPrivilegeS1Claim: readPrivilegeS1Claim,
+    writePrivilegeS1Claim: writePrivilegeS1Claim,
+    clearPrivilegeS1Claim: clearPrivilegeS1Claim,
+    setFaultInjection: function (cfg) {
+      cfg = cfg || {};
+      ['forceTimeout', 'forceBundleTimeout', 'forceShippingTimeout', 'forcePromotionTimeout'].forEach(function (k) {
+        if (cfg[k] !== undefined) shared.faultInjection[k] = !!cfg[k];
+      });
+      return Object.assign({}, shared.faultInjection);
+    },
+    evaluateBundleOptionA: evaluateBundleOptionA,
     fetchC03Metadata: fetchC03Metadata,
     fetchStaticMediaV3: fetchStaticMediaV3,
     getC03Item: getC03Item,
@@ -1097,15 +1271,59 @@
     reviseMtoRequest: function (reqId, payload) { return reqId ? mtoCall('/mto/more', 'POST', Object.assign({ id: String(reqId) }, payload || {})) : Promise.resolve({ ok: false, reason: 'UNLINKED', data: null }); },
     approveMtoRequest: function (reqId, payload) { return reqId ? mtoCall('/mto/confirm', 'POST', Object.assign({ id: String(reqId) }, payload || {})) : Promise.resolve({ ok: false, reason: 'UNLINKED', data: null }); },
     fetchMtoManifestV2: function () { return Promise.resolve({ ok: false, deferred: true, reason: 'DEFERRED', data: null }); },
-    fetchPrivilegeHub: function (market, season) {
-      var q = { market: resolveMarketContext(market).workerMarket };
-      if (season) q.season = String(season);
+    fetchPrivilegeHub: function (market, seasonOrOpts) {
+      var mctx = resolveMarketContext(market);
+      var opts = (seasonOrOpts && typeof seasonOrOpts === 'object') ? seasonOrOpts : { season: seasonOrOpts };
+      var q = { market: mctx.workerMarket, country: mctx.country };
+      if (opts.season) q.season = String(opts.season);
+      if (opts.boxCount !== undefined && opts.boxCount !== null) q.boxCount = String(opts.boxCount);
       return promoCall('/privilege/hub', 'GET', q);
     },
-    postPrivilegePreselect: function (payload) { return promoCall('/privilege/preselect', 'POST', payload || {}); },
-    postPrivilegeFreightEval: function (payload) { return promoCall('/privilege/freight-eval', 'POST', payload || {}); },
+    postPrivilegePreselect: function (payload) {
+      payload = payload || {};
+      var mctx = resolveMarketContext(payload.market);
+      var body = Object.assign({}, payload, {
+        market: mctx.workerMarket,
+        country: payload.country || mctx.country,
+        currency: payload.currency || mctx.currency
+      });
+      return promoCall('/privilege/preselect', 'POST', body);
+    },
+    fetchPrivilegeAccessDrops: function (market, season) {
+      var mctx = resolveMarketContext(market);
+      var q = { market: mctx.workerMarket, country: mctx.country };
+      if (season) q.season = String(season);
+      return promoCall('/privilege/access-drops', 'GET', q);
+    },
+    postPrivilegeUnlockAccess: function (payload) {
+      payload = payload || {};
+      var mctx = resolveMarketContext(payload.market);
+      var body = Object.assign({}, payload, {
+        market: mctx.workerMarket,
+        country: payload.country || mctx.country,
+        currency: payload.currency || mctx.currency
+      });
+      return promoCall('/privilege/unlock-access', 'POST', body);
+    },
+    fetchPrivilegeRestockBlueprints: function (market, season) {
+      var mctx = resolveMarketContext(market);
+      var q = { market: mctx.workerMarket, country: mctx.country };
+      if (season) q.season = String(season);
+      return promoCall('/privilege/restock-blueprints', 'GET', q);
+    },
+    postPrivilegeFreightEval: function (payload) {
+      payload = payload || {};
+      var mctx = resolveMarketContext(payload.market);
+      var body = Object.assign({}, payload, {
+        market: mctx.workerMarket,
+        country: payload.country || mctx.country,
+        currency: payload.currency || mctx.currency
+      });
+      return promoCall('/privilege/freight-eval', 'POST', body);
+    },
     fetchPrivilegeSamplesV2: function (market, season) {
-      var q = { market: resolveMarketContext(market).workerMarket };
+      var mctx = resolveMarketContext(market);
+      var q = { market: mctx.workerMarket, country: mctx.country };
       if (season) q.season = String(season);
       return promoCall('/privilege/hub', 'GET', q);
     }

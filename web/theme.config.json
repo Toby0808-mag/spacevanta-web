@@ -267,7 +267,7 @@
         "sv_endpoint_bundle": "https://space-vanta-bundle.huzetao.workers.dev",
         "sv_endpoint_mto": "",
         "sv_endpoint_mto_status": "",
-        "sv_endpoint_promotion": "",
+        "sv_endpoint_promotion": "https://space-vanta-promotion.huzetao.workers.dev",
         "sv_endpoint_catalog": "",
         "sv_endpoint_mto_model": "",
         "sv_extra_workers_json": "{}",
