@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-10T23:21:48.469253Z",
   "branch": "ag/theme-v2-bedrock-deep",
-  "code_commit": "c2df0b2",
+  "code_commit": "c62ca7f",
   "skills": {
     "installed": 12,
     "git_excluded": true,
@@ -307,14 +307,14 @@
     "MTO to Bundle engraving echo this round"
   ],
   "package": {
-    "sha": "c2df0b2",
-    "full": "delivery/ag-theme-v2-bedrock-deep/packages/SpaceVanta_Bedrock_v1.1_ShoplineLiveTest_c2df0b2.zip",
-    "full_sha256": "0548950620291d10e9208790cc58a104e2cb1c7bf3c52ef34584777fad526ca9",
-    "full_size": 3401791,
+    "sha": "c62ca7f",
+    "full": "delivery/ag-theme-v2-bedrock-deep/packages/SpaceVanta_Bedrock_v1.1_ShoplineLiveTest_c62ca7f.zip",
+    "full_sha256": "6a0c377509a1d6d3926eab87198fe3f4f8c43181d93acbb629b936c52fbaa7a9",
+    "full_size": 3401797,
     "entries": 177,
-    "inc": "delivery/ag-theme-v2-bedrock-deep/packages/Bedrock_v1.1_FullFunctional_WebIncrement_c2df0b2.zip",
-    "inc_sha256": "6a36580d2f2c996b42b238f65c008ec2a5f504aa2f366bff1c8835333ba9dba3",
-    "inc_size": 2517311,
+    "inc": "delivery/ag-theme-v2-bedrock-deep/packages/Bedrock_v1.1_FullFunctional_WebIncrement_c62ca7f.zip",
+    "inc_sha256": "52344f662524188a927e14604b6c7fa8a14229f9a4b9c7d7ebfdec05bd89b198",
+    "inc_size": 2517317,
     "glb": 23,
     "inc_add": 53,
     "inc_mod": 44
