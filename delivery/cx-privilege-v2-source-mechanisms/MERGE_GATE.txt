@@ -1,0 +1,14 @@
+OK: hex-gate passed (登记 hex 33 个，来源 1 份调色板)
+FAIL: requests/BACKEND/stage4-b-privilege-v2-source.request.md 未声明 Drive 与 GitHub 双端同步（DRIVE_SYNCED: yes）
+FAIL: 后端改动没有用户批准（base 中缺 requests/BACKEND/stage4-b-privilege-v2-source.approval.md）
+OK: model-gate passed
+OK: links passed
+OK: paths passed
+OK: round-gate passed
+OK: learning-log passed
+OK: delivery-manifest passed
+OK: global-scan not applicable to cx (no frontend change)
+OK: tools passed
+OK: code-checklist passed
+OK: 非最终版交付（无 FINAL.md），跳过最终版闸
+OK: tool-policy passed (cx/privilege-v2-source-mechanisms, scanned 14 files)

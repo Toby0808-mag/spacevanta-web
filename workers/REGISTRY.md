@@ -76,3 +76,11 @@ catalog（未开放）：设计目标是成为"商品识别与归属"的单一�
 3. **bundle 的 Cron：已确认在跑**（2026-11-30，你看了 `/admin/status`：每天 UTC 19:00 起以约 19 分钟间隔连续几次 `daily` 同步，即北京时间 03:00–04:00，最近为 11-29 19:57 UTC）。所以控制台里"每 19 分钟"那条负责的就是这个窗口。仍留意：`signals14d` 里 **JP 市场 apply_fail=83 / apply_ok=17**（折扣码应用失败占多数），`codes` 里有一条已退役的 combo 码曾因 `percent 3.9` 不是整数而失败——前者建议让 Antigravity 排查（JP 是否在售/币种/折扣码规则）。
 4. promotion 与 catalog 的 Cron 设置、promotion 的被截断的密钥名全称。
 5. SQL 迁移、`wrangler.toml`、测试、CHANGELOG、DEPLOY：由 Antigravity 施工各 worker 时重新配（14 §2，只读对账线上 D1）。
+
+## Stage 4-B Privilege v2 · 2026-12-10 本地候选
+
+- Promotion 候选 `promotion-r200-privilege-v2` 提供 S1 随箱礼遇、S2 工坊首发、S3 补仓与运费试算。旧代理抽奖返回 `410 LOTTERY_RETIRED_V2`。线上版本与本节候选分别记录。
+- Promotion 现网 D1 绑定名 `PRIVILEGE_DB` 指向 `space-vanta-privilege`（`f3621f75-3c21-40c0-9b96-0eebab87063e`）。候选配置将同一数据库登记为 `DB`，源码兼容原绑定名。
+- 现网 Promotion 服务绑定为 `CATALOG`、`SHIPPING`，无 Cron。候选需要新增 `CATALOG_DB`、`BUNDLE_DB` 只读查询路径以及 S2 限频绑定 `PRIVILEGE_ACCESS_RATE_LIMIT`。
+- Bundle 使用既有 `PROMOTION` 服务绑定。仅在 `PROMOTION_V2_LIVE=true` 下发起新核销许可校验。保留 `AUTO_DISCOUNT_SYNC_ENABLED` 与 04:15 UTC Cron 分支。Catalog 仍为内部资源。
+- [只读核对、Quick Edit 文件与发布依赖](../delivery/cx-privilege-v2-source-mechanisms/STEP0.md)
