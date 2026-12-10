@@ -1,0 +1,46 @@
+Space Vanta — Batch 2 Vision FX-3 Gate & Diff Receipt
+======================================================
+Branch: ag/theme-v2-bedrock-deep
+Baseline (Batch 1 Sealed): 5ead491
+Code Freeze SHA: 4c9af75a0b7b533bf3d757d5d15b0c97b18e7182 (4c9af75)
+Package: delivery/ag-theme-v2-bedrock-deep/packages/Batch2_VisionFXSpace_WebIncrement_4c9af75.zip
+SHA-256: 310f74f554c0f349b00c02f0abc8bf4776df83af2038252d5e2088f0b9de3dde  delivery/ag-theme-v2-bedrock-deep/packages/Batch2_VisionFXSpace_WebIncrement_4c9af75.zip
+
+1. Strictly Preserved 33 Hard Zero-Diff Locks (vs 5ead491)
+-----------------------------------------------------------
+git diff --stat 5ead491 HEAD -- <33 locked paths>: <EMPTY — 0 bytes diff>
+git diff 4c9af75 HEAD -- web/: <EMPTY — 0 bytes diff>
+
+2. Combined Batch 2 (Step 2 + Step 3) FX Gzip Delta (vs 5ead491, limit <= 12288 B gz)
+-------------------------------------------------------------------------------------
+  web/public/sv-driver/fx/REGISTRY_EXT_v2.json: base=2966B gz -> cur=3544B gz (delta=+578B gz)
+  web/public/sv-driver/fx/component/sv-fx-editorial-stagger.js: base=2761B gz -> cur=2825B gz (delta=+64B gz)
+  web/public/sv-driver/fx/component/sv-fx-sfx2-components.css: base=4394B gz -> cur=4439B gz (delta=+45B gz)
+  web/public/sv-driver/fx/component/sv-fx-sfx2-components.js: base=9212B gz -> cur=10233B gz (delta=+1021B gz)
+  web/public/sv-driver/fx/component/sv-fx-tactile-v3.js: base=6298B gz -> cur=6258B gz (delta=-40B gz)
+  web/public/sv-driver/fx/opening/sv-fx-opening-seam.js: base=2631B gz -> cur=3091B gz (delta=+460B gz)
+  web/public/sv-driver/fx/page/sv-fx-page-spatial-v2.css: base=3877B gz -> cur=5250B gz (delta=+1373B gz)
+  web/public/sv-driver/fx/page/sv-fx-page-spatial-v2.js: base=7748B gz -> cur=8697B gz (delta=+949B gz)
+  web/public/sv-driver/fx/page/sv-fx-vision-journey-v3.js: base=0B gz -> cur=7549B gz (delta=+7549B gz)
+TOTAL_FX_DELTA_GZ = 11999 B gz <= 12288 B gz (PASS)
+
+3. Local Verification Skills Active (6/6 in .git/info/exclude)
+--------------------------------------------------------------
+sv-palette-v2-and-softfx, sv-perf-4k-cdp, sv-visual-oppression-p1,
+sv-tactile-physics-p2, sv-vision-optical-fx3, sv-narrative-choreography-4k
+
+4. Gate Script Output (STRICT_HEX=1 bash scripts/check_gates.sh main HEAD ag/theme-v2-bedrock-deep)
+---------------------------------------------------------------------------------------------------
+OK: requests passed
+OK: model-gate passed
+OK: links passed
+OK: paths passed
+OK: round-gate passed
+OK: learning-log passed
+OK: delivery-manifest passed
+OK: global-scan passed
+OK: tools passed
+OK: code-checklist passed
+OK: 非最终版交付（无 FINAL.md），跳过最终版闸
+OK: tool-policy passed (ag/theme-v2-bedrock-deep, scanned 74 files)
+OK: gates passed (ag)
