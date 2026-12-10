@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-10T23:16:04.272041Z",
+  "generated": "2026-12-10T23:21:48.469253Z",
   "branch": "ag/theme-v2-bedrock-deep",
-  "code_commit": "c562c4c",
+  "code_commit": "c2df0b2",
   "skills": {
     "installed": 12,
     "git_excluded": true,
@@ -82,7 +82,7 @@
         "sg:SG \u00b7 SGD",
         "hk:HK \u00b7 HKD"
       ],
-      "favicon": "http://LOCAL_SIM:51119/__cdn/b4c656cd-sv-favicon-sv.svg"
+      "favicon": "http://LOCAL_SIM:51698/__cdn/b4c656cd-sv-favicon-sv.svg"
     },
     "extended_market_panel": {
       "panel": true,
@@ -103,8 +103,8 @@
       "engine": true,
       "spaceState": null,
       "glb": [
-        "200 http://LOCAL_SIM:51119/__cdn/7eefd480-SV_MODEL_BUNDLE_B.glb",
-        "200 http://LOCAL_SIM:51119/__cdn/d0e8aced-SV_3D_CARD_BASE.glb"
+        "200 http://LOCAL_SIM:51698/__cdn/7eefd480-SV_MODEL_BUNDLE_B.glb",
+        "200 http://LOCAL_SIM:51698/__cdn/d0e8aced-SV_3D_CARD_BASE.glb"
       ],
       "cdnOnly": true,
       "r2Hits": 0
@@ -118,7 +118,7 @@
     },
     "perf_unthrottled": {
       "cls": 0.0012451674221965019,
-      "long": 2
+      "long": 5
     },
     "fallback": {
       "viewMode": "2d",
@@ -131,8 +131,8 @@
     "mobile_375x812_dpr3": {
       "overflowX": false,
       "amb": "live",
-      "cls": 0.0037035075772282756,
-      "long": 0
+      "cls": 0.06397442590665874,
+      "long": 1
     }
   },
   "mto": {
@@ -149,8 +149,8 @@
       "engine": true,
       "spaceState": null,
       "glb": [
-        "200 http://LOCAL_SIM:51119/__cdn/5b73efbf-SV_MODEL_MTO_STAGE.glb",
-        "200 http://LOCAL_SIM:51119/__cdn/d0e8aced-SV_3D_CARD_BASE.glb"
+        "200 http://LOCAL_SIM:51698/__cdn/5b73efbf-SV_MODEL_MTO_STAGE.glb",
+        "200 http://LOCAL_SIM:51698/__cdn/d0e8aced-SV_3D_CARD_BASE.glb"
       ],
       "cdnOnly": true,
       "r2Hits": 0
@@ -163,8 +163,8 @@
       "logoFake": 0
     },
     "perf_unthrottled": {
-      "cls": 0,
-      "long": 3
+      "cls": 0.002401198499389146,
+      "long": 2
     },
     "fallback": {
       "viewMode": "2d",
@@ -301,23 +301,22 @@
   "failures": [],
   "not_measured": [
     "4x CPU throttle on Bundle/MTO State 0",
-    "Try-again on real Shopline hosts",
+    "real Shopline hosts",
     "real Shopline Sline parser acceptance of new components",
-    "Privilege live worker responses (CORS blocks local origin; 3000ms fail-open path only)",
-    "MTO to Bundle engraving echo in this round (relies on Phase-1 sv-eco-store 2-line unlock)"
+    "Privilege live worker responses (CORS blocks local origin; fail-open path only)",
+    "MTO to Bundle engraving echo this round"
   ],
   "package": {
-    "sha": "c562c4c",
-    "full": "delivery/ag-theme-v2-bedrock-deep/packages/SpaceVanta_Bedrock_v1.1_ShoplineLiveTest_c562c4c.zip",
-    "full_sha256": "1fffa73534bb57bc53b5d2f5e622799616eb923539c2e415ee240fe37575f303",
-    "full_size": 3401786,
+    "sha": "c2df0b2",
+    "full": "delivery/ag-theme-v2-bedrock-deep/packages/SpaceVanta_Bedrock_v1.1_ShoplineLiveTest_c2df0b2.zip",
+    "full_sha256": "0548950620291d10e9208790cc58a104e2cb1c7bf3c52ef34584777fad526ca9",
+    "full_size": 3401791,
     "entries": 177,
-    "inc": "delivery/ag-theme-v2-bedrock-deep/packages/Bedrock_v1.1_FullFunctional_WebIncrement_c562c4c.zip",
-    "inc_sha256": "067a07b74f6070a06bf515a9de18cd95e7832b0d702aea210f8683c62c85e83c",
-    "inc_size": 2517306,
+    "inc": "delivery/ag-theme-v2-bedrock-deep/packages/Bedrock_v1.1_FullFunctional_WebIncrement_c2df0b2.zip",
+    "inc_sha256": "6a36580d2f2c996b42b238f65c008ec2a5f504aa2f366bff1c8835333ba9dba3",
+    "inc_size": 2517311,
     "glb": 23,
     "inc_add": 53,
-    "inc_mod": 44,
-    "inc_del": 0
+    "inc_mod": 44
   }
 }

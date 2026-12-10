@@ -112,10 +112,10 @@ NOTE: Theme v2.0 唯一统一源地基主线（ag/theme-v2-bedrock-deep 三源�
 - 零差异锁核验: 17 项未解锁 Stage 1 冻结文件 + `sv-fx-source-core.js` + `web/theme.config.json` + `links/LINKS.md` + `protected-data.json` + `tools/TOOL_POLICY.json` + `.gitignore` + `workers/` / `contracts/` / `design/` 保持 `0 bytes diff vs 5058e28`；`sv-eco-store.js` 严格仅 2 行新增。
 
 
-## Bedrock v1.1 · 正式产出转换（`c562c4c`）
+## Bedrock v1.1 · 正式产出转换（`c2df0b2`）
 - 上传人/施工方: Antigravity (FE)
 - 目标分支: `ag/theme-v2-bedrock-deep`（未切 `main`，未 `push origin`）
-- 完整主题包: `delivery/ag-theme-v2-bedrock-deep/packages/SpaceVanta_Bedrock_v1.1_ShoplineLiveTest_c562c4c.zip`（177 条目，3401786 B，`SHA-256: 1fffa73534bb57bc53b5d2f5e622799616eb923539c2e415ee240fe37575f303`）
-- 增量包: `delivery/ag-theme-v2-bedrock-deep/packages/Bedrock_v1.1_FullFunctional_WebIncrement_c562c4c.zip`（相对 `f7ab9fc`，新增 53 / 修改 44，`SHA-256: 067a07b74f6070a06bf515a9de18cd95e7832b0d702aea210f8683c62c85e83c`）
+- 完整主题包: `delivery/ag-theme-v2-bedrock-deep/packages/SpaceVanta_Bedrock_v1.1_ShoplineLiveTest_c2df0b2.zip`（177 条目，3401791 B，`SHA-256: 0548950620291d10e9208790cc58a104e2cb1c7bf3c52ef34584777fad526ca9`）
+- 增量包: `delivery/ag-theme-v2-bedrock-deep/packages/Bedrock_v1.1_FullFunctional_WebIncrement_c2df0b2.zip`（相对 `f7ab9fc`，新增 53 / 修改 44，`SHA-256: 6a36580d2f2c996b42b238f65c008ec2a5f504aa2f366bff1c8835333ba9dba3`）
 - 验证物: `verify/ag/VERIFY_BEDROCK_V11_PRODUCTION.md`、`verify/ag/bedrock_v11_shopline_production_report.json`、`verify/ag/GATE_AND_DIFF_RECEIPT_BEDROCK_V11.txt`、`verify/ag/BEDROCK_V11_SHOPLINE_TEST_GUIDE.md`、`verify/ag/screenshots/bedrock-v11/`（11 张）
 - 说明: 未达项与未测项已如实写入 VERIFY 文档。

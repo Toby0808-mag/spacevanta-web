@@ -1,4 +1,4 @@
-# Bedrock v1.1 Production Conversion — Verification (c562c4c)
+# Bedrock v1.1 Production Conversion — Verification (c2df0b2)
 
 Branch `ag/theme-v2-bedrock-deep`. Local Playwright (Chromium) against a simulated Shopline CDN: raw `/public/*` and `/assets/3d/*` blocked, assets served from fingerprinted `/__cdn/*`, R2 asset domain requests aborted.
 
@@ -11,7 +11,7 @@ Branch `ag/theme-v2-bedrock-deep`. Local Playwright (Chromium) against a simulat
 - Sweep: 12 routes, 0 own 404s, 0 broken images, 0 console errors (worker CORS noise excluded because local origin is not allow-listed), no fake logo, no HK\$ price text. Mobile 375x812 DPR3 Bundle: no horizontal overflow.
 
 ## Not met / not measured (honest list)
-- CLS: Bundle 0.0012, mobile Bundle 0.0037, MTO 0 (target 0). Long tasks >50ms unthrottled: Bundle 2, MTO 3, mobile Bundle 0 (target 0). 4x CPU throttle not run on these pages.
+- CLS: Bundle 0.0012, mobile Bundle 0.0640, MTO 0.0024 (target 0). Long tasks >50ms unthrottled: Bundle 5, MTO 2, mobile Bundle 1 (target 0). 4x CPU throttle not run on these pages.
 - Scene: existing showroom kept (tabs, hotspots, original/over-label, routine total, add to box, swap in 3D). Surround 2.5D flip-card array and one-click "Load Complete Scene into 3D Bundle Box" confirmation bar were not rebuilt.
 - Privilege: v2 page renders; live worker round trips could not be verified from the local origin (CORS); only the fail-open path was observed. `sv_endpoint_promotion` was already set before this round.
 - MTO Track A/B interaction and MTO to Bundle engraving echo were not re-tested this round.

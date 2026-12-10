@@ -1,6 +1,6 @@
 # SpaceVanta Theme v2.0 — 跨阶段交接锚点
 
-> **Bedrock v1.1 @ c562c4c**：真 Logo 单源、`page.json` 路由、6 市场登记、23 个 GLB 随主题包走 `asset_url`、Bundle/MTO 单舞台（State 0 真 3D / 同位 2.5D 兜底）。包：`SpaceVanta_Bedrock_v1.1_ShoplineLiveTest_c562c4c.zip`（sha256 `1fffa73534bb57bc53b5d2f5e622799616eb923539c2e415ee240fe37575f303`）。未达项见 `verify/ag/VERIFY_BEDROCK_V11_PRODUCTION.md`。
+> **Bedrock v1.1 @ c2df0b2**：真 Logo 单源、`page.json` 路由、6 市场登记、23 个 GLB 随主题包走 `asset_url`、Bundle/MTO 单舞台（State 0 真 3D / 同位 2.5D 兜底）。包：`SpaceVanta_Bedrock_v1.1_ShoplineLiveTest_c2df0b2.zip`（sha256 `0548950620291d10e9208790cc58a104e2cb1c7bf3c52ef34584777fad526ca9`）。未达项见 `verify/ag/VERIFY_BEDROCK_V11_PRODUCTION.md`。
 （Phase-1 Bedrock Repair + Dual Model P3 + 9-Skill Alignment）
 
 > **[IMPORTANT · R2 实网探针实测提醒]**
