@@ -33,7 +33,7 @@
   "sfx1v2": {
     "lcpVisibleAt0ms": true,
     "durationMs": 960,
-    "dismissTeardownMs": 0.2,
+    "dismissTeardownMs": 0.1,
     "abortedByUser": true
   },
   "sfx2FspV2": {
@@ -47,7 +47,7 @@
     "state1Ascension": "STATE_1_TRANSITION_400MS",
     "act3Ascension": "STATE_2_ASCENDED",
     "canvasCount": 0,
-    "fpsUnder4xCpuThrottle": 61,
+    "fpsUnder4xCpuThrottle": 60,
     "maxActWordCount": 9,
     "actWordCounts": {
       "act1": 8,
@@ -68,13 +68,13 @@
     },
     "railCount": 4,
     "railHitsOk": true,
-    "maxDashedOpacity": 0.242,
+    "maxDashedOpacity": 0.245,
     "dashedClickable": false,
     "hasFutureHorizonTag": true,
     "hasInvestTerms": false,
     "dongguanMislabeledAsSe": false,
     "act1HasAffiliatedDongguanHub": true,
-    "skipToExploreMs": 0.7,
+    "skipToExploreMs": 0.8,
     "restingTransformIsNone": true,
     "ctaLinks44pxOk": true,
     "aboutUsWarmUnderlinedOk": true,
@@ -82,13 +82,13 @@
     "unwrappedBrandCodes": [],
     "idleFrameTicksAfter500ms": 0,
     "idleClockState": "idle-paused",
-    "escapeRetreatMs": 10.1,
+    "escapeRetreatMs": 10.8,
     "escapeClosed": true,
     "fabRestored": true,
     "popstateClosed": true,
     "bundle3dPreemption": {
       "closed": true,
-      "ms": 15.2
+      "ms": 8.4
     },
     "caNonFoodHardwareOk": true,
     "caCtaHrefs": [

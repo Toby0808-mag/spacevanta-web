@@ -16,14 +16,14 @@
 | **33 项硬零差异锁（vs `5ead491`）** | 全量 `0 bytes diff` | 0 bytes diff | PASS |
 | **双端 26 视口 1× & 4× CPU CLS** | Desktop 4K 1×/4× & Mobile DPR3 1×/4× 全路由 `cls === 0` | 26/26 1× & 4× `=== 0` | PASS |
 | **双端 26 视口 1× & 4× CPU 长任务（`>50ms`）** | `desk1x = 0`, `desk4x = 0`, `mob1x = 0`, `mob4x = 0`（`mobileOverflowXRoutes = []`, `above4kRequestsCount = 0`） | 1× & 4× 全部 `=== 0` | PASS |
-| **`4× CPU` 节流连续动画帧率** | **`fpsUnder4xCpuThrottle = 61 fps`**（移除暗房按钮 `backdrop-filter`、SVG 独立 HTML 图层提升、`rail-bead` 像素位移、`1.7s` 盒盖收敛释放） | `>= 55 fps` | PASS |
+| **`4× CPU` 节流连续动画帧率** | **`fpsUnder4xCpuThrottle = 60 fps`**（移除暗房按钮 `backdrop-filter`、SVG 独立 HTML 图层提升、`rail-bead` 像素位移、`1.7s` 盒盖收敛释放） | `>= 55 fps` | PASS |
 | **文案精简与零双重渲染 (`PATCH-BATCH2-R1`)** | `maxActWordCount = 9`（Act 1..4 词数 `8 / 9 / 7 / 7`）；`reducedMotionDuplicateAct4Count = 0` | `<= 14` 词/幕 & `0` 重复 | PASS |
 | **Mobile DPR3 主体占比与 `NB-PDP-HS01`** | `parcelPolygonToStageHeightPct = 80.3%`, `overflowX = false`; `nbPdpHs01`: `count = 4, rawLeak = 0` | Mobile `>= 75%`, 零 `HS_0*`/`(M-P)` | PASS |
 | **可交互控帧擦洗 & 3D 指针视差** | `timelineScrubInteractiveOk = true` (`scrubCount = 5`); `pointerParallax3dOk = true` (`vpRyDeg = 1.13deg <= 3.5deg`) | 实时控帧 + 3D 视差有效 | PASS |
-| **SFX-1 v2 双轨开屏校准缝** | `31vh` 取景校准双轨锋面微闪，`lcpVisibleAt0ms = true`, `durationMs = 960 ms`, `abortedByUser = true`, `dismissTeardownMs = 0.2 ms` | `lcpDelta <= 50ms`, 销毁 `<= 16ms` | PASS |
+| **SFX-1 v2 双轨开屏校准缝** | `31vh` 取景校准双轨锋面微闪，`lcpVisibleAt0ms = true`, `durationMs = 960 ms`, `abortedByUser = true`, `dismissTeardownMs = 0.1 ms` | `lcpDelta <= 50ms`, 销毁 `<= 16ms` | PASS |
 | **SFX-2-FSP v2 (Cart 4B `Y1A 1A1`)** | `remoteDualAttr = "true"`, 实图明确展示 `Base DDP Free Unlocked · Remote Area Surcharge itemized separately` + `#E5FFFF` 锋面扫光；`minDistanceToZ1Px = 82 px`, `waapiAnimationsOnZ1Count = 0` | 距 Z1 `>= 16px`, Z1 `0` 动画 | PASS |
 | **SFX-4-OPTICAL-RIM 光学引信** | `opticalOverlayOnProductImgCount = 0`, P-C / `reduced-motion` 下 `data-sv-fx-optical-rim = null` | 零遮挡 4000K 商品实拍图 | PASS |
-| **Vision FX-Space 升维、四幕与即时退场** | 点击前 `0` DOM / `0` WAAPI；`STATE_1_TRANSITION_400MS -> STATE_2_ASCENDED` (`canvasCount = 0`)；Act I `"affiliated Dongguan hub"`（无 `SE` 误标）；Act II/III `FUTURE HORIZON · NOT LIVE TODAY` 虚线透明度 `0.242 <= 0.28`（`dashedClickable = false`）；`Skip -> Explore = 0.7 ms`；`Escape = 10.1 ms`；`popstateClosed = true`；Bundle 3D 抢占 `15.2 ms` | 全部 `<= 16ms` 瞬态退出 | PASS |
+| **Vision FX-Space 升维、四幕与即时退场** | 点击前 `0` DOM / `0` WAAPI；`STATE_1_TRANSITION_400MS -> STATE_2_ASCENDED` (`canvasCount = 0`)；Act I `"affiliated Dongguan hub"`（无 `SE` 误标）；Act II/III `FUTURE HORIZON · NOT LIVE TODAY` 虚线透明度 `0.245 <= 0.28`（`dashedClickable = false`）；`Skip -> Explore = 0.8 ms`；`Escape = 10.8 ms`；`popstateClosed = true`；Bundle 3D 抢占 `8.4 ms` | 全部 `<= 16ms` 瞬态退出 | PASS |
 | **停帧锐化与 `SVCustomerHelp` 联动** | Act IV `restingTransformIsNone = true`, `idleFrameTicksAfter500ms = 0` (`idleClockState = "idle-paused"`), `inlineFiveFacetMarkOk = true`, `ctaLinks44pxOk = true`, `aboutUsWarmUnderlinedOk = true`, `customerHelpHidden = true`, `fabRestored = true` | 稳态 `none`, 500ms 停帧 | PASS |
 | **`/en-ca/` 非食饮与 `reduced-motion`** | `caNonFoodHardwareOk = true`（零食品词）；`unwrappedBrandCodes = []`（100% `notranslate`）；`hasInvestTerms = false`；`reducedMotionStatic`: `mode = "static"`, `activeWaapiCount = 0`, `staticStepsCount = 3`, `ctaCount = 4` | 0 `"Investment"`, 100% 合规 | PASS |
 | **SEO 四态漂移与纯白像素审计** | `seoFourStateDriftPercent = 0.0%`；7/7 实机截图 `pureWhitePixels === 0`（`0` consoleErrors / `0` pageErrors） | 0.0% 漂移 & `0px #FFFFFF` | PASS |

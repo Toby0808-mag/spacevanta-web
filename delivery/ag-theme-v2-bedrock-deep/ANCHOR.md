@@ -15,7 +15,7 @@
 - **Batch 2 `PATCH-BATCH2-R1` 核心交付与量化指纹**:
   - **6 枚本地专精 Skills**: `sv-palette-v2-and-softfx`, `sv-perf-4k-cdp`, `sv-visual-oppression-p1`, `sv-tactile-physics-p2`, `sv-vision-optical-fx3`, `sv-narrative-choreography-4k`（全部在位且 `.git/info/exclude` 隔离）；
   - **FX Gzip 净增量（`5ead491..f7ab9fc`）**: **`12,285 B gz` (`12.00 KB gz <= 12,288 B gz`)**；
-  - **真 `61fps` 4× CPU 交互光学空间**: 无外框 4K 深岩枪灰暗房（中央 4000K 暖晕 + 外缘冷缝暗角 + 多阶金属礼盒/5 切面主标）、`31vh` `SFX-1 v2` 校准微闪、单幕 `<= 9` 词极简文案、Mobile `80.3%` 闭合礼盒近景、桌面 3D 视差（`1.13deg`）与实时时间轴擦洗、`Skip -> Explore` `0.7ms` / `Escape` `10.1ms` / `3D 抢占` `15.2ms`、`reduced-motion` 零重复三步图解；
+  - **真 `60fps` 4× CPU 交互光学空间**: 无外框 4K 深岩枪灰暗房（中央 4000K 暖晕 + 外缘冷缝暗角 + 多阶金属礼盒/5 切面主标）、`31vh` `SFX-1 v2` 校准微闪、单幕 `<= 9` 词极简文案、Mobile `80.3%` 闭合礼盒近景、桌面 3D 视差（`1.13deg`）与实时时间轴擦洗、`Skip -> Explore` `0.8ms` / `Escape` `10.8ms` / `3D 抢占` `8.4ms`、`reduced-motion` 零重复三步图解；
   - **全站回归**: Desktop 4K & Mobile DPR3 在 `1×` 与 `4×` CPU 模式下全部 26 视口 **`CLS === 0` 且 `longTasksOver50ms === 0`**、`SFX-2-FSP v2` `remoteDualAttr === "true"` (`minDistanceToZ1Px = 82px`, `waapiAnimationsOnZ1Count = 0`)、`seoFourStateDriftPercent = 0.0%`、7/7 截图 `pureWhitePixels === 0`。
 
 ---
