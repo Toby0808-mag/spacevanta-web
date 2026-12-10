@@ -88,4 +88,13 @@ NOTE: Theme v2.0 唯一统一源地基主线（ag/theme-v2-bedrock-deep 三源�
 - 上传人/施工方: Antigravity (FE)
 - 目标分支: `ag/theme-v2-bedrock-deep`（叠加于 Batch 1 封账基线 `5ead491` / 锚点 `b0e7829`；本地阶段提交，未切 `main`，未 `push origin`）
 - 本步核心产出: `B2-PRE-01` 多插件冷启动分帧错峰调度（26/26 双端 1×/4× `CLS=0` & `longTasksOver50ms=0`）、`NB-PDP-HS01` PDP 买手热点友好命名（无重叠、`>=44x44px`）、Calm Base 极简静默基底 + `SFX-4-OPTICAL-RIM` `1px` 光学折射门户引信（5 叙事页就位 / 6 禁区隔离 / 4 态 SEO 漂移 `0.0%`）、`SFX-1 v2` 双轨开屏校准缝（Desktop `880ms` / Mobile `720ms` / `0.3ms <= 16ms` 瞬毁）、`SFX-2-FSP v2` Cart Z4 免运双层扫轨（`Y1A 1A1` 实测 `520ms` 单次扫光 + 独立远程附加费双层提示 + 距 Z1 `66px >= 16px`）。
-- 零差异锁核验: 全部 33 项硬零差异锁（18 冻结文件含 `REGISTRY.json`、`sv-fx-source-core.js`、`sv-tpl-runtime.js`、`sv-customer-help.js`、`theme.config.json`、`links/LINKS.md`、`sv-page-bundle-v2.html`、`sv-page-mto-v2.html`、只读 3D 资产、`workers/`、`contracts/`、`protected-data.json`、`design/`、`web/templates/`、`tools/TOOL_POLICY.json`、`.gitignore`）全程 `0 bytes diff`。
+- 零差异锁核验: 全部 33 项硬零差异锁（18 冻结文件含 `REGISTRY.json`、`sv-fx-source-core.js`、`sv-tpl-runtime.js`、`sv-customer-help.js`、`theme.config.json`、`links/LINKS.md`、`sv-page-bundle-v2.html`、`sv-page-mto-v2.html`、只读 3D 资产、`workers/`、`contracts/`、`protected-data.json`、`design/`、`web/templates/`、`tools/TOOL_POLICY.json`、`.gitignore`）全程 `0 bytes diff`
+
+## Batch 2 · Step 3/3 正式送审封包登记（`SFX-4-VISION-JOURNEY-SPACE` & `SFX-4-READING-RAIL` @ `4c9af75`）
+- 上传人/施工方: Antigravity (FE)
+- 目标分支: `ag/theme-v2-bedrock-deep`（代码冻结 SHA `4c9af75a0b7b533bf3d757d5d15b0c97b18e7182`，叠加于 Batch 1 `5ead491`；未切 `main`，未 `push origin`）
+- 增量交付包:
+  - 压缩包: `delivery/ag-theme-v2-bedrock-deep/packages/Batch2_VisionFXSpace_WebIncrement_4c9af75.zip`（区间 `5ead491..4c9af75`，剥离 `web/` 前缀，**`新增 1 / 替换 22 / 删除 0`**，共 `24` 个条目）
+  - 校验清单: `delivery/ag-theme-v2-bedrock-deep/packages/Batch2_VisionFXSpace_SHA256SUMS.txt`（`SHA-256: 310f74f554c0f349b00c02f0abc8bf4776df83af2038252d5e2088f0b9de3dde`）
+- 交付验证物: `verify/ag/GATE_AND_DIFF_RECEIPT_BATCH2_VISION_FX3.txt`、`verify/ag/VERIFY_BATCH2_VISION_FX3.md`、`verify/ag/batch2_vision_fx3_report.json`、`verify/ag/ANCHOR_BATCH2_VISION_FX3.md`、`verify/ag/screenshots/batch2-vision-fx3/`（7 张实机关键帧全 `0px #FFFFFF`）
+- 量化实证摘要: 6 枚专精 Skills 在位；Batch 2 FX gzip 净增量 `12,128 B gz <= 12,288 B gz`；26/26 双端 `CLS=0`；4× CPU `longTasksOver50ms=0`；SEO 4 态 SHA-256 漂移 `0.0%`；后置 `git diff 4c9af75..HEAD -- web/` 保持 `0 bytes diff`。。

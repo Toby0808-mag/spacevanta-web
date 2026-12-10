@@ -3,6 +3,7 @@ BASE_SHA: 3898a60725
 REDELIVERY: no
 
 ## 新增
+A|verify/ag/ANCHOR_BATCH2_VISION_FX3.md
 A|verify/ag/ANCHOR_RUN1A_TO_RUN1B.md
 A|verify/ag/ANCHOR_RUN1B_TO_RUN1C.md
 A|verify/ag/ANCHOR_RUN1C_TO_BATCH2.md
@@ -16,6 +17,7 @@ A|verify/ag/GATE_AND_DIFF_RECEIPT_STAGE4B.txt
 A|verify/ag/PATCH_R1_STAGE4A_BEDROCK.md
 A|verify/ag/PATCH_R2_STAGE4A_VISUAL.md
 A|verify/ag/REQ_CODEX_STAGE4B_SECURITY_R1.md
+A|verify/ag/VERIFY_BATCH2_VISION_FX3.md
 A|verify/ag/VERIFY_RUN1A_PERF_4K.md
 A|verify/ag/VERIFY_RUN1B_VISUAL_P1.md
 A|verify/ag/VERIFY_RUN1C_TACTILE_P2.md
@@ -35,9 +37,17 @@ A|verify/ag/VERIFY_THEME_V2_STAGE4A_R2.md
 A|verify/ag/VERIFY_THEME_V2_UNIFIED_BEDROCK.md
 A|verify/ag/VERIFY_WAVE_FX1_SFX2_COMPONENTS.md
 A|verify/ag/VERIFY_WAVE_FX2_PAGE_3D_FUSION.md
+A|verify/ag/batch2_vision_fx3_report.json
 A|verify/ag/run1a_perf_4k_report.json
 A|verify/ag/run1b_visual_p1_report.json
 A|verify/ag/run1c_tactile_p2_report.json
+A|verify/ag/screenshots/batch2-vision-fx3/01_batch2_opening_seam_v2_calibration_desktop_1440x900.png
+A|verify/ag/screenshots/batch2-vision-fx3/02_batch2_home_4k_calm_base_and_portal_beacon_desktop_3840x2160.jpg
+A|verify/ag/screenshots/batch2-vision-fx3/03_batch2_vision_space_act2_act3_solid_vs_dashed_4k_desktop_3840x2160.jpg
+A|verify/ag/screenshots/batch2-vision-fx3/04_batch2_vision_space_close_up_mobile_375x812_dpr3.jpg
+A|verify/ag/screenshots/batch2-vision-fx3/05_batch2_vision_space_act4_explore_ctas_and_about_desktop_1440x900.png
+A|verify/ag/screenshots/batch2-vision-fx3/06_batch2_cart_fsp_v2_remote_dual_sweep_desktop_1440x900.png
+A|verify/ag/screenshots/batch2-vision-fx3/07_batch2_reduced_motion_static_equivalence_desktop_1440x900.png
 A|verify/ag/screenshots/run1a-perf-4k/01_run1a_home_4k_desktop_3840x2160.png
 A|verify/ag/screenshots/run1a-perf-4k/02_run1a_home_retina4k_mobile_375x812_dpr3.png
 A|verify/ag/screenshots/run1a-perf-4k/03_run1a_bundle_4k_stage_desktop_1440x900.png
@@ -210,6 +220,7 @@ A|web/public/sv-driver/fx/component/sv-fx-tactile-v3.js
 A|web/public/sv-driver/fx/opening/sv-fx-opening-seam.js
 A|web/public/sv-driver/fx/page/sv-fx-page-spatial-v2.css
 A|web/public/sv-driver/fx/page/sv-fx-page-spatial-v2.js
+A|web/public/sv-driver/fx/page/sv-fx-vision-journey-v3.js
 A|web/public/sv-driver/fx/sv-fx-source-core.js
 A|web/public/sv-driver/fx/sv-motion-dna-v2.css
 A|web/public/sv-templates/sv-customer-help.css

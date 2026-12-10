@@ -1,0 +1,176 @@
+{
+  "activeSkillsCount": 6,
+  "activeSkills": [
+    "sv-palette-v2-and-softfx",
+    "sv-perf-4k-cdp",
+    "sv-visual-oppression-p1",
+    "sv-tactile-physics-p2",
+    "sv-vision-optical-fx3",
+    "sv-narrative-choreography-4k"
+  ],
+  "matrix26": {
+    "desk1xAllClsZero": true,
+    "desk1xLongTasksOver50ms": 1,
+    "desk1xLongTaskRoutes": [
+      {
+        "route": "/pages/bundles",
+        "cls": 0,
+        "longTasksOver50ms": 1,
+        "overflowX": false
+      }
+    ],
+    "desk4xAllClsZero": true,
+    "desk4xLongTasksOver50ms": 0,
+    "mob1xAllClsZero": true,
+    "mob1xLongTasksOver50ms": 2,
+    "mob1xLongTaskRoutes": [
+      {
+        "route": "/pages/bundles",
+        "cls": 0,
+        "longTasksOver50ms": 1,
+        "overflowX": false
+      },
+      {
+        "route": "/blogs/journal",
+        "cls": 0,
+        "longTasksOver50ms": 1,
+        "overflowX": false
+      }
+    ],
+    "mob4xAllClsZero": true,
+    "mob4xLongTasksOver50ms": 0,
+    "mobileOverflowXRoutes": [],
+    "above4kRequestsCount": 0
+  },
+  "nbPdpHs01": {
+    "count": 4,
+    "rawLeak": 0
+  },
+  "caDomHttps": {
+    "totalImgs": 8,
+    "allDomCurrentSrcHttpsOrOrigin": true
+  },
+  "sfx1v2": {
+    "lcpVisibleAt0ms": true,
+    "durationMs": 880,
+    "dismissTeardownMs": 0.1,
+    "abortedByUser": true,
+    "lcpDeltaMs": 0
+  },
+  "sfx2FspV2": {
+    "remoteDualAttr": "true",
+    "minDistanceToZ1Px": 82,
+    "waapiAnimationsOnZ1Count": 0
+  },
+  "visionFxSpace": {
+    "zeroDomBeforeClick": true,
+    "opticalOverlayOnProductImgCount": 0,
+    "state1Ascension": "STATE_1_TRANSITION_400MS",
+    "act3Ascension": "STATE_2_ASCENDED",
+    "canvasCount": 0,
+    "fpsUnder4xCpuThrottle": 31,
+    "railCount": 4,
+    "railHitsOk": true,
+    "maxDashedOpacity": 0.255,
+    "dashedClickable": false,
+    "hasFutureHorizonTag": true,
+    "hasInvestTerms": false,
+    "dongguanMislabeledAsSe": false,
+    "act1HasAffiliatedDongguanHub": true,
+    "skipToExploreMs": 0.7,
+    "restingTransformIsNone": true,
+    "ctaLinks44pxOk": true,
+    "aboutUsWarmUnderlinedOk": true,
+    "inlineFiveFacetMarkOk": true,
+    "unwrappedBrandCodes": [],
+    "idleFrameTicksAfter500ms": 0,
+    "idleClockState": "idle-paused",
+    "escapeRetreatMs": 6.5,
+    "escapeClosed": true,
+    "fabRestored": true,
+    "popstateClosed": true,
+    "bundle3dPreemption": {
+      "closed": true,
+      "ms": 1.9
+    },
+    "caNonFoodHardwareOk": true,
+    "caCtaHrefs": [
+      "/en-ca/pages/bundles",
+      "/en-ca/pages/mto",
+      "/en-ca/pages/scene",
+      "/en-ca/pages/privilege",
+      "/en-ca/pages/about"
+    ],
+    "mobileAudit": {
+      "customerHelpHidden": true,
+      "overflowX": false,
+      "mobileRailCount": 4,
+      "parcelToStageHeightPct": 99.7,
+      "svgFocalToStageHeightPct": 100,
+      "parcelPolygonToStageHeightPct": 48.7
+    },
+    "reducedMotionStatic": {
+      "rimAttrBefore": null,
+      "mode": "static",
+      "activeWaapiCount": 0,
+      "staticStepsCount": 3,
+      "ctaCount": 4,
+      "hasFutureNote": true
+    },
+    "vernierRailJumpMs": 0.4
+  },
+  "seoFourStateDriftPercent": 0,
+  "pixelAudit": [
+    {
+      "file": "verify/ag/screenshots/batch2-vision-fx3/01_batch2_opening_seam_v2_calibration_desktop_1440x900.png",
+      "w": 1440,
+      "h": 900,
+      "pureWhitePixels": 0
+    },
+    {
+      "file": "verify/ag/screenshots/batch2-vision-fx3/02_batch2_home_4k_calm_base_and_portal_beacon_desktop_3840x2160.jpg",
+      "w": 3840,
+      "h": 2160,
+      "pureWhitePixels": 0
+    },
+    {
+      "file": "verify/ag/screenshots/batch2-vision-fx3/03_batch2_vision_space_act2_act3_solid_vs_dashed_4k_desktop_3840x2160.jpg",
+      "w": 3840,
+      "h": 2160,
+      "pureWhitePixels": 0
+    },
+    {
+      "file": "verify/ag/screenshots/batch2-vision-fx3/04_batch2_vision_space_close_up_mobile_375x812_dpr3.jpg",
+      "w": 1125,
+      "h": 2436,
+      "pureWhitePixels": 0
+    },
+    {
+      "file": "verify/ag/screenshots/batch2-vision-fx3/05_batch2_vision_space_act4_explore_ctas_and_about_desktop_1440x900.png",
+      "w": 1440,
+      "h": 900,
+      "pureWhitePixels": 0
+    },
+    {
+      "file": "verify/ag/screenshots/batch2-vision-fx3/06_batch2_cart_fsp_v2_remote_dual_sweep_desktop_1440x900.png",
+      "w": 1440,
+      "h": 900,
+      "pureWhitePixels": 0
+    },
+    {
+      "file": "verify/ag/screenshots/batch2-vision-fx3/07_batch2_reduced_motion_static_equivalence_desktop_1440x900.png",
+      "w": 1440,
+      "h": 900,
+      "pureWhitePixels": 0
+    }
+  ],
+  "allSevenShotsZeroPureWhite": true,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "codeFreezeSha": "4c9af75a0b7b533bf3d757d5d15b0c97b18e7182",
+  "codeFreezeShortSha": "4c9af75",
+  "fxGzipDeltaBytesVs5ead491": 12128,
+  "fxGzipDeltaCeilingBytes": 12288,
+  "incrementPackagePath": "delivery/ag-theme-v2-bedrock-deep/packages/Batch2_VisionFXSpace_WebIncrement_4c9af75.zip",
+  "incrementPackageSha256": "310f74f554c0f349b00c02f0abc8bf4776df83af2038252d5e2088f0b9de3dde"
+}
