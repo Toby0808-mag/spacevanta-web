@@ -1,10 +1,10 @@
 # SpaceVanta Theme v2.0 — 跨阶段交接锚点（Batch 1 · Run 1-C 收口 → Batch 2 `sv-vision-optical-fx3`）
 
-- **状态标牌**: `[READY_FOR_REVIEW] Batch 1 合流封账 · Run 1-B + Run 1-C + PATCH-BATCH1-FUSION-FINAL (B1-FIX-01..04)`
-- **生成时间**: `2026-12-10T06:46:00+08:00`
+- **状态标牌**: `[DONE · FULL_PASS & SEALED @ 5ead491] Batch 1 合流封账 · Run 1-A + Run 1-B + Run 1-C + PATCH-BATCH1-FUSION-FINAL (B1-FIX-01..04)`
+- **生成时间**: `2026-12-10T09:10:00+08:00`
 - **智能体角色**: Antigravity (AG · 前端施工总方)
 - **GitHub 仓库**: `Toby0808-mag/spacevanta-web`
-- **当前签收分支**: `ag/theme-v2-bedrock-deep`（本地隔离工作树：`/Users/huzetao/Downloads/spacevanta-web/.worktrees/stage4a-batch1`；代码冻结提交 `5ead491`；前置基线 `3086f60` / `0c70156e67`；未切换或推送至受保护主干分支）
+- **当前签收分支**: `ag/theme-v2-bedrock-deep`（主仓库根目录：`/Users/huzetao/Downloads/spacevanta-web`；代码冻结提交 `5ead491`；前置基线 `3086f60` / `0c70156e67`；未切换或推送至受保护主干分支）
 - **锚点路径合规说明**: 本交接锚点由 AG 权威落盘于 `delivery/ag-theme-v2-bedrock-deep/ANCHOR.md` 并镜像留存于 `verify/ag/ANCHOR_RUN1C_TO_BATCH2.md`。
 - **三端归档节点（协议 11 v2.1）**: `sv-theme/theme-v2-bedrock-deep/A/X/L5@v03/正式交付/`
 - **里程碑基线链条**: 统一地基 `7b25f17` → Stage 4-A + FX2 `b37dff1` → Stage 4-B `0c70156e67` → Run 1-A `99e80f55df` (`3086f60`) → Run 1-B (`d6d6589`) → Run 1-C (`54b350d`) → **PATCH-BATCH1-FUSION-FINAL (`5ead491`)**
@@ -29,7 +29,7 @@
 | **Stage 4-B 实网切流** | `0c70156e67` | `FULL_PASS` | 显式白名单收口、`bundle-r004` 3 路由、`POST /quote` 4+1 模式、邮编四态、全局 `SVCustomerHelp` |
 | **Batch 1 · Run 1-A + PATCH-RUN1A-FINAL** | `99e80f55df` / `3086f60` | `DONE · FULL_PASS` | `sv-tpl-runtime.js` 冷热剥离（`37,903 B raw / 12,379 B gz`）、4K 性能系列调度、`R1A-FIN-01..03` |
 | **Batch 1 · Run 1-B (Visual Oppression & P1 >=44px)** | `d6d6589` | `PASS` | Mobile `375px` 全出血咬合、4K 建筑级尺度、`--sv-gunmetal-deep`、CA 纯器物舞台、168/168 P1 `>= 44x44px` |
-| **Batch 1 · Run 1-C + PATCH-BATCH1-FUSION-FINAL** | `54b350d` → `5ead491` | `READY_FOR_REVIEW` | `R1B-NB-01..03` 清零 + `SFX-2-TACTILE-SYSTEM-V3`（`6,323 B gz`）+ `LOCK-Z1`（`63px`）+ `B1-FIX-01..04` 合流封账 |
+| **Batch 1 · Run 1-C + PATCH-BATCH1-FUSION-FINAL** | `54b350d` → `5ead491` | `DONE · FULL_PASS & SEALED` | `R1B-NB-01..03` 清零 + `SFX-2-TACTILE-SYSTEM-V3`（`6,323 B gz`）+ `LOCK-Z1`（`63px`）+ `B1-FIX-01..04` 合流封账 |
 
 ---
 
@@ -41,5 +41,11 @@
 
 ## 3. 下一顺位入口（Batch 2 · Global Vision Optical FX-3）
 
-1. **下一顺位任务**:
-   - **`Batch 2 · sv-vision-optical-fx3`** — 页面级光学折射边（`SFX-4-OPTICAL-RIM`）、启幕 v2（`SFX-1 v2`）与章节阅读标尺（`SFX-4-READING-RAIL`）。
+1. **核心四件套**：
+   - **(1) `SFX-4-OPTICAL-RIM`**（光学折射边，100% 物理避开 4000K 商品主图）；
+   - **(2) `SFX-1 v2`**（双轨 1.5px 校准蓝缝启幕，LCP 增量 <= 50ms，交互 <= 16ms 瞬跳）；
+   - **(3) `SFX-2-FSP v2`**（免运里程碑锁定缝光扫轨 + Remote 邮编附加费独立单列双层反馈，距 Z1 >= 16px）；
+   - **(4) `SFX-4-READING-RAIL`**（折线以下章节单次揭幕 + 桌面 >= 1280px 侧缘 1.5px 光学阅读标尺）。
+2. **顺手衔接项（`(5)`）**：
+   - **`B2-PRE-01`**：多插件冷启动分帧错峰挂载，清零 `/`、`/pages/bundles`、`/pages/mto` 冷启动 1-2 笔 >50ms 初始化任务；
+   - **`NB-PDP-HS01`**：将 PDP `3D Engraving Studio` 占位舞台热珠 `HS_01..HS_04` 替换为买家友好部位文案。
