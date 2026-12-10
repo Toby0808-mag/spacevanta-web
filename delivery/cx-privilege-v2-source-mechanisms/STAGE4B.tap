@@ -1,0 +1,219 @@
+TAP version 13
+# Subtest: Catalog authorizes local POST and accepts 25 distinct active products across five pools
+ok 1 - Catalog authorizes local POST and accepts 25 distinct active products across five pools
+  ---
+  duration_ms: 582.54525
+  type: 'test'
+  ...
+# HTTP 200, 5 × 5 distinct active Bundle products, 2 pages on P1, Scene rows in Bundle D1 = 0
+# Subtest: Catalog fail-closed zero leaves both databases untouched
+ok 2 - Catalog fail-closed zero leaves both databases untouched
+  ---
+  duration_ms: 62.2605
+  type: 'test'
+  ...
+# HTTP 422, bundle_collection_empty, identical rows across both databases
+# Subtest: Catalog fail-closed total24 leaves both databases untouched
+ok 3 - Catalog fail-closed total24 leaves both databases untouched
+  ---
+  duration_ms: 52.677583
+  type: 'test'
+  ...
+# HTTP 422, bundle_active_total_below_minimum, identical rows across both databases
+# Subtest: Catalog fail-closed emptyMto leaves both databases untouched
+ok 4 - Catalog fail-closed emptyMto leaves both databases untouched
+  ---
+  duration_ms: 49.790666
+  type: 'test'
+  ...
+# HTTP 422, mto_collection_empty, identical rows across both databases
+# Subtest: Catalog fail-closed emptyAir leaves both databases untouched
+ok 5 - Catalog fail-closed emptyAir leaves both databases untouched
+  ---
+  duration_ms: 48.611875
+  type: 'test'
+  ...
+# HTTP 422, air_collection_empty, identical rows across both databases
+# Subtest: Catalog fail-closed more leaves both databases untouched
+ok 6 - Catalog fail-closed more leaves both databases untouched
+  ---
+  duration_ms: 48.606
+  type: 'test'
+  ...
+# HTTP 422, collection_snapshot_incomplete, identical rows across both databases
+# Subtest: Catalog fail-closed repeatedCursor leaves both databases untouched
+ok 7 - Catalog fail-closed repeatedCursor leaves both databases untouched
+  ---
+  duration_ms: 49.795042
+  type: 'test'
+  ...
+# HTTP 422, collection_snapshot_incomplete, identical rows across both databases
+# Subtest: Catalog fail-closed incomplete leaves both databases untouched
+ok 8 - Catalog fail-closed incomplete leaves both databases untouched
+  ---
+  duration_ms: 49.636333
+  type: 'test'
+  ...
+# HTTP 422, collection_snapshot_incomplete, identical rows across both databases
+# Subtest: Catalog fail-closed non200 leaves both databases untouched
+ok 9 - Catalog fail-closed non200 leaves both databases untouched
+  ---
+  duration_ms: 48.724041
+  type: 'test'
+  ...
+# HTTP 422, collection_snapshot_incomplete, identical rows across both databases
+# Subtest: Catalog fail-closed sceneOverlap leaves both databases untouched
+ok 10 - Catalog fail-closed sceneOverlap leaves both databases untouched
+  ---
+  duration_ms: 47.109625
+  type: 'test'
+  ...
+# HTTP 422, bundle_scene_overlap, identical rows across both databases
+# Subtest: Catalog fail-closed sceneUnavailable leaves both databases untouched
+ok 11 - Catalog fail-closed sceneUnavailable leaves both databases untouched
+  ---
+  duration_ms: 47.410334
+  type: 'test'
+  ...
+# HTTP 422, collection_snapshot_incomplete, identical rows across both databases
+# Subtest: Catalog retains the Bundle projection when that D1 transaction fails and accepts a clean retry
+ok 12 - Catalog retains the Bundle projection when that D1 transaction fails and accepts a clean retry
+  ---
+  duration_ms: 68.339917
+  type: 'test'
+  ...
+# Subtest: Both Catalog calibration schedules run through the scheduled handler in workerd
+ok 13 - Both Catalog calibration schedules run through the scheduled handler in workerd
+  ---
+  duration_ms: 23.839834
+  type: 'test'
+  ...
+# Subtest: Catalog internal resolve-skus returns the fixture SKU
+ok 14 - Catalog internal resolve-skus returns the fixture SKU
+  ---
+  duration_ms: 2.514334
+  type: 'test'
+  ...
+# Subtest: Catalog internal discount-entitled-pool returns the fixture product
+ok 15 - Catalog internal discount-entitled-pool returns the fixture product
+  ---
+  duration_ms: 3.63375
+  type: 'test'
+  ...
+# Subtest: Catalog internal resolve-scene route returns the synthetic scene and SKU
+ok 16 - Catalog internal resolve-scene route returns the synthetic scene and SKU
+  ---
+  duration_ms: 1.680334
+  type: 'test'
+  ...
+# Subtest: Catalog rejects the classification route through a public hostname
+ok 17 - Catalog rejects the classification route through a public hostname
+  ---
+  duration_ms: 0.895166
+  type: 'test'
+  ...
+# Subtest: Bundle offer preserves legacy tiers and returns Catalog enrollment with shipping classes
+ok 18 - Bundle offer preserves legacy tiers and returns Catalog enrollment with shipping classes
+  ---
+  duration_ms: 3.848958
+  type: 'test'
+  ...
+# Subtest: Bundle pool preserves legacy items and returns all five Catalog sets
+ok 19 - Bundle pool preserves legacy items and returns all five Catalog sets
+  ---
+  duration_ms: 2.578
+  type: 'test'
+  ...
+# Subtest: Bundle shipping class lists come from the Catalog service binding
+ok 20 - Bundle shipping class lists come from the Catalog service binding
+  ---
+  duration_ms: 1.303333
+  type: 'test'
+  ...
+# Subtest: Shipping regular default Sea versus explicit Air changes actual fee and ETA
+ok 21 - Shipping regular default Sea versus explicit Air changes actual fee and ETA
+  ---
+  duration_ms: 13.83
+  type: 'test'
+  ...
+# {"sea":{"serviceCode":"space-vanta-ca-sea","serviceName":"Sea Freight","capability":"sea","currency":"CAD","finalRateMinor":3000,"normalRateMinor":3000,"free":false,"billableWeightKg":1,"eta":{"label":"45–55 business days after sailing","detail":"Cut-off Tue · sails Thu of the following week · 45–55 business days after sailing","basis":"departure","unit":"business","minDays":45,"maxDays":55,"cutoff":"Tue","departs":"Thu of the following week","processingDays":0}},"air":{"serviceCode":"space-vanta-ca-air","serviceName":"Air Freight","capability":"air","currency":"CAD","finalRateMinor":3096,"normalRateMinor":3096,"free":false,"billableWeightKg":1,"eta":{"label":"10–18 business days","detail":"10–18 business days","basis":"door","unit":"business","minDays":10,"maxDays":18,"cutoff":null,"departs":null,"processingDays":0}}}
+# Subtest: Shipping split Regular and MTO can independently select opposite methods in both directions
+ok 22 - Shipping split Regular and MTO can independently select opposite methods in both directions
+  ---
+  duration_ms: 4.486292
+  type: 'test'
+  ...
+# {"regularMethod":"sea","mtoMethod":"air","airOnly":"air","mtoDays":7}
+# {"regularMethod":"air","mtoMethod":"sea","airOnly":"air","mtoDays":7}
+# Subtest: Shipping combined non-Air-only products reject conflicting methods
+ok 23 - Shipping combined non-Air-only products reject conflicting methods
+  ---
+  duration_ms: 1.611
+  type: 'test'
+  ...
+# combined_non_air_methods_must_match
+# Subtest: Shipping combines matching sea methods and keeps MTO lead time and Air-only separate
+ok 24 - Shipping combines matching sea methods and keeps MTO lead time and Air-only separate
+  ---
+  duration_ms: 1.916958
+  type: 'test'
+  ...
+# Subtest: Shipping combines matching air methods and keeps MTO lead time and Air-only separate
+ok 25 - Shipping combines matching air methods and keeps MTO lead time and Air-only separate
+  ---
+  duration_ms: 1.895333
+  type: 'test'
+  ...
+# Subtest: Shipping explicit all-Air merge returns a forced-Air parcel with all products and MTO timing
+ok 26 - Shipping explicit all-Air merge returns a forced-Air parcel with all products and MTO timing
+  ---
+  duration_ms: 1.978709
+  type: 'test'
+  ...
+# {"group":"combinedAir","count":3,"processingDays":7,"policy":{"selectedMethod":"air","requiredMethod":"air","availableMethods":["air"],"mergeEligible":false,"mergedByPreference":true}}
+# Subtest: Shipping recognizes Air-only + MTO independently even if the caller lists it as Regular
+ok 27 - Shipping recognizes Air-only + MTO independently even if the caller lists it as Regular
+  ---
+  duration_ms: 2.136625
+  type: 'test'
+  ...
+# Subtest: Shipping item-level contract applies Catalog grouping and excludes zero-quantity inputs
+ok 28 - Shipping item-level contract applies Catalog grouping and excludes zero-quantity inputs
+  ---
+  duration_ms: 3.095209
+  type: 'test'
+  ...
+# Subtest: Shipping quotes a Catalog product outside all five pools
+ok 29 - Shipping quotes a Catalog product outside all five pools
+  ---
+  duration_ms: 12.201083
+  type: 'test'
+  ...
+# Subtest: R47.1 guidance prioritizes Air Only for a product that is also MTO
+ok 30 - R47.1 guidance prioritizes Air Only for a product that is also MTO
+  ---
+  duration_ms: 1.497292
+  type: 'test'
+  ...
+# [{"productId":"700003","shippingClass":"Air Only","mtoRequestProcessing":true,"classificationSource":"catalog-d1"}]
+# Subtest: R47.1 legacy quote without preferences keeps both freight methods and special group
+ok 31 - R47.1 legacy quote without preferences keeps both freight methods and special group
+  ---
+  duration_ms: 2.093875
+  type: 'test'
+  ...
+# Subtest: Shipping rejects uppercase and invalid methods
+ok 32 - Shipping rejects uppercase and invalid methods
+  ---
+  duration_ms: 4.887541
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1617.585834

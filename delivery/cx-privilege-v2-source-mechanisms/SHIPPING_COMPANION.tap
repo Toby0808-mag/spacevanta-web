@@ -1,0 +1,23 @@
+TAP version 13
+# Subtest: Catalog authorizes local POST and accepts 25 distinct active products across five pools
+ok 1 - Catalog authorizes local POST and accepts 25 distinct active products across five pools
+  ---
+  duration_ms: 582.314458
+  type: 'test'
+  ...
+# HTTP 200, 5 × 5 distinct active Bundle products, 2 pages on P1, Scene rows in Bundle D1 = 0
+# Subtest: Shipping R47.1 counts companion weight but excludes the zero-price non-pool gift from Sea Perk
+ok 2 - Shipping R47.1 counts companion weight but excludes the zero-price non-pool gift from Sea Perk
+  ---
+  duration_ms: 29.611875
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1005.320375
