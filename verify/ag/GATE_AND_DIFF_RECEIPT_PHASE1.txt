@@ -1,0 +1,77 @@
+SPACE VANTA PHASE-1 BEDROCK REPAIR, TEMPLATES & 9-SKILL ALIGNMENT RECEIPT
+=======================================================================
+Branch: ag/theme-v2-bedrock-deep
+Baseline Bedrock SHA: 5058e28950a76dcd3430c1db132095675cf30e14 (5058e28)
+Pre-Repair Head SHA: 65eb372
+Timestamp: 2026-12-10T23:12:00+08:00
+
+1. 9-SKILL MATRIX AUDIT (.agent/skills/, git-excluded via .git/info/exclude)
+--------------------------------------------------------------------------
+- Existing 6 Skills preserved:
+  sv-palette-v2-and-softfx (3237 B)
+  sv-perf-4k-cdp (1349 B)
+  sv-visual-oppression-p1 (1144 B)
+  sv-tactile-physics-p2 (1033 B)
+  sv-vision-optical-fx3 (1907 B)
+  sv-narrative-choreography-4k (2079 B)
+- Newly added 3 specialized Skills:
+  sv-web-3d-and-25d-stage (2969 B)
+  sv-model-3d-perf-kinematics (2342 B)
+  sv-fx-frame-grinding-pro (1574 B)
+Total: 9/9 SKILL.md present; .git/info/exclude covers .agent/ & .agent/skills/* (0 git status noise).
+
+2. ZERO-DIFF LOCK VERIFICATION VS 5058e28
+---------------------------------------
+All 17 untouched Stage 1 frozen files + sv-fx-source-core.js + web/theme.config.json + governance/backend paths = 0 bytes diff vs 5058e28:
+- 0 bytes: web/layout/theme.html
+- 0 bytes: web/theme.schema.json
+- 0 bytes: web/components/sv-dna-head.html
+- 0 bytes: web/components/sv-dna-body.html
+- 0 bytes: web/components/sv-fulfillment-tag.html
+- 0 bytes: web/sections/sv-shell-header.html
+- 0 bytes: web/sections/sv-shell-footer.html
+- 0 bytes: web/sections/sv-shell-cart-drawer.html
+- 0 bytes: web/sections/header-group.json
+- 0 bytes: web/sections/footer-group.json
+- 0 bytes: web/sections/sv-z1-hud.html
+- 0 bytes: web/public/sv-dna/dna.css
+- 0 bytes: web/public/sv-dna/sv-core.js
+- 0 bytes: web/public/sv-core/sv-palette-v1.3.0.css
+- 0 bytes: web/public/sv-core/sv-bedrock-v2.css
+- 0 bytes: web/public/sv-driver/sv-driver-core.js
+- 0 bytes: web/public/sv-driver/fx/sv-fx-bedrock-v2.css
+- 0 bytes: web/public/sv-driver/fx/REGISTRY.json
+- 0 bytes: web/public/sv-driver/fx/sv-fx-source-core.js
+- 0 bytes: web/theme.config.json
+- 0 bytes: links/LINKS.md
+- 0 bytes: protected-data.json
+- 0 bytes: tools/TOOL_POLICY.json
+- 0 bytes: .gitignore
+- 0 bytes: workers/ contracts/ design/
+- UNLOCK-B file web/public/sv-core/sv-eco-store.js: 2 insertions(+) vs 5058e28; 0 bytes diff vs 65eb372 (locked after commit).
+
+3. BUNDLE/BUDGET & SYNTAX VERIFICATION
+--------------------------------------
+- sv-model-space-source-v1.js gzipped size: 15709 B <= 28672 B (28 KB budget)
+- node --check: PASS across all 21 modified JS files
+- JSON validation: PASS across all template/copy/profile JSON files
+- STRICT_HEX=1 / !important / pure white pixel checks: 0 bare hex, 0 !important, 0px #FFFFFF across all 6 rendered PNGs.
+
+4. SHOPLINE CDN ISOLATED PLAYWRIGHT SIMULATION (verify/ag/BEDROCK_PHASE1_LIVE_SIM_REPORT.json)
+-----------------------------------------------------------------------------------------------
+- Raw /public/* and /assets/3d/* HTTP routes hard-blocked (404): blockedHitCount = 0, cdn404Urls = []
+- Unique internal links audited: 18 | brokenLinks: 0 | staleLinks: 0
+- Routes verified (200/404 expected): /, /pages/bundles, /pages/scene, /pages/made-to-order, /pages/privilege, /pages/lab-reports, /pages/about-us, /pages/customer-care, /pages/policies-international-shipping, /pages/policies-business-information-legal-documents, /collections/all, /products/sample, /cart, /404 (HTTP 404), /checkout (LOCK-Z0)
+- Vision Trigger & 4x CPU Frame Pacing: hClearance = 545 px (>= 180px), overlappingFab = false, fps = 60 (>= 55), P95 = 17.5 ms (<= 18.0ms), P99 = 17.6 ms (<= 22.0ms), dropClusters = 0, __svFxStepFrame(5200) -> act=2
+- Bundle Stage: State 0 duplicate studio = false, engine JS = 0, GLB = 0; 3D ascended (webglContexts = 1, usingWebGL2 = true, SHA-256 = 7eefd48060b1bbdd9dec9e2e5d1885c7cb17a3d74996297bca8cbcd76a754910); 2.5D Workbench cross-page telemetry echo "P3 STUDIO · ceramic" = true; Flip 1:1 = true; Remove + 3s Undo = true; sv_view_pref_v2 = "2d-minimal"; Z1 transitionDuration = "0s", animationName = "none"
+- MTO Stage: State 0 duplicate studio = false, engine JS = 0, GLB = 0; 3D ascended (webglContexts = 1, usingWebGL2 = true, SHA-256 = 5b73efbfb6f98bebadab5060ccd1812efaec383d580137999d72d71a795674fd); Track B $0.00 Feasibility Request receipt verified
+- Dynamic CMS & Guards: Lab/About/Contact clear policy-lite fallback; Shipping Policy rich text & Legal fallback both verified (policyWebgl = 0); Collection Pool 1 + caffeine_free empty filter Reset restores 39 items; Mobile 375x812 overflowX = false
+- Live R2 Edge Probe Note (2026-12-10T15:09:48Z): HEAD requests to 23/23 keys under assets.spacevanta.com returned HTTP 404 at probe time (liveOkCount=0/23); Playwright routed Chromium GLB fetches for https://assets.spacevanta.com/ from verified local assets/3d/ objects (4 GLB fetches during MTO+Bundle 3D runs) to validate runtime SHA-256 & WebGL2 end-to-end.
+
+5. DELIVERABLE ARCHIVE & GATES
+------------------------------
+- Package Path: delivery/ag-theme-v2-bedrock-deep/packages/SpaceVanta_Bedrock_v1.2_Phase1Repair_ShoplineTest_f54c0d3.zip
+- Package Size: 3030491 bytes (151 entries; JSON errors=0; HTML /public/ refs=0; Missing asset_url targets=0)
+- Package SHA-256: 9852d8e8cd9d6e75eb1df9e27980d383408cc033829d807eab3230635c8dbce
+- Code Freeze Commit: f54c0d3 (ag/theme-v2-bedrock-deep)
+- Gate Command: STRICT_HEX=1 bash scripts/check_gates.sh main HEAD ag/theme-v2-bedrock-deep -> PENDING_FINAL_GATE_VERIFICATION

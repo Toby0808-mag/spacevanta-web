@@ -50,9 +50,11 @@ A|verify/ag/ANCHOR_RUN1C_TO_BATCH2.md
 A|verify/ag/ANCHOR_STAGE4A_R1_V1.1.md
 A|verify/ag/ANCHOR_STAGE4A_WAVEFX2_TO_4B.md
 A|verify/ag/ANCHOR_STAGE4B_TO_BATCH1.md
+A|verify/ag/BEDROCK_PHASE1_LIVE_SIM_REPORT.json
 A|verify/ag/BEDROCK_V1_SHOPLINE_TEST_GUIDE.md
 A|verify/ag/GATE_AND_DIFF_RECEIPT_BATCH2_VISION_FX3.txt
 A|verify/ag/GATE_AND_DIFF_RECEIPT_MODEL_P3_BEDROCK.txt
+A|verify/ag/GATE_AND_DIFF_RECEIPT_PHASE1.txt
 A|verify/ag/GATE_AND_DIFF_RECEIPT_PRIVILEGE_V2.txt
 A|verify/ag/GATE_AND_DIFF_RECEIPT_RUN1A_PERF_4K.txt
 A|verify/ag/GATE_AND_DIFF_RECEIPT_RUN1B_VISUAL_P1.txt
@@ -61,6 +63,7 @@ A|verify/ag/GATE_AND_DIFF_RECEIPT_STAGE4B.txt
 A|verify/ag/PATCH_R1_STAGE4A_BEDROCK.md
 A|verify/ag/PATCH_R2_STAGE4A_VISUAL.md
 A|verify/ag/REQ_CODEX_STAGE4B_SECURITY_R1.md
+A|verify/ag/SHOPLINE_ADMIN_BINDING_CHECKLIST.md
 A|verify/ag/VERIFY_BATCH2_VISION_FX3.md
 A|verify/ag/VERIFY_MODEL_P3_BEDROCK.md
 A|verify/ag/VERIFY_RUN1A_PERF_4K.md
@@ -95,6 +98,12 @@ A|verify/ag/screenshots/batch2-vision-fx3/04_batch2_vision_space_close_up_mobile
 A|verify/ag/screenshots/batch2-vision-fx3/05_batch2_vision_space_act4_explore_ctas_and_about_desktop_1440x900.png
 A|verify/ag/screenshots/batch2-vision-fx3/06_batch2_cart_fsp_v2_remote_dual_sweep_desktop_1440x900.png
 A|verify/ag/screenshots/batch2-vision-fx3/07_batch2_reduced_motion_static_equivalence_desktop_1440x900.png
+A|verify/ag/screenshots/bedrock-phase1/01_home_logo_vision_elevated.png
+A|verify/ag/screenshots/bedrock-phase1/02_bundles_state0_and_3d_open.png
+A|verify/ag/screenshots/bedrock-phase1/03_bundles_25d_stereoscopic_workbench.png
+A|verify/ag/screenshots/bedrock-phase1/04_mto_3d_and_25d_workbench.png
+A|verify/ag/screenshots/bedrock-phase1/05_scene_and_privilege_rendered.png
+A|verify/ag/screenshots/bedrock-phase1/06_lab_reports_and_policy_richtext.png
 A|verify/ag/screenshots/model-p3-bedrock/01_bedrock_bundle_state0_webp_and_s1_banner_1440x900.png
 A|verify/ag/screenshots/model-p3-bedrock/02_bedrock_bundle_3d_open_and_engraving_echo_1440x900.png
 A|verify/ag/screenshots/model-p3-bedrock/03_bedrock_mto_overview_and_beat2_sintering_1440x900.png
@@ -254,6 +263,7 @@ A|verify/ag/stage4b_privilege_v2_cutover_report.json
 A|verify/ag/unified_bedrock_regression.json
 A|verify/ag/wave_fx1_sfx2_report.json
 A|verify/ag/wave_fx2_report.json
+A|web/components/sv-cdn-asset-map.html
 A|web/components/sv-seo-head.html
 A|web/components/sv-seo-jsonld.html
 A|web/public/sv-brand/BRAND_MARK_ARCHITECTURE_v1.json
@@ -342,6 +352,7 @@ A|web/sections/sv-page-about-v2.html
 A|web/sections/sv-page-bundle-v2.html
 A|web/sections/sv-page-cart-v2.html
 A|web/sections/sv-page-collection-v2.html
+A|web/sections/sv-page-contact-v2.html
 A|web/sections/sv-page-home.html
 A|web/sections/sv-page-journal-v2.html
 A|web/sections/sv-page-lab-reports-v2.html
@@ -354,6 +365,9 @@ A|web/sections/sv-page-trust-policy-v2.html
 A|web/templates/404.json
 A|web/templates/blog.json
 A|web/templates/page.about.json
+A|web/templates/page.contact.json
+A|web/templates/page.json
+A|web/templates/page.scene.json
 
 ## 删除
 

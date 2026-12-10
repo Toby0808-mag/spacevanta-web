@@ -1,13 +1,21 @@
-# SpaceVanta Theme v2.0 — 跨阶段交接锚点（Dual Model P3 + Bedrock Fusion · Bundle P3 & MTO P3 统一单源引擎总整合）
+# SpaceVanta Theme v2.0 — 跨阶段交接锚点（Phase-1 Bedrock Repair + Dual Model P3 + 9-Skill Alignment）
 
-> **[IMPORTANT · R2 上云前置提醒]**
-> **`R2_LIVE_23_VERIFIED: pending_cfops_upload`**（2026-12-10 只读探针实测 `assets.spacevanta.com` 对 23 个 P3 `.glb` 键均返回 HTTP `404`，CORS 已放行 `space-206e.myshopline.com`）。**须待 CFOPS 完成 23 件 R2 上传验签后再上传 Shopline 真机预览**，以免线上 `SHA256_MISMATCH` 触发 3D 静默回退至 4000K WebP 海报 + 2D 工作台。
+> **[IMPORTANT · R2 实网探针实测提醒]**
+> **`R2_LIVE_23_PROBE @ 2026-12-10T15:09:48Z: 0/23 HTTP 200（edge HEAD 返回 404）`**：Playwright 在 Shopline CDN 隔离验收中已通过 Chromium 拦截路由将 `https://assets.spacevanta.com/` 映射至仓内已验签 `assets/3d/` 字节，端到端实测通过 4 次 GLB 加载、SHA-256 校验与 WebGL2 升维；上传 Shopline 真机预览前请确认 Cloudflare R2 公开自定义域 `assets.spacevanta.com` 对 23 个对象返回 `200 OK`，否则客户端将按预期触发 `2.5D Workbench` 零空白兜底回退。
 
-- **状态标牌**: `[READY_FOR_REVIEW @ 2d9709f] Dual Model P3 + Bedrock Fusion（Bundle P3 + MTO P3 统一分片单源引擎 + 23/23 GLB 0E/0W + 跨页刻字/饰面回显 + Stage 4-B/Batch 1+2 零回归）`
-- **生成时间**: `2026-12-10T21:05:00+08:00`
+- **状态标牌**: `[READY_FOR_REVIEW @ f54c0d3] Phase-1 Bedrock Repair · 9-Skill Alignment × OS 3.0 Preset Templates × Shopline CDN Asset Map × Dual Model P3 + 2.5D Stereoscopic Workbench`
+- **生成时间**: `2026-12-10T23:25:00+08:00`
 - **智能体角色**: Antigravity (AG · 前端施工总方)
 - **GitHub 仓库**: `Toby0808-mag/spacevanta-web`
-- **当前签收分支**: `ag/theme-v2-bedrock-deep`（主仓库根目录：`/Users/huzetao/Downloads/spacevanta-web`；单一原子代码整合提交 **`2d9709fbcf058e31bbd3d687fba2c7cd26719b10` / 短号 `2d9709f`**；前置基线 `BASE_BEDROCK_SHA = 5058e28950a76dcd3430c1db132095675cf30e14` / `5058e28`；未切换或推送至受保护主干分支）
+- **当前签收分支**: `ag/theme-v2-bedrock-deep`（主仓库根目录：`/Users/huzetao/Downloads/spacevanta-web`；Phase-1 代码冻结提交 **`f54c0d3`**；前置双模型整合提交 `2d9709fbcf058e31bbd3d687fba2c7cd26719b10` / `2d9709f`；前置基线 `BASE_BEDROCK_SHA = 5058e28950a76dcd3430c1db132095675cf30e14` / `5058e28`；未切换或推送至受保护主干分支）
+- **最新可上传主题包**: `delivery/ag-theme-v2-bedrock-deep/packages/SpaceVanta_Bedrock_v1.2_Phase1Repair_ShoplineTest_f54c0d3.zip`（`151` 条目，`3,030,491` B，`SHA-256: 9852d8e8cd9d6e75eb1df9e27980d383408cc033829d807eab3230635c8dbce`）
+- **1:1 模版绑定清单**: `verify/ag/SHOPLINE_ADMIN_BINDING_CHECKLIST.md`（9 个 `/pages/*` 路由与 `templates/page.*.json` 精确对齐）
+- **隔离仿真与差份回执**: `verify/ag/BEDROCK_PHASE1_LIVE_SIM_REPORT.json`、`verify/ag/GATE_AND_DIFF_RECEIPT_PHASE1.txt`、`verify/ag/screenshots/bedrock-phase1/`（6 张 PNG 全 `0px #FFFFFF`）
+
+---
+
+## 历史锚点归档（`2d9709f` Dual Model P3 + Bedrock Fusion）
+- **状态标牌**: `[READY_FOR_REVIEW @ 2d9709f] Dual Model P3 + Bedrock Fusion（Bundle P3 + MTO P3 统一分片单源引擎 + 23/23 GLB 0E/0W + 跨页刻字/饰面回显 + Stage 4-B/Batch 1+2 零回归）`
 - **锚点路径合规说明**: 因 `scripts/check_gates.sh` 路径所有权禁止 `ag` 写入 `handoff/*`，本交接锚点由 AG 权威落盘于 `delivery/ag-theme-v2-bedrock-deep/ANCHOR.md` 并镜像留存于 `verify/ag/ANCHOR_MODEL_P3_BEDROCK.md`。
 - **用户批注定向解锁留痕（已立即恢复冻结锁）**:
   - `[APPROVED_BY: user]` 仅对 Stage 1 `L5@v02` 冻结文件 `web/public/sv-core/sv-eco-store.js` 的 `dedupeSlots` 执行极窄 `+2 / -0` 行新增（保留 `engraving_text` `<= 24` 字与 `finish` `<= 32` 字），随 `2d9709f` 封账后**立即恢复冻结锁**；其余 17 个 Stage 1 `L5@v02` 冻结文件及全部硬锁路径相对 `5058e28` 严格 `0 bytes diff`。

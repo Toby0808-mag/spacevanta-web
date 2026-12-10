@@ -98,3 +98,15 @@ NOTE: Theme v2.0 唯一统一源地基主线（ag/theme-v2-bedrock-deep 三源�
   - 校验清单: `delivery/ag-theme-v2-bedrock-deep/packages/Batch2_VisionFXSpace_SHA256SUMS.txt`（`SHA-256: 310f74f554c0f349b00c02f0abc8bf4776df83af2038252d5e2088f0b9de3dde`）
 - 交付验证物: `verify/ag/GATE_AND_DIFF_RECEIPT_BATCH2_VISION_FX3.txt`、`verify/ag/VERIFY_BATCH2_VISION_FX3.md`、`verify/ag/batch2_vision_fx3_report.json`、`verify/ag/ANCHOR_BATCH2_VISION_FX3.md`、`verify/ag/screenshots/batch2-vision-fx3/`（7 张实机关键帧全 `0px #FFFFFF`）
 - 量化实证摘要: 6 枚专精 Skills 在位；Batch 2 FX gzip 净增量 `12,128 B gz <= 12,288 B gz`；26/26 双端 `CLS=0`；4× CPU `longTasksOver50ms=0`；SEO 4 态 SHA-256 漂移 `0.0%`；后置 `git diff 4c9af75..HEAD -- web/` 保持 `0 bytes diff`。。
+
+## Phase-1 Bedrock Repair · 全栈地基修复与 9-Skill 对齐封包登记（`f54c0d3`）
+- 上传人/施工方: Antigravity (FE)
+- 目标分支: `ag/theme-v2-bedrock-deep`（代码冻结 SHA `f54c0d3`，基于 `5058e28` / `65eb372` 原地执行，未切 `main`，未 `push origin`）
+- 本轮核心产出:
+  1. 9 枚专精 Skills 齐备：新增 `.agent/skills/sv-web-3d-and-25d-stage/SKILL.md`、`sv-model-3d-perf-kinematics/SKILL.md`、`sv-fx-frame-grinding-pro/SKILL.md`，与既有 6 枚组成 9 枚全栈矩阵，`.git/info/exclude` 隔绝 Git 污染；
+  2. `[UNLOCK-A]` OS 3.0 合法模版注册：`page.bundles.json`、`page.scene.json`、`page.mto.json`、`page.privilege.json`、`page.lab-reports.json`、`page.about.json`、`page.contact.json`、`page.trust-policy.json`、`page.json`（全站 18 条内链 100% 对齐店铺后台真实 `/pages/*` 路由，清除 Bundle 首屏双头与静态 `policy-lite` 锁死，支持后台 `page.title` / `page.content` 富文本动态输出与回退）；
+  3. 全局壳层与源特效 `0` 404 贯通：新增 `web/components/sv-cdn-asset-map.html` 全量 CDN 指纹映射表（覆盖 `REGISTRY_EXT_v2` / SFX 插件 / 3D 引擎 / 4000K 图版），零 `/public/...` 死链，Vision 触发器避让 FAB（`hClearance=545px`）且 `4× CPU` 下 `60fps` / `P95=17.5ms` / `P99=17.6ms` / `dropClusters=0`，5 切面内联 SVG Logo 零破图，目录网格防拉长护栏与 0 结果 Reset 就位；
+  4. Bundle/MTO 3D 引擎与非平面 2.5D 立体工作台升级：双模型分片引擎 + `[UNLOCK-B]` `sv-eco-store.js` 2 行刻字保留，`23` 件 GLB 配置 `https://assets.spacevanta.com/`，State 0 零引擎 JS / `0` GLB / `CLS=0`，2.5D 工作台支持正反 1:1 覆标翻转、跨页刻字饰面回显、3 秒 Undo、MTO Track A/B、`localStorage['sv_view_pref_v2']` 与 Z1 静态 HUD 联动。
+- 可上传主题包: `delivery/ag-theme-v2-bedrock-deep/packages/SpaceVanta_Bedrock_v1.2_Phase1Repair_ShoplineTest_f54c0d3.zip`（`151` 条目，`3,030,491` B，`SHA-256: 9852d8e8cd9d6e75eb1df9e27980d383408cc033829d807eab3230635c8dbce`）
+- 交付验证物: `verify/ag/SHOPLINE_ADMIN_BINDING_CHECKLIST.md`、`verify/ag/BEDROCK_PHASE1_LIVE_SIM_REPORT.json`、`verify/ag/GATE_AND_DIFF_RECEIPT_PHASE1.txt`、`verify/ag/screenshots/bedrock-phase1/`（6 张 PNG 全 `0px #FFFFFF`）
+- 零差异锁核验: 17 项未解锁 Stage 1 冻结文件 + `sv-fx-source-core.js` + `web/theme.config.json` + `links/LINKS.md` + `protected-data.json` + `tools/TOOL_POLICY.json` + `.gitignore` + `workers/` / `contracts/` / `design/` 保持 `0 bytes diff vs 5058e28`；`sv-eco-store.js` 严格仅 2 行新增。
