@@ -1,0 +1,46 @@
+name = "space-vanta-promotion"
+main = "../../promotion/src/index.js"
+compatibility_date = "2026-10-11"
+workers_dev = true
+preview_urls = false
+keep_vars = true
+
+[vars]
+DEFAULT_MARKET = "us"
+PAID_PRIVILEGE_ENABLED = "false"
+
+[observability]
+enabled = true
+redact_query_string = true
+
+[observability.traces]
+enabled = true
+
+# Secrets: PRIV_TOKEN_SIGNING_SECRET, PROMOTION_TEST_KEY, SHOPLINE_ACCESS_TOKEN,
+# SHOPLINE_APP_KEY, SHOPLINE_APP_SECRET, SHOPLINE_PROXY_APP_SECRET,
+# SHOPLINE_STOREFRONT_ACCESS_TOKEN.
+
+[[d1_databases]]
+binding = "PRIVILEGE_DB"
+database_name = "space-vanta-privilege"
+database_id = "f3621f75-3c21-40c0-9b96-0eebab87063e"
+migrations_dir = "../../promotion/migrations"
+
+# Catalog and Bundle are used exclusively for SELECT queries.
+[[d1_databases]]
+binding = "CATALOG_DB"
+database_name = "space-vanta-catalog-db"
+database_id = "4d4ce966-889e-46d7-b693-d09aa81d9d3c"
+
+[[d1_databases]]
+binding = "BUNDLE_DB"
+database_name = "space-vanta-bundle-db"
+database_id = "d298d119-7855-47d4-9e7a-88568ec9a656"
+
+[[services]]
+binding = "CATALOG"
+service = "space-vanta-catalog"
+
+[[services]]
+binding = "SHIPPING"
+service = "space-vanta-shipping-intelligence"

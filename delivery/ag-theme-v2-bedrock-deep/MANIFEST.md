@@ -360,8 +360,8 @@ A|web/public/sv-model/space/sv-msp-ambient-boot.js
 A|web/public/sv-model/space/sv-mto-lazy.js
 A|web/public/sv-templates/sv-customer-help.css
 A|web/public/sv-templates/sv-customer-help.js
-A|web/public/sv-templates/sv-markets.css
-A|web/public/sv-templates/sv-markets.js
+A|web/public/sv-templates/sv-regions.css
+A|web/public/sv-templates/sv-regions.js
 A|web/public/sv-templates/sv-spatial-foundation-v2.js
 A|web/public/sv-templates/sv-spatial-preset-registry.js
 A|web/public/sv-templates/sv-spatial-render-kernel.js
