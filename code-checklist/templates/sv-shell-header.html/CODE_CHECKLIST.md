@@ -1,7 +1,7 @@
 # Antigravity 代码清单：模板「sv-shell-header.html」内部代码
 
 PULLED_SHA: 9fa332377ad944303a2d410b74ec473ce53ab943
-UPDATED_AT: 2026-12-11 07:19
+UPDATED_AT: 2026-12-11 07:30
 UPDATED_BY: ag/theme-v2-bedrock-deep
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
@@ -23,6 +23,7 @@ CHG|2026-12-05 06:41|ag/theme-v2-clean|L5@v01|无文件变动
 CHG|2026-12-05 12:06|ag/theme-v2-clean|L5@v01|A:web/sections/sv-shell-header.html
 CHG|2026-12-05 12:34|ag/theme-v2-clean|L5@v02|A:web/sections/sv-shell-header.html
 CHG|2026-12-11 07:19|ag/theme-v2-bedrock-deep|Bedrock-V11-Production|M:web/sections/sv-shell-header.html
+CHG|2026-12-11 07:30|ag/theme-v2-bedrock-deep|Bedrock-V11-Production|M:web/sections/sv-shell-header.html
 <!-- /CHANGES -->
 
 ## 4. 拉取记录
