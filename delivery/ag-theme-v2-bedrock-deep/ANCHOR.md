@@ -1,4 +1,7 @@
-# SpaceVanta Theme v2.0 — 跨阶段交接锚点（Phase-1 Bedrock Repair + Dual Model P3 + 9-Skill Alignment）
+# SpaceVanta Theme v2.0 — 跨阶段交接锚点
+
+> **Bedrock v1.1 @ c562c4c**：真 Logo 单源、`page.json` 路由、6 市场登记、23 个 GLB 随主题包走 `asset_url`、Bundle/MTO 单舞台（State 0 真 3D / 同位 2.5D 兜底）。包：`SpaceVanta_Bedrock_v1.1_ShoplineLiveTest_c562c4c.zip`（sha256 `1fffa73534bb57bc53b5d2f5e622799616eb923539c2e415ee240fe37575f303`）。未达项见 `verify/ag/VERIFY_BEDROCK_V11_PRODUCTION.md`。
+（Phase-1 Bedrock Repair + Dual Model P3 + 9-Skill Alignment）
 
 > **[IMPORTANT · R2 实网探针实测提醒]**
 > **`R2_LIVE_23_PROBE @ 2026-12-10T15:09:48Z: 0/23 HTTP 200（edge HEAD 返回 404）`**：Playwright 在 Shopline CDN 隔离验收中已通过 Chromium 拦截路由将 `https://assets.spacevanta.com/` 映射至仓内已验签 `assets/3d/` 字节，端到端实测通过 4 次 GLB 加载、SHA-256 校验与 WebGL2 升维；上传 Shopline 真机预览前请确认 Cloudflare R2 公开自定义域 `assets.spacevanta.com` 对 23 个对象返回 `200 OK`，否则客户端将按预期触发 `2.5D Workbench` 零空白兜底回退。

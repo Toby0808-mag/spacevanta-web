@@ -1,0 +1,13 @@
+BEDROCK V1.1 RECEIPT
+Branch: ag/theme-v2-bedrock-deep
+Code commit: c562c4c
+Base at start of this round: 2d7b4c7
+Full theme ZIP: delivery/ag-theme-v2-bedrock-deep/packages/SpaceVanta_Bedrock_v1.1_ShoplineLiveTest_c562c4c.zip
+  entries=177 size=3401786 sha256=1fffa73534bb57bc53b5d2f5e622799616eb923539c2e415ee240fe37575f303
+Increment ZIP: delivery/ag-theme-v2-bedrock-deep/packages/Bedrock_v1.1_FullFunctional_WebIncrement_c562c4c.zip
+  vs f7ab9fc: added=53 modified=44 size=2517306 sha256=067a07b74f6070a06bf515a9de18cd95e7832b0d702aea210f8683c62c85e83c
+Zero-diff vs 2d7b4c7: sv-fx-source-core.js, REGISTRY.json, sv-tpl-runtime.js, sv-customer-help.js, sv-eco-store.js, theme.config.json, links/LINKS.md, protected-data.json, tools/TOOL_POLICY.json, .gitignore, workers/, contracts/, design/ (all empty diff)
+Files changed under web/: 45 (22 non-asset text/code files + 23 GLBs)
+Unlocked-and-touched: sv-shell-header.html, sv-shell-footer.html (approved this round, re-lock after), page.json
+Gate: see final line appended below.
+Pure-white pixels across all 11 screenshots: 0

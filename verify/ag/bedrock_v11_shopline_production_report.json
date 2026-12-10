@@ -1,0 +1,323 @@
+{
+  "generated": "2026-12-10T23:16:04.272041Z",
+  "branch": "ag/theme-v2-bedrock-deep",
+  "code_commit": "c562c4c",
+  "skills": {
+    "installed": 12,
+    "git_excluded": true,
+    "new": [
+      "sv-shopline-production-truth",
+      "sv-spatial-25d-3d-fusion",
+      "sv-functional-commercial-completeness"
+    ]
+  },
+  "router_page_json": {
+    "scene": {
+      "sections": [
+        "sv-page-scene-v2"
+      ],
+      "policyKicker": false,
+      "legacy": false
+    },
+    "mto": {
+      "sections": [
+        "sv-page-mto-v2"
+      ],
+      "policyKicker": false,
+      "legacy": false
+    },
+    "privilege": {
+      "sections": [
+        "sv-page-privilege-v2"
+      ],
+      "policyKicker": false,
+      "legacy": false
+    },
+    "bundles": {
+      "sections": [
+        "sv-page-bundle-v2"
+      ],
+      "policyKicker": false,
+      "legacy": false
+    },
+    "lab": {
+      "sections": [
+        "sv-page-lab-reports-v2"
+      ],
+      "policyKicker": false,
+      "legacy": false
+    },
+    "about": {
+      "sections": [
+        "sv-page-about-v2"
+      ],
+      "policyKicker": false,
+      "legacy": false
+    },
+    "contact": {
+      "sections": [
+        "sv-page-contact-v2"
+      ],
+      "policyKicker": false,
+      "legacy": true
+    },
+    "policy": {
+      "sections": [
+        "sv-page-trust-policy-v2"
+      ],
+      "kicker": true,
+      "rich": true
+    }
+  },
+  "logo_and_markets": {
+    "header": {
+      "header": 1,
+      "footer": 1,
+      "fake": 0,
+      "options": [
+        "en-us:US \u00b7 USD",
+        "en-gb:UK \u00b7 GBP",
+        "en-ca:CA \u00b7 CAD",
+        "au:AU \u00b7 AUD",
+        "sg:SG \u00b7 SGD",
+        "hk:HK \u00b7 HKD"
+      ],
+      "favicon": "http://LOCAL_SIM:51119/__cdn/b4c656cd-sv-favicon-sv.svg"
+    },
+    "extended_market_panel": {
+      "panel": true,
+      "value": "en-us"
+    }
+  },
+  "bundle": {
+    "state0": {
+      "ambient": "live",
+      "canvas": true,
+      "canvasW": 1280,
+      "viewMode": "3d",
+      "trayVisible": false,
+      "switches": 0,
+      "tryAgain": false,
+      "ctxs": 0,
+      "reason": null,
+      "engine": true,
+      "spaceState": null,
+      "glb": [
+        "200 http://LOCAL_SIM:51119/__cdn/7eefd480-SV_MODEL_BUNDLE_B.glb",
+        "200 http://LOCAL_SIM:51119/__cdn/d0e8aced-SV_3D_CARD_BASE.glb"
+      ],
+      "cdnOnly": true,
+      "r2Hits": 0
+    },
+    "state2": {
+      "state": "STATE_2_ASCENDED",
+      "layer": true,
+      "tryAgain": false,
+      "contexts": 1,
+      "logoFake": 0
+    },
+    "perf_unthrottled": {
+      "cls": 0.0012451674221965019,
+      "long": 2
+    },
+    "fallback": {
+      "viewMode": "2d",
+      "trayVisible": true,
+      "trayText": 725,
+      "canvases": 0,
+      "engine": false,
+      "ambientShown": false
+    },
+    "mobile_375x812_dpr3": {
+      "overflowX": false,
+      "amb": "live",
+      "cls": 0.0037035075772282756,
+      "long": 0
+    }
+  },
+  "mto": {
+    "state0": {
+      "ambient": "live",
+      "canvas": true,
+      "canvasW": 1280,
+      "viewMode": "3d",
+      "trayVisible": false,
+      "switches": 0,
+      "tryAgain": false,
+      "ctxs": 0,
+      "reason": null,
+      "engine": true,
+      "spaceState": null,
+      "glb": [
+        "200 http://LOCAL_SIM:51119/__cdn/5b73efbf-SV_MODEL_MTO_STAGE.glb",
+        "200 http://LOCAL_SIM:51119/__cdn/d0e8aced-SV_3D_CARD_BASE.glb"
+      ],
+      "cdnOnly": true,
+      "r2Hits": 0
+    },
+    "state2": {
+      "state": "STATE_2_ASCENDED",
+      "layer": true,
+      "tryAgain": false,
+      "contexts": 1,
+      "logoFake": 0
+    },
+    "perf_unthrottled": {
+      "cls": 0,
+      "long": 3
+    },
+    "fallback": {
+      "viewMode": "2d",
+      "trayVisible": true,
+      "trayText": 885,
+      "canvases": 0,
+      "engine": false,
+      "ambientShown": false
+    }
+  },
+  "site_sweep": {
+    "/": {
+      "broken": 0,
+      "tryAgain": false,
+      "hkPrice": false,
+      "overflowX": false,
+      "fakeLogo": 0,
+      "oldDraw": false,
+      "real404": [],
+      "consoleErr": []
+    },
+    "/pages/scene": {
+      "broken": 0,
+      "tryAgain": false,
+      "hkPrice": false,
+      "overflowX": false,
+      "fakeLogo": 0,
+      "oldDraw": false,
+      "real404": [],
+      "consoleErr": []
+    },
+    "/pages/privilege": {
+      "broken": 0,
+      "tryAgain": false,
+      "hkPrice": false,
+      "overflowX": false,
+      "fakeLogo": 0,
+      "oldDraw": false,
+      "real404": [],
+      "consoleErr": []
+    },
+    "/pages/lab-reports": {
+      "broken": 0,
+      "tryAgain": false,
+      "hkPrice": false,
+      "overflowX": false,
+      "fakeLogo": 0,
+      "oldDraw": false,
+      "real404": [],
+      "consoleErr": []
+    },
+    "/pages/about-us": {
+      "broken": 0,
+      "tryAgain": false,
+      "hkPrice": false,
+      "overflowX": false,
+      "fakeLogo": 0,
+      "oldDraw": false,
+      "real404": [],
+      "consoleErr": []
+    },
+    "/pages/customer-care": {
+      "broken": 0,
+      "tryAgain": false,
+      "hkPrice": false,
+      "overflowX": false,
+      "fakeLogo": 0,
+      "oldDraw": false,
+      "real404": [],
+      "consoleErr": []
+    },
+    "/pages/policies-international-shipping": {
+      "broken": 0,
+      "tryAgain": false,
+      "hkPrice": false,
+      "overflowX": false,
+      "fakeLogo": 0,
+      "oldDraw": false,
+      "real404": [],
+      "consoleErr": []
+    },
+    "/collections/all": {
+      "broken": 0,
+      "tryAgain": false,
+      "hkPrice": false,
+      "overflowX": false,
+      "fakeLogo": 0,
+      "oldDraw": false,
+      "real404": [],
+      "consoleErr": []
+    },
+    "/products/sample": {
+      "broken": 0,
+      "tryAgain": false,
+      "hkPrice": false,
+      "overflowX": false,
+      "fakeLogo": 0,
+      "oldDraw": false,
+      "real404": [],
+      "consoleErr": []
+    },
+    "/cart": {
+      "broken": 0,
+      "tryAgain": false,
+      "hkPrice": false,
+      "overflowX": false,
+      "fakeLogo": 0,
+      "oldDraw": false,
+      "real404": [],
+      "consoleErr": []
+    },
+    "/en-ca/pages/privilege": {
+      "broken": 0,
+      "tryAgain": false,
+      "hkPrice": false,
+      "overflowX": false,
+      "fakeLogo": 0,
+      "oldDraw": false,
+      "real404": [],
+      "consoleErr": []
+    },
+    "/en-gb/pages/bundles": {
+      "broken": 0,
+      "tryAgain": false,
+      "hkPrice": false,
+      "overflowX": false,
+      "fakeLogo": 0,
+      "oldDraw": false,
+      "real404": [],
+      "consoleErr": []
+    }
+  },
+  "r2_requests_blocked_in_sim": 0,
+  "failures": [],
+  "not_measured": [
+    "4x CPU throttle on Bundle/MTO State 0",
+    "Try-again on real Shopline hosts",
+    "real Shopline Sline parser acceptance of new components",
+    "Privilege live worker responses (CORS blocks local origin; 3000ms fail-open path only)",
+    "MTO to Bundle engraving echo in this round (relies on Phase-1 sv-eco-store 2-line unlock)"
+  ],
+  "package": {
+    "sha": "c562c4c",
+    "full": "delivery/ag-theme-v2-bedrock-deep/packages/SpaceVanta_Bedrock_v1.1_ShoplineLiveTest_c562c4c.zip",
+    "full_sha256": "1fffa73534bb57bc53b5d2f5e622799616eb923539c2e415ee240fe37575f303",
+    "full_size": 3401786,
+    "entries": 177,
+    "inc": "delivery/ag-theme-v2-bedrock-deep/packages/Bedrock_v1.1_FullFunctional_WebIncrement_c562c4c.zip",
+    "inc_sha256": "067a07b74f6070a06bf515a9de18cd95e7832b0d702aea210f8683c62c85e83c",
+    "inc_size": 2517306,
+    "glb": 23,
+    "inc_add": 53,
+    "inc_mod": 44,
+    "inc_del": 0
+  }
+}

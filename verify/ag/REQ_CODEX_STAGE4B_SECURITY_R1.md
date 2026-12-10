@@ -84,3 +84,14 @@ REDACTED: yes（已确认无密钥、真实数据）
 ### 增补零差异锁验证（相对 `f7ab9fc`）
 - `sv-tpl-runtime.js`（37,903 B）、`sv-customer-help.js`（22,363 B）、`sv-eco-store.js`、`sv-driver-core.js`、`sv-fx-source-core.js`、`web/public/sv-driver/fx/**`、`web/sections/sv-page-bundle-v2.html`、`web/sections/sv-page-mto-v2.html`、`web/layout/theme.html`、`workers/`、`contracts/` 全部保持 **`0 B diff`**。
 - 实测验收结论与机读遥测见 [VERIFY_STAGE4B_PRIVILEGE_V2_CUTOVER.md](file:///Users/huzetao/Downloads/spacevanta-web/verify/ag/VERIFY_STAGE4B_PRIVILEGE_V2_CUTOVER.md) 与 [stage4b_privilege_v2_cutover_report.json](file:///Users/huzetao/Downloads/spacevanta-web/verify/ag/stage4b_privilege_v2_cutover_report.json)。
+
+
+---
+
+## 追加（Bedrock v1.1 · c562c4c）
+REDACTED: yes
+
+新增审查点（均不含密钥或真实数据）：
+1. `web/public/sv-model/space/sv-model-space-source-v1.js`：`K()` 新增放行"主题 CDN 资源 URL"（仅当 URL 与 `#sv-cdn-asset-map` 中由平台 `asset_url` 渲染的值逐字相等）；`q()` 优先解析主题 CDN，R2 仅在主题 CDN 请求失败（非 SHA256_MISMATCH）后作为回退。模型字节仍做 SHA-256 强校验，校验失败不回退。
+2. Privilege v2：`sv_endpoint_promotion` 保持既有值；本轮未改 worker、契约与签名逻辑。请求仍为 3000ms 超时静默退隐，`/api/promotion/proxy/draw` 前端零引用。
+3. `components/sv-cdn-asset-map.html`：新增 `__svIsCdnAssetUrl`；脚本内不含字面 Sline 括号。
