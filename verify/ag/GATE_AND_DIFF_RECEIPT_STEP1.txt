@@ -2,3 +2,29 @@ STEP 1 FOUNDATION — GATE AND DIFF RECEIPT
 baseline for locks: 92d00c6 ; step-1 base: 9c5e6ad
 
 STRICT_HEX=1 bash scripts/check_gates.sh main HEAD ag/theme-v2-bedrock-deep:
+OK: requests passed
+OK: model-gate passed
+OK: links passed
+OK: paths passed
+OK: round-gate passed
+OK: learning-log passed
+FAIL: 清单漏列：A verify/ag/GATE_AND_DIFF_RECEIPT_STEP1.txt
+OK: global-scan passed
+OK: tools passed
+OK: code-checklist passed
+OK: 非最终版交付（无 FINAL.md），跳过最终版闸
+OK: tool-policy passed (ag/theme-v2-bedrock-deep, scanned 98 files)
+
+Hard-lock diffs vs 92d00c6 (0 lines = identical):
+web/public/sv-driver/fx/sv-fx-source-core.js:        0
+web/public/sv-driver/fx/REGISTRY.json:        0
+web/public/sv-templates/sv-tpl-runtime.js:        0
+web/public/sv-templates/sv-customer-help.js:        0
+protected-data.json:        0
+tools/TOOL_POLICY.json:        0
+.gitignore:        0
+workers:        0
+contracts:        0
+checkout*: 0
+sv-eco-store.js: dedupeSlots engraving<=24 / finish<=32 lines present: 5; /cart/add.js properties passthrough: 1
+!important in lightfield css: 0
