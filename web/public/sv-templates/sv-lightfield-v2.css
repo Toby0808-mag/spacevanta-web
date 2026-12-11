@@ -101,13 +101,13 @@
     border-radius: var(--sv-radius-sm);
     background: linear-gradient(120deg, var(--sv-surface-warm), var(--sv-paper-subtle));
   }
-  [data-sv-template="mto-v2"] [data-sv-stage-fusion] { --sv-stage-block: 552px; }
+  [data-sv-template="mto-studio-v2"] [data-sv-stage-fusion] { --sv-stage-block: 552px; }
   [data-sv-bundle-quote-strip] { min-block-size: 40px; }
   .sv-bundle-priv-bar[data-sv-bundle-priv-bar] { min-height: 72px; }
   .sv-bundle-dock[data-sv-bundle-dock] { min-height: 406px; }
   @media (max-width: 959px) {
     [data-sv-stage-fusion],
-    [data-sv-template="mto-v2"] [data-sv-stage-fusion] { --sv-stage-block: 440px; }
+    [data-sv-template="mto-studio-v2"] [data-sv-stage-fusion] { --sv-stage-block: 440px; }
     [data-sv-bundle-quote-strip] { min-block-size: 76px; }
     .sv-bundle-priv-bar[data-sv-bundle-priv-bar] { min-height: 154px; }
   }
