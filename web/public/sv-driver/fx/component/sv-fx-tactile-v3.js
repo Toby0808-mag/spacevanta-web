@@ -287,7 +287,7 @@ var tx = 'Active Box \u00b7 ' + boxCnt() + '/6', out = [];
 [q('[data-sv-template="collection-v2"] .sv-col-filter-row[role="group"]'), ''],
 [q('[data-sv-studio-mode="bundle"] .sv-studio-hotspots') || q('[data-sv-template="bundle-studio-v2"] .sv-spatial-ambient-meta'), ''],
 [q('[data-sv-template="scene-v2"] .sv-scene-canvas'), ' sv-fx-slot-pill--stage'],
-[q('[data-sv-template="pdp-v2"] .sv-pdp-seq-hero'), ' sv-fx-slot-pill--stage']
+[q('[data-sv-template="pdp-v2"] .sv-pdp-media'), '']
 ].forEach(function (pr) {
 var h = pr[0];
 if (!h || inSeo(h)) return;

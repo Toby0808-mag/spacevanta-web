@@ -32,12 +32,15 @@
         try { if (global.SVEcoStore && typeof global.SVEcoStore.setViewMode === 'function') global.SVEcoStore.setViewMode(m); } catch (_) {}
       }
       function toFallback(reason) {
+        if (reason === 'ambient-timeout' || reason === 'engine-load-failed') glSet('0');
         amb.setAttribute('data-sv-ambient-state', 'fallback');
         host.setAttribute('data-sv-ambient-fallback-reason', reason || 'unavailable');
         setMode('2d');
         if (typeof global.__svRefreshBundle25d === 'function') global.__svRefreshBundle25d();
         if (typeof global.__svRefreshMto25d === 'function') global.__svRefreshMto25d();
       }
+      function glCap() { try { return global.localStorage.getItem('sv_gl_cap_v1') || ''; } catch (_) { return ''; } }
+      function glSet(v) { try { global.localStorage.setItem('sv_gl_cap_v1', v); } catch (_) {} }
       function eligible() {
         var q = (global.location && global.location.search) || '';
         if (/[?&]sv_fx_model=off(&|$)/.test(q)) return 'flag-off';
@@ -46,13 +49,7 @@
         var c = global.navigator && global.navigator.connection;
         if (c && c.saveData) return 'save-data';
         if (global.navigator && global.navigator.deviceMemory && global.navigator.deviceMemory <= 2) return 'low-memory';
-        try {
-          var cv = document.createElement('canvas');
-          var gl = cv.getContext('webgl2') || cv.getContext('webgl');
-          if (!gl) return 'no-webgl';
-          var lose = gl.getExtension && gl.getExtension('WEBGL_lose_context');
-          if (lose) lose.loseContext();
-        } catch (_) { return 'no-webgl'; }
+        if (glCap() === '0') return 'no-webgl';
         return '';
       }
       var why = eligible();
@@ -66,7 +63,7 @@
           var t0 = Date.now();
           (function poll() {
             var st = amb.getAttribute('data-sv-ambient-state');
-            if (st === 'live') return;
+            if (st === 'live') { glSet('1'); return; }
             if (html.getAttribute('data-sv-model-space-state') === 'STATE_2_ASCENDED') return;
             if (Date.now() - t0 > 3000) { toFallback('ambient-timeout'); return; }
             setTimeout(poll, 120);

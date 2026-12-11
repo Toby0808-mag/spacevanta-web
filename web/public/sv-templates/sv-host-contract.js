@@ -98,4 +98,82 @@
     var m = /(?:^|;\s*)sv_props_v1=([^;]+)/.exec(D.cookie || ''); if (m) { try { return JSON.parse(decodeURIComponent(m[1])); } catch (_) {} }
     return {};
   };
+
+  /* ---- Step 1: empty-box flag (MTO hides its sticky bar while Active Box is 0/6) ---- */
+  function boxCount() {
+    var st = G.SVEcoStore; if (!st || typeof st.getState !== 'function') return -1;
+    try {
+      var x = st.getState(), bx = (x.boxes || []).filter(function (b) { return b && b.box_id === x.active_box_id; })[0] || (x.boxes || [])[0];
+      return bx && bx.slots ? bx.slots.filter(function (i) { return i && i.isPrivilegeCompanion !== true && i.is_privilege_companion !== true; }).length : 0;
+    } catch (_) { return -1; }
+  }
+  function syncBoxFlag() { var n = boxCount(); if (n < 0) return; D.documentElement.setAttribute('data-sv-box-empty', n === 0 ? 'true' : 'false'); }
+  G.addEventListener('sv:eco:change', syncBoxFlag);
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', syncBoxFlag); else syncBoxFlag();
+  G.setTimeout(syncBoxFlag, 400);
+
+  /* ---- Step 1: warm-paper image skeleton states (no coral / broken-image blocks) ---- */
+  function skel(img) {
+    if (!img || img.__svSkel) return; img.__svSkel = 1;
+    if (img.complete && img.naturalWidth > 0) return;
+    if (img.complete && img.naturalWidth === 0 && img.currentSrc) { img.setAttribute('data-sv-img-failed', 'true'); return; }
+    img.classList.add('is-sv-skel');
+    img.addEventListener('load', function () { img.classList.remove('is-sv-skel'); img.removeAttribute('data-sv-img-failed'); });
+    img.addEventListener('error', function () { img.classList.remove('is-sv-skel'); img.setAttribute('data-sv-img-failed', 'true'); });
+  }
+  function skelAll(root) { (root || D).querySelectorAll('main img').forEach(skel); }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', function () { skelAll(); }); else skelAll();
+  try { new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType !== 1) return; if (n.tagName === 'IMG') skel(n); else if (n.querySelectorAll) n.querySelectorAll('img').forEach(skel); }); }); }).observe(D.documentElement, { childList: true, subtree: true }); } catch (_) {}
+
+  /* ---- Step 1: Customer Help FAB guard — keeps the FAB >= 16px clear of Z1 prices / option cards ---- */
+  var FG = host.fabGuard = { dy: 0, runs: 0, pending: false };
+  var Z1_SEL = '[data-sv-zone="z1" i],[data-sv-zone="Z1"],[data-sv-price],.sv-bundle-priv-bar,.sv-bundle-quote-strip,.sv-pdp-cta-primary,[data-sv-pdp-add-cart]';
+  var TXT_SEL = 'main p,main h1,main h2,main h3,main li,main strong,main label,main summary,main button,main a,main select,main input';
+  var GUARD_SEL = Z1_SEL + ',' + TXT_SEL;
+  function inter(a, b, pad) { return a.left < b.right + pad && a.right > b.left - pad && a.top < b.bottom + pad && a.bottom > b.top - pad; }
+  function guardRun() {
+    FG.pending = false; FG.runs++;
+    var fab = D.querySelector('.sv-help-fab'); if (!fab || fab.hidden) return;
+    var vh = G.innerHeight || 800, r = fab.getBoundingClientRect(); if (!r.width) return;
+    var base = { left: r.left, right: r.right, top: r.top - FG.dy, bottom: r.bottom - FG.dy };
+    var dy = 0;
+    var list = [].slice.call(D.querySelectorAll(GUARD_SEL)).filter(function (e) {
+      if (e.closest('.sv-help-fab,.sv-help-drawer,[hidden]')) return false;
+      var b = e.getBoundingClientRect();
+      if (!(b.width > 0 && b.height > 0 && b.bottom > 0 && b.top < vh)) return false;
+      return G.getComputedStyle(e).position !== 'fixed';
+    }).map(function (e) { var z = e.matches(Z1_SEL); var b = e.getBoundingClientRect(); return { r: b, pad: z ? 16 : 6 }; });
+    for (var i = 0; i < 14; i++) {
+      var cur = { left: base.left, right: base.right, top: base.top + dy, bottom: base.bottom + dy }, hit = null;
+      for (var j = 0; j < list.length; j++) if (inter(cur, list[j].r, list[j].pad)) { hit = list[j]; break; }
+      if (!hit) break;
+      dy = Math.min(dy, hit.r.top - hit.pad - base.bottom);
+    }
+    var yielded = dy < -(vh * 0.5);
+    if (yielded) dy = 0;
+    if (yielded !== !!FG.yielded) { FG.yielded = yielded; if (yielded) fab.setAttribute('data-sv-fab-guard', 'yield'); else fab.removeAttribute('data-sv-fab-guard'); }
+    if (dy !== FG.dy) { FG.dy = dy; fab.style.setProperty('--sv-fab-guard-y', dy + 'px'); }
+  }
+  function guardSched() { if (FG.pending) return; FG.pending = true; (G.requestAnimationFrame || setTimeout)(guardRun); }
+  G.addEventListener('scroll', guardSched, { passive: true }); G.addEventListener('resize', guardSched, { passive: true });
+  D.addEventListener('DOMContentLoaded', guardSched); G.addEventListener('load', function () { setTimeout(guardSched, 600); });
+  G.addEventListener('sv:eco:change', guardSched);
+  /* Probe for verification: max overlap (px) of the FAB with visible text blocks, min distance to Z1 */
+  host.fabProbe = function () {
+    var fab = D.querySelector('.sv-help-fab'); if (!fab || fab.hidden || fab.getAttribute('data-sv-fab-guard') === 'yield') return { present: false, yielded: !!(fab && fab.getAttribute('data-sv-fab-guard') === 'yield'), fabTextOverlapPx: 0, minDistanceToZ1Px: 999 };
+    var r = fab.getBoundingClientRect(), vh = G.innerHeight, over = 0, md = 999;
+    D.querySelectorAll(TXT_SEL + ',[data-sv-price]').forEach(function (e) {
+      if (e.closest('.sv-help-fab,.sv-help-drawer')) return;
+      var b = e.getBoundingClientRect(); if (!b.width || b.bottom < 0 || b.top > vh) return;
+      var ox = Math.min(r.right, b.right) - Math.max(r.left, b.left), oy = Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top);
+      if (ox > 0 && oy > 0) over = Math.max(over, Math.min(ox, oy));
+    });
+    D.querySelectorAll(Z1_SEL).forEach(function (e) {
+      if (e.closest('.sv-help-fab,.sv-help-drawer,[hidden]')) return;
+      var b = e.getBoundingClientRect(); if (!b.width || b.bottom < 0 || b.top > vh) return;
+      var dx = Math.max(b.left - r.right, r.left - b.right, 0), dy2 = Math.max(b.top - r.bottom, r.top - b.bottom, 0);
+      md = Math.min(md, Math.round(Math.hypot(dx, dy2)));
+    });
+    return { present: true, fabTextOverlapPx: Math.round(over), minDistanceToZ1Px: md, guardDy: FG.dy };
+  };
 })(window);

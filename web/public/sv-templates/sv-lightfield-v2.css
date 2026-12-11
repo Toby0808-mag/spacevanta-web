@@ -7,11 +7,11 @@
  * ========================================================================== */
 
 @font-face {
-  font-family: "SV Display Serif";
-  src: local("Iowan Old Style"), local("Palatino Linotype"), local("Palatino"), local("Georgia");
+  font-family: "SV Fraunces Fallback";
+  src: local("Georgia"), local("Iowan Old Style"), local("Palatino Linotype");
   font-display: swap;
-  size-adjust: 97%;
-  ascent-override: 92%;
+  size-adjust: 103%;
+  ascent-override: 93%;
   descent-override: 24%;
   line-gap-override: 0%;
 }
@@ -33,7 +33,7 @@
     --sv-lf-datum: color-mix(in srgb, var(--sv-silver, rgb(219, 217, 218)) 72%, transparent);
     --sv-lf-warm: color-mix(in srgb, var(--sv-paper, rgb(247, 241, 231)) 88%, rgb(255, 236, 205));
     --sv-lf-contact: color-mix(in srgb, var(--sv-ink, rgb(37, 35, 33)) 9%, transparent);
-    --sv-lf-display: "SV Display Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --sv-lf-display: "SV Fraunces", "SV Fraunces Fallback", Georgia, serif;
     --sv-lf-sans: "SV Sans Metric", "Helvetica Neue", Arial, system-ui, sans-serif;
   }
 
@@ -65,7 +65,8 @@
   }
 
   /* ---- Zero-CLS: head-level critical mirror of tpl-bundle.css (body-linked sheets arrive after first paint) ---- */
-  .sv-bundle-quote-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 14px; border-radius: var(--sv-radius-sm); background: var(--sv-surface-warm); border: 1px solid var(--sv-border-warm); font-size: 12px; box-sizing: border-box; }
+  .sv-bundle-quote-strip[hidden] { display: none; }
+  .sv-bundle-quote-strip { display: block; line-height: 1.5; text-wrap: pretty; padding: 10px 14px; border-radius: var(--sv-radius-sm); background: var(--sv-surface-warm); border: 1px solid var(--sv-border-warm); font-size: 12px; box-sizing: border-box; }
   .sv-bundle-priv-bar { margin-top: 16px; margin-bottom: 16px; padding: 12px 16px; min-height: 68px; box-sizing: border-box; contain: layout style; border-radius: 12px; border: 1px solid var(--sv-border-warm); border-left: 3px solid var(--sv-seam); background: var(--sv-surface-warm); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; font-size: 13px; line-height: 1.45; }
   .sv-bundle-priv-bar[hidden] { display: flex; visibility: hidden; pointer-events: none; }
   [data-sv-template="bundle-studio-v2"] .sv-bundle-seo-mobile { display: none; }
@@ -166,7 +167,7 @@
   [data-sv-template="privilege-v2"] h1, [data-sv-template="privilege-v2"] h2,
   [data-sv-editorial-display="true"] {
     font-family: var(--sv-lf-display);
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: -0.012em;
     text-wrap: balance;
   }
@@ -195,5 +196,81 @@
   @media (prefers-reduced-motion: reduce) {
     main#MainContent::after { transform: none; }
     .sv-vision-beacon-band .sv-vision-portal-trigger__seam { transform: none; }
+  }
+
+  /* ================= Step 1 foundation ================= */
+  /* 1. Display serif on every template (metric-matched local face; see @font-face above) */
+  main#MainContent :is(h1, h2),
+  main#MainContent [data-sv-editorial-display="true"],
+  main#MainContent .sv-pdp-title, main#MainContent .sv-section-h2 {
+    font-family: var(--sv-lf-display);
+    font-weight: 600;
+    letter-spacing: -0.012em;
+  }
+
+  /* 2. Warm-paper skeleton replaces any coral / broken image block (classes set by sv-host-contract.js) */
+  main#MainContent img { background-color: var(--sv-paper-subtle, rgb(237, 229, 216)); }
+  main#MainContent img.is-sv-skel,
+  main#MainContent img[data-sv-img-failed] {
+    background-image: linear-gradient(100deg, transparent 35%, color-mix(in srgb, var(--sv-lf-warm) 65%, transparent) 50%, transparent 65%);
+    background-size: 220% 100%;
+    color: transparent;
+  }
+  main#MainContent img[data-sv-img-failed] { object-fit: cover; }
+  @media (prefers-reduced-motion: no-preference) {
+    main#MainContent img.is-sv-skel { animation: sv-skel-sweep 1800ms ease-in-out infinite; }
+  }
+  @keyframes sv-skel-sweep { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+
+  /* 3. Card art: locked ratio, always full-bleed cover (no inset letterboxing) */
+  main#MainContent .sv-editorial-figure__art { aspect-ratio: 4 / 3; overflow: hidden; }
+  main#MainContent .sv-editorial-figure__art img,
+  main#MainContent .sv-editorial-figure__art img.sv-real-photo--clean-studio {
+    width: 100%; height: 100%; object-fit: cover; padding: 0; box-sizing: border-box; mix-blend-mode: normal;
+  }
+  main#MainContent .sv-cart-thumb { width: 44px; height: 44px; aspect-ratio: 1 / 1; object-fit: cover; }
+
+  /* 4. PDP: Active Box chip leaves the photograph; collapse bar becomes an Atelier 1px hairline row */
+  main#MainContent[data-sv-template="product"] .sv-pdp-media > .sv-fx-slot-pill { position: static; margin-top: 12px; align-self: flex-start; }
+  main#MainContent .sv-seo-fold {
+    background: transparent; border: 0; border-block: 1px solid var(--sv-silver, rgb(219, 217, 218));
+    border-radius: 0; padding: 0;
+  }
+  main#MainContent .sv-seo-fold > summary {
+    list-style: none; display: flex; align-items: center; justify-content: space-between;
+    min-height: 44px; padding: 0 4px; font-weight: 600; cursor: pointer;
+  }
+  main#MainContent .sv-seo-fold > summary::-webkit-details-marker { display: none; }
+  main#MainContent .sv-seo-fold > summary::after { content: "+"; font-weight: 400; font-size: 18px; }
+  main#MainContent .sv-seo-fold[open] > summary::after { content: "\2212"; }
+  main#MainContent .sv-seo-fold > summary:focus-visible { outline: 2px solid var(--sv-seam, rgb(29, 107, 255)); outline-offset: 2px; }
+  main#MainContent .sv-seo-fold > :not(summary) { padding: 4px 4px 16px; }
+
+  /* 5. MTO: hide the sticky Active Box bar while the box is empty; reserve safe bottom space when it shows */
+  html[data-sv-box-empty="true"] main#MainContent[data-sv-template="mto"] .sv-z1-hud,
+  html[data-sv-box-empty="true"] main#MainContent[data-sv-template="made-to-order"] .sv-z1-hud { display: none; }
+  html[data-sv-box-empty="false"] main#MainContent[data-sv-template="mto"],
+  html[data-sv-box-empty="false"] main#MainContent[data-sv-template="made-to-order"] { padding-bottom: calc(62px + 16px + env(safe-area-inset-bottom, 0px)); }
+  @media (max-width: 959px) {
+    main#MainContent[data-sv-template="bundles"] { padding-bottom: calc(62px + 24px + env(safe-area-inset-bottom, 0px)); }
+  }
+
+  /* 6. Customer Help FAB guard offset (computed by sv-host-contract.js; frozen help runtime untouched) */
+  html .sv-help-fab { transform: translate3d(0, calc(var(--sv-help-fab-lift, 0px) + var(--sv-fab-guard-y, 0px)), 0); }
+
+  /* Cart: [hidden] regions must stay collapsed from first paint (late body sheets used to un-hide them for a frame) */
+  main#MainContent .sv-cart-fsp-card[hidden],
+  main#MainContent .sv-cart-sea-promo[hidden],
+  main#MainContent .sv-cart-uk-ruler[hidden],
+  main#MainContent [data-sv-template="cart-v2"] [hidden] { display: none; }
+
+  /* FAB yields (fades out) only when no clear spot exists inside half a viewport; reappears when clear */
+  html .sv-help-fab[data-sv-fab-guard="yield"] { opacity: 0; pointer-events: none; }
+
+  /* Mobile Bundle/MTO host: stage + meta row sized by content so the "Open Spatial Box" CTA is never overlapped by the quote strip */
+  @media (max-width: 959px) {
+    main#MainContent [data-sv-capsule] .sv-msp-ambient--frameless { height: auto; min-height: 0; grid-template-rows: 290px auto; }
+    main#MainContent [data-sv-capsule="bundle"], main#MainContent [data-sv-capsule="mto"] { --sv-capsule-h: calc(290px + 150px); height: auto; }
+    main#MainContent [data-sv-capsule] .sv-msp-ambient-meta { padding: 8px 4px 12px; }
   }
 }

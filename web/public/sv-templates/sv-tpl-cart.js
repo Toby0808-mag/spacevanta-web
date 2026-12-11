@@ -60,6 +60,8 @@
       samples: [],
       selectedSampleId: '',
       standalone: isInitCa ? DEFAULT_CA_STANDALONE : DEFAULT_STANDALONE,
+      qty: {},
+      removed: {},
       bundleQuote: null,
       markers: {
         combine: false,
@@ -69,6 +71,17 @@
         seaCarrier: ''
       }
     }, function (prev, action) {
+      if (action.type === 'SET_QTY') {
+        var nq = Object.assign({}, prev.qty || {});
+        var qn = Math.floor(Number(action.qty) || 0);
+        if (qn <= 0) delete nq[action.sku]; else nq[action.sku] = Math.min(9, qn);
+        return Object.assign({}, prev, { qty: nq });
+      }
+      if (action.type === 'REMOVE_STANDALONE') {
+        var rm = Object.assign({}, prev.removed || {});
+        rm[action.sku] = true;
+        return Object.assign({}, prev, { removed: rm });
+      }
       if (action.type === 'SET_SAMPLES') return Object.assign({}, prev, { samples: action.samples });
       if (action.type === 'PICK_SAMPLE') return Object.assign({}, prev, { selectedSampleId: action.sampleId });
       if (action.type === 'SET_QUOTE') return Object.assign({}, prev, { bundleQuote: action.quote });
@@ -447,16 +460,33 @@
           left.appendChild(txt);
           var right = document.createElement('strong');
           right.setAttribute('data-sv-zone', 'z1');
+          var ctr = document.createElement('div');
+          ctr.className = 'sv-cart-row-ctrl';
+          ctr.innerHTML = '<span class="sv-cart-stepper" data-sv-row-stepper>'
+            + '<button type="button" class="sv-cart-qty-btn" data-sv-row-dec aria-label="Decrease quantity">\u2212</button>'
+            + '<span class="sv-cart-qty-val" data-sv-row-qty aria-live="polite">1</span>'
+            + '<button type="button" class="sv-cart-qty-btn" data-sv-row-inc aria-label="Increase quantity">+</button></span>'
+            + '<button type="button" class="sv-cart-remove-btn" data-sv-row-remove>Remove</button>';
           li.appendChild(left);
+          li.appendChild(ctr);
           li.appendChild(right);
           listEl.appendChild(li);
         }
-        var rowKey = [isEager ? 'E' : 'L', it.sku_id, it.price_minor, row.ft || it.fulfillment_type, imgUrl, market].join(':');
+        var rowKey = [isEager ? 'E' : 'L', it.sku_id, it.price_minor, it.qty, row.ft || it.fulfillment_type, imgUrl, market].join(':');
         if (li.getAttribute('data-sv-row-sig') === rowKey) continue;
         li.setAttribute('data-sv-row-sig', rowKey);
         var imgNode = li.querySelector('img.sv-cart-thumb');
         var txtNode = li.querySelector('.sv-cart-item-left > span');
-        var priceNode = li.querySelector('strong');
+        var priceNode = li.querySelector(':scope > strong');
+        var rowQty = Math.max(1, Number(it.qty || 1));
+        li.setAttribute('data-sv-sku', String(it.sku_id));
+        li.setAttribute('data-sv-src', isStandalone ? 'standalone' : 'box');
+        li.setAttribute('data-sv-qty', String(rowQty));
+        li.setAttribute('data-sv-line-minor', String((Number(it.price_minor) || 0) * rowQty));
+        var qtyValEl = li.querySelector('[data-sv-row-qty]');
+        if (qtyValEl) qtyValEl.textContent = String(rowQty);
+        var stepEl = li.querySelector('[data-sv-row-stepper]');
+        if (stepEl) stepEl.hidden = (it.fulfillment_type === 'mto_bespoke');
         if (imgNode) {
           imgNode.alt = it.title || '';
           imgNode.width = 44;
@@ -486,7 +516,7 @@
           priceNode.setAttribute('data-sv-zone', 'z1');
           priceNode.textContent = (isStandalone && it.price_minor === 0)
             ? (s.formatMoney(0, market) + ' Pre-Auth')
-            : s.formatMoney(it.price_minor, market);
+            : s.formatMoney((Number(it.price_minor) || 0) * rowQty, market);
         }
       }
       while (listEl.children.length > rows.length) {
@@ -536,11 +566,25 @@
         markers: { combine: false, regAir: false, mtoAir: false, mergeAllByAir: false, seaCarrier: '' }
       };
 
-      var boxItems = getEffectiveBoxItems(st);
+      /* Single source of truth: every visible line (box + independent) is built once here; totals are derived from the same rows. */
+      var qtyMap = slice.qty || {};
+      var removedMap = slice.removed || {};
+      function lineQty(it, forceOne) {
+        if (forceOne) return 1;
+        var k = String((it && (it.sku_id || it.product_id)) || '');
+        return Math.max(1, Math.min(9, Number(qtyMap[k] || (it && (it.qty || it.quantity)) || 1)));
+      }
+      function lineMinor(it) { return (Number(it && it.price_minor) || 0) * Math.max(1, Number((it && it.qty) || 1)); }
+      var boxItems = getEffectiveBoxItems(st).map(function (it) { return Object.assign({}, it, { qty: lineQty(it) }); });
       var compState = getActiveCompanionState(st, slice, boxItems);
-      var standaloneItems = st.market === 'en-ca'
+      var boxKeys = Object.create(null);
+      boxItems.forEach(function (it) { if (it.sku_id) boxKeys[String(it.sku_id)] = 1; if (it.product_id) boxKeys[String(it.product_id)] = 1; });
+      var standaloneBase = st.market === 'en-ca'
         ? (slice.standalone || []).filter(function (it) { return it && it.fulfillment_type !== 'air_only'; })
         : (slice.standalone || DEFAULT_STANDALONE);
+      var standaloneItems = standaloneBase.filter(function (it) {
+        return it && !removedMap[String(it.sku_id)] && !boxKeys[String(it.sku_id)] && !(it.product_id && boxKeys[String(it.product_id)]);
+      }).map(function (it) { return Object.assign({}, it, { qty: lineQty(it, it.fulfillment_type === 'mto_bespoke') }); });
 
       /* Frame 1 (Fast Summary & Controls <= 15ms) */
       var usSeaWrap = root.querySelector('[data-sv-cart-us-sea-wrap]');
@@ -551,12 +595,14 @@
       var repricedBox = (rt && typeof rt.repriceBoxSlotsForMarket === 'function')
         ? rt.repriceBoxSlotsForMarket(boxItems, st.market, slice.bundleQuote)
         : null;
-      var subtotalMinor = repricedBox
-        ? repricedBox.subtotal_minor
-        : boxItems.reduce(function (sum, it) {
-            var qty = Math.max(1, Number(it.qty || it.quantity || 1));
-            return sum + (it.price_minor || 0) * qty;
-          }, 0);
+      var boxRowItems = (repricedBox && repricedBox.slots) ? repricedBox.slots : boxItems;
+      var standaloneRowItems = standaloneItems.map(function (rawStIt) {
+        return (rt && typeof rt.repriceBoxSlotsForMarket === 'function')
+          ? (Object.assign({}, rt.repriceBoxSlotsForMarket([rawStIt], st.market).slots[0] || rawStIt, { qty: rawStIt.qty }))
+          : rawStIt;
+      });
+      var subtotalMinor = boxRowItems.reduce(function (n, it) { return n + lineMinor(it); }, 0)
+        + standaloneRowItems.reduce(function (n, it) { return n + lineMinor(it); }, 0);
       var discountMinor = repricedBox
         ? repricedBox.discount_minor
         : ((slice.bundleQuote && typeof slice.bundleQuote.discount_minor === 'number') ? slice.bundleQuote.discount_minor : 0);
@@ -564,8 +610,8 @@
       if (rt && typeof rt.syncBoxTotalDisplays === 'function' && repricedBox) {
         rt.syncBoxTotalDisplays(repricedBox);
       }
-      var boxHeaderQty = boxItems.reduce(function (n, it) { return n + Math.max(1, Number((it && (it.qty || it.quantity)) || 1)); }, 0);
-      var standaloneHeaderQty = standaloneItems.reduce(function (n, it) { return n + Math.max(1, Number((it && (it.qty || it.quantity)) || 1)); }, 0);
+      var boxHeaderQty = boxRowItems.reduce(function (n, it) { return n + Math.max(1, Number((it && (it.qty || it.quantity)) || 1)); }, 0);
+      var standaloneHeaderQty = standaloneRowItems.reduce(function (n, it) { return n + Math.max(1, Number((it && (it.qty || it.quantity)) || 1)); }, 0);
       var totalHeaderQty = boxHeaderQty + standaloneHeaderQty;
       if (rt && typeof rt.syncHeaderCartCount === 'function') {
         rt.syncHeaderCartCount(totalHeaderQty);
@@ -677,13 +723,13 @@
         var visibleThumbIdx = 0;
         var boxList = root.querySelector('[data-sv-cart-box-items]');
         if (boxList) {
-          var resolvedBoxRows = boxItems.map(function (it) {
+          var resolvedBoxRows = boxRowItems.map(function (it) {
             var imgUrl = (rt && typeof rt.resolveItemImage === 'function') ? rt.resolveItemImage(it) : it.image;
             var resolvedFt = (rt && typeof rt.resolveItemFulfillment === 'function') ? rt.resolveItemFulfillment(it) : it.fulfillment_type;
             return { it: it, imgUrl: imgUrl || cdnAsset('sv-copy/samples/pool5-monogram-4000k.webp'), ft: resolvedFt };
           });
           var boxSig = resolvedBoxRows.map(function (r, idx) {
-            return [idx < 6 ? 'E' : 'L', r.it.sku_id, r.it.price_minor, r.ft, r.imgUrl, st.market].join(':');
+            return [idx < 6 ? 'E' : 'L', r.it.sku_id, r.it.price_minor, r.it.qty, r.ft, r.imgUrl, st.market].join(':');
           }).join('|');
           if (boxList.getAttribute('data-sv-list-sig') !== boxSig) {
             boxList.setAttribute('data-sv-list-sig', boxSig);
@@ -695,21 +741,33 @@
 
         var standaloneList = root.querySelector('[data-sv-cart-standalone-items]');
         if (standaloneList) {
-          var resolvedStandaloneRows = standaloneItems.map(function (rawStIt) {
-            var it = (rt && typeof rt.repriceBoxSlotsForMarket === 'function')
-              ? (rt.repriceBoxSlotsForMarket([rawStIt], st.market).slots[0] || rawStIt)
-              : rawStIt;
-            var sImgUrl = (rt && typeof rt.resolveItemImage === 'function') ? rt.resolveItemImage(it) : it.image;
+          var resolvedStandaloneRows = standaloneRowItems.map(function (it) {
+            var sImgUrl = (it.fulfillment_type === 'mto_bespoke' && it.image) ? it.image
+              : ((rt && typeof rt.resolveItemImage === 'function') ? rt.resolveItemImage(it) : it.image);
             return { it: it, imgUrl: sImgUrl || cdnAsset(it.fulfillment_type === 'air_only' ? 'sv-copy/samples/scene-choco-4000k.webp' : 'sv-copy/samples/pool5-monogram-4000k.webp') };
           });
           var standaloneSig = resolvedStandaloneRows.map(function (r, idx) {
-            return [(visibleThumbIdx + idx) < 6 ? 'E' : 'L', r.it.sku_id, r.it.price_minor, r.it.fulfillment_type, r.imgUrl, st.market].join(':');
+            return [(visibleThumbIdx + idx) < 6 ? 'E' : 'L', r.it.sku_id, r.it.price_minor, r.it.qty, r.it.fulfillment_type, r.imgUrl, st.market].join(':');
           }).join('|');
           if (standaloneList.getAttribute('data-sv-list-sig') !== standaloneSig) {
             standaloneList.setAttribute('data-sv-list-sig', standaloneSig);
             visibleThumbIdx = patchItemList(standaloneList, resolvedStandaloneRows, st.market, visibleThumbIdx, true);
           }
         }
+
+        (function auditCart() {
+          var rowsEls = root.querySelectorAll('li[data-sv-sku]');
+          var qtySum = 0, billable = 0;
+          Array.prototype.forEach.call(rowsEls, function (li) {
+            qtySum += Number(li.getAttribute('data-sv-qty')) || 0;
+            billable += Number(li.getAttribute('data-sv-line-minor')) || 0;
+          });
+          var subNode = root.querySelector('[data-sv-cart-subtotal]');
+          var okAudit = qtySum === totalHeaderQty && billable === subtotalMinor
+            && (!subNode || subNode.textContent === s.formatMoney(billable, st.market));
+          root.setAttribute('data-sv-cart-reconciled', okAudit ? 'true' : 'false');
+          global.__svCartAudit = { ok: okAudit, rows: rowsEls.length, visibleQtySum: qtySum, headerQty: totalHeaderQty, billableMinor: billable, subtotalMinor: subtotalMinor, subtotalText: subNode ? subNode.textContent : '' };
+        })();
 
         var zeroCurrEl = root.querySelector('[data-sv-cart-zero-currency]');
         if (zeroCurrEl) zeroCurrEl.textContent = s.formatMoney(0, st.market);
@@ -1010,6 +1068,26 @@
 
     d.registerTemplate('cart-v2', {
       mount: function () {
+        root.addEventListener('click', function (e) {
+          var b = e.target && e.target.closest ? e.target.closest('[data-sv-row-dec],[data-sv-row-inc],[data-sv-row-remove]') : null;
+          if (!b) return;
+          var li = b.closest('li[data-sv-sku]');
+          if (!li) return;
+          var sku = li.getAttribute('data-sv-sku');
+          var src = li.getAttribute('data-sv-src');
+          var cur = Number(li.getAttribute('data-sv-qty')) || 1;
+          var stNow = s.getState();
+          function removeRow() {
+            if (src === 'box') { s.removeSlot(sku, stNow.active_box_id); s.dispatchSlice('cartView', { type: 'SET_QTY', sku: sku, qty: 0 }); }
+            else s.dispatchSlice('cartView', { type: 'REMOVE_STANDALONE', sku: sku });
+          }
+          if (b.hasAttribute('data-sv-row-remove')) removeRow();
+          else if (b.hasAttribute('data-sv-row-inc')) { if (cur < 9) s.dispatchSlice('cartView', { type: 'SET_QTY', sku: sku, qty: cur + 1 }); }
+          else if (cur > 1) s.dispatchSlice('cartView', { type: 'SET_QTY', sku: sku, qty: cur - 1 });
+          else removeRow();
+          scheduleRender();
+          setTimeout(function () { triggerCartShippingQuote(true); }, 0);
+        });
         Array.prototype.forEach.call(root.querySelectorAll('[data-sv-marker-toggle]'), function (cb) {
           cb.addEventListener('change', function () {
             var key = cb.getAttribute('data-sv-marker-toggle');

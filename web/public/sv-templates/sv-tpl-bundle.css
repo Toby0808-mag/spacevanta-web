@@ -112,11 +112,12 @@
     margin-block: 10px;
   }
 
+  .sv-bundle-quote-strip[hidden] { display: none; }
+
   .sv-bundle-quote-strip {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
+    display: block;
+    line-height: 1.5;
+    text-wrap: pretty;
     padding: 10px 14px;
     border-radius: var(--sv-radius-sm);
     background: var(--sv-surface-warm);
