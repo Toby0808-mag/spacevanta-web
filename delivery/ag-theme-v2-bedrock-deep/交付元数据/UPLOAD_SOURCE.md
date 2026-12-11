@@ -125,3 +125,9 @@ NOTE: Theme v2.0 唯一统一源地基主线（ag/theme-v2-bedrock-deep 三源�
 - 目标分支: `ag/theme-v2-bedrock-deep`（本地提交 e3709dc 起，未切 `main`，未 push）
 - 交付物: `verify/ag/VERIFY_BEDROCK_V12_HOST.md`、`verify/ag/bedrock_v12_host_lightfield_report.json`、`verify/ag/GATE_AND_DIFF_RECEIPT_BEDROCK_V12_HOST.txt`、`verify/ag/screenshots/bedrock-v12/*`（9 张）、`packages/SpaceVanta_Bedrock_v1.2_HostReady_ShoplineLiveTest_e3709dc.zip`
 - 诚实声明: 测量来自本地 Sline-lite 模拟器；桌面 CLS、长任务、4x/4K 全 13 模版、INP/空闲帧等项未达标或未测，详见 VERIFY 文件。
+
+## Step 1 Foundation & P0 Fix 交付登记
+- 上传人/施工方: Antigravity (FE)
+- 目标分支: `ag/theme-v2-bedrock-deep`（基于 9c5e6ad，本地提交，未切 `main`，未 push）
+- 交付物: `verify/ag/VERIFY_STEP1_FOUNDATION.md`、`verify/ag/step1_perf_reconciliation_report.json`、`verify/ag/GATE_AND_DIFF_RECEIPT_STEP1.txt`、`verify/ag/screenshots/step1/*`（4 张）
+- 诚实声明: 本地 Sline-lite 模拟测量；长任务未清零、桌面 CLS 仍有少量非零，详见 VERIFY 文件。未打最终 Shopline ZIP（按令先验地基）。

@@ -1,7 +1,7 @@
 # Antigravity 代码清单：模板「page」内部代码
 
 PULLED_SHA: 9fa332377ad944303a2d410b74ec473ce53ab943
-UPDATED_AT: 2026-12-11 12:33
+UPDATED_AT: 2026-12-11 14:29
 UPDATED_BY: ag/theme-v2-bedrock-deep
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
@@ -42,11 +42,11 @@ FILE|web/templates/page.trust-policy.json|e12e1f0f21c7|bdca0d2|-|ag
 
 ## 3. 变更记录
 <!-- CHANGES -->
-CHG|2026-12-11 07:14|ag/theme-v2-bedrock-deep|Bedrock-V11-Production|A:web/templates/page.about.json M:web/templates/page.bundles.json A:web/templates/page.contact.json A:web/templates/page.json M:web/templates/page.lab-reports.json M:web/templates/page.mto.json M:web/templates/page.privilege.json M:web/templates/page.routines.json A:web/templates/page.scene.json M:web/templates/page.trust-policy.json
 CHG|2026-12-11 07:18|ag/theme-v2-bedrock-deep|Bedrock-V11-Production|A:web/templates/page.about.json M:web/templates/page.bundles.json A:web/templates/page.contact.json A:web/templates/page.json M:web/templates/page.lab-reports.json M:web/templates/page.mto.json M:web/templates/page.privilege.json M:web/templates/page.routines.json A:web/templates/page.scene.json M:web/templates/page.trust-policy.json
 CHG|2026-12-11 07:19|ag/theme-v2-bedrock-deep|Bedrock-V11-Production|A:web/templates/page.about.json M:web/templates/page.bundles.json A:web/templates/page.contact.json A:web/templates/page.json M:web/templates/page.lab-reports.json M:web/templates/page.mto.json M:web/templates/page.privilege.json M:web/templates/page.routines.json A:web/templates/page.scene.json M:web/templates/page.trust-policy.json
 CHG|2026-12-11 07:30|ag/theme-v2-bedrock-deep|Bedrock-V11-Production|A:web/templates/page.about.json M:web/templates/page.bundles.json A:web/templates/page.contact.json A:web/templates/page.json M:web/templates/page.lab-reports.json M:web/templates/page.mto.json M:web/templates/page.privilege.json M:web/templates/page.routines.json A:web/templates/page.scene.json M:web/templates/page.trust-policy.json
 CHG|2026-12-11 12:33|ag/theme-v2-bedrock-deep|-|A:web/templates/page.about.json M:web/templates/page.bundles.json A:web/templates/page.contact.json A:web/templates/page.json M:web/templates/page.lab-reports.json M:web/templates/page.mto.json M:web/templates/page.privilege.json M:web/templates/page.routines.json A:web/templates/page.scene.json M:web/templates/page.trust-policy.json
+CHG|2026-12-11 14:29|ag/theme-v2-bedrock-deep|-|A:web/templates/page.about.json M:web/templates/page.bundles.json A:web/templates/page.contact.json A:web/templates/page.json M:web/templates/page.lab-reports.json M:web/templates/page.mto.json M:web/templates/page.privilege.json M:web/templates/page.routines.json A:web/templates/page.scene.json M:web/templates/page.trust-policy.json
 <!-- /CHANGES -->
 
 ## 4. 拉取记录

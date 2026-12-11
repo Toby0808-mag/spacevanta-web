@@ -1,0 +1,4 @@
+STEP 1 FOUNDATION — GATE AND DIFF RECEIPT
+baseline for locks: 92d00c6 ; step-1 base: 9c5e6ad
+
+STRICT_HEX=1 bash scripts/check_gates.sh main HEAD ag/theme-v2-bedrock-deep:
