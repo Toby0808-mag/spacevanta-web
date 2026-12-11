@@ -146,16 +146,23 @@
 
   .sv-scene-drawer__title {
     font-size: 20px;
+    line-height: 1.2;
+    min-block-size: 2.4em;
     margin: 4px 0 8px;
   }
 
+  [data-sv-scene-hs-tag] { min-block-size: 28px; }
+
   .sv-scene-pack-toggle {
+    min-block-size: 44px;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
   }
 
   .sv-scene-pack-btn {
+    min-block-size: 44px;
+    line-height: 1.25;
     padding: 8px 10px;
     border-radius: 8px;
     border: 1px solid var(--sv-border-warm);

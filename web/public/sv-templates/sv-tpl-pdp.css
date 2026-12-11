@@ -371,6 +371,13 @@
     display: block;
   }
 
+  .sv-pdp-seq-hero img,
+  .sv-pdp-thumb img {
+    object-fit: contain;
+    object-position: center;
+    background: var(--sv-paper-subtle);
+  }
+
   [data-sv-template="pdp-v2"] .sv-real-photo {
     filter: brightness(0.982) contrast(0.996);
     background: var(--sv-surface-warm);

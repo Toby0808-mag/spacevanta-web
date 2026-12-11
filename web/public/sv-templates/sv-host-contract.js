@@ -121,42 +121,87 @@
     img.addEventListener('load', function () { img.classList.remove('is-sv-skel'); img.removeAttribute('data-sv-img-failed'); });
     img.addEventListener('error', function () { img.classList.remove('is-sv-skel'); img.setAttribute('data-sv-img-failed', 'true'); });
   }
-  function skelAll(root) { (root || D).querySelectorAll('main img').forEach(skel); }
-  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', function () { skelAll(); }); else skelAll();
-  try { new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType !== 1) return; if (n.tagName === 'IMG') skel(n); else if (n.querySelectorAll) n.querySelectorAll('img').forEach(skel); }); }); }).observe(D.documentElement, { childList: true, subtree: true }); } catch (_) {}
+  var imageQueue = new Set(), imageSlicePending = false;
+  function runImageSlice() {
+    var deadline = G.performance.now() + 12;
+    for (var img of imageQueue) {
+      imageQueue.delete(img);
+      if (img.isConnected) skel(img);
+      if (G.performance.now() >= deadline) break;
+    }
+    if (imageQueue.size) scheduleImages();
+    else imageSlicePending = false;
+  }
+  function scheduleImages() {
+    if (G.requestIdleCallback) G.requestIdleCallback(runImageSlice, { timeout: 350 });
+    else G.requestAnimationFrame(function () { G.setTimeout(runImageSlice, 0); });
+  }
+  function queueImages(root) {
+    if (root.matches && root.matches('img')) imageQueue.add(root);
+    root.querySelectorAll('img').forEach(function (img) { imageQueue.add(img); });
+    if (!imageSlicePending && imageQueue.size) {
+      imageSlicePending = true;
+      afterLcp(scheduleImages);
+    }
+  }
+  function watchImages() {
+    var root = D.querySelector('main');
+    if (!root) return;
+    queueImages(root);
+    if (!G.MutationObserver) return;
+    new G.MutationObserver(function (records) {
+      records.forEach(function (record) {
+        record.addedNodes.forEach(function (node) { if (node.nodeType === 1) queueImages(node); });
+      });
+    }).observe(root, { childList: true, subtree: true });
+  }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', watchImages); else watchImages();
 
-  /* ---- Step 1: Customer Help FAB guard — keeps the FAB >= 16px clear of Z1 prices / option cards ---- */
+  /* Customer Help clears text, LOCK-Z1, and the full outline of marked banners. */
   var FG = host.fabGuard = { dy: 0, runs: 0, pending: false };
-  var Z1_SEL = '[data-sv-zone="z1" i],[data-sv-zone="Z1"],[data-sv-price],.sv-bundle-priv-bar,.sv-bundle-quote-strip,.sv-pdp-cta-primary,[data-sv-pdp-add-cart]';
+  var Z1_SEL = '[data-sv-zone="z1" i],[data-sv-z-zone="z1" i],[data-sv-price],.sv-bundle-priv-bar,.sv-bundle-quote-strip,.sv-pdp-cta-primary,[data-sv-pdp-add-cart]';
   var TXT_SEL = 'main p,main h1,main h2,main h3,main li,main strong,main label,main summary,main button,main a,main select,main input';
-  var GUARD_SEL = Z1_SEL + ',' + TXT_SEL;
-  function inter(a, b, pad) { return a.left < b.right + pad && a.right > b.left - pad && a.top < b.bottom + pad && a.bottom > b.top - pad; }
+  var CARD_SEL = '[data-sv-fab-clearance]';
+  var GUARD_SEL = Z1_SEL + ',' + TXT_SEL + ',' + CARD_SEL;
+  function inter(a, b, pad) {
+    return a.left < b.right + pad && a.right > b.left - pad && a.top < b.bottom + pad && a.bottom > b.top - pad;
+  }
+  function guardRects(fabRect, vh) {
+    var list = [];
+    D.querySelectorAll(GUARD_SEL).forEach(function (el) {
+      if (el.closest('.sv-help-drawer,[hidden]')) return;
+      var b = el.getBoundingClientRect();
+      if (!(b.width > 0 && b.height > 0 && b.bottom > 0 && b.top < vh)) return;
+      var z1 = el.matches(Z1_SEL), card = el.matches(CARD_SEL), pad = z1 ? 16 : 6;
+      if (fabRect.right <= b.left - pad || fabRect.left >= b.right + pad) return;
+      if (G.getComputedStyle(el).visibility === 'hidden') return;
+      list.push({ rect: b, pad: pad, card: card });
+    });
+    return list.sort(function (a, b) { return b.rect.top - b.pad - (a.rect.top - a.pad); });
+  }
   function guardRun() {
     FG.pending = false; FG.runs++;
     var fab = D.querySelector('.sv-help-fab'); if (!fab || fab.hidden) return;
     var vh = G.innerHeight || 800, r = fab.getBoundingClientRect(); if (!r.width) return;
     var base = { left: r.left, right: r.right, top: r.top - FG.dy, bottom: r.bottom - FG.dy };
     var dy = 0;
-    var list = [].slice.call(D.querySelectorAll(GUARD_SEL)).filter(function (e) {
-      if (e.closest('.sv-help-fab,.sv-help-drawer,[hidden]')) return false;
-      var b = e.getBoundingClientRect();
-      if (!(b.width > 0 && b.height > 0 && b.bottom > 0 && b.top < vh)) return false;
-      return G.getComputedStyle(e).position !== 'fixed';
-    }).map(function (e) { var z = e.matches(Z1_SEL); var b = e.getBoundingClientRect(); return { r: b, pad: z ? 16 : 6 }; });
-    for (var i = 0; i < 14; i++) {
-      var cur = { left: base.left, right: base.right, top: base.top + dy, bottom: base.bottom + dy }, hit = null;
-      for (var j = 0; j < list.length; j++) if (inter(cur, list[j].r, list[j].pad)) { hit = list[j]; break; }
-      if (!hit) break;
-      dy = Math.min(dy, hit.r.top - hit.pad - base.bottom);
-    }
-    var yielded = dy < -(vh * 0.5);
+    guardRects(base, vh).forEach(function (hit) {
+      var candidate = { left: base.left, right: base.right, top: base.top + dy, bottom: base.bottom + dy };
+      if (inter(candidate, hit.rect, hit.pad)) dy = hit.rect.top - hit.pad - base.bottom;
+    });
+    var yielded = dy < -(vh * 0.5) || base.top + dy < 0;
     if (yielded) dy = 0;
-    if (yielded !== !!FG.yielded) { FG.yielded = yielded; if (yielded) fab.setAttribute('data-sv-fab-guard', 'yield'); else fab.removeAttribute('data-sv-fab-guard'); }
+    if (yielded !== !!FG.yielded) {
+      FG.yielded = yielded;
+      if (yielded) fab.setAttribute('data-sv-fab-guard', 'yield');
+      else fab.removeAttribute('data-sv-fab-guard');
+    }
     if (dy !== FG.dy) { FG.dy = dy; fab.style.setProperty('--sv-fab-guard-y', dy + 'px'); }
   }
   function guardSched() { if (FG.pending) return; FG.pending = true; (G.requestAnimationFrame || setTimeout)(guardRun); }
   G.addEventListener('scroll', guardSched, { passive: true }); G.addEventListener('resize', guardSched, { passive: true });
   D.addEventListener('DOMContentLoaded', guardSched); G.addEventListener('load', function () { setTimeout(guardSched, 600); });
+  D.addEventListener('toggle', guardSched, true);
   G.addEventListener('sv:eco:change', guardSched);
   /* Probe for verification: max overlap (px) of the FAB with visible text blocks, min distance to Z1 */
   host.fabProbe = function () {
@@ -174,6 +219,7 @@
       var dx = Math.max(b.left - r.right, r.left - b.right, 0), dy2 = Math.max(b.top - r.bottom, r.top - b.bottom, 0);
       md = Math.min(md, Math.round(Math.hypot(dx, dy2)));
     });
-    return { present: true, fabTextOverlapPx: Math.round(over), minDistanceToZ1Px: md, guardDy: FG.dy };
+    var cardOverlap = guardRects(r, vh).some(function (hit) { return hit.card && inter(r, hit.rect, 0); });
+    return { present: true, fabTextOverlapPx: Math.round(over), minDistanceToZ1Px: md, fabCardOverlap: cardOverlap, guardDy: FG.dy };
   };
 })(window);

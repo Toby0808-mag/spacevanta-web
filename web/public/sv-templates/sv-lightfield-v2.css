@@ -6,26 +6,26 @@
  * Whitespace is a lit architectural surface, allocated by wave weight (0-100).
  * ========================================================================== */
 
-@font-face {
-  font-family: "SV Fraunces Fallback";
-  src: local("Georgia"), local("Iowan Old Style"), local("Palatino Linotype");
-  font-display: swap;
-  size-adjust: 103%;
-  ascent-override: 93%;
-  descent-override: 24%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "SV Sans Metric";
-  src: local("Helvetica Neue"), local("Arial"), local("Segoe UI");
-  font-display: swap;
-  size-adjust: 100%;
-  ascent-override: 95%;
-  descent-override: 22%;
-  line-gap-override: 0%;
-}
-
 @layer sv.template {
+  @font-face {
+    font-family: "SV Fraunces Fallback";
+    src: local("Georgia"), local("Iowan Old Style"), local("Palatino Linotype");
+    font-display: swap;
+    size-adjust: 103%;
+    ascent-override: 93%;
+    descent-override: 24%;
+    line-gap-override: 0%;
+  }
+  @font-face {
+    font-family: "SV Sans Metric";
+    src: local("Helvetica Neue"), local("Arial"), local("Segoe UI");
+    font-display: swap;
+    size-adjust: 100%;
+    ascent-override: 95%;
+    descent-override: 22%;
+    line-gap-override: 0%;
+  }
+
   :root {
     --sv-flow-x: 0;
     --sv-flow-y: 0;
@@ -74,10 +74,41 @@
     [data-sv-template="bundle-studio-v2"] .sv-bundle-seo-desktop { display: none; }
     [data-sv-template="bundle-studio-v2"] .sv-bundle-seo-mobile { display: block; }
   }
-  /* reserve the JS-filled regions at their measured final heights (3D-live default path) */
-  html:not([data-sv-view-mode="2d"]) [data-sv-template="bundle-studio-v2"] .sv-stage-fusion { min-height: 699px; }
-  @media (max-width: 767px) { html:not([data-sv-view-mode="2d"]) [data-sv-template="bundle-studio-v2"] .sv-stage-fusion { min-height: 677px; } }
+  /* The poster and fallback tray share the same reserved grid row. */
+  [data-sv-stage-fusion] {
+    --sv-stage-block: 528px;
+    display: grid;
+    grid-template-rows: var(--sv-stage-block);
+  }
+  [data-sv-stage-fusion] > [data-sv-capsule],
+  [data-sv-stage-fusion] > .sv-wb25-shell {
+    grid-area: 1 / 1;
+    min-width: 0;
+    min-height: 0;
+    max-height: var(--sv-stage-block);
+    box-sizing: border-box;
+  }
+  [data-sv-stage-fusion] > .sv-wb25-shell {
+    margin-block: 0;
+    overflow: auto;
+    background-color: var(--sv-paper-subtle);
+  }
+  [data-sv-stage-fusion] > .sv-wb25-shell :is([data-sv-bundle-25d-workbench], [data-sv-mto-25d-workbench]):empty::before {
+    content: "";
+    display: block;
+    block-size: calc(var(--sv-stage-block) - 64px);
+    border: 1px solid var(--sv-border-warm);
+    border-radius: var(--sv-radius-sm);
+    background: linear-gradient(120deg, var(--sv-surface-warm), var(--sv-paper-subtle));
+  }
+  [data-sv-bundle-quote-strip] { min-block-size: 40px; }
+  .sv-bundle-priv-bar { min-block-size: 72px; }
   .sv-bundle-dock[data-sv-bundle-dock] { min-height: 406px; }
+  @media (max-width: 959px) {
+    [data-sv-stage-fusion] { --sv-stage-block: 440px; }
+    [data-sv-bundle-quote-strip] { min-block-size: 76px; }
+    .sv-bundle-priv-bar { min-block-size: 154px; }
+  }
 
   /* ---- Light-field: whitespace as lit surface (static pre-composited gradients, no blur) ---- */
   main#MainContent[data-sv-sector="business"] {
@@ -231,7 +262,7 @@
   main#MainContent .sv-cart-thumb { width: 44px; height: 44px; aspect-ratio: 1 / 1; object-fit: cover; }
 
   /* 4. PDP: Active Box chip leaves the photograph; collapse bar becomes an Atelier 1px hairline row */
-  main#MainContent[data-sv-template="product"] .sv-pdp-media > .sv-fx-slot-pill { position: static; margin-top: 12px; align-self: flex-start; }
+  main#MainContent[data-sv-template="product"] .sv-pdp-media > .sv-fx-slot-pill { position: static; margin-top: 12px; min-block-size: 24px; box-sizing: border-box; align-self: flex-start; }
   main#MainContent .sv-seo-fold {
     background: transparent; border: 0; border-block: 1px solid var(--sv-silver, rgb(219, 217, 218));
     border-radius: 0; padding: 0;
@@ -272,5 +303,63 @@
     main#MainContent [data-sv-capsule] .sv-msp-ambient--frameless { height: auto; min-height: 0; grid-template-rows: 290px auto; }
     main#MainContent [data-sv-capsule="bundle"], main#MainContent [data-sv-capsule="mto"] { --sv-capsule-h: calc(290px + 150px); height: auto; }
     main#MainContent [data-sv-capsule] .sv-msp-ambient-meta { padding: 8px 4px 12px; }
+  }
+
+  /* Keep the shared header and its controls stable across late component styles. */
+  html body header.sv-shell-header .sv-header-main {
+    font-family: var(--sv-lf-sans);
+  }
+  html body header.sv-shell-header .sv-brand-wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    line-height: 1;
+    inline-size: 144px;
+    min-block-size: 38px;
+    flex: 0 0 auto;
+  }
+  html body header.sv-shell-header .sv-brand-wordmark [data-sv-brand-img] {
+    position: static;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    transform: none;
+  }
+  html body header.sv-shell-header .sv-header-actions {
+    min-inline-size: 184px;
+    min-block-size: 38px;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+  }
+  html body header.sv-shell-header .sv-cart-trigger {
+    min-inline-size: 78px;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (min-width: 960px) {
+    html body header.sv-shell-header .sv-header-nav {
+      flex: 1 1 0;
+      justify-content: center;
+      min-block-size: 38px;
+      align-content: center;
+    }
+  }
+  @media (max-width: 959px) {
+    html body header.sv-shell-header .sv-brand-wordmark {
+      inline-size: 126px;
+      min-block-size: 28px;
+    }
+    html body header.sv-shell-header .sv-header-actions { min-inline-size: 171px; }
+  }
+  @media (min-width: 2400px) {
+    main#MainContent [data-sv-template="cart-v2"] .sv-cart-layout { min-block-size: 1750px; }
+    footer.sv-shell-footer, footer.sv-shell-footer .sv-footer-group {
+      content-visibility: visible;
+    }
+  }
+
+  /* Fade the MTO poster into the paper plane without changing the stage box. */
+  [data-sv-capsule="mto"] .sv-glass-zback {
+    mask-image: linear-gradient(to bottom, black 90%, transparent);
   }
 }

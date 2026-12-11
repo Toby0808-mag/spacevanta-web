@@ -275,12 +275,12 @@
 
   function syncVerificationBridgeImages(root, rt) {
     var imgs = root.querySelectorAll('.sv-home-bridge__triptych img.sv-real-photo');
-    for (var i = 0; i < imgs.length; i++) {
-      var spec = CLEAN_BRIDGE_MEDIA[i];
-      if (!spec) continue;
-      var im = imgs[i];
-      if (spec.studioBlend) im.classList.add('sv-real-photo--clean-studio');
-      else im.classList.remove('sv-real-photo--clean-studio');
+    var index = 0;
+    function nextImage() {
+      var im = imgs[index];
+      var spec = CLEAN_BRIDGE_MEDIA[index++];
+      if (!im || !spec || !im.isConnected) return;
+      im.classList.toggle('sv-real-photo--clean-studio', spec.studioBlend);
       im.alt = spec.alt;
       im.setAttribute('data-sv-fallback-src', spec.fallback);
       if (rt && typeof rt.apply4kResponsiveImage === 'function') {
@@ -290,7 +290,14 @@
         im.setAttribute('decoding', 'async');
         im.src = spec.url;
       }
+      if (index < imgs.length) queueImage();
     }
+    function queueImage() {
+      if (global.requestIdleCallback) global.requestIdleCallback(nextImage, { timeout: 500 });
+      else setTimeout(nextImage, 16);
+    }
+    if (global.SVCapsuleHost) global.SVCapsuleHost.whenAfterLcp(queueImage);
+    else queueImage();
   }
 
   function ensureSingleHomeFunnel(root) {
@@ -449,7 +456,7 @@
         }
 
         syncVerificationBridgeImages(root, rt);
-        renderActiveScene();
+        renderActiveScene(true);
         ensureSingleHomeFunnel(root);
         var syncHotspots = wireHeroHotspots(root, s);
         root._svSyncHotspots = syncHotspots;

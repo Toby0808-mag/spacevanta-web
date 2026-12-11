@@ -76,8 +76,8 @@
     if (!rt || typeof rt.apply4kResponsiveImage !== 'function') return;
     var fb = cdnAsset('sv-copy/samples/scene-coffee-4000k.webp');
     var mainImg = root.querySelector('[data-sv-pdp-main-img]');
+    var mSrc = mainImg && mainImg.getAttribute('src') || fb;
     if (mainImg) {
-      var mSrc = mainImg.getAttribute('src') || fb;
       rt.apply4kResponsiveImage(mainImg, mSrc, { role: 'pdp-macro', isLcp: true, fallbackSrc: fb });
     }
     var origImg = root.querySelector('[data-sv-pdp-orig-img]');
@@ -95,7 +95,8 @@
     Array.prototype.forEach.call(root.querySelectorAll('[data-sv-pdp-thumb] img'), function (tImg) {
       var btn = tImg.closest ? tImg.closest('[data-sv-pdp-thumb]') : null;
       var rawSrc = tImg.getAttribute('src') || (btn && btn.getAttribute('data-sv-pdp-thumb')) || fb;
-      rt.apply4kResponsiveImage(tImg, rawSrc, { role: 'rail-thumb', fallbackSrc: fb });
+      var fallback = rawSrc === mSrc ? fb : '';
+      rt.apply4kResponsiveImage(tImg, rawSrc, { role: 'rail-thumb', fallbackSrc: fallback });
     });
   }
 
