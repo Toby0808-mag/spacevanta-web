@@ -67,6 +67,27 @@
     }
   };
 
+  function afterPaint(callback) {
+    if (global.requestAnimationFrame) global.requestAnimationFrame(function () { global.setTimeout(callback, 0); });
+    else global.setTimeout(callback, 16);
+  }
+
+  function settleHomeCopy(root) {
+    var nodes = root.querySelectorAll('.sv-copy-reveal:not(.is-settled)');
+    if (typeof global.IntersectionObserver !== 'function') {
+      nodes.forEach(function (node) { node.classList.add('is-settled'); });
+      return;
+    }
+    var observer = new global.IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-settled');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.05 });
+    nodes.forEach(function (node) { observer.observe(node); });
+  }
+
   function syncSeoOverrides() {
     var seoEl = document.querySelector('[data-sv-seo-head]');
     if (!seoEl) return;
@@ -168,12 +189,16 @@
         if (!leadEl.getAttribute('data-sv-default-lead')) {
           leadEl.setAttribute('data-sv-default-lead', leadEl.textContent.trim());
         }
-        leadEl.textContent = isCa
+        var lead = isCa
           ? 'Compact bar tools, stoneware vessels, and 48-hour custom studio pieces built for real apartment counters.'
           : leadEl.getAttribute('data-sv-default-lead');
+        if (leadEl.textContent.trim() !== lead) leadEl.textContent = lead;
       }
       var heroImg = root.querySelector('[data-sv-home-hero-img]');
-      if (heroImg) {
+      if (heroImg) afterPaint(function () {
+        if (!heroImg.isConnected) return;
+        var current = store.getState();
+        var isCa = /^\/en-ca(\/|$)/i.test(global.location.pathname) || (current.market === 'en-ca' && current.ca_month1_gate);
         var rt = global.SVTemplateRuntime;
         var caPoster = cdnAsset('sv-copy/samples/mto-matcha-4000k.webp');
         var heroFallback = isCa ? caPoster : (heroImg.getAttribute('data-sv-fallback-src') || cdnAsset('sv-copy/samples/home-hero-4000k.webp'));
@@ -188,7 +213,7 @@
           heroImg.setAttribute('src', caPoster);
           heroImg.setAttribute('data-sv-fallback-src', caPoster);
         }
-      }
+      });
       var eyebrowEl = root.querySelector('[data-sv-home-hero-eyebrow]');
       if (eyebrowEl && isCa) {
         eyebrowEl.innerHTML = '<span translate="no" class="notranslate">SpaceVanta</span> · DONGGUAN TABLETOP &amp; CRAFT STUDIO';
@@ -248,7 +273,7 @@
       })
       .catch(function () {});
 
-    syncPinsForMarket();
+    afterPaint(syncPinsForMarket);
     return syncPinsForMarket;
   }
 
@@ -315,8 +340,6 @@
   }
 
   function bootHomeTemplate() {
-    var homeRoot = document.querySelector('[data-sv-template="home-v2"]');
-    if (homeRoot) document.documentElement.setAttribute('data-sv-r-level', 'Lv.4_STEADY_WAVE');
     var d = global.SVDriver || (global.SpaceVanta && global.SpaceVanta.driver);
     var s = global.SVEcoStore || (global.SpaceVanta && global.SpaceVanta.ecoStore);
     var rt = global.SVTemplateRuntime;
@@ -334,12 +357,13 @@
 
     d.registerTemplate('home-v2', {
       mount: function (ctx) {
-        syncSeoOverrides();
         var root = ctx.rootEl;
-        if (rt) {
-          rt.runPreflightBreaker();
-          rt.initDesktopWaveAndCopySettle(root);
-        }
+        afterPaint(function () {
+          if (!root.isConnected) return;
+          if (rt) rt.runPreflightBreaker();
+          settleHomeCopy(root);
+          syncSeoOverrides();
+        });
 
         var tabs = root.querySelectorAll('[data-sv-home-scene-tab]');
         var titleEl = root.querySelector('[data-sv-home-scene-title]');
@@ -449,13 +473,16 @@
           });
         }
 
-        syncVerificationBridgeImages(root, rt);
-        renderActiveScene(true);
-        ensureSingleHomeFunnel(root);
         var syncHotspots = wireHeroHotspots(root, s);
         root._svSyncHotspots = syncHotspots;
         root._svLastHotspotMarket = s.getState().market;
         document.documentElement.setAttribute('data-sv-r-level', 'Lv.4_STEADY_WAVE');
+        afterPaint(function () {
+          if (!root.isConnected) return;
+          renderActiveScene(true);
+          ensureSingleHomeFunnel(root);
+          syncVerificationBridgeImages(root, rt);
+        });
         if (rt && typeof rt.fetchShippingV2 === 'function') {
           var schedHomeShip = function () {
             if (global.requestIdleCallback) global.requestIdleCallback(function () { rt.fetchShippingV2(); }, { timeout: 2400 });

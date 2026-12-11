@@ -378,7 +378,7 @@ function schedule() {
 schedule();
 }
 /* These local selection controls give immediate CSS feedback without geometry reads. */
-var NATIVE_PRESS = '[data-sv-pdp-thumb],.sv-scene-pack-btn';
+var NATIVE_PRESS = '[data-sv-pdp-thumb],.sv-scene-pack-btn,.sv-col-pill';
 /* Desktop 24px near-field pre-charge: one rAF-coalesced pointermove, no loop, off on touch / reduced motion */
 var PC = { rects: [], dirty: true, cur: null, pend: false, lx: 0, ly: 0, bound: false };
 function pcBuild() { PC.rects = []; ea(qa(TSEL), function (n) { if (!eligibleControl(n) || n.disabled || n.matches(NATIVE_PRESS)) return; var r = n.getBoundingClientRect(); if (r.width && r.height && r.bottom > -24 && r.top < (G.innerHeight || 0) + 24) PC.rects.push([n, r.left, r.top, r.right, r.bottom]); }); PC.dirty = false; }
