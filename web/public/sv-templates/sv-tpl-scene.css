@@ -173,6 +173,7 @@
     cursor: pointer;
   }
 
+  .sv-scene-pack-btn:active,
   .sv-scene-pack-btn.is-active {
     border-color: var(--sv-seam);
     background: var(--sv-paper-subtle);

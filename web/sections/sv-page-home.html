@@ -5,14 +5,14 @@
 <link rel="stylesheet" href="{{ "sv-templates/sv-tpl-home.css" | asset_url() }}" blocking="render">
 <link rel="stylesheet" href="{{ "sv-templates/sv-tpl-spatial-ascension.css" | asset_url() }}" blocking="render">
 <link rel="stylesheet" href="{{ "sv-templates/sv-surface-debox-v2.css" | asset_url() }}" blocking="render">
-<script defer src="{{ "sv-driver/fx/sv-fx-source-core.js" | asset_url() }}"></script>
+<link rel="preload" as="script" href="{{ "sv-driver/fx/sv-fx-source-core.js" | asset_url() }}" data-sv-shell-controller>
 <template data-sv-shell-script="components" data-sv-shell-src="{{ "sv-driver/fx/component/sv-fx-sfx2-components.js" | asset_url() }}"></template>
-<script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
+<link rel="preload" as="script" href="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}" data-sv-shell-controller>
 <link rel="preload" as="script" href="{{ "sv-templates/sv-tpl-home.js" | asset_url() }}" data-sv-shell-controller>
-<script defer src="{{ "sv-templates/sv-spatial-render-kernel.js" | asset_url() }}"></script>
-<script defer src="{{ "sv-templates/sv-tactile-physics-kernel.js" | asset_url() }}"></script>
-<script defer src="{{ "sv-templates/sv-spatial-preset-registry.js" | asset_url() }}"></script>
-<script defer src="{{ "sv-templates/sv-spatial-foundation-v2.js" | asset_url() }}"></script>
+<link rel="preload" as="script" href="{{ "sv-templates/sv-spatial-render-kernel.js" | asset_url() }}" data-sv-shell-controller>
+<link rel="preload" as="script" href="{{ "sv-templates/sv-tactile-physics-kernel.js" | asset_url() }}" data-sv-shell-controller>
+<link rel="preload" as="script" href="{{ "sv-templates/sv-spatial-preset-registry.js" | asset_url() }}" data-sv-shell-controller>
+<link rel="preload" as="script" href="{{ "sv-templates/sv-spatial-foundation-v2.js" | asset_url() }}" data-sv-shell-controller>
 {{#component "sv-cdn-asset-map" /}}
 
 <div
@@ -217,6 +217,7 @@
             alt="Sunlit Space Vanta morning pour-over tabletop scene"
             width="800"
             height="500"
+            loading="lazy"
             decoding="async"
           >
         </div>

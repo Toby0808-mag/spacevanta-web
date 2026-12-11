@@ -73,12 +73,10 @@
 
     s.registerSlice('sceneView', {
       preset: 'morning-desk',
-      hotspotIdx: 0,
-      packMode: 'original'
+      hotspotIdx: 0
     }, function (prev, action) {
       if (action.type === 'SET_PRESET') return Object.assign({}, prev, { preset: action.preset, hotspotIdx: 0 });
       if (action.type === 'SET_HOTSPOT') return Object.assign({}, prev, { hotspotIdx: action.idx });
-      if (action.type === 'SET_PACK_MODE') return Object.assign({}, prev, { packMode: action.mode });
       return prev;
     });
 
@@ -104,9 +102,25 @@
     var sceneMounted = false;
     var sceneDeferredTimer = 0;
     var lastListSig = '';
+    var packMode = 'original';
+    var currentPackItem = null;
+    var packSummary = root.querySelector('[data-sv-pack-summary]');
+    var packButtons = root.querySelectorAll('[data-sv-pack-mode]');
+
+    function renderPack() {
+      if (!currentPackItem) return;
+      var copy = packMode === 'overlabel' ? currentPackItem.overlabel : currentPackItem.orig;
+      if (packSummary && packSummary.textContent !== copy) packSummary.textContent = copy;
+      Array.prototype.forEach.call(packButtons, function (btn) {
+        var active = btn.getAttribute('data-sv-pack-mode') === packMode;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+    }
+
 
     function render() {
-      var slice = s.getSlice('sceneView') || { preset: 'morning-desk', hotspotIdx: 0, packMode: 'original' };
+      var slice = s.getSlice('sceneView') || { preset: 'morning-desk', hotspotIdx: 0 };
       var st = s.getState();
       var routine = ROUTINES[slice.preset] || ROUTINES['morning-desk'];
       var items = getFilteredItems(routine);
@@ -126,7 +140,6 @@
 
       var poolEl = root.querySelector('[data-sv-scene-hs-pool]');
       var titleEl = root.querySelector('[data-sv-scene-hs-title]');
-      var packEl = root.querySelector('[data-sv-pack-summary]');
       var heroImg = root.querySelector('[data-sv-scene-hero-img]');
       var tagWrap = root.querySelector('[data-sv-scene-hs-tag]');
       if (poolEl && activeItem) poolEl.textContent = POOL_LABELS[activeItem.pool_number] || 'Tabletop';
@@ -198,13 +211,10 @@
         tagWrap.innerHTML = '';
         tagWrap.appendChild(rt.renderFulfillmentBadge(activeItem.fulfillment_type));
       }
-      if (packEl && activeItem) {
-        packEl.textContent = slice.packMode === 'overlabel' ? activeItem.overlabel : activeItem.orig;
+      if (currentPackItem !== activeItem) {
+        currentPackItem = activeItem;
+        renderPack();
       }
-
-      Array.prototype.forEach.call(root.querySelectorAll('[data-sv-pack-mode]'), function (b) {
-        b.classList.toggle('is-active', b.getAttribute('data-sv-pack-mode') === slice.packMode);
-      });
 
       if (deferHeavy) {
         if (sceneDeferredTimer) clearTimeout(sceneDeferredTimer);
@@ -260,9 +270,12 @@
           });
         });
 
-        Array.prototype.forEach.call(root.querySelectorAll('[data-sv-pack-mode]'), function (btn) {
+        Array.prototype.forEach.call(packButtons, function (btn) {
           btn.addEventListener('click', function () {
-            s.dispatchSlice('sceneView', { type: 'SET_PACK_MODE', mode: btn.getAttribute('data-sv-pack-mode') });
+            var mode = btn.getAttribute('data-sv-pack-mode');
+            if (mode === packMode) return;
+            packMode = mode;
+            renderPack();
           });
         });
 

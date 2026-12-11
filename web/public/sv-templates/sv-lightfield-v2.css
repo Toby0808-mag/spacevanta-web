@@ -381,6 +381,18 @@
     justify-content: flex-end;
     flex-wrap: nowrap;
   }
+  html body header.sv-shell-header select.sv-market-select {
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    inline-size: 96px;
+    min-inline-size: 96px;
+    max-inline-size: 96px;
+    block-size: 36px;
+    min-block-size: 36px;
+    padding-block: 0;
+    padding-inline: 8px;
+    font: 600 12px / 1.2 "Helvetica Neue", Arial, sans-serif;
+  }
   html body header.sv-shell-header .sv-cart-trigger {
     min-inline-size: 78px;
     font-variant-numeric: tabular-nums;
@@ -403,6 +415,11 @@
       font-size: 13.5px;
     }
     html body header.sv-shell-header .sv-header-actions { min-inline-size: 171px; }
+    html body header.sv-shell-header select.sv-market-select {
+      inline-size: 87px;
+      min-inline-size: 87px;
+      max-inline-size: 87px;
+    }
   }
   @media (min-width: 2400px) {
     main#MainContent [data-sv-template="cart-v2"] .sv-cart-layout { min-block-size: 1750px; }

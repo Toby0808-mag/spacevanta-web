@@ -19,16 +19,21 @@
     return !!(m && (m.getAttribute('data-sv-trust-mode') === 'policy-lite' || m.getAttribute('data-sv-layout') === 'policy-lite' || m.getAttribute('data-sv-sub-layer') === '4B'));
   }
   if (off() || policyLite()) { st.disabled = true; G.SVFlowField = st; st.getStatus = function () { return st; }; return; }
-  var tx = 0, ty = 0, cx = 0, cy = 0, sv = 0, lastY = G.pageYOffset || 0, lastT = 0, quietSince = 0, raf = 0;
+  var tx = 0, ty = 0, cx = 0, cy = 0, sv = 0, lastY = null, lastT = 0, quietSince = 0, raf = 0;
   var vx = '0', vy = '0', vs = '0';
-  var W = G.innerWidth || 1, H = G.innerHeight || 1;
+  var pointer = null;
   function q(n) { return (Math.round(n * 50) / 50).toFixed(2); }
   function frame(t) {
     var t0 = G.performance ? G.performance.now() : 0;
     st.ticks++; st.lastTickAt = Date.now();
+    if (pointer) {
+      tx = (pointer[0] / (G.innerWidth || 1) - 0.5) * 2;
+      ty = (pointer[1] / (G.innerHeight || 1) - 0.5) * 2;
+      pointer = null;
+    }
     cx += (tx - cx) * 0.14; cy += (ty - cy) * 0.14;
     var y = G.pageYOffset || 0, dt = Math.max(8, t - lastT || 16);
-    var v = Math.min(1, Math.abs(y - lastY) / dt / 3); lastY = y; lastT = t;
+    var v = Math.min(1, (lastY === null ? 0 : Math.abs(y - lastY)) / dt / 3); lastY = y; lastT = t;
     sv += (v - sv) * 0.22; if (sv < 0.01) sv = 0;
     var a = q(cx), b = q(cy), c = q(sv);
     var moving = Math.abs(tx - cx) > 0.004 || Math.abs(ty - cy) > 0.004 || sv > 0.01;
@@ -41,10 +46,9 @@
     raf = G.requestAnimationFrame(frame);
   }
   function wake() { quietSince = G.performance ? G.performance.now() : Date.now(); if (!raf) { st.running = true; raf = G.requestAnimationFrame(frame); } }
-  function onPtr(e) { if (e.pointerType === 'touch') return; tx = (e.clientX / W - 0.5) * 2; ty = (e.clientY / H - 0.5) * 2; wake(); }
+  function onPtr(e) { if (e.pointerType === 'touch') return; pointer = [e.clientX, e.clientY]; wake(); }
   G.addEventListener('pointermove', onPtr, { passive: true }); st.listeners++;
   G.addEventListener('scroll', wake, { passive: true }); st.listeners++;
-  G.addEventListener('resize', function () { W = G.innerWidth || 1; H = G.innerHeight || 1; }, { passive: true }); st.listeners++;
   st.getStatus = function () { return { version: st.version, plugin: st.plugin, ticks: st.ticks, listeners: st.listeners, running: st.running, avgFrameMs: +st.avgMs.toFixed(3), maxFrameMs: +st.maxMs.toFixed(3), idleMsSinceLastTick: Date.now() - st.lastTickAt }; };
   G.SVFlowField = st;
 })(window);

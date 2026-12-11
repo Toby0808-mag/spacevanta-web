@@ -70,106 +70,89 @@ return false;
 function isInsideSeoShell(el) {
 return !!(el && el.closest && el.closest('[data-sv-seo-shell="isolated"]'));
 }
-function finalizeRestState(el) {
-if (!el) return;
-el.classList.remove('is-sv-stagger-settled');
-el.classList.add('is-sv-stagger-rest');
-if (!isInsideSeoShell(el)) {
-el.style.animation = 'none';
-el.style.opacity = '1';
-el.style.transform = 'none';
+var boundSections = new WeakSet();
+var ITEM_SELECTOR = '[data-sv-stagger-item], .sv-editorial-figure, .sv-journal-card, .sv-about-step, .sv-about-steps > li, .sv-home-funnel__item';
+
+function postPaint(work) {
+  if (global.requestAnimationFrame) {
+    global.requestAnimationFrame(function () { global.setTimeout(work, 0); });
+  } else {
+    global.setTimeout(work, 16);
+  }
 }
+
+function revealItems(section, tier) {
+  var items = Array.prototype.filter.call(section.querySelectorAll(ITEM_SELECTOR), function (el) {
+    return !isForbiddenZone(el) && !el.querySelector('[data-sv-lcp="true"]');
+  }).map(function (el) {
+    return { element: el, seo: isInsideSeoShell(el) };
+  });
+  var index = 0;
+  function revealNext() {
+    var item = items[index];
+    var delay = Math.min(index * STEP_MS, MAX_SECTION_MS - 240);
+    var el = item.element;
+    index++;
+    if (el.isConnected) {
+      el.setAttribute('data-sv-stagger-item', 'true');
+      el.setAttribute('data-sv-fx-stagger-item', 'true');
+      el.setAttribute('data-sv-fx-stagger-idx', String(Math.min(index - 1, 5)));
+      el.setAttribute('data-sv-fx-stagger-delay', String(delay));
+      el.setAttribute('data-sv-fx-stagger-state', 'settled');
+      if (!item.seo && tier === 'r3') el.style.setProperty('--sv-stagger-delay', delay + 'ms');
+      el.classList.add('is-sv-stagger-settled');
+      state.settledCount++;
+      function finish() {
+        global.clearTimeout(timer);
+        el.removeEventListener('animationend', finish);
+        el.classList.remove('is-sv-stagger-settled');
+        el.classList.add('is-sv-stagger-rest');
+      }
+      var timer = global.setTimeout(finish, tier === 'r3' ? delay + 270 : 240);
+      el.addEventListener('animationend', finish, { once: true });
+    }
+    if (index < items.length) postPaint(revealNext);
+  }
+  if (items.length) postPaint(revealNext);
 }
-function settleItem(el, immediate) {
-if (!el || el.getAttribute('data-sv-fx-stagger-state') === 'settled') return;
-el.setAttribute('data-sv-fx-stagger-state', 'settled');
-el.classList.add('is-sv-stagger-settled');
-if (!isInsideSeoShell(el)) {
-el.style.opacity = '';
-el.style.transform = 'none';
-}
-state.settledCount++;
-if (immediate || getTier() === 'r1') {
-finalizeRestState(el);
-return;
-}
-var delay = Number(el.getAttribute('data-sv-fx-stagger-delay') || 0) || 0;
-var done = false;
-var finish = function () {
-if (done) return;
-done = true;
-finalizeRestState(el);
-};
-el.addEventListener('animationend', finish, { once: true });
-setTimeout(finish, Math.min(MAX_SECTION_MS + 40, delay + 270));
-}
-function mountSection(sectionEl) {
-if (!sectionEl || isForbiddenZone(sectionEl)) {
-state.shortCircuited = true;
-state.shortCircuitReason = 'FORBIDDEN_ZONE';
-return;
-}
-if (sectionEl.getAttribute('data-sv-stagger-bound') === 'true') return;
-sectionEl.setAttribute('data-sv-stagger-bound', 'true');
-var tier = getTier();
-var items = Array.prototype.slice.call(
-sectionEl.querySelectorAll('[data-sv-stagger-item], .sv-editorial-figure, .sv-journal-card, .sv-about-step, .sv-about-steps > li, .sv-home-funnel__item')
-).filter(function (el) {
-return !isForbiddenZone(el) && !el.querySelector('[data-sv-lcp="true"]');
-});
-if (!items.length) return;
-if (tier === 'r1') {
-items.forEach(function (el) { settleItem(el, true); });
-return;
-}
-var maxDelay = Math.max(0, MAX_SECTION_MS - 240);
-items.forEach(function (el, idx) {
-var clampedIdx = Math.min(idx, 5);
-var delay = Math.min(idx * STEP_MS, maxDelay);
-el.setAttribute('data-sv-fx-stagger-item', 'true');
-el.setAttribute('data-sv-fx-stagger-idx', String(clampedIdx));
-el.setAttribute('data-sv-fx-stagger-delay', String(delay));
-if (!isInsideSeoShell(el)) {
-el.style.setProperty('--sv-stagger-delay', delay + 'ms');
-}
-});
-var failsafeTimer = null;
-var revealed = false;
-function triggerReveal(io) {
-if (revealed) return;
-revealed = true;
-if (failsafeTimer) { clearTimeout(failsafeTimer); failsafeTimer = null; }
-items.forEach(function (el) {
-settleItem(el);
-});
-if (io) {
-safe(function () { io.unobserve(sectionEl); }, undefined);
-state.unobservedCount++;
-}
-}
-if (typeof global.IntersectionObserver === 'function') {
-state.observedCount++;
-var io = new global.IntersectionObserver(function (entries) {
-for (var i = 0; i < entries.length; i++) {
-if (entries[i].isIntersecting) {
-triggerReveal(io);
-break;
-}
-}
-}, { rootMargin: '0px 0px -4% 0px', threshold: 0.02 });
-io.observe(sectionEl);
-/* Hard 1200ms anti-invisibility failsafe (only triggers if still opaque-hidden and never observed) */
-failsafeTimer = setTimeout(function () {
-if (revealed) return;
-var anyUnsettled = items.some(function (el) { return el.getAttribute('data-sv-fx-stagger-state') !== 'settled'; });
-if (anyUnsettled) {
-state.failsafeTriggeredCount++;
-triggerReveal(io);
-}
-}, FAILSAFE_MS);
-} else {
-triggerReveal(null);
-}
+
+function mountSection(section) {
+  if (!section || isForbiddenZone(section)) {
+    state.shortCircuited = true;
+    state.shortCircuitReason = 'FORBIDDEN_ZONE';
+    return;
+  }
+  if (boundSections.has(section)) return;
+  boundSections.add(section);
+
+  // The SSR content stays visible. Animate only sections subsequently reached by scrolling.
+  if (getTier() === 'r1' || typeof global.IntersectionObserver !== 'function') return;
+  var initial = true;
+  var timer = null;
+  var io = new global.IntersectionObserver(function (entries) {
+    var visible = entries.some(function (entry) { return entry.isIntersecting; });
+    if (visible) {
+      disconnect();
+      if (!initial) postPaint(function () {
+        var tier = getTier();
+        if (tier !== 'r1') revealItems(section, tier);
+      });
+    }
+    initial = false;
+  }, { rootMargin: '0px 0px -4% 0px', threshold: 0.02 });
+
+  function disconnect() {
+    global.clearTimeout(timer);
+    io.disconnect();
+    state.unobservedCount++;
+  }
+
+  state.observedCount++;
+  io.observe(section);
+  timer = global.setTimeout(function () {
+    state.failsafeTriggeredCount++;
+    disconnect();
+  }, FAILSAFE_MS);
 }
 function registerPlugin() {
 if (state.registered) return;
@@ -188,22 +171,13 @@ onMount: mountSection
 state.registered = true;
 }
 function mountSectionsSliced() {
-var sections = Array.prototype.slice.call(
-document.querySelectorAll('[data-sv-fx-carrier="inline:editorial-stagger"], .sv-home-bridge, .sv-journal-list, .sv-about-timeline')
-);
-function runSlice() {
-var start = (global.performance && global.performance.now) ? global.performance.now() : 0;
-var cnt = 0;
-while (sections.length) {
-mountSection(sections.shift());
-cnt++;
-if (sections.length && (cnt >= 2 || (start && (global.performance.now() - start) >= 8))) {
-setTimeout(runSlice, 20);
-return;
-}
-}
-}
-if (sections.length) runSlice();
+  var sections = document.querySelectorAll('[data-sv-fx-carrier="inline:editorial-stagger"], .sv-home-bridge, .sv-journal-list, .sv-about-timeline');
+  var index = 0;
+  function mountNext() {
+    mountSection(sections[index++]);
+    if (index < sections.length) postPaint(mountNext);
+  }
+  if (sections.length) postPaint(mountNext);
 }
 function boot() {
 if (isForbiddenZone(null)) {

@@ -368,21 +368,17 @@ new MutationObserver(function () { bindRails(cr); }).observe(cr, { childList: tr
 }
 ];
 function stepSlice() {
-var start = (G.performance && G.performance.now) ? G.performance.now() : 0;
-while (tasks.length) {
-tasks.shift()();
-if (start && tasks.length && (G.performance.now() - start) >= 12) {
-if (G.requestAnimationFrame) G.requestAnimationFrame(stepSlice);
-else setTimeout(stepSlice, 16);
-return;
+  tasks.shift()();
+  if (tasks.length) schedule();
 }
+function schedule() {
+  if (G.requestAnimationFrame) G.requestAnimationFrame(function () { G.setTimeout(stepSlice, 0); });
+  else G.setTimeout(stepSlice, 16);
 }
+schedule();
 }
-if (G.requestAnimationFrame) G.requestAnimationFrame(stepSlice);
-else setTimeout(stepSlice, 16);
-}
-/* PDP thumbnails give immediate native press feedback without geometry reads. */
-var NATIVE_PRESS = '[data-sv-pdp-thumb]';
+/* These local selection controls give immediate CSS feedback without geometry reads. */
+var NATIVE_PRESS = '[data-sv-pdp-thumb],.sv-scene-pack-btn';
 /* Desktop 24px near-field pre-charge: one rAF-coalesced pointermove, no loop, off on touch / reduced motion */
 var PC = { rects: [], dirty: true, cur: null, pend: false, lx: 0, ly: 0, bound: false };
 function pcBuild() { PC.rects = []; ea(qa(TSEL), function (n) { if (!eligibleControl(n) || n.disabled || n.matches(NATIVE_PRESS)) return; var r = n.getBoundingClientRect(); if (r.width && r.height && r.bottom > -24 && r.top < (G.innerHeight || 0) + 24) PC.rects.push([n, r.left, r.top, r.right, r.bottom]); }); PC.dirty = false; }
@@ -411,7 +407,8 @@ on(G, 'resize', function () { PC.dirty = true; }, { passive: true });
 function mountV3() {
 if (v3.mounted || isPL()) return;
 v3.mounted = true;
-sa(R, 'data-sv-tactile-tier', pTier());
+var tier = pTier();
+bindPrecharge();
 on(D, 'pointerdown', function (e) { if (e.button && e.button !== 0) return; var t = cl(e.target, TSEL); if (eligibleControl(t) && !t.matches(NATIVE_PRESS)) pDip(t); }, { passive: true });
 on(D, 'pointerup', function () { pRel(); }, { passive: true });
 on(D, 'pointercancel', function () { pRel(); }, { passive: true });
@@ -435,7 +432,7 @@ if (G.matchMedia) {
 var mq = ok(function () { return G.matchMedia('(prefers-reduced-motion: reduce)'); }, null);
 if (mq && mq.addEventListener) on(mq, 'change', function () { var t = pTier(); sa(R, 'data-sv-tactile-tier', t); if (t === 'P-C') killAll(); });
 }
-bindPrecharge();
+sa(R, 'data-sv-tactile-tier', tier);
 runPostPaintV3();
 }
 function regV3() {
