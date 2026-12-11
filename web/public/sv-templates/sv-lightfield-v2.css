@@ -410,6 +410,10 @@
       flex: 0 0 auto;
       min-block-size: 1760px;
     }
+    main#MainContent:is([data-sv-template="scene"], [data-sv-template="routines"]) {
+      flex: 0 0 auto;
+      min-block-size: 1890px;
+    }
     footer.sv-shell-footer { contain-intrinsic-block-size: auto 226.781px; }
     .sv-pdp-seo-band { --sv-offscreen-block: 122.797px; }
     .sv-home-gunmetal { --sv-offscreen-block: 201.242px; }
