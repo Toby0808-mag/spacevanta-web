@@ -15,7 +15,9 @@
 <script defer src="{{ "sv-templates/sv-spatial-foundation-v2.js" | asset_url() }}"></script>
 {{#component "sv-cdn-asset-map" /}}
 
+{{#var sv_wall_niche = product.selected_or_first_available_variant.sku == "SV-MTO-NICHE-01" || product.handle == "wall-niche-display-cabinet" /}}
 <div
+  {{#if sv_wall_niche}}data-sv-wall-niche{{/if}}
   data-sv-section="sv-page-pdp-v2"
   data-sv-template="pdp-v2"
   data-sv-sector="transaction"
@@ -37,13 +39,30 @@
           data-sv-mobile-fov="36"
           data-sv-mobile-priority="P3"
         >
+          {{#if !sv_wall_niche}}
           <div class="sv-pdp-media-tabs" role="tablist">
             <button type="button" class="sv-pdp-tab is-active" role="tab" aria-selected="true" data-sv-pdp-view="gallery">Studio Gallery &amp; Label Slider</button>
             <button type="button" class="sv-pdp-tab" role="tab" aria-selected="false" data-sv-pdp-view="mp3d">3D Engraving Studio</button>
           </div>
 
+          {{/if}}
+
           <div class="sv-pdp-stage" data-sv-pdp-panel="gallery">
             <div class="sv-pdp-seq-gallery" data-sv-pdp-seq-gallery>
+              {{#if sv_wall_niche}}
+              <div class="sv-pdp-seq-hero">
+                <img class="sv-real-photo" data-sv-pdp-main-img src="{{ "sv-copy/samples/sv-mto-wall-niche-hero-4x3.webp" | asset_url() }}" alt="Front view of the Wall Niche Display Cabinet" width="2000" height="1500" decoding="async">
+              </div>
+              <div class="sv-pdp-seq-thumbs" role="group" aria-label="Wall Niche Product Views">
+                <button type="button" class="sv-pdp-thumb is-active" data-sv-pdp-thumb="{{ "sv-copy/samples/sv-mto-wall-niche-hero-4x3.webp" | asset_url() }}">
+                  <img class="sv-real-photo" src="{{ "sv-copy/samples/sv-mto-wall-niche-hero-4x3.webp" | asset_url() }}" alt="Front view" width="2000" height="1500">
+                </button>
+                <button type="button" class="sv-pdp-thumb" data-sv-pdp-thumb="{{ "sv-copy/samples/sv-mto-wall-niche-detail-4x3.webp" | asset_url() }}">
+                  <img class="sv-real-photo" src="{{ "sv-copy/samples/sv-mto-wall-niche-detail-4x3.webp" | asset_url() }}" alt="40° detail of the beveled frame and drawer pull" width="2000" height="1500">
+                </button>
+              </div>
+              {{#else}}
+
               <div class="sv-pdp-seq-hero">
                 <img
                   class="sv-real-photo"
@@ -66,8 +85,10 @@
                   <img class="sv-real-photo" src="https://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=2048&h=2048" alt="Detail View">
                 </button>
               </div>
+              {{/if}}
             </div>
 
+            {{#if !sv_wall_niche}}
             <div class="sv-pdp-compare-wrap" data-sv-pdp-compare-wrap hidden>
               <div class="sv-pdp-compare" data-sv-pdp-compare>
                 <div class="sv-pdp-compare__before">
@@ -88,8 +109,10 @@
                 <input type="range" min="0" max="100" value="50" data-sv-pdp-slider aria-label="Original pack to English over-label comparison slider">
               </label>
             </div>
+            {{/if}}
           </div>
 
+          {{#if !sv_wall_niche}}
           <div
             class="sv-pdp-stage sv-pdp-mp3d"
             data-sv-pdp-panel="mp3d"
@@ -105,9 +128,17 @@
             <p class="sv-pdp-hs-readout sv-mp-macro-bubble" data-sv-pdp-hs-readout>01 · Rim &amp; Finish — Precision-beveled contact edge inspected for smooth daily pour and lip comfort.</p>
           </div>
           <span class="sv-fx-slot-pill" data-sv-fx-slot-echo="true" aria-live="polite">Active Box · 0/6</span>
+          {{/if}}
         </div>
 
         <div class="sv-pdp-info" data-sv-seo-shell="isolated">
+          {{#if sv_wall_niche}}
+          <h1 class="sv-pdp-h1 sv-copy-reveal is-settled" data-sv-pdp-title data-sv-lcp="true">Wall Niche Display Cabinet</h1>
+          <p class="sv-pdp-desc">Made-to-measure cabinet with recessed shelving and a discreet drawer. Request a 72-hour feasibility review with $0.00 due at submission.</p>
+          <div class="sv-pdp-actions" data-sv-z-zone="Z1">
+            <a class="sv-pdp-cta-primary" data-sv-zone="z1" href="/pages/mto">Open the Custom Studio</a>
+          </div>
+          {{#else}}
           <div class="sv-pdp-tag-row" data-sv-trust-component="true">
             {{#component "sv-fulfillment-tag" fulfillment_type=section.settings.fulfillment_type /}}
             <span class="sv-pdp-cert-pill"><span translate="no" class="notranslate">Lab-Verified</span> · CNAS</span>
@@ -131,11 +162,13 @@
             <summary>Batch Lab Reports &amp; Dongguan Inspection Log</summary>
             <p>Independent CNAS &amp; PONY food-contact migration reports archived by lot number. Operated exclusively by Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (USCC: 91441900MAD1567G0A).</p>
           </details>
+          {{/if}}
         </div>
       </div>
     </div>
   </section>
 
+  {{#if !sv_wall_niche}}
   <section class="sv-pdp-scene-feed" data-sv-pdp-scene-feed data-sv-seo-shell="isolated" aria-label="Featured in Curated Routines">
     <div class="sv-pdp-shell sv-pdp-scene-feed__inner" data-sv-fab-clearance>
       <div>
@@ -146,6 +179,7 @@
     </div>
   </section>
 
+  {{/if}}
   <section class="sv-pdp-seo-band" data-sv-seo-shell="isolated" aria-label="Product Compliance">
     <div class="sv-pdp-shell">
       <details class="sv-seo-fold" open>

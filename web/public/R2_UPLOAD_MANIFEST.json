@@ -1,0 +1,170 @@
+{
+  "status": "candidate_pending_acceptance",
+  "generatedBy": "codex",
+  "origin": "https://assets.spacevanta.com/",
+  "objectCount": 27,
+  "objects": [
+    {
+      "key": "sv-model/assets/bundle/B/v2/lod0/SV_MODEL_BUNDLE_B.glb",
+      "bytes": 94452,
+      "sha256": "7eefd48060b1bbdd9dec9e2e5d1885c7cb17a3d74996297bca8cbcd76a754910",
+      "contentType": "model/gltf-binary"
+    },
+    {
+      "key": "sv-model/assets/bundle/B/v2/lod1/SV_MODEL_BUNDLE_B_lod1.glb",
+      "bytes": 67228,
+      "sha256": "5462c4fca48837aa7abc5b97c027d5fe36229cb83046d6ef1543ed3cb86c2140",
+      "contentType": "model/gltf-binary"
+    },
+    {
+      "key": "sv-model/assets/bundle/B/v2/lod2/SV_MODEL_BUNDLE_B_lod2.glb",
+      "bytes": 48524,
+      "sha256": "f7dc00b1fbc9945e1bfc66245a7d650cd259a930c158257412a7d9e645fce093",
+      "contentType": "model/gltf-binary"
+    },
+    {
+      "key": "sv-model/assets/bundle/card/SV_3D_CARD_BASE.glb",
+      "bytes": 7540,
+      "sha256": "d0e8aceda565bba85569b1f439e428684a874374c300ec3448db21347d845cb1",
+      "contentType": "model/gltf-binary"
+    },
+    {
+      "key": "sv-model/assets/mto/v3/lod0/SV_MODEL_MTO_STAGE.glb",
+      "bytes": 177360,
+      "sha256": "5b73efbfb6f98bebadab5060ccd1812efaec383d580137999d72d71a795674fd",
+      "contentType": "model/gltf-binary"
+    },
+    {
+      "key": "sv-model/assets/mto/v3/lod1/SV_MODEL_MTO_STAGE_lod1.glb",
+      "bytes": 140208,
+      "sha256": "5822003c2b39c3c80227f3501bbe43f30ababf357e4002ffd57bd898ebd0aba5",
+      "contentType": "model/gltf-binary"
+    },
+    {
+      "key": "sv-model/assets/mto/v3/lod2/SV_MODEL_MTO_STAGE_lod2.glb",
+      "bytes": 117596,
+      "sha256": "a3aec9a04f6b3ce1d81074e00a8edccc4c5edea7e89cb6ee6e5558427af0f1f6",
+      "contentType": "model/gltf-binary"
+    },
+    {
+      "key": "sv-model/assets/mto/v3/products/SV_MTO_PROD_CABINET_v02.glb",
+      "bytes": 149204,
+      "sha256": "87664c650a0a44b091953076fc0808b6b202563feec45d10dbf527230d4d6aab",
+      "contentType": "model/gltf-binary"
+    },
+    {
+      "key": "sv-model/assets/mto/v3/products/SV_MTO_PROD_CABINET_v02_lod1.glb",
+      "bytes": 121812,
+      "sha256": "c24cc6d4cc0eda04e328553c62dca0bcdb880d91fac98873acc53de42df70eb6",
+      "contentType": "model/gltf-binary"
+    },
+    {
+      "key": "sv-model/assets/mto/v3/products/SV_MTO_PROD_CABINET_v02_lod2.glb",
+      "bytes": 18768,
+      "sha256": "0d955444410a3f1d531344abfeeb02b3b28f203191a47df7568f20442eb8ed6d",
+      "contentType": "model/gltf-binary"
+    },
+    {
+      "key": "sv-model/assets/mto/v3/products/SV_MTO_PROD_CONSOLE_v02.glb",
+      "bytes": 118808,
+      "sha256": "9f74da955d0a6643335c92f4f991444859fb66681894e22f17419b4565205c18",
+      "contentType": "model/gltf-binary"
+    },
+    {
+      "key": "sv-model/assets/mto/v3/products/SV_MTO_PROD_CONSOLE_v02_lod1.glb",
+      "bytes": 82976,
+      "sha256": "86abc2df1cab54178382a829c475314281e3a885f2f823e0910de40e85404ee2",
+      "contentType": "model/gltf-binary"
+    },
+    {
+      "key": "sv-model/assets/mto/v3/products/SV_MTO_PROD_CONSOLE_v02_lod2.glb",
+      "bytes": 17072,
+      "sha256": "25947e73e0f37680723a0fd3c7cbb71a3fcd0a950a21343164f17762bf1a147f",
+      "contentType": "model/gltf-binary"
+    },
+    {
+      "key": "sv-model/assets/mto/v3/products/SV_MTO_PROD_P504_v02.glb",
+      "bytes": 72704,
+      "sha256": "cfc2bd1315512bc19978193ed43dff6c9748b200edf37b68459bd229df911091",
+      "contentType": "model/gltf-binary"
+    },
+    {
+      "key": "sv-model/assets/mto/v3/products/SV_MTO_PROD_P504_v02_lod1.glb",
+      "bytes": 50648,
+      "sha256": "6a18d26873661bf9d831449c967c03878b09bd047b1f35a789f708cb7dc03819",
+      "contentType": "model/gltf-binary"
+    },
+    {
+      "key": "sv-model/assets/mto/v3/products/SV_MTO_PROD_P504_v02_lod2.glb",
+      "bytes": 18232,
+      "sha256": "4d506fcc516abeaaf58c409d7bf6770f36be6c451735fdb35037abcd16d8df72",
+      "contentType": "model/gltf-binary"
+    },
+    {
+      "key": "sv-model/assets/mto/v3/products/SV_MTO_PROD_P505_v02.glb",
+      "bytes": 71100,
+      "sha256": "5fff6100b9114fed246b78ebb17be7fb3c4af022f2fa15f339c7ae09b28e3014",
+      "contentType": "model/gltf-binary"
+    },
+    {
+      "key": "sv-model/assets/mto/v3/products/SV_MTO_PROD_P505_v02_lod1.glb",
+      "bytes": 49976,
+      "sha256": "a66739f5ea919fa932aa8949c6969b074e25073d229e9dc6de20d662534114d0",
+      "contentType": "model/gltf-binary"
+    },
+    {
+      "key": "sv-model/assets/mto/v3/products/SV_MTO_PROD_P505_v02_lod2.glb",
+      "bytes": 26992,
+      "sha256": "b97306a4c5da6a7543ee754333fb3ae93946ee67047157bfe50bb1aeda3ca72c",
+      "contentType": "model/gltf-binary"
+    },
+    {
+      "key": "sv-model/assets/mto/v3/products/SV_MTO_PROD_P508_v02.glb",
+      "bytes": 57876,
+      "sha256": "0cfaf828d0b5aa0f5987eaaa7a7d808e13fd654430d91b50627850305e1068ad",
+      "contentType": "model/gltf-binary"
+    },
+    {
+      "key": "sv-model/assets/mto/v3/products/SV_MTO_PROD_P508_v02_lod1.glb",
+      "bytes": 46172,
+      "sha256": "c4ef5e9db63c320ed887d5bfc093d6b2bf7c1a40395aae4914ae38a4d7c80bda",
+      "contentType": "model/gltf-binary"
+    },
+    {
+      "key": "sv-model/assets/mto/v3/products/SV_MTO_PROD_P508_v02_lod2.glb",
+      "bytes": 23884,
+      "sha256": "957a23d820eb05131435e608f8ebc7074b8e1501ef2be624ca6d68d712868748",
+      "contentType": "model/gltf-binary"
+    },
+    {
+      "key": "sv-model/assets/mto/v3/products/SV_MTO_PROXY_PEDESTAL.glb",
+      "bytes": 9924,
+      "sha256": "2bfd1d5dbda7c434513c4ca889e5b53361cc4daae2e0dd18f5c46c10f7d58bf6",
+      "contentType": "model/gltf-binary"
+    },
+    {
+      "key": "sv-model/space/posters/bundle-b-4000k-4k.webp",
+      "bytes": 58670,
+      "sha256": "10ea7ce335a429e7889b2ad01e037d612d6e38ce3b647fd4417782649c2a3cfb",
+      "contentType": "image/webp"
+    },
+    {
+      "key": "sv-model/space/posters/bundle-b-4000k-mobile.webp",
+      "bytes": 22560,
+      "sha256": "5cfad429d1ae695f3ec0acf294029754a43fc6f4cd2192c7578240869639ca03",
+      "contentType": "image/webp"
+    },
+    {
+      "key": "sv-model/space/posters/mto-stage-4000k-4k.webp",
+      "bytes": 99720,
+      "sha256": "8f5f475e6baa7371e0fd4a33517bd7285f47ab9a1e39ba2ece3bc632d17d7c42",
+      "contentType": "image/webp"
+    },
+    {
+      "key": "sv-model/space/posters/mto-stage-4000k-mobile.webp",
+      "bytes": 34320,
+      "sha256": "902dc78d4cf6c3c7bf339e1737735744674f2246e6d4f7a6dd4cedae34768a8c",
+      "contentType": "image/webp"
+    }
+  ]
+}

@@ -60,6 +60,74 @@
   } catch (_) { G.addEventListener('load', releaseLcp, { once: true }); }
   host.whenAfterLcp = afterLcp;
 
+  /* Vision owns its trigger as soon as the host is present. Decode its modules on demand. */
+  var visionModules, visionStyles;
+  host.ownsVisionTrigger = function (trigger) {
+    return !!trigger?.closest('[data-sv-capsule="vision"][data-sv-capsule-driver="SFX-4-VISION-JOURNEY-SPACE"]');
+  };
+  function assetUrl(key) { return new URL(host.resolve(key), D.baseURI).href; }
+  function loadVision() {
+    if (!visionStyles) {
+      visionStyles = Promise.all([
+        'sv-driver/fx/page/sv-fx-page-spatial-v2.css',
+        'sv-driver/fx/sv-vision-journey-driver-v2.css'
+      ].map(function (key) {
+        return new Promise(function (resolve, reject) {
+          var link = D.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = assetUrl(key);
+          link.onload = resolve;
+          link.onerror = function () { link.remove(); reject(new Error('Vision stylesheet failed to load')); };
+          D.head.appendChild(link);
+        });
+      })).catch(function (error) { visionStyles = null; throw error; });
+    }
+    if (!visionModules) {
+      visionModules = Promise.all([
+        import(assetUrl('sv-model/space/sv-engine-core-v2.js')),
+        import(assetUrl('sv-driver/fx/sv-vision-journey-driver-v2.js'))
+      ]).catch(function (error) { visionModules = null; throw error; });
+    }
+    return Promise.all([visionModules, visionStyles]).then(function (result) { return result[0]; });
+  }
+  var visions = new WeakMap();
+  var visionCapsule = {
+    mount: function (element, dataset, arbiter) {
+      if (visions.has(element)) return visions.get(element);
+      var instance, pending, disposed = false;
+      var handle = {
+        open: function (trigger) {
+          if (instance || pending) return;
+          pending = loadVision().then(function (modules) {
+            if (disposed || !element.isConnected) return;
+            instance = modules[1].createVisionJourneyDriver({ frame: modules[0].getPageFrame(G) });
+            instance.mount(element, dataset, arbiter);
+            instance.open(trigger, trigger.dataset.svVisionPortalTrigger);
+          }).catch(function () {
+            if (!disposed && G.SVFxPageSpatialV2?.openVisionPortal) {
+              G.SVFxPageSpatialV2.openVisionPortal(trigger, trigger.dataset.svVisionPortalTrigger);
+            }
+          }).finally(function () { pending = null; });
+        },
+        unmount: function () {
+          disposed = true;
+          instance?.unmount();
+          visions.delete(element);
+        }
+      };
+      visions.set(element, handle);
+      return handle;
+    }
+  };
+  host.register('vision', visionCapsule);
+  D.addEventListener('click', function (event) {
+    var trigger = event.target.closest?.('[data-sv-vision-portal-trigger]');
+    if (!host.ownsVisionTrigger(trigger)) return;
+    event.preventDefault();
+    var element = trigger.closest('[data-sv-capsule="vision"]');
+    visionCapsule.mount(element, element.dataset, G.SVElevationArbiter).open(trigger);
+  }, true);
+
   /* Load each controller after a paint, then run optional FX in a separate queue. */
   function runShellScripts(scripts, done, startWhenIdle) {
     function next() {

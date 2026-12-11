@@ -1109,3 +1109,29 @@
   .sv-msp-layer[data-sv-model-space-layer="bundle-studio-v25"] .sv-msp-tiers { display: flex; gap: 14px; margin: 0; }
   .sv-msp-layer[data-sv-model-space-layer="bundle-studio-v25"] .sv-msp-tiers li { gap: 6px; }
 }
+
+@layer sv.template {
+  .sv-msp-layer[data-sv-msp-shell="true"] {
+    background-color: var(--sv-ctx-surface, var(--sv-paper-subtle, rgb(237, 229, 216)));
+    transition: none;
+    contain: strict;
+    isolation: isolate;
+  }
+
+  /* Give the Bundle shell one solid-color paint before painting its header. */
+  .sv-msp-layer[data-sv-msp-first-paint="true"] .sv-msp-topbar {
+    visibility: hidden;
+  }
+
+  .sv-msp-layer[data-sv-msp-shell-parked="true"] {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .sv-msp-layer[data-sv-msp-shell="true"] :is(
+    .sv-msp-center, .sv-msp-info, .sv-msp-guide, .sv-msp-rail,
+    .sv-msp-selbar, .sv-msp-dock, .sv-msp-fallback, .sv-msp-z1
+  ) {
+    display: none;
+  }
+}

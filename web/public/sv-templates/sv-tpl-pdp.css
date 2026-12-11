@@ -72,6 +72,10 @@
     background: var(--sv-paper-subtle);
   }
 
+  [data-sv-wall-niche] .sv-pdp-seq-hero { aspect-ratio: 4 / 3; }
+  [data-sv-wall-niche] .sv-pdp-seq-hero img { position: absolute; inset: 0; }
+  [data-sv-wall-niche] .sv-pdp-seq-thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
   .sv-pdp-seq-thumbs {
     margin-top: 10px;
     display: grid;

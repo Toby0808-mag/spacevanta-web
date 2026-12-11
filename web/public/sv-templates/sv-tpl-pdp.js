@@ -73,7 +73,7 @@
   }
 
   function upgradePdp4kMedia(root, rt) {
-    if (!rt || typeof rt.apply4kResponsiveImage !== 'function') return;
+    if (root.hasAttribute('data-sv-wall-niche') || !rt || typeof rt.apply4kResponsiveImage !== 'function') return;
     var fb = cdnAsset('sv-copy/samples/scene-coffee-4000k.webp');
     var mainImg = root.querySelector('[data-sv-pdp-main-img]');
     var mSrc = mainImg && mainImg.getAttribute('src') || fb;

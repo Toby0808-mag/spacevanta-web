@@ -26,6 +26,29 @@
       var amb = host && host.querySelector('[data-sv-model-space-ambient]');
       if (!host || !amb) return;
       var html = document.documentElement;
+      var poster = amb.querySelector('.sv-msp-state0-picture img');
+      if (poster) {
+        var sources = Array.from(poster.parentElement.querySelectorAll('source[data-sv-poster-key]'));
+        var posterAttempt = 0;
+        function recoverPoster() {
+          if (posterAttempt >= 2) return;
+          if (posterAttempt++ === 0) {
+            var active = sources.find(function (source) { return !source.media || global.matchMedia(source.media).matches; });
+            var map = document.getElementById('sv-cdn-asset-map');
+            var base = map && map.dataset.svR2Base;
+            if (active && base && poster.currentSrc !== poster.src) {
+              sources.forEach(function (source) { source.remove(); });
+              poster.src = new URL(active.dataset.svPosterKey, base).href;
+              return;
+            }
+          }
+          posterAttempt = 2;
+          sources.forEach(function (source) { source.remove(); });
+          if (host.dataset.svMspPosterPng) poster.src = host.dataset.svMspPosterPng;
+        }
+        poster.addEventListener('error', recoverPoster);
+        if (poster.complete && !poster.naturalWidth) recoverPoster();
+      }
       function setMode(m) {
         html.setAttribute('data-sv-view-mode', m);
         try { localStorage.setItem('sv_view_pref_v2', m === '2d' ? '2d-minimal' : '3d-spatial'); } catch (_) {}
@@ -72,7 +95,10 @@
       }
       function schedule() {
         var go = function () { if (global.requestIdleCallback) global.requestIdleCallback(start, { timeout: 2200 }); else setTimeout(start, 400); };
-        if (document.readyState === 'complete') go(); else global.addEventListener('load', function () { setTimeout(go, 120); }, { once: true });
+        if (global.SVCapsuleHost && typeof global.SVCapsuleHost.whenAfterLcp === 'function') {
+          global.SVCapsuleHost.whenAfterLcp(go);
+        } else if (document.readyState === 'complete') go();
+        else global.addEventListener('load', go, { once: true });
       }
       if (typeof IntersectionObserver === 'function') {
         var io = new IntersectionObserver(function (es) {

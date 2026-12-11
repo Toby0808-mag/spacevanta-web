@@ -598,11 +598,12 @@ function bindVisionPortalTriggers() {
 var D = document, oR = state.opticalRim;
 if (beaconListenerBound || isForbiddenOpticalRimPage()) return;
 var trigs = D.querySelectorAll('[data-sv-vision-portal-trigger]'); oR.triggersCount = trigs.length;
+if (trigs.length && Array.from(trigs).every(function (trigger) { return global.SVCapsuleHost?.ownsVisionTrigger(trigger); })) return;
 if (!trigs.length) return;
 beaconListenerBound = true;
 D.addEventListener('click', function (ev) {
 var btn = ev.target && ev.target.closest ? ev.target.closest('[data-sv-vision-portal-trigger]') : null;
-if (!btn || isForbiddenOpticalRimPage()) return;
+if (!btn || isForbiddenOpticalRimPage() || global.SVCapsuleHost?.ownsVisionTrigger(btn)) return;
 ev.preventDefault();
 var src = btn.getAttribute('data-sv-vision-portal-trigger') || 'narrative';
 btn.setAttribute('data-sv-portal-ready', 'vision-v3'); oR.lastTriggeredSource = src;

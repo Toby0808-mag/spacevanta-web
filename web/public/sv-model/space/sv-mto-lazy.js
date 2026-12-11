@@ -13,6 +13,9 @@
     return String(v || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
+  var wallNicheScale = '30 cm narrow-bar reference · Compare with a 480 mL tumbler or a Dehua ceramic tea set.';
+  var wallNicheHero = 'sv-copy/samples/sv-mto-wall-niche-hero-4x3.webp';
+
   var SPECIMENS = [
     {
       sku_id: '16078190337932942440441170',
@@ -67,7 +70,7 @@
       grams: 0,
       track: 'bespoke',
       batch: 'ENG-2026-B01',
-      poster: 'sv-model/space/posters/mto-card-cabinet-4000k.webp',
+      poster: 'sv-copy/samples/sv-mto-wall-niche-card-1x1.webp',
       specNote: '$0.00 feasibility check · 72h / 3 business days engineer review.'
     }
   ];
@@ -78,6 +81,59 @@
     var root = host.closest('[data-sv-section="sv-page-mto-v2"]') || document;
     var loaded = null;
     var opening = false;
+    var ambient = host.querySelector('[data-sv-model-space-ambient]');
+    var tuned = new WeakSet();
+    var specsObserver;
+    var layer;
+
+    // Keep the invitation rim visible without a perpetual shader animation.
+    function settleInvite() {
+      var space = global.SVModelSpaceSource?.getSpace();
+      var renderer = space && (space.renderer || space.ambient);
+      if (!renderer || tuned.has(renderer)) return;
+      tuned.add(renderer);
+      var setShader = renderer.setFabricationShaderState.bind(renderer);
+      renderer.setFabricationShaderState = function (state) {
+        return setShader(state && state.invitePulseAnim
+          ? Object.assign({}, state, { invitePulseAnim: false }) : state);
+      };
+      if (renderer.getStats().invitePulse > 0) setShader({ invitePulse: 0.45, invitePulseAnim: false });
+    }
+
+    function updateNicheSpecs() {
+      var specs = layer?.querySelector('[data-sv-mto-spec-panel]');
+      if (!specs) return;
+      var title = specs.querySelector('h3');
+      var list = specs.querySelector('.sv-mto-spec-dl');
+      if (!list || !title || !title.textContent.includes('Wall Niche')) return;
+      if (list.querySelector('[data-sv-mto-niche-scale]')) return;
+      var note = document.createElement('div');
+      note.setAttribute('data-sv-mto-niche-scale', '');
+      var term = document.createElement('dt');
+      term.textContent = 'Scale reference';
+      var definition = document.createElement('dd');
+      definition.textContent = wallNicheScale;
+      note.append(term, definition);
+      list.querySelector('[data-sv-mto-dims-dd]')?.parentElement.after(note);
+    }
+
+    if (ambient) new MutationObserver(function () {
+      if (ambient.dataset.svAmbientState === 'live') settleInvite();
+      else if (ambient.dataset.svAmbientState === 'fallback') render25dMtoWorkbench();
+    }).observe(ambient, { attributes: true, attributeFilter: ['data-sv-ambient-state'] });
+    global.addEventListener('sv:model-space:ascended', function () {
+      settleInvite();
+      layer = global.SVModelSpaceSource?.getSpace().layer;
+      if (!layer) return;
+      specsObserver?.disconnect();
+      specsObserver = new MutationObserver(updateNicheSpecs);
+      specsObserver.observe(layer, { childList: true, subtree: true });
+      updateNicheSpecs();
+    });
+    global.addEventListener('sv:model-space:retreated', function () {
+      specsObserver?.disconnect();
+      layer = null;
+    });
 
     function load() {
       if (global.SVModelSpaceSource) return Promise.resolve(global.SVModelSpaceSource);
@@ -110,6 +166,7 @@
       if (global.SVEcoStore && typeof global.SVEcoStore.setViewMode === 'function') global.SVEcoStore.setViewMode('2d');
       else document.documentElement.setAttribute('data-sv-view-mode', '2d');
       var wb = root.querySelector('[data-sv-fallback-only]');
+      render25dMtoWorkbench();
       if (wb) { wb.tabIndex = -1; wb.focus(); }
     }
 
@@ -233,7 +290,9 @@
         + '    <label class="sv-mto-field-inline"><span class="sv-mto-field-lbl">Laser Engraving (<= 24)</span>'
         + '      <input type="text" maxlength="24" class="sv-mto-input" data-sv-mto-engraving value="' + escHtml(mtoUi.engraving) + '" placeholder="e.g. P3 STUDIO"></label>'
         + (isBespoke
-          ? ('<label class="sv-mto-field-inline"><span class="sv-mto-field-lbl">CAD / STEP / STL File</span>'
+          ? ('<img class="sv-mto-wall-niche-preview" src="' + escHtml(cdnAsset(wallNicheHero)) + '" alt="Wall Niche Display Cabinet" width="2000" height="1500" loading="lazy" decoding="async">'
+            + '<p class="sv-mto-wall-niche-scale">' + escHtml(wallNicheScale) + '</p>'
+            + '<label class="sv-mto-field-inline"><span class="sv-mto-field-lbl">CAD / STEP / STL File</span>'
             + '<input type="file" accept=".stl,.step,.stp,.iges,.igs,.obj" class="sv-mto-input" data-sv-mto-cad-file></label>'
             + '<input type="text" class="sv-mto-input" data-sv-mto-notes value="' + escHtml(mtoUi.notes) + '" placeholder="Dimensions / tolerance notes">'
             + '<button type="button" class="sv-btn sv-btn--solid" data-sv-mto-submit-bespoke>Submit $0.00 Feasibility Request</button>')
@@ -370,7 +429,7 @@
     });
 
     readDraftFromStore();
-    render25dMtoWorkbench();
+    if (document.documentElement.dataset.svViewMode === '2d') render25dMtoWorkbench();
     syncMtoViewChips();
     syncZ1Bar();
     global.addEventListener('sv:eco:change', function () {

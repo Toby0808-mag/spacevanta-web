@@ -749,11 +749,9 @@
         var standaloneList = root.querySelector('[data-sv-cart-standalone-items]');
         if (standaloneList) {
           var resolvedStandaloneRows = standaloneRowItems.map(function (it) {
+            if (it.sku_id === 'SV-MTO-NICHE-01') return { it: it, imgUrl: cdnAsset('sv-copy/samples/sv-mto-wall-niche-card-1x1.webp') };
             var sImgUrl = (it.fulfillment_type === 'mto_bespoke' && it.image) ? it.image
               : ((rt && typeof rt.resolveItemImage === 'function') ? rt.resolveItemImage(it) : it.image);
-            if (it.sku_id === 'SV-MTO-NICHE-01' && (!sImgUrl || /(?:^|\/)sv-copy\/samples\/(?:pool4-tabletop|pool5-monogram|scene-coffee|scene-choco)-4000k\.webp(?:[?#]|$)/.test(sImgUrl))) {
-              return { it: it, imgUrl: '' };
-            }
             return { it: it, imgUrl: sImgUrl || cdnAsset(it.fulfillment_type === 'air_only' ? 'sv-copy/samples/scene-choco-4000k.webp' : 'sv-copy/samples/pool5-monogram-4000k.webp') };
           });
           var standaloneSig = resolvedStandaloneRows.map(function (r, idx) {

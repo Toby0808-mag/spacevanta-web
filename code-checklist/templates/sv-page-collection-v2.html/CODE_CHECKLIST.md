@@ -14,7 +14,7 @@ LOCK|ag/theme-v2-bedrock-deep|web/sections/sv-page-collection-v2.html|9fa332377a
 
 ## 2. 文件台账
 <!-- FILES -->
-FILE|web/sections/sv-page-collection-v2.html|3f23b8fc1ac4|e3709dc|-|ag
+FILE|web/sections/sv-page-collection-v2.html|47eacc9b1458|afc19d3|-|ag
 <!-- /FILES -->
 
 ## 3. 变更记录
