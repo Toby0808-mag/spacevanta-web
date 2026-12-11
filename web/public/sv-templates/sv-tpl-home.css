@@ -9,6 +9,7 @@
  * ============================================================================ */
 
 @layer sv.template {
+  [data-sv-template="home-v2"] { contain: layout style; }
   [data-sv-template="home-v2"] {
     display: block;
     background-color: var(--sv-paper);
