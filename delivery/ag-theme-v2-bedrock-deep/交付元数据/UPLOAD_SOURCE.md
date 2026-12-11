@@ -119,3 +119,9 @@ NOTE: Theme v2.0 唯一统一源地基主线（ag/theme-v2-bedrock-deep 三源�
 - 增量包: `delivery/ag-theme-v2-bedrock-deep/packages/Bedrock_v1.1_FullFunctional_WebIncrement_c62ca7f.zip`（相对 `f7ab9fc`，新增 53 / 修改 44，`SHA-256: 52344f662524188a927e14604b6c7fa8a14229f9a4b9c7d7ebfdec05bd89b198`）
 - 验证物: `verify/ag/VERIFY_BEDROCK_V11_PRODUCTION.md`、`verify/ag/bedrock_v11_shopline_production_report.json`、`verify/ag/GATE_AND_DIFF_RECEIPT_BEDROCK_V11.txt`、`verify/ag/BEDROCK_V11_SHOPLINE_TEST_GUIDE.md`、`verify/ag/screenshots/bedrock-v11/`（11 张）
 - 说明: 未达项与未测项已如实写入 VERIFY 文档。
+
+## Bedrock v1.2 HostReady 交付登记
+- 上传人/施工方: Antigravity (FE)
+- 目标分支: `ag/theme-v2-bedrock-deep`（本地提交 e3709dc 起，未切 `main`，未 push）
+- 交付物: `verify/ag/VERIFY_BEDROCK_V12_HOST.md`、`verify/ag/bedrock_v12_host_lightfield_report.json`、`verify/ag/GATE_AND_DIFF_RECEIPT_BEDROCK_V12_HOST.txt`、`verify/ag/screenshots/bedrock-v12/*`（9 张）、`packages/SpaceVanta_Bedrock_v1.2_HostReady_ShoplineLiveTest_e3709dc.zip`
+- 诚实声明: 测量来自本地 Sline-lite 模拟器；桌面 CLS、长任务、4x/4K 全 13 模版、INP/空闲帧等项未达标或未测，详见 VERIFY 文件。

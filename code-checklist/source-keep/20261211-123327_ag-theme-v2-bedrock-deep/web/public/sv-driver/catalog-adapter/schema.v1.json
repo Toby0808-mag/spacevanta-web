@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spacevanta.com/schemas/catalog-adapter/schema.v1.json",
+  "title": "SpaceVanta Unified CatalogFeedAdapter Contract v1 (Bundle L3r2-B + MTO L3r2-A · L-B DEFERRED SSOT)",
+  "description": "1:1 read-only contract mirroring future workers/catalog /catalog/bundle-pool response. Switching to live workers/catalog requires changing only 1 endpoint line.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "specRef",
+    "sourceMode",
+    "pools",
+    "items"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "specRef": {
+      "type": "string"
+    },
+    "sourceMode": {
+      "type": "string",
+      "enum": [
+        "adapter_seed_v1",
+        "worker_catalog_live"
+      ]
+    },
+    "endpoint": {
+      "type": "string"
+    },
+    "pools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "code",
+          "label",
+          "edible"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "pool_1",
+              "pool_2",
+              "pool_3",
+              "pool_4",
+              "pool_5"
+            ]
+          },
+          "code": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "edible": {
+            "type": "boolean"
+          },
+          "laser48h": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "skuId",
+          "pool",
+          "title",
+          "maker",
+          "eligible",
+          "renderTier",
+          "formFactor",
+          "dietTags",
+          "labReportRef",
+          "engraveEligible"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "skuId": {
+            "type": "string"
+          },
+          "pool": {
+            "type": "string",
+            "enum": [
+              "pool_1",
+              "pool_2",
+              "pool_3",
+              "pool_4",
+              "pool_5"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "maker": {
+            "type": "string"
+          },
+          "eligible": {
+            "type": "boolean"
+          },
+          "renderTier": {
+            "type": "string",
+            "enum": [
+              "hero_3d",
+              "auto_mproto"
+            ]
+          },
+          "glbKey": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "formFactor": {
+            "type": "string",
+            "enum": [
+              "pouch",
+              "stick_box",
+              "tin_jar",
+              "craft_box",
+              "flat_case",
+              "cup"
+            ]
+          },
+          "textureThumbUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "coldPosterKey": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dietTags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "nut-free",
+                "caffeine-free",
+                "zero-added-sugar",
+                "plant-based"
+              ]
+            }
+          },
+          "labReportRef": {
+            "type": "string"
+          },
+          "engraveEligible": {
+            "type": "boolean"
+          },
+          "markets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "seasonSwap": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "warmMonths": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "replaceWithSku": {
+                "type": "string"
+              },
+              "warmColdSceneIndex": {
+                "type": "integer"
+              }
+            }
+          },
+          "shoplineHandle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "variantId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "checkoutReady": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "mtoDualTrackSeed": {
+      "title": "SpaceVanta CatalogFeedAdapter MTO & Dual-Track Seed Schema v1.0",
+      "type": "object",
+      "required": [
+        "schema_version",
+        "generated_at",
+        "deferred_worker_id",
+        "blocked_categories",
+        "items"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "1.0.0"
+        },
+        "generated_at": {
+          "type": "string"
+        },
+        "deferred_worker_id": {
+          "type": "string",
+          "const": "catalog"
+        },
+        "blocked_categories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "markets",
+              "reason_code",
+              "label"
+            ]
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "sku",
+              "handle",
+              "title",
+              "track",
+              "mtoFeaturedSlot",
+              "allowedMarkets",
+              "glbId",
+              "glbKey",
+              "coldImageKey",
+              "engraveSpec",
+              "dimSpecCm",
+              "materialProof",
+              "approvedScope",
+              "declinedBoundaries"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>SpaceVanta · Bundle Series B (L3r2-B · L5@v03) Baseline Runtime</title>
+  <link rel="stylesheet" href="/web/public/sv-dna/dna.css" />
+  <link rel="stylesheet" href="/web/public/sv-bundle/sv-bundle-tokens-bridge.css" />
+  <link rel="stylesheet" href="/web/public/sv-bundle-cold2d/sv-bundle-cold2d-map.css" />
+  <link rel="stylesheet" href="/web/public/sv-bundle/sv-bundle-float-shell.css" />
+  <link rel="stylesheet" href="/web/public/sv-bundle/sv-bundle-p2-app.css" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--svd-paper);
+      color: var(--svd-ink);
+      overflow-x: clip;
+    }
+    .sv-l5v03-baseline-shell {
+      max-width: 960px;
+      min-height: 640px;
+      margin: 0 auto;
+      padding: var(--svd-s3);
+    }
+    @media (max-width: 767px) {
+      .sv-l5v03-baseline-shell {
+        padding: var(--svd-s2);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div
+    hidden
+    data-sv-dna
+    data-kit-version="L5@v03"
+    data-models-r2-root=""
+    data-catalog-adapter-seed="/web/public/sv-driver/catalog-adapter/catalog-bundle-seed.v1.json"
+    data-fx-bundle-profile="/web/public/sv-driver/fx/model/profiles/bundle-tray-b.json"
+  ></div>
+  <script>
+    (function () {
+      var dna = document.querySelector('[data-sv-dna]');
+      if (dna) dna.dataset.modelsR2Root = window.location.origin;
+    })();
+  </script>
+
+  <main
+    class="sv-l5v03-baseline-shell"
+    data-sv-bundle-l5v03-root
+    data-sv-l5="L5@v03"
+    data-sv-baseline="L3r2-B"
+  ></main>
+
+  <script src="/web/public/sv-driver/catalog-adapter/CatalogFeedAdapter.js"></script>
+  <script src="/web/public/sv-driver/fx/model/sv-fx-model.js"></script>
+  <script src="/web/public/sv-bundle-cold2d/sv-bundle-cold2d-map.js"></script>
+  <script src="/web/public/sv-bundle/sv-bundle-unified-driver.bundle.js"></script>
+  <script src="/web/public/sv-bundle/sv-bundle-float-shell.js"></script>
+  <script src="/web/public/sv-bundle/sv-bundle-p2-app.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var qs = new URLSearchParams(window.location.search || '');
+      var marketParam = (qs.get('market') || 'hk').toLowerCase();
+      var marketCode = marketParam === 'uk' ? 'gb' : marketParam;
+      var marketSlug = 'en-' + (/^(us|gb|au|ca|sg|hk)$/.test(marketCode) ? marketCode : 'hk');
+
+      // Deterministic local SpaceVanta.market bridge (0 external network calls)
+      window.SpaceVanta = window.SpaceVanta || {};
+      if (!window.SpaceVanta.market) {
+        window.SpaceVanta.market = {
+          get: function () { return { key: marketCode, slug: marketSlug }; },
+          buildPath: function (subPath) {
+            var clean = String(subPath || '').replace(/^\/+/, '');
+            return '/' + marketSlug + '/' + clean;
+          }
+        };
+      }
+
+      // Optional worker-failure simulation hook for Protocol 23 §3 Dim 5b verification
+      if (qs.get('workerFail') === '1') {
+        var root = document.querySelector('[data-sv-bundle-l5v03-root]');
+        if (root) {
+          root.hidden = true;
+          root.setAttribute('data-sv-worker-degraded', 'hidden');
+        }
+        window.__svBundleBaselineReady = Promise.resolve({ degraded: true, hidden: true, cartUnaffected: true });
+        return;
+      }
+
+      var host = document.querySelector('[data-sv-bundle-l5v03-root]');
+      var lodHashes = {
+        lod0: '20a3ad113e9d833d1872565f35126d4ce53e7a5c2450f01f021ef5b6a5827e41',
+        lod1: '8bbc601e173a96de0735d9a5c362abe68a86eaa6b19e5732597ffda8bb150735',
+        lod2: '034c3cf5ccff6778c33c3681a11470955d9701c2f86c088fa721030a54785c1c'
+      };
+      var isMobile = (window.innerWidth || 1280) < 768;
+      var expectedSha = qs.get('badSha') === '1'
+        ? '0000000000000000000000000000000000000000000000000000000000000000'
+        : (isMobile ? lodHashes.lod1 : lodHashes.lod0);
+
+      var opts = {
+        permissionScope: qs.get('scope') || 'cross_pool_plus_scene',
+        layoutVariant: qs.get('layout') || 'float_b',
+        market: marketCode,
+        season: qs.get('season') || undefined,
+        motionOff: qs.get('sv_motion') === 'off',
+        welcomeOnEntry: qs.get('welcome') === '1',
+        assetBase: '/assets/3d',
+        profileUrl: qs.get('profileUrl') || '/web/public/sv-driver/fx/model/profiles/bundle-tray-b.json',
+        lod0Url: qs.get('lod0Url') || '/assets/3d/ecosystem/ag/Child_Tray_B/lod0/Child_Tray_B.glb',
+        lod1Url: qs.get('lod1Url') || '/assets/3d/ecosystem/ag/Child_Tray_B/lod1/Child_Tray_B_lod1.glb',
+        lod2Url: qs.get('lod2Url') || '/assets/3d/ecosystem/ag/Child_Tray_B/lod2/Child_Tray_B_lod2.glb',
+        tastingSachetUrl: '/assets/3d/ecosystem/ag/Child_Tray_B/mproto-base/SV_MPROTO_BASE_tasting_sachet.glb',
+        expectedSha256: expectedSha,
+        simulateMissingAnchor: qs.get('missingAnchor') || undefined,
+        timeoutMs: qs.get('timeoutMs') ? Number(qs.get('timeoutMs')) : 3000,
+        idleDisposeMs: qs.get('idleMs') ? Number(qs.get('idleMs')) : 60000,
+        projection: {
+          desktop: '/web/public/sv-bundle-cold2d/bay-projection.desktop.json',
+          mobile: '/web/public/sv-bundle-cold2d/bay-projection.mobile.json'
+        },
+        base: {
+          desktop: '/web/public/bundle-child-cold/SV_COLD_B_4000K_empty_tray_6bay_desktop.webp',
+          mobile: '/web/public/bundle-child-cold/SV_COLD_B_4000K_empty_tray_6bay_mobile.webp'
+        }
+      };
+
+      window.__svBundleBaselineReady = window.SVBundleP2App.mount(host, opts).then(function (handle) {
+        window.__svBundleBaseline = handle;
+        if (qs.get('elevate') === '1') {
+          return handle.elevate(0, null).then(function () { return handle; });
+        }
+        return handle;
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -68,6 +68,7 @@ A|verify/ag/REQ_CODEX_STAGE4B_SECURITY_R1.md
 A|verify/ag/SHOPLINE_ADMIN_BINDING_CHECKLIST.md
 A|verify/ag/VERIFY_BATCH2_VISION_FX3.md
 A|verify/ag/VERIFY_BEDROCK_V11_PRODUCTION.md
+A|verify/ag/VERIFY_BEDROCK_V12_HOST.md
 A|verify/ag/VERIFY_MODEL_P3_BEDROCK.md
 A|verify/ag/VERIFY_RUN1A_PERF_4K.md
 A|verify/ag/VERIFY_RUN1B_VISUAL_P1.md
@@ -91,6 +92,7 @@ A|verify/ag/VERIFY_WAVE_FX1_SFX2_COMPONENTS.md
 A|verify/ag/VERIFY_WAVE_FX2_PAGE_3D_FUSION.md
 A|verify/ag/batch2_vision_fx3_report.json
 A|verify/ag/bedrock_v11_shopline_production_report.json
+A|verify/ag/bedrock_v12_host_lightfield_report.json
 A|verify/ag/model_p3_bedrock_report.json
 A|verify/ag/run1a_perf_4k_report.json
 A|verify/ag/run1b_visual_p1_report.json
@@ -119,6 +121,15 @@ A|verify/ag/screenshots/bedrock-v11/08_v11_scene_router_desktop_1440x900.png
 A|verify/ag/screenshots/bedrock-v11/09_v11_privilege_router_desktop_1440x900.png
 A|verify/ag/screenshots/bedrock-v11/10_v11_lab_reports_router_desktop_1440x900.png
 A|verify/ag/screenshots/bedrock-v11/11_v11_bundle_mobile_375x812_dpr3.png
+A|verify/ag/screenshots/bedrock-v12/01_v12_home_4k_lightfield_and_lively_fx_3840x2160.jpg
+A|verify/ag/screenshots/bedrock-v12/02_v12_home_mobile_fullbleed_overlap_375x812_dpr3.png
+A|verify/ag/screenshots/bedrock-v12/03_v12_bundle_atelier_shell_4k_3840x2160.jpg
+A|verify/ag/screenshots/bedrock-v12/04_v12_bundle_mobile_3layer_zero_cls_375x812_dpr3.png
+A|verify/ag/screenshots/bedrock-v12/05_v12_mto_atelier_shell_desktop_1440x900.png
+A|verify/ag/screenshots/bedrock-v12/06_v12_same_stage_25d_optical_tray_desktop_1440x900.png
+A|verify/ag/screenshots/bedrock-v12/07_v12_scene_and_privilege_editorial_cohesion_1440x900.png
+A|verify/ag/screenshots/bedrock-v12/08_v12_collection_pdp_lively_seam_and_z1_static_1440x900.png
+A|verify/ag/screenshots/bedrock-v12/09_v12_cart_4b_policy_calm_trough_1440x900.png
 A|verify/ag/screenshots/model-p3-bedrock/01_bedrock_bundle_state0_webp_and_s1_banner_1440x900.png
 A|verify/ag/screenshots/model-p3-bedrock/02_bedrock_bundle_3d_open_and_engraving_echo_1440x900.png
 A|verify/ag/screenshots/model-p3-bedrock/03_bedrock_mto_overview_and_beat2_sintering_1440x900.png
@@ -310,6 +321,7 @@ A|web/public/sv-driver/fx/component/sv-fx-tactile-v3.js
 A|web/public/sv-driver/fx/model/profiles/bundle-tray-b.v2.json
 A|web/public/sv-driver/fx/model/profiles/mto-stage.v2.json
 A|web/public/sv-driver/fx/opening/sv-fx-opening-seam.js
+A|web/public/sv-driver/fx/page/sv-fx-flow-field-v2.js
 A|web/public/sv-driver/fx/page/sv-fx-page-spatial-v2.css
 A|web/public/sv-driver/fx/page/sv-fx-page-spatial-v2.js
 A|web/public/sv-driver/fx/page/sv-fx-vision-journey-v3.js
@@ -360,6 +372,8 @@ A|web/public/sv-model/space/sv-msp-ambient-boot.js
 A|web/public/sv-model/space/sv-mto-lazy.js
 A|web/public/sv-templates/sv-customer-help.css
 A|web/public/sv-templates/sv-customer-help.js
+A|web/public/sv-templates/sv-host-contract.js
+A|web/public/sv-templates/sv-lightfield-v2.css
 A|web/public/sv-templates/sv-regions.css
 A|web/public/sv-templates/sv-regions.js
 A|web/public/sv-templates/sv-spatial-foundation-v2.js
@@ -415,6 +429,8 @@ A|web/templates/page.scene.json
 
 ## 修改
 M|links/LINKS.md
+M|web/components/sv-dna-body.html
+M|web/components/sv-dna-head.html
 M|web/public/sv-core/sv-eco-store.js
 M|web/sections/sv-shell-footer.html
 M|web/sections/sv-shell-header.html

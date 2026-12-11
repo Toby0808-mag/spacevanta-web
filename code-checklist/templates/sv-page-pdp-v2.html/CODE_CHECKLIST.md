@@ -1,7 +1,7 @@
 # Antigravity 代码清单：模板「sv-page-pdp-v2.html」内部代码
 
 PULLED_SHA: 9fa332377ad944303a2d410b74ec473ce53ab943
-UPDATED_AT: 2026-12-11 07:30
+UPDATED_AT: 2026-12-11 12:33
 UPDATED_BY: ag/theme-v2-bedrock-deep
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
@@ -15,16 +15,16 @@ LOCK|ag/theme-v2-bedrock-deep|web/sections/sv-page-pdp-v2.html|9fa332377a|2026-1
 
 ## 2. 文件台账
 <!-- FILES -->
-FILE|web/sections/sv-page-pdp-v2.html|ccdc1bded476|f54c0d3|Bedrock-V11-Production|ag
+FILE|web/sections/sv-page-pdp-v2.html|20e03ddf483b|e3709dc|-|ag
 <!-- /FILES -->
 
 ## 3. 变更记录
 <!-- CHANGES -->
-CHG|2026-12-11 06:02|ag/theme-v2-bedrock-deep|Phase1-Bedrock-Repair|A:web/sections/sv-page-pdp-v2.html
 CHG|2026-12-11 07:14|ag/theme-v2-bedrock-deep|Bedrock-V11-Production|A:web/sections/sv-page-pdp-v2.html
 CHG|2026-12-11 07:18|ag/theme-v2-bedrock-deep|Bedrock-V11-Production|A:web/sections/sv-page-pdp-v2.html
 CHG|2026-12-11 07:19|ag/theme-v2-bedrock-deep|Bedrock-V11-Production|A:web/sections/sv-page-pdp-v2.html
 CHG|2026-12-11 07:30|ag/theme-v2-bedrock-deep|Bedrock-V11-Production|A:web/sections/sv-page-pdp-v2.html
+CHG|2026-12-11 12:33|ag/theme-v2-bedrock-deep|-|A:web/sections/sv-page-pdp-v2.html
 <!-- /CHANGES -->
 
 ## 4. 拉取记录
