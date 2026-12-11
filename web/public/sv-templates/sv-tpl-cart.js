@@ -751,7 +751,7 @@
           var resolvedStandaloneRows = standaloneRowItems.map(function (it) {
             var sImgUrl = (it.fulfillment_type === 'mto_bespoke' && it.image) ? it.image
               : ((rt && typeof rt.resolveItemImage === 'function') ? rt.resolveItemImage(it) : it.image);
-            if (it.sku_id === 'SV-MTO-NICHE-01' && (!sImgUrl || /pool4-tabletop-4000k\.webp(?:\?|$)/.test(sImgUrl))) {
+            if (it.sku_id === 'SV-MTO-NICHE-01' && (!sImgUrl || /(?:^|\/)sv-copy\/samples\//.test(sImgUrl))) {
               return { it: it, imgUrl: '' };
             }
             return { it: it, imgUrl: sImgUrl || cdnAsset(it.fulfillment_type === 'air_only' ? 'sv-copy/samples/scene-choco-4000k.webp' : 'sv-copy/samples/pool5-monogram-4000k.webp') };
