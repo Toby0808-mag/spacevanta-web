@@ -8,12 +8,13 @@ OK: links passed
 OK: paths passed
 OK: round-gate passed
 OK: learning-log passed
-FAIL: 清单漏列：A verify/ag/GATE_AND_DIFF_RECEIPT_STEP1.txt
+OK: delivery-manifest passed
 OK: global-scan passed
 OK: tools passed
 OK: code-checklist passed
 OK: 非最终版交付（无 FINAL.md），跳过最终版闸
 OK: tool-policy passed (ag/theme-v2-bedrock-deep, scanned 98 files)
+OK: gates passed (ag)
 
 Hard-lock diffs vs 92d00c6 (0 lines = identical):
 web/public/sv-driver/fx/sv-fx-source-core.js:        0
