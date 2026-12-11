@@ -713,8 +713,14 @@
       box-sizing: border-box;
     }
 
+    [data-sv-template="home-v2"] .sv-home-hero__stage {
+      grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+      column-gap: 64px;
+      align-items: center;
+    }
+
     [data-sv-template="home-v2"] .sv-home-hero__card {
-      margin-inline-start: -84px;
+      margin-inline-start: 0;
       padding: 44px 48px;
       align-self: center;
     }
@@ -737,8 +743,14 @@
     }
 
     [data-sv-template="home-v2"] .sv-home-hero__media {
-      min-height: 620px;
-      max-height: 680px;
+      width: 100%;
+      height: clamp(620px, 36vh, 760px);
+      min-height: 0;
+    }
+
+    [data-sv-template="home-v2"] .sv-home-hero__media img,
+    main#MainContent [data-sv-template="home-v2"] .sv-home-bridge__triptych img.sv-real-photo--clean-studio {
+      object-fit: contain;
     }
 
     [data-sv-template="home-v2"] .sv-editorial-figure--offset {

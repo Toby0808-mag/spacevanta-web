@@ -20,12 +20,12 @@
   }
 
   var DEFAULT_STANDALONE = [
-    { sku_id: 'SV-MTO-NICHE-01', title: 'Wall Niche Display Cabinet (Bespoke)', fulfillment_type: 'mto_bespoke', bundle_eligible: false, price_minor: 0, image: cdnAsset('sv-copy/samples/pool4-tabletop-4000k.webp') },
+    { sku_id: 'SV-MTO-NICHE-01', title: 'Wall Niche Display Cabinet (Bespoke)', fulfillment_type: 'mto_bespoke', bundle_eligible: false, price_minor: 0 },
     { sku_id: '16077872741237729594831170', product_id: '16077872741237729594831170', title: '100% Dark Chocolate', fulfillment_type: 'air_only', bundle_eligible: false, price_minor: 1600, grams: 220, image: 'https://img.myshopline.com/image/store/1781249818214/img-mwdi4fw8-d2766f87.png?w=640&h=640' }
   ];
 
   var DEFAULT_CA_STANDALONE = [
-    { sku_id: 'SV-MTO-NICHE-01', title: 'Wall Niche Display Cabinet (Bespoke)', fulfillment_type: 'mto_bespoke', bundle_eligible: false, price_minor: 0, image: cdnAsset('sv-copy/samples/pool4-tabletop-4000k.webp') }
+    { sku_id: 'SV-MTO-NICHE-01', title: 'Wall Niche Display Cabinet (Bespoke)', fulfillment_type: 'mto_bespoke', bundle_eligible: false, price_minor: 0 }
   ];
 
   function bootCartTemplate() {
@@ -492,7 +492,14 @@
           imgNode.width = 44;
           imgNode.height = 44;
           var fb = cdnAsset(it.fulfillment_type === 'air_only' ? 'sv-copy/samples/scene-choco-4000k.webp' : 'sv-copy/samples/pool5-monogram-4000k.webp');
-          if (imgNode.getAttribute('data-sv-bound-url') !== imgUrl) {
+          imgNode.toggleAttribute('data-sv-photo-pending', !imgUrl);
+          if (!imgUrl) {
+            imgNode.onerror = null;
+            imgNode.alt = '';
+            imgNode.title = 'Product photo pending';
+            ['src', 'srcset', 'sizes', 'data-sv-bound-url', 'data-sv-fallback-src', 'data-sv-img-failed'].forEach(function (attr) { imgNode.removeAttribute(attr); });
+          } else if (imgNode.getAttribute('data-sv-bound-url') !== imgUrl) {
+            imgNode.removeAttribute('title');
             imgNode.setAttribute('data-sv-bound-url', imgUrl);
             if (rt && typeof rt.apply4kResponsiveImage === 'function') {
               rt.apply4kResponsiveImage(imgNode, imgUrl, { slot: 'cart-thumb', eager: isEager, fallbackSrc: fb });
@@ -744,6 +751,9 @@
           var resolvedStandaloneRows = standaloneRowItems.map(function (it) {
             var sImgUrl = (it.fulfillment_type === 'mto_bespoke' && it.image) ? it.image
               : ((rt && typeof rt.resolveItemImage === 'function') ? rt.resolveItemImage(it) : it.image);
+            if (it.sku_id === 'SV-MTO-NICHE-01' && (!sImgUrl || /pool4-tabletop-4000k\.webp(?:\?|$)/.test(sImgUrl))) {
+              return { it: it, imgUrl: '' };
+            }
             return { it: it, imgUrl: sImgUrl || cdnAsset(it.fulfillment_type === 'air_only' ? 'sv-copy/samples/scene-choco-4000k.webp' : 'sv-copy/samples/pool5-monogram-4000k.webp') };
           });
           var standaloneSig = resolvedStandaloneRows.map(function (r, idx) {
