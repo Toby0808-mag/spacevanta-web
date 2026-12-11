@@ -1,0 +1,77 @@
+BEDROCK V1.2 HOST — GATE AND DIFF RECEIPT
+code commit: e3709dc ; baseline: 92d00c6 (descendant of c62ca7f, delivery stamp only)
+
+STRICT_HEX=1 bash scripts/check_gates.sh main HEAD ag/theme-v2-bedrock-deep:
+OK: requests passed
+OK: model-gate passed
+OK: links passed
+OK: paths passed
+OK: round-gate passed
+OK: learning-log passed
+OK: delivery-manifest passed
+OK: global-scan passed
+OK: tools passed
+OK: code-checklist passed
+OK: 非最终版交付（无 FINAL.md），跳过最终版闸
+OK: tool-policy passed (ag/theme-v2-bedrock-deep, scanned 94 files)
+OK: gates passed (ag)
+
+Skills in .agent/skills:       14
+sv-driver-capsule-host-contract
+sv-functional-commercial-completeness
+sv-fx-frame-grinding-pro
+sv-holistic-lightfield-4k-layout
+sv-model-3d-perf-kinematics
+sv-narrative-choreography-4k
+sv-palette-v2-and-softfx
+sv-perf-4k-cdp
+sv-shopline-production-truth
+sv-spatial-25d-3d-fusion
+sv-tactile-physics-p2
+sv-vision-optical-fx3
+sv-visual-oppression-p1
+sv-web-3d-and-25d-stage
+
+Frozen-lock diffs vs 92d00c6 (git diff --stat, empty = 0 B):
+web/public/sv-driver/fx/sv-fx-source-core.js:        0 lines of diff
+web/public/sv-driver/fx/REGISTRY.json:        0 lines of diff
+web/public/sv-templates/sv-tpl-runtime.js:        0 lines of diff
+web/public/sv-templates/sv-customer-help.js:        0 lines of diff
+web/theme.config.json:        0 lines of diff
+protected-data.json:        0 lines of diff
+tools/TOOL_POLICY.json:        0 lines of diff
+.gitignore:        0 lines of diff
+workers:        0 lines of diff
+contracts:        0 lines of diff
+checkout*: 0 files
+
+Changed web files (excluding code-checklist/delivery/verify):
+M	web/components/sv-brand-logo.html
+M	web/components/sv-cdn-asset-map.html
+M	web/components/sv-dna-body.html
+M	web/components/sv-dna-head.html
+M	web/public/sv-core/sv-eco-store.js
+M	web/public/sv-driver/fx/REGISTRY_EXT_v2.json
+M	web/public/sv-driver/fx/component/sv-fx-tactile-v3.js
+A	web/public/sv-driver/fx/page/sv-fx-flow-field-v2.js
+A	web/public/sv-templates/sv-host-contract.js
+A	web/public/sv-templates/sv-lightfield-v2.css
+M	web/sections/sv-page-about-v2.html
+M	web/sections/sv-page-bundle-v2.html
+M	web/sections/sv-page-cart-v2.html
+M	web/sections/sv-page-collection-v2.html
+M	web/sections/sv-page-contact-v2.html
+M	web/sections/sv-page-home.html
+M	web/sections/sv-page-journal-v2.html
+M	web/sections/sv-page-lab-reports-v2.html
+M	web/sections/sv-page-mto-v2.html
+M	web/sections/sv-page-pdp-v2.html
+M	web/sections/sv-page-privilege-v2.html
+M	web/sections/sv-page-scene-v2.html
+M	web/sections/sv-page-system-v2.html
+M	web/sections/sv-page-trust-policy-v2.html
+M	web/sections/sv-shell-footer.html
+M	web/sections/sv-shell-header.html
+M	web/sections/sv-spatial-studio-shell.html
+
+NOT MET: desktop CLS (Bundle 0.0068, Cart 0.0645), long tasks 1-4/page, full 4x/4K 13-template matrix, INP, idle ticks. See verify/ag/VERIFY_BEDROCK_V12_HOST.md
