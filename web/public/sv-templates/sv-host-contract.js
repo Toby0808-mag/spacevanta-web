@@ -114,7 +114,8 @@
 
   /* ---- Step 1: warm-paper image skeleton states (no coral / broken-image blocks) ---- */
   function skel(img) {
-    if (!img || img.__svSkel) return; img.__svSkel = 1;
+    if (!img || img.__svSkel || img.hasAttribute('data-sv-photo-pending')) return;
+    img.__svSkel = 1;
     if (img.complete && img.naturalWidth > 0) return;
     if (img.complete && img.naturalWidth === 0 && img.currentSrc) { img.setAttribute('data-sv-img-failed', 'true'); return; }
     img.classList.add('is-sv-skel');
