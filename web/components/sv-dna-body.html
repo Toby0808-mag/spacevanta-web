@@ -28,6 +28,10 @@
 <script type="application/json" data-sv-extra-workers>{{ settings.sv_extra_workers_json }}</script>
 <script defer src="{{ "sv-dna/sv-core.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-core/sv-eco-store.js" | asset_url() }}"></script>
+{{#if request.page_type == "index"}}
+<link rel="preload" as="script" href="{{ "sv-driver/sv-driver-core.js" | asset_url() }}" data-sv-shell-controller>
+{{#else /}}
 <script defer src="{{ "sv-driver/sv-driver-core.js" | asset_url() }}"></script>
+{{/if}}
 <script defer src="{{ "sv-templates/sv-host-contract.js" | asset_url() }}"></script>
 <template data-sv-shell-script="flow" data-sv-shell-src="{{ "sv-driver/fx/page/sv-fx-flow-field-v2.js" | asset_url() }}"></template>
