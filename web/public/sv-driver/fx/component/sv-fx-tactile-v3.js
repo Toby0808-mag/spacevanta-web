@@ -381,9 +381,11 @@ return;
 if (G.requestAnimationFrame) G.requestAnimationFrame(stepSlice);
 else setTimeout(stepSlice, 16);
 }
+/* PDP thumbnails give immediate native press feedback without geometry reads. */
+var NATIVE_PRESS = '[data-sv-pdp-thumb]';
 /* Desktop 24px near-field pre-charge: one rAF-coalesced pointermove, no loop, off on touch / reduced motion */
 var PC = { rects: [], dirty: true, cur: null, pend: false, lx: 0, ly: 0, bound: false };
-function pcBuild() { PC.rects = []; ea(qa(TSEL), function (n) { if (!eligibleControl(n) || n.disabled) return; var r = n.getBoundingClientRect(); if (r.width && r.height && r.bottom > -24 && r.top < (G.innerHeight || 0) + 24) PC.rects.push([n, r.left, r.top, r.right, r.bottom]); }); PC.dirty = false; }
+function pcBuild() { PC.rects = []; ea(qa(TSEL), function (n) { if (!eligibleControl(n) || n.disabled || n.matches(NATIVE_PRESS)) return; var r = n.getBoundingClientRect(); if (r.width && r.height && r.bottom > -24 && r.top < (G.innerHeight || 0) + 24) PC.rects.push([n, r.left, r.top, r.right, r.bottom]); }); PC.dirty = false; }
 function pcRun() {
 PC.pend = false; if (PC.dirty) pcBuild();
 var x = PC.lx, y = PC.ly, hit = null, i, c;
@@ -393,7 +395,16 @@ if (hit !== PC.cur) { if (PC.cur) PC.cur.removeAttribute('data-sv-fx-precharge')
 function bindPrecharge() {
 if (PC.bound || prm() || sd() || !G.matchMedia || !G.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 PC.bound = true;
-on(D, 'pointermove', function (e) { if (e.pointerType === 'touch') return; PC.lx = e.clientX; PC.ly = e.clientY; if (!PC.pend) { PC.pend = true; (G.requestAnimationFrame || setTimeout)(pcRun); } }, { passive: true });
+on(D, 'pointermove', function (e) {
+  if (e.pointerType === 'touch') return;
+  PC.lx = e.clientX; PC.ly = e.clientY;
+  if (cl(e.target, NATIVE_PRESS)) {
+    if (PC.cur) PC.cur.removeAttribute('data-sv-fx-precharge');
+    PC.cur = null;
+    return;
+  }
+  if (!PC.pend) { PC.pend = true; (G.requestAnimationFrame || setTimeout)(pcRun); }
+}, { passive: true });
 on(G, 'scroll', function () { PC.dirty = true; }, { passive: true });
 on(G, 'resize', function () { PC.dirty = true; }, { passive: true });
 }
@@ -401,10 +412,10 @@ function mountV3() {
 if (v3.mounted || isPL()) return;
 v3.mounted = true;
 sa(R, 'data-sv-tactile-tier', pTier());
-on(D, 'pointerdown', function (e) { if (e.button && e.button !== 0) return; var t = cl(e.target, TSEL); if (eligibleControl(t)) pDip(t); }, { passive: true });
+on(D, 'pointerdown', function (e) { if (e.button && e.button !== 0) return; var t = cl(e.target, TSEL); if (eligibleControl(t) && !t.matches(NATIVE_PRESS)) pDip(t); }, { passive: true });
 on(D, 'pointerup', function () { pRel(); }, { passive: true });
 on(D, 'pointercancel', function () { pRel(); }, { passive: true });
-on(D, 'keydown', function (e) { if (e.key !== ' ' && e.key !== 'Enter') return; var t = cl(e.target, TSEL); if (eligibleControl(t)) pDip(t); });
+on(D, 'keydown', function (e) { if (e.key !== ' ' && e.key !== 'Enter') return; var t = cl(e.target, TSEL); if (eligibleControl(t) && !t.matches(NATIVE_PRESS)) pDip(t); });
 on(D, 'keyup', function () { pRel(); });
 on(D, 'click', function (e) {
 if (cl(e.target, '[data-sv-col-action="add"],[data-sv-toggle-sku],[data-sv-import-scene],[data-sv-pdp-drop-box],[data-sv-scene-add-all]')) {

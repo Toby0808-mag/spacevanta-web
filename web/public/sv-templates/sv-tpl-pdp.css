@@ -89,6 +89,7 @@
     cursor: pointer;
   }
 
+  .sv-pdp-thumb:active,
   .sv-pdp-thumb.is-active {
     border-color: var(--sv-seam);
   }
