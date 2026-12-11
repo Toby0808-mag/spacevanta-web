@@ -61,7 +61,7 @@
   host.whenAfterLcp = afterLcp;
 
   /* Load each controller after a paint, then run optional FX in a separate queue. */
-  function runShellScripts(scripts, done) {
+  function runShellScripts(scripts, done, startWhenIdle) {
     function next() {
       var src = scripts.shift();
       if (!src) { done(); return; }
@@ -74,7 +74,8 @@
       if (scripts.length) G.requestAnimationFrame(function () { G.setTimeout(next, 0); });
       else done();
     }
-    schedule();
+    if (startWhenIdle && G.requestIdleCallback) G.requestIdleCallback(schedule, { timeout: 300 });
+    else schedule();
   }
   function loadShellFx() {
     var main = D.getElementById('MainContent');
@@ -82,16 +83,21 @@
     var controllers = Array.from(D.querySelectorAll('[data-sv-shell-controller]'), function (entry) {
       return entry.getAttribute('href');
     }).filter(Boolean);
-    var effects = new Set();
+    var sources = new Set(), effects = new Set();
     if (mode !== 'policy-lite') D.querySelectorAll('[data-sv-shell-script]').forEach(function (entry) {
       var kind = entry.getAttribute('data-sv-shell-script');
       if (kind === 'flow' && (mode === 'about' || mode === 'contact' ||
           (main && main.getAttribute('data-sv-sub-layer') === '4B'))) return;
       var src = entry.getAttribute('data-sv-shell-src');
-      if (src) effects.add(src);
+      if (src) (kind === 'source' ? sources : effects).add(src);
     });
     runShellScripts(controllers, function () {
-      if (effects.size) afterLcp(function () { runShellScripts(Array.from(effects), function () {}); });
+      if (!sources.size && !effects.size) return;
+      afterLcp(function () {
+        runShellScripts(Array.from(sources), function () {
+          runShellScripts(Array.from(effects), function () {});
+        }, sources.size > 0);
+      });
     });
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', loadShellFx, { once: true });
