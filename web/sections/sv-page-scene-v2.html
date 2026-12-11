@@ -1,13 +1,13 @@
 {{#var sv_gate_ok = "0" /}}
 {{#if section.settings.route_gate != "on"}}{{#set sv_gate_ok = "1" /}}{{#else if page.handle == "scene" || page.handle == "scenes" || page.handle == "scene-setups" || page.handle == "routines" || page.title == "Scene" || page.title == "Scenes" || page.title == "SCENE" || page.title == "Scene Setups" || request.path == "/pages/scene" || request.path == "/pages/scenes" || request.path == "/pages/scene-setups" || request.path == "/pages/routines" /}}{{#set sv_gate_ok = "1" /}}{{/if}}
 {{#if sv_gate_ok == "1"}}
-<link rel="stylesheet" href="{{ "sv-dna/sv-palette-v2-ext.css" | asset_url() }}">
-<link rel="stylesheet" href="{{ "sv-driver/fx/sv-motion-dna-v2.css" | asset_url() }}">
-<link rel="stylesheet" href="{{ "sv-driver/fx/component/sv-fx-sfx2-components.css" | asset_url() }}">
-<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-wave.css" | asset_url() }}">
-<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-scene.css" | asset_url() }}">
-<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-spatial-ascension.css" | asset_url() }}">
-<link rel="stylesheet" href="{{ "sv-templates/sv-surface-debox-v2.css" | asset_url() }}">
+<link rel="stylesheet" href="{{ "sv-dna/sv-palette-v2-ext.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-driver/fx/sv-motion-dna-v2.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-driver/fx/component/sv-fx-sfx2-components.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-wave.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-scene.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-spatial-ascension.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-templates/sv-surface-debox-v2.css" | asset_url() }}" blocking="render">
 <script defer src="{{ "sv-driver/fx/sv-fx-source-core.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-driver/fx/component/sv-fx-sfx2-components.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
@@ -126,7 +126,7 @@
   </section>
 
   <section class="sv-vision-beacon-section" data-sv-optical-rim-band="gunmetal" aria-label="Space Vanta Journey Portal">
-    <div class="sv-scene-shell sv-vision-beacon-band" data-sv-vision-beacon="scene">
+    <div class="sv-scene-shell sv-vision-beacon-band" data-sv-vision-beacon="scene" data-sv-capsule="vision" data-sv-capsule-driver="SFX-4-VISION-JOURNEY-SPACE">
       <span class="sv-vision-beacon-meta">From Hub Consolidation to Everyday <span translate="no" class="notranslate">Scene</span> Rituals</span>
       <button type="button" class="sv-vision-portal-trigger" data-sv-vision-portal-trigger="scene" aria-haspopup="dialog">
         <span class="sv-vision-portal-trigger__seam" aria-hidden="true"></span>

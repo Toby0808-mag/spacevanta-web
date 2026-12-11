@@ -1,10 +1,10 @@
-<link rel="stylesheet" href="{{ "sv-dna/sv-palette-v2-ext.css" | asset_url() }}">
-<link rel="stylesheet" href="{{ "sv-driver/fx/sv-motion-dna-v2.css" | asset_url() }}">
-<link rel="stylesheet" href="{{ "sv-driver/fx/component/sv-fx-sfx2-components.css" | asset_url() }}">
-<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-wave.css" | asset_url() }}">
-<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-home.css" | asset_url() }}">
-<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-spatial-ascension.css" | asset_url() }}">
-<link rel="stylesheet" href="{{ "sv-templates/sv-surface-debox-v2.css" | asset_url() }}">
+<link rel="stylesheet" href="{{ "sv-dna/sv-palette-v2-ext.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-driver/fx/sv-motion-dna-v2.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-driver/fx/component/sv-fx-sfx2-components.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-wave.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-home.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-spatial-ascension.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-templates/sv-surface-debox-v2.css" | asset_url() }}" blocking="render">
 <script defer src="{{ "sv-driver/fx/sv-fx-source-core.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-driver/fx/component/sv-fx-sfx2-components.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
@@ -84,7 +84,7 @@
 
         <div class="sv-home-hero__card sv-wave-z2 sv-glass-zfront" data-sv-depth="L2-float" data-sv-seo-shell="isolated">
           <div class="sv-home-hero__brand" data-sv-logo-mark="sv-primary" data-sv-fx-carrier="inline:brand-logo-seam">
-            {{#component "sv-brand-logo" sv_logo_size="28" sv_logo_tone="paper" /}}
+            <span class="sv-logo-host" data-sv-logo-tone="paper" style="--sv-logo-w:28px;width:28px;height:28px">{{#component "sv-brand-logo" /}}</span>
             <p class="sv-eyebrow" data-sv-home-hero-eyebrow style="margin:0;"><span translate="no" class="notranslate">SpaceVanta</span> · {{#if request.locale.iso_code == "en-CA"}}DONGGUAN TABLETOP &amp; CRAFT STUDIO{{#else /}}DONGGUAN PANTRY &amp; TABLETOP STUDIO{{/if}}</p>
           </div>
           <h1 class="sv-display-h1 sv-copy-reveal is-settled" data-sv-editorial-display="true" data-sv-lcp="true">Good mornings, packed into one box.</h1>
@@ -266,7 +266,7 @@
         <li>Real People, Real Help: customer_service_center@spacevanta.com · WhatsApp +86 13377730863 (Mon–Sat, 12h reply)</li>
       </ul>
     </div>
-    <div class="sv-editorial-band sv-vision-beacon-band" data-sv-vision-beacon="home">
+    <div class="sv-editorial-band sv-vision-beacon-band" data-sv-vision-beacon="home" data-sv-capsule="vision" data-sv-capsule-driver="SFX-4-VISION-JOURNEY-SPACE">
       <span class="sv-vision-beacon-meta">Affiliated Dongguan Hub · Sea &amp; Air DDP · Your Home Tabletop</span>
       <button type="button" class="sv-vision-portal-trigger" data-sv-vision-portal-trigger="home" aria-haspopup="dialog">
         <span class="sv-vision-portal-trigger__seam" aria-hidden="true"></span>

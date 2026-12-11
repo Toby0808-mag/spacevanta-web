@@ -1,3 +1,12 @@
+<script>
+/* SV host preflight: decide 3D vs same-container 2.5D BEFORE first paint so a fallback never reflows the page (CLS 0). Mirrors sv-msp-ambient-boot eligible(). */
+(function(){try{var p=location.pathname,q=location.search;if(!/\/pages\/(bundles?|mto|made-to-order)(\/|$)/i.test(p))return;var w='';
+if(/[?&]sv_fx_model=off(&|$)/.test(q))w='flag-off';else if(/[?&]sv_tier=(r1|2d)(&|$)/.test(q))w='tier-2d';
+else if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)w='reduced-motion';
+else{var c=navigator.connection;if(c&&c.saveData)w='save-data';else if(navigator.deviceMemory&&navigator.deviceMemory<=2)w='low-memory';
+else{var cv=document.createElement('canvas'),gl=cv.getContext('webgl2')||cv.getContext('webgl');if(!gl)w='no-webgl';else{var l=gl.getExtension&&gl.getExtension('WEBGL_lose_context');if(l)l.loseContext();}}}
+if(w){var r=document.documentElement;r.setAttribute('data-sv-view-mode','2d');r.setAttribute('data-sv-preflight','2d:'+w);}}catch(e){}})();
+</script>
 <link rel="canonical" href="{{ canonical_url }}">
 <link rel="alternate" hreflang="en-US" href="{{ request.origin }}/en-us{{ request.path }}">
 <link rel="alternate" hreflang="en-GB" href="{{ request.origin }}/en-gb{{ request.path }}">
@@ -8,6 +17,8 @@
 <link rel="stylesheet" href="{{ "sv-core/sv-palette-v1.3.0.css" | asset_url() }}">
 <link rel="stylesheet" href="{{ "sv-core/sv-bedrock-v2.css" | asset_url() }}">
 <link rel="stylesheet" href="{{ "sv-driver/fx/sv-fx-bedrock-v2.css" | asset_url() }}">
+<link rel="stylesheet" href="{{ "sv-templates/sv-lightfield-v2.css" | asset_url() }}">
+
 
 <style>
   @layer sv.tokens {

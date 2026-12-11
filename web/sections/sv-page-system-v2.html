@@ -1,7 +1,7 @@
-<link rel="stylesheet" href="{{ "sv-driver/fx/sv-motion-dna-v2.css" | asset_url() }}">
-<link rel="stylesheet" href="{{ "sv-driver/fx/component/sv-fx-sfx2-components.css" | asset_url() }}">
-<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-peripheral.css" | asset_url() }}">
-<link rel="stylesheet" href="{{ "sv-templates/sv-surface-debox-v2.css" | asset_url() }}">
+<link rel="stylesheet" href="{{ "sv-driver/fx/sv-motion-dna-v2.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-driver/fx/component/sv-fx-sfx2-components.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-peripheral.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-templates/sv-surface-debox-v2.css" | asset_url() }}" blocking="render">
 <script defer src="{{ "sv-driver/fx/sv-fx-source-core.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-driver/fx/component/sv-fx-sfx2-components.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
@@ -42,7 +42,7 @@
     {{#else if section.settings.mode == "not_found" /}}
       <div class="sv-sys-404-wrap">
         <div class="sv-sys-404-brand" data-sv-logo-mark="sv-primary">
-          {{#component "sv-brand-logo" sv_logo_size="34" sv_logo_tone="paper" /}}
+          <span class="sv-logo-host" data-sv-logo-tone="paper" style="--sv-logo-w:34px;width:34px;height:34px">{{#component "sv-brand-logo" /}}</span>
           <strong translate="no" class="notranslate">SPACE VANTA</strong>
         </div>
         <p class="sv-periph-kicker">404 · PAGE NOT FOUND</p>

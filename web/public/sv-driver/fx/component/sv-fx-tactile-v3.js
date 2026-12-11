@@ -6,9 +6,13 @@ if (/^(\/[a-z]{2,3}-[a-z]{2})?\/checkout(\/|$)/i.test(P)) return;
 if (G.SVFxTactileSystemV3 && G.SVFxTactileSystemV3.version === '3.0.0') return;
 var PID = 'SFX-2-TACTILE-SYSTEM-V3';
 var EZ = 'cubic-bezier(0.22, 1, 0.36, 1)';
+/* Dual-speed: Gear 1 feather reflex omega=24 zeta=0.82 (pills/buttons/dock/tabs/hotspots); Gear 2 structural omega=14.25 zeta=0.88 (drawers/cards) */
+var G1 = { omega: 24, zeta: 0.82 }, G2 = { omega: 14.25, zeta: 0.88 };
+function springAt(g, t) { var w = g.omega, z = g.zeta, wd = w * Math.sqrt(1 - z * z), e = Math.exp(-z * w * t); return 1 - e * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t)); }
+function springKf(g, ms, n, fn) { var out = [], i; for (i = 0; i <= n; i++) { var f = i / n, p = i === n ? 1 : springAt(g, f * ms / 1000); out.push(Object.assign({ offset: f }, fn(p))); } return out; }
 var DP = '[data-sv-trust-mode="policy-lite"],[data-sv-layout="policy-lite"]';
 var Z1 = '[data-sv-zone="z1" i],[data-sv-z-zone="z1" i],[data-sv-price],[data-sv-count],[data-sv-cart-count],.sv-cart-summary,[data-sv-cart-checkout-btn],[data-sv-pdp-add-cart],.sv-pdp-cta-primary';
-var TSEL = '[data-sv-hero-hp],.sv-scene-hotspot,.sv-mto-hotspot,.sv-hotspot-chip,[data-sv-pdp-hs],.sv-col-pill,.sv-col-diet,.sv-pool-chip,.sv-lab-chip,[data-sv-sys-diet],.sv-pdp-tab,.sv-pdp-thumb,.sv-scene-tab,.sv-scene-pack-btn,.sv-mto-mode-btn,.sv-rail-tab,.sv-wb2d-slot-btn,.sv-col-inspect-btn,.sv-col-add-btn,.sv-bundle-mini-btn,.sv-bundle-stage-overlay__btn,.sv-craft-portal-trigger,.sv-scene-pill,.sv-btn-funnel,.sv-wb2d-card__action,.sv-lab-verify-btn,[data-sv-view-toggle],[data-sv-3d-engage-btn],[data-sv-rail-collapse],[data-sv-sheet-toggle],.sv-help-tab,.sv-help-trigger,.sv-tactile-target';
+var TSEL = '[data-sv-hero-hp],.sv-scene-hotspot,.sv-mto-hotspot,.sv-hotspot-chip,[data-sv-pdp-hs],.sv-col-pill,.sv-col-diet,.sv-pool-chip,.sv-lab-chip,[data-sv-sys-diet],.sv-pdp-tab,.sv-pdp-thumb,.sv-scene-tab,.sv-scene-pack-btn,.sv-mto-mode-btn,.sv-rail-tab,.sv-wb2d-slot-btn,.sv-col-inspect-btn,.sv-col-add-btn,.sv-bundle-mini-btn,.sv-bundle-stage-overlay__btn,.sv-craft-portal-trigger,.sv-scene-pill,.sv-btn-funnel,.sv-wb2d-card__action,.sv-lab-verify-btn,[data-sv-view-toggle],[data-sv-3d-engage-btn],[data-sv-rail-collapse],[data-sv-sheet-toggle],.sv-help-tab,.sv-help-trigger,.sv-tactile-target,[data-sv-fx="tactile"]';
 var RAILS = [
 ['[data-sv-template="collection-v2"] .sv-col-filter-row[role="tablist"]', '[data-sv-col-pool]'],
 ['[data-sv-pool-bar]', '[data-sv-pool-filter]'],
@@ -141,8 +145,8 @@ if (!el || isC4b(el) || pTier() === 'P-C') return;
 if (v3.prEl && v3.prEl !== el) pRel(v3.prEl);
 v3.prEl = el;
 v3.m.pressCount++;
-v3.m.lastPressDurationMs = 84;
-goWaapi(el, [{ transform: 'translate3d(0,0,0) scale(1)' }, { transform: 'translate3d(0,1.5px,0) scale(0.985)' }], { duration: 84, easing: 'cubic-bezier(0.2,0.85,0.32,1)', fill: 'forwards', keepFill: true }, 'press');
+v3.m.lastPressDurationMs = 96;
+goWaapi(el, [{ transform: 'translate3d(0,0,0) scale(1)' }, { transform: 'translate3d(0,2px,0) scale(0.986)' }], { duration: 96, easing: 'cubic-bezier(0.2,0.85,0.32,1)', fill: 'forwards', keepFill: true }, 'press');
 clearTimeout(v3.prTm);
 v3.prTm = setTimeout(function () { if (v3.prEl === el) pRel(el); }, 420);
 }
@@ -157,13 +161,8 @@ tg.style.transform = '';
 return;
 }
 v3.m.releaseCount++;
-v3.m.lastReleaseDurationMs = 168;
-goWaapi(tg, [
-{ transform: 'translate3d(0,1.5px,0) scale(0.985)' },
-{ transform: 'translate3d(0,0.32px,0) scale(0.9968)', offset: 0.36 },
-{ transform: 'translate3d(0,-0.07px,0) scale(1.0007)', offset: 0.74 },
-{ transform: 'translate3d(0,0,0) scale(1)' }
-], { duration: 168, easing: 'linear', fill: 'none' }, 'release');
+v3.m.lastReleaseDurationMs = 170;
+goWaapi(tg, springKf(G1, 170, 8, function (p) { return { transform: 'translate3d(0,' + (2 * (1 - p)).toFixed(3) + 'px,0) scale(' + (0.986 + 0.014 * p).toFixed(5) + ')' }; }), { duration: 170, easing: 'linear', fill: 'none' }, 'release');
 }
 function actTab(rEl, sel) {
 return q(sel + '.is-active,' + sel + '[aria-selected="true"],' + sel + '[aria-pressed="true"]', rEl) || q(sel, rEl);
@@ -226,7 +225,7 @@ function dOpen(el, ax) {
 if (!el || isPL(el) || pTier() === 'P-C') return null;
 v3.m.drawerOpenCount++;
 v3.m.lastDrawerDurationMs = 280;
-return goWaapi(el, [{ opacity: 0, transform: ax === 'x' ? 'translate3d(18px,0,0)' : 'translate3d(0,8px,0)' }, { opacity: 1, transform: 'translate3d(0,0,0)' }], { duration: 280, easing: EZ, fill: 'none' }, 'drawer');
+return goWaapi(el, springKf(G2, 280, 8, function (p) { var d = 1 - p; return { opacity: Math.min(1, Math.max(0, p * 1.15)).toFixed(3), transform: ax === 'x' ? 'translate3d(' + (18 * d).toFixed(2) + 'px,0,0)' : 'translate3d(0,' + (8 * d).toFixed(2) + 'px,0)' }; }).map(function (k, i, arr) { if (i === arr.length - 1) { k.opacity = 1; k.transform = 'translate3d(0,0,0)'; } return k; }), { duration: 280, easing: 'linear', fill: 'none' }, 'drawer');
 }
 function dClose(el, ax, fn) {
 if (!el || isPL(el) || pTier() === 'P-C') { if (fn) fn(); return null; }
@@ -349,6 +348,22 @@ return;
 if (G.requestAnimationFrame) G.requestAnimationFrame(stepSlice);
 else setTimeout(stepSlice, 16);
 }
+/* Desktop 24px near-field pre-charge: one rAF-coalesced pointermove, no loop, off on touch / reduced motion */
+var PC = { rects: [], dirty: true, cur: null, pend: false, lx: 0, ly: 0, bound: false };
+function pcBuild() { PC.rects = []; ea(qa(TSEL), function (n) { if (isZ1(n) || inSeo(n) || n.disabled) return; var r = n.getBoundingClientRect(); if (r.width && r.height && r.bottom > -24 && r.top < (G.innerHeight || 0) + 24) PC.rects.push([n, r.left, r.top, r.right, r.bottom]); }); PC.dirty = false; }
+function pcRun() {
+PC.pend = false; if (PC.dirty) pcBuild();
+var x = PC.lx, y = PC.ly, hit = null, i, c;
+for (i = 0; i < PC.rects.length; i++) { c = PC.rects[i]; if (x >= c[1] - 24 && x <= c[3] + 24 && y >= c[2] - 24 && y <= c[4] + 24) { hit = c[0]; break; } }
+if (hit !== PC.cur) { if (PC.cur) PC.cur.removeAttribute('data-sv-fx-precharge'); PC.cur = hit; if (hit && pTier() !== 'P-C') sa(hit, 'data-sv-fx-precharge', 'true'); }
+}
+function bindPrecharge() {
+if (PC.bound || prm() || sd() || !G.matchMedia || !G.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+PC.bound = true;
+on(D, 'pointermove', function (e) { if (e.pointerType === 'touch') return; PC.lx = e.clientX; PC.ly = e.clientY; if (!PC.pend) { PC.pend = true; (G.requestAnimationFrame || setTimeout)(pcRun); } }, { passive: true });
+on(G, 'scroll', function () { PC.dirty = true; }, { passive: true });
+on(G, 'resize', function () { PC.dirty = true; }, { passive: true });
+}
 function mountV3() {
 if (v3.mounted || isPL()) return;
 v3.mounted = true;
@@ -376,6 +391,7 @@ if (G.matchMedia) {
 var mq = ok(function () { return G.matchMedia('(prefers-reduced-motion: reduce)'); }, null);
 if (mq && mq.addEventListener) on(mq, 'change', function () { var t = pTier(); sa(R, 'data-sv-tactile-tier', t); if (t === 'P-C') killAll(); });
 }
+bindPrecharge();
 runPostPaintV3();
 }
 function regV3() {
@@ -395,7 +411,7 @@ if (G.requestAnimationFrame) G.requestAnimationFrame(mountV3); else setTimeout(m
 } else on(D, 'DOMContentLoaded', mountV3);
 }
 G.SVFxTactileSystemV3 = {
-version: '3.0.0', pluginId: PID, zeta: 0.88,
+version: '3.0.0', pluginId: PID, zeta: 0.88, gear1: G1, gear2: G2, nearFieldPx: 24,
 setTier: function (t) { v3.man = (t === 'P-A' || t === 'P-B' || t === 'P-C') ? t : ''; var r = pTier(); sa(R, 'data-sv-tactile-tier', r); if (r === 'P-C') killAll(); return r; },
 getTier: pTier, checkZ1Clearance: chkZ1, closeDrawer: dClose, triggerSlotDropEcho: echoDrop,
 rebindRails: function () { bindRails(D); syncEchoPills(); },
@@ -405,7 +421,7 @@ version: '3.0.0', pluginId: PID, mounted: v3.mounted, registered: v3.registered,
 policyLiteDetected: isPL(), perfTier: pTier(), activeWaapiCount: v3.anims.size,
 seamRailCount: qa('[data-sv-fx-seam-rail="true"]').length,
 slotEchoCount: qa('[data-sv-fx-slot-echo="true"]').length,
-metrics: Object.assign({}, v3.m)
+gear1: G1, gear2: G2, prechargeBound: PC.bound, metrics: Object.assign({}, v3.m)
 };
 }
 };

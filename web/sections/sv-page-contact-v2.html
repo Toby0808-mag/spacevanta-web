@@ -1,7 +1,7 @@
 {{#var sv_gate_ok = "0" /}}
 {{#if section.settings.route_gate != "on"}}{{#set sv_gate_ok = "1" /}}{{#else if page.handle == "customer-care" || page.handle == "contact" || page.handle == "contact-us" || page.title == "Customer Care" || page.title == "Contact" || page.title == "Contact Us" || page.title == "CUSTOMER CARE" || request.path == "/pages/customer-care" || request.path == "/pages/contact" || request.path == "/pages/contact-us" /}}{{#set sv_gate_ok = "1" /}}{{/if}}
 {{#if sv_gate_ok == "1"}}
-<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-peripheral.css" | asset_url() }}">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-peripheral.css" | asset_url() }}" blocking="render">
 <script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-tpl-peripheral.js" | asset_url() }}"></script>
 {{#component "sv-cdn-asset-map" /}}

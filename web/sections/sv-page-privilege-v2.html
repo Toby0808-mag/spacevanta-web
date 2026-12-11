@@ -1,13 +1,13 @@
 {{#var sv_gate_ok = "0" /}}
 {{#if section.settings.route_gate != "on"}}{{#set sv_gate_ok = "1" /}}{{#else if page.handle == "privilege" || page.handle == "privilege-hub" || page.title == "Privilege" || page.title == "PRIVILEGE" || page.title == "Privilege Hub" || request.path == "/pages/privilege" || request.path == "/pages/privilege-hub" /}}{{#set sv_gate_ok = "1" /}}{{/if}}
 {{#if sv_gate_ok == "1"}}
-<link rel="stylesheet" href="{{ "sv-dna/sv-palette-v2-ext.css" | asset_url() }}">
-<link rel="stylesheet" href="{{ "sv-driver/fx/sv-motion-dna-v2.css" | asset_url() }}">
-<link rel="stylesheet" href="{{ "sv-driver/fx/component/sv-fx-sfx2-components.css" | asset_url() }}">
-<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-wave.css" | asset_url() }}">
-<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-privilege.css" | asset_url() }}">
-<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-spatial-ascension.css" | asset_url() }}">
-<link rel="stylesheet" href="{{ "sv-templates/sv-surface-debox-v2.css" | asset_url() }}">
+<link rel="stylesheet" href="{{ "sv-dna/sv-palette-v2-ext.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-driver/fx/sv-motion-dna-v2.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-driver/fx/component/sv-fx-sfx2-components.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-wave.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-privilege.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-spatial-ascension.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-templates/sv-surface-debox-v2.css" | asset_url() }}" blocking="render">
 <script defer src="{{ "sv-driver/fx/sv-fx-source-core.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-driver/fx/component/sv-fx-sfx2-components.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
@@ -83,7 +83,7 @@
   </section>
 
   <section class="sv-vision-beacon-section" data-sv-optical-rim-band="gunmetal" aria-label="Space Vanta Journey Portal">
-    <div class="sv-priv-shell sv-vision-beacon-band" data-sv-vision-beacon="privilege">
+    <div class="sv-priv-shell sv-vision-beacon-band" data-sv-vision-beacon="privilege" data-sv-capsule="vision" data-sv-capsule-driver="SFX-4-VISION-JOURNEY-SPACE">
       <span class="sv-vision-beacon-meta"><span translate="no" class="notranslate">Privilege</span> Access · Consolidated Cross-Ocean DDP</span>
       <button type="button" class="sv-vision-portal-trigger" data-sv-vision-portal-trigger="privilege" aria-haspopup="dialog">
         <span class="sv-vision-portal-trigger__seam" aria-hidden="true"></span>

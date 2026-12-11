@@ -124,7 +124,7 @@
       schema_version: '2.0.0',
       market: market,
       ca_month1_gate: detectCaGateFlag(),
-      view_mode: '3d',
+      view_mode: /^2d/.test(safe(function () { return document.documentElement.getAttribute('data-sv-preflight') || ''; }, '')) ? '2d' : '3d',
       active_box_id: 'box-1',
       boxes: [{ box_id: 'box-1', label: 'Box #1', slots: [] }],
       active_scene_slug: '',
@@ -153,6 +153,8 @@
     var urlMarketMatch = /^\/(en-us|en-gb|en-ca)(?=\/|$)/i.exec(pathname);
     base.market = urlMarketMatch ? normalizeMarket(urlMarketMatch[1]) : normalizeMarket(parsed.market || base.market);
     base.view_mode = parsed.view_mode === '2d' ? '2d' : '3d';
+    /* host preflight (head, pre-paint) already proved 3D is not eligible: start in 2.5D so no 3D flash / reflow occurs */
+    try { var pf0 = document.documentElement.getAttribute('data-sv-preflight'); if (pf0 && pf0.indexOf('2d') === 0) base.view_mode = '2d'; } catch (_) {}
     base.active_scene_slug = String(parsed.active_scene_slug || '');
 
     if (Array.isArray(parsed.boxes) && parsed.boxes.length > 0) {
@@ -440,6 +442,19 @@
     return clone(state.shipping_quote);
   }
 
+  /* Cart line-item properties (engraving / finish / dispatch tier / slot manifest) pass through native Shopline cart -> checkout untouched */
+  function buildLineProps(it) {
+    var out = {};
+    var src = (it && it.properties && typeof it.properties === 'object') ? it.properties : {};
+    Object.keys(src).slice(0, 12).forEach(function (k) { var v = src[k]; if (v !== undefined && v !== null && String(v) !== '') out[String(k).slice(0, 40)] = String(v).slice(0, 200); });
+    if (it && it.engraving_text) out.engraving_text = String(it.engraving_text).slice(0, 24);
+    if (it && it.finish) out.finish = String(it.finish).slice(0, 32);
+    if (it && it.dispatch_tier) out.dispatch_tier = String(it.dispatch_tier).slice(0, 24);
+    if (it && it.box_id) out.box_id = String(it.box_id).slice(0, 40);
+    if (it && it.slot_manifest) out.slot_manifest = String(Array.isArray(it.slot_manifest) ? it.slot_manifest.join(',') : it.slot_manifest).slice(0, 200);
+    return out;
+  }
+
   function addToCart(payload, opts) {
     opts = opts || {};
     var items = Array.isArray(payload) ? payload : [payload];
@@ -453,7 +468,8 @@
         formatted_price: it.formatted_price ? String(it.formatted_price) : formatMoney(it.price_minor || 0, state.market),
         fulfillment_type: normalizeFulfillment(it.fulfillment_type),
         bundle_eligible: it.bundle_eligible === true && normalizeFulfillment(it.fulfillment_type) !== 'mto_bespoke',
-        box_id: it.box_id ? String(it.box_id) : ''
+        box_id: it.box_id ? String(it.box_id) : '',
+        properties: buildLineProps(it)
       };
     });
     if (!normalized.length) return Promise.resolve({ ok: false, reason: 'EMPTY_PAYLOAD' });
@@ -489,7 +505,7 @@
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
         items: normalized.map(function (it) {
-          return { id: it.variant_id || it.sku_id, quantity: it.qty };
+          var line = { id: it.variant_id || it.sku_id, quantity: it.qty }; if (it.properties && Object.keys(it.properties).length) line.properties = it.properties; return line;
         })
       }),
       signal: ctl ? ctl.signal : undefined

@@ -1,13 +1,13 @@
 {{#var sv_gate_ok = "0" /}}
 {{#if section.settings.route_gate != "on"}}{{#set sv_gate_ok = "1" /}}{{#else if page.handle == "bundle" || page.handle == "bundles" || page.title == "Bundle" || page.title == "Bundles" || page.title == "BUNDLE" || page.title == "BUNDLES" || request.path == "/pages/bundle" || request.path == "/pages/bundles" /}}{{#set sv_gate_ok = "1" /}}{{/if}}
 {{#if sv_gate_ok == "1"}}
-<link rel="stylesheet" href="{{ "sv-dna/sv-palette-v2-ext.css" | asset_url() }}">
-<link rel="stylesheet" href="{{ "sv-driver/fx/sv-motion-dna-v2.css" | asset_url() }}">
-<link rel="stylesheet" href="{{ "sv-driver/fx/component/sv-fx-sfx2-components.css" | asset_url() }}">
-<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-wave.css" | asset_url() }}">
-<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-bundle.css" | asset_url() }}">
-<link rel="stylesheet" href="{{ "sv-templates/sv-surface-debox-v2.css" | asset_url() }}">
-<link rel="stylesheet" href="{{ "sv-model/space/sv-model-space-source-v1.css" | asset_url() }}">
+<link rel="stylesheet" href="{{ "sv-dna/sv-palette-v2-ext.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-driver/fx/sv-motion-dna-v2.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-driver/fx/component/sv-fx-sfx2-components.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-wave.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-bundle.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-templates/sv-surface-debox-v2.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-model/space/sv-model-space-source-v1.css" | asset_url() }}" blocking="render">
 <script defer src="{{ "sv-driver/fx/sv-fx-source-core.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-driver/fx/component/sv-fx-sfx2-components.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
@@ -35,6 +35,10 @@
     <div
       class="sv-msp-host sv-msp-host--frameless"
       data-sv-spatial-portal="true"
+      data-sv-capsule="bundle"
+      data-sv-capsule-driver="sv-model-space-source-v1"
+      data-sv-asset-map="sv-cdn-asset-map"
+      data-sv-safe-insets="bottom"
       data-sv-spatial-source="vertical-elevation"
       data-sv-spatial-mode="bundle"
       data-sv-upgrade-slot="bundle-stage-4k"
@@ -69,7 +73,7 @@
     </div>
 
     <div class="sv-bundle-quote-strip sv-wave-zpin" data-sv-zone="Z1" data-sv-trust-component="true" data-sv-bundle-quote-strip>
-      Active Box #1: 0/6 pieces · <span translate="no" class="notranslate">Routine Saving</span> (5% / 8% / 10%) comes directly from single-box freight consolidation, never inflated flash sales.
+      Active Box #1: 0/6 pieces · Drop 3 to 6 curated essentials into the 3D tray (<span translate="no" class="notranslate">Routine Saving</span> 5%–10%) · Est. $0.00
     </div>
 
     <div class="sv-bundle-quote-strip" data-sv-shipping-dynamic="bundle-sea-promo" hidden></div>
