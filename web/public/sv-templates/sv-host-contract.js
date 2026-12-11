@@ -60,30 +60,39 @@
   } catch (_) { G.addEventListener('load', releaseLcp, { once: true }); }
   host.whenAfterLcp = afterLcp;
 
-  /* Let the browser paint between optional FX evaluations. Route controllers keep defer order. */
-  function loadShellFx() {
-    var main = D.getElementById('MainContent');
-    var mode = main && main.getAttribute('data-sv-trust-mode');
-    if (mode === 'policy-lite') return;
-    var scripts = [], seen = new Set();
-    D.querySelectorAll('[data-sv-shell-script]').forEach(function (entry) {
-      var kind = entry.getAttribute('data-sv-shell-script');
-      if (kind === 'flow' && (mode === 'about' || mode === 'contact' ||
-          (main && main.getAttribute('data-sv-sub-layer') === '4B'))) return;
-      var src = entry.getAttribute('data-sv-shell-src');
-      if (src && !seen.has(src)) { scripts.push(src); seen.add(src); }
-    });
+  /* Load each controller after a paint, then run optional FX in a separate queue. */
+  function runShellScripts(scripts, done) {
     function next() {
-      if (!scripts.length) return;
+      var src = scripts.shift();
+      if (!src) { done(); return; }
       var script = D.createElement('script');
-      script.src = scripts.shift();
+      script.src = src;
       script.onload = script.onerror = schedule;
       D.head.appendChild(script);
     }
     function schedule() {
       if (scripts.length) G.requestAnimationFrame(function () { G.setTimeout(next, 0); });
+      else done();
     }
-    afterLcp(schedule);
+    schedule();
+  }
+  function loadShellFx() {
+    var main = D.getElementById('MainContent');
+    var mode = main && main.getAttribute('data-sv-trust-mode');
+    var controllers = Array.from(D.querySelectorAll('[data-sv-shell-controller]'), function (entry) {
+      return entry.getAttribute('href');
+    }).filter(Boolean);
+    var effects = new Set();
+    if (mode !== 'policy-lite') D.querySelectorAll('[data-sv-shell-script]').forEach(function (entry) {
+      var kind = entry.getAttribute('data-sv-shell-script');
+      if (kind === 'flow' && (mode === 'about' || mode === 'contact' ||
+          (main && main.getAttribute('data-sv-sub-layer') === '4B'))) return;
+      var src = entry.getAttribute('data-sv-shell-src');
+      if (src) effects.add(src);
+    });
+    runShellScripts(controllers, function () {
+      if (effects.size) afterLcp(function () { runShellScripts(Array.from(effects), function () {}); });
+    });
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', loadShellFx, { once: true });
   else loadShellFx();

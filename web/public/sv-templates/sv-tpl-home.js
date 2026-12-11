@@ -388,15 +388,8 @@
               } else {
                 sceneImgEl.src = scene.heroImage;
               }
-              if (in4kFold) {
-                sceneImgEl.loading = 'eager';
-                sceneImgEl.setAttribute('loading', 'eager');
-                sceneImgEl.decoding = 'sync';
-                sceneImgEl.setAttribute('decoding', 'sync');
-                if (typeof sceneImgEl.decode === 'function') {
-                  sceneImgEl.decode().catch(function () {});
-                }
-              }
+              if (in4kFold) sceneImgEl.loading = 'eager';
+              sceneImgEl.decoding = 'async';
               sceneImgEl.alt = scene.title;
             };
             if (deferImgUpgrade) {

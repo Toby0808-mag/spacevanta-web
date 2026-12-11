@@ -1,7 +1,7 @@
 <link rel="stylesheet" href="{{ "sv-templates/sv-tpl-cart.css" | asset_url() }}" blocking="render">
 <link rel="stylesheet" href="{{ "sv-driver/fx/component/sv-fx-sfx2-components.css" | asset_url() }}" blocking="render">
 <script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
-<script defer src="{{ "sv-templates/sv-tpl-cart.js" | asset_url() }}"></script>
+<link rel="preload" as="script" href="{{ "sv-templates/sv-tpl-cart.js" | asset_url() }}" data-sv-shell-controller>
 <template data-sv-shell-script="components" data-sv-shell-src="{{ "sv-driver/fx/component/sv-fx-sfx2-components.js" | asset_url() }}"></template>
 {{#component "sv-cdn-asset-map" /}}
 
