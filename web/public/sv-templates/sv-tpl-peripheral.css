@@ -753,7 +753,7 @@
   @media (max-height: 1200px) {
     .sv-about-step:nth-child(n+4) {
       content-visibility: auto;
-      contain-intrinsic-size: auto 76px;
+      contain-intrinsic-block-size: auto 80.188px;
     }
 
     .sv-journal-card:nth-child(n+2) {
@@ -764,7 +764,11 @@
 
   .sv-lab-row:nth-child(n+9) {
     content-visibility: auto;
-    contain-intrinsic-size: auto 136px;
+    contain-intrinsic-block-size: auto 143.141px;
+  }
+  @media (max-width: 767px) {
+    .sv-about-step:nth-child(n+4) { contain-intrinsic-block-size: auto 140.531px; }
+    .sv-lab-row:nth-child(n+9) { contain-intrinsic-block-size: auto 184.234px; }
   }
 
   [data-sv-lab-count] {

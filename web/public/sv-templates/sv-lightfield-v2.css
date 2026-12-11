@@ -209,9 +209,46 @@
   [data-sv-price], [data-sv-count], .sv-z1-hud { font-variant-numeric: tabular-nums; }
 
   /* ---- 4K fill-rate guards: below-fold intrinsic skipping, no idle promotion ---- */
-  footer.sv-shell-footer, .sv-footer-group {
+  footer.sv-shell-footer {
     content-visibility: auto;
-    contain-intrinsic-size: auto 360px;
+    contain-intrinsic-block-size: auto 261.422px;
+  }
+  .sv-cart-seo-band,
+  .sv-pdp-seo-band,
+  .sv-home-gunmetal,
+  [data-sv-template="home-v2"] > section[aria-label="MTO Craft Studio and Privilege Tasting"],
+  [data-sv-template="trust-policy-v2"] .sv-policy-section:nth-of-type(n+2),
+  .sv-bundle-seo-desktop,
+  .sv-bundle-seo-mobile,
+  .sv-mto-seo-cards,
+  .sv-scene-mto-funnel {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto var(--sv-offscreen-block);
+  }
+  .sv-cart-seo-band { --sv-offscreen-block: 122.797px; }
+  .sv-pdp-seo-band { --sv-offscreen-block: 147.594px; }
+  .sv-home-gunmetal { --sv-offscreen-block: 226.039px; }
+  [data-sv-template="home-v2"] > section[aria-label="MTO Craft Studio and Privilege Tasting"] { --sv-offscreen-block: 536.234px; }
+  [data-sv-template="trust-policy-v2"] .sv-policy-section:nth-of-type(2) { --sv-offscreen-block: 164.188px; }
+  [data-sv-template="trust-policy-v2"] .sv-policy-section:nth-of-type(3) { --sv-offscreen-block: 239.578px; }
+  [data-sv-template="trust-policy-v2"] .sv-policy-section:nth-of-type(4) { --sv-offscreen-block: 258.633px; }
+  [data-sv-template="trust-policy-v2"] .sv-policy-section:nth-of-type(5) { --sv-offscreen-block: 280.078px; }
+  .sv-bundle-seo-desktop { --sv-offscreen-block: 211.641px; }
+  .sv-bundle-seo-mobile { --sv-offscreen-block: 59.391px; }
+  .sv-mto-seo-cards { --sv-offscreen-block: 165.719px; }
+  .sv-scene-mto-funnel { --sv-offscreen-block: 88.586px; }
+  @media (max-width: 767px) {
+    footer.sv-shell-footer { contain-intrinsic-block-size: auto 726.469px; }
+    .sv-cart-seo-band { --sv-offscreen-block: 46px; }
+    .sv-pdp-seo-band { --sv-offscreen-block: 51.594px; }
+    .sv-home-gunmetal { --sv-offscreen-block: 549.531px; }
+    [data-sv-template="home-v2"] > section[aria-label="MTO Craft Studio and Privilege Tasting"] { --sv-offscreen-block: 737.555px; }
+    [data-sv-template="trust-policy-v2"] .sv-policy-section:nth-of-type(2) { --sv-offscreen-block: 290.375px; }
+    [data-sv-template="trust-policy-v2"] .sv-policy-section:nth-of-type(3) { --sv-offscreen-block: 484.75px; }
+    [data-sv-template="trust-policy-v2"] .sv-policy-section:nth-of-type(4) { --sv-offscreen-block: 390.539px; }
+    [data-sv-template="trust-policy-v2"] .sv-policy-section:nth-of-type(5) { --sv-offscreen-block: 459.266px; }
+    .sv-mto-seo-cards { --sv-offscreen-block: 625.547px; }
+    .sv-scene-mto-funnel { --sv-offscreen-block: 292.211px; }
   }
   main#MainContent [style*="will-change"] { will-change: auto; }
 
@@ -321,12 +358,22 @@
     min-block-size: 38px;
     flex: 0 0 auto;
   }
-  html body header.sv-shell-header .sv-brand-wordmark [data-sv-brand-img] {
+  html body header.sv-shell-header .sv-brand-wordmark .sv-logo-host,
+  html body header.sv-shell-header .sv-brand-wordmark svg[data-sv-brand-img] {
+    display: block;
     position: static;
-    width: 100%;
-    height: 100%;
+    width: 26px;
+    height: 26px;
+    flex: none;
     margin: 0;
     transform: none;
+  }
+  html body header.sv-shell-header .sv-brand-wordmark > :last-child {
+    display: block;
+    flex: none;
+    inline-size: 112px;
+    block-size: 20px;
+    font: 600 17px / 20px "Helvetica Neue", Arial, sans-serif;
   }
   html body header.sv-shell-header .sv-header-actions {
     min-inline-size: 184px;
@@ -351,6 +398,10 @@
       inline-size: 126px;
       min-block-size: 28px;
     }
+    html body header.sv-shell-header .sv-brand-wordmark > :last-child {
+      inline-size: 94px;
+      font-size: 13.5px;
+    }
     html body header.sv-shell-header .sv-header-actions { min-inline-size: 171px; }
   }
   @media (min-width: 2400px) {
@@ -359,9 +410,12 @@
       flex: 0 0 auto;
       min-block-size: 1760px;
     }
-    footer.sv-shell-footer, footer.sv-shell-footer .sv-footer-group {
-      content-visibility: visible;
-    }
+    footer.sv-shell-footer { contain-intrinsic-block-size: auto 226.781px; }
+    .sv-pdp-seo-band { --sv-offscreen-block: 122.797px; }
+    .sv-home-gunmetal { --sv-offscreen-block: 201.242px; }
+    [data-sv-template="home-v2"] > section[aria-label="MTO Craft Studio and Privilege Tasting"] { --sv-offscreen-block: 417.188px; }
+    .sv-bundle-seo-desktop { --sv-offscreen-block: 133.039px; }
+    .sv-mto-seo-cards { --sv-offscreen-block: 128.219px; }
   }
 
   /* Fade the MTO poster into the paper plane without changing the stage box. */

@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="{{ "sv-templates/sv-tpl-collection.css" | asset_url() }}" blocking="render">
 <link rel="stylesheet" href="{{ "sv-templates/sv-surface-debox-v2.css" | asset_url() }}" blocking="render">
 <script defer src="{{ "sv-driver/fx/sv-fx-source-core.js" | asset_url() }}"></script>
-<script defer src="{{ "sv-driver/fx/component/sv-fx-sfx2-components.js" | asset_url() }}"></script>
+<template data-sv-shell-script="components" data-sv-shell-src="{{ "sv-driver/fx/component/sv-fx-sfx2-components.js" | asset_url() }}"></template>
 <script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-tpl-collection.js" | asset_url() }}"></script>
 {{#component "sv-cdn-asset-map" /}}

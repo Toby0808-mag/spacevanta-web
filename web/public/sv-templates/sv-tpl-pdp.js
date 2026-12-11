@@ -219,18 +219,38 @@
         }
 
         var mainImg = root.querySelector('[data-sv-pdp-main-img]');
-        Array.prototype.forEach.call(root.querySelectorAll('[data-sv-pdp-thumb]'), function (btn) {
+        var thumbs = root.querySelectorAll('[data-sv-pdp-thumb]');
+        var imageRequest = 0;
+        Array.prototype.forEach.call(thumbs, function (btn) {
           btn.addEventListener('click', function () {
             var src = btn.getAttribute('data-sv-pdp-thumb');
-            if (mainImg && src) {
-              if (rt && typeof rt.apply4kResponsiveImage === 'function') {
-                rt.apply4kResponsiveImage(mainImg, src, { role: 'pdp-macro', isLcp: true, fallbackSrc: cdnAsset('sv-copy/samples/scene-coffee-4000k.webp') });
-              } else {
-                mainImg.src = src;
-              }
-            }
-            Array.prototype.forEach.call(root.querySelectorAll('[data-sv-pdp-thumb]'), function (b) {
+            if (!mainImg || !src || btn.classList.contains('is-active')) return;
+            var request = ++imageRequest;
+            Array.prototype.forEach.call(thumbs, function (b) {
               b.classList.toggle('is-active', b === btn);
+            });
+            // Let the selected state paint before fetching and decoding a larger image.
+            global.requestAnimationFrame(function () {
+              global.setTimeout(function () {
+                if (request !== imageRequest || !mainImg.isConnected) return;
+                var image = new Image(Number(mainImg.getAttribute('width')), Number(mainImg.getAttribute('height')));
+                image.alt = btn.querySelector('img').alt || mainImg.alt;
+                image.className = mainImg.className;
+                image.classList.remove('is-sv-skel');
+                image.setAttribute('data-sv-pdp-main-img', '');
+                image.onload = function () {
+                  function commit() {
+                    if (request !== imageRequest || !mainImg.isConnected) return;
+                    mainImg.replaceWith(image);
+                    mainImg = image;
+                  }
+                  if (image.decode) image.decode().then(commit, function () {});
+                  else commit();
+                };
+                if (rt && typeof rt.apply4kResponsiveImage === 'function') {
+                  rt.apply4kResponsiveImage(image, src, { role: 'pdp-macro', eager: true, fallbackSrc: cdnAsset('sv-copy/samples/scene-coffee-4000k.webp') });
+                } else image.src = src;
+              }, 0);
             });
           });
         });

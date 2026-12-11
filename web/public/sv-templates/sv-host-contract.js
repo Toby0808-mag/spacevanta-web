@@ -60,6 +60,34 @@
   } catch (_) { G.addEventListener('load', releaseLcp, { once: true }); }
   host.whenAfterLcp = afterLcp;
 
+  /* Let the browser paint between optional FX evaluations. Route controllers keep defer order. */
+  function loadShellFx() {
+    var main = D.getElementById('MainContent');
+    var mode = main && main.getAttribute('data-sv-trust-mode');
+    if (mode === 'policy-lite') return;
+    var scripts = [], seen = new Set();
+    D.querySelectorAll('[data-sv-shell-script]').forEach(function (entry) {
+      var kind = entry.getAttribute('data-sv-shell-script');
+      if (kind === 'flow' && (mode === 'about' || mode === 'contact' ||
+          (main && main.getAttribute('data-sv-sub-layer') === '4B'))) return;
+      var src = entry.getAttribute('data-sv-shell-src');
+      if (src && !seen.has(src)) { scripts.push(src); seen.add(src); }
+    });
+    function next() {
+      if (!scripts.length) return;
+      var script = D.createElement('script');
+      script.src = scripts.shift();
+      script.onload = script.onerror = schedule;
+      D.head.appendChild(script);
+    }
+    function schedule() {
+      if (scripts.length) G.requestAnimationFrame(function () { G.setTimeout(next, 0); });
+    }
+    afterLcp(schedule);
+  }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', loadShellFx, { once: true });
+  else loadShellFx();
+
   /* Standard capsule events -> dataset hooks (drag fade on right whisper, left info drawer focus) */
   G.addEventListener('sv:capsule:drag-active', function (e) {
     var el = e.target && e.target.closest ? e.target.closest('[data-sv-capsule]') : D.querySelector('[data-sv-capsule]');
@@ -163,17 +191,23 @@
   var Z1_SEL = '[data-sv-zone="z1" i],[data-sv-z-zone="z1" i],[data-sv-price],.sv-bundle-priv-bar,.sv-bundle-quote-strip,.sv-pdp-cta-primary,[data-sv-pdp-add-cart]';
   var TXT_SEL = 'main p,main h1,main h2,main h3,main li,main strong,main label,main summary,main button,main a,main select,main input';
   var CARD_SEL = '[data-sv-fab-clearance]';
+  var CARD_CLEARANCE = 14;
   var GUARD_SEL = Z1_SEL + ',' + TXT_SEL + ',' + CARD_SEL;
   function inter(a, b, pad) {
     return a.left < b.right + pad && a.right > b.left - pad && a.top < b.bottom + pad && a.bottom > b.top - pad;
+  }
+  function distance(a, b) {
+    return Math.hypot(Math.max(b.left - a.right, a.left - b.right, 0),
+      Math.max(b.top - a.bottom, a.top - b.bottom, 0));
   }
   function guardRects(fabRect, vh) {
     var list = [];
     D.querySelectorAll(GUARD_SEL).forEach(function (el) {
       if (el.closest('.sv-help-drawer,[hidden]')) return;
+      if (el.checkVisibility && !el.checkVisibility({ contentVisibilityAuto: true, visibilityProperty: true })) return;
       var b = el.getBoundingClientRect();
       if (!(b.width > 0 && b.height > 0 && b.bottom > 0 && b.top < vh)) return;
-      var z1 = el.matches(Z1_SEL), card = el.matches(CARD_SEL), pad = z1 ? 16 : 6;
+      var z1 = el.matches(Z1_SEL), card = el.matches(CARD_SEL), pad = z1 ? 16 : card ? CARD_CLEARANCE : 6;
       if (fabRect.right <= b.left - pad || fabRect.left >= b.right + pad) return;
       if (G.getComputedStyle(el).visibility === 'hidden') return;
       list.push({ rect: b, pad: pad, card: card });
@@ -206,7 +240,7 @@
   G.addEventListener('sv:eco:change', guardSched);
   /* Probe for verification: max overlap (px) of the FAB with visible text blocks, min distance to Z1 */
   host.fabProbe = function () {
-    var fab = D.querySelector('.sv-help-fab'); if (!fab || fab.hidden || fab.getAttribute('data-sv-fab-guard') === 'yield') return { present: false, yielded: !!(fab && fab.getAttribute('data-sv-fab-guard') === 'yield'), fabTextOverlapPx: 0, minDistanceToZ1Px: 999 };
+    var fab = D.querySelector('.sv-help-fab'); if (!fab || fab.hidden || fab.getAttribute('data-sv-fab-guard') === 'yield') return { present: false, yielded: !!(fab && fab.getAttribute('data-sv-fab-guard') === 'yield'), fabTextOverlapPx: 0, minDistanceToZ1Px: 999, minDistanceToCardBorderPx: null };
     var r = fab.getBoundingClientRect(), vh = G.innerHeight, over = 0, md = 999;
     D.querySelectorAll(TXT_SEL + ',[data-sv-price]').forEach(function (e) {
       if (e.closest('.sv-help-fab,.sv-help-drawer')) return;
@@ -217,10 +251,18 @@
     D.querySelectorAll(Z1_SEL).forEach(function (e) {
       if (e.closest('.sv-help-fab,.sv-help-drawer,[hidden]')) return;
       var b = e.getBoundingClientRect(); if (!b.width || b.bottom < 0 || b.top > vh) return;
-      var dx = Math.max(b.left - r.right, r.left - b.right, 0), dy2 = Math.max(b.top - r.bottom, r.top - b.bottom, 0);
-      md = Math.min(md, Math.round(Math.hypot(dx, dy2)));
+      md = Math.min(md, Math.floor(distance(r, b)));
     });
-    var cardOverlap = guardRects(r, vh).some(function (hit) { return hit.card && inter(r, hit.rect, 0); });
-    return { present: true, fabTextOverlapPx: Math.round(over), minDistanceToZ1Px: md, fabCardOverlap: cardOverlap, guardDy: FG.dy };
+    var cardDistance = Infinity, cardOverlap = false;
+    D.querySelectorAll(CARD_SEL).forEach(function (el) {
+      if (el.closest('[hidden]') || G.getComputedStyle(el).visibility === 'hidden') return;
+      var b = el.getBoundingClientRect();
+      if (!b.width || !b.height || b.bottom < 0 || b.top > vh) return;
+      cardDistance = Math.min(cardDistance, distance(r, b));
+      cardOverlap = cardOverlap || inter(r, b, 0);
+    });
+    return { present: true, fabTextOverlapPx: Math.round(over), minDistanceToZ1Px: md,
+      minDistanceToCardBorderPx: isFinite(cardDistance) ? Math.floor(cardDistance) : null,
+      fabCardOverlap: cardOverlap, guardDy: FG.dy };
   };
 })(window);
