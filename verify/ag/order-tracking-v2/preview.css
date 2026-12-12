@@ -1,0 +1,45 @@
+@layer sv.template {
+  body {
+    margin: 0;
+    background: var(--sv-paper);
+    color: var(--sv-ink);
+    font: 15px/1.45 system-ui, sans-serif;
+  }
+
+  .ot-demo {
+    background: var(--sv-paper-subtle);
+    border-bottom: 1px solid var(--sv-border-warm);
+  }
+
+  .ot-demo-inner {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    width: min(100%, clamp(1280px, 82vw, 1960px));
+    margin: auto;
+    padding: 5px clamp(20px, 3vw, 56px);
+    font-size: 12px;
+  }
+
+  .ot-demo label { font-weight: 700; }
+  .ot-demo a, .ot-demo select { min-height: 44px; color: var(--sv-ink); }
+  .ot-demo a { display: inline-flex; align-items: center; }
+  .ot-demo select {
+    padding: 4px 8px;
+    border: 1px solid var(--sv-border-warm);
+    border-radius: 4px;
+    background: var(--sv-surface-warm);
+    font: inherit;
+  }
+
+  .ot-demo-credentials {
+    margin: 0;
+    text-align: center;
+    padding: 6px 16px;
+    color: var(--sv-ink-muted);
+    font-size: 12px;
+  }
+
+}

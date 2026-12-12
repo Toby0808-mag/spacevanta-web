@@ -1,0 +1,66 @@
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-order-tracking.css" | asset_url() }}">
+<script defer src="{{ "sv-templates/sv-tpl-order-tracking-adapter.js" | asset_url() }}"></script>
+<script defer src="{{ "sv-templates/sv-tpl-order-tracking.js" | asset_url() }}"></script>
+
+<section class="sv-ot" data-sv-order-tracking
+  data-sv-worker-base="{{ section.settings.sv_endpoint_mto_status | escape }}"
+  data-thumb-niche="{{ "sv-copy/samples/sv-mto-wall-niche-card-1x1.webp" | asset_url() }}"
+  data-thumb-counter-mat="{{ "sv-model/space/posters/mto-card-p504-4000k.webp" | asset_url() }}">
+  <div class="sv-ot-shell">
+    <header class="sv-ot-heading">
+      <div>
+        <p class="sv-ot-kicker" translate="no"><span class="notranslate">Space Vanta</span> / Customer Care</p>
+        <h1>Order tracking</h1>
+        <p>Follow your parcels and studio work from confirmation to handover.</p>
+      </div>
+      <div class="sv-ot-modes" role="group" aria-label="Tracking view">
+        <button type="button" data-ot-mode="all" aria-pressed="true">All Orders</button>
+        <button type="button" data-ot-mode="mto" aria-pressed="false"><span translate="no" class="notranslate">MTO</span> Studio</button>
+        <button type="button" data-ot-mode="request" aria-pressed="false"><span translate="no" class="notranslate">MTO</span> Request</button>
+      </div>
+    </header>
+    <form method="post" class="sv-ot-form" data-ot-order-form aria-label="Look up an order">
+      <label>Order number
+        <input name="orderNumber" required maxlength="64" pattern="#?[A-Za-z0-9][A-Za-z0-9\-]*" placeholder="#SV10482" autocomplete="off">
+      </label>
+      <label><span data-ot-factor-label>Email or postal code</span>
+        <input name="verification" required maxlength="254" placeholder="As entered at checkout" autocomplete="off" autocapitalize="none" spellcheck="false">
+      </label>
+      <button class="sv-ot-primary" type="submit" disabled>Find order <span aria-hidden="true">↗</span></button>
+    </form>
+    <form method="post" class="sv-ot-form sv-ot-request-form" data-ot-request-form aria-label="Look up a studio request" hidden>
+      <label>Request code or codes
+        <input name="requestCodes" required maxlength="178" placeholder="SV-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      </label>
+      <button class="sv-ot-primary" type="submit">Find request</button>
+    </form>
+    <div class="sv-ot-service">
+      <span>Operated by Guangdong Kongjian · USCC 91441900MAD1567G0A</span>
+      <button type="button" data-ot-help>Customer care <span aria-hidden="true">↗</span></button>
+    </div>
+    <p class="sv-ot-live" data-ot-announcement role="status" aria-live="polite"></p>
+    <p class="sv-ot-feedback" data-ot-request-feedback role="status" hidden></p>
+    <div class="sv-ot-outlet" data-ot-outlet>
+      <div class="sv-ot-message">
+        <h2>Look up your order</h2>
+        <p>Enter the order number and the verification detail used at checkout.</p>
+      </div>
+    </div>
+    <div class="sv-ot-outlet" data-ot-request-outlet hidden></div>
+    <div class="sv-ot-notice sv-ot-fallback" data-ot-help-fallback tabindex="-1" hidden>
+      <p></p>
+      <a class="sv-ot-carrier" href="mailto:customer_service_center@spacevanta.com">Email customer care</a>
+    </div>
+    <noscript><p>Enable JavaScript to look up your order.</p></noscript>
+  </div>
+</section>
+
+{{#schema}}
+{
+  "name": "SV Page Order Tracking v2",
+  "settings": [
+    { "type": "text", "id": "sv_endpoint_mto_status", "label": "Approved HTTPS MTO Status Worker base URL" }
+  ],
+  "presets": [{ "name": "SV Page Order Tracking v2" }]
+}
+{{/schema}}
