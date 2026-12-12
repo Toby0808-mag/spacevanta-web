@@ -316,7 +316,7 @@
       studioBlend: true
     },
     {
-      url: 'https://img.myshopline.com/image/store/1781249818214/01-main-17.jpg?w=2048&h=2048',
+      url: cdnAsset('sv-copy/samples/home-hero-4000k.webp'),
       fallback: cdnAsset('sv-copy/samples/home-hero-4000k.webp'),
       alt: 'Compact two-tier bamboo coffee counter shelf packed in one parcel',
       studioBlend: true

@@ -315,11 +315,11 @@
           }
           var rules = document.createElement('p');
           rules.className = 'sv-atelier-perk-rules';
-          rules.textContent = 'Option A · A qualifying box keeps its Routine Saving. Slot #7 counts toward neither paid savings nor Sea freight. Air-only companions require an Air shipment; choose a Sea-compatible companion for a Sea box.';
+          rules.textContent = 'Option A · Keep Routine Saving. Slot #7 is excluded from paid savings and Sea freight thresholds. Air-only gifts require Air. Choose a Sea-compatible gift for Sea.';
           pane.append(header, rules);
           status.setAttribute('role', 'status');
           status.textContent = slotFeedback || (hub?.pending ? 'Checking companion availability…' :
-            samples.length ? 'Excluded from paid savings and Sea freight thresholds.' : 'Batch Calibration');
+            samples.length ? '' : 'Batch Calibration');
           pane.append(status);
           if (!samples.length) return;
 

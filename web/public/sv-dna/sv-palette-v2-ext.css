@@ -66,7 +66,7 @@
     --sv-ctx-line: rgb(108, 114, 122);
   }
 
-  /* 4. 7-Day Express Custom & Privilege (WCAG AAA 7.92:1) */
+  /* 4. 7-Day Dispatch Custom & Privilege (WCAG AAA 7.92:1) */
   [data-sv-palette-ctx="express-custom"] {
     --sv-ctx-surface: rgb(243, 233, 220);
     --sv-ctx-anchor: rgb(84, 58, 28);

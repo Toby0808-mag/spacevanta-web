@@ -254,7 +254,10 @@
         Array.prototype.forEach.call(root.querySelectorAll('[data-sv-scene-preset]'), function (btn) {
           btn.addEventListener('click', function () {
             if (rt) rt.triggerTactile(btn, 'tap');
-            s.dispatchSlice('sceneView', { type: 'SET_PRESET', preset: btn.getAttribute('data-sv-scene-preset') });
+            var preset = btn.getAttribute('data-sv-scene-preset');
+            var current = s.getSlice('sceneView');
+            if (current && current.preset === preset && current.hotspotIdx === 0) return;
+            s.dispatchSlice('sceneView', { type: 'SET_PRESET', preset: preset });
           });
         });
 

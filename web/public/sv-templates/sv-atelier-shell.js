@@ -2,6 +2,19 @@
   'use strict';
 
   const compact = matchMedia('(max-width: 959px)');
+  // The sealed fallback rebuilds its controls on each track change.
+  const fallback = document.querySelector('[data-sv-mto-25d-workbench]');
+  if (fallback) {
+    const labelTrack = () => {
+      const track = fallback.querySelector('[data-sv-mto-track="7day_express"]');
+      const label = 'Track A · 7-Day Dispatch';
+      if (track && track.textContent !== label) track.textContent = label;
+    };
+    new MutationObserver(labelTrack).observe(fallback, {childList: true, subtree: true});
+    labelTrack();
+  }
+  const wideStage = matchMedia('(min-aspect-ratio: 16/10)');
+  const panelBias = shell => initialTab(shell) === 'box' ? -.106 : wideStage.matches ? -.079 : -.058;
   let requestedTab = '';
   const layerSelector = '[data-sv-model-space-layer="bundle-studio-v25"],[data-sv-model-space-layer="mto-studio-v25"]';
   const initialTab = shell => shell.dataset.svModelSpaceLayer === 'bundle-studio-v25' ? 'box' : 'stage';
@@ -32,7 +45,7 @@
       }
     }
     const inspect = key === 'box' || key === 'stage';
-    window.SVModelSpaceSource?.setFocalBias?.(inspect || compact.matches ? 0 : -.106, 0);
+    window.SVModelSpaceSource?.setFocalBias?.(inspect || compact.matches ? 0 : panelBias(shell), 0);
     shell.dispatchEvent(new CustomEvent('sv:atelier:tab', {bubbles: true, detail: {tab: key}}));
   }
 
@@ -163,8 +176,9 @@
     const shell = document.querySelector('.sv-atelier-shell:not([hidden])');
     if (shell) shell.toggleAttribute('data-sv-atelier-dragging', event.detail?.active === true);
   });
-  compact.addEventListener('change', () => {
-    const key = document.querySelector('.sv-atelier-shell:not([hidden])')?.dataset.svAtelierTab;
-    if (key) window.SVModelSpaceSource?.setFocalBias?.(compact.matches || key === 'box' || key === 'stage' ? 0 : -.106, 0);
+  for (const media of [compact, wideStage]) media.addEventListener('change', () => {
+    const shell = document.querySelector('.sv-atelier-shell:not([hidden])');
+    const key = shell?.dataset.svAtelierTab;
+    if (key) window.SVModelSpaceSource?.setFocalBias?.(compact.matches || key === 'box' || key === 'stage' ? 0 : panelBias(shell), 0);
   });
 })();

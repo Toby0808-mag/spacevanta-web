@@ -146,12 +146,13 @@
           var fbUrl = (typeof global.__svResolveCdnAsset === 'function') ? global.__svResolveCdnAsset(rawFb) : rawFb;
           var resolvedSrc = (rt && typeof rt.resolveItemImage === 'function' ? rt.resolveItemImage(it) : '') || it.primary_image_url || it.image || fbUrl;
           img.alt = it.title;
+          if (idx >= 6) img.fetchPriority = 'low';
           if (rt && typeof rt.apply4kResponsiveImage === 'function') {
-            rt.apply4kResponsiveImage(img, resolvedSrc, { role: 'grid-card', eager: idx < 4, sizes: colSizes, fallbackSrc: fbUrl });
+            rt.apply4kResponsiveImage(img, resolvedSrc, { role: 'grid-card', eager: true, sizes: colSizes, fallbackSrc: fbUrl });
           } else {
             img.addEventListener('error', function () { img.src = fbUrl; }, { once: true });
             img.src = resolvedSrc;
-            img.loading = idx < 4 ? 'eager' : 'lazy';
+            img.loading = 'eager';
             img.decoding = 'async';
           }
           thumb.appendChild(img);
@@ -261,9 +262,6 @@
         btn.addEventListener('click', function () {
           if (btn.disabled) return;
           var targetPool = btn.getAttribute('data-sv-col-pool');
-          Array.prototype.forEach.call(root.querySelectorAll('[data-sv-col-pool]'), function (b2) {
-            b2.classList.toggle('is-active', b2 === btn);
-          });
           s.dispatchSlice('collectionView', { type: 'SET_POOL', pool: targetPool });
         });
       });
