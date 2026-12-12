@@ -1,7 +1,7 @@
 # Antigravity 代码清单：全局/驱动层共用代码
 
 PULLED_SHA: d9f29f2904cc92796f9d493cdaba0802cdf4b26f
-UPDATED_AT: 2026-12-12 23:43
+UPDATED_AT: 2026-12-12 23:49
 UPDATED_BY: ag/theme-v2-bedrock-deep
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
@@ -150,7 +150,7 @@ FILE|web/public/sv-model/space/presets/bundle-studio-v25.json|b3b26d46b41d|2d970
 FILE|web/public/sv-model/space/presets/mto-studio-v25.json|7a8b96887604|2d9709f|-|ag
 FILE|web/public/sv-model/space/sv-engine-core-v2.js|533f02958a5f|afc19d3|-|ag
 FILE|web/public/sv-model/space/sv-engine-rigid-render-stage-v2.js|24feb0695309|afc19d3|-|ag
-FILE|web/public/sv-model/space/sv-model-space-renderer.js|cd9904073e95|fb8cad7|-|ag
+FILE|web/public/sv-model/space/sv-model-space-renderer.js|5b9d361e659d|60555c1|Step2C|ag
 FILE|web/public/sv-model/space/sv-model-space-source-v1.css|56d937e5a567|afc19d3|-|ag
 FILE|web/public/sv-model/space/sv-model-space-source-v1.js|72cc2ba5c6bf|fb8cad7|-|ag
 FILE|web/public/sv-model/space/sv-msp-ambient-boot.js|6e5f3cdae771|afc19d3|-|ag
@@ -218,6 +218,7 @@ CHG|2026-12-11 07:30|ag/theme-v2-bedrock-deep|Bedrock-V11-Production|M:contracts
 CHG|2026-12-11 12:33|ag/theme-v2-bedrock-deep|-|M:contracts/ENDPOINTS.md A:web/components/sv-brand-logo.html A:web/components/sv-cdn-asset-map.html M:web/components/sv-dna-body.html M:web/components/sv-dna-head.html A:web/components/sv-seo-head.html A:web/components/sv-seo-jsonld.html D:web/public/bundle-child-cold/SV_COLD_B_4000K_empty_tray_6bay_desktop.webp D:web/public/bundle-child-cold/SV_COLD_B_4000K_empty_tray_6bay_mobile.webp D:web/public/bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_01.webp D:web/public/bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_02.webp D:web/public/bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_03.webp D:web/public/bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_04.webp D:web/public/bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_seasonal_warm.webp D:web/public/bundle-child-cold/cold-p2-01.png D:web/public/bundle-child-cold/cold-p2-02.png D:web/public/bundle-child-cold/cold-p2-03.png D:web/public/bundle-child-cold/cold-p2-04.png D:web/public/bundle-child-cold/cold-p2-05.png D:web/public/bundle-child-cold/cold-p2-06.png A:web/public/sv-brand/BRAND_MARK_ARCHITECTURE_v1.json A:web/public/sv-brand/sv-favicon-sv.svg A:web/public/sv-brand/sv-logo-mono-ink.svg A:web/public/sv-brand/sv-logo-primary-transparent.png A:web/public/sv-brand/sv-logo-primary.svg A:web/public/sv-brand/sv-logo-reversed-paper.svg D:web/public/sv-bundle-cold2d/bay-projection.desktop.json D:web/public/sv-bundle-cold2d/bay-projection.mobile.json D:web/public/sv-bundle-cold2d/sv-bundle-cold2d-map.css D:web/public/sv-bundle-cold2d/sv-bundle-cold2d-map.js D:web/public/sv-bundle/README_P3_BASELINE.md D:web/public/sv-bundle/bundle-l5v03-baseline.html D:web/public/sv-bundle/serve-baseline.mjs D:web/public/sv-bundle/sline-ref/home-core-showcase.html D:web/public/sv-bundle/sline-ref/sv-bundle-workspace.html D:web/public/sv-bundle/sv-bundle-float-shell.css D:web/public/sv-bundle/sv-bundle-float-shell.js D:web/public/sv-bundle/sv-bundle-p2-app.css D:web/public/sv-bundle/sv-bundle-p2-app.js D:web/public/sv-bundle
 CHG|2026-12-11 14:29|ag/theme-v2-bedrock-deep|-|M:contracts/ENDPOINTS.md A:web/components/sv-brand-logo.html A:web/components/sv-cdn-asset-map.html M:web/components/sv-dna-body.html M:web/components/sv-dna-head.html A:web/components/sv-seo-head.html A:web/components/sv-seo-jsonld.html A:web/public/sv-brand/BRAND_MARK_ARCHITECTURE_v1.json A:web/public/sv-brand/sv-favicon-sv.svg A:web/public/sv-brand/sv-logo-mono-ink.svg A:web/public/sv-brand/sv-logo-primary-transparent.png A:web/public/sv-brand/sv-logo-primary.svg A:web/public/sv-brand/sv-logo-reversed-paper.svg A:web/public/sv-copy/copy-v2.json A:web/public/sv-copy/hero-and-trust-copy-v2.json A:web/public/sv-copy/media-v3.json A:web/public/sv-copy/metadata-c03-v1.json A:web/public/sv-copy/samples/home-hero-4000k.webp A:web/public/sv-copy/samples/mto-matcha-4000k.webp A:web/public/sv-copy/samples/pool1-coffee-4000k.webp A:web/public/sv-copy/samples/pool2-oats-4000k.webp A:web/public/sv-copy/samples/pool3-snack-4000k.webp A:web/public/sv-copy/samples/pool4-tabletop-4000k.webp A:web/public/sv-copy/samples/pool5-monogram-4000k.webp A:web/public/sv-copy/samples/scene-choco-4000k.webp A:web/public/sv-copy/samples/scene-coffee-4000k.webp M:web/public/sv-core/sv-eco-store.js A:web/public/sv-dna/fonts/Fraunces-OFL.txt A:web/public/sv-dna/fonts/fraunces-latin-600-normal.woff2 A:web/public/sv-dna/sv-palette-v2-ext.css A:web/public/sv-driver/fx/REGISTRY_EXT_v2.json A:web/public/sv-driver/fx/component/sv-fx-editorial-stagger.js A:web/public/sv-driver/fx/component/sv-fx-sfx2-components.css A:web/public/sv-driver/fx/component/sv-fx-sfx2-components.js A:web/public/sv-driver/fx/component/sv-fx-tactile-v3.js A:web/public/sv-driver/fx/model/profiles/bundle-tray-b.v2.json A:web/public/sv-driver/fx/model/profiles/mto-stage.v2.json A:web/public/sv-driver/fx/opening/sv-fx-opening-seam.js A:web/public/sv-driver/fx/page/sv-fx-flow-field-v2.js A:web/public/sv-driver/fx/page/sv-fx-page-spatial-v2.css A:web/public/sv-driver/fx/page/sv-fx-page-spatial-v2.js A:web/public/sv-driver/fx/page/sv-
 CHG|2026-12-12 23:43|ag/theme-v2-bedrock-deep|Step2C|web/components/sv-dna-head.html, web/public/sv-copy/copy-v2.json, web/public/sv-copy/hero-and-trust-copy-v2.json, web/public/sv-copy/media-v3.json, web/public/sv-templates/sv-atelier-shell.js, web/public/sv-templates/sv-lightfield-v2.css, web/public/sv-templates/sv-tpl-bundle.js, web/public/sv-templates/sv-tpl-cart.js, web/public/sv-templates/sv-tpl-collection.js, web/public/sv-templates/sv-tpl-home.js, web/public/sv-templates/sv-tpl-order-tracking-adapter.js, web/public/sv-templates/sv-tpl-order-tracking.css, web/public/sv-templates/sv-tpl-order-tracking.js, web/public/sv-templates/sv-tpl-privilege.js, web/public/sv-templates/sv-tpl-runtime-commerce.js
+CHG|2026-12-12 23:49|ag/theme-v2-bedrock-deep|Step2C|web/public/sv-model/space/sv-model-space-renderer.js
 <!-- /CHANGES -->
 
 ## 4. 拉取记录
@@ -304,6 +305,7 @@ SRC|20261212-step2c-63d4784|ag/theme-v2-bedrock-deep|web/public/sv-templates/sv-
 SRC|20261212-step2c-63d4784|ag/theme-v2-bedrock-deep|web/public/sv-templates/sv-tpl-order-tracking.js|63d4784|KEPT
 SRC|20261212-step2c-63d4784|ag/theme-v2-bedrock-deep|web/public/sv-templates/sv-tpl-privilege.js|63d4784|KEPT
 SRC|20261212-step2c-63d4784|ag/theme-v2-bedrock-deep|web/public/sv-templates/sv-tpl-runtime-commerce.js|63d4784|KEPT
+SRC|20261212-step2c-60555c1|ag/theme-v2-bedrock-deep|web/public/sv-model/space/sv-model-space-renderer.js|60555c1|KEPT
 <!-- /SOURCES -->
 
 ## 7. 异常与人工备注
