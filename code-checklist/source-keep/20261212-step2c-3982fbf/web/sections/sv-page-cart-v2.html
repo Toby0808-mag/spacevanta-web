@@ -1,0 +1,182 @@
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-cart.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-driver/fx/component/sv-fx-sfx2-components.css" | asset_url() }}" blocking="render">
+<script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
+<link rel="preload" as="script" href="{{ "sv-templates/sv-tpl-cart.js" | asset_url() }}" data-sv-shell-controller>
+<template data-sv-shell-script="components" data-sv-shell-src="{{ "sv-driver/fx/component/sv-fx-sfx2-components.js" | asset_url() }}"></template>
+{{#component "sv-cdn-asset-map" /}}
+
+<div
+  data-sv-section="sv-page-cart-v2"
+  data-sv-template="cart-v2"
+  data-sv-sector="transaction"
+  data-sv-layout="cart-outpost"
+  data-sv-r-level="Lv.0_ABSOLUTE_STILL"
+  data-sv-webgl-budget="0"
+  data-sv-metal-pct="0"
+>
+  <div data-sv-seo-shell="isolated">
+    {{#component "sv-seo-head" seo_page_kind="cart" seo_title=section.settings.seo_title_override seo_description=section.settings.seo_desc_override seo_title_override=section.settings.seo_title_override seo_desc_override=section.settings.seo_desc_override /}}
+  </div>
+
+  <section class="sv-cart-main" data-sv-depth="L1" aria-label="Ecological Parcel Review">
+    <div class="sv-cart-shell">
+      <div class="sv-cart-header" data-sv-seo-shell="isolated">
+        <p class="sv-cart-kicker">PARCEL REVIEW · DUTIES-PAID ORDER SUMMARY</p>
+        <h1 class="sv-cart-h1" data-sv-lcp="true">Your Duties-Paid Parcel Summary</h1>
+      </div>
+
+      <div class="sv-cart-fsp-card" data-sv-shipping-dynamic="fsp-track" hidden>
+        <div class="sv-cart-fsp-head">
+          <span data-sv-fsp-label>Calculating Free Sea DDP progress...</span>
+          <span data-sv-shipping-dynamic="air-copay" hidden></span>
+        </div>
+        <div class="sv-fsp-track" aria-hidden="true"><div class="sv-fsp-fill"></div></div>
+      </div>
+
+      <div class="sv-cart-sea-promo" data-sv-shipping-dynamic="bundle-sea-promo" hidden></div>
+      <div class="sv-cart-sea-promo" data-sv-shipping-dynamic="carrier-resolution" hidden></div>
+
+      <div class="sv-cart-uk-ruler" data-sv-cart-uk-ruler hidden>
+        <div class="sv-cart-uk-head">
+          <strong>UK £135 Duty-Free Safety Ruler</strong>
+          <span data-sv-cart-uk-status>Safe under £135 threshold</span>
+        </div>
+        <div class="sv-cart-uk-bar"><div class="sv-cart-uk-fill" data-sv-cart-uk-fill></div></div>
+      </div>
+
+      <div class="sv-cart-layout">
+        <div class="sv-cart-groups">
+          <article class="sv-cart-group" data-sv-cart-box-group>
+            <div class="sv-cart-group-head">
+              <div>
+                <h2>Box #1 · Active Routine Box</h2>
+                <div class="sv-cart-mini-slots" data-sv-cart-mini-slots aria-label="6-Slot Box Indicator"></div>
+              </div>
+              <a class="sv-cart-edit-3d" href="/pages/bundles" data-sv-cart-edit-3d>Edit in 3D Box</a>
+            </div>
+            <ul class="sv-cart-items" data-sv-cart-box-items></ul>
+            <div class="sv-cart-dual-note" data-sv-cart-dual-discount hidden></div>
+            <div class="sv-cart-z4-dock" data-sv-cart-z4-dock hidden>
+              <span>Add 1 more eligible piece to unlock <span translate="no" class="notranslate">Bundle</span> Box savings.</span>
+              <a href="/pages/bundles">+ Add Piece</a>
+            </div>
+          </article>
+
+          <article class="sv-cart-group" data-sv-cart-standalone-group>
+            <div class="sv-cart-group-head">
+              <div>
+                <h2>Independent Fulfillment Group</h2>
+                <p class="sv-cart-subnote">Standalone, Air Only &amp; Bespoke items ship independently (not eligible for 3D Box editing). The Wall Niche’s 72-hour feasibility review and separate sea shipment won’t delay dispatch of your Active Routine Box.</p>
+              </div>
+            </div>
+            <ul class="sv-cart-items" data-sv-cart-standalone-items></ul>
+          </article>
+
+          <article class="sv-cart-group" data-sv-cart-markers-card aria-label="Shipping and Consolidation Preferences">
+            <h2>Shipping &amp; Consolidation Preferences</h2>
+            <p class="sv-cart-subnote">Selections sync zero-price checkout markers cleanly to native checkout without changing visible item count.</p>
+            <div class="sv-cart-postcode-bar" data-sv-cart-postcode-bar>
+              <div class="sv-cart-postcode-head">
+                <label class="sv-cart-postcode-label" for="sv-cart-postcode-input" data-sv-cart-postcode-label>Destination ZIP Code</label>
+                <span class="sv-cart-postcode-badge" data-sv-cart-postcode-status data-sv-postcode-state="unverified">Urban Baseline</span>
+              </div>
+              <div class="sv-cart-postcode-row">
+                <input id="sv-cart-postcode-input" class="sv-cart-postcode-input" type="text" autocomplete="postal-code" placeholder="10001" data-sv-cart-postcode-input>
+                <button type="button" class="sv-cart-postcode-btn" data-sv-cart-postcode-check>Check</button>
+              </div>
+              <p class="sv-cart-subnote sv-cart-postcode-note" data-sv-cart-postcode-note>Urban baseline shown. Enter your ZIP / Postcode to verify Remote Area surcharges and delivery availability before checkout.</p>
+            </div>
+            <div class="sv-cart-marker-grid">
+              <label class="sv-cart-marker-opt">
+                <input type="checkbox" data-sv-marker-toggle="combine">
+                <span>Combine Regular + <span translate="no" class="notranslate">MTO</span> (1 Parcel)</span>
+              </label>
+              <label class="sv-cart-marker-opt">
+                <input type="checkbox" data-sv-marker-toggle="regAir">
+                <span>Regular Air DDP Upgrade</span>
+              </label>
+              <label class="sv-cart-marker-opt">
+                <input type="checkbox" data-sv-marker-toggle="mtoAir">
+                <span><span translate="no" class="notranslate">MTO</span> Air DDP Upgrade</span>
+              </label>
+              <label class="sv-cart-marker-opt">
+                <input type="checkbox" data-sv-marker-toggle="mergeAllByAir">
+                <span>Merge All Items by Air DDP (Includes Air Only)</span>
+              </label>
+              <label class="sv-cart-marker-opt" data-sv-cart-us-sea-wrap>
+                <span>US Sea Carrier</span>
+                <select data-sv-marker-sea-carrier>
+                  <option value="">Standard Sea DDP</option>
+                  <option value="hd">HD Express Sea</option>
+                  <option value="matson">Matson Fast Sea</option>
+                </select>
+              </label>
+            </div>
+            <div class="sv-cart-notice-slot" data-sv-shipping-dynamic="combine-conflict" hidden></div>
+            <div class="sv-cart-notice-slot" data-sv-shipping-dynamic="method-notice" hidden></div>
+            <div class="sv-cart-group-lines" data-sv-cart-group-breakdown hidden></div>
+          </article>
+
+          <article class="sv-cart-group" data-sv-cart-timeline>
+            <h2>DDP Dispatch &amp; Consolidation Timeline</h2>
+            <ol class="sv-cart-timeline-list">
+              <li><strong>Regular Pantry &amp; Tabletop (1–3 days):</strong> Hand-checked &amp; English-labeled at our affiliated Dongguan hub.</li>
+              <li><strong>Express Custom (7 days):</strong> Consolidates in the same Box #1 parcel under one tracking number.</li>
+              <li><strong>Air Only (Independent Air DDP):</strong> Dispatches independently by Air DDP (excluded from Sea freight credit).</li>
+              <li><strong>Bespoke Made-to-Order (30–45 days):</strong> Ships in an independent crated DDP parcel.</li>
+            </ol>
+          </article>
+
+          <article class="sv-cart-group" data-sv-cart-privilege>
+            <h2><span translate="no" class="notranslate">Privilege</span> <span data-sv-cart-zero-currency>$0.00</span> S1 Companion Slot</h2>
+            <p class="sv-cart-subnote" data-sv-cart-priv-status>Option A: syncs alongside 5% / 8% / 10% <span translate="no" class="notranslate">Routine Saving</span> without counting toward paid tier or 4/5/6 sea thresholds.</p>
+            <div class="sv-cart-priv-lane-guard" data-sv-cart-priv-lane-guard hidden></div>
+            <div class="sv-cart-priv-wall" data-sv-cart-priv-wall></div>
+          </article>
+        </div>
+
+        <aside class="sv-cart-summary" data-sv-zone="z1" data-sv-z-zone="Z1" aria-label="Order Total and Native Checkout">
+          <h2>Order Summary</h2>
+            <div class="sv-cart-row" data-sv-zone="z1"><span>Subtotal</span><strong data-sv-zone="z1" data-sv-cart-subtotal>$0.00</strong></div>
+          <div class="sv-cart-row" data-sv-zone="z1"><span><span translate="no" class="notranslate">Bundle</span> Savings</span><strong data-sv-zone="z1" data-sv-cart-discount>$0.00</strong></div>
+          <div class="sv-cart-row" data-sv-zone="z1" data-sv-cart-companion-row hidden><span><span translate="no" class="notranslate">Privilege</span> S1 Companion</span><strong data-sv-zone="z1" data-sv-cart-companion-price>$0.00</strong></div>
+          <div class="sv-cart-row" data-sv-zone="z1" data-sv-cart-base-shipping-row><span>Base DDP Shipping</span><strong data-sv-zone="z1" data-sv-cart-base-shipping>Calculated by market</strong></div>
+          <div class="sv-cart-row sv-cart-row--remote" data-sv-zone="z1" data-sv-cart-remote-row hidden><span>Remote Area Surcharge</span><strong data-sv-zone="z1" data-sv-cart-remote-surcharge>$0.00</strong></div>
+          <p class="sv-cart-remote-note" data-sv-cart-remote-note hidden>Remote area carrier surcharge applies separately even when base DDP shipping is free.</p>
+          <div class="sv-cart-row sv-cart-row--total" data-sv-zone="z1"><span>Estimated Total</span><strong data-sv-zone="z1" data-sv-cart-total>$0.00</strong></div>
+          <p class="sv-cart-ddp-line" data-sv-shipping-dynamic="ddp-eta" hidden></p>
+          <div class="sv-cart-restricted-banner" data-sv-cart-restricted-banner hidden role="alert">
+            <strong class="sv-cart-restricted-title">Delivery unavailable for this ZIP / Postcode</strong>
+            <p class="sv-cart-restricted-desc" data-sv-cart-restricted-desc>Standard automated DDP delivery does not cover this postal code. Please edit your ZIP / Postcode or contact Customer Service to check alternative routing.</p>
+            <div class="sv-cart-restricted-actions">
+              <button type="button" class="sv-cart-restricted-btn" data-sv-restricted-edit>Edit ZIP / Postcode</button>
+              <button type="button" class="sv-cart-restricted-btn sv-cart-restricted-btn--primary" data-sv-restricted-help>Ask Customer Service for Alternative Shipping</button>
+            </div>
+          </div>
+          <a class="sv-cart-checkout-btn" href="/checkout" data-sv-cart-checkout-btn data-sv-zone="z1" data-sv-z-zone="Z1">Proceed to Secure Checkout</a>
+          <p class="sv-cart-legal">Operated exclusively by Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (USCC: 91441900MAD1567G0A).</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sv-cart-seo-band" data-sv-seo-shell="isolated" aria-label="Checkout Transparency">
+    <div class="sv-cart-shell">
+      <details class="sv-seo-fold" open>
+        <summary>Transparent Delivered Duty Paid Checkout</summary>
+        <p>All duties and taxes are calculated transparently before dispatch. Clicking checkout transitions directly into native encrypted checkout with zero alterations.</p>
+      </details>
+    </div>
+  </section>
+</div>
+
+{{#schema}}
+{
+  "name": "SV Page Cart v2",
+  "settings": [
+    { "type": "text", "id": "seo_title_override", "label": "SEO Title Override", "default": "" },
+    { "type": "text", "id": "seo_desc_override", "label": "SEO Description Override", "default": "" }
+  ],
+  "presets": [{ "name": "SV Page Cart v2" }]
+}
+{{/schema}}

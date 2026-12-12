@@ -303,6 +303,22 @@
     return 'sv_priv_s1_claim_' + resolveMarketContext(market).workerMarket;
   }
 
+  // Apply the same explicit hardware-only rule to every hub consumer and cached claim.
+  function permittedCanadianSample(sample) {
+    return !!sample && sample.is_food === false && sample.ca_month1_food_lock === false;
+  }
+
+  function requestPrivilegeHub(mctx, q) {
+    return promoCall('/privilege/hub', 'GET', q).then(function (res) {
+      if (mctx.workerMarket !== 'ca' || !res?.data) return res;
+      var data = res.data;
+      var eligible = (data.samples || data.mechanisms?.s1_companion?.samples || []);
+      data.samples = Array.isArray(eligible) ? eligible.filter(permittedCanadianSample) : [];
+      if (data.mechanisms?.s1_companion) data.mechanisms.s1_companion.samples = data.samples;
+      return res;
+    });
+  }
+
   function readPrivilegeS1Claim(market) {
     try {
       if (!global.sessionStorage) return null;
@@ -310,6 +326,7 @@
       if (!raw) return null;
       var parsed = JSON.parse(raw);
       if (!parsed || typeof parsed !== 'object' || !parsed.sample_id || !parsed.selection_token) return null;
+      if (resolveMarketContext(market).workerMarket === 'ca' && !permittedCanadianSample(parsed.sample)) return null;
       if (parsed.expires_at && Date.now() > Number(parsed.expires_at)) {
         global.sessionStorage.removeItem(privClaimStorageKey(market));
         return null;
@@ -323,6 +340,7 @@
   function writePrivilegeS1Claim(market, claim) {
     var mctx = resolveMarketContext(market);
     if (!claim || typeof claim !== 'object' || !claim.sample_id || !claim.selection_token) return null;
+    if (mctx.workerMarket === 'ca' && !permittedCanadianSample(claim.sample)) return null;
     var ttlSec = Math.max(60, Number(claim.expires_in || 900));
     var record = Object.assign({}, claim, {
       market: mctx.workerMarket,
@@ -1309,7 +1327,7 @@
       var q = { market: mctx.workerMarket, country: mctx.country };
       if (opts.season) q.season = String(opts.season);
       if (opts.boxCount !== undefined && opts.boxCount !== null) q.boxCount = String(opts.boxCount);
-      return promoCall('/privilege/hub', 'GET', q);
+      return requestPrivilegeHub(mctx, q);
     },
     postPrivilegePreselect: function (payload) {
       payload = payload || {};
@@ -1357,7 +1375,7 @@
       var mctx = resolveMarketContext(market);
       var q = { market: mctx.workerMarket, country: mctx.country };
       if (season) q.season = String(season);
-      return promoCall('/privilege/hub', 'GET', q);
+      return requestPrivilegeHub(mctx, q);
     }
   });
 

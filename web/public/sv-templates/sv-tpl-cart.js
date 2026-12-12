@@ -778,6 +778,8 @@
           global.__svCartAudit = { ok: okAudit, rows: rowsEls.length, visibleQtySum: qtySum, headerQty: totalHeaderQty, billableMinor: billable, subtotalMinor: subtotalMinor, subtotalText: subNode ? subNode.textContent : '' };
         })();
 
+        var perkLabel = root.querySelector('[data-sv-cart-perk-label]');
+        if (perkLabel) perkLabel.textContent = st.market === 'en-ca' ? 'Studio Companion Perk' : 'S1 Companion Slot';
         var zeroCurrEl = root.querySelector('[data-sv-cart-zero-currency]');
         if (zeroCurrEl) zeroCurrEl.textContent = s.formatMoney(0, st.market);
 
