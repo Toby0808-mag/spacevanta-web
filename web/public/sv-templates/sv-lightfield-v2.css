@@ -422,7 +422,9 @@
     }
   }
   @media (min-width: 2400px) {
-    main#MainContent [data-sv-template="cart-v2"] .sv-cart-layout { min-block-size: 1750px; }
+    main#MainContent [data-sv-template="cart-v2"] .sv-cart-layout { min-block-size: 1766px; }
+    [data-sv-cart-standalone-group] .sv-cart-subnote { min-block-size: 2lh; }
+    [data-sv-cart-standalone-items] .sv-cart-thumb { flex: 0 0 44px; }
     main#MainContent[data-sv-template="bundles"] {
       flex: 0 0 auto;
       min-block-size: 1760px;

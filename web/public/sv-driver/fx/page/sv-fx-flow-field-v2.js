@@ -21,9 +21,21 @@
   if (off() || policyLite()) { st.disabled = true; G.SVFlowField = st; st.getStatus = function () { return st; }; return; }
   var tx = 0, ty = 0, cx = 0, cy = 0, sv = 0, lastY = null, lastT = 0, quietSince = 0, raf = 0;
   var vx = '0', vy = '0', vs = '0';
-  var pointer = null;
+  var pointer = null, scrollY = null;
+  function modelOwnsFrame() {
+    var state = R.getAttribute('data-sv-model-space-state');
+    return state && state !== 'STATE_0_AMBIENT';
+  }
+  function resetFrame() {
+    st.running = false;
+    raf = 0;
+    lastT = 0;
+    lastY = null;
+    pointer = null;
+  }
   function q(n) { return (Math.round(n * 50) / 50).toFixed(2); }
   function frame(t) {
+    if (modelOwnsFrame()) { resetFrame(); return; }
     var t0 = G.performance ? G.performance.now() : 0;
     st.ticks++; st.lastTickAt = Date.now();
     if (pointer) {
@@ -32,8 +44,9 @@
       pointer = null;
     }
     cx += (tx - cx) * 0.14; cy += (ty - cy) * 0.14;
-    var y = G.pageYOffset || 0, dt = Math.max(8, t - lastT || 16);
-    var v = Math.min(1, (lastY === null ? 0 : Math.abs(y - lastY)) / dt / 3); lastY = y; lastT = t;
+    var dt = Math.max(8, t - lastT || 16);
+    var v = lastY === null || scrollY === null ? 0 : Math.min(1, Math.abs(scrollY - lastY) / dt / 3);
+    lastY = scrollY; lastT = t;
     sv += (v - sv) * 0.22; if (sv < 0.01) sv = 0;
     var a = q(cx), b = q(cy), c = q(sv);
     var moving = Math.abs(tx - cx) > 0.004 || Math.abs(ty - cy) > 0.004 || sv > 0.01;
@@ -46,9 +59,19 @@
     raf = G.requestAnimationFrame(frame);
   }
   function wake() { quietSince = G.performance ? G.performance.now() : Date.now(); if (!raf) { st.running = true; raf = G.requestAnimationFrame(frame); } }
-  function onPtr(e) { if (e.pointerType === 'touch') return; pointer = [e.clientX, e.clientY]; wake(); }
+  function onPtr(e) {
+    if (e.pointerType === 'touch' || modelOwnsFrame() ||
+        e.target?.closest?.('[data-sv-model-space-trigger],[data-sv-hero-hp]')) return;
+    pointer = [e.clientX, e.clientY];
+    wake();
+  }
+  function onScroll() {
+    if (modelOwnsFrame()) return;
+    scrollY = G.scrollY || 0;
+    wake();
+  }
   G.addEventListener('pointermove', onPtr, { passive: true }); st.listeners++;
-  G.addEventListener('scroll', wake, { passive: true }); st.listeners++;
+  G.addEventListener('scroll', onScroll, { passive: true }); st.listeners++;
   st.getStatus = function () { return { version: st.version, plugin: st.plugin, ticks: st.ticks, listeners: st.listeners, running: st.running, avgFrameMs: +st.avgMs.toFixed(3), maxFrameMs: +st.maxMs.toFixed(3), idleMsSinceLastTick: Date.now() - st.lastTickAt }; };
   G.SVFlowField = st;
 })(window);

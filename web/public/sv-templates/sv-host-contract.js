@@ -151,19 +151,21 @@
     var controllers = Array.from(D.querySelectorAll('[data-sv-shell-controller]'), function (entry) {
       return entry.getAttribute('href');
     }).filter(Boolean);
-    var sources = new Set(), effects = new Set();
+    var sources = new Set(), effects = new Set(), spatial = new Set();
     if (mode !== 'policy-lite') D.querySelectorAll('[data-sv-shell-script]').forEach(function (entry) {
       var kind = entry.getAttribute('data-sv-shell-script');
       if (kind === 'flow' && (mode === 'about' || mode === 'contact' ||
           (main && main.getAttribute('data-sv-sub-layer') === '4B'))) return;
       var src = entry.getAttribute('data-sv-shell-src');
-      if (src) (kind === 'source' ? sources : effects).add(src);
+      if (src) (kind === 'source' ? sources : kind === 'spatial' ? spatial : effects).add(src);
     });
     runShellScripts(controllers, function () {
-      if (!sources.size && !effects.size) return;
+      if (!sources.size && !effects.size && !spatial.size) return;
       afterLcp(function () {
         runShellScripts(Array.from(sources), function () {
-          runShellScripts(Array.from(effects), function () {});
+          runShellScripts(Array.from(effects), function () {
+            if (spatial.size) runShellScripts(Array.from(spatial), function () {}, true);
+          });
         }, sources.size > 0);
       });
     });

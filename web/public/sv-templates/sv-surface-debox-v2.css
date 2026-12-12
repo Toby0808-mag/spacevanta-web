@@ -554,3 +554,10 @@
     color: var(--sv-ink);
   }
 }
+
+@layer sv.template {
+  html:has([data-sv-model-space-preset]) { scrollbar-gutter: stable; }
+  .sv-msp-layer[data-sv-model-space-layer] { contain: strict; isolation: isolate; }
+  [data-sv-model-space-trigger]:active,
+  [data-sv-hero-hp]:active { translate: 0 1px; }
+}

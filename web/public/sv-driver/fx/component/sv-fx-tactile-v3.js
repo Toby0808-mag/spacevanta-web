@@ -60,25 +60,33 @@ function eligibleControl(e) {
   return e && e.matches(CONTROLS) && !isZ1(e) && !q(Z1, e) && !inSeo(e) && !isPL(e);
 }
 function watchControlHooks() {
-  var pending = new Set(), scheduled = false;
+  var pending = new Set(), roots = new Set(), scheduled = false;
   function flush() {
-    var until = G.performance.now() + 12;
+    var until = G.performance.now() + 8;
+    for (var node of roots) {
+      roots.delete(node);
+      if (node.isConnected) collect(node);
+      if (G.performance.now() >= until) break;
+    }
     for (var el of pending) {
       pending.delete(el);
       if (el.isConnected && eligibleControl(el) && !el.hasAttribute('data-sv-fx')) sa(el, 'data-sv-fx', 'tactile');
       if (G.performance.now() >= until) break;
     }
-    if (pending.size) schedule();
+    if (pending.size || roots.size) schedule();
     else scheduled = false;
   }
   function schedule() {
     if (G.requestIdleCallback) G.requestIdleCallback(flush, { timeout: 350 });
     else setTimeout(flush, 16);
   }
-  function scan(node) {
+  function collect(node) {
     if (node.matches && node.matches(TSEL)) pending.add(node);
     ea(qa(TSEL, node), function (el) { pending.add(el); });
-    if (pending.size && !scheduled) { scheduled = true; schedule(); }
+  }
+  function scan(node) {
+    roots.add(node);
+    if (!scheduled) { scheduled = true; schedule(); }
   }
   scan(D.body);
   if (G.MutationObserver) new G.MutationObserver(function (records) {
@@ -288,7 +296,6 @@ w = n;
 }).observe(dl, { attributes: true, attributeFilter: ['open'] });
 }
 function sc() {
-wH(q('[data-sv-hero-hp-card]'), 'y');
 wH(q('[data-sv-lab-drawer]'), 'y');
 wH(q('[data-sv-mto-info-wing]'), 'y');
 wH(q('[data-sv-customer-help-backdrop]'), 'help');
@@ -378,7 +385,7 @@ function schedule() {
 schedule();
 }
 /* These local selection controls give immediate CSS feedback without geometry reads. */
-var NATIVE_PRESS = '[data-sv-pdp-thumb],.sv-scene-pack-btn,.sv-col-pill';
+var NATIVE_PRESS = '[data-sv-pdp-thumb],.sv-scene-pack-btn,.sv-col-pill,[data-sv-model-space-trigger],[data-sv-hero-hp]';
 /* Desktop 24px near-field pre-charge: one rAF-coalesced pointermove, no loop, off on touch / reduced motion */
 var PC = { rects: [], dirty: true, cur: null, pend: false, lx: 0, ly: 0, bound: false };
 function pcBuild() { PC.rects = []; ea(qa(TSEL), function (n) { if (!eligibleControl(n) || n.disabled || n.matches(NATIVE_PRESS)) return; var r = n.getBoundingClientRect(); if (r.width && r.height && r.bottom > -24 && r.top < (G.innerHeight || 0) + 24) PC.rects.push([n, r.left, r.top, r.right, r.bottom]); }); PC.dirty = false; }
@@ -394,7 +401,7 @@ PC.bound = true;
 on(D, 'pointermove', function (e) {
   if (e.pointerType === 'touch') return;
   PC.lx = e.clientX; PC.ly = e.clientY;
-  if (cl(e.target, NATIVE_PRESS)) {
+  if (cl(e.target, NATIVE_PRESS) || ga(R, 'data-sv-model-space-state') === 'STATE_1_TRANSITION_400MS') {
     if (PC.cur) PC.cur.removeAttribute('data-sv-fx-precharge');
     PC.cur = null;
     return;

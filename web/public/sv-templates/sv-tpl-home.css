@@ -724,6 +724,9 @@
       margin-inline-start: 0;
       padding: 44px 48px;
       align-self: center;
+      box-sizing: border-box;
+      min-block-size: 498px;
+      backdrop-filter: none;
     }
 
     [data-sv-template="home-v2"] .sv-home-hero__lead {
