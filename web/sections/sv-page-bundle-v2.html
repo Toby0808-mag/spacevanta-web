@@ -33,11 +33,15 @@
     <p class="sv-bundle-kicker">BUNDLE BOX STUDIO · ONE CONTINUOUS STAGE</p>
 
     <div class="sv-atelier-track">
-      <div aria-label="Routine Saving milestones">
-        <strong class="notranslate" translate="no">Routine Saving</strong>
-        <span data-sv-atelier-tier="3">3 · 5%</span>
-        <span data-sv-atelier-tier="4">4 · 8%</span>
-        <span data-sv-atelier-tier="6">6 · 10%</span>
+      <div>
+        <div class="sv-atelier-milestones" data-sv-atelier-milestones aria-label="Routine Saving milestones">
+          <strong class="notranslate" translate="no">Routine Saving</strong>
+          <ol>
+            <li data-sv-atelier-tier="3"><span>3 pieces</span><b>5%</b></li>
+            <li data-sv-atelier-tier="4"><span>4–5 pieces</span><b>8%</b></li>
+            <li data-sv-atelier-tier="6"><span>6 pieces</span><b>10%</b></li>
+          </ol>
+        </div>
         <span data-sv-atelier-companion-progress aria-label="Complimentary companion progress">{{#if request.locale.iso_code == "en-CA"}}C$0.00{{#else if request.locale.iso_code == "en-GB" /}}£0.00{{#else /}}$0.00{{/if}} · 0/3</span>
       </div>
       <button type="button" class="sv-btn sv-btn--ghost notranslate" translate="no" data-sv-atelier-privilege>Privilege</button>

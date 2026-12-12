@@ -37,13 +37,13 @@
     <div data-sv-priv-entitlement-bar></div>
     <div data-sv-priv-identity>
       <label>Release pass <input type="text" data-sv-priv-release-pass autocomplete="off" maxlength="96"></label>
-      <a href="#sv-privilege-access">Use pass</a>
+      <a class="sv-priv-use-pass" href="#sv-privilege-access">Use pass</a>
       <a href="#sv-privilege-perks">Continue as Free Guest →</a>
     </div>
   </section>
 
   <div class="sv-priv-beats" id="sv-privilege-perks">
-  <section id="sv-privilege-samples" class="sv-priv-samples-band" aria-label="Privilege S1 Companion Wall">
+  <section id="sv-privilege-samples" class="sv-priv-samples-band" data-sv-fab-clearance aria-label="Privilege S1 Companion Wall">
     <div class="sv-priv-shell">
       <div class="sv-priv-samples-head" data-sv-seo-shell="isolated">
         <h2>S1 · {{#if request.locale.iso_code == "en-CA"}}Studio Companion Perk{{#else /}}Complimentary Companion{{/if}}</h2>
@@ -53,7 +53,7 @@
     </div>
   </section>
 
-  <section id="sv-privilege-access" class="sv-priv-mechanism-band" aria-label="S2 Micro-Lot First Access">
+  <section id="sv-privilege-access" class="sv-priv-mechanism-band" data-sv-fab-clearance aria-label="S2 Micro-Lot First Access">
     <div class="sv-priv-shell">
       <div class="sv-priv-samples-head">
         <h2>S2 · First Access</h2>
@@ -63,7 +63,7 @@
     </div>
   </section>
 
-  <section id="sv-privilege-restock" class="sv-priv-mechanism-band" aria-label="S3 30-Second Routine Restock">
+  <section id="sv-privilege-restock" class="sv-priv-mechanism-band" data-sv-fab-clearance aria-label="S3 30-Second Routine Restock">
     <div class="sv-priv-shell">
       <div class="sv-priv-samples-head">
         <h2>S3 · Routine Restock</h2>
@@ -76,7 +76,7 @@
   </div>
 
   <div class="sv-priv-shell sv-priv-funnel-action">
-    <a class="sv-priv-cta-z1" data-sv-priv-funnel-cta data-sv-z-zone="Z1" href="{{#if request.locale.iso_code == "en-CA"}}/en-ca{{#else if request.locale.iso_code == "en-GB" /}}/en-gb{{/if}}/pages/bundles">Build Your <span class="notranslate" translate="no">Bundle</span></a>
+    <a class="sv-priv-cta-z1" data-sv-priv-funnel-cta data-sv-z-zone="Z1" href="{{#if request.locale.iso_code == "en-CA"}}/en-ca{{#else if request.locale.iso_code == "en-GB" /}}/en-gb{{/if}}/pages/bundles"><span>Build Your <span class="notranslate" translate="no">Bundle</span></span></a>
   </div>
 
   <section class="sv-vision-beacon-section" data-sv-optical-rim-band="gunmetal" aria-label="Space Vanta Journey Portal">
@@ -92,7 +92,7 @@
   <section class="sv-priv-seo-band" data-sv-seo-shell="isolated" aria-label="Privilege Terms">
     <div class="sv-priv-shell">
       <details class="sv-seo-fold" open>
-        <summary>How <span translate="no" class="notranslate">Privilege</span> Works with DDP Consolidation</summary>
+        <summary><span>How <span translate="no" class="notranslate">Privilege</span> Works with DDP Consolidation</span></summary>
         <p>{{#if request.locale.iso_code == "en-CA"}}<span translate="no" class="notranslate">Privilege</span> complimentary companion slots ship consolidated inside your <span translate="no" class="notranslate">Space Vanta</span> box from our affiliated Dongguan hub under Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (USCC: 91441900MAD1567G0A) with zero subscription fees and zero extra shipping charges.{{#else /}}<span translate="no" class="notranslate">Privilege</span> complimentary tasting slots ship consolidated inside your <span translate="no" class="notranslate">Space Vanta</span> box from Dongguan under Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (USCC: 91441900MAD1567G0A) with zero subscription fees and zero extra shipping charges.{{/if}}</p>
       </details>
     </div>

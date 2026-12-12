@@ -522,4 +522,14 @@
       border-radius: 16px;
     }
   }
+
+  @media (max-width: 767px) {
+    main#MainContent .sv-pdp-split .sv-pdp-info {
+      margin-block-start: 0;
+      transform: none;
+    }
+    main#MainContent .sv-pdp-seq-thumbs {
+      margin-block-end: 16px;
+    }
+  }
 }

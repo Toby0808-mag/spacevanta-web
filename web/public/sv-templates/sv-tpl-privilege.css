@@ -558,4 +558,35 @@
   @media (min-width: 960px) {
     .sv-priv-beats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
+
+  .sv-priv-identify { padding-block: clamp(22px, 3vw, 48px) 18px; }
+  .sv-priv-identify .sv-priv-use-pass {
+    display: inline-grid;
+    place-items: center;
+    min-block-size: 44px;
+    padding-inline: 16px;
+    border: 1px solid var(--sv-border-warm);
+    border-radius: 8px;
+    text-decoration: none;
+  }
+  .sv-priv-beats { inline-size: min(1320px, calc(100% - 32px)); }
+  .sv-priv-beats > section { padding-block: 12px; }
+  .sv-priv-beats .sv-priv-shell { inline-size: calc(100% - 24px); }
+  .sv-priv-beats :is(.sv-priv-sample-grid, .sv-priv-mechanism-grid) {
+    min-block-size: 112px;
+    grid-auto-rows: min-content;
+    align-content: start;
+    gap: 6px;
+  }
+  .sv-priv-beats .sv-priv-calibration-card {
+    min-block-size: 0;
+    border: 0;
+    padding: 6px 0;
+    box-shadow: none;
+    background: transparent;
+  }
+  .sv-priv-funnel-action { padding-block: 18px 26px; }
+  @media (min-width: 2560px) {
+    .sv-priv-beats { inline-size: min(var(--sv-paper-grid), calc(100% - 64px)); }
+  }
 }

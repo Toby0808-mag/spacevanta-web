@@ -132,6 +132,29 @@
 
   function wireHeroHotspots(root, store) {
     var wrap = root.querySelector('[data-sv-home-hotspots]');
+    var image = wrap?.previousElementSibling;
+    if (image instanceof HTMLImageElement && image.parentElement.dataset.svHeroPhoto === "custom") {
+      function fitPinCanvas() {
+        if (!image.naturalWidth) return;
+        var displayedSource = image.currentSrc.split('?')[0];
+        var ratio = displayedSource.endsWith('/home-hero-4000k.webp') ? 1200 / 750 :
+          displayedSource.endsWith('/mto-matcha-4000k.webp') ? 800 / 600 :
+          image.naturalWidth / image.naturalHeight;
+        var width = image.clientWidth;
+        var height = image.clientHeight;
+        if (!width || !height) return;
+        var cover = global.getComputedStyle(image).objectFit === 'cover';
+        var fillsWidth = (width / height < ratio) !== cover;
+        var mediaWidth = fillsWidth ? width : height * ratio;
+        var mediaHeight = fillsWidth ? width / ratio : height;
+        wrap.style.setProperty('--sv-hero-image-width', mediaWidth + 'px');
+        wrap.style.setProperty('--sv-hero-image-height', mediaHeight + 'px');
+        wrap.dataset.svHeroImageReady = '';
+      }
+      image.addEventListener('load', fitPinCanvas);
+      new ResizeObserver(fitPinCanvas).observe(image);
+      fitPinCanvas();
+    }
     if (!wrap) return;
     var card = wrap.querySelector('[data-sv-hero-hp-card]');
     var eyEl = wrap.querySelector('[data-sv-hp-eyebrow]');
@@ -204,6 +227,8 @@
         var heroFallback = isCa ? caPoster : (heroImg.getAttribute('data-sv-fallback-src') || cdnAsset('sv-copy/samples/home-hero-4000k.webp'));
         var preFailed = heroImg.dataset.svFallbackTried === '1' || (heroImg.complete && heroImg.naturalWidth === 0);
         var targetHeroSrc = isCa ? caPoster : (preFailed ? heroFallback : (heroImg.getAttribute('src') || heroFallback));
+        if (heroImg.getAttribute('src') === targetHeroSrc && /-4000k\.webp(?:[?#]|$)/.test(targetHeroSrc)) return;
+        heroImg.parentElement.dataset.svHeroPhoto = isCa ? '4x3' : '16x10';
         if (rt && typeof rt.apply4kResponsiveImage === 'function') {
           if (heroImg.getAttribute('data-sv-4k-bound-src') !== targetHeroSrc) {
             heroImg.setAttribute('data-sv-4k-bound-src', targetHeroSrc);
@@ -220,7 +245,7 @@
       }
       var privSub = root.querySelector('[data-sv-home-priv-sub]');
       if (privSub) {
-        privSub.textContent = isCa ? 'Studio member perks' : '$0 bonus tasting';
+        privSub.textContent = isCa ? 'Studio member perks' : '$0 Studio Companion';
       }
       Array.prototype.forEach.call(wrap.querySelectorAll('[data-sv-hero-hp]'), function (btn) {
         var hp = getResolvedHotspot(btn.getAttribute('data-sv-hero-hp'));

@@ -32,7 +32,7 @@
   <section class="sv-home-hero sv-wave-scene" data-sv-palette-ctx="coffee-ritual" data-sv-depth="L1" aria-label="Featured Lifestyle Tabletop">
     <div class="sv-editorial-band">
       <div class="sv-home-hero__stage" data-sv-fx-carrier="inline:hero-glass">
-        <div class="sv-home-hero__media sv-wave-z0 sv-glass-zback" data-sv-spatial-portal="true">
+        <div class="sv-home-hero__media sv-wave-z0 sv-glass-zback" data-sv-spatial-portal="true" data-sv-hero-photo="{{#if section.settings.hero_image_url != ""}}custom{{#else if request.locale.iso_code == "en-CA" /}}4x3{{#else /}}16x10{{/if}}">
           {{#if section.settings.hero_image_url != ""}}
             <img
               class="sv-real-photo"
@@ -49,7 +49,7 @@
             <img
               class="sv-real-photo"
               data-sv-home-hero-img
-              src="{{#if request.locale.iso_code == "en-CA"}}{{ "sv-copy/samples/mto-matcha-4000k.webp" | asset_url() }}{{#else /}}https://img.myshopline.com/image/store/1781249818214/img-mvz16ae6-c255ea73.png?w=1200&h=1200{{/if}}"
+              src="{{#if request.locale.iso_code == "en-CA"}}{{ "sv-copy/samples/mto-matcha-4000k.webp" | asset_url() }}{{#else /}}{{ "sv-copy/samples/home-hero-4000k.webp" | asset_url() }}{{/if}}"
               data-sv-fallback-src="{{#if request.locale.iso_code == "en-CA"}}{{ "sv-copy/samples/mto-matcha-4000k.webp" | asset_url() }}{{#else /}}{{ "sv-copy/samples/home-hero-4000k.webp" | asset_url() }}{{/if}}"
               onerror="if(this.dataset.svFallbackSrc&&!this.dataset.svFallbackTried){this.dataset.svFallbackTried='1';this.src=this.dataset.svFallbackSrc;}"
               alt="{{#if request.locale.iso_code == "en-CA"}}Handcrafted ceramic matcha bowl, bamboo whisk, and compact bar tools on warm tabletop{{#else /}}Manual Coffee Grinder and sunlit morning tabletop setup{{/if}}"
@@ -60,15 +60,15 @@
             >
           {{/if}}
           <div class="sv-home-hotspots" data-sv-fx-carrier="inline:hero-hotspots" data-sv-home-hotspots>
-            <button type="button" class="sv-home-hotspot-pin" data-sv-hero-hp="HP-01" style="left: 16%; top: 52%;" aria-label="{{#if request.locale.iso_code == "en-CA"}}30cm Bar Tools{{#else /}}30cm Coffee Bar{{/if}}">
+            <button type="button" class="sv-home-hotspot-pin" data-sv-hero-hp="HP-01" style="left: 30%; top: 57%;" aria-label="{{#if request.locale.iso_code == "en-CA"}}30cm Bar Tools{{#else /}}30cm Coffee Bar{{/if}}">
               <span class="sv-home-hotspot-dot" aria-hidden="true"></span>
               <span class="sv-home-hotspot-lbl">{{#if request.locale.iso_code == "en-CA"}}30cm Bar Tools{{#else /}}30cm Coffee Bar{{/if}}</span>
             </button>
-            <button type="button" class="sv-home-hotspot-pin" data-sv-hero-hp="HP-02" style="left: 36%; top: 26%;" aria-label="3-6 Items Save 5-10%">
+            <button type="button" class="sv-home-hotspot-pin" data-sv-hero-hp="HP-02" style="left: 48%; top: 31%;" aria-label="3-6 Items Save 5-10%">
               <span class="sv-home-hotspot-dot" aria-hidden="true"></span>
               <span class="sv-home-hotspot-lbl">3–6 Items · Save 5–10%</span>
             </button>
-            <button type="button" class="sv-home-hotspot-pin" data-sv-hero-hp="HP-03" style="left: 81%; top: 50%;" aria-label="48h Custom Engraving">
+            <button type="button" class="sv-home-hotspot-pin" data-sv-hero-hp="HP-03" style="left: 72%; top: 45%;" aria-label="48h Custom Engraving">
               <span class="sv-home-hotspot-dot" aria-hidden="true"></span>
               <span class="sv-home-hotspot-lbl">48h Custom Engraving</span>
             </button>
@@ -119,7 +119,7 @@
         </a>
         <a class="sv-home-funnel__item" href="/pages/privilege?from=home-hero">
           <strong translate="no" class="notranslate">Privilege</strong>
-          <span data-sv-home-priv-sub>{{#if request.locale.iso_code == "en-CA"}}Studio member perks{{#else /}}$0 bonus tasting{{/if}}</span>
+          <span data-sv-home-priv-sub>{{#if request.locale.iso_code == "en-CA"}}Studio member perks{{#else /}}$0 Studio Companion{{/if}}</span>
         </a>
       </nav>
     </div>
@@ -296,7 +296,7 @@
           <p class="sv-eyebrow"><span translate="no" class="notranslate">Privilege</span> &amp; <span translate="no" class="notranslate">Season</span></p>
           <h2 class="sv-section-h2" data-sv-editorial-display="true">Try Something New in Every Box, On Us.</h2>
           <p class="sv-muted">
-            Enjoy a $0 bonus tasting slot, micro-lot first access, and 30-second pantry restock on every routine box.
+            Enjoy a $0 Studio Companion, micro-lot first access, and 30-second pantry restock on every routine box.
           </p>
           <div>
             <a class="sv-btn sv-btn--ghost sv-tactile-target" href="/pages/privilege">Visit <span translate="no" class="notranslate">Privilege</span></a>

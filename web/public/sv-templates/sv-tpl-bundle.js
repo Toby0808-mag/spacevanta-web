@@ -240,7 +240,7 @@
 
         function renderAtelierCompanion(rta, summary, st, hub, claim) {
           var paidCount = Number(summary.count || 0);
-          root.querySelectorAll('[data-sv-atelier-tier]').forEach(function (tier) {
+          document.querySelectorAll('[data-sv-atelier-tier]').forEach(function (tier) {
             var reached = paidCount >= Number(tier.dataset.svAtelierTier);
             if (tier.hasAttribute('data-sv-reached') !== reached) tier.toggleAttribute('data-sv-reached', reached);
           });
@@ -257,10 +257,11 @@
           }
           var pane = document.querySelector('[data-sv-atelier-companion]');
           if (!pane) return;
-          var privilegeOpen = pane.parentElement.dataset.svAtelierTab === 'privilege';
+          var currentTab = pane.parentElement.dataset.svAtelierTab;
+          var privilegeOpen = currentTab === 'privilege';
           var tierCode = String(hub?.entitlement?.tier_code || '');
           var identified = !!claim || ['FREE_MEMBER', 'S2', 'S3'].includes(tierCode) || hub?.entitlement?.identified === true;
-          pane.hidden = !privilegeOpen && !identified;
+          pane.hidden = !privilegeOpen && currentTab !== 'box';
           if (pane.hidden) return;
           var mctx = market;
           var isCa = mctx.workerMarket === 'ca';
@@ -272,48 +273,84 @@
             return sample && sample.sample_id && sample.active !== 0 && sample.active !== false &&
               (!isCa || (sample.is_food === false && sample.ca_month1_food_lock === false));
           });
-          var signature = JSON.stringify([privilegeOpen, st.market, paidCount, prefs, claim?.sample_id,
-            hub?.pending, samples.map(function (sample) { return sample.sample_id; }), slotFeedback, pendingCompanion]);
+          var signature = JSON.stringify([currentTab, st.market, paidSlots.map(function (slot) { return [slot.sku_id, slot.title, slot.qty]; }), paidCount, prefs, claim?.sample_id, identified,
+            hub?.pending, samples.map(function (sample) { return [sample.sample_id, sample.title, sample.requiredMethod, sample.effective_shipping_class]; }), slotFeedback, pendingCompanion]);
           if (signature === slotSignature && pane.childElementCount) return;
           slotSignature = signature;
           pane.replaceChildren();
           pane.dataset.svSlot = '7';
-          var header = document.createElement('strong');
-          header.textContent = (privilegeOpen ? 'Perks & Rules · ' : '') + '07 · ' + label + ' · ' + money;
-          pane.append(header);
-          if (!privilegeOpen) return;
+          if (!privilegeOpen) {
+            var list = document.createElement('ol');
+            list.className = 'sv-atelier-box-list';
+            list.setAttribute('aria-label', 'Paid slots');
+            for (var i = 0; i < 6; i++) {
+              var row = list.appendChild(document.createElement('li'));
+              var number = row.appendChild(document.createElement('span'));
+              number.textContent = String(i + 1).padStart(2, '0');
+              var slot = paidSlots[i];
+              if (slot) {
+                row.append(slot.title || slot.sku_id);
+              } else {
+                var link = row.appendChild(document.createElement('button'));
+                link.type = 'button';
+                link.dataset.svAtelierEmptySlot = '';
+                link.setAttribute('aria-label', 'Open Catalog for slot ' + number.textContent);
+                link.textContent = 'Empty · Open Catalog';
+              }
+            }
+            pane.append(list);
+          }
 
+          var header = document.createElement('strong');
+          header.className = 'sv-atelier-slot-state';
+          header.textContent = '07 · ' + label + ' · ' + money;
           var status = document.createElement('p');
+          status.setAttribute('role', 'status');
+          if (!privilegeOpen) {
+            status.textContent = claim?.sample_id ? 'Companion selected' : hub?.pending ? 'Checking availability…' :
+              paidCount < 3 ? (3 - paidCount) + ' more paid pieces to qualify' :
+              identified && samples.length ? 'Choose a companion in Privilege' : 'Batch Calibration';
+            pane.append(header, status);
+            return;
+          }
+          var rules = document.createElement('p');
+          rules.className = 'sv-atelier-perk-rules';
+          rules.textContent = 'Option A · A qualifying box keeps its Routine Saving. Slot #7 counts toward neither paid savings nor Sea freight. Air-only companions require an Air shipment; choose a Sea-compatible companion for a Sea box.';
+          pane.append(header, rules);
           status.setAttribute('role', 'status');
           status.textContent = slotFeedback || (hub?.pending ? 'Checking companion availability…' :
             samples.length ? 'Excluded from paid savings and Sea freight thresholds.' : 'Batch Calibration');
           pane.append(status);
           if (!samples.length) return;
 
-          var select = document.createElement('select');
-          select.setAttribute('aria-label', label);
-          select.append(new Option('Choose a companion', ''));
-          var firstCompatible = '';
+          var choices = document.createElement('fieldset');
+          choices.className = 'sv-atelier-perk-options';
+          var legend = choices.appendChild(document.createElement('legend'));
+          legend.textContent = 'Choose a companion';
+          var firstCompatible = samples.find(function (sample) { return rta.isCompanionLaneCompatible(sample, prefs, paidSlots); });
+          var preferred = samples.find(function (sample) { return sample.sample_id === claim?.sample_id; });
+          var canKeep = preferred && rta.isCompanionLaneCompatible(preferred, prefs, paidSlots);
+          var selectedId = canKeep ? preferred.sample_id : firstCompatible?.sample_id;
           samples.forEach(function (sample) {
-            var option = new Option(sample.title || sample.sample_id, sample.sample_id);
-            option.disabled = !rta.isCompanionLaneCompatible(sample, prefs, paidSlots);
-            if (option.disabled) option.text += ' · Air DDP only';
-            else if (!firstCompatible) firstCompatible = sample.sample_id;
-            select.append(option);
+            var row = choices.appendChild(document.createElement('label'));
+            var radio = row.appendChild(document.createElement('input'));
+            radio.type = 'radio';
+            radio.name = 'sv-atelier-companion-choice';
+            radio.value = sample.sample_id;
+            radio.disabled = !rta.isCompanionLaneCompatible(sample, prefs, paidSlots);
+            radio.checked = selectedId === sample.sample_id;
+            row.append((sample.title || sample.sample_id) + (radio.disabled ? ' · Air DDP only' : ''));
           });
-          select.value = claim?.sample_id || firstCompatible;
           if (!firstCompatible) status.textContent = 'Air-only companions cannot ship in this Sea box. No Sea-compatible alternative is available.';
-          else if (select.options[select.selectedIndex]?.disabled) {
-            select.value = firstCompatible;
-            status.textContent = 'Your previous companion requires Air. Choose a Sea-compatible alternative.';
-          }
+          else if (preferred && !canKeep) status.textContent = 'Your previous companion requires Air. Choose a Sea-compatible alternative.';
           var button = document.createElement('button');
           button.type = 'button';
           button.className = 'sv-btn sv-btn--ghost';
           button.textContent = pendingCompanion ? 'Checking…' : 'Select · ' + money;
           button.disabled = !firstCompatible || !!pendingCompanion;
           button.addEventListener('click', function () {
-            var sample = samples.find(function (entry) { return entry.sample_id === select.value; });
+            var id = choices.querySelector('input:checked')?.value;
+            var sample = samples.find(function (entry) { return entry.sample_id === id; });
             if (!sample || pendingCompanion || s.getState().market !== st.market) return;
             if (!rta.isCompanionLaneCompatible(sample, bundleShippingPrefs(), getRepricedBoxSummary().slots || [])) {
               status.textContent = 'Choose a Sea-compatible alternative for this box.';
@@ -342,7 +379,7 @@
               renderPrivilegeCompanionBar(getRepricedBoxSummary(), s.getState());
             });
           });
-          pane.append(select, button);
+          pane.append(choices, button);
         }
 
         function renderPrivilegeCompanionBar(summary, st) {

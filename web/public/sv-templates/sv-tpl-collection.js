@@ -16,6 +16,17 @@
     5: 'Custom Gifts (7-Day)'
   };
 
+  var POOL_POSTERS = ['home-hero', 'pool1-coffee', 'pool2-oats', 'pool3-snack', 'pool4-tabletop', 'pool5-monogram'];
+  function collectionFallback(item) {
+    var title = String(item.title || '').toLowerCase();
+    if (item.fulfillment_type === 'air_only') return 'sv-copy/samples/scene-choco-4000k.webp';
+    if (/matcha.*whisk|matcha.*set/.test(title)) return 'sv-copy/samples/mto-matcha-4000k.webp';
+    if (/runner|stone mat/.test(title)) return 'sv-model/space/posters/mto-card-p504-4000k.webp';
+    if (/coffee beans|roast.*coffee/.test(title)) return 'sv-copy/samples/pool1-coffee-4000k.webp';
+    if (/grinder|coffee bar/.test(title)) return 'sv-copy/samples/home-hero-4000k.webp';
+    return 'sv-copy/samples/' + (POOL_POSTERS[item.pool_number] || POOL_POSTERS[0]) + '-4000k.webp';
+  }
+
   var DEFAULT_ITEMS = [
     { product_id: '16076259261661764230551170', sku_id: '16076259261661764230551170', title: 'Organic Peruvian Specialty Coffee Beans', pool_number: 1, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: 2200, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvxcclrd-0dbc5b9b.png?w=2048&h=2048', dietary: ['nut_free', 'zero_added_sugar', 'plant_based'] },
     { product_id: '16077709396489066329681170', sku_id: '16077709396489066329681170', title: 'Multi-Fruit Oat Clusters (Portion Packs)', pool_number: 2, fulfillment_type: 'regular', bundle_eligible: true, freight_discount_eligible: true, price_minor: 1800, image: 'https://img.myshopline.com/image/store/1781249818214/img-mvygoydz-8a22f03c.png?w=2048&h=2048', dietary: ['caffeine_free', 'plant_based'] },
@@ -120,6 +131,7 @@
         marketItems.forEach(function (it, idx) {
           var card = document.createElement('article');
           card.className = 'sv-col-card';
+          card.setAttribute('data-sv-fab-clearance', '');
           card.setAttribute('data-sv-col-sku', it.sku_id || it.product_id || '');
           if (it.lab_batch_id) card.setAttribute('data-sv-lab-batch', it.lab_batch_id);
           if (it.model_id_v03) card.setAttribute('data-sv-model-id', it.model_id_v03);
@@ -130,13 +142,14 @@
           thumb.className = 'sv-col-card-thumb';
           var img = document.createElement('img');
           img.className = 'sv-real-photo';
-          var rawFb = it.pool_number >= 4 ? 'sv-copy/samples/pool5-monogram-4000k.webp' : 'sv-copy/samples/home-hero-4000k.webp';
+          var rawFb = collectionFallback(it);
           var fbUrl = (typeof global.__svResolveCdnAsset === 'function') ? global.__svResolveCdnAsset(rawFb) : rawFb;
-          var resolvedSrc = (rt && typeof rt.resolveItemImage === 'function' ? rt.resolveItemImage(it) : '') || it.primary_image_url || it.image || (DEFAULT_ITEMS[idx % DEFAULT_ITEMS.length].image) || fbUrl;
+          var resolvedSrc = (rt && typeof rt.resolveItemImage === 'function' ? rt.resolveItemImage(it) : '') || it.primary_image_url || it.image || fbUrl;
           img.alt = it.title;
           if (rt && typeof rt.apply4kResponsiveImage === 'function') {
             rt.apply4kResponsiveImage(img, resolvedSrc, { role: 'grid-card', eager: idx < 4, sizes: colSizes, fallbackSrc: fbUrl });
           } else {
+            img.addEventListener('error', function () { img.src = fbUrl; }, { once: true });
             img.src = resolvedSrc;
             img.loading = idx < 4 ? 'eager' : 'lazy';
             img.decoding = 'async';

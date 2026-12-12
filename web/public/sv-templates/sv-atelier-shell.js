@@ -13,19 +13,23 @@
     for (const button of shell.querySelectorAll('[data-sv-atelier-select]')) {
       button.setAttribute('aria-pressed', String(button === tab));
     }
+    shell.querySelector('[data-sv-msp-close]').textContent = 'Close';
     if (key === 'stage') {
       const overview = shell.querySelector('[data-sv-mto-stage-switch="stage1"][aria-pressed="false"]');
       overview?.click();
     } else if (key === 'configure') {
       const bespoke = shell.querySelector('[data-sv-mto-stage-switch="stage3"]');
       const request = shell.querySelector('[data-sv-mto-drawer-tab="request"]');
-      if (bespoke?.getAttribute('aria-pressed') === 'true' && request) request.click();
-      else if (bespoke) bespoke.click();
-      else shell.querySelector('[data-msp-mto-tab="bespoke"]')?.click();
+      const workbench = shell.dataset.svMtoFormation === 'FORMATION_WORKBENCH';
+      if (workbench && request) request.click();
+      else if (!workbench) bespoke?.click();
     } else if (key === 'specs') {
       const specs = shell.querySelector('[data-sv-mto-drawer-tab="specs"]');
       if (specs) specs.click();
-      else shell.querySelector('[data-sv-mto-enter-workbench]')?.click();
+      else if (shell.dataset.svMtoFormation === 'FORMATION_OVERVIEW') {
+        if (compact.matches) shell.querySelector('[data-sv-mto-enter-workbench]')?.click();
+        else shell.querySelector('[data-sv-mto-stage-switch="stage3"]')?.click();
+      }
     }
     const inspect = key === 'box' || key === 'stage';
     window.SVModelSpaceSource?.setFocalBias?.(inspect || compact.matches ? 0 : -.106, 0);
@@ -55,6 +59,13 @@
     if (shell.classList.contains('sv-atelier-shell')) return;
     const bundle = initialTab(shell) === 'box';
     shell.classList.add('sv-atelier-shell');
+    if (bundle) {
+      shell.classList.add('sv-atelier-shell--bundle');
+      const close = shell.querySelector('[data-sv-msp-close]');
+      new MutationObserver(() => {
+        if (close.textContent !== 'Close') close.textContent = 'Close';
+      }).observe(close, {childList: true});
+    }
     shell.dataset.svAtelierTab = initialTab(shell);
     const toolbar = document.createElement('div');
     toolbar.inert = true;
@@ -78,8 +89,29 @@
     toolbar.addEventListener('click', event => {
       activate(shell, event.target.closest('[data-sv-atelier-select]'));
     });
+    if (bundle) {
+      const milestones = document.querySelector('[data-sv-atelier-milestones]');
+      if (milestones) toolbar.prepend(milestones.cloneNode(true));
+    }
     shell.append(toolbar);
-    shell.addEventListener('click', () => syncFocusAnchor(shell, window.SVModelSpaceSource?.projectAnchors?.()));
+    if (!bundle) {
+      new MutationObserver(() => {
+        if (!shell.hidden && shell.dataset.svAtelierTab === 'stage' && shell.dataset.svMtoFormation === 'FORMATION_WORKBENCH') {
+          activate(shell, toolbar.querySelector('[data-sv-atelier-select="configure"]'));
+        }
+      }).observe(shell, {attributes: true, attributeFilter: ['data-sv-mto-formation']});
+    }
+    shell.addEventListener('click', event => {
+      const catalog = event.target.closest('[data-sv-atelier-empty-slot]');
+      if (catalog) {
+        const button = toolbar.querySelector('[data-sv-atelier-select="catalog"]');
+        activate(shell, button);
+        button.focus();
+      } else if (!bundle && event.target.closest('[data-sv-mto-reset-formation]')) {
+        activate(shell, toolbar.querySelector('[data-sv-atelier-select="stage"]'));
+      }
+      syncFocusAnchor(shell, window.SVModelSpaceSource?.projectAnchors?.());
+    });
     if (bundle) {
       const companion = document.createElement('section');
       companion.className = 'sv-atelier-companion';

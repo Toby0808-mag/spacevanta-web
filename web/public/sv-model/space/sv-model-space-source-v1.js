@@ -10,11 +10,12 @@ function requestEntry(host, trigger) {
   const token = mountToken;
   const request = {};
   entryFrame = request;
+  if(trigger?.matches("button[data-sv-model-space-trigger]"))trigger.setAttribute("aria-busy","true");
   afterModelPaint().then(() => {
     if (entryFrame !== request) return;
     entryFrame = null;
     if (host.isConnected && token === mountToken) L(host, {trigger});
-  });
+  }).finally(()=>trigger?.removeAttribute("aria-busy"));
 }
 function cancelMount() {
   mountToken++;
@@ -54,10 +55,10 @@ var s=tt(o),entry={};
 n.entry=entry;
 function entering(){return n.entry===entry&&n.state==="STATE_1_TRANSITION_400MS"}
 n.layer=s,D("STATE_1_TRANSITION_400MS"),s.setAttribute("data-sv-msp-shell","true");
-if(o.mechanism==="bundle-tray")s.setAttribute("data-sv-msp-first-paint","true");
+s.setAttribute("data-sv-msp-first-paint","true");
 s.removeAttribute("data-sv-msp-shell-parked"),s.inert=false,s.hidden=false,
 s.setAttribute("data-sv-msp-entered","true"),
-o.mechanism!=="bundle-tray"&&document.documentElement.setAttribute("data-sv-msp-lock","true"),f.SVElevationArbiter&&typeof f.SVElevationArbiter.requestElevation=="function"&&f.SVElevationArbiter.requestElevation("SV-Spatial-Source","model-space:"+o.id,{triggerEl:e,onPause:function(){cancelMount();n.renderer&&(n.renderer.dispose(),n.renderer=null),s.hidden=true},onResume:function(){s.hidden=false,n.assets&&n.mode==="3d"&&fe(false)},onRetreat:function(u){n.state!=="STATE_0_AMBIENT"&&!n.retreating&&j(u||"ARBITER_RETREAT",false,true)}});
+f.SVElevationArbiter&&typeof f.SVElevationArbiter.requestElevation=="function"&&f.SVElevationArbiter.requestElevation("SV-Spatial-Source","model-space:"+o.id,{triggerEl:e,onPause:function(){cancelMount();n.renderer&&(n.renderer.dispose(),n.renderer=null),s.hidden=true},onResume:function(){s.hidden=false,n.assets&&n.mode==="3d"&&fe(false)},onRetreat:function(u){n.state!=="STATE_0_AMBIENT"&&!n.retreating&&j(u||"ARBITER_RETREAT",false,true)}});
 n.metrics.lastAscendInpMs=Number((M()-a).toFixed(2));var p=Ne();n.tier=p.tier,s.setAttribute("data-sv-fx-tier",p.tier),s.setAttribute("data-sv-stage-b-lod",p.mobile?"4k-clamped":"4k-atlas");if(new URLSearchParams(f.location.search).get("sv_fx_model")==="off"){
   s.removeAttribute("data-sv-msp-first-paint");
   document.documentElement.setAttribute("data-sv-msp-lock","true");
@@ -65,10 +66,8 @@ n.metrics.lastAscendInpMs=Number((M()-a).toFixed(2));var p=Ne();n.tier=p.tier,s.
   return W("USER_2D");
 }var v=[],b=t.fault||{};entry.abortLoad=()=>v.forEach(c=>c.abort());return afterModelPaint().then(async function(){
   if(!entering())return null;
-  if(o.mechanism==="bundle-tray"){
-    s.removeAttribute("data-sv-msp-first-paint");
-    document.documentElement.setAttribute("data-sv-msp-lock","true");
-  }
+  s.removeAttribute("data-sv-msp-first-paint");
+  document.documentElement.setAttribute("data-sv-msp-lock","true");
   r.prepareEntry?.(n);
   if(r.renderEntry){
     for(const commit of r.renderEntry(n,{full:true})){
@@ -97,7 +96,13 @@ if(!l.ok)return n.lastRendererError=l.detail||l.reason,false;if(n.renderer=l,i.s
 return await l.whenSized() && n.renderer===l;
 }function W(e,t){cancelMount();var a=n.layer;return n.fallbackReason=e,n.faults.push({ts:Date.now(),reason:e,missing:t||null}),n.renderer&&(n.metrics.lastAbortMs=n.renderer.abortStageB(),n.renderer.dispose(),n.renderer=null),n.mode="2d",D("STATE_3_RETREAT_OR_2D"),a&&(a.removeAttribute("data-sv-msp-shell"),a.setAttribute("data-sv-msp-mode","2d-minimal"),a.setAttribute("data-sv-msp-fallback-reason",e),n.mech&&n.mech.render(n,{full:true})),re("sv:model-space:fallback",{reason:e,missing:t||null}),{ok:false,fallback:"2d-minimal",reason:e,recoveredSilently:true,missing:t||null}}function Pe(){cancelMount();n.entry?.abortLoad?.();var e=M(),t=0;return n.renderer&&(t=n.renderer.abortStageB(),n.renderer.dispose(),n.renderer=null),n.metrics.lastAbortMs=Number(Math.max(t,M()-e>2?t:M()-e).toFixed(3)),ee("2d"),n.mode="2d",n.fallbackReason="USER_2D",n.layer&&(n.layer.removeAttribute("data-sv-msp-shell"),n.layer.setAttribute("data-sv-msp-mode","2d-minimal"),n.layer.setAttribute("data-sv-msp-fallback-reason","USER_2D")),D("STATE_3_RETREAT_OR_2D"),n.mech&&n.mech.render(n,{full:true}),{ok:true,abortMs:n.metrics.lastAbortMs}}async function Ce(){if(!n.assets)return et();ee("3d"),n.mode="3d",n.fallbackReason="",n.layer.removeAttribute("data-sv-msp-fallback-reason"),n.layer.setAttribute("data-sv-msp-mode","3d"),n.mech.render(n,{full:true});var token=mountToken, e=await fe(false);
 if(token!==mountToken)return {ok:false,reason:"MOUNT_ABORTED"};
-return e?(D("STATE_2_ASCENDED"),{ok:true}):W("WEBGL_CONTEXT_LOST")}function et(){var e=n.host,t=n.trigger;return j("RELOAD",false),L(e,{trigger:t})}function j(e,t,a){var retreatStarted=M();if(n.retreating)return{ok:true,abortMs:n.metrics.lastAbortMs||0,reason:e};n.retreating=true;cancelMount();n.entry?.abortLoad?.();n.entry=null;var i=n.layer,o=0,r=n.renderer;if(r){o=r.abortStageB();var s=n.profile&&n.profile.p2_lid_ceremony||{};r.setLid(Number(s.retreat_to_deg||12))}n.metrics.lastAbortMs=o,D("STATE_3_RETREAT_OR_2D"),i&&(i.removeAttribute("data-sv-msp-shell"),i.removeAttribute("data-sv-msp-first-paint"),i.removeAttribute("data-sv-msp-entered"));var l=function(){if(n.renderer){if(!t&&n.reusedAmbient&&n.renderer.returnToAmbient())n.ambient=n.renderer;else n.renderer.dispose();n.renderer=null}n.reusedAmbient=false;n.ambient?.resumeAfterRehost?.();i&&(i.hidden=true),document.documentElement.removeAttribute("data-sv-msp-lock"),n.retreating=false,t&&ee("2d"),n.mode=Qe()==="2d-minimal"&&e!=="POPSTATE_BACK"?"2d":"3d",n.fallbackReason="",D("STATE_0_AMBIENT"),n.trigger&&restoreTriggerFocus(n.trigger),!n.ambient&&e!=="SECTION_UNLOAD"&&_e(n.host),re("sv:model-space:retreated",{reason:e,abortMs:o})};return l(),!a&&f.SVElevationArbiter&&n.preset&&y(function(){f.SVElevationArbiter.releaseElevation("SV-Spatial-Source","model-space:"+n.preset.id,e||"RETREAT")}),n.metrics.lastRetreatHandlerMs=M()-retreatStarted,{ok:true,abortMs:o,reason:e}}
+return e?(D("STATE_2_ASCENDED"),{ok:true}):W("WEBGL_CONTEXT_LOST")}function et(){var e=n.host,t=n.trigger;return j("RELOAD",false),L(e,{trigger:t})}function j(e,t,a){var retreatStarted=M();if(n.retreating)return{ok:true,abortMs:n.metrics.lastAbortMs||0,reason:e};n.retreating=true;cancelMount();n.entry?.abortLoad?.();n.entry=null;var i=n.layer,o=0,r=n.renderer;if(r){o=r.abortStageB();var s=n.profile&&n.profile.p2_lid_ceremony||{};r.setLid(Number(s.retreat_to_deg||12))}n.metrics.lastAbortMs=o,D("STATE_3_RETREAT_OR_2D"),i&&(i.removeAttribute("data-sv-msp-shell"),i.removeAttribute("data-sv-msp-first-paint"),i.removeAttribute("data-sv-msp-entered"));var l=function(){if(n.renderer){if(!t&&n.reusedAmbient&&n.renderer.returnToAmbient())n.ambient=n.renderer;else n.renderer.dispose();n.renderer=null}n.reusedAmbient=false;n.ambient?.resumeAfterRehost?.();
+if(n.ambient&&n.preset?.mechanism==="mto-stage"&&i?.dataset.svMtoFormation==="FORMATION_WORKBENCH"){
+  const ambient=n.ambient;
+  afterModelPaint().then(()=>{
+    if(n.ambient===ambient&&n.state==="STATE_0_AMBIENT")n.mech?.onRendererReady?.({renderer:ambient,preset:n.preset,assets:n.ambientAssets,layer:null},ambient,{ambient:true});
+  });
+}i&&(i.hidden=true),document.documentElement.removeAttribute("data-sv-msp-lock"),n.retreating=false,t&&ee("2d"),n.mode=Qe()==="2d-minimal"&&e!=="POPSTATE_BACK"?"2d":"3d",n.fallbackReason="",D("STATE_0_AMBIENT"),n.trigger&&restoreTriggerFocus(n.trigger),!n.ambient&&e!=="SECTION_UNLOAD"&&_e(n.host),re("sv:model-space:retreated",{reason:e,abortMs:o})};return l(),!a&&f.SVElevationArbiter&&n.preset&&y(function(){f.SVElevationArbiter.releaseElevation("SV-Spatial-Source","model-space:"+n.preset.id,e||"RETREAT")}),n.metrics.lastRetreatHandlerMs=M()-retreatStarted,{ok:true,abortMs:o,reason:e}}
 function restoreTriggerFocus(trigger){
   f.requestAnimationFrame(()=>setTimeout(()=>{
     if(n.state==="STATE_0_AMBIENT"&&n.trigger===trigger)y(()=>trigger.focus({preventScroll:true}));
