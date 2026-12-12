@@ -593,11 +593,12 @@
     .sv-msp-layer.sv-atelier-shell[data-sv-atelier-tab] .sv-atelier-tabs { grid-area: 2 / 2; }
     .sv-msp-layer.sv-atelier-shell[data-sv-atelier-tab] :is(.sv-msp-dock, .sv-atelier-companion) {
       grid-area: 3 / 2 / 5;
+      align-self: start;
+      max-block-size: calc(100% - 16px);
       margin: 0 16px 16px;
       overflow: auto;
       z-index: 2;
     }
-
   }
 
   @media (max-width: 959px) {
