@@ -546,7 +546,7 @@
     const announcement = root.querySelector('[data-ot-announcement]');
     const demo = root.closest('[data-ot-preview]') ? window.SVOrderTrackingPreview : null;
     const workerBase = (root.dataset.svWorkerBase || '').trim();
-    const transport = workerBase ? adapter.worker(workerBase) : demo?.transport;
+    const transport = workerBase ? (workerBase === 'https://space-vanta-mto-status.huzetao.workers.dev' ? adapter.worker(workerBase) : null) : demo?.transport;
     const postalEnabled = !workerBase && Boolean(demo);
     const marketPath = location.pathname.match(/^\/en-(us|gb|ca)(?:\/|$)/)?.[1] || 'us';
     const market = demo?.market || marketPath;

@@ -98,7 +98,7 @@
       {
         "id": "funnel-privilege",
         "label": "Privilege",
-        "sub": "$0 bonus tasting",
+        "sub": "$0 bonus companion",
         "href": "/pages/privilege?from=home-hero"
       }
     ]

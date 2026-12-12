@@ -1,7 +1,7 @@
 # Antigravity 代码清单：全局/驱动层共用代码
 
-PULLED_SHA: 9fa332377ad944303a2d410b74ec473ce53ab943
-UPDATED_AT: 2026-12-11 14:29
+PULLED_SHA: d9f29f2904cc92796f9d493cdaba0802cdf4b26f
+UPDATED_AT: 2026-12-12 23:43
 UPDATED_BY: ag/theme-v2-bedrock-deep
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
@@ -37,7 +37,7 @@ FILE|contracts/ENDPOINTS.md|e014d7491779|4427640|-|cx
 FILE|web/components/sv-brand-logo.html|74fd3ca1996c|e3709dc|-|ag
 FILE|web/components/sv-cdn-asset-map.html|68bed057b762|afc19d3|-|ag
 FILE|web/components/sv-dna-body.html|4617556c419f|e3709dc|-|ag
-FILE|web/components/sv-dna-head.html|9c63bb4ba62b|b74815c|-|ag
+FILE|web/components/sv-dna-head.html|5d4447319ee6|63d4784|Step2C|ag
 FILE|web/components/sv-fulfillment-tag.html|55a4288e5398|b1165a8|-|ag
 FILE|web/components/sv-seo-head.html|6b8ac199d769|ffa5a73|-|ag
 FILE|web/components/sv-seo-jsonld.html|e1bb3a872cb3|fb8cad7|-|ag
@@ -58,9 +58,9 @@ FILE|web/public/sv-brand/sv-logo-mono-ink.svg|f3aea0538069|f4ab274|-|ag
 FILE|web/public/sv-brand/sv-logo-primary-transparent.png|5c4ee0417bc7|f4ab274|-|ag
 FILE|web/public/sv-brand/sv-logo-primary.svg|2cf496e7d48e|f4ab274|-|ag
 FILE|web/public/sv-brand/sv-logo-reversed-paper.svg|51575af8a281|f4ab274|-|ag
-FILE|web/public/sv-copy/copy-v2.json|43800ad1d73b|fb8cad7|-|ag
-FILE|web/public/sv-copy/hero-and-trust-copy-v2.json|449313de5a1c|f54c0d3|-|ag
-FILE|web/public/sv-copy/media-v3.json|7d24d6ac6d1c|af15eb0|-|ag
+FILE|web/public/sv-copy/copy-v2.json|df360e199f1a|63d4784|Step2C|ag
+FILE|web/public/sv-copy/hero-and-trust-copy-v2.json|42d8f55bc1ed|63d4784|Step2C|ag
+FILE|web/public/sv-copy/media-v3.json|7cd133064f5f|63d4784|Step2C|ag
 FILE|web/public/sv-copy/metadata-c03-v1.json|aecc043552c3|bf50dec|-|ag
 FILE|web/public/sv-copy/samples/home-hero-4000k.webp|9f2c2c39417b|8562e3e|-|ag
 FILE|web/public/sv-copy/samples/mto-matcha-4000k.webp|8e1b465a2d71|8562e3e|-|ag
@@ -155,11 +155,11 @@ FILE|web/public/sv-model/space/sv-model-space-source-v1.css|56d937e5a567|afc19d3
 FILE|web/public/sv-model/space/sv-model-space-source-v1.js|72cc2ba5c6bf|fb8cad7|-|ag
 FILE|web/public/sv-model/space/sv-msp-ambient-boot.js|6e5f3cdae771|afc19d3|-|ag
 FILE|web/public/sv-model/space/sv-mto-lazy.js|8281b82f37b8|afc19d3|-|ag
-FILE|web/public/sv-templates/sv-atelier-shell.js|f31b8a67e237|fb8cad7|-|ag
+FILE|web/public/sv-templates/sv-atelier-shell.js|e5730c99ee5e|63d4784|Step2C|ag
 FILE|web/public/sv-templates/sv-customer-help.css|00c1d9ea2cac|54b350d|-|ag
 FILE|web/public/sv-templates/sv-customer-help.js|09276170e927|f54c0d3|-|ag
 FILE|web/public/sv-templates/sv-host-contract.js|c1911a8e1967|fbe9307|-|ag
-FILE|web/public/sv-templates/sv-lightfield-v2.css|81117a62b456|fb8cad7|-|ag
+FILE|web/public/sv-templates/sv-lightfield-v2.css|fac9a2d32be8|63d4784|Step2C|ag
 FILE|web/public/sv-templates/sv-regions.css|7b8e54d0ee53|74f023f|-|ag
 FILE|web/public/sv-templates/sv-regions.js|3c810792ac69|74f023f|-|ag
 FILE|web/public/sv-templates/sv-spatial-foundation-v2.js|307b13f69c64|fb8cad7|-|ag
@@ -168,23 +168,26 @@ FILE|web/public/sv-templates/sv-spatial-render-kernel.js|c424fc012d24|f54c0d3|-|
 FILE|web/public/sv-templates/sv-surface-debox-v2.css|fa2da38d2300|fbe9307|-|ag
 FILE|web/public/sv-templates/sv-tactile-physics-kernel.js|3a38984673c3|bafabf5|-|ag
 FILE|web/public/sv-templates/sv-tpl-bundle.css|ecc91a8726a6|b74815c|-|ag
-FILE|web/public/sv-templates/sv-tpl-bundle.js|85181e74ae2a|fb8cad7|-|ag
+FILE|web/public/sv-templates/sv-tpl-bundle.js|36fa9c3dc47d|63d4784|Step2C|ag
 FILE|web/public/sv-templates/sv-tpl-cart.css|d90383578889|b74815c|-|ag
-FILE|web/public/sv-templates/sv-tpl-cart.js|2f9e21eee664|afc19d3|-|ag
+FILE|web/public/sv-templates/sv-tpl-cart.js|0fa3405459a8|63d4784|Step2C|ag
 FILE|web/public/sv-templates/sv-tpl-collection.css|f14579375f73|fb8cad7|-|ag
-FILE|web/public/sv-templates/sv-tpl-collection.js|ede3011ac680|fb8cad7|-|ag
+FILE|web/public/sv-templates/sv-tpl-collection.js|44d04f5d0b27|63d4784|Step2C|ag
 FILE|web/public/sv-templates/sv-tpl-home.css|0bca6c63c01a|fbe9307|-|ag
-FILE|web/public/sv-templates/sv-tpl-home.js|a2bb18c7e09f|f54c0d3|-|ag
+FILE|web/public/sv-templates/sv-tpl-home.js|915fc3b1f1a2|63d4784|Step2C|ag
 FILE|web/public/sv-templates/sv-tpl-mto.css|9b77fb1653ef|54b350d|-|ag
 FILE|web/public/sv-templates/sv-tpl-mto.js|d05730ca75ce|f54c0d3|-|ag
+FILE|web/public/sv-templates/sv-tpl-order-tracking-adapter.js|8bf4185c7f2d|63d4784|Step2C|ag
+FILE|web/public/sv-templates/sv-tpl-order-tracking.css|8abbd71eec55|63d4784|Step2C|ag
+FILE|web/public/sv-templates/sv-tpl-order-tracking.js|d6d448775c34|63d4784|Step2C|ag
 FILE|web/public/sv-templates/sv-tpl-pdp.css|fad4e9f3305c|fb8cad7|-|ag
 FILE|web/public/sv-templates/sv-tpl-pdp.js|bd563e9c2a17|afc19d3|-|ag
 FILE|web/public/sv-templates/sv-tpl-peripheral.css|74afcfefc66d|f54c0d3|-|ag
 FILE|web/public/sv-templates/sv-tpl-peripheral.js|6dfc048afd47|f54c0d3|-|ag
 FILE|web/public/sv-templates/sv-tpl-privilege.css|0365569e4799|fb8cad7|-|ag
-FILE|web/public/sv-templates/sv-tpl-privilege.js|fb4026b732f0|fb8cad7|-|ag
+FILE|web/public/sv-templates/sv-tpl-privilege.js|3753e0916e85|63d4784|Step2C|ag
 FILE|web/public/sv-templates/sv-tpl-runtime-audit.js|8b5d013d35f8|003ce70|-|ag
-FILE|web/public/sv-templates/sv-tpl-runtime-commerce.js|f748f7264d04|f54c0d3|-|ag
+FILE|web/public/sv-templates/sv-tpl-runtime-commerce.js|d2978b50eb76|63d4784|Step2C|ag
 FILE|web/public/sv-templates/sv-tpl-runtime.js|e9109929c1d9|f54c0d3|-|ag
 FILE|web/public/sv-templates/sv-tpl-scene.css|bf886abd7f3f|54b350d|-|ag
 FILE|web/public/sv-templates/sv-tpl-scene.js|661ff2140696|fb8cad7|-|ag
@@ -214,6 +217,7 @@ CHG|2026-12-11 07:19|ag/theme-v2-bedrock-deep|Bedrock-V11-Production|M:contracts
 CHG|2026-12-11 07:30|ag/theme-v2-bedrock-deep|Bedrock-V11-Production|M:contracts/ENDPOINTS.md A:web/components/sv-brand-logo.html A:web/components/sv-cdn-asset-map.html A:web/components/sv-seo-head.html A:web/components/sv-seo-jsonld.html A:web/public/sv-brand/BRAND_MARK_ARCHITECTURE_v1.json A:web/public/sv-brand/sv-favicon-sv.svg A:web/public/sv-brand/sv-logo-mono-ink.svg A:web/public/sv-brand/sv-logo-primary-transparent.png A:web/public/sv-brand/sv-logo-primary.svg A:web/public/sv-brand/sv-logo-reversed-paper.svg A:web/public/sv-copy/copy-v2.json A:web/public/sv-copy/hero-and-trust-copy-v2.json A:web/public/sv-copy/media-v3.json A:web/public/sv-copy/metadata-c03-v1.json A:web/public/sv-copy/samples/home-hero-4000k.webp A:web/public/sv-copy/samples/mto-matcha-4000k.webp A:web/public/sv-copy/samples/pool1-coffee-4000k.webp A:web/public/sv-copy/samples/pool2-oats-4000k.webp A:web/public/sv-copy/samples/pool3-snack-4000k.webp A:web/public/sv-copy/samples/pool4-tabletop-4000k.webp A:web/public/sv-copy/samples/pool5-monogram-4000k.webp A:web/public/sv-copy/samples/scene-choco-4000k.webp A:web/public/sv-copy/samples/scene-coffee-4000k.webp M:web/public/sv-core/sv-eco-store.js A:web/public/sv-dna/sv-palette-v2-ext.css A:web/public/sv-driver/fx/REGISTRY_EXT_v2.json A:web/public/sv-driver/fx/component/sv-fx-editorial-stagger.js A:web/public/sv-driver/fx/component/sv-fx-sfx2-components.css A:web/public/sv-driver/fx/component/sv-fx-sfx2-components.js A:web/public/sv-driver/fx/component/sv-fx-tactile-v3.js A:web/public/sv-driver/fx/model/profiles/bundle-tray-b.v2.json A:web/public/sv-driver/fx/model/profiles/mto-stage.v2.json A:web/public/sv-driver/fx/opening/sv-fx-opening-seam.js A:web/public/sv-driver/fx/page/sv-fx-page-spatial-v2.css A:web/public/sv-driver/fx/page/sv-fx-page-spatial-v2.js A:web/public/sv-driver/fx/page/sv-fx-vision-journey-v3.js A:web/public/sv-driver/fx/sv-fx-source-core.js A:web/public/sv-driver/fx/sv-motion-dna-v2.css A:web/public/sv-model/assets/bundle/B/v2/lod0/SV_MODEL_BUNDLE_B.glb A:web/public/sv-model/assets/bundle/B
 CHG|2026-12-11 12:33|ag/theme-v2-bedrock-deep|-|M:contracts/ENDPOINTS.md A:web/components/sv-brand-logo.html A:web/components/sv-cdn-asset-map.html M:web/components/sv-dna-body.html M:web/components/sv-dna-head.html A:web/components/sv-seo-head.html A:web/components/sv-seo-jsonld.html D:web/public/bundle-child-cold/SV_COLD_B_4000K_empty_tray_6bay_desktop.webp D:web/public/bundle-child-cold/SV_COLD_B_4000K_empty_tray_6bay_mobile.webp D:web/public/bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_01.webp D:web/public/bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_02.webp D:web/public/bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_03.webp D:web/public/bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_04.webp D:web/public/bundle-child-cold/SV_COLD_B_T1A_isometric_3q_scene_seasonal_warm.webp D:web/public/bundle-child-cold/cold-p2-01.png D:web/public/bundle-child-cold/cold-p2-02.png D:web/public/bundle-child-cold/cold-p2-03.png D:web/public/bundle-child-cold/cold-p2-04.png D:web/public/bundle-child-cold/cold-p2-05.png D:web/public/bundle-child-cold/cold-p2-06.png A:web/public/sv-brand/BRAND_MARK_ARCHITECTURE_v1.json A:web/public/sv-brand/sv-favicon-sv.svg A:web/public/sv-brand/sv-logo-mono-ink.svg A:web/public/sv-brand/sv-logo-primary-transparent.png A:web/public/sv-brand/sv-logo-primary.svg A:web/public/sv-brand/sv-logo-reversed-paper.svg D:web/public/sv-bundle-cold2d/bay-projection.desktop.json D:web/public/sv-bundle-cold2d/bay-projection.mobile.json D:web/public/sv-bundle-cold2d/sv-bundle-cold2d-map.css D:web/public/sv-bundle-cold2d/sv-bundle-cold2d-map.js D:web/public/sv-bundle/README_P3_BASELINE.md D:web/public/sv-bundle/bundle-l5v03-baseline.html D:web/public/sv-bundle/serve-baseline.mjs D:web/public/sv-bundle/sline-ref/home-core-showcase.html D:web/public/sv-bundle/sline-ref/sv-bundle-workspace.html D:web/public/sv-bundle/sv-bundle-float-shell.css D:web/public/sv-bundle/sv-bundle-float-shell.js D:web/public/sv-bundle/sv-bundle-p2-app.css D:web/public/sv-bundle/sv-bundle-p2-app.js D:web/public/sv-bundle
 CHG|2026-12-11 14:29|ag/theme-v2-bedrock-deep|-|M:contracts/ENDPOINTS.md A:web/components/sv-brand-logo.html A:web/components/sv-cdn-asset-map.html M:web/components/sv-dna-body.html M:web/components/sv-dna-head.html A:web/components/sv-seo-head.html A:web/components/sv-seo-jsonld.html A:web/public/sv-brand/BRAND_MARK_ARCHITECTURE_v1.json A:web/public/sv-brand/sv-favicon-sv.svg A:web/public/sv-brand/sv-logo-mono-ink.svg A:web/public/sv-brand/sv-logo-primary-transparent.png A:web/public/sv-brand/sv-logo-primary.svg A:web/public/sv-brand/sv-logo-reversed-paper.svg A:web/public/sv-copy/copy-v2.json A:web/public/sv-copy/hero-and-trust-copy-v2.json A:web/public/sv-copy/media-v3.json A:web/public/sv-copy/metadata-c03-v1.json A:web/public/sv-copy/samples/home-hero-4000k.webp A:web/public/sv-copy/samples/mto-matcha-4000k.webp A:web/public/sv-copy/samples/pool1-coffee-4000k.webp A:web/public/sv-copy/samples/pool2-oats-4000k.webp A:web/public/sv-copy/samples/pool3-snack-4000k.webp A:web/public/sv-copy/samples/pool4-tabletop-4000k.webp A:web/public/sv-copy/samples/pool5-monogram-4000k.webp A:web/public/sv-copy/samples/scene-choco-4000k.webp A:web/public/sv-copy/samples/scene-coffee-4000k.webp M:web/public/sv-core/sv-eco-store.js A:web/public/sv-dna/fonts/Fraunces-OFL.txt A:web/public/sv-dna/fonts/fraunces-latin-600-normal.woff2 A:web/public/sv-dna/sv-palette-v2-ext.css A:web/public/sv-driver/fx/REGISTRY_EXT_v2.json A:web/public/sv-driver/fx/component/sv-fx-editorial-stagger.js A:web/public/sv-driver/fx/component/sv-fx-sfx2-components.css A:web/public/sv-driver/fx/component/sv-fx-sfx2-components.js A:web/public/sv-driver/fx/component/sv-fx-tactile-v3.js A:web/public/sv-driver/fx/model/profiles/bundle-tray-b.v2.json A:web/public/sv-driver/fx/model/profiles/mto-stage.v2.json A:web/public/sv-driver/fx/opening/sv-fx-opening-seam.js A:web/public/sv-driver/fx/page/sv-fx-flow-field-v2.js A:web/public/sv-driver/fx/page/sv-fx-page-spatial-v2.css A:web/public/sv-driver/fx/page/sv-fx-page-spatial-v2.js A:web/public/sv-driver/fx/page/sv-
+CHG|2026-12-12 23:43|ag/theme-v2-bedrock-deep|Step2C|web/components/sv-dna-head.html, web/public/sv-copy/copy-v2.json, web/public/sv-copy/hero-and-trust-copy-v2.json, web/public/sv-copy/media-v3.json, web/public/sv-templates/sv-atelier-shell.js, web/public/sv-templates/sv-lightfield-v2.css, web/public/sv-templates/sv-tpl-bundle.js, web/public/sv-templates/sv-tpl-cart.js, web/public/sv-templates/sv-tpl-collection.js, web/public/sv-templates/sv-tpl-home.js, web/public/sv-templates/sv-tpl-order-tracking-adapter.js, web/public/sv-templates/sv-tpl-order-tracking.css, web/public/sv-templates/sv-tpl-order-tracking.js, web/public/sv-templates/sv-tpl-privilege.js, web/public/sv-templates/sv-tpl-runtime-commerce.js
 <!-- /CHANGES -->
 
 ## 4. 拉取记录
@@ -287,6 +291,19 @@ SRC|20261211-142918_ag-theme-v2-bedrock-deep|ag/theme-v2-bedrock-deep|web/theme.
 SRC|20261211-142918_ag-theme-v2-bedrock-deep|ag/theme-v2-bedrock-deep|workers/REGISTRY.md|9fa332377a|KEPT
 SRC|20261211-142918_ag-theme-v2-bedrock-deep|ag/theme-v2-bedrock-deep|workers/bundle/src/index.js|9fa332377a|KEPT
 SRC|20261211-142918_ag-theme-v2-bedrock-deep|ag/theme-v2-bedrock-deep|workers/promotion/src/index.js|9fa332377a|KEPT
+SRC|20261212-step2c-63d4784|ag/theme-v2-bedrock-deep|web/components/sv-dna-head.html|63d4784|KEPT
+SRC|20261212-step2c-63d4784|ag/theme-v2-bedrock-deep|web/public/sv-copy/copy-v2.json|63d4784|KEPT
+SRC|20261212-step2c-63d4784|ag/theme-v2-bedrock-deep|web/public/sv-copy/hero-and-trust-copy-v2.json|63d4784|KEPT
+SRC|20261212-step2c-63d4784|ag/theme-v2-bedrock-deep|web/public/sv-copy/media-v3.json|63d4784|KEPT
+SRC|20261212-step2c-63d4784|ag/theme-v2-bedrock-deep|web/public/sv-templates/sv-atelier-shell.js|63d4784|KEPT
+SRC|20261212-step2c-63d4784|ag/theme-v2-bedrock-deep|web/public/sv-templates/sv-lightfield-v2.css|63d4784|KEPT
+SRC|20261212-step2c-63d4784|ag/theme-v2-bedrock-deep|web/public/sv-templates/sv-tpl-bundle.js|63d4784|KEPT
+SRC|20261212-step2c-63d4784|ag/theme-v2-bedrock-deep|web/public/sv-templates/sv-tpl-cart.js|63d4784|KEPT
+SRC|20261212-step2c-63d4784|ag/theme-v2-bedrock-deep|web/public/sv-templates/sv-tpl-collection.js|63d4784|KEPT
+SRC|20261212-step2c-63d4784|ag/theme-v2-bedrock-deep|web/public/sv-templates/sv-tpl-home.js|63d4784|KEPT
+SRC|20261212-step2c-63d4784|ag/theme-v2-bedrock-deep|web/public/sv-templates/sv-tpl-order-tracking.js|63d4784|KEPT
+SRC|20261212-step2c-63d4784|ag/theme-v2-bedrock-deep|web/public/sv-templates/sv-tpl-privilege.js|63d4784|KEPT
+SRC|20261212-step2c-63d4784|ag/theme-v2-bedrock-deep|web/public/sv-templates/sv-tpl-runtime-commerce.js|63d4784|KEPT
 <!-- /SOURCES -->
 
 ## 7. 异常与人工备注

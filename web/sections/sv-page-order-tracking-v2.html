@@ -1,9 +1,11 @@
+<link rel="stylesheet" href="{{ "sv-templates/sv-customer-help.css" | asset_url() }}">
+<script defer src="{{ "sv-templates/sv-customer-help.js" | asset_url() }}"></script>
 <link rel="stylesheet" href="{{ "sv-templates/sv-tpl-order-tracking.css" | asset_url() }}">
 <script defer src="{{ "sv-templates/sv-tpl-order-tracking-adapter.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-tpl-order-tracking.js" | asset_url() }}"></script>
 
 <section class="sv-ot" data-sv-order-tracking
-  data-sv-worker-base="{{ section.settings.sv_endpoint_mto_status | escape }}"
+  data-sv-worker-base="{{ settings.sv_endpoint_mto_status | escape }}"
   data-thumb-niche="{{ "sv-copy/samples/sv-mto-wall-niche-card-1x1.webp" | asset_url() }}"
   data-thumb-counter-mat="{{ "sv-model/space/posters/mto-card-p504-4000k.webp" | asset_url() }}">
   <div class="sv-ot-shell">

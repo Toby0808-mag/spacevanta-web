@@ -1,0 +1,372 @@
+<link rel="stylesheet" href="{{ "sv-dna/sv-palette-v2-ext.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-driver/fx/sv-motion-dna-v2.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-driver/fx/component/sv-fx-sfx2-components.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-wave.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-home.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-templates/sv-customer-help.css" | asset_url() }}" data-sv-customer-help-css="true" blocking="render">
+<link rel="stylesheet" href="{{ "sv-driver/fx/page/sv-fx-page-spatial-v2.css" | asset_url() }}" data-sv-fx-page-css="true" blocking="render">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-spatial-ascension.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-templates/sv-surface-debox-v2.css" | asset_url() }}" blocking="render">
+<template data-sv-shell-script="components" data-sv-shell-src="{{ "sv-driver/fx/component/sv-fx-sfx2-components.js" | asset_url() }}"></template>
+<link rel="preload" as="script" href="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}" data-sv-shell-controller>
+<template data-sv-shell-script="source" data-sv-shell-src="{{ "sv-driver/fx/sv-fx-source-core.js" | asset_url() }}"></template>
+<link rel="preload" as="script" href="{{ "sv-templates/sv-tpl-home.js" | asset_url() }}" data-sv-shell-controller>
+<template data-sv-shell-script="spatial" data-sv-shell-src="{{ "sv-templates/sv-spatial-render-kernel.js" | asset_url() }}"></template>
+<template data-sv-shell-script="spatial" data-sv-shell-src="{{ "sv-templates/sv-tactile-physics-kernel.js" | asset_url() }}"></template>
+<template data-sv-shell-script="spatial" data-sv-shell-src="{{ "sv-templates/sv-spatial-preset-registry.js" | asset_url() }}"></template>
+<template data-sv-shell-script="spatial" data-sv-shell-src="{{ "sv-templates/sv-spatial-foundation-v2.js" | asset_url() }}"></template>
+{{#component "sv-cdn-asset-map" /}}
+
+<div
+  data-sv-section="sv-page-home"
+  data-sv-template="home-v2"
+  data-sv-layout="editorial-flow"
+  data-sv-variant="lifestyle-v2"
+  data-sv-r-level="Lv.4_STEADY_WAVE"
+>
+  <div data-sv-seo-shell="isolated">
+    {{#component "sv-seo-head" seo_page_kind="home" seo_title=section.settings.seo_title_override seo_description=section.settings.seo_desc_override seo_title_override=section.settings.seo_title_override seo_desc_override=section.settings.seo_desc_override /}}
+  </div>
+  <div data-sv-fx-portal="true" aria-hidden="true" hidden></div>
+
+  <section class="sv-home-hero sv-wave-scene" data-sv-palette-ctx="coffee-ritual" data-sv-depth="L1" aria-label="Featured Lifestyle Tabletop">
+    <div class="sv-editorial-band">
+      <div class="sv-home-hero__stage" data-sv-fx-carrier="inline:hero-glass">
+        <div class="sv-home-hero__media sv-wave-z0 sv-glass-zback" data-sv-spatial-portal="true" data-sv-hero-photo="{{#if section.settings.hero_image_url != ""}}custom{{#else if request.locale.iso_code == "en-CA" /}}4x3{{#else /}}16x10{{/if}}">
+          {{#if section.settings.hero_image_url != ""}}
+            <img
+              class="sv-real-photo"
+              src="{{ section.settings.hero_image_url }}"
+              data-sv-fallback-src="{{ "sv-copy/samples/home-hero-4000k.webp" | asset_url() }}"
+              onerror="if(this.dataset.svFallbackSrc&&!this.dataset.svFallbackTried){this.dataset.svFallbackTried='1';this.src=this.dataset.svFallbackSrc;}"
+              alt="Sunlit Space Vanta tabletop stoneware and pantry living"
+              width="1200"
+              height="750"
+              fetchpriority="high"
+              decoding="async"
+            >
+          {{#else /}}
+            <img
+              class="sv-real-photo"
+              data-sv-home-hero-img
+              src="{{#if request.locale.iso_code == "en-CA"}}{{ "sv-copy/samples/mto-matcha-4000k.webp" | asset_url() }}{{#else /}}{{ "sv-copy/samples/home-hero-4000k.webp" | asset_url() }}{{/if}}"
+              data-sv-fallback-src="{{#if request.locale.iso_code == "en-CA"}}{{ "sv-copy/samples/mto-matcha-4000k.webp" | asset_url() }}{{#else /}}{{ "sv-copy/samples/home-hero-4000k.webp" | asset_url() }}{{/if}}"
+              onerror="if(this.dataset.svFallbackSrc&&!this.dataset.svFallbackTried){this.dataset.svFallbackTried='1';this.src=this.dataset.svFallbackSrc;}"
+              alt="{{#if request.locale.iso_code == "en-CA"}}Handcrafted ceramic matcha bowl, bamboo whisk, and compact bar tools on warm tabletop{{#else /}}Manual Coffee Grinder and sunlit morning tabletop setup{{/if}}"
+              width="1200"
+              height="750"
+              fetchpriority="high"
+              decoding="async"
+            >
+          {{/if}}
+          <div class="sv-home-hotspots" data-sv-fx-carrier="inline:hero-hotspots" data-sv-home-hotspots>
+            <span class="sv-home-hotspot-anchor" style="--sv-pin-x:30%;--sv-pin-y:57%;">
+              <button type="button" class="sv-home-hotspot-pin" data-sv-hero-hp="HP-01" aria-label="{{#if request.locale.iso_code == "en-CA"}}30cm Bar Tools{{#else /}}30cm Coffee Bar{{/if}}">
+                <span class="sv-home-hotspot-dot" aria-hidden="true"></span>
+                <span class="sv-home-hotspot-lbl">{{#if request.locale.iso_code == "en-CA"}}30cm Bar Tools{{#else /}}30cm Coffee Bar{{/if}}</span>
+              </button>
+            </span>
+            <span class="sv-home-hotspot-anchor" style="--sv-pin-x:48%;--sv-pin-y:31%;">
+              <button type="button" class="sv-home-hotspot-pin" data-sv-hero-hp="HP-02" aria-label="3-6 Items Save 5-10%">
+                <span class="sv-home-hotspot-dot" aria-hidden="true"></span>
+                <span class="sv-home-hotspot-lbl">3–6 Items · Save 5–10%</span>
+              </button>
+            </span>
+            <span class="sv-home-hotspot-anchor" style="--sv-pin-x:72%;--sv-pin-y:45%;">
+              <button type="button" class="sv-home-hotspot-pin" data-sv-hero-hp="HP-03" aria-label="48h Custom Engraving">
+                <span class="sv-home-hotspot-dot" aria-hidden="true"></span>
+                <span class="sv-home-hotspot-lbl">48h Custom Engraving</span>
+              </button>
+            </span>
+            <div class="sv-home-hotspot-card" data-sv-hero-hp-card hidden role="region" aria-label="Hotspot Detail">
+              <div class="sv-home-hotspot-card__head">
+                <p class="sv-eyebrow" data-sv-hp-eyebrow>SCENE · READY TO LIVE</p>
+                <button type="button" class="sv-home-hotspot-close" data-sv-hp-close aria-label="Close detail">Close</button>
+              </div>
+              <h3 data-sv-hp-title>A full coffee bar on 30cm of counter.</h3>
+              <p data-sv-hp-copy>Paired single-origin beans, a 40-step burr grinder, and a ceramic tumbler. Take the full setup or swap any piece.</p>
+              <a class="sv-home-hotspot-cta" data-sv-hp-cta href="/pages/scene?preset=morning-desk&amp;from=home-hero">See This <span translate="no" class="notranslate">Scene</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="sv-home-hero__card sv-wave-z2 sv-glass-zfront" data-sv-depth="L2-float" data-sv-seo-shell="isolated">
+          <div class="sv-home-hero__brand" data-sv-logo-mark="sv-primary" data-sv-fx-carrier="inline:brand-logo-seam">
+            <span class="sv-logo-host" data-sv-logo-tone="paper" style="--sv-logo-w:28px;width:28px;height:28px">{{#component "sv-brand-logo" /}}</span>
+            <p class="sv-eyebrow" data-sv-home-hero-eyebrow style="margin:0;"><span translate="no" class="notranslate">SpaceVanta</span> · {{#if request.locale.iso_code == "en-CA"}}DONGGUAN TABLETOP &amp; CRAFT STUDIO{{#else /}}DONGGUAN PANTRY &amp; TABLETOP STUDIO{{/if}}</p>
+          </div>
+          <h1 class="sv-display-h1 sv-copy-reveal is-settled" data-sv-editorial-display="true" data-sv-lcp="true">Good mornings, packed into one box.</h1>
+          <p class="sv-home-hero__lead" data-sv-home-hero-lead>
+            {{#if request.locale.iso_code == "en-CA"}}Compact bar tools, stoneware vessels, and 48-hour custom studio pieces built for real apartment counters.{{#else /}}Specialty coffee, clean-label breakfasts, and compact bar tools that fit real apartment counters.{{/if}}
+          </p>
+          <div class="sv-home-hero__ctas sv-wave-zpin sv-glass-zpin" data-sv-zone="Z1">
+            <a class="sv-btn sv-btn--solid sv-tactile-target" href="/pages/scene?from=home-hero">Explore <span translate="no" class="notranslate">Scene</span> Setups</a>
+            <a class="sv-btn sv-btn--ghost sv-tactile-target" href="/pages/bundles?from=home-hero">Build Your <span translate="no" class="notranslate">Bundle</span> (5–10% Off)</a>
+          </div>
+          <div class="sv-home-hero__meta" data-sv-trust-component="true">
+            <span>Duties-Paid · Direct from Dongguan</span>
+            <span hidden data-sv-shipping-dynamic="ddp-eta"></span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sv-home-funnel" data-sv-fx-carrier="inline:hero-ecosystem-funnel" data-sv-home-funnel aria-label="Space Vanta Ecosystem">
+        <a class="sv-home-funnel__item" href="/pages/scene?from=home-hero">
+          <strong translate="no" class="notranslate">Scene</strong>
+          <span>Pre-matched setups</span>
+        </a>
+        <a class="sv-home-funnel__item" href="/pages/bundles?from=home-hero">
+          <strong translate="no" class="notranslate">Bundle</strong>
+          <span>Mix 3–6, save 5–10%</span>
+        </a>
+        <a class="sv-home-funnel__item" href="/pages/made-to-order?from=home-hero">
+          <strong translate="no" class="notranslate">MTO</strong>
+          <span>48h engraving &amp; custom</span>
+        </a>
+        <a class="sv-home-funnel__item" href="/pages/privilege?from=home-hero">
+          <strong translate="no" class="notranslate">Privilege</strong>
+          <span data-sv-home-priv-sub>{{#if request.locale.iso_code == "en-CA"}}Studio member perks{{#else /}}$0 Studio Companion{{/if}}</span>
+        </a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="sv-wave-scene" data-sv-depth="L0" data-sv-fx-carrier="inline:editorial-stagger" aria-label="Real Verification Bridge">
+    <div class="sv-editorial-band" data-sv-seo-shell="isolated">
+      <div class="sv-home-bridge__head">
+        <div>
+          <p class="sv-eyebrow" data-sv-trust-component="true">Checked Before Dispatch · <span translate="no" class="notranslate">Lab-Verified</span></p>
+          <h2 class="sv-section-h2 sv-copy-reveal" data-sv-editorial-display="true" data-sv-fx="typo-curtain">Checked by Hand. Labeled in English. Verified by Batch.</h2>
+        </div>
+        <p class="sv-muted sv-copy-reveal" data-sv-fx="typo-stagger">
+          Every box is inspected, labeled in English, and sealed by our own Dongguan team before departure. <a href="/pages/lab-reports">Inspect Batch Lab Reports</a>.
+        </p>
+      </div>
+
+      <div class="sv-home-bridge__triptych">
+        <figure class="sv-editorial-figure">
+          <div class="sv-editorial-figure__art" data-sv-spatial-portal="true">
+            <img
+              class="sv-real-photo"
+              src="https://img.myshopline.com/image/store/1781249818214/img-mvz06zqu-aa8962cc.png?w=2048&h=2048"
+              data-sv-fallback-src="{{ "sv-copy/samples/scene-choco-4000k.webp" | asset_url() }}"
+              onerror="if(this.dataset.svFallbackSrc&&!this.dataset.svFallbackTried){this.dataset.svFallbackTried='1';this.src=this.dataset.svFallbackSrc;}"
+              alt="Batch-tested handmade filled chocolate box on 4000K warm tabletop"
+              width="480"
+              height="360"
+              decoding="async"
+            >
+          </div>
+          <h3>01 · Batch-Tested Quality</h3>
+          <p>Independent CNAS &amp; PONY reports open to inspect by batch on our <a href="/pages/lab-reports">Lab Reports Archive</a>.</p>
+        </figure>
+
+        <figure class="sv-editorial-figure sv-editorial-figure--offset">
+          <div class="sv-editorial-figure__art" data-sv-spatial-portal="true">
+            <img
+              class="sv-real-photo sv-real-photo--clean-studio"
+              src="https://img.myshopline.com/image/store/1781249818214/01-main-22.jpg?w=2048&h=2048"
+              data-sv-fallback-src="{{ "sv-copy/samples/pool5-monogram-4000k.webp" | asset_url() }}"
+              onerror="if(this.dataset.svFallbackSrc&&!this.dataset.svFallbackTried){this.dataset.svFallbackTried='1';this.src=this.dataset.svFallbackSrc;}"
+              alt="Minimalist ceramic-lined oat insulated tumbler inspected for English labeling"
+              width="480"
+              height="360"
+              decoding="async"
+            >
+          </div>
+          <h3>02 · Duties &amp; Taxes Included</h3>
+          <p>The price you see is the final price at your door. Every ingredient and allergen label is hand-applied in English before dispatch.</p>
+        </figure>
+
+        <figure class="sv-editorial-figure">
+          <div class="sv-editorial-figure__art" data-sv-spatial-portal="true">
+            <img
+              class="sv-real-photo sv-real-photo--clean-studio"
+              src="{{ "sv-copy/samples/home-hero-4000k.webp" | asset_url() }}"
+              data-sv-fallback-src="{{ "sv-copy/samples/home-hero-4000k.webp" | asset_url() }}"
+              onerror="if(this.dataset.svFallbackSrc&&!this.dataset.svFallbackTried){this.dataset.svFallbackTried='1';this.src=this.dataset.svFallbackSrc;}"
+              alt="Compact two-tier bamboo coffee counter shelf packed in one parcel"
+              width="480"
+              height="360"
+              decoding="async"
+            >
+          </div>
+          <h3>03 · One Parcel, Less Waiting</h3>
+          <p>Everyday sets ship together under one tracking number with a hassle-free direct refund guarantee on verified transit issues.</p>
+        </figure>
+      </div>
+    </div>
+    <div class="sv-editorial-band" style="padding-top: 0;">
+      <button type="button" class="sv-craft-portal-trigger" data-sv-craft-portal-trigger data-sv-fx-carrier="elevated:craft-layers-portal">Inspect Packaging Layers</button>
+    </div>
+  </section>
+
+  <section id="sv-home-scenes" class="sv-wave-scene" data-sv-palette-ctx="tabletop-object" data-sv-depth="L1" aria-label="Scene and Bundle Ecological Preview">
+    <div class="sv-editorial-band">
+      <div data-sv-seo-shell="isolated">
+        <p class="sv-eyebrow"><span translate="no" class="notranslate">Scene</span> × <span translate="no" class="notranslate">Bundle</span> · <span translate="no" class="notranslate">Routine Saving</span> 5%–10%</p>
+        <h2 class="sv-section-h2 sv-copy-reveal" data-sv-editorial-display="true" data-sv-fx="typo-curtain">Start with a Matched Routine, or Swap Any Piece.</h2>
+      </div>
+
+      <div class="sv-home-scene__tabs" role="tablist" aria-label="Tabletop scenes">
+        <button type="button" class="sv-scene-pill sv-tactile-target" role="tab" data-sv-home-scene-tab="morning-desk" aria-selected="true">Morning Pour-Over Desk</button>
+        <button type="button" class="sv-scene-pill sv-tactile-target" role="tab" data-sv-home-scene-tab="afternoon-matcha" aria-selected="false">Afternoon Matcha &amp; Pantry</button>
+        <button type="button" class="sv-scene-pill sv-tactile-target" role="tab" data-sv-home-scene-tab="evening-tabletop" aria-selected="false">Evening Tabletop Ritual</button>
+      </div>
+
+      <div class="sv-home-scene__grid">
+        <div class="sv-home-scene__visual sv-wave-z1 sv-glass-zmid" data-sv-spatial-portal="true">
+          <img
+            class="sv-real-photo"
+            data-sv-home-scene-img
+            src="https://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=1200&h=1200"
+            data-sv-fallback-src="{{ "sv-copy/samples/scene-coffee-4000k.webp" | asset_url() }}"
+            onerror="if(this.dataset.svFallbackSrc&&!this.dataset.svFallbackTried){this.dataset.svFallbackTried='1';this.src=this.dataset.svFallbackSrc;}"
+            alt="Sunlit Space Vanta morning pour-over tabletop scene"
+            width="800"
+            height="500"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+
+        <div class="sv-home-scene__panel">
+          <p class="sv-eyebrow" data-sv-home-scene-accent>Sunlit Desk Setup</p>
+          <h3 class="sv-section-h2" data-sv-home-scene-title>Morning Pour-Over Desk</h3>
+          <p class="sv-muted" data-sv-home-scene-subtitle>Specialty beans paired with our 40-setting manual grinder. Preview English over-labels and unlock 5%–10% <span translate="no" class="notranslate">Routine Saving</span> inside one Dongguan parcel.</p>
+          <p hidden data-sv-home-ca-notice class="sv-muted">Canada Month-1 Selection: Compact Bar Tools &amp; 7-Day Custom Studio are open now. Pantry &amp; beverage pools unlock once CFIA food onboarding completes.</p>
+          <ul class="sv-scene-sku-list" data-sv-home-scene-list>
+            <li class="sv-scene-sku-row">
+              <span>Organic Peruvian Specialty Coffee Beans · Coffee &amp; Tea</span>
+              {{#component "sv-fulfillment-tag" fulfillment_type="regular" /}}
+            </li>
+            <li class="sv-scene-sku-row">
+              <span>Manual Coffee Grinder (40 Grind Settings) · Custom Gifts (7-Day)</span>
+              {{#component "sv-fulfillment-tag" fulfillment_type="mto_express" /}}
+            </li>
+            <li class="sv-scene-sku-row">
+              <span>Sea Salt &amp; Black Pepper Grinder Set · Bar &amp; Tabletop</span>
+              {{#component "sv-fulfillment-tag" fulfillment_type="regular" /}}
+            </li>
+          </ul>
+          <div class="sv-wave-zpin sv-glass-zpin" data-sv-zone="Z1">
+            <a class="sv-btn sv-btn--solid sv-tactile-target" href="/pages/bundles?scene=morning-desk&amp;from=home" data-sv-home-scene-handoff>
+              Load <span translate="no" class="notranslate">Scene</span> into 3D <span translate="no" class="notranslate">Bundle</span> Box
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sv-home-gunmetal" data-sv-depth="L0-gunmetal" data-sv-surface="gunmetal" data-sv-optical-rim-band="gunmetal" aria-label="DDP Delivery and Direct Support Guarantee">
+    <div class="sv-home-gunmetal__seam" aria-hidden="true"></div>
+    <div class="sv-editorial-band sv-home-gunmetal__layout" data-sv-seo-shell="isolated" data-sv-trust-component="true">
+      <div>
+        <p class="sv-eyebrow">Duties &amp; Taxes Included · Hassle-Free Guarantee</p>
+        <h2 class="sv-section-h2">Honest Customs, Direct Resolution</h2>
+        <p>
+          Verified quality or transit issue? Direct refund without return headaches. Every parcel ships DDP under one tracking number.
+        </p>
+      </div>
+      <ul class="sv-home-gunmetal__pillars">
+        <li>Live DDP thresholds &amp; arrival windows updated by market <span hidden data-sv-shipping-dynamic="ddp-eta"></span></li>
+        <li>Regular pieces (1–3 days) &amp; <span translate="no" class="notranslate">MTO</span> 7-Day custom pieces consolidate in one parcel</li>
+        <li>Real People, Real Help: customer_service_center@spacevanta.com · WhatsApp +86 13377730863 (Mon–Sat, 12h reply)</li>
+      </ul>
+    </div>
+    <div class="sv-editorial-band sv-vision-beacon-band" data-sv-vision-beacon="home" data-sv-capsule="vision" data-sv-capsule-driver="SFX-4-VISION-JOURNEY-SPACE">
+      <span class="sv-vision-beacon-meta">Affiliated Dongguan Hub · Sea &amp; Air DDP · Your Home Tabletop</span>
+      <button type="button" class="sv-vision-portal-trigger" data-sv-vision-portal-trigger="home" aria-haspopup="dialog">
+        <span class="sv-vision-portal-trigger__seam" aria-hidden="true"></span>
+        <span>Explore the <span translate="no" class="notranslate">SV</span> Journey · 13s</span>
+      </button>
+    </div>
+  </section>
+
+  <section data-sv-palette-ctx="express-custom" data-sv-depth="L1" aria-label="MTO Craft Studio and Privilege Companion">
+    <div class="sv-editorial-band" data-sv-seo-shell="isolated">
+      <div class="sv-home-dual">
+        <div class="sv-home-dual__col">
+          <p class="sv-eyebrow"><span translate="no" class="notranslate">MTO</span> Custom Studio</p>
+          <h2 class="sv-section-h2" data-sv-editorial-display="true">Express Engraving &amp; Made-to-Measure Spaces</h2>
+          <p class="sv-muted">
+            Engraved in 48 hours at our Dongguan workshop and co-shipped in your 7-day <span translate="no" class="notranslate">Bundle</span> box, or request bespoke work with $0 deposit and 72-hour engineer confirmation.
+          </p>
+          <div>
+            <a class="sv-btn sv-btn--ghost sv-tactile-target" href="/pages/made-to-order">Open Custom Studio</a>
+          </div>
+        </div>
+
+        <div class="sv-home-dual__col">
+          <p class="sv-eyebrow"><span translate="no" class="notranslate">Privilege</span> &amp; <span translate="no" class="notranslate">Season</span></p>
+          <h2 class="sv-section-h2" data-sv-editorial-display="true">Try Something New in Every Box, On Us.</h2>
+          <p class="sv-muted">
+            Enjoy a $0 Studio Companion, micro-lot first access, and 30-second pantry restock on every routine box.
+          </p>
+          <div>
+            <a class="sv-btn sv-btn--ghost sv-tactile-target" href="/pages/privilege">Visit <span translate="no" class="notranslate">Privilege</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sv-home-seo-desktop" aria-label="Space Vanta Standards Overview">
+        <div>
+          <h3>Everyday Pantry &amp; Tabletop Essentials</h3>
+          <p><span translate="no" class="notranslate">Space Vanta</span> packs specialty coffee, clean-label breakfasts, compact bar tools, and 7-day custom gifts directly from Dongguan.</p>
+        </div>
+        <div>
+          <h3>Duties-Paid Cross-Border Delivery</h3>
+          <p>Orders ship Delivered Duty Paid to the United States (USD), United Kingdom (GBP), and Canada (CAD, compact bar tools &amp; 7-day custom studio open in Month 1).</p>
+        </div>
+        <div>
+          <h3>Verified Legal Entity &amp; Support</h3>
+          <p><span translate="no" class="notranslate">Space Vanta</span> is operated exclusively by Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (Dongguan, China · USCC: 91441900MAD1567G0A).</p>
+        </div>
+      </div>
+
+      <details class="sv-seo-disclosure sv-home-seo-mobile">
+        <summary>About <span translate="no" class="notranslate">Space Vanta</span> Standards, DDP &amp; Fulfillment</summary>
+        <div class="sv-muted">
+          <h3>Everyday Pantry &amp; Tabletop Essentials</h3>
+          <p><span translate="no" class="notranslate">Space Vanta</span> packs specialty coffee, clean-label breakfasts, compact bar tools, and 7-day custom gifts directly from Dongguan.</p>
+          <h3>Duties-Paid Cross-Border Delivery</h3>
+          <p>Orders ship Delivered Duty Paid to the United States (USD), United Kingdom (GBP), and Canada (CAD).</p>
+          <h3>Verified Legal Entity &amp; Support</h3>
+          <p>Operated exclusively by Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (USCC: 91441900MAD1567G0A).</p>
+        </div>
+      </details>
+    </div>
+  </section>
+</div>
+
+{{#schema}}
+{
+  "name": "SV Page Home Lifestyle (Stage 2 Slice 1.5)",
+  "settings": [
+    {
+      "type": "text",
+      "id": "hero_image_url",
+      "label": "Hero Lifestyle Image URL (Optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "seo_title_override",
+      "label": "Meta Title Override (Optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "seo_desc_override",
+      "label": "Meta Description Override (Optional)",
+      "default": ""
+    }
+  ],
+  "presets": [
+    {
+      "name": "SV Page Home Lifestyle"
+    }
+  ]
+}
+{{/schema}}

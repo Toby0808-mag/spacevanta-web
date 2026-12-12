@@ -1,0 +1,44 @@
+<script>
+/* SV host preflight: decide 3D vs same-container 2.5D BEFORE first paint so a fallback never reflows the page (CLS 0). Mirrors sv-msp-ambient-boot eligible(); WebGL capability comes from the per-device cache (probed once in an idle slice), never on the critical path. */
+(function(){try{var p=location.pathname,q=location.search;if(!/\/pages\/(bundles?|mto|made-to-order)(\/|$)/i.test(p))return;var w='';
+if(/[?&]sv_fx_model=off(&|$)/.test(q))w='flag-off';else if(/[?&]sv_tier=(r1|2d)(&|$)/.test(q))w='tier-2d';
+else if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)w='reduced-motion';
+else{var c=navigator.connection;if(c&&c.saveData)w='save-data';else if(navigator.deviceMemory&&navigator.deviceMemory<=2)w='low-memory';
+else{var cap='';try{cap=localStorage.getItem('sv_gl_cap_v1')||''}catch(e){}if(cap==='0')w='no-webgl';}}
+if(w){var r=document.documentElement;r.setAttribute('data-sv-view-mode','2d');r.setAttribute('data-sv-preflight','2d:'+w);}}catch(e){}})();
+</script>
+<link rel="canonical" href="{{ canonical_url }}">
+<link rel="alternate" hreflang="en-US" href="{{ request.origin }}/en-us{{ request.path }}">
+<link rel="alternate" hreflang="en-GB" href="{{ request.origin }}/en-gb{{ request.path }}">
+<link rel="alternate" hreflang="en-CA" href="{{ request.origin }}/en-ca{{ request.path }}">
+<link rel="alternate" hreflang="x-default" href="{{ canonical_url }}">
+
+<link rel="stylesheet" href="{{ "sv-dna/dna.css" | asset_url() }}">
+<link rel="stylesheet" href="{{ "sv-core/sv-palette-v1.3.0.css" | asset_url() }}">
+<link rel="stylesheet" href="{{ "sv-core/sv-bedrock-v2.css" | asset_url() }}">
+<link rel="stylesheet" href="{{ "sv-driver/fx/sv-fx-bedrock-v2.css" | asset_url() }}">
+<link rel="stylesheet" href="{{ "sv-templates/sv-lightfield-v2.css" | asset_url() }}">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-peripheral.css" | asset_url() }}">
+<link rel="stylesheet" href="{{ "sv-templates/sv-surface-debox-v2.css" | asset_url() }}">
+<style>@layer sv.template{@font-face{font-family:"SV Fraunces";src:url("{{ "sv-dna/fonts/fraunces-latin-600-normal.woff2" | asset_url() }}") format("woff2");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}}</style>
+<link rel="preload" as="font" type="font/woff2" href="{{ "sv-dna/fonts/fraunces-latin-600-normal.woff2" | asset_url() }}" crossorigin>
+
+
+<style>
+  @layer sv.tokens {
+    :root {
+      {{#if settings.sv_dna_paper.red}}
+        --sv-paper: rgb({{ settings.sv_dna_paper.red }}, {{ settings.sv_dna_paper.green }}, {{ settings.sv_dna_paper.blue }});
+        --svd-paper: rgb({{ settings.sv_dna_paper.red }}, {{ settings.sv_dna_paper.green }}, {{ settings.sv_dna_paper.blue }});
+      {{/if}}
+      {{#if settings.sv_dna_ink.red}}
+        --sv-ink: rgb({{ settings.sv_dna_ink.red }}, {{ settings.sv_dna_ink.green }}, {{ settings.sv_dna_ink.blue }});
+        --svd-ink: rgb({{ settings.sv_dna_ink.red }}, {{ settings.sv_dna_ink.green }}, {{ settings.sv_dna_ink.blue }});
+      {{/if}}
+      {{#if settings.sv_dna_seam.red}}
+        --sv-seam: rgb({{ settings.sv_dna_seam.red }}, {{ settings.sv_dna_seam.green }}, {{ settings.sv_dna_seam.blue }});
+        --svd-seam: rgb({{ settings.sv_dna_seam.red }}, {{ settings.sv_dna_seam.green }}, {{ settings.sv_dna_seam.blue }});
+      {{/if}}
+    }
+  }
+</style>

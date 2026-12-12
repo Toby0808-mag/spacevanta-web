@@ -146,6 +146,8 @@
           var fbUrl = (typeof global.__svResolveCdnAsset === 'function') ? global.__svResolveCdnAsset(rawFb) : rawFb;
           var resolvedSrc = (rt && typeof rt.resolveItemImage === 'function' ? rt.resolveItemImage(it) : '') || it.primary_image_url || it.image || fbUrl;
           img.alt = it.title;
+          var net = global.navigator.connection;
+          if (!global.navigator.onLine || net?.saveData || /2g/.test(net?.effectiveType || '') || new URL(resolvedSrc, document.baseURI).protocol !== global.location.protocol) resolvedSrc = fbUrl;
           if (idx >= 6) img.fetchPriority = 'low';
           if (rt && typeof rt.apply4kResponsiveImage === 'function') {
             rt.apply4kResponsiveImage(img, resolvedSrc, { role: 'grid-card', eager: true, sizes: colSizes, fallbackSrc: fbUrl });

@@ -1,0 +1,54 @@
+<header class="sv-shell-header" data-sv-section="sv-shell-header">
+  <div class="sv-ddp-topbar" data-sv-surface="gunmetal">
+    <div>
+      <span>Tax-Included DDP Shipping</span>
+      <span hidden data-sv-shipping-dynamic="ddp-eta"></span>
+    </div>
+    <div>
+      <a href="/pages/policies-international-shipping">Shipping &amp; DDP Guide</a>
+    </div>
+  </div>
+  <div class="sv-header-main">
+    <a class="sv-brand-wordmark notranslate" translate="no" href="/" aria-label="Space Vanta"><span class="sv-logo-host" data-sv-logo-tone="paper" style="--sv-logo-w:26px;width:26px;height:26px">{{#component "sv-brand-logo" /}}</span><span>Space Vanta</span></a>
+
+    <nav class="sv-header-nav" aria-label="Primary">
+      <a href="/pages/bundles"><span translate="no" class="notranslate">Bundle</span></a>
+      <a href="/pages/scene"><span translate="no" class="notranslate">Scene</span></a>
+      <a href="/pages/made-to-order"><span translate="no" class="notranslate">MTO</span></a>
+      <a href="/pages/privilege"><span translate="no" class="notranslate">Privilege</span></a>
+      <a href="/collections/all">Collection</a>
+      <a href="/pages/lab-reports">Lab Reports</a>
+    </nav>
+
+    <div class="sv-header-actions" data-sv-zone="Z1">
+      <label class="sv-sr-only" for="sv-market-selector">Delivery market</label>
+      <select id="sv-market-selector" class="sv-market-select" data-sv-market-select aria-label="Delivery market">
+        <option value="en-us">US · USD</option>
+        <option value="en-gb">UK · GBP</option>
+        <option value="en-ca">CA · CAD</option>
+        <option value="au" data-sv-market-extended="true">AU · AUD</option>
+        <option value="sg" data-sv-market-extended="true">SG · SGD</option>
+        <option value="hk" data-sv-market-extended="true">HK · HKD</option>
+      </select>
+      <button type="button" class="sv-cart-trigger" data-sv-cart-open aria-label="Open Cart">
+        <span>Cart</span>
+        <span data-sv-count data-sv-cart-count>0</span>
+      </button>
+    </div>
+  </div>
+  <span class="sv-sfx1-seam" aria-hidden="true"></span>
+  <link rel="stylesheet" href="{{ "sv-templates/sv-regions.css" | asset_url() }}" blocking="render">
+  <script defer src="{{ "sv-templates/sv-regions.js" | asset_url() }}"></script>
+</header>
+
+{{#schema}}
+{
+  "name": "SV Shell Header (L5@v01)",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SV Shell Header"
+    }
+  ]
+}
+{{/schema}}

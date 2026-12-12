@@ -91,7 +91,7 @@
         <span data-sv-mto-undo-msg>Draft updated · restorable for 3s</span>
         <button type="button" class="sv-btn sv-btn--ghost" data-sv-mto-undo-btn>Undo</button>
       </div>
-      <div data-sv-mto-25d-workbench></div>
+      <div data-sv-mto-25d-workbench data-grinder-photo="{{ "sv-copy/samples/home-hero-4000k.webp" | asset_url() }}"></div>
     </div>
     </div>
     <div class="sv-bundle-quote-strip sv-wave-zpin" data-sv-zone="Z1" data-sv-trust-component="true" data-sv-mto-quote-strip>
@@ -110,6 +110,7 @@
       </div>
     </div>
 
+    <p><a href="{{#if request.locale.iso_code == "en-CA"}}/en-ca{{#else if request.locale.iso_code == "en-GB" /}}/en-gb{{/if}}/pages/order-tracking?mode=request">Track a studio request</a></p>
     <div class="sv-mto-seo-cards" aria-label="Made-to-Order Craft & Compliance Standards">
       <article class="sv-mto-seo-card" data-sv-seo-shell="isolated">
         <span class="sv-mto-seo-tag"><span translate="no" class="notranslate">MTO</span> · Ships in 7d</span>

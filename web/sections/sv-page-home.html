@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="{{ "sv-templates/sv-surface-debox-v2.css" | asset_url() }}" blocking="render">
 <template data-sv-shell-script="components" data-sv-shell-src="{{ "sv-driver/fx/component/sv-fx-sfx2-components.js" | asset_url() }}"></template>
 <link rel="preload" as="script" href="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}" data-sv-shell-controller>
-<template data-sv-shell-script="source" data-sv-shell-src="{{ "sv-driver/fx/sv-fx-source-core.js" | asset_url() }}"></template>
+<script defer src="{{ "sv-driver/fx/sv-fx-source-core.js" | asset_url() }}"></script>
 <link rel="preload" as="script" href="{{ "sv-templates/sv-tpl-home.js" | asset_url() }}" data-sv-shell-controller>
 <template data-sv-shell-script="spatial" data-sv-shell-src="{{ "sv-templates/sv-spatial-render-kernel.js" | asset_url() }}"></template>
 <template data-sv-shell-script="spatial" data-sv-shell-src="{{ "sv-templates/sv-tactile-physics-kernel.js" | asset_url() }}"></template>
@@ -72,7 +72,7 @@
                 <span class="sv-home-hotspot-lbl">3–6 Items · Save 5–10%</span>
               </button>
             </span>
-            <span class="sv-home-hotspot-anchor" style="--sv-pin-x:72%;--sv-pin-y:45%;">
+            <span class="sv-home-hotspot-anchor" style="--sv-pin-x:65%;--sv-pin-y:49%;">
               <button type="button" class="sv-home-hotspot-pin" data-sv-hero-hp="HP-03" aria-label="48h Custom Engraving">
                 <span class="sv-home-hotspot-dot" aria-hidden="true"></span>
                 <span class="sv-home-hotspot-lbl">48h Custom Engraving</span>
@@ -182,10 +182,10 @@
           <div class="sv-editorial-figure__art" data-sv-spatial-portal="true">
             <img
               class="sv-real-photo sv-real-photo--clean-studio"
-              src="{{ "sv-copy/samples/home-hero-4000k.webp" | asset_url() }}"
-              data-sv-fallback-src="{{ "sv-copy/samples/home-hero-4000k.webp" | asset_url() }}"
+              src="{{ "sv-copy/samples/scene-coffee-4000k.webp" | asset_url() }}"
+              data-sv-fallback-src="{{ "sv-copy/samples/scene-coffee-4000k.webp" | asset_url() }}"
               onerror="if(this.dataset.svFallbackSrc&&!this.dataset.svFallbackTried){this.dataset.svFallbackTried='1';this.src=this.dataset.svFallbackSrc;}"
-              alt="Compact two-tier bamboo coffee counter shelf packed in one parcel"
+              alt="Insulated tumblers packed in one parcel"
               width="480"
               height="360"
               decoding="async"

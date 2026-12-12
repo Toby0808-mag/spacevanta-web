@@ -1,4 +1,4 @@
-<header class="sv-shell-header" data-sv-section="sv-shell-header">
+<header data-sv-customer-logged-in="{{#if customer.id}}true{{#else /}}false{{/if}}" class="sv-shell-header" data-sv-section="sv-shell-header">
   <div class="sv-ddp-topbar" data-sv-surface="gunmetal">
     <div>
       <span>Tax-Included DDP Shipping</span>
@@ -28,7 +28,6 @@
         <option value="en-ca">CA · CAD</option>
         <option value="au" data-sv-market-extended="true">AU · AUD</option>
         <option value="sg" data-sv-market-extended="true">SG · SGD</option>
-        <option value="hk" data-sv-market-extended="true">HK · HKD</option>
       </select>
       <button type="button" class="sv-cart-trigger" data-sv-cart-open aria-label="Open Cart">
         <span>Cart</span>

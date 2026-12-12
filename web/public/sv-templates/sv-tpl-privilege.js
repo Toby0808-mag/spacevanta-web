@@ -222,7 +222,7 @@
 
       var frag = document.createDocumentFragment();
       samples.forEach(function (sample, idx) {
-        if (isCa && (sample.is_food === true || sample.ca_month1_food_lock === true)) return;
+        if (isCa && (sample.is_food !== false || sample.ca_month1_food_lock !== false)) return;
         var picked = (activeClaim && activeClaim.sample_id === sample.sample_id) || slice.selectedSampleId === sample.sample_id;
         var card = document.createElement('article');
         card.className = 'sv-priv-sample-card' + (picked ? ' is-picked' : '');
@@ -248,7 +248,7 @@
         thumb.appendChild(img);
 
         var h3 = document.createElement('h3');
-        h3.textContent = sample.title;
+        h3.textContent = isCa ? 'Studio Companion Perk · ' + sample.title : sample.title;
 
         var desc = document.createElement('p');
         var laneLabel = sample.requiredMethod === 'air' || sample.effective_shipping_class === 'air_only' || sample.effective_shipping_class === 'air_mto' ? 'Air DDP Only' : 'Sea / Air Compatible';

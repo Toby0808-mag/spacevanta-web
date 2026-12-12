@@ -514,7 +514,7 @@
           }
         }
         if (txtNode) {
-          txtNode.textContent = it.title + ' ';
+          txtNode.textContent = [it.title, it.engraving_text && String(it.engraving_text).slice(0, 24), it.finish].filter(Boolean).join(' · ') + ' ';
           if (rt && typeof rt.renderFulfillmentBadge === 'function') {
             txtNode.appendChild(rt.renderFulfillmentBadge(isStandalone ? it.fulfillment_type : row.ft, it));
           }
@@ -733,10 +733,11 @@
           var resolvedBoxRows = boxRowItems.map(function (it) {
             var imgUrl = (rt && typeof rt.resolveItemImage === 'function') ? rt.resolveItemImage(it) : it.image;
             var resolvedFt = (rt && typeof rt.resolveItemFulfillment === 'function') ? rt.resolveItemFulfillment(it) : it.fulfillment_type;
+            if (it.finish || it.engraving_text) resolvedFt = 'mto_express';
             return { it: it, imgUrl: imgUrl || cdnAsset('sv-copy/samples/pool5-monogram-4000k.webp'), ft: resolvedFt };
           });
           var boxSig = resolvedBoxRows.map(function (r, idx) {
-            return [idx < 6 ? 'E' : 'L', r.it.sku_id, r.it.price_minor, r.it.qty, r.ft, r.imgUrl, st.market].join(':');
+            return [idx < 6 ? 'E' : 'L', r.it.sku_id, r.it.price_minor, r.it.qty, r.it.engraving_text, r.it.finish, r.ft, r.imgUrl, st.market].join(':');
           }).join('|');
           if (boxList.getAttribute('data-sv-list-sig') !== boxSig) {
             boxList.setAttribute('data-sv-list-sig', boxSig);

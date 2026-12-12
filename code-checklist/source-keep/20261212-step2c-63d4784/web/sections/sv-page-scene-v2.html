@@ -1,0 +1,160 @@
+{{#var sv_gate_ok = "0" /}}
+{{#if section.settings.route_gate != "on"}}{{#set sv_gate_ok = "1" /}}{{#else if page.handle == "scene" || page.handle == "scenes" || page.handle == "scene-setups" || page.handle == "routines" || page.title == "Scene" || page.title == "Scenes" || page.title == "SCENE" || page.title == "Scene Setups" || request.path == "/pages/scene" || request.path == "/pages/scenes" || request.path == "/pages/scene-setups" || request.path == "/pages/routines" /}}{{#set sv_gate_ok = "1" /}}{{/if}}
+{{#if sv_gate_ok == "1"}}
+<link rel="stylesheet" href="{{ "sv-dna/sv-palette-v2-ext.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-driver/fx/sv-motion-dna-v2.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-driver/fx/component/sv-fx-sfx2-components.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-wave.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-scene.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-spatial-ascension.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-templates/sv-surface-debox-v2.css" | asset_url() }}" blocking="render">
+<link rel="preload" as="script" href="{{ "sv-driver/fx/sv-fx-source-core.js" | asset_url() }}" data-sv-shell-controller>
+<template data-sv-shell-script="components" data-sv-shell-src="{{ "sv-driver/fx/component/sv-fx-sfx2-components.js" | asset_url() }}"></template>
+<script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
+<script defer src="{{ "sv-templates/sv-tpl-scene.js" | asset_url() }}"></script>
+<script defer src="{{ "sv-templates/sv-spatial-render-kernel.js" | asset_url() }}"></script>
+<script defer src="{{ "sv-templates/sv-tactile-physics-kernel.js" | asset_url() }}"></script>
+<script defer src="{{ "sv-templates/sv-spatial-preset-registry.js" | asset_url() }}"></script>
+<script defer src="{{ "sv-templates/sv-spatial-foundation-v2.js" | asset_url() }}"></script>
+{{#component "sv-cdn-asset-map" /}}
+
+<div
+  data-sv-section="sv-page-scene-v2"
+  data-sv-template="scene-v2"
+  data-sv-sector="business"
+  data-sv-layout="editorial-flow"
+  data-sv-palette-ctx="coffee-ritual"
+  data-sv-r-level="Lv.5_PEAK"
+>
+  <div data-sv-seo-shell="isolated">
+    {{#component "sv-seo-head" seo_page_kind="scene" seo_title=section.settings.seo_title_override seo_description=section.settings.seo_desc_override seo_title_override=section.settings.seo_title_override seo_desc_override=section.settings.seo_desc_override /}}
+  </div>
+  <div data-sv-fx-portal="true" aria-hidden="true" hidden></div>
+
+  <section class="sv-scene-hero sv-wave-scene" data-sv-depth="L1" aria-label="Matched Daily Routines">
+    <div class="sv-scene-shell">
+      <div class="sv-scene-header" data-sv-seo-shell="isolated">
+        <p class="sv-scene-kicker"><span translate="no" class="notranslate">Scene</span> · MATCHED DAILY ROUTINES · DUTIES-PAID ONE PARCEL</p>
+        <h1 class="sv-scene-h1 sv-copy-reveal is-settled" data-sv-editorial-display="true" data-sv-lcp="true">Start with a Matched Routine, or Swap Any Piece.</h1>
+        <p class="sv-scene-lead">See both the original factory pack and our English ingredient over-label before you add this <span translate="no" class="notranslate">Scene</span>. Everything ships together in one DDP box.</p>
+      </div>
+
+      <div class="sv-scene-tabs" role="tablist" aria-label="Routine Presets">
+        <button type="button" class="sv-scene-tab sv-tactile-target is-active" role="tab" aria-selected="true" data-sv-scene-preset="morning-desk">Morning Pour-Over Desk</button>
+        <button type="button" class="sv-scene-tab sv-tactile-target" role="tab" aria-selected="false" data-sv-scene-preset="afternoon-matcha">Afternoon Matcha &amp; Pantry</button>
+        <button type="button" class="sv-scene-tab sv-tactile-target" role="tab" aria-selected="false" data-sv-scene-preset="evening-tabletop">Evening Tabletop Ritual</button>
+        <button type="button" class="sv-scene-tab sv-tactile-target" role="tab" aria-selected="false" data-sv-scene-preset="scene-cocoa-moment">Cocoa Moment</button>
+      </div>
+
+      <div class="sv-scene-stage-grid">
+        <div
+          class="sv-scene-canvas sv-wave-z0"
+          data-sv-spatial-portal="true"
+          data-sv-spatial-source="vertical-elevation"
+          data-sv-spatial-mode="scene"
+          data-sv-scene-formation="1-hero-plus-n-cards"
+          data-sv-mobile-fov="36"
+          data-sv-mobile-fill="78%"
+          data-sv-mobile-priority="P2"
+        >
+          <img
+            class="sv-real-photo"
+            data-sv-scene-hero-img
+            src="https://img.myshopline.com/image/store/1781249818214/img-mwgyoqqf-e44c0619.png?w=1200&h=1200"
+            data-sv-fallback-src="{{ "sv-copy/samples/scene-coffee-4000k.webp" | asset_url() }}"
+            onerror="if(this.dataset.svFallbackSrc&&!this.dataset.svFallbackTried){this.dataset.svFallbackTried='1';this.src=this.dataset.svFallbackSrc;}"
+            alt="Sunlit lifestyle tabletop routine showcase"
+            width="1280"
+            height="720"
+            decoding="async"
+          >
+
+          <button type="button" class="sv-scene-hotspot sv-wave-z1 sv-tactile-target is-selected" data-sv-scene-hotspot="0" style="left: 29%; top: 52%;" aria-label="Inspect Primary Piece">01</button>
+          <button type="button" class="sv-scene-hotspot sv-wave-z1 sv-tactile-target" data-sv-scene-hotspot="1" style="left: 50%; top: 64%;" aria-label="Inspect Second Piece">02</button>
+          <button type="button" class="sv-scene-hotspot sv-wave-z1 sv-tactile-target" data-sv-scene-hotspot="2" style="left: 70%; top: 56%;" aria-label="Inspect Third Piece">03</button>
+          <button type="button" class="sv-btn sv-btn--solid sv-spatial-ascend-btn" data-sv-ascend-trigger="scene" style="position:absolute;right:14px;bottom:14px;z-index:5;">Explore Routine in 3D</button>
+        </div>
+
+        <aside class="sv-scene-drawer sv-wave-z2" data-sv-scene-drawer aria-label="Packaging & Label Inspector">
+          <div class="sv-scene-drawer__head">
+            <span class="sv-scene-drawer__eyebrow" data-sv-scene-hs-pool>Bar &amp; Tabletop</span>
+            <h2 class="sv-scene-drawer__title" data-sv-scene-hs-title>Oil Painting Insulated Coffee Tumbler – 480ml</h2>
+            <div data-sv-scene-hs-tag>
+              {{#component "sv-fulfillment-tag" fulfillment_type="regular" /}}
+            </div>
+          </div>
+
+          <div class="sv-scene-pack-toggle" role="group" aria-label="Packaging Perspective">
+            <button type="button" class="sv-scene-pack-btn is-active" data-sv-pack-mode="original">Original Pack</button>
+            <button type="button" class="sv-scene-pack-btn" data-sv-pack-mode="overlabel">Dongguan English Over-Label</button>
+          </div>
+
+          <div class="sv-scene-pack-card" data-sv-pack-summary>
+            Sealed 304 insulated tumbler with oil-painting matte finish inspected in Dongguan.
+          </div>
+
+          <ul class="sv-scene-item-list" data-sv-scene-items></ul>
+
+          <p class="sv-scene-market-note" data-sv-scene-uk-guard hidden>UK Duty-Free Safe Routine: Net value verified under £135 threshold.</p>
+          <p class="sv-scene-market-note" data-sv-scene-ca-guard hidden>Canada Month-1 Selection: Compact Bar Tools &amp; 7-Day Custom Studio open now. Food &amp; beverage items unlock after CFIA onboarding.</p>
+        </aside>
+      </div>
+
+      <div class="sv-scene-decision-bar" data-sv-zone="z1" data-sv-z-zone="Z1" aria-label="Routine Three-Exit Decision Bar">
+        <div class="sv-scene-decision-meta">
+          <strong data-sv-scene-total>$66.00</strong>
+          <span data-sv-shipping-dynamic="ddp-eta" hidden></span>
+        </div>
+        <div class="sv-scene-decision-actions">
+          <button type="button" class="sv-btn-z1-primary" data-sv-scene-add-all>Add Entire Routine to Box</button>
+          <a class="sv-btn-z1-secondary" href="/pages/bundles" data-sv-scene-open-bundle>Swap in 3D <span translate="no" class="notranslate">Bundle</span> Studio</a>
+          <a class="sv-btn-z1-ghost" href="/collections/all" data-sv-scene-shop-single>Shop Individual Pieces</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sv-scene-mto-funnel" data-sv-seo-shell="isolated" aria-label="Bespoke Made-to-Order Studio">
+    <div class="sv-scene-shell sv-scene-mto-funnel__inner">
+      <div>
+        <p class="sv-scene-funnel-kicker">MADE-TO-ORDER ARCHITECTURAL CRAFT</p>
+        <h2>Need Made-to-Measure Cabinetry or Heavy Custom Joinery?</h2>
+        <p>Step into our Made-to-Order Studio for $0 deposit custom inquiries with 72-hour human engineer confirmation.</p>
+      </div>
+      <a class="sv-btn-funnel" href="/pages/made-to-order">Explore Custom Studio</a>
+      <a class="sv-wall-niche-link" href="/pages/mto"><img class="sv-mto-wall-niche-preview" src="{{ "sv-copy/samples/sv-mto-wall-niche-hero-4x3.webp" | asset_url() }}" alt="" width="2000" height="1500" loading="lazy" decoding="async"><span>Wall Niche Display Cabinet</span></a>
+    </div>
+  </section>
+
+  <section class="sv-vision-beacon-section" data-sv-optical-rim-band="gunmetal" aria-label="Space Vanta Journey Portal">
+    <div class="sv-scene-shell sv-vision-beacon-band" data-sv-vision-beacon="scene" data-sv-capsule="vision" data-sv-capsule-driver="SFX-4-VISION-JOURNEY-SPACE">
+      <span class="sv-vision-beacon-meta">From Hub Consolidation to Everyday <span translate="no" class="notranslate">Scene</span> Rituals</span>
+      <button type="button" class="sv-vision-portal-trigger" data-sv-vision-portal-trigger="scene" aria-haspopup="dialog">
+        <span class="sv-vision-portal-trigger__seam" aria-hidden="true"></span>
+        <span>Explore the <span translate="no" class="notranslate">SV</span> Journey · 13s</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="sv-scene-seo-band" data-sv-seo-shell="isolated" aria-label="Routine Guide">
+    <div class="sv-scene-shell">
+      <details class="sv-seo-fold" open>
+        <summary>How <span translate="no" class="notranslate">Space Vanta</span> Routines Consolidate in One DDP Parcel</summary>
+        <p>Every routine combines daily pantry staples, compact bar tools, and optional 7-day engraved gifts in a single duties-paid shipment from Dongguan, China, operated exclusively by Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (USCC: 91441900MAD1567G0A).</p>
+      </details>
+    </div>
+  </section>
+</div>
+{{/if}}
+
+{{#schema}}
+{
+  "name": "SV Page Scene v2",
+  "settings": [
+    { "type": "select", "id": "route_gate", "label": "Route gate (page.json only)", "default": "off", "options": [ { "value": "off", "label": "Off (dedicated template)" }, { "value": "on", "label": "On (default page.json router)" } ] },
+    { "type": "text", "id": "seo_title_override", "label": "SEO Title Override", "default": "" },
+    { "type": "text", "id": "seo_desc_override", "label": "SEO Description Override", "default": "" }
+  ],
+  "presets": [{ "name": "SV Page Scene v2" }]
+}
+{{/schema}}

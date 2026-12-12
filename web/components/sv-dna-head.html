@@ -1,4 +1,21 @@
 <script>
+// Bridge only clicks made before the deferred capsule host registers.
+(function () {
+  let pending;
+  function capture(event) {
+    const button = event.target.closest?.('[data-sv-vision-portal-trigger]');
+    if (!button || window.SVCapsuleHost?.ownsVisionTrigger?.(button)) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    pending = button;
+  }
+  document.addEventListener('click', capture, true);
+  document.addEventListener('DOMContentLoaded', function () {
+    document.removeEventListener('click', capture, true);
+    if (pending?.isConnected && window.SVCapsuleHost?.ownsVisionTrigger?.(pending)) pending.click();
+    pending = null;
+  }, { once: true });
+})();
 /* SV host preflight: decide 3D vs same-container 2.5D BEFORE first paint so a fallback never reflows the page (CLS 0). Mirrors sv-msp-ambient-boot eligible(); WebGL capability comes from the per-device cache (probed once in an idle slice), never on the critical path. */
 (function(){try{var p=location.pathname,q=location.search;if(!/\/pages\/(bundles?|mto|made-to-order)(\/|$)/i.test(p))return;var w='';
 if(/[?&]sv_fx_model=off(&|$)/.test(q))w='flag-off';else if(/[?&]sv_tier=(r1|2d)(&|$)/.test(q))w='tier-2d';

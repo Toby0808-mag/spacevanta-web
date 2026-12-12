@@ -130,7 +130,7 @@
         "100% Plant-Based"
       ],
       "ca_gate_notice": "Canada Month-1 Selection: Compact Bar Tools & 7-Day Custom Studio are open now. Pantry & beverage pools unlock once CFIA food onboarding completes.",
-      "co_ship_hint": "Co-Ship Transparency: 7-Day Dispatch Custom pieces finish in our Dongguan studio within 48h–7 days and ship together in one DDP parcel by default (or opt for split dispatch in Cart)."
+      "co_ship_hint": "Co-Ship Transparency: 7-Day Dispatch Custom pieces finish in our affiliated Dongguan hub within 48h–7 days and ship together in one DDP parcel by default (or opt for split dispatch in Cart)."
     },
     "mto": {
       "r_level": "Lv.5_PEAK",
@@ -153,7 +153,7 @@
       "r_level": "Lv.5_PEAK",
       "h1": "Try Something New in Every Box, On Us.",
       "perks": [
-        "01 $0 Bonus Tasting Slot",
+        "01 $0 Bonus Companion Slot",
         "02 Micro-Lot First Access",
         "03 30-Second Pantry Restock"
       ]
@@ -221,7 +221,7 @@
     "catalog: sku_id, title, subtitle_sensory, primary_image_url, packaging_compare, price_minor, formatted_price, available, fulfillment_type, bundle_eligible, lab_batch_id, model_id_v03",
     "shipping-intelligence: free_sea_threshold_minor, free_air_threshold_minor, air_copay_minor, eta_regular_days, eta_consolidated_days, uk_duty_free_cap_minor",
     "bundle: deduped_slots, discount_pct, pre_discount_minor, save_minor, final_minor",
-    "promotion: 当季 $0 tasting pool SKU list",
+    "promotion: 当季 $0 companion pool SKU list",
     "market-festival: seam_hex_e2"
   ]
 }

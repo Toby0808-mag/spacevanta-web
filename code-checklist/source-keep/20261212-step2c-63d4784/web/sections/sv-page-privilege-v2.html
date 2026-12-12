@@ -1,0 +1,113 @@
+{{#var sv_gate_ok = "0" /}}
+{{#if section.settings.route_gate != "on"}}{{#set sv_gate_ok = "1" /}}{{#else if page.handle == "privilege" || page.handle == "privilege-hub" || page.title == "Privilege" || page.title == "PRIVILEGE" || page.title == "Privilege Hub" || request.path == "/pages/privilege" || request.path == "/pages/privilege-hub" /}}{{#set sv_gate_ok = "1" /}}{{/if}}
+{{#if sv_gate_ok == "1"}}
+<link rel="stylesheet" href="{{ "sv-dna/sv-palette-v2-ext.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-driver/fx/sv-motion-dna-v2.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-driver/fx/component/sv-fx-sfx2-components.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-wave.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-privilege.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-templates/sv-tpl-spatial-ascension.css" | asset_url() }}" blocking="render">
+<link rel="stylesheet" href="{{ "sv-templates/sv-surface-debox-v2.css" | asset_url() }}" blocking="render">
+<template data-sv-shell-script="source" data-sv-shell-src="{{ "sv-driver/fx/sv-fx-source-core.js" | asset_url() }}"></template>
+<template data-sv-shell-script="components" data-sv-shell-src="{{ "sv-driver/fx/component/sv-fx-sfx2-components.js" | asset_url() }}"></template>
+<link rel="preload" as="script" href="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}" data-sv-shell-controller>
+<link rel="preload" as="script" href="{{ "sv-templates/sv-tpl-privilege.js" | asset_url() }}" data-sv-shell-controller>
+<script defer src="{{ "sv-templates/sv-spatial-render-kernel.js" | asset_url() }}"></script>
+<script defer src="{{ "sv-templates/sv-tactile-physics-kernel.js" | asset_url() }}"></script>
+<script defer src="{{ "sv-templates/sv-spatial-preset-registry.js" | asset_url() }}"></script>
+<script defer src="{{ "sv-templates/sv-spatial-foundation-v2.js" | asset_url() }}"></script>
+{{#component "sv-cdn-asset-map" /}}
+
+<div
+  data-sv-section="sv-page-privilege-v2"
+  data-sv-template="privilege-v2"
+  data-sv-sector="business"
+  data-sv-layout="editorial-flow"
+  data-sv-palette-ctx="express-custom"
+  data-sv-r-level="Lv.5_PEAK"
+>
+  <div data-sv-seo-shell="isolated">
+    {{#component "sv-seo-head" seo_page_kind="privilege" seo_title=section.settings.seo_title_override seo_description=section.settings.seo_desc_override seo_title_override=section.settings.seo_title_override seo_desc_override=section.settings.seo_desc_override /}}
+  </div>
+  <div data-sv-fx-portal="true" aria-hidden="true" hidden></div>
+
+  <section class="sv-priv-shell sv-priv-identify" aria-labelledby="sv-privilege-title">
+    <h1 id="sv-privilege-title" data-sv-lcp="true"><span class="notranslate" translate="no">Privilege</span></h1>
+    <p>Choose a complimentary companion for your qualifying box and explore first access and quick restock.</p>
+    <div data-sv-priv-entitlement-bar></div>
+    <div data-sv-priv-identity>
+      <label>Release pass <input type="text" data-sv-priv-release-pass autocomplete="off" maxlength="96"></label>
+      <a class="sv-priv-use-pass" href="#sv-privilege-access">Use pass</a>
+      <a href="#sv-privilege-perks">Continue as Free Guest →</a>
+    </div>
+  </section>
+
+  <div class="sv-priv-beats" id="sv-privilege-perks">
+  <section id="sv-privilege-samples" class="sv-priv-samples-band" data-sv-fab-clearance aria-label="Privilege S1 Companion Wall">
+    <div class="sv-priv-shell">
+      <div class="sv-priv-samples-head" data-sv-seo-shell="isolated">
+        <h2>S1 · {{#if request.locale.iso_code == "en-CA"}}Studio Companion Perk{{#else /}}Complimentary Companion{{/if}}</h2>
+      </div>
+      <div class="sv-priv-status-banner" data-sv-priv-s1-status hidden></div>
+      <div class="sv-priv-sample-grid" data-sv-priv-grid></div>
+    </div>
+  </section>
+
+  <section id="sv-privilege-access" class="sv-priv-mechanism-band" data-sv-fab-clearance aria-label="S2 Micro-Lot First Access">
+    <div class="sv-priv-shell">
+      <div class="sv-priv-samples-head">
+        <h2>S2 · First Access</h2>
+      </div>
+      <div class="sv-priv-status-banner" data-sv-priv-s2-status hidden></div>
+      <div class="sv-priv-mechanism-grid" data-sv-priv-s2-grid></div>
+    </div>
+  </section>
+
+  <section id="sv-privilege-restock" class="sv-priv-mechanism-band" data-sv-fab-clearance aria-label="S3 30-Second Routine Restock">
+    <div class="sv-priv-shell">
+      <div class="sv-priv-samples-head">
+        <h2>S3 · Routine Restock</h2>
+      </div>
+      <div class="sv-priv-status-banner" data-sv-priv-s3-freight-result hidden></div>
+      <div class="sv-priv-mechanism-grid" data-sv-priv-s3-grid></div>
+    </div>
+  </section>
+
+  </div>
+
+  <div class="sv-priv-shell sv-priv-funnel-action">
+    <a class="sv-priv-cta-z1" data-sv-priv-funnel-cta data-sv-z-zone="Z1" href="{{#if request.locale.iso_code == "en-CA"}}/en-ca{{#else if request.locale.iso_code == "en-GB" /}}/en-gb{{/if}}/pages/bundles"><span>Build Your <span class="notranslate" translate="no">Bundle</span></span></a>
+  </div>
+
+  <section class="sv-vision-beacon-section" data-sv-optical-rim-band="gunmetal" aria-label="Space Vanta Journey Portal">
+    <div class="sv-priv-shell sv-vision-beacon-band" data-sv-vision-beacon="privilege" data-sv-capsule="vision" data-sv-capsule-driver="SFX-4-VISION-JOURNEY-SPACE">
+      <span class="sv-vision-beacon-meta"><span translate="no" class="notranslate">Privilege</span> Access · Consolidated Cross-Ocean DDP</span>
+      <button type="button" class="sv-vision-portal-trigger" data-sv-vision-portal-trigger="privilege" aria-haspopup="dialog">
+        <span class="sv-vision-portal-trigger__seam" aria-hidden="true"></span>
+        <span>Explore the <span translate="no" class="notranslate">SV</span> Journey · 13s</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="sv-priv-seo-band" data-sv-seo-shell="isolated" aria-label="Privilege Terms">
+    <div class="sv-priv-shell">
+      <details class="sv-seo-fold" open>
+        <summary><span>How <span translate="no" class="notranslate">Privilege</span> Works with DDP Consolidation</span></summary>
+        <p>{{#if request.locale.iso_code == "en-CA"}}<span translate="no" class="notranslate">Privilege</span> complimentary companion slots ship consolidated inside your <span translate="no" class="notranslate">Space Vanta</span> box from our affiliated Dongguan hub under Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (USCC: 91441900MAD1567G0A) with zero subscription fees and zero extra shipping charges.{{#else /}}<span translate="no" class="notranslate">Privilege</span> complimentary companion slots ship consolidated inside your <span translate="no" class="notranslate">Space Vanta</span> box from Dongguan under Guangdong Kongjian Cross-border E-commerce Logistics Co., Ltd. (USCC: 91441900MAD1567G0A) with zero subscription fees and zero extra shipping charges.{{/if}}</p>
+      </details>
+    </div>
+  </section>
+</div>
+{{/if}}
+
+{{#schema}}
+{
+  "name": "SV Page Privilege v2",
+  "settings": [
+    { "type": "select", "id": "route_gate", "label": "Route gate (page.json only)", "default": "off", "options": [ { "value": "off", "label": "Off (dedicated template)" }, { "value": "on", "label": "On (default page.json router)" } ] },
+    { "type": "text", "id": "seo_title_override", "label": "SEO Title Override", "default": "" },
+    { "type": "text", "id": "seo_desc_override", "label": "SEO Description Override", "default": "" }
+  ],
+  "presets": [{ "name": "SV Page Privilege v2" }]
+}
+{{/schema}}

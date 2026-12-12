@@ -100,6 +100,18 @@ A|verify/ag/batch2_vision_fx3_report.json
 A|verify/ag/bedrock_v11_shopline_production_report.json
 A|verify/ag/bedrock_v12_host_lightfield_report.json
 A|verify/ag/model_p3_bedrock_report.json
+A|verify/ag/order-tracking-v2/ORDER_TRACKING_GATE_RECEIPT.md
+A|verify/ag/order-tracking-v2/ORDER_TRACKING_PREVIEW_ACCEPTANCE.md
+A|verify/ag/order-tracking-v2/ORDER_TRACKING_TEMPLATE_HANDOFF.md
+A|verify/ag/order-tracking-v2/contract-test.mjs
+A|verify/ag/order-tracking-v2/fixtures.mjs
+A|verify/ag/order-tracking-v2/gate.mjs
+A|verify/ag/order-tracking-v2/preview-client.js
+A|verify/ag/order-tracking-v2/preview.css
+A|verify/ag/order-tracking-v2/preview.mjs
+A|verify/ag/order-tracking-v2/request-fixtures.mjs
+A|verify/ag/order-tracking-v2/schema-test.py
+A|verify/ag/order-tracking-v2/verify.mjs
 A|verify/ag/run1a_perf_4k_report.json
 A|verify/ag/run1b_visual_p1_report.json
 A|verify/ag/run1c_tactile_p2_report.json
@@ -424,6 +436,9 @@ A|web/public/sv-templates/sv-tpl-home.css
 A|web/public/sv-templates/sv-tpl-home.js
 A|web/public/sv-templates/sv-tpl-mto.css
 A|web/public/sv-templates/sv-tpl-mto.js
+A|web/public/sv-templates/sv-tpl-order-tracking-adapter.js
+A|web/public/sv-templates/sv-tpl-order-tracking.css
+A|web/public/sv-templates/sv-tpl-order-tracking.js
 A|web/public/sv-templates/sv-tpl-pdp.css
 A|web/public/sv-templates/sv-tpl-pdp.js
 A|web/public/sv-templates/sv-tpl-peripheral.css
@@ -446,6 +461,7 @@ A|web/sections/sv-page-home.html
 A|web/sections/sv-page-journal-v2.html
 A|web/sections/sv-page-lab-reports-v2.html
 A|web/sections/sv-page-mto-v2.html
+A|web/sections/sv-page-order-tracking-v2.html
 A|web/sections/sv-page-pdp-v2.html
 A|web/sections/sv-page-privilege-v2.html
 A|web/sections/sv-page-scene-v2.html
@@ -456,6 +472,7 @@ A|web/templates/blog.json
 A|web/templates/page.about.json
 A|web/templates/page.contact.json
 A|web/templates/page.json
+A|web/templates/page.order-tracking.json
 A|web/templates/page.scene.json
 
 ## 删除

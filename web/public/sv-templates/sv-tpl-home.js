@@ -316,9 +316,9 @@
       studioBlend: true
     },
     {
-      url: cdnAsset('sv-copy/samples/home-hero-4000k.webp'),
-      fallback: cdnAsset('sv-copy/samples/home-hero-4000k.webp'),
-      alt: 'Compact two-tier bamboo coffee counter shelf packed in one parcel',
+      url: cdnAsset('sv-copy/samples/scene-coffee-4000k.webp'),
+      fallback: cdnAsset('sv-copy/samples/scene-coffee-4000k.webp'),
+      alt: 'Insulated tumblers packed in one parcel',
       studioBlend: true
     }
   ];

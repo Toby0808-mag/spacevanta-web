@@ -1,7 +1,7 @@
 # Antigravity 代码清单：模板「page」内部代码
 
-PULLED_SHA: 9fa332377ad944303a2d410b74ec473ce53ab943
-UPDATED_AT: 2026-12-11 14:29
+PULLED_SHA: d9f29f2904cc92796f9d493cdaba0802cdf4b26f
+UPDATED_AT: 2026-12-12 23:43
 UPDATED_BY: ag/theme-v2-bedrock-deep
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
@@ -34,6 +34,7 @@ FILE|web/templates/page.contact.json|becebae01cd5|f54c0d3|-|ag
 FILE|web/templates/page.json|a6511cea3344|c562c4c|-|ag
 FILE|web/templates/page.lab-reports.json|6275e5d55d36|bdca0d2|-|ag
 FILE|web/templates/page.mto.json|339ec9121158|f54c0d3|-|ag
+FILE|web/templates/page.order-tracking.json|06ba75ca40d9|63d4784|Step2C|ag
 FILE|web/templates/page.privilege.json|1a5978eff45c|e3605c2|-|ag
 FILE|web/templates/page.routines.json|99fe69b57ac3|e3605c2|-|ag
 FILE|web/templates/page.scene.json|3438260161a2|f54c0d3|-|ag
@@ -47,6 +48,7 @@ CHG|2026-12-11 07:19|ag/theme-v2-bedrock-deep|Bedrock-V11-Production|A:web/templ
 CHG|2026-12-11 07:30|ag/theme-v2-bedrock-deep|Bedrock-V11-Production|A:web/templates/page.about.json M:web/templates/page.bundles.json A:web/templates/page.contact.json A:web/templates/page.json M:web/templates/page.lab-reports.json M:web/templates/page.mto.json M:web/templates/page.privilege.json M:web/templates/page.routines.json A:web/templates/page.scene.json M:web/templates/page.trust-policy.json
 CHG|2026-12-11 12:33|ag/theme-v2-bedrock-deep|-|A:web/templates/page.about.json M:web/templates/page.bundles.json A:web/templates/page.contact.json A:web/templates/page.json M:web/templates/page.lab-reports.json M:web/templates/page.mto.json M:web/templates/page.privilege.json M:web/templates/page.routines.json A:web/templates/page.scene.json M:web/templates/page.trust-policy.json
 CHG|2026-12-11 14:29|ag/theme-v2-bedrock-deep|-|A:web/templates/page.about.json M:web/templates/page.bundles.json A:web/templates/page.contact.json A:web/templates/page.json M:web/templates/page.lab-reports.json M:web/templates/page.mto.json M:web/templates/page.privilege.json M:web/templates/page.routines.json A:web/templates/page.scene.json M:web/templates/page.trust-policy.json
+CHG|2026-12-12 23:43|ag/theme-v2-bedrock-deep|Step2C|web/templates/page.order-tracking.json
 <!-- /CHANGES -->
 
 ## 4. 拉取记录

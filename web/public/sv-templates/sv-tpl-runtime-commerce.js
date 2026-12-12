@@ -399,6 +399,11 @@
       var finalSlot = Object.assign({}, candidate, {
         price_minor: priceMinor, currency: mctx.currency, market: mctx.routeMarket, image: imgUrl, qty: qty
       });
+      if (raw.fulfillment_type === 'mto_express' && (raw.finish || raw.engraving_text)) {
+        finalSlot.fulfillment_type = 'mto_express';
+        finalSlot.engraving_text = String(raw.engraving_text || '').slice(0, 24);
+        finalSlot.finish = raw.finish;
+      }
       repricedSlots.push(finalSlot);
       if (finalSlot.bundle_eligible !== false) {
         eligibleCount += qty;
@@ -1111,7 +1116,30 @@
     return withHardTimeout(d.fetchWorker('mto', path, opts), WORKER_TIMEOUT_MS, 'TIMEOUT_3000MS');
   }
 
-  function promoCall(path, method, payloadOrQuery) {
+  // The proxy authenticates the session. A timed-out hub switches this
+  // document to the guest channel, including the subsequent selection.
+  var guestChannel = false;
+  async function promoCall(path, method, payloadOrQuery) {
+    if (!guestChannel && (path === '/privilege/hub' || path === '/privilege/preselect') &&
+        global.document.querySelector('[data-sv-customer-logged-in="true"]')) {
+      var controller = new AbortController();
+      var timer = setTimeout(function () { controller.abort(); }, 3000);
+      try {
+        var url = new URL('/apps' + path, global.location.origin);
+        var init = { method: method, credentials: 'same-origin', signal: controller.signal, cache: 'no-store', redirect: 'error' };
+        if (method === 'GET') url.search = new URLSearchParams(payloadOrQuery).toString();
+        else {
+          init.headers = { 'Content-Type': 'application/json' };
+          init.body = JSON.stringify(payloadOrQuery);
+        }
+        var response = await global.fetch(url.href, init);
+        if (response.ok || method !== 'GET') return { ok: response.ok, status: response.status, data: await response.json() };
+      } catch (err) {
+        // Never repeat a potentially completed selection on another channel.
+        if (method !== 'GET') return { ok: false, status: 0, data: null, reason: 'SELECTION_UNCONFIRMED' };
+      } finally { clearTimeout(timer); }
+      guestChannel = true;
+    }
     var d = getDriver();
     var hasEp = d && d.getEndpoint && (d.getEndpoint('promotion') || d.getEndpoint('privilege'));
     if (!hasEp) return Promise.resolve({ ok: false, status: 0, reason: 'UNLINKED', data: null });

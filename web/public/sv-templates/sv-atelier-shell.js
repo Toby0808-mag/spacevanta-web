@@ -7,6 +7,8 @@
   if (fallback) {
     const labelTrack = () => {
       const track = fallback.querySelector('[data-sv-mto-track="7day_express"]');
+      const grinder = fallback.querySelector('[data-sv-mto-card="16077342851613744237041170"] img');
+      if (grinder && fallback.dataset.grinderPhoto) grinder.src = fallback.dataset.grinderPhoto;
       const label = 'Track A · 7-Day Dispatch';
       if (track && track.textContent !== label) track.textContent = label;
     };
@@ -14,7 +16,14 @@
     labelTrack();
   }
   const wideStage = matchMedia('(min-aspect-ratio: 16/10)');
-  const panelBias = shell => initialTab(shell) === 'box' ? -.106 : wideStage.matches ? -.079 : -.058;
+  const cinema = matchMedia('(min-width: 2560px)');
+  function focusStage(shell, key) {
+    const bundle = initialTab(shell) === 'box';
+    const bias = compact.matches ? 0 : bundle ? (cinema.matches ? -.075 : -.095) :
+      key === 'stage' ? 0 : cinema.matches ? -.012 : wideStage.matches ? -.079 : -.058;
+    shell.style.setProperty('--sv-rail-shift', (bias * 100) + 'vw');
+    window.SVModelSpaceSource?.setFocalBias?.(bias, 0);
+  }
   let requestedTab = '';
   const layerSelector = '[data-sv-model-space-layer="bundle-studio-v25"],[data-sv-model-space-layer="mto-studio-v25"]';
   const initialTab = shell => shell.dataset.svModelSpaceLayer === 'bundle-studio-v25' ? 'box' : 'stage';
@@ -44,8 +53,7 @@
         else shell.querySelector('[data-sv-mto-stage-switch="stage3"]')?.click();
       }
     }
-    const inspect = key === 'box' || key === 'stage';
-    window.SVModelSpaceSource?.setFocalBias?.(inspect || compact.matches ? 0 : panelBias(shell), 0);
+    focusStage(shell, key);
     shell.dispatchEvent(new CustomEvent('sv:atelier:tab', {bubbles: true, detail: {tab: key}}));
   }
 
@@ -176,9 +184,9 @@
     const shell = document.querySelector('.sv-atelier-shell:not([hidden])');
     if (shell) shell.toggleAttribute('data-sv-atelier-dragging', event.detail?.active === true);
   });
-  for (const media of [compact, wideStage]) media.addEventListener('change', () => {
+  for (const media of [compact, wideStage, cinema]) media.addEventListener('change', () => {
     const shell = document.querySelector('.sv-atelier-shell:not([hidden])');
     const key = shell?.dataset.svAtelierTab;
-    if (key) window.SVModelSpaceSource?.setFocalBias?.(compact.matches || key === 'box' || key === 'stage' ? 0 : panelBias(shell), 0);
+    if (key) focusStage(shell, key);
   });
 })();

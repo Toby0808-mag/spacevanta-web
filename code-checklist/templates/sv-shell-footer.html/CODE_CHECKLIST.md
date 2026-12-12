@@ -1,7 +1,7 @@
 # Antigravity 代码清单：模板「sv-shell-footer.html」内部代码
 
-PULLED_SHA: 9fa332377ad944303a2d410b74ec473ce53ab943
-UPDATED_AT: 2026-12-11 14:29
+PULLED_SHA: d9f29f2904cc92796f9d493cdaba0802cdf4b26f
+UPDATED_AT: 2026-12-12 23:43
 UPDATED_BY: ag/theme-v2-bedrock-deep
 
 规则：开工前 pull、完工后 submit，随 PR 提交。其他模板要调用本模板内部组件，请先读本清单，并用 `dep` 登记依赖。
@@ -14,7 +14,7 @@ LOCK|ag/theme-v2-bedrock-deep|web/sections/sv-shell-footer.html|9fa332377a|2026-
 
 ## 2. 文件台账
 <!-- FILES -->
-FILE|web/sections/sv-shell-footer.html|71f401a2c32c|e3709dc|-|ag
+FILE|web/sections/sv-shell-footer.html|2d9981ca5185|63d4784|Step2C|ag
 <!-- /FILES -->
 
 ## 3. 变更记录
@@ -24,6 +24,7 @@ CHG|2026-12-11 07:19|ag/theme-v2-bedrock-deep|Bedrock-V11-Production|M:web/secti
 CHG|2026-12-11 07:30|ag/theme-v2-bedrock-deep|Bedrock-V11-Production|M:web/sections/sv-shell-footer.html
 CHG|2026-12-11 12:33|ag/theme-v2-bedrock-deep|-|M:web/sections/sv-shell-footer.html
 CHG|2026-12-11 14:29|ag/theme-v2-bedrock-deep|-|M:web/sections/sv-shell-footer.html
+CHG|2026-12-12 23:43|ag/theme-v2-bedrock-deep|Step2C|web/sections/sv-shell-footer.html
 <!-- /CHANGES -->
 
 ## 4. 拉取记录

@@ -1264,7 +1264,7 @@
             var priceStr = s.formatMoney(Number(it.price_minor || 0), st.market);
             var batch = it.lab_batch_id || 'CNAS-2026-SV0' + (b + 1);
             var backNote = it.fulfillment_type === 'mto_express'
-              ? '7-Day Dongguan Studio Over-Label · Laser check + DDP consolidated parcel.'
+              ? '7-Day affiliated Dongguan hub Over-Label · Laser check + DDP consolidated parcel.'
               : 'English Nutrition & Allergen Over-Label verified in Dongguan facility.';
             cardsHtml.push(
               '<article class="sv-wb25-slot sv-wb25-slot--filled" data-sv-wb25-slot="' + b + '" data-flipped="' + (flipped ? 'true' : 'false') + '">'
