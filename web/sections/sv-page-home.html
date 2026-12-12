@@ -60,18 +60,24 @@
             >
           {{/if}}
           <div class="sv-home-hotspots" data-sv-fx-carrier="inline:hero-hotspots" data-sv-home-hotspots>
-            <button type="button" class="sv-home-hotspot-pin" data-sv-hero-hp="HP-01" style="left: 30%; top: 57%;" aria-label="{{#if request.locale.iso_code == "en-CA"}}30cm Bar Tools{{#else /}}30cm Coffee Bar{{/if}}">
-              <span class="sv-home-hotspot-dot" aria-hidden="true"></span>
-              <span class="sv-home-hotspot-lbl">{{#if request.locale.iso_code == "en-CA"}}30cm Bar Tools{{#else /}}30cm Coffee Bar{{/if}}</span>
-            </button>
-            <button type="button" class="sv-home-hotspot-pin" data-sv-hero-hp="HP-02" style="left: 48%; top: 31%;" aria-label="3-6 Items Save 5-10%">
-              <span class="sv-home-hotspot-dot" aria-hidden="true"></span>
-              <span class="sv-home-hotspot-lbl">3–6 Items · Save 5–10%</span>
-            </button>
-            <button type="button" class="sv-home-hotspot-pin" data-sv-hero-hp="HP-03" style="left: 72%; top: 45%;" aria-label="48h Custom Engraving">
-              <span class="sv-home-hotspot-dot" aria-hidden="true"></span>
-              <span class="sv-home-hotspot-lbl">48h Custom Engraving</span>
-            </button>
+            <span class="sv-home-hotspot-anchor" style="--sv-pin-x:30%;--sv-pin-y:57%;">
+              <button type="button" class="sv-home-hotspot-pin" data-sv-hero-hp="HP-01" aria-label="{{#if request.locale.iso_code == "en-CA"}}30cm Bar Tools{{#else /}}30cm Coffee Bar{{/if}}">
+                <span class="sv-home-hotspot-dot" aria-hidden="true"></span>
+                <span class="sv-home-hotspot-lbl">{{#if request.locale.iso_code == "en-CA"}}30cm Bar Tools{{#else /}}30cm Coffee Bar{{/if}}</span>
+              </button>
+            </span>
+            <span class="sv-home-hotspot-anchor" style="--sv-pin-x:48%;--sv-pin-y:31%;">
+              <button type="button" class="sv-home-hotspot-pin" data-sv-hero-hp="HP-02" aria-label="3-6 Items Save 5-10%">
+                <span class="sv-home-hotspot-dot" aria-hidden="true"></span>
+                <span class="sv-home-hotspot-lbl">3–6 Items · Save 5–10%</span>
+              </button>
+            </span>
+            <span class="sv-home-hotspot-anchor" style="--sv-pin-x:72%;--sv-pin-y:45%;">
+              <button type="button" class="sv-home-hotspot-pin" data-sv-hero-hp="HP-03" aria-label="48h Custom Engraving">
+                <span class="sv-home-hotspot-dot" aria-hidden="true"></span>
+                <span class="sv-home-hotspot-lbl">48h Custom Engraving</span>
+              </button>
+            </span>
             <div class="sv-home-hotspot-card" data-sv-hero-hp-card hidden role="region" aria-label="Hotspot Detail">
               <div class="sv-home-hotspot-card__head">
                 <p class="sv-eyebrow" data-sv-hp-eyebrow>SCENE · READY TO LIVE</p>

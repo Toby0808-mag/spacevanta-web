@@ -354,8 +354,15 @@
     pointer-events: none;
   }
 
-  [data-sv-template="home-v2"] .sv-home-hotspot-pin {
+  [data-sv-template="home-v2"] .sv-home-hotspot-anchor {
     position: absolute;
+    inline-size: 44px;
+    block-size: 44px;
+    inset-inline-start: var(--sv-pin-x);
+    inset-block-start: var(--sv-pin-y);
+  }
+  [data-sv-template="home-v2"] .sv-home-hotspot-pin {
+    position: static;
     transform: translate(-50%, -50%);
     pointer-events: auto;
     display: inline-flex;
@@ -860,6 +867,26 @@
     --sv-hero-image-width: min(100cqw, 100cqh * var(--sv-hero-photo-ratio));
     --sv-hero-image-height: min(100cqh, 100cqw / var(--sv-hero-photo-ratio));
     visibility: visible;
+  }
+  html [data-sv-template="home-v2"] .sv-home-hotspot-anchor .sv-home-hotspot-pin {
+    display: grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: none;
+  }
+  html [data-sv-template="home-v2"] .sv-home-hotspot-anchor .sv-home-hotspot-lbl {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   [data-sv-template="home-v2"] .sv-home-hotspots[data-sv-hero-image-ready] { visibility: visible; }
   @media (min-width: 2560px) {
