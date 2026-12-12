@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { scenarios, outcomePayload } from './fixtures.mjs';
+import { requestFixtures } from './request-fixtures.mjs';
 
 const repo = process.env.OT_BASE_ASSETS || fileURLToPath(new URL('../../../', import.meta.url));
 const source = fileURLToPath(new URL('../../../', import.meta.url));
@@ -17,11 +18,12 @@ const baseAssets = new Map([
 const templateAssets = new Map([
   ['sv-templates/sv-tpl-order-tracking.css', 'text/css'],
   ['sv-templates/sv-tpl-order-tracking.js', 'text/javascript'],
+  ['sv-templates/sv-tpl-order-tracking-adapter.js', 'text/javascript'],
 ]);
 const section = (await readFile(resolve(source, 'web/sections/sv-page-order-tracking-v2.html'), 'utf8'))
   .split('{{#schema}}')[0]
   .replace(/{{ "([a-z0-9./-]+)" \| asset_url\(\) }}/g, '/assets/$1')
-  .replace('{{ section.settings.lookup_endpoint | escape }}', '');
+  .replace('{{ section.settings.sv_endpoint_mto_status | escape }}', '');
 
 function page(key, outcome) {
   const { market, orderNumber } = scenarios[key];
@@ -49,10 +51,13 @@ function page(key, outcome) {
       <select id="demo-scenario">${options}</select>
       <a href="${marketPrefix}?case=new-order&amp;outcome=timeout">Timeout</a>
       <a href="${marketPrefix}?case=new-order&amp;outcome=exception">Exception</a>
+      <a href="/?code=${requestFixtures.decision.code}">Request proposal</a>
+      <a href="/?code=${requestFixtures.linked.code}">Linked request</a>
     </div>
   </aside>
-  <main data-ot-preview data-case="${key}" data-outcome="${outcome}" data-market="${market}" data-order="${orderNumber}">
+  <main data-ot-preview data-sv-trust-mode="policy-lite" data-case="${key}" data-outcome="${outcome}" data-market="${market}" data-order="${orderNumber}">
     <script type="application/json" data-ot-fixture>${JSON.stringify(payload).replace(/</g, '\\u003c')}</script>
+    <script type="application/json" data-ot-request-fixtures>${JSON.stringify(requestFixtures).replace(/</g, '\\u003c')}</script>
     ${outcome === 'timeout' ? '<p class="ot-demo-credentials">Timeout fixture · #SV10486 · fixture@example.test or 482</p>' : ''}
     ${section}
   </main>
@@ -72,7 +77,7 @@ createServer(async (request, response) => {
       const requested = url.searchParams.get('case') || 'sea';
       const key = Object.hasOwn(scenarios, requested) ? requested : 'sea';
       const value = url.searchParams.get('outcome');
-      const outcome = ['timeout', 'limited', 'error', 'queued', 'exception'].includes(value) ? value : '';
+      const outcome = ['timeout', 'limited', 'error', 'queued', 'exception', 'conflict'].includes(value) ? value : '';
       return send(response, 200, 'text/html; charset=utf-8', page(key, outcome));
     }
     const asset = url.pathname.slice('/assets/'.length);

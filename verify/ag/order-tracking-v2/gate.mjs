@@ -8,7 +8,7 @@ const template = 'web/public/sv-templates/sv-tpl-order-tracking';
 const section = 'web/sections/sv-page-order-tracking-v2.html';
 const manifest = 'web/templates/page.order-tracking.json';
 const preview = 'verify/ag/order-tracking-v2/';
-const webFiles = new Set([section, manifest, template + '.css', template + '.js']);
+const webFiles = new Set([section, manifest, template + '.css', template + '.js', template + '-adapter.js']);
 const locks = [
   ':(glob)checkout*', ':(glob)checkout*/**', ':(glob)**/checkout*', ':(glob)**/checkout*/**',
   'workers/', 'contracts/', 'protected-data.json', 'tools/TOOL_POLICY.json', '.gitignore',
@@ -45,8 +45,9 @@ for (const stylesheet of [css, previewCss]) {
   assert.equal(depth, 0);
 }
 assert.doesNotMatch(readFileSync(section, 'utf8'), /#[\da-f]{3,8}\b|!\s*important\b/i);
+for (const file of webFiles) assert.doesNotMatch(readFileSync(file, 'utf8'), /\/admin\/tracking\/|x-sv-admin/i);
 const settings = JSON.parse(readFileSync(manifest, 'utf8')).sections.order_tracking_v2.settings;
-assert.deepEqual(settings, { lookup_endpoint: '' });
+assert.deepEqual(settings, { sv_endpoint_mto_status: '' });
 console.log(JSON.stringify({
   base, strictHex: true, bareHex: 0, important: 0, cssLayer: 'sv.template',
   hardLocks: 10, ecoStoreDiffBytes: 0, hardLockDiffBytes: 0, existingFilesChanged: 0,

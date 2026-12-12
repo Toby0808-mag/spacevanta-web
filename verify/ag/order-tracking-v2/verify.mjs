@@ -176,6 +176,7 @@ async function checkSplit(page) {
 }
 
 async function checkHelp(page, trigger, expected) {
+  await waitForPaint(page);
   await trigger.click();
   const drawer = page.locator('[data-sv-customer-help-drawer]');
   assert.equal(await drawer.getByRole('tab', { name: /Orders & Lab-Verified/ }).getAttribute('aria-selected'), 'true');
@@ -198,12 +199,18 @@ async function workflow(page, measured) {
   await go(page, '/', '#SV10481');
   assert.equal(await parcel(page).count(), 1);
   assert.equal(await parcel(page).evaluate(card => card.offsetWidth === card.parentElement.clientWidth), true);
+  assert.equal(await parcel(page).getByRole('heading').innerText(), 'Sea DDP Parcel');
+  assert.equal(await btn(page, 'Customer care').count(), 1);
+  if (page.viewportSize().width === 375) {
+    const actions = outlet(page).locator('.sv-ot-summary .sv-ot-actions');
+    assert.equal(await actions.evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length), 2);
+  }
   assert.equal(await stage(page).getAttribute('data-ot-milestone'), 'DEPARTED_ORIGIN');
   assert.match(await stage(page).innerText(), /Vessel Departed/);
   assert.equal(await page.locator('[data-ot-milestone="DEST_HUB_ARRIVED"]').count(), 0);
   assert.equal(await page.getByText('Unpublished port').count(), 0);
   const carrierLink = parcel(page).getByRole('link', { name: /Track with Example Carrier/ });
-  assert.equal(await carrierLink.getAttribute('href'), 'https://example.com/');
+  assert.equal(await carrierLink.getAttribute('href'), 'https://carrier.example.test/track/DEMO');
   assert.equal(await carrierLink.evaluate(node => getComputedStyle(node).textDecorationLine), 'underline');
   assert.equal(await carrierLink.evaluate(node => getComputedStyle(node).color), 'rgb(37, 35, 33)');
   const controls = await page.locator('.sv-ot :is(button, input, a, summary)').evaluateAll(nodes => nodes.filter(node => node.getClientRects().length)
@@ -262,7 +269,7 @@ async function workflow(page, measured) {
   await collect();
 
   await go(page, '/?case=new-order', '#SV10486');
-  assert.deepEqual(await page.locator('[data-ot-milestone]').evaluateAll(nodes => nodes.map(n => n.dataset.otMilestone)), ['ORDER_PLACED', 'ARRIVED']);
+  assert.deepEqual(await page.locator('[data-ot-milestone]').evaluateAll(nodes => nodes.map(n => n.dataset.otMilestone)), ['ORDER_PLACED']);
   assert.equal(await stage(page).getAttribute('data-ot-milestone'), 'ORDER_PLACED');
   assert.equal(await parcel(page).getByText('Carrier updates').count(), 0);
   assert.equal(await btn(parcel(page), 'Copy tracking #').count(), 0);
@@ -286,6 +293,62 @@ async function workflow(page, measured) {
   await page.getByRole('heading', { name: 'Tracking took too long to respond' }).waitFor();
   assert.ok(Date.now() - start >= 2900 && Date.now() - start < 4750);
   await checkHelp(page, btn(outlet(page), 'Customer care'), /#SV10486[\s\S]*Tracking took too long to respond/);
+  await collect();
+
+  const request = page.locator('[data-ot-request-outlet]');
+  await go(page, '/?code=SV-RQ01-DEMO', 'Proposal awaiting your decision');
+  assert.equal(new URL(page.url()).searchParams.has('code'), false);
+  assert.equal(await btn(page, 'MTO Request').getAttribute('aria-pressed'), 'true');
+  assert.deepEqual(await request.locator('[data-request-action]').evaluateAll(nodes => nodes.map(n => n.dataset.requestAction)),
+    ['confirm', 'ship', 'more', 'cancel']);
+  assert.match(await request.innerText(), /Proposal held until[\s\S]*Display cabinet[\s\S]*Sea DDP/i);
+  await request.getByRole('radio', { name: /Air DDP/ }).check();
+  await btn(request, 'Save shipping choice').click();
+  await page.getByText('Request updated.', { exact: true }).waitFor();
+  assert.ok(await request.getByRole('radio', { name: /Air DDP/ }).isChecked());
+  await request.getByRole('checkbox', { name: /Display cabinet/ }).check();
+  await btn(request, 'Confirm selection').click();
+  await request.getByRole('heading', { name: 'Confirmed · payment pending' }).waitFor();
+  assert.equal(await request.getByRole('link', { name: 'Continue to payment' }).count(), 1);
+  await collect();
+
+  await go(page, '/?code=SV-RQ02-DEMO', 'Research in progress');
+  assert.match(await request.innerText(), /Up to 3 business days \(72h\) Research Processing Days/);
+  await request.getByText('Request updates', { exact: true }).click();
+  assert.ok(await request.getByText(/reviewing non-food materials/).isVisible());
+  await btn(request, 'Cancel request').click();
+  await request.getByRole('heading', { name: 'Request closed' }).waitFor();
+  assert.equal(await request.locator('[data-request-action], [data-ot-payment]').count(), 0);
+  await collect();
+
+  await go(page, '/?code=SV-RQ03-DEMO', 'Request closed');
+  assert.equal(await request.locator('[data-request-action], [data-ot-payment]').count(), 0);
+  await collect();
+
+  await go(page, '/?code=SV-RQ04-DEMO', 'Order processing');
+  assert.ok(await request.getByRole('heading', { name: '#SV10481' }).isVisible());
+  assert.equal(await request.getByRole('heading', { name: 'No tracking records in this view' }).count(), 0);
+  assert.equal(await request.locator('[data-request-action], [data-ot-payment]').count(), 0);
+  assert.match(await stage(page).first().innerText(), /Vessel Departed/);
+  await checkHelp(page, btn(request, 'Customer care'), /#SV10481\s+Shipping choice: Sea DDP\s+Latest published status: Vessel Departed/);
+  await collect();
+
+  await go(page, '/?mode=request', 'Look up a studio request');
+  await page.getByLabel('Request code or codes').fill('SV-RQ01-DEMO, SV-RQ03-DEMO');
+  await btn(page, 'Find request').click();
+  await request.getByRole('heading', { name: 'Matching requests' }).waitFor();
+  await btn(request, 'SV-RQ03-DEMO').click();
+  await request.getByRole('heading', { name: 'Request closed' }).waitFor();
+  await collect();
+
+  await go(page, '/?code=SV-RQ01-DEMO&outcome=conflict', 'Proposal awaiting your decision');
+  await btn(request, 'Cancel request').click();
+  await page.getByText(/This request has changed/).waitFor();
+  assert.equal(await request.locator('[data-request-action]').count(), 4);
+  await collect();
+
+  await page.goto(portal + '/?code=SV-RQ01-DEMO&outcome=limited');
+  await page.getByText(/45 seconds/).waitFor();
   await collect();
   return samples;
 }
@@ -345,19 +408,15 @@ try {
   }
 
   const shots = [
-    [sizes[0], '/', '#SV10481', '01-sea-1440'],
-    [sizes[0], '/?case=split', '#SV10483', '02-split-1440'],
-    [sizes[1], '/?case=split', '#SV10483', '03-4k-3840'],
-    [sizes[2], '/?case=air', '#SV10482', '04-mobile-375'],
-    [sizes[0], '/?case=new-order&outcome=exception', '#SV10486', '05-new-order-exception-help'],
+    [sizes[0], '/?code=SV-RQ01-DEMO', 'Proposal awaiting your decision', '01-request-decision-1440'],
+    [sizes[0], '/?code=SV-RQ04-DEMO', 'Order processing', '02-request-linked-1440'],
+    [sizes[2], '/?case=air', '#SV10482', '03-mobile-375'],
   ];
   const pixels = [];
   for (const [size, path, heading, name] of shots) {
     const context = await contextFor(size);
     const page = await context.newPage();
     await go(page, path, heading);
-    if (name === '02-split-1440') await parcel(page).nth(1).getByText('Parcel contents', { exact: true }).click();
-    if (name === '05-new-order-exception-help') await btn(page.locator('.sv-ot-exception'), 'Customer care').click();
     await saveShot(page, name, size.width !== 3840);
     const png = await readFile(resolve(output, name + '.png'));
     const counts = await page.evaluate(async base64 => {
@@ -381,7 +440,7 @@ try {
   }
   await writeFile(resolve(output, 'browser-evidence.json'), JSON.stringify({ browser: browser.version(), rows, pixels }, null, 2) + '\n');
   assert.ok(pixels.every(shot => shot.white === 0), JSON.stringify(pixels));
-  assert.ok(rows.every(row => row.cls === 0 && row.p95 <= 65 && row.unwaived === 0), 'R1 performance matrix did not pass');
+  assert.ok(rows.every(row => row.cls === 0 && row.p95 <= 65 && row.unwaived === 0 && row.frozen === 0), 'R2 performance matrix did not pass');
 } finally {
   await browser?.close();
   server.kill();

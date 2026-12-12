@@ -1,6 +1,17 @@
 (() => {
   'use strict';
 
+  const adapter = globalThis.SVOrderTrackingAdapter;
+  const requestStages = {
+    SUBMITTED: 'Request received', RESEARCHING: 'Research in progress',
+    AWAITING_DECISION: 'Proposal awaiting your decision', CONFIRMED_UNPAID: 'Confirmed · payment pending',
+    ORDER_PROCESSING: 'Order processing', CLOSED_CANCELLED: 'Request closed',
+  };
+  const terminalRequests = new Set(['declined', 'declined_by_user', 'cancelled', 'closed', 'paid', 'processing', 'dispatched']);
+  const actionLabels = {
+    confirm: 'Confirm selection', ship: 'Save shipping choice', more: 'Request more options',
+    cancel: 'Cancel request', decline: 'Decline request', reopen: 'Reopen request',
+  };
   const routes = { us: 'en-us', gb: 'en-gb', ca: 'en-ca' };
   const currencies = { us: 'USD', gb: 'GBP', ca: 'CAD' };
   const orderPattern = /^#?[a-z0-9][a-z0-9-]{0,63}$/i;
@@ -11,6 +22,12 @@
     NOT_FOUND: ['We couldn’t verify this order', 'Check the order number and verification detail from checkout, then try again.'],
     RATE_LIMITED: ['Please wait before trying again', 'Tracking has received too many requests. Try again later or contact customer care.'],
     UNAVAILABLE: ['Tracking is temporarily unavailable', 'Try again or contact customer care for an update.'],
+    INVALID_REQUEST: ['Check your lookup details', 'Review the details and try again.'],
+    UNSUPPORTED_MEDIA: ['Tracking could not complete the lookup', 'Try again later or contact customer care.'],
+    CONFLICT: ['This request has changed', 'Review the refreshed request before choosing another action.'],
+    INVALID_CODE: ['Check the request code', 'Enter up to 12 comma-separated codes in the format SV-XXXX-XXXX.'],
+    REQUEST_MISSING: ['We couldn’t find this request', 'Check the request code and try again.'],
+    ACTION_REFRESH: ['Update received', 'Reload the request to check its current status before submitting another action.'],
   };
   const shippingModes = {
     SEA_ONLY: 'Sea DDP', AIR_ONLY: 'Air DDP', COMBINED_SEA: 'Combined Sea DDP',
@@ -20,7 +37,7 @@
     SEA_ONLY: 'DDP_SEA', AIR_ONLY: 'DDP_AIR', COMBINED_SEA: 'DDP_SEA', COMBINED_AIR: 'DDP_AIR',
   };
   const commonMilestones = {
-    HANDED_TO_CARRIER: 'Handed to Carrier', CUSTOMS_CLEARED: 'Customs Cleared',
+    ORDER_PLACED: 'Order Placed', HANDED_TO_CARRIER: 'Handed to Carrier', CUSTOMS_CLEARED: 'Customs Cleared',
     OUT_FOR_DELIVERY: 'Out for Delivery', ARRIVED: 'Arrived',
   };
   const routeMilestones = {
@@ -41,6 +58,8 @@
     ['TOLERANCE_QC', 'Tolerance QC'],
     ['DISPATCH_HANDOVER', '7-Day Dispatch Handover'],
   ];
+
+  const nextTask = () => new Promise(resolve => setTimeout(resolve, 0));
 
   function text(value, fallback = '') {
     return typeof value === 'string' && value.length ? value : fallback;
@@ -89,29 +108,22 @@
   function publishedMilestones(parcel, lane) {
     const labels = { ...commonMilestones, ...routeMilestones[lane] };
     const published = new Map();
-    for (const entry of parcel.milestones ?? parcel.carrierEvents ?? []) {
+    for (const entry of parcel.milestones || []) {
       if (entry.synced !== true || !Object.hasOwn(labels, entry.code)) continue;
       published.set(entry.code, { ...entry, label: labels[entry.code] });
     }
-    const arrived = published.get('ARRIVED');
-    published.delete('ARRIVED');
-    return { middle: Array.from(published.values()), arrived };
+    return Array.from(published.values());
   }
 
-  function shippingTrack(placedAt, market, middle, arrived) {
-    const steps = [
-      { code: 'ORDER_PLACED', label: 'Order Placed', at: placedAt },
-      ...middle,
-      arrived || { code: 'ARRIVED', label: 'Arrived' },
-    ];
-    const current = steps.length - (arrived ? 1 : 2);
+  function shippingTrack(steps, market) {
     const track = element('ol', 'sv-ot-track sv-ot-track--shipment');
     track.setAttribute('aria-label', 'Published shipment milestones');
+    const current = steps.length - 1;
     for (const [index, entry] of steps.entries()) {
-      const step = element('li', index < current ? 'is-complete' : index === current ? 'is-current' : '', entry.label);
+      const step = element('li', index < current ? 'is-complete' : 'is-current', entry.label);
       step.dataset.otMilestone = entry.code;
       if (index === current) step.setAttribute('aria-current', 'step');
-      const meta = [formatDate(entry.at, market, entry.code !== 'ORDER_PLACED'), text(entry.location)].filter(Boolean);
+      const meta = [formatDate(entry.at, market, true), text(entry.location)].filter(Boolean);
       if (meta.length) step.append(element('small', 'sv-ot-node-meta', meta.join(' · ')));
       track.append(step);
     }
@@ -188,19 +200,20 @@
     return head;
   }
 
-  function parcelCard(parcel, order, selectedLane) {
+  function parcelCard(parcel, order, selectedLane, split) {
     const card = element('article', 'sv-ot-card sv-ot-card--parcel');
-    const { market, placedAt } = order;
+    const { market } = order;
     const lane = selectedLane || parcel.lane;
-    const { middle, arrived } = publishedMilestones(parcel, lane);
-    const status = arrived?.label || middle.at(-1)?.label || 'Order Placed';
+    const milestones = publishedMilestones(parcel, lane);
+    const status = milestones.at(-1)?.label || 'Awaiting a published update';
     const exception = parcel.stageCode === 'EXCEPTION';
-    const trackingNumber = parcel.trackingSynced === true ? text(parcel.trackingNumber) : '';
+    const handedOver = milestones.some(entry => entry.code === 'HANDED_TO_CARRIER');
+    const trackingNumber = handedOver ? text(parcel.trackingNumber) : '';
     const trackingUrl = trackingNumber && text(parcel.trackingUrl);
     const laneLabel = { DDP_AIR: 'Air DDP', DDP_SEA: 'Sea DDP' }[lane] || 'DDP shipment';
+    card.append(cardHeading(split ? laneLabel : 'Shipment', split ? text(parcel.label, parcel.parcelId) : laneLabel + ' Parcel'));
+    if (milestones.length) card.append(shippingTrack(milestones, market));
     card.append(
-      cardHeading(laneLabel, text(parcel.label, parcel.parcelId)),
-      shippingTrack(placedAt, market, middle, arrived),
       metadata([
         ['Status', status], ['Estimated delivery', parcel.etaWindow], ['Carrier', parcel.carrierName],
         ['Tracking reference', trackingNumber], ['Duties', parcel.dutiesPaid === true ? 'Paid' : ''],
@@ -230,10 +243,10 @@
       card.append(controls);
     }
     const events = element('ol', 'sv-ot-events');
-    for (const event of [...middle, arrived].filter(Boolean)) {
+    for (const event of [...milestones, ...parcel.carrierEvents]) {
       const line = element('li');
-      line.append(element('strong', '', event.label));
-      const context = [formatDate(event.at, market, true), text(event.location), text(event.detail)].filter(Boolean);
+      line.append(element('strong', '', event.label || text(event.detail)));
+      const context = [formatDate(event.at, market, true), text(event.location), event.label && text(event.detail)].filter(Boolean);
       if (context.length) line.append(element('p', '', context.join(' · ')));
       events.append(line);
     }
@@ -245,7 +258,7 @@
       const amount = /^(?:CA?\$|[\$£])[0-9]+(?:,[0-9]{3})*\.[0-9]{2}$/.test(item.unitDisplay) ? item.unitDisplay : '';
       items.append(element('li', '', [item.qty + ' × ' + title, amount].filter(Boolean).join(' · ')));
     }
-    if (events.children.length) card.append(details('Carrier updates', events));
+    if (events.children.length && (handedOver || parcel.carrierEvents.length)) card.append(details('Carrier updates', events));
     if (items.children.length) card.append(details('Parcel contents', items));
     return card;
   }
@@ -289,15 +302,21 @@
       ['Market', market.toUpperCase() + ' / ' + order.currency], ['Shipping choice', shippingModes[order.shippingMode]],
     ]), controls);
     wrap.append(summary);
-    if (order.fulfillmentMode === 'COMBINE_NON_AIR') {
-      wrap.append(element('p', 'sv-ot-notice', 'Standard items are reserved at our affiliated Dongguan hub to ship in the same parcel when your MTO item is ready.'));
+    if (order.combineNonAirNotice && ['COMBINED_SEA', 'COMBINED_AIR'].includes(order.shippingMode)) {
+      wrap.append(element('p', 'sv-ot-notice', order.combineNonAirNotice));
     }
-    if (split) wrap.append(element('p', 'sv-ot-notice sv-ot-split', 'Split by checkout shipping choice'));
+    if (split) {
+      const reasons = [...new Set(displayedParcels.map(parcel => text(parcel.splitReason)).filter(Boolean))];
+      wrap.append(element('p', 'sv-ot-notice sv-ot-split', reasons.join(' · ') || 'Split by checkout shipping choice'));
+    }
     if (inconsistent) wrap.append(element('p', 'sv-ot-notice', 'The shipping choice is awaiting confirmation. Refresh status or contact customer care.'));
     const cards = element('div', split ? 'sv-ot-cards sv-ot-cards--split' : 'sv-ot-cards');
-    for (const parcel of displayedParcels) cards.append(parcelCard(parcel, order, selectedLane));
+    for (const parcel of displayedParcels) cards.append(parcelCard(parcel, order, selectedLane, split));
     for (const job of mtoJobs) cards.append(studioCard(job, market, images));
-    const empty = message('No tracking records in this view', '');
+    const empty = message('No tracking records in this view',
+      'Tracking will appear when the first fulfillment update is available.');
+    empty.hidden = cards.children.length > 0;
+    cards.hidden = !empty.hidden;
     wrap.append(cards, empty);
     return { wrap, cards, empty, parcels: Array.from(cards.children).slice(0, displayedParcels.length) };
   }
@@ -307,64 +326,155 @@
       nested.every(field => records(record[field])));
   }
 
-  function responseState(payload) {
-    if (payload?.ok === true && payload.code === 'QUEUED_SYNC') return { code: 'QUEUED_SYNC' };
-    if (payload?.ok === false && ['NOT_FOUND', 'RATE_LIMITED'].includes(payload.code)) return { code: payload.code };
+  function orderProjection(payload) {
     const order = payload?.order;
-    if (payload?.ok === true && payload.code === 'FOUND' && Object.hasOwn(currencies, order?.market) &&
-        order.currency === currencies[order.market] && orderPattern.test(text(order.orderNumber)) &&
-        records(payload.parcels, ['items', 'carrierEvents']) &&
-        payload.parcels.every(parcel => parcel.milestones === undefined || records(parcel.milestones)) &&
-        records(payload.mtoJobs)) {
-      return { code: 'FOUND', payload };
-    }
-    return { code: 'UNAVAILABLE' };
+    return Object.hasOwn(currencies, order?.market) &&
+      order.currency === currencies[order.market] && orderPattern.test(text(order.orderNumber)) &&
+      records(payload.parcels, ['items', 'carrierEvents', 'milestones']) &&
+      records(payload.mtoJobs);
   }
 
-  function workerTransport(endpoint) {
-    if (!endpoint) return null;
-    let url;
+  function requestProjection(payload, expectedCode) {
+    const model = payload?.request;
+    return model?.code === expectedCode && model.code === payload.code &&
+      model.status === payload.status && Object.hasOwn(requestStages, model.stageGroup) &&
+      Object.hasOwn(currencies, model.market) && model.currency === currencies[model.market] &&
+      records(model.items) && records(model.shipOptions) && records(payload.events) &&
+      Array.isArray(payload.allowedActions) &&
+      (payload.linkedOrder === null || (['paid', 'processing', 'dispatched', 'closed'].includes(model.status) &&
+        orderProjection(payload.linkedOrder)));
+  }
+
+  function lookupNote(state) {
+    const [title, note] = searchStatus[state.code] || searchStatus.UNAVAILABLE;
+    if (state.code !== 'RATE_LIMITED' || !state.retryAfter) return [title, note];
+    const value = state.retryAfter;
+    return [title, value < 60 ? 'Please try again in about ' + value + ' seconds.' :
+      'Please try again in about ' + Math.ceil(value / 60) + ' minutes.'];
+  }
+
+  function money(minor, currency) {
+    if (!Number.isSafeInteger(minor) || minor < 0) return '';
+    return ({ USD: '$', GBP: '£', CAD: 'CA$' })[currency] + (minor / 100).toFixed(2);
+  }
+
+  function httpsLink(label, value, className = 'sv-ot-carrier') {
+    if (!value) return null;
     try {
-      url = new URL(endpoint, location.origin);
-      if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash) return null;
+      const url = new URL(value);
+      if (url.protocol !== 'https:' || url.username || url.password) return null;
+      const link = element('a', className, label);
+      link.href = url.href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      return link;
     } catch {
       return null;
     }
-    return async (request, signal) => {
-      const response = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        credentials: url.origin === location.origin ? 'same-origin' : 'omit',
-        cache: 'no-store',
-        redirect: 'error',
-        referrerPolicy: 'no-referrer',
-        body: JSON.stringify(request),
-        signal,
-      });
-      if (response.status === 429) return { ok: false, code: 'RATE_LIMITED' };
-      if ([401, 403, 404].includes(response.status)) return { ok: false, code: 'NOT_FOUND' };
-      if (!response.ok) throw new Error('Tracking lookup failed');
-      return response.json();
-    };
   }
 
-  async function lookup(transport, request, controller) {
-    let timer;
-    try {
-      const deadline = new Promise(resolve => {
-        timer = setTimeout(() => {
-          resolve({ code: 'TIMEOUT' });
-          controller.abort();
-        }, 3000);
-      });
-      const pending = transport ? Promise.resolve()
-        .then(() => transport(request, controller.signal))
-        .then(payload => responseState(payload))
-        .catch(() => ({ code: 'UNAVAILABLE' })) : { code: 'UNAVAILABLE' };
-      return await Promise.race([pending, deadline]);
-    } finally {
-      clearTimeout(timer);
+  function requestCard(payload) {
+    const model = payload.request;
+    const actions = terminalRequests.has(model.status) ? [] :
+      [...new Set(payload.allowedActions)].filter(action => adapter.actionNames.has(action));
+    const card = element('article', 'sv-ot-card sv-ot-request');
+    card.append(element('p', 'sv-ot-kicker', 'MTO Request'),
+      element('h2', '', requestStages[model.stageGroup]));
+    if (model.summaryText) card.append(element('p', 'sv-ot-request-summary', model.summaryText));
+    if (model.kind === 'new' && model.stageGroup === 'RESEARCHING') {
+      card.append(element('p', 'sv-ot-request-summary', 'Up to 3 business days (72h) Research Processing Days'));
     }
+    card.append(metadata([
+      ['Market', model.market.toUpperCase() + ' / ' + model.currency],
+      ['Contact', /^[^@\s]\*{3}@[^@\s]+$/.test(model.emailMasked) ? model.emailMasked : ''], ['Proposal held until', formatDate(model.holdUntil, model.market, true)],
+      ['Reply by', formatDate(payload.reply_by, model.market, true)],
+      ['Updated', formatDate(model.updatedAt, model.market, true)],
+    ], 'sv-ot-card-meta'));
+
+    if (model.items.length) {
+      const group = element('fieldset', 'sv-ot-request-fields');
+      group.append(element('legend', '', 'Proposed items'));
+      for (const item of model.items) {
+        const row = element('div', 'sv-ot-proposal');
+        const label = element('label');
+        if (actions.includes('confirm') && !item.alt) {
+          const check = element('input');
+          check.type = 'checkbox';
+          check.name = 'accepted';
+          check.value = item.id;
+          check.checked = item.accepted === true;
+          label.append(check);
+        }
+        label.append(element('span', '', item.qty + ' × ' + item.title));
+        row.append(label, element('span', '', money(item.priceMinor, model.currency)));
+        if (item.alt) row.append(element('span', 'sv-ot-node-meta', 'Alternative'));
+        const notes = [item.materials, ...(Array.isArray(item.funcs) ? item.funcs : [])].filter(Boolean);
+        if (notes.length) row.append(element('span', 'sv-ot-node-meta', notes.join(' · ')));
+        const link = httpsLink('View item', item.url);
+        if (link) row.append(link);
+        for (const [index, value] of (Array.isArray(item.images) ? item.images : []).entries()) {
+          const photo = httpsLink('Item photo ' + (index + 1), value);
+          if (photo) row.append(photo);
+        }
+        group.append(row);
+      }
+      card.append(group);
+    }
+
+    if (model.shipOptions.length) {
+      const group = element('fieldset', 'sv-ot-request-fields');
+      group.append(element('legend', '', 'Shipping options'));
+      for (const shipping of model.shipOptions) {
+        const option = element('label', 'sv-ot-proposal');
+        if (actions.includes('ship')) {
+          const radio = element('input');
+          radio.type = 'radio';
+          radio.name = 'shipChoice';
+          radio.value = shipping.id;
+          radio.checked = shipping.id === model.shipChoice;
+          option.append(radio);
+        }
+        option.append(element('span', '', [shipping.label, money(shipping.priceMinor, model.currency), shipping.eta]
+          .filter(Boolean).join(' · ')));
+        group.append(option);
+      }
+      card.append(group);
+    }
+    if (actions.includes('more')) {
+      const label = element('label', 'sv-ot-request-note', 'Note for the studio (optional)');
+      const note = element('textarea');
+      note.name = 'note';
+      note.maxLength = 800;
+      label.append(note);
+      card.append(label);
+    }
+
+    const controls = element('div', 'sv-ot-actions');
+    for (const action of actions) {
+      const control = button(actionLabels[action], 'request-action');
+      control.dataset.requestAction = action;
+      controls.append(control);
+    }
+    if (!terminalRequests.has(model.status)) {
+      const pay = httpsLink('Continue to payment', model.payUrl, 'sv-ot-carrier');
+      if (pay) {
+        pay.dataset.otPayment = '';
+        controls.append(pay);
+      }
+    }
+    if (controls.children.length) card.append(controls);
+
+    if (payload.events.length) {
+      const history = element('ol', 'sv-ot-events');
+      for (const event of payload.events) {
+        const entry = element('li');
+        entry.append(element('strong', '', formatDate(event.at, model.market, true)),
+          element('p', '', text(event.public_note)));
+        history.append(entry);
+      }
+      card.append(details('Request updates', history));
+    }
+    return card;
   }
 
   function supportContext(payload, code, orderNumber) {
@@ -372,8 +482,8 @@
     const { order, parcels } = payload;
     const choice = shipping(parcels, order.shippingMode);
     const details = choice.parcels.map(parcel => {
-      const { middle, arrived } = publishedMilestones(parcel, choice.selectedLane || parcel.lane);
-      const label = arrived?.label || middle.at(-1)?.label || 'Order Placed';
+      const milestones = publishedMilestones(parcel, choice.selectedLane || parcel.lane);
+      const label = milestones.at(-1)?.label || 'No published shipment milestone';
       return label + (parcel.stageCode === 'EXCEPTION' ? ' (shipment exception)' : '');
     });
     return {
@@ -424,37 +534,187 @@
   }
 
   function mount(root) {
-    const form = root.querySelector('form');
+    const form = root.querySelector('[data-ot-order-form]');
+    const requestForm = root.querySelector('[data-ot-request-form]');
+    const requestField = requestForm.elements.requestCodes;
+    const requestOutlet = root.querySelector('[data-ot-request-outlet]');
+    const requestFeedback = root.querySelector('[data-ot-request-feedback]');
+    const mainHelp = root.querySelector('[data-ot-help]');
     const submit = form.querySelector('button[type=submit]');
     const factor = form.elements.verification;
     const outlet = root.querySelector('[data-ot-outlet]');
     const announcement = root.querySelector('[data-ot-announcement]');
     const demo = root.closest('[data-ot-preview]') ? window.SVOrderTrackingPreview : null;
-    const transport = demo?.transport || workerTransport(root.dataset.lookupEndpoint);
-    const postalEnabled = Boolean(demo);
+    const workerBase = (root.dataset.svWorkerBase || '').trim();
+    const transport = workerBase ? adapter.worker(workerBase) : demo?.transport;
+    const postalEnabled = !workerBase && Boolean(demo);
     const marketPath = location.pathname.match(/^\/en-(us|gb|ca)(?:\/|$)/)?.[1] || 'us';
     const market = demo?.market || marketPath;
     const images = new Map([
       ['sv-mto-wall-niche-card-1x1', root.dataset.thumbNiche],
       ['mto-card-p504-4000k', root.dataset.thumbCounterMat],
     ]);
-    const modeFromUrl = () => new URLSearchParams(location.search).get('mode') === 'mto' ? 'mto' : 'all';
+    const modeFromUrl = () => {
+      const query = new URLSearchParams(location.search);
+      if (query.has('code') || query.get('mode') === 'request') return 'request';
+      return query.get('mode') === 'mto' ? 'mto' : 'all';
+    };
     let mode = modeFromUrl();
     let state = { code: 'IDLE' };
     let submittedNumber = '';
     let activeLookup;
     let lookupMode;
     let renderedOrder;
+    let requestPayload;
+    let requestController;
+    let requestBusy = false;
     if (!postalEnabled) {
       root.querySelector('[data-ot-factor-label]').textContent = 'Email';
       factor.type = 'email';
       factor.autocomplete = 'email';
     }
 
-    function render() {
+    function viewVisibility() {
+      const requestMode = mode === 'request';
+      const hide = (node, hidden) => { if (node.hidden !== hidden) node.hidden = hidden; };
+      hide(form, requestMode);
+      hide(outlet, requestMode);
+      hide(requestForm, !requestMode);
+      hide(requestOutlet, !requestMode);
+      hide(requestFeedback, !requestMode);
       for (const toggle of root.querySelectorAll('[data-ot-mode]')) {
-        toggle.setAttribute('aria-pressed', String(toggle.dataset.otMode === mode));
+        const pressed = String(toggle.dataset.otMode === mode);
+        if (toggle.getAttribute('aria-pressed') !== pressed) toggle.setAttribute('aria-pressed', pressed);
       }
+      hide(mainHelp, requestMode ? Boolean(requestPayload?.linkedOrder) : !['IDLE', 'LOADING'].includes(state.code));
+    }
+
+    function requestNotice(code, retryAfter) {
+      const [title, note] = lookupNote({ code: code === 'NOT_FOUND' ? 'REQUEST_MISSING' : code, retryAfter });
+      requestFeedback.textContent = title + ' · ' + note;
+    }
+
+    function updateRequest(payload, focus = false) {
+      requestPayload = payload;
+      const card = requestCard(payload);
+      const linked = payload.linkedOrder ? orderResult(payload.linkedOrder, images).wrap : null;
+      requestOutlet.replaceChildren(card, ...(linked ? [linked] : []));
+      if (focus) {
+        const heading = card.querySelector('h2');
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+      }
+      viewVisibility();
+    }
+
+    function setRequestBusy(value) {
+      requestBusy = value;
+      requestOutlet.setAttribute('aria-busy', String(value));
+      for (const control of root.querySelectorAll('[data-ot-request-form] button, [data-ot-request-outlet] button')) {
+        control.disabled = value;
+      }
+    }
+
+    async function fetchRequest(raw, preserve = false) {
+      const codes = [...new Set(raw.split(',').map(code => code.trim().toUpperCase()))];
+      if (codes.length > 12 || codes.some(code => !adapter.requestCode.test(code))) {
+        requestNotice('INVALID_CODE');
+        return;
+      }
+      requestController?.abort();
+      const controller = new AbortController();
+      requestController = controller;
+      if (!preserve) {
+        requestPayload = undefined;
+        requestOutlet.replaceChildren(message('Looking up your request', 'Checking for the latest studio update.'));
+      }
+      viewVisibility();
+      setRequestBusy(true);
+      requestFeedback.textContent = '';
+      const isList = codes.length > 1;
+      const result = await adapter.run(transport, isList ? 'mine' : 'request',
+        isList ? { codes } : { code: codes[0] }, controller);
+      if (requestController !== controller || mode !== 'request') return;
+      setRequestBusy(false);
+      if (result.code === 'OK' && !isList && requestProjection(result.payload, codes[0])) {
+        updateRequest(result.payload);
+        return;
+      }
+      if (result.code === 'OK' && isList && records(result.payload?.requests)) {
+        const list = element('ul', 'sv-ot-request-list');
+        for (const item of result.payload.requests) {
+          if (!codes.includes(item.code)) continue;
+          const row = element('li');
+          const open = button(item.code, 'open-request');
+          open.dataset.requestCode = item.code;
+          row.append(open, element('span', '', [text(item.label), formatDate(item.created_at, market)].filter(Boolean).join(' · ')));
+          list.append(row);
+        }
+        if (list.children.length) {
+          const card = message('Matching requests', 'Choose a request to view its details.');
+          card.append(list);
+          requestOutlet.replaceChildren(card);
+          return;
+        }
+      }
+      if (!preserve || result.code === 'NOT_FOUND') {
+        requestPayload = undefined;
+        requestOutlet.replaceChildren(message('Look up a studio request', 'The request code appears in your studio confirmation.'));
+        viewVisibility();
+      }
+      requestNotice(result.code === 'OK' ? (isList ? 'NOT_FOUND' : 'UNAVAILABLE') : result.code, result.retryAfter);
+    }
+
+    async function submitRequestAction(action, card) {
+      if (requestBusy || !requestPayload?.allowedActions.includes(action) || terminalRequests.has(requestPayload.request.status)) return;
+      const code = requestPayload.request.code;
+      const parameters = { action, code };
+      if (action === 'confirm') {
+        parameters.accepted = [...card.querySelectorAll('input[name=accepted]:checked')].map(node => Number(node.value));
+        if (!parameters.accepted.length) {
+          requestFeedback.textContent = 'Choose at least one proposed item to confirm.';
+          return;
+        }
+      }
+      if (action === 'ship') {
+        parameters.option = card.querySelector('input[name=shipChoice]:checked')?.value;
+        if (parameters.option === undefined) {
+          requestFeedback.textContent = 'Choose a shipping option first.';
+          return;
+        }
+      }
+      if (action === 'more') parameters.note = card.querySelector('textarea')?.value.trim();
+      const controller = new AbortController();
+      requestController = controller;
+      setRequestBusy(true);
+      requestFeedback.textContent = '';
+      const result = await adapter.run(transport, 'action', parameters, controller);
+      if (requestController !== controller || mode !== 'request') return;
+      if (['OK', 'CONFLICT', 'TIMEOUT', 'NOT_FOUND', 'UNAVAILABLE'].includes(result.code)) {
+        const reconciliation = controller.signal.aborted ? new AbortController() : controller;
+        requestController = reconciliation;
+        const fresh = await adapter.run(transport, 'request', { code }, reconciliation);
+        if (requestController !== reconciliation || mode !== 'request') return;
+        setRequestBusy(false);
+        if (fresh.code === 'OK' && requestProjection(fresh.payload, code)) {
+          updateRequest(fresh.payload, true);
+          if (result.code === 'OK') requestFeedback.textContent = 'Request updated.';
+          else requestNotice(result.code, result.retryAfter);
+        } else {
+          requestPayload = undefined;
+          requestOutlet.replaceChildren(message('Reload your studio request', 'Use Find request to check its latest status.'));
+          viewVisibility();
+          requestNotice(result.code === 'OK' ? 'ACTION_REFRESH' : result.code, result.retryAfter);
+        }
+        return;
+      }
+      setRequestBusy(false);
+      requestNotice(result.code, result.retryAfter);
+    }
+
+    function render() {
+      viewVisibility();
+      if (mode === 'request') return;
       outlet.setAttribute('aria-busy', String(state.code === 'LOADING'));
       submit.disabled = state.code === 'LOADING';
       if (state.code === 'IDLE') {
@@ -479,7 +739,7 @@
       }
       if (state.code === 'LOADING' && renderedOrder) return;
       const loading = state.code === 'LOADING';
-      const [title, note] = loading ? ['Looking up your order', 'Checking for the latest fulfillment update.'] : searchStatus[state.code];
+      const [title, note] = loading ? ['Looking up your order', 'Checking for the latest fulfillment update.'] : lookupNote(state);
       const panel = message(title, note);
       if (!loading) {
         if (state.code !== 'RATE_LIMITED') panel.append(button('Try again', 'retry'));
@@ -490,9 +750,15 @@
 
     function changeMode(next) {
       if (mode === next) return;
+      if (mode === 'request') {
+        requestController?.abort();
+        requestController = undefined;
+        setRequestBusy(false);
+        if (!requestPayload) requestOutlet.replaceChildren(message('Look up a studio request', 'Enter the code from your studio confirmation.'));
+      }
       mode = next;
       render();
-      announcement.textContent = mode === 'mto' ? 'MTO Studio view' : 'All Orders view';
+      announcement.textContent = mode === 'request' ? 'MTO Request view' : mode === 'mto' ? 'MTO Studio view' : 'All Orders view';
       if (mode === 'all' && lookupMode === 'mto' && ['LOADING', 'FOUND'].includes(state.code)) {
         void search();
       }
@@ -522,39 +788,92 @@
       announcement.textContent = 'Looking up your order.';
       const auth = email ? { email: verification } : { postalSuffix };
       lookupMode = mode;
-      const result = await lookup(transport, { orderNumber, ...auth, mode: lookupMode, market }, controller);
+      const response = await adapter.run(transport, 'order', { orderNumber, ...auth, mode: lookupMode, market }, controller);
+      if (response.code === 'TIMEOUT') await nextTask();
       if (activeLookup !== controller) return;
+      const result = response.code === 'OK' ?
+        (orderProjection(response.payload) ? { code: 'FOUND', payload: response.payload } : { code: 'UNAVAILABLE' }) : response;
       state = result;
       if (!refresh || !previous || result.code !== 'FOUND' ||
           JSON.stringify(previous) !== JSON.stringify(result.payload)) renderedOrder = undefined;
       render();
-      announcement.textContent = state.code === 'FOUND' ? 'Order tracking loaded.' : searchStatus[state.code][0];
+      announcement.textContent = state.code === 'FOUND' ? 'Order tracking loaded.' : lookupNote(state)[0];
     }
 
     form.addEventListener('submit', event => {
       event.preventDefault();
       void search(event.submitter);
     });
+    requestForm.addEventListener('submit', event => {
+      event.preventDefault();
+      void fetchRequest(requestField.value);
+    });
     factor.addEventListener('input', () => factor.setCustomValidity(''));
-    window.addEventListener('popstate', () => changeMode(modeFromUrl()));
+
+    function selectView(next, replace = false) {
+      const url = new URL(location.href);
+      url.searchParams.delete('code');
+      if (next === 'all') url.searchParams.delete('mode');
+      else url.searchParams.set('mode', next);
+      if (url.href !== location.href) history[replace ? 'replaceState' : 'pushState'](null, '', url);
+      changeMode(next);
+    }
+
+    function activateUrl() {
+      const url = new URL(location.href);
+      const code = url.searchParams.get('code');
+      if (code === null) {
+        changeMode(modeFromUrl());
+        return;
+      }
+      selectView('request', true);
+      const normalized = code.trim().toUpperCase();
+      requestField.value = normalized;
+      // Clear the query credential before starting the separate lookup task.
+      setTimeout(() => {
+        if (mode === 'request' && requestField.value === normalized && !requestBusy) void fetchRequest(normalized);
+      }, 0);
+    }
+
+    window.addEventListener('popstate', activateUrl);
     root.addEventListener('click', async event => {
       const toggle = event.target.closest('[data-ot-mode]');
       if (toggle) {
-        const url = new URL(location.href);
-        if (toggle.dataset.otMode === 'mto') url.searchParams.set('mode', 'mto');
-        else url.searchParams.delete('mode');
-        if (url.href !== location.href) history.pushState(null, '', url);
-        changeMode(toggle.dataset.otMode);
+        selectView(toggle.dataset.otMode);
+        return;
+      }
+      const link = event.target.closest('a');
+      if (demo && link?.hostname.endsWith('.example.test')) {
+        event.preventDefault();
+        const note = link.hasAttribute('data-ot-payment') ? 'Payment is disabled for this local fixture.' :
+          'External navigation is disabled for this local fixture.';
+        if (mode === 'request') requestFeedback.textContent = note;
+        else announcement.textContent = note;
         return;
       }
       const target = event.target.closest('[data-ot-action], [data-ot-help]');
       if (!target) return;
       const action = target.dataset.otAction;
+      if (action === 'open-request') {
+        requestField.value = target.dataset.requestCode;
+        void fetchRequest(requestField.value);
+        return;
+      }
+      if (action === 'request-action') {
+        void submitRequestAction(target.dataset.requestAction, target.closest('.sv-ot-request'));
+        return;
+      }
+      const linkedOrder = mode === 'request' ? requestPayload?.linkedOrder : null;
+      if (action === 'refresh' && mode === 'request') {
+        void fetchRequest(requestPayload.request.code, true);
+        return;
+      }
       if (action === 'retry' || action === 'refresh') {
         void search(target, action === 'refresh');
         return;
       }
       if (action === 'reset') {
+        if (mode === 'request') selectView('all');
         activeLookup?.abort();
         activeLookup = undefined;
         renderedOrder = undefined;
@@ -568,7 +887,7 @@
         return;
       }
       if (action === 'copy' || action === 'copy-tracking') {
-        const value = action === 'copy' ? state.payload?.order.orderNumber : target.dataset.trackingNumber;
+        const value = action === 'copy' ? (linkedOrder || state.payload)?.order.orderNumber : target.dataset.trackingNumber;
         if (!value) return;
         try {
           await navigator.clipboard.writeText(value);
@@ -579,11 +898,16 @@
         return;
       }
       const number = submittedNumber || form.elements.orderNumber.value.trim();
-      const details = supportContext(state.payload, state.code, orderPattern.test(number) ? number : '');
-      openSupport(root, state.payload?.order.market || market, details);
+      const payload = mode === 'request' ? linkedOrder : state.payload;
+      const details = mode === 'request' && !linkedOrder ?
+        { orderNumber: '', shippingMode: '', summary: requestStages[requestPayload?.request.stageGroup] || 'Studio request inquiry' } :
+        supportContext(payload, state.code, orderPattern.test(number) ? number : '');
+      openSupport(root, payload?.order.market || requestPayload?.request.market || market, details);
     });
+    requestOutlet.replaceChildren(message('Look up a studio request', 'Enter the code from your studio confirmation.'));
     render();
     submit.disabled = false;
+    activateUrl();
   }
 
   for (const root of document.querySelectorAll('[data-sv-order-tracking]')) mount(root);

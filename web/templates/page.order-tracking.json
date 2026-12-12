@@ -3,7 +3,7 @@
     "order_tracking_v2": {
       "type": "sv-page-order-tracking-v2",
       "settings": {
-        "lookup_endpoint": ""
+        "sv_endpoint_mto_status": ""
       }
     }
   },
