@@ -12,6 +12,7 @@
 <template data-sv-shell-script="components" data-sv-shell-src="{{ "sv-driver/fx/component/sv-fx-sfx2-components.js" | asset_url() }}"></template>
 <script defer src="{{ "sv-templates/sv-tpl-runtime.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-templates/sv-tpl-bundle.js" | asset_url() }}"></script>
+<script defer src="{{ "sv-templates/sv-atelier-shell.js" | asset_url() }}"></script>
 <script defer src="{{ "sv-model/space/sv-msp-ambient-boot.js" | asset_url() }}"></script>
 {{#component "sv-cdn-asset-map" /}}
 
@@ -30,6 +31,17 @@
 >
   <div class="sv-editorial-band">
     <p class="sv-bundle-kicker">BUNDLE BOX STUDIO · ONE CONTINUOUS STAGE</p>
+
+    <div class="sv-atelier-track">
+      <div aria-label="Routine Saving milestones">
+        <strong class="notranslate" translate="no">Routine Saving</strong>
+        <span data-sv-atelier-tier="3">3 · 5%</span>
+        <span data-sv-atelier-tier="4">4 · 8%</span>
+        <span data-sv-atelier-tier="6">6 · 10%</span>
+        <span data-sv-atelier-companion-progress aria-label="Complimentary companion progress">{{#if request.locale.iso_code == "en-CA"}}C$0.00{{#else if request.locale.iso_code == "en-GB" /}}£0.00{{#else /}}$0.00{{/if}} · 0/3</span>
+      </div>
+      <button type="button" class="sv-btn sv-btn--ghost notranslate" translate="no" data-sv-atelier-privilege>Privilege</button>
+    </div>
 
     <div class="sv-stage-fusion" data-sv-stage-fusion>
     <div
@@ -115,7 +127,7 @@
         </div>
         <div>
           <h3>Co-Ship Transparency</h3>
-          <p>7-Day Express Custom pieces finish in our Dongguan studio within 48h–7 days and ship together in one DDP parcel by default (or opt for split dispatch in Cart).</p>
+          <p>7-Day Dispatch Custom pieces finish in our Dongguan studio within 48h–7 days and ship together in one DDP parcel by default (or opt for split dispatch in Cart).</p>
         </div>
         <div>
           <h3>Canada Month-1 Selection</h3>
@@ -129,7 +141,7 @@
           <h3>Save 5% / 8% / 10% in One Duties-Paid Parcel</h3>
           <p><span translate="no" class="notranslate">Routine Saving</span> (5% / 8% / 10%) comes directly from single-box freight consolidation, never inflated flash sales.</p>
           <h3>Co-Ship Transparency</h3>
-          <p>7-Day Express Custom pieces finish in our Dongguan studio within 48h–7 days and ship together in one DDP parcel by default.</p>
+          <p>7-Day Dispatch Custom pieces finish in our Dongguan studio within 48h–7 days and ship together in one DDP parcel by default.</p>
         </div>
       </details>
     </div>

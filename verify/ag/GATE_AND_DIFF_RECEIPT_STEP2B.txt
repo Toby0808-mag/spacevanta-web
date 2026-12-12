@@ -1,0 +1,48 @@
+SPACE VANTA / STEP 2B
+BASE: fb8cad73df4dcf46b24fc063b693d746854c1163
+TARGET: ag/theme-v2-bedrock-deep
+STATUS: REVIEW_CANDIDATE_PERFORMANCE_OPEN
+
+Repository gate
+STRICT_HEX=1 bash scripts/check_gates.sh main HEAD ag/theme-v2-bedrock-deep
+OK: requests passed
+OK: model-gate passed
+OK: links passed
+OK: paths passed
+OK: round-gate passed
+OK: learning-log passed
+OK: delivery-manifest passed
+OK: global-scan passed
+OK: tools passed
+OK: code-checklist passed
+OK: 非最终版交付（无 FINAL.md），跳过最终版闸
+OK: tool-policy passed (ag/theme-v2-bedrock-deep, scanned 99 files)
+OK: gates passed (ag)
+
+Hard-diff verification
+10 hard-lock groups vs 92d00c6: 0 B.
+sv-eco-store.js vs afc19d3: 0 B.
+16 sealed Engine V2 files and both Vision driver files vs fb8cad7: 0 B.
+GLB/asset manifests and checksums vs fb8cad7: 0 B.
+Engine directory diff: renderer.js and source-v1.js only.
+
+Local browser evidence
+13 routes × 3 viewports. CLS 0.0000 in 39/39 latest recorded cells.
+Latest cells with p95 ≤65 ms: 37/39.
+Latest cells with zero post-FCP long tasks: 37/39.
+Earlier MTO 1x runs showed cold-entry excursions. The final shell uses a single poster mask and a solid dialog base. Raw runs, trace and baseline remain in the JSON.
+The 4x rows are diagnostic readings only. Shopline Live, full site brand-translation compliance and native iOS were not certified in this simulator.
+Screenshot pixels: 21/21 local captures contain zero pure white pixels.
+Bundle/MTO 1x lifecycle: peak single WebGL context and zero 500ms idle ticks. Three round trips per viewport, teardown returns tracked resources to zero.
+Engine units 8/8. Races 6/6.
+R2 fixture hash matches: 29/29. Bundle/MTO local R2 and pinned LOD2 fallback passed.
+Vision host-ready keyboard open passed on Home, Scene and Privilege. Vision animation and the early-coordinate probe remain Step 2C scope.
+Bundle and MTO SEO snapshots matched across four states; 0.0% drift.
+Fixture-backed Privilege: guest calibration, active=1 selection/claim handoff, air-only blocking and Canada non-food filtering.
+Mobile Z1: 62px, pinned to bottom, 16px operating panel clearance.
+
+Latest cells outside the performance bar
+/pages/mto 1440px  CLS 0.0000  p95 88ms  long tasks [69]
+/pages/mto 3840px  CLS 0.0000  p95 72ms  long tasks [64]
+
+Candidate is local and detached. Integration branch and main remain at their starting refs.

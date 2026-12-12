@@ -223,6 +223,128 @@
           return (mkt === 'en-gb' || mkt === 'en-ca') ? ('/' + mkt + '/pages/privilege') : '/pages/privilege';
         }
 
+        var slotSignature = '';
+        var pendingCompanion = null;
+        var slotFeedback = '';
+        var slotMarket = '';
+
+        function bundleShippingPrefs() {
+          var markers = (s.getSlice('cartView') || {}).markers || {};
+          return {
+            regularMethod: markers.regAir ? 'air' : 'sea',
+            mtoMethod: markers.mtoAir ? 'air' : 'sea',
+            mergeAllByAir: !!markers.mergeAllByAir,
+            combineNonAir: !!markers.combine
+          };
+        }
+
+        function renderAtelierCompanion(rta, summary, st, hub, claim) {
+          var paidCount = Number(summary.count || 0);
+          root.querySelectorAll('[data-sv-atelier-tier]').forEach(function (tier) {
+            var reached = paidCount >= Number(tier.dataset.svAtelierTier);
+            if (tier.hasAttribute('data-sv-reached') !== reached) tier.toggleAttribute('data-sv-reached', reached);
+          });
+          var progress = root.querySelector('[data-sv-atelier-companion-progress]');
+          var market = rta.resolveMarketContext(st.market);
+          var goal = s.formatMoney(0, st.market) + ' · ' + Math.min(paidCount, 3) + '/3';
+          if (progress && progress.textContent !== goal) {
+            progress.textContent = goal;
+            progress.setAttribute('aria-label', (market.workerMarket === 'ca' ? 'Studio Companion Perk' : 'Companion') + ' · ' + goal);
+          }
+          if (slotMarket !== st.market) {
+            slotMarket = st.market;
+            slotFeedback = '';
+          }
+          var pane = document.querySelector('[data-sv-atelier-companion]');
+          if (!pane) return;
+          var privilegeOpen = pane.parentElement.dataset.svAtelierTab === 'privilege';
+          var tierCode = String(hub?.entitlement?.tier_code || '');
+          var identified = !!claim || ['FREE_MEMBER', 'S2', 'S3'].includes(tierCode) || hub?.entitlement?.identified === true;
+          pane.hidden = !privilegeOpen && !identified;
+          if (pane.hidden) return;
+          var mctx = market;
+          var isCa = mctx.workerMarket === 'ca';
+          var label = isCa ? 'Studio Companion Perk' : 'S1 Companion';
+          var money = s.formatMoney(0, st.market);
+          var prefs = bundleShippingPrefs();
+          var paidSlots = summary.slots || [];
+          var samples = (hub?.samples || []).filter(function (sample) {
+            return sample && sample.sample_id && sample.active !== 0 && sample.active !== false &&
+              (!isCa || (sample.is_food === false && sample.ca_month1_food_lock === false));
+          });
+          var signature = JSON.stringify([privilegeOpen, st.market, paidCount, prefs, claim?.sample_id,
+            hub?.pending, samples.map(function (sample) { return sample.sample_id; }), slotFeedback, pendingCompanion]);
+          if (signature === slotSignature && pane.childElementCount) return;
+          slotSignature = signature;
+          pane.replaceChildren();
+          pane.dataset.svSlot = '7';
+          var header = document.createElement('strong');
+          header.textContent = (privilegeOpen ? 'Perks & Rules · ' : '') + '07 · ' + label + ' · ' + money;
+          pane.append(header);
+          if (!privilegeOpen) return;
+
+          var status = document.createElement('p');
+          status.setAttribute('role', 'status');
+          status.textContent = slotFeedback || (hub?.pending ? 'Checking companion availability…' :
+            samples.length ? 'Excluded from paid savings and Sea freight thresholds.' : 'Batch Calibration');
+          pane.append(status);
+          if (!samples.length) return;
+
+          var select = document.createElement('select');
+          select.setAttribute('aria-label', label);
+          select.append(new Option('Choose a companion', ''));
+          var firstCompatible = '';
+          samples.forEach(function (sample) {
+            var option = new Option(sample.title || sample.sample_id, sample.sample_id);
+            option.disabled = !rta.isCompanionLaneCompatible(sample, prefs, paidSlots);
+            if (option.disabled) option.text += ' · Air DDP only';
+            else if (!firstCompatible) firstCompatible = sample.sample_id;
+            select.append(option);
+          });
+          select.value = claim?.sample_id || firstCompatible;
+          if (!firstCompatible) status.textContent = 'Air-only companions cannot ship in this Sea box. No Sea-compatible alternative is available.';
+          else if (select.options[select.selectedIndex]?.disabled) {
+            select.value = firstCompatible;
+            status.textContent = 'Your previous companion requires Air. Choose a Sea-compatible alternative.';
+          }
+          var button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'sv-btn sv-btn--ghost';
+          button.textContent = pendingCompanion ? 'Checking…' : 'Select · ' + money;
+          button.disabled = !firstCompatible || !!pendingCompanion;
+          button.addEventListener('click', function () {
+            var sample = samples.find(function (entry) { return entry.sample_id === select.value; });
+            if (!sample || pendingCompanion || s.getState().market !== st.market) return;
+            if (!rta.isCompanionLaneCompatible(sample, bundleShippingPrefs(), getRepricedBoxSummary().slots || [])) {
+              status.textContent = 'Choose a Sea-compatible alternative for this box.';
+              return;
+            }
+            pendingCompanion = sample.sample_id;
+            pane.setAttribute('aria-busy', 'true');
+            button.disabled = true;
+            var lane = sample.requiredMethod === 'air' || ['air_only', 'air_mto'].includes(sample.effective_shipping_class) ? 'air' : 'sea';
+            rta.postPrivilegePreselect({
+              market: mctx.workerMarket,
+              sample_id: sample.sample_id,
+              box_eligible_count: Number(getRepricedBoxSummary().count || 0),
+              box_shipping_lane: lane,
+              idempotency_key: 'svpriv_' + mctx.workerMarket + '_' + sample.sample_id + '_' + Date.now()
+            }).then(function (res) {
+              if (s.getState().market !== st.market) return;
+              var accepted = res?.ok && res.data?.ok && rta.writePrivilegeS1Claim(mctx.routeMarket,
+                Object.assign({}, res.data, {sample: Object.assign({}, sample, {price_minor: 0, isPrivilegeCompanion: true}), ext_json: sample.ext_json}));
+              slotFeedback = accepted ? 'Companion selected for this box.' : 'Selection unavailable. Choose a compatible companion.';
+            }).catch(function () {
+              slotFeedback = 'Selection unavailable. Try again.';
+            }).finally(function () {
+              pendingCompanion = null;
+              pane.removeAttribute('aria-busy');
+              renderPrivilegeCompanionBar(getRepricedBoxSummary(), s.getState());
+            });
+          });
+          pane.append(select, button);
+        }
+
         function renderPrivilegeCompanionBar(summary, st) {
           if (!privBarEl) return;
           var zeroMoney = s.formatMoney(0, st.market);
@@ -231,7 +353,9 @@
           rtReady.then(function (activeRt) {
             var rta = activeRt || rt;
             var claim = rta && typeof rta.readPrivilegeS1Claim === 'function' ? rta.readPrivilegeS1Claim(st.market) : null;
+            if (!rta || s.getState().market !== st.market) return;
             var hubEntry = privHubCacheByMarket[st.market] || null;
+            renderAtelierCompanion(rta, summary, st, hubEntry, claim);
 
             if (privEvalState.failOpen) {
               privBarEl.hidden = true;
@@ -290,7 +414,8 @@
                 if (res && res.ok && res.data && res.data.ok) {
                   privHubCacheByMarket[st.market] = {
                     pending: false,
-                    samples: Array.isArray(res.data.samples) ? res.data.samples : [],
+                    entitlement: res.data.entitlement,
+                    samples: Array.isArray(res.data.samples) ? res.data.samples : res.data.mechanisms?.s1_companion?.samples || [],
                     failOpen: false
                   };
                 } else {
@@ -305,7 +430,10 @@
             var claim = typeof rta.readPrivilegeS1Claim === 'function' ? rta.readPrivilegeS1Claim(st.market) : null;
             if (claim && summary.count >= 3 && typeof rta.evaluateBundleOptionA === 'function') {
               var paidIds = (summary.slots || []).map(function (it) { return it.sku_id || it.product_id; }).join(',');
-              var evalSig = st.market + '|' + paidIds + '|' + claim.sample_id;
+              var shippingPreferences = bundleShippingPrefs();
+              var evalSig = [st.market, paidIds, claim.sample_id, claim.selection_token, shippingPreferences].map(function (value) {
+                return typeof value === 'object' ? JSON.stringify(value) : String(value || '');
+              }).join('|');
               if (privEvalState.sig !== evalSig) {
                 privEvalState.sig = evalSig;
                 rta.evaluateBundleOptionA({
@@ -313,8 +441,10 @@
                   items: summary.slots,
                   sample_id: claim.sample_id,
                   selection_token: claim.selection_token,
+                  shippingPreferences: shippingPreferences,
                   member_assertion: claim.member_assertion
                 }).then(function (res) {
+                  if (privEvalState.sig !== evalSig || s.getState().market !== st.market) return;
                   if (res && res.ok && res.data) {
                     privEvalState.companion = res.data.companion || null;
                     privEvalState.failOpen = false;
@@ -323,10 +453,11 @@
                   }
                   renderPrivilegeCompanionBar(getRepricedBoxSummary(), s.getState());
                 }).catch(function () {
-                  privEvalState.companion = null;
+                  if (privEvalState.sig === evalSig) privEvalState.companion = null;
                 });
               }
             } else {
+              privEvalState.sig = '';
               privEvalState.companion = null;
             }
             renderPrivilegeCompanionBar(summary, st);
@@ -1022,6 +1153,9 @@
           }
         }
 
+        global.addEventListener('sv:atelier:tab', function () {
+          renderPrivilegeCompanionBar(getRepricedBoxSummary(), s.getState());
+        });
         global.addEventListener('sv:privilege:claim-changed', function () {
           privEvalState.sig = '';
           renderQuoteStrip();

@@ -212,7 +212,7 @@
           var matchPool = (poolStr === 'all' || cNode._svPool === poolStr);
           var matchDiet = (!dietStr || (cNode._svTags && cNode._svTags.indexOf(dietStr) !== -1));
           var show = !!(matchPool && matchDiet);
-          cNode.hidden = !show;
+          if (cNode.hidden === show) cNode.hidden = !show;
           if (show) visCount++;
         }
         var emptyEl = grid.querySelector('[data-sv-col-empty]');

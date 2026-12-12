@@ -134,6 +134,7 @@
   }
 
   .sv-col-card {
+    contain: layout paint;
     background: var(--sv-surface-warm);
     border: 1px solid var(--sv-border-warm);
     border-radius: 14px;
@@ -144,6 +145,7 @@
   }
 
   .sv-col-card-thumb {
+    position: relative;
     height: 160px;
     border-radius: 10px;
     overflow: hidden;
@@ -162,8 +164,14 @@
     padding: 8px;
     box-sizing: border-box;
     display: block;
-    mix-blend-mode: multiply;
-    filter: brightness(0.982) contrast(0.996);
+  }
+
+  .sv-col-card-thumb::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: color-mix(in srgb, var(--sv-paper) 12%, transparent);
+    pointer-events: none;
   }
 
   .sv-col-card-meta {

@@ -156,7 +156,7 @@
 
     <div class="sv-rail-tabs" role="tablist">
       {{#if section.settings.studio_mode == "mto"}}
-        <button type="button" class="sv-rail-tab" role="tab" data-sv-rail-tab="express" aria-selected="true">7-Day Express</button>
+        <button type="button" class="sv-rail-tab" role="tab" data-sv-rail-tab="express" aria-selected="true">7-Day Dispatch</button>
         <button type="button" class="sv-rail-tab" role="tab" data-sv-rail-tab="bespoke" aria-selected="false">Bespoke Space</button>
       {{#else /}}
         <button type="button" class="sv-rail-tab" role="tab" data-sv-rail-tab="catalog" aria-selected="true">Catalog</button>
@@ -190,7 +190,7 @@
           </div>
           <div class="sv-rail-item">
             {{#component "sv-fulfillment-tag" fulfillment_type="mto_express" /}}
-            <strong>7-Day Express Custom</strong>
+            <strong>7-Day Dispatch Custom</strong>
             <p class="sv-muted">Ships together inside your box.</p>
           </div>
         </div>

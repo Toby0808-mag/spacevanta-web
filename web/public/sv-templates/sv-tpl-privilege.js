@@ -77,39 +77,16 @@
     card.className = 'sv-priv-calibration-card';
     card.setAttribute('data-sv-priv-calibration', opts.mechanism);
 
-    var head = document.createElement('div');
-    head.className = 'sv-priv-calibration-head';
     var tag = document.createElement('span');
     tag.className = 'sv-priv-calibration-tag';
-    tag.textContent = 'Batch Calibration · Next Market Lot in Preparation';
-    var tier = document.createElement('span');
-    tier.className = 'sv-priv-rule-note';
-    tier.textContent = opts.tierBadge;
-    head.appendChild(tag);
-    head.appendChild(tier);
-
-    var h3 = document.createElement('h3');
-    h3.innerHTML = wrapBrandTerms(opts.title);
-
+    tag.textContent = 'Batch Calibration';
     var desc = document.createElement('p');
-    desc.innerHTML = wrapBrandTerms(opts.description);
-
-    var foot = document.createElement('div');
-    foot.className = 'sv-priv-mech-foot';
-    var rule = document.createElement('span');
-    rule.className = 'sv-priv-rule-note';
-    rule.innerHTML = wrapBrandTerms(opts.ruleNote);
-    var cta = document.createElement('a');
-    cta.className = 'sv-priv-link-btn';
-    cta.href = opts.ctaHref;
-    cta.innerHTML = '<span>' + wrapBrandTerms(opts.ctaLabel) + '</span>';
-    foot.appendChild(rule);
-    foot.appendChild(cta);
-
-    card.appendChild(head);
-    card.appendChild(h3);
-    card.appendChild(desc);
-    card.appendChild(foot);
+    desc.textContent = {
+      s1: 'One complimentary companion with three qualifying pieces.',
+      s2: 'Small-batch releases for verified boxes or valid passes.',
+      s3: 'Reorder a saved box in seconds.'
+    }[opts.mechanism];
+    card.append(tag, desc);
     return card;
   }
 
@@ -202,18 +179,15 @@
       if (!bar) return;
       var ent = slice.entitlement || {};
       var tierCode = String(ent.tier_code || 'FREE_GUEST');
-      var paidSlots = getActivePaidSlots(s, rtApi);
-      var paidCount = countPaidUnits(paidSlots);
-      var ruleCopy = isCa
-        ? 'Option A: 3 / 4 / 6 paid barware, stoneware, and tabletop pieces unlock 5% / 8% / 10% Routine Saving alongside $0.00 S1 Companion (excluded from paid tier count & 4/5/6 sea threshold; tabletop hardware only).'
-        : 'Option A: 3 / 4 / 6 paid pieces unlock 5% / 8% / 10% Routine Saving alongside $0.00 S1 Companion (excluded from paid tier count & 4/5/6 sea threshold; matching shipping lane required).';
-      bar.innerHTML = '' +
-        '<div class="sv-priv-entitlement-meta">' +
-          '<span class="sv-priv-tier-pill" data-sv-priv-tier="' + tierCode.replace(/"/g, '') + '">' + tierCode.replace(/[<>&"]/g, '') + '</span>' +
-          '<strong>' + mctx.country + ' · ' + mctx.currency + '</strong>' +
-          '<span>Active Box Paid Count: ' + paidCount + '/6</span>' +
-        '</div>' +
-        '<span class="sv-priv-rule-note">' + wrapBrandTerms(ruleCopy) + '</span>';
+      var identity = root.querySelector('[data-sv-priv-identity]');
+      var claim = rtApi?.readPrivilegeS1Claim?.(mctx.routeMarket);
+      var identified = !!claim || tierCode !== 'FREE_GUEST';
+      if (identity) identity.hidden = identified;
+      bar.textContent = identified ? (tierCode === 'FREE_GUEST' ? 'S1 companion selected' : 'Recognized member') : '';
+      bar.hidden = !identified;
+      var cta = root.querySelector('[data-sv-priv-funnel-cta]');
+      if (cta) cta.href = routeHref(mctx.routeMarket, '/pages/bundles');
+
     }
 
     function renderS1Section(rtApi, slice, mctx, isCa) {
@@ -222,7 +196,10 @@
       if (!grid) return;
 
       var activeClaim = rtApi && typeof rtApi.readPrivilegeS1Claim === 'function' ? rtApi.readPrivilegeS1Claim(mctx.routeMarket) : null;
-      var samples = Array.isArray(slice.samples) ? slice.samples : [];
+      var samples = (Array.isArray(slice.samples) ? slice.samples : []).filter(function (sample) {
+        return sample && sample.active !== false && sample.active !== 0 &&
+          (!isCa || (sample.is_food === false && sample.ca_month1_food_lock === false));
+      });
       var zeroMoney = s.formatMoney(0, mctx.routeMarket);
 
       if (statusEl) {
@@ -232,37 +209,14 @@
           statusEl.innerHTML = '';
           var span = document.createElement('span');
           span.innerHTML = wrapBrandTerms(msg);
-          var acts = document.createElement('div');
-          acts.className = 'sv-priv-status-actions';
-          var bLink = document.createElement('a');
-          bLink.className = 'sv-priv-link-btn';
-          bLink.href = routeHref(mctx.routeMarket, '/pages/bundles');
-          bLink.innerHTML = '<span>' + wrapBrandTerms('Open Bundle Studio') + '</span>';
-          var cLink = document.createElement('a');
-          cLink.className = 'sv-priv-link-btn sv-priv-link-btn--ghost';
-          cLink.href = routeHref(mctx.routeMarket, '/cart');
-          cLink.textContent = 'Review in Cart 4B';
-          acts.appendChild(bLink);
-          acts.appendChild(cLink);
           statusEl.appendChild(span);
-          statusEl.appendChild(acts);
         } else {
           statusEl.hidden = true;
         }
       }
 
       if (!samples.length) {
-        grid.replaceChildren(makeCalibrationCard({
-          mechanism: 's1',
-          tierBadge: mctx.country + ' · ' + mctx.currency + ' · ' + String(slice.entitlement.tier_code || 'FREE_GUEST'),
-          title: isCa ? 'S1 Box-Bound Companion Slot (Hardware Lot Calibrating)' : 'S1 Box-Bound Companion Slot (Lot Calibrating)',
-          description: isCa
-            ? 'When active market hardware lots open, 3 / 4 / 6 paid Bundle pieces unlock one ' + zeroMoney + ' bar or tabletop companion alongside 5% / 8% / 10% Routine Saving. The ' + zeroMoney + ' companion never inflates paid tier counts or 4/5/6 sea consolidation thresholds.'
-            : 'When active market lots open, 3 / 4 / 6 paid Bundle pieces unlock one ' + zeroMoney + ' companion pouch alongside 5% / 8% / 10% Routine Saving. The ' + zeroMoney + ' companion never inflates paid tier counts or 4/5/6 sea consolidation thresholds, and stays matched to your parcel lane.',
-          ruleNote: 'Option A · 0 Subscription · Lane-Matched Consolidation',
-          ctaHref: routeHref(mctx.routeMarket, '/pages/bundles'),
-          ctaLabel: 'Build Your Routine Bundle'
-        }));
+        grid.replaceChildren(makeCalibrationCard({mechanism: 's1'}));
         return;
       }
 
@@ -299,7 +253,7 @@
         var desc = document.createElement('p');
         var laneLabel = sample.requiredMethod === 'air' || sample.effective_shipping_class === 'air_only' || sample.effective_shipping_class === 'air_mto' ? 'Air DDP Only' : 'Sea / Air Compatible';
         var minBox = Number(sample.min_box_count || 3);
-        desc.textContent = (sample.notes || ('Requires ' + minBox + '+ paid box pieces.')) + ' · ' + laneLabel + ' · Min ' + minBox + ' paid pcs';
+        desc.textContent = laneLabel + ' · ' + minBox + '+ paid pieces';
 
         var foot = document.createElement('div');
         foot.className = 'sv-priv-sample-foot';
@@ -391,19 +345,12 @@
         }
       }
 
-      var drops = Array.isArray(slice.drops) ? slice.drops : [];
+      var drops = (Array.isArray(slice.drops) ? slice.drops : []).filter(function (drop) {
+        return drop && drop.active !== false && drop.active !== 0 &&
+          (!isCa || (drop.is_food === false && drop.ca_month1_food_lock === false));
+      });
       if (!drops.length) {
-        grid.replaceChildren(makeCalibrationCard({
-          mechanism: 's2',
-          tierBadge: 'Priority Window · ' + Number(slice.entitlement.priority_window_hours || 0) + 'h',
-          title: isCa ? 'S2 Micro-Lot Tabletop Releases (Batch Calibrating)' : 'S2 Micro-Lot First Access (Batch Calibrating)',
-          description: isCa
-            ? 'Small-batch stoneware and precision barware editions open here first. Unlock deterministically with a verified 6-piece Routine Bundle or an authorized release pass code.'
-            : 'Small-batch micro-lot releases and stoneware editions open here first. Unlock deterministically with a verified 6-piece Routine Bundle or an authorized release pass code.',
-          ruleNote: 'Zero Lotteries · Deterministic Access Verification',
-          ctaHref: routeHref(mctx.routeMarket, '/pages/bundles'),
-          ctaLabel: 'Assemble 6-Piece Box'
-        }));
+        grid.replaceChildren(makeCalibrationCard({mechanism: 's2'}));
         return;
       }
 
@@ -425,7 +372,7 @@
         h3.textContent = dropItem.title;
 
         var p = document.createElement('p');
-        p.textContent = (dropItem.notes || 'Micro-lot allocation.') + ' · ' + s.formatMoney(dropItem.price_minor || 0, mctx.routeMarket);
+        p.textContent = s.formatMoney(dropItem.price_minor || 0, mctx.routeMarket);
 
         var codeRow = document.createElement('div');
         codeRow.className = 'sv-priv-code-row';
@@ -449,7 +396,7 @@
             drop_id: dropItem.drop_id,
             box_items: toApiBoxItems(paidSlots, rtApi)
           };
-          var codeVal = String(codeInput.value || '').trim();
+          var codeVal = String(codeInput.value || root.querySelector('[data-sv-priv-release-pass]')?.value || '').trim();
           if (codeVal) payload.access_code = codeVal;
           unlockBtn.disabled = true;
           unlockBtn.textContent = 'Verifying...';
@@ -525,17 +472,7 @@
 
       var blueprints = Array.isArray(slice.blueprints) ? slice.blueprints : [];
       if (!blueprints.length) {
-        grid.replaceChildren(makeCalibrationCard({
-          mechanism: 's3',
-          tierBadge: '3 / 4 / 6-Piece Restock',
-          title: isCa ? 'S3 30-Second Hardware Restock Blueprints (Calibrating)' : 'S3 30-Second Routine Restock Blueprints (Calibrating)',
-          description: isCa
-            ? 'Curated 3, 4, and 6-piece tabletop hardware blueprints pre-checked for Canadian Month-1 tabletop compliance and sea consolidation thresholds. Zero automatic billing.'
-            : 'Curated 3, 4, and 6-piece pantry & tabletop restock blueprints with deterministic lane validation and freight perk check. Zero subscriptions or auto-billing.',
-          ruleNote: 'Manual One-Tap Load · Shipping R47.1 Aligned',
-          ctaHref: routeHref(mctx.routeMarket, '/pages/bundles'),
-          ctaLabel: 'Configure Custom Box'
-        }));
+        grid.replaceChildren(makeCalibrationCard({mechanism: 's3'}));
         return;
       }
 
@@ -708,7 +645,7 @@
             blueprints: blueprints,
             entitlement: hubData.entitlement || undefined,
             caNonFoodOnly: hubData.caNonFoodOnly !== undefined ? !!hubData.caNonFoodOnly : (mctx.workerMarket === 'ca'),
-            selectedSampleId: claim ? claim.sample_id : (samples[0] ? samples[0].sample_id : '')
+            selectedSampleId: claim ? claim.sample_id : ''
           });
           renderAll();
         }).catch(function () {

@@ -1,0 +1,3626 @@
+{
+  "baseline": "fb8cad73df4dcf46b24fc063b693d746854c1163",
+  "environment": "local Sline simulator, Chrome with DPR3 at 375px. Network routes and CDN payloads are fixtures.",
+  "status": "REVIEW_CANDIDATE_PERFORMANCE_OPEN",
+  "matrix1x": [
+    {
+      "route": "/pages/mto",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 48,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/mto",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 48,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/mto",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/bundles",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 64,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/bundles",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/bundles",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/products/wall-niche-display-cabinet",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 32,
+      "interactionSamples": 3,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/products/wall-niche-display-cabinet",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 24,
+      "interactionSamples": 3,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/products/wall-niche-display-cabinet",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 16,
+      "interactionSamples": 3,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/cart",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 48,
+      "interactionSamples": 3,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/cart",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 3,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/cart",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 3,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/collections/all",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/collections/all",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 72,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/collections/all",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/scene",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/scene",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/scene",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/privilege",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 64,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/privilege",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 16,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/privilege",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/about",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0.0,
+      "p95Ms": 16,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/about",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 8,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/about",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 16,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/contact",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 8,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/contact",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 0,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/contact",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 8,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/quality-lab-reports",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/quality-lab-reports",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/quality-lab-reports",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/shipping-policy",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 72,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/shipping-policy",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/shipping-policy",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/routines",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/routines",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/routines",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    }
+  ],
+  "latest1xByRouteViewport": [
+    {
+      "route": "/pages/mto",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 88,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [
+        69
+      ],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/mto",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 72,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [
+        64
+      ],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/mto",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/bundles",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 64,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/bundles",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/bundles",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/products/wall-niche-display-cabinet",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 32,
+      "interactionSamples": 3,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/products/wall-niche-display-cabinet",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 24,
+      "interactionSamples": 3,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/products/wall-niche-display-cabinet",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 16,
+      "interactionSamples": 3,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/cart",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 48,
+      "interactionSamples": 3,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/cart",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 3,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/cart",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 3,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/collections/all",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/collections/all",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 64,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/collections/all",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/scene",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/scene",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/scene",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/privilege",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 64,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/privilege",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 16,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/privilege",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/about",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0.0,
+      "p95Ms": 16,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/about",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 8,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/about",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 16,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/contact",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 8,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/contact",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 0,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/contact",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 8,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/quality-lab-reports",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/quality-lab-reports",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/quality-lab-reports",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/shipping-policy",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 40,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/shipping-policy",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/shipping-policy",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/routines",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/routines",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/routines",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    }
+  ],
+  "matchedMtoStep2aControl": [
+    {
+      "route": "/pages/mto",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 48,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/mto",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 88,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [
+        57,
+        95,
+        55
+      ],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/mto",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 72,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [
+        51
+      ],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    }
+  ],
+  "mto1xTraceDiagnostic": [
+    {
+      "width": 1440,
+      "audit": [
+        [
+          "longtask",
+          "self",
+          2539.099999964237,
+          70
+        ],
+        [
+          "event",
+          "pointerdown",
+          2519.199999988079,
+          88
+        ],
+        [
+          "event",
+          "pointerup",
+          2520.199999988079,
+          88
+        ],
+        [
+          "event",
+          "click",
+          2520.199999988079,
+          88
+        ]
+      ],
+      "traceWindow": [
+        {
+          "type": "TimerFire",
+          "atMs": 161,
+          "ms": 11,
+          "stack": []
+        },
+        {
+          "type": "FunctionCall",
+          "atMs": 161,
+          "ms": 11,
+          "url": "http://127.0.0.1:4258/__cdn/sv-model/space/sv-model-space-renderer.js?v=sim",
+          "stack": []
+        },
+        {
+          "type": "TimerFire",
+          "atMs": 76,
+          "ms": 4,
+          "stack": []
+        }
+      ]
+    },
+    {
+      "width": 3840,
+      "audit": [
+        [
+          "longtask",
+          "self",
+          2490.400000035763,
+          78
+        ],
+        [
+          "event",
+          "pointerdown",
+          2467.400000035763,
+          104
+        ],
+        [
+          "event",
+          "pointerup",
+          2469,
+          104
+        ],
+        [
+          "event",
+          "click",
+          2469,
+          104
+        ]
+      ],
+      "traceWindow": [
+        {
+          "type": "TimerFire",
+          "atMs": 167,
+          "ms": 9,
+          "stack": []
+        },
+        {
+          "type": "FunctionCall",
+          "atMs": 167,
+          "ms": 9,
+          "url": "http://127.0.0.1:4258/__cdn/sv-model/space/sv-model-space-renderer.js?v=sim",
+          "stack": []
+        },
+        {
+          "type": "EvaluateScript",
+          "atMs": -71,
+          "ms": 4,
+          "stack": []
+        },
+        {
+          "type": "Layout",
+          "atMs": 161,
+          "ms": 3,
+          "stack": []
+        }
+      ]
+    }
+  ],
+  "confirmation1x": [
+    {
+      "route": "/collections/all",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 80,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/collections/all",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 64,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/shipping-policy",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 40,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/bundles",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 88,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [
+        74
+      ],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/bundles",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0.2316,
+      "p95Ms": 232,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [
+        66,
+        152,
+        88
+      ],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/bundles",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/collections/all",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 96,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [
+        57
+      ],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/collections/all",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 64,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/collections/all",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 80,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/mto",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 80,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [
+        54
+      ],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/mto",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 48,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/mto",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 64,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [
+        51
+      ],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/bundles",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 48,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/bundles",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 64,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [
+        59
+      ],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/bundles",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/mto",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 96,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [
+        78
+      ],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/mto",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 184,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [
+        136
+      ],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/mto",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 64,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/bundles",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 48,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/bundles",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/bundles",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 48,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/collections/all",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/collections/all",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 64,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/collections/all",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/pages/mto",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 184,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [
+        119,
+        154
+      ],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/mto",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 144,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [
+        111,
+        108
+      ],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/mto",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 72,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/mto",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/mto",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/mto",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 104,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [
+        80,
+        59
+      ],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/bundles",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 120,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [
+        96
+      ],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/bundles",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 88,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [
+        71
+      ],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/bundles",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 64,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/mto",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 88,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [
+        69
+      ],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/mto",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 72,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [
+        64
+      ],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/mto",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/bundles",
+      "width": 1440,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 64,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/bundles",
+      "width": 3840,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/bundles",
+      "width": 375,
+      "cpu": 1,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    }
+  ],
+  "diagnostic4x": [
+    {
+      "route": "/pages/mto",
+      "width": 1440,
+      "cpu": 4,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 152,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [
+        53,
+        62,
+        55,
+        71,
+        64
+      ],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/mto",
+      "width": 3840,
+      "cpu": 4,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [
+        71
+      ],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/mto",
+      "width": 375,
+      "cpu": 4,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/bundles",
+      "width": 1440,
+      "cpu": 4,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 40,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/bundles",
+      "width": 3840,
+      "cpu": 4,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 48,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [
+        52
+      ],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/pages/bundles",
+      "width": 375,
+      "cpu": 4,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 40,
+      "interactionSamples": 6,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": 0,
+      "maxContexts": 1,
+      "completedAscendRetreatCycles": 3,
+      "releasedOnSwitchTo2d": {
+        "contextLost": true,
+        "contexts": 0,
+        "canvases": 0,
+        "objects": {
+          "Program": 0,
+          "VertexArray": 0,
+          "Buffer": 0,
+          "Texture": 0
+        }
+      },
+      "error": []
+    },
+    {
+      "route": "/products/wall-niche-display-cabinet",
+      "width": 1440,
+      "cpu": 4,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 72,
+      "interactionSamples": 3,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/products/wall-niche-display-cabinet",
+      "width": 3840,
+      "cpu": 4,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 24,
+      "interactionSamples": 3,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/products/wall-niche-display-cabinet",
+      "width": 375,
+      "cpu": 4,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 48,
+      "interactionSamples": 3,
+      "postFcpLongTasksMs": [
+        62
+      ],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/cart",
+      "width": 1440,
+      "cpu": 4,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 48,
+      "interactionSamples": 3,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/cart",
+      "width": 3840,
+      "cpu": 4,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 56,
+      "interactionSamples": 3,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/cart",
+      "width": 375,
+      "cpu": 4,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 64,
+      "interactionSamples": 3,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "cpu": 4,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 72,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/",
+      "width": 3840,
+      "cpu": 4,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 136,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [
+        54
+      ],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    },
+    {
+      "route": "/",
+      "width": 375,
+      "cpu": 4,
+      "trace": false,
+      "cls": 0,
+      "p95Ms": 120,
+      "interactionSamples": 1,
+      "postFcpLongTasksMs": [],
+      "idleTicks500ms": null,
+      "maxContexts": 0,
+      "completedAscendRetreatCycles": 0,
+      "releasedOnSwitchTo2d": null,
+      "error": []
+    }
+  ],
+  "diagnostic4xSnapshot": "Captured before the final optical restyling and focus seam. Step 2C diagnostics only.",
+  "engineUnitTests": {
+    "passed": 8,
+    "total": 8,
+    "suite": "sealed CX engine test"
+  },
+  "raceTests": [
+    {
+      "route": "/pages/mto",
+      "operation": "ascendDuringAmbient",
+      "before": {
+        "peak": 1,
+        "created": 1,
+        "live": 1,
+        "canvases": 1
+      },
+      "after": {
+        "peak": 1,
+        "created": 1,
+        "live": 1,
+        "canvases": 1
+      },
+      "disposed": {
+        "peak": 1,
+        "created": 1,
+        "live": 0,
+        "canvases": 0
+      },
+      "ok": true
+    },
+    {
+      "route": "/pages/mto",
+      "operation": "retreatDuringMount",
+      "before": {
+        "peak": 1,
+        "created": 1,
+        "live": 1,
+        "canvases": 1
+      },
+      "after": {
+        "peak": 1,
+        "created": 2,
+        "live": 1,
+        "canvases": 1
+      },
+      "disposed": {
+        "peak": 1,
+        "created": 2,
+        "live": 0,
+        "canvases": 0
+      },
+      "ok": true
+    },
+    {
+      "route": "/pages/mto",
+      "operation": "unloadDuringAmbient",
+      "before": {
+        "peak": 1,
+        "created": 1,
+        "live": 1,
+        "canvases": 1
+      },
+      "after": {
+        "peak": 1,
+        "created": 1,
+        "live": 0,
+        "canvases": 0
+      },
+      "ok": true
+    },
+    {
+      "route": "/pages/bundles",
+      "operation": "ascendDuringAmbient",
+      "before": {
+        "peak": 1,
+        "created": 1,
+        "live": 1,
+        "canvases": 1
+      },
+      "after": {
+        "peak": 1,
+        "created": 1,
+        "live": 1,
+        "canvases": 1
+      },
+      "disposed": {
+        "peak": 1,
+        "created": 1,
+        "live": 0,
+        "canvases": 0
+      },
+      "ok": true
+    },
+    {
+      "route": "/pages/bundles",
+      "operation": "retreatDuringMount",
+      "before": {
+        "peak": 1,
+        "created": 1,
+        "live": 1,
+        "canvases": 1
+      },
+      "after": {
+        "peak": 1,
+        "created": 2,
+        "live": 1,
+        "canvases": 1
+      },
+      "disposed": {
+        "peak": 1,
+        "created": 2,
+        "live": 0,
+        "canvases": 0
+      },
+      "ok": true
+    },
+    {
+      "route": "/pages/bundles",
+      "operation": "unloadDuringAmbient",
+      "before": {
+        "peak": 1,
+        "created": 1,
+        "live": 1,
+        "canvases": 1
+      },
+      "after": {
+        "peak": 1,
+        "created": 1,
+        "live": 0,
+        "canvases": 0
+      },
+      "ok": true
+    }
+  ],
+  "fixtures": [
+    {
+      "width": 1440,
+      "name": "bundle",
+      "data": {
+        "initial": {
+          "anchors": 8,
+          "locked": true,
+          "fov": 40
+        },
+        "final": {
+          "sameGL": true,
+          "tab": "catalog",
+          "stage": 738,
+          "tabs": 144,
+          "z1": 62,
+          "tabClearance": 638,
+          "z1Bottom": 900,
+          "footerGap": 0,
+          "paneClearance": 16,
+          "hasClaim": true
+        }
+      },
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "name": "mto",
+      "data": {
+        "fields": [
+          "Scope\nWall Niche Cabinet\nSintered Stone Console\nKitchen Cabinetry & Heavy Joinery",
+          "W: 1200mm",
+          "D: 320mm",
+          "Email",
+          "Tolerance / Notes"
+        ],
+        "h": 611
+      },
+      "errors": []
+    },
+    {
+      "width": 375,
+      "name": "bundle",
+      "data": {
+        "initial": {
+          "anchors": 8,
+          "locked": true,
+          "fov": 36
+        },
+        "final": {
+          "sameGL": true,
+          "tab": "catalog",
+          "stage": 381.625,
+          "tabs": 52,
+          "z1": 62,
+          "tabClearance": 268.375,
+          "z1Bottom": 812,
+          "footerGap": 0,
+          "paneClearance": 16,
+          "hasClaim": true
+        }
+      },
+      "errors": []
+    },
+    {
+      "width": 375,
+      "name": "mto",
+      "data": {
+        "fields": [
+          "Scope\nWall Niche Cabinet\nSintered Stone Console\nKitchen Cabinetry & Heavy Joinery",
+          "W: 1200mm",
+          "D: 320mm",
+          "Email",
+          "Tolerance / Notes"
+        ],
+        "h": 216.375
+      },
+      "errors": []
+    },
+    {
+      "width": 3840,
+      "name": "bundle",
+      "data": {
+        "initial": {
+          "anchors": 8,
+          "locked": true,
+          "fov": 40
+        },
+        "final": {
+          "sameGL": true,
+          "tab": "catalog",
+          "stage": 1998,
+          "tabs": 144,
+          "z1": 62,
+          "tabClearance": 1898,
+          "z1Bottom": 2160,
+          "footerGap": 0,
+          "paneClearance": 16,
+          "hasClaim": true
+        }
+      },
+      "errors": []
+    },
+    {
+      "width": 3840,
+      "name": "mto",
+      "data": {
+        "fields": [
+          "Scope\nWall Niche Cabinet\nSintered Stone Console\nKitchen Cabinetry & Heavy Joinery",
+          "W: 1200mm",
+          "D: 320mm",
+          "Email",
+          "Tolerance / Notes"
+        ],
+        "h": 1871
+      },
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "name": "bundle-ca",
+      "data": {
+        "text": "Perks & Rules · 07 · Studio Companion Perk · C$0.00\n\nExcluded from paid savings and Sea freight thresholds.\n\nChoose a companion\nStudio Spoon\nAir-only companion · Air DDP only\nSelect · C$0.00",
+        "options": [
+          "",
+          "step2b-sea",
+          "step2b-air"
+        ]
+      },
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "name": "guest-calibration",
+      "data": {
+        "guestFolded": true,
+        "calibration": true,
+        "selectionControls": 0
+      },
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "name": "privilege-cta-claim",
+      "data": {
+        "claimSurvived": true,
+        "extJson": "{\"origin\":\"test\"}",
+        "slot": "7"
+      },
+      "errors": []
+    },
+    {
+      "width": 3840,
+      "name": "collection",
+      "data": true,
+      "errors": []
+    }
+  ],
+  "finalVisualChecks": [
+    {
+      "width": 1440,
+      "name": "home",
+      "data": true,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "name": "collection",
+      "data": true,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "name": "pdp",
+      "data": {
+        "width": 143,
+        "height": 107
+      },
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "name": "privilege",
+      "data": {
+        "beats": 3,
+        "cta": "/pages/bundles"
+      },
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "name": "bundle",
+      "data": {
+        "initial": {
+          "anchors": 8,
+          "locked": true,
+          "fov": 40
+        },
+        "final": {
+          "sameGL": true,
+          "tab": "catalog",
+          "stage": 738,
+          "tabs": 144,
+          "z1": 62,
+          "tabClearance": 638,
+          "z1Bottom": 900,
+          "footerGap": 0,
+          "paneClearance": 16,
+          "hasClaim": true
+        }
+      },
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "name": "mto",
+      "data": {
+        "fields": [
+          "Scope\nWall Niche Cabinet\nSintered Stone Console\nKitchen Cabinetry & Heavy Joinery",
+          "W: 1200mm",
+          "D: 320mm",
+          "Email",
+          "Tolerance / Notes"
+        ],
+        "h": 611
+      },
+      "errors": []
+    },
+    {
+      "width": 375,
+      "name": "home",
+      "data": true,
+      "errors": []
+    },
+    {
+      "width": 375,
+      "name": "collection",
+      "data": true,
+      "errors": []
+    },
+    {
+      "width": 375,
+      "name": "pdp",
+      "data": {
+        "width": 127,
+        "height": 95
+      },
+      "errors": []
+    },
+    {
+      "width": 375,
+      "name": "privilege",
+      "data": {
+        "beats": 3,
+        "cta": "/pages/bundles"
+      },
+      "errors": []
+    },
+    {
+      "width": 375,
+      "name": "bundle",
+      "data": {
+        "initial": {
+          "anchors": 8,
+          "locked": true,
+          "fov": 36
+        },
+        "final": {
+          "sameGL": true,
+          "tab": "catalog",
+          "stage": 381.625,
+          "tabs": 52,
+          "z1": 62,
+          "tabClearance": 268.375,
+          "z1Bottom": 812,
+          "footerGap": 0,
+          "paneClearance": 16,
+          "hasClaim": true
+        }
+      },
+      "errors": []
+    },
+    {
+      "width": 375,
+      "name": "mto",
+      "data": {
+        "fields": [
+          "Scope\nWall Niche Cabinet\nSintered Stone Console\nKitchen Cabinetry & Heavy Joinery",
+          "W: 1200mm",
+          "D: 320mm",
+          "Email",
+          "Tolerance / Notes"
+        ],
+        "h": 216.375
+      },
+      "errors": []
+    },
+    {
+      "width": 3840,
+      "name": "home",
+      "data": true,
+      "errors": []
+    },
+    {
+      "width": 3840,
+      "name": "collection",
+      "data": true,
+      "errors": []
+    },
+    {
+      "width": 3840,
+      "name": "pdp",
+      "data": {
+        "width": 143,
+        "height": 107
+      },
+      "errors": []
+    },
+    {
+      "width": 3840,
+      "name": "privilege",
+      "data": {
+        "beats": 3,
+        "cta": "/pages/bundles"
+      },
+      "errors": []
+    },
+    {
+      "width": 3840,
+      "name": "bundle",
+      "data": {
+        "initial": {
+          "anchors": 8,
+          "locked": true,
+          "fov": 40
+        },
+        "final": {
+          "sameGL": true,
+          "tab": "catalog",
+          "stage": 1998,
+          "tabs": 144,
+          "z1": 62,
+          "tabClearance": 1898,
+          "z1Bottom": 2160,
+          "footerGap": 0,
+          "paneClearance": 16,
+          "hasClaim": true
+        }
+      },
+      "errors": []
+    },
+    {
+      "width": 3840,
+      "name": "mto",
+      "data": {
+        "fields": [
+          "Scope\nWall Niche Cabinet\nSintered Stone Console\nKitchen Cabinetry & Heavy Joinery",
+          "W: 1200mm",
+          "D: 320mm",
+          "Email",
+          "Tolerance / Notes"
+        ],
+        "h": 1871
+      },
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "name": "bundle-ca",
+      "data": {
+        "text": "Perks & Rules · 07 · Studio Companion Perk · C$0.00\n\nExcluded from paid savings and Sea freight thresholds.\n\nChoose a companion\nStudio Spoon\nAir-only companion · Air DDP only\nSelect · C$0.00",
+        "options": [
+          "",
+          "step2b-sea",
+          "step2b-air"
+        ]
+      },
+      "errors": []
+    }
+  ],
+  "seoFourStates": [
+    {
+      "route": "/pages/bundles",
+      "states": 4,
+      "driftPercent": 0,
+      "forbiddenCurrency": false,
+      "oversizedImageQueries": []
+    },
+    {
+      "route": "/pages/mto",
+      "states": 4,
+      "driftPercent": 0,
+      "forbiddenCurrency": false,
+      "oversizedImageQueries": []
+    }
+  ],
+  "fallbacks": {
+    "/pages/mto": {
+      "r2": {
+        "state": "STATE_2_ASCENDED",
+        "mode": "3d",
+        "lod": "lod0",
+        "modelSha256": "5b73efbfb6f98bebadab5060ccd1812efaec383d580137999d72d71a795674fd",
+        "maxContexts": 1,
+        "poster": "https://assets.spacevanta.com/sv-model/space/posters/mto-stage-4000k-4k.webp",
+        "requests": [
+          {
+            "url": "http://127.0.0.1:4258/__cdn/sv-model/space/posters/mto-stage-4000k-4k.webp?v=sim",
+            "status": 503
+          },
+          {
+            "url": "https://assets.spacevanta.com/sv-model/space/posters/mto-stage-4000k-4k.webp",
+            "status": 200
+          },
+          {
+            "url": "http://127.0.0.1:4258/__cdn/sv-model/assets/mto/v3/lod0/SV_MODEL_MTO_STAGE.glb?v=sim",
+            "status": 503
+          },
+          {
+            "url": "http://127.0.0.1:4258/__cdn/sv-model/assets/bundle/card/SV_3D_CARD_BASE.glb?v=sim",
+            "status": 503
+          },
+          {
+            "url": "https://assets.spacevanta.com/sv-model/assets/bundle/card/SV_3D_CARD_BASE.glb",
+            "status": 200
+          },
+          {
+            "url": "https://assets.spacevanta.com/sv-model/assets/mto/v3/lod0/SV_MODEL_MTO_STAGE.glb",
+            "status": 200
+          }
+        ]
+      },
+      "pinned": {
+        "state": "STATE_2_ASCENDED",
+        "mode": "3d",
+        "lod": "lod2",
+        "modelSha256": "a3aec9a04f6b3ce1d81074e00a8edccc4c5edea7e89cb6ee6e5558427af0f1f6",
+        "maxContexts": 1,
+        "poster": "http://127.0.0.1:4258/__cdn/sv-model/space/posters/mto-stage-4000k-poster.png?v=sim",
+        "requests": [
+          {
+            "url": "http://127.0.0.1:4258/__cdn/sv-model/space/posters/mto-stage-4000k-4k.webp?v=sim",
+            "status": 503
+          },
+          {
+            "url": "https://assets.spacevanta.com/sv-model/space/posters/mto-stage-4000k-4k.webp",
+            "status": 503
+          },
+          {
+            "url": "http://127.0.0.1:4258/__cdn/sv-model/space/posters/mto-stage-4000k-poster.png?v=sim",
+            "status": 200
+          },
+          {
+            "url": "http://127.0.0.1:4258/__cdn/sv-model/assets/mto/v3/lod0/SV_MODEL_MTO_STAGE.glb?v=sim",
+            "status": 503
+          },
+          {
+            "url": "http://127.0.0.1:4258/__cdn/sv-model/assets/bundle/card/SV_3D_CARD_BASE.glb?v=sim",
+            "status": 503
+          },
+          {
+            "url": "https://assets.spacevanta.com/sv-model/assets/mto/v3/lod0/SV_MODEL_MTO_STAGE.glb",
+            "status": 503
+          },
+          {
+            "url": "https://assets.spacevanta.com/sv-model/assets/bundle/card/SV_3D_CARD_BASE.glb",
+            "status": 503
+          },
+          {
+            "url": "http://127.0.0.1:4258/__cdn/sv-model/assets/bundle/card/SV_3D_CARD_BASE.bin.js?v=sim",
+            "status": 200
+          },
+          {
+            "url": "http://127.0.0.1:4258/__cdn/sv-model/assets/mto/v3/lod2/SV_MODEL_MTO_STAGE_lod2.bin.js?v=sim",
+            "status": 200
+          }
+        ]
+      }
+    },
+    "/pages/bundles": {
+      "r2": {
+        "state": "STATE_2_ASCENDED",
+        "mode": "3d",
+        "lod": "lod0",
+        "modelSha256": "7eefd48060b1bbdd9dec9e2e5d1885c7cb17a3d74996297bca8cbcd76a754910",
+        "maxContexts": 1,
+        "poster": "https://assets.spacevanta.com/sv-model/space/posters/bundle-b-4000k-4k.webp",
+        "requests": [
+          {
+            "url": "http://127.0.0.1:4258/__cdn/sv-model/space/posters/bundle-b-4000k-4k.webp?v=sim",
+            "status": 503
+          },
+          {
+            "url": "https://assets.spacevanta.com/sv-model/space/posters/bundle-b-4000k-4k.webp",
+            "status": 200
+          },
+          {
+            "url": "http://127.0.0.1:4258/__cdn/sv-model/assets/bundle/B/v2/lod0/SV_MODEL_BUNDLE_B.glb?v=sim",
+            "status": 503
+          },
+          {
+            "url": "http://127.0.0.1:4258/__cdn/sv-model/assets/bundle/card/SV_3D_CARD_BASE.glb?v=sim",
+            "status": 503
+          },
+          {
+            "url": "https://assets.spacevanta.com/sv-model/assets/bundle/card/SV_3D_CARD_BASE.glb",
+            "status": 200
+          },
+          {
+            "url": "https://assets.spacevanta.com/sv-model/assets/bundle/B/v2/lod0/SV_MODEL_BUNDLE_B.glb",
+            "status": 200
+          }
+        ]
+      },
+      "pinned": {
+        "state": "STATE_2_ASCENDED",
+        "mode": "3d",
+        "lod": "lod2",
+        "modelSha256": "f7dc00b1fbc9945e1bfc66245a7d650cd259a930c158257412a7d9e645fce093",
+        "maxContexts": 1,
+        "poster": "http://127.0.0.1:4258/__cdn/sv-model/space/posters/bundle-b-4000k-poster.png?v=sim",
+        "requests": [
+          {
+            "url": "http://127.0.0.1:4258/__cdn/sv-model/space/posters/bundle-b-4000k-4k.webp?v=sim",
+            "status": 503
+          },
+          {
+            "url": "https://assets.spacevanta.com/sv-model/space/posters/bundle-b-4000k-4k.webp",
+            "status": 503
+          },
+          {
+            "url": "http://127.0.0.1:4258/__cdn/sv-model/space/posters/bundle-b-4000k-poster.png?v=sim",
+            "status": 200
+          },
+          {
+            "url": "http://127.0.0.1:4258/__cdn/sv-model/assets/bundle/B/v2/lod0/SV_MODEL_BUNDLE_B.glb?v=sim",
+            "status": 503
+          },
+          {
+            "url": "http://127.0.0.1:4258/__cdn/sv-model/assets/bundle/card/SV_3D_CARD_BASE.glb?v=sim",
+            "status": 503
+          },
+          {
+            "url": "https://assets.spacevanta.com/sv-model/assets/bundle/B/v2/lod0/SV_MODEL_BUNDLE_B.glb",
+            "status": 503
+          },
+          {
+            "url": "https://assets.spacevanta.com/sv-model/assets/bundle/card/SV_3D_CARD_BASE.glb",
+            "status": 503
+          },
+          {
+            "url": "http://127.0.0.1:4258/__cdn/sv-model/assets/bundle/card/SV_3D_CARD_BASE.bin.js?v=sim",
+            "status": 200
+          },
+          {
+            "url": "http://127.0.0.1:4258/__cdn/sv-model/assets/bundle/B/v2/lod2/SV_MODEL_BUNDLE_B_lod2.bin.js?v=sim",
+            "status": 200
+          }
+        ]
+      }
+    },
+    "bus": {
+      "drag": "active",
+      "released": "idle",
+      "sku": "16078190337932942440441170",
+      "focus": "16078190337932942440441170",
+      "requests": [
+        {
+          "url": "http://127.0.0.1:4258/__cdn/sv-model/space/posters/bundle-b-4000k-4k.webp?v=sim",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4258/__cdn/sv-model/assets/bundle/B/v2/lod0/SV_MODEL_BUNDLE_B.glb?v=sim",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4258/__cdn/sv-model/assets/bundle/card/SV_3D_CARD_BASE.glb?v=sim",
+          "status": 200
+        }
+      ]
+    },
+    "canada": {
+      "market": "en-ca",
+      "mode": "2d",
+      "image": "http://127.0.0.1:4258/__cdn/sv-copy/samples/sv-mto-wall-niche-hero-4x3.webp?v=sim",
+      "copy": "30 cm narrow-bar reference · Compare with a 480 mL tumbler or a Dehua ceramic tea set.",
+      "webgl": 0,
+      "requests": [
+        {
+          "url": "http://127.0.0.1:4258/__cdn/sv-model/space/posters/mto-stage-4000k-4k.webp?v=sim",
+          "status": 200
+        }
+      ]
+    }
+  },
+  "focusedAfterHostReady": [
+    {
+      "route": "/",
+      "driver": true,
+      "requests": [
+        [
+          200,
+          "/__cdn/sv-driver/fx/sv-vision-journey-driver-v2.css"
+        ],
+        [
+          200,
+          "/__cdn/sv-driver/fx/sv-vision-journey-driver-v2.js"
+        ]
+      ],
+      "messages": []
+    },
+    {
+      "route": "/pages/scene",
+      "driver": true,
+      "requests": [
+        [
+          200,
+          "/__cdn/sv-driver/fx/sv-vision-journey-driver-v2.css"
+        ],
+        [
+          200,
+          "/__cdn/sv-driver/fx/sv-vision-journey-driver-v2.js"
+        ]
+      ],
+      "messages": []
+    },
+    {
+      "route": "/pages/privilege",
+      "driver": true,
+      "requests": [
+        [
+          200,
+          "/__cdn/sv-driver/fx/sv-vision-journey-driver-v2.css"
+        ],
+        [
+          200,
+          "/__cdn/sv-driver/fx/sv-vision-journey-driver-v2.js"
+        ]
+      ],
+      "messages": []
+    }
+  ],
+  "mappedR2Assets": {
+    "matched": 29,
+    "expected": 29,
+    "source": "local fixture readback"
+  },
+  "screenshots": {
+    "bundle-1440.png": {
+      "width": 1440,
+      "height": 900,
+      "whitePixels": 0,
+      "sha256": "04b81b503dd078b8dc4b81aebdfe764a68f59556927b38b9ef689b0a6b8946f2"
+    },
+    "bundle-375.png": {
+      "width": 1125,
+      "height": 2436,
+      "whitePixels": 0,
+      "sha256": "cd7b05ea33fda49a7148018f9aa59a550a8183dbb1a96d687ba19b3b3b268e0a"
+    },
+    "bundle-3840.png": {
+      "width": 3840,
+      "height": 2160,
+      "whitePixels": 0,
+      "sha256": "6682df5d5feeafbbea39c3d94572d346775c7acda79ce3d05ebe5757f0ae8385"
+    },
+    "bundle-box-1440.png": {
+      "width": 1440,
+      "height": 900,
+      "whitePixels": 0,
+      "sha256": "15359ad710c711a769e68368740dccb01393b16990b36c74790aff48a9b9371b"
+    },
+    "bundle-box-375.png": {
+      "width": 1125,
+      "height": 2436,
+      "whitePixels": 0,
+      "sha256": "5cbbde2e567890bd801804b42bb270dbb49fb44c5b25f434e5c8de320b01a224"
+    },
+    "bundle-box-3840.png": {
+      "width": 3840,
+      "height": 2160,
+      "whitePixels": 0,
+      "sha256": "347988818f4e08fae4877fd7d07b8d1d1712e08f667c42575a65d033a4c353cb"
+    },
+    "collection-1440.png": {
+      "width": 1440,
+      "height": 900,
+      "whitePixels": 0,
+      "sha256": "e43c1dab169ff0d6b9078f40311ba052cbf986a82202b96a78506aca8f4c2870"
+    },
+    "collection-375.png": {
+      "width": 1125,
+      "height": 2436,
+      "whitePixels": 0,
+      "sha256": "1f91988cc2f4d2540bb6fe9dd7ad55af9d88a6bec01acb0a51aa1292e186bfa3"
+    },
+    "collection-3840.png": {
+      "width": 3840,
+      "height": 2160,
+      "whitePixels": 0,
+      "sha256": "4ef61b2c324bf626d1fc18e8dbcc0f4d03afad8c3389c8290d64cb943720c490"
+    },
+    "home-1440.png": {
+      "width": 1440,
+      "height": 900,
+      "whitePixels": 0,
+      "sha256": "d571c6bc3c4f9d926b9cd9ff41ae6eb9d93929a5496bc6c17e82fc33a18a9a69"
+    },
+    "home-375.png": {
+      "width": 1125,
+      "height": 2436,
+      "whitePixels": 0,
+      "sha256": "41bdb45be471f2743b21b0a9c2ac2ab7a803a9b8746d17f5d49099f8e0f7872a"
+    },
+    "home-3840.png": {
+      "width": 3840,
+      "height": 2160,
+      "whitePixels": 0,
+      "sha256": "0ba538899bf5ef7cdeddc80a9faebd8825002f0b4d2c749b01f156f76b23d192"
+    },
+    "mto-configure-1440.png": {
+      "width": 1440,
+      "height": 900,
+      "whitePixels": 0,
+      "sha256": "e5bfef80916bcb03a31bd82606802e0afeafaef64ed878b635c65fbbc10e88f4"
+    },
+    "mto-configure-375.png": {
+      "width": 1125,
+      "height": 2436,
+      "whitePixels": 0,
+      "sha256": "bdc532e6f3e82622536bd83461a4d7d2faff6cd3505f957df44425ad4d1c8249"
+    },
+    "mto-configure-3840.png": {
+      "width": 3840,
+      "height": 2160,
+      "whitePixels": 0,
+      "sha256": "e594232e4c7e1df14af47d89fdaf8fee06b8a468c5adfcc919c3af7dcb0f74dd"
+    },
+    "pdp-1440.png": {
+      "width": 1440,
+      "height": 900,
+      "whitePixels": 0,
+      "sha256": "560a1bcefcd5a66811aaab0707c1734dbcbaf72b622e3c9c2ad7aba1baeba089"
+    },
+    "pdp-375.png": {
+      "width": 1125,
+      "height": 2436,
+      "whitePixels": 0,
+      "sha256": "90de590d635c9df967896a91c958fa1b8746fe147eef8712d3a2a3233419b416"
+    },
+    "pdp-3840.png": {
+      "width": 3840,
+      "height": 2160,
+      "whitePixels": 0,
+      "sha256": "51582ad7d8300615ddcb42997de46d8ee854285cd90438608b81bbfa52cae60e"
+    },
+    "privilege-1440.png": {
+      "width": 1440,
+      "height": 900,
+      "whitePixels": 0,
+      "sha256": "94fb7403812b294bfc0dfd5b137711749ca30977c9da039c93a123b198c4aa18"
+    },
+    "privilege-375.png": {
+      "width": 1125,
+      "height": 2436,
+      "whitePixels": 0,
+      "sha256": "4e1113e910f38ac352d80941cbbeb9972dcd045181098e3497f6934cd7e3ff74"
+    },
+    "privilege-3840.png": {
+      "width": 3840,
+      "height": 2160,
+      "whitePixels": 0,
+      "sha256": "4d4b20fc7a132f7a526972d8c00600f5a115faa0efdcfc37831e53cb22f7ae4f"
+    }
+  }
+}

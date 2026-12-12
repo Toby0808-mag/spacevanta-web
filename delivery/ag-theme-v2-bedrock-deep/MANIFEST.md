@@ -64,11 +64,13 @@ A|verify/ag/GATE_AND_DIFF_RECEIPT_RUN1B_VISUAL_P1.txt
 A|verify/ag/GATE_AND_DIFF_RECEIPT_RUN1C_TACTILE_P2.txt
 A|verify/ag/GATE_AND_DIFF_RECEIPT_STAGE4B.txt
 A|verify/ag/GATE_AND_DIFF_RECEIPT_STEP1.txt
+A|verify/ag/GATE_AND_DIFF_RECEIPT_STEP2B.txt
 A|verify/ag/HANDOVER_STEP1_TO_STEP2.md
 A|verify/ag/PATCH_R1_STAGE4A_BEDROCK.md
 A|verify/ag/PATCH_R2_STAGE4A_VISUAL.md
 A|verify/ag/REQ_CODEX_STAGE4B_SECURITY_R1.md
 A|verify/ag/SHOPLINE_ADMIN_BINDING_CHECKLIST.md
+A|verify/ag/STEP2B_INTERFACE_CONTRACT.md
 A|verify/ag/VERIFY_BATCH2_VISION_FX3.md
 A|verify/ag/VERIFY_BEDROCK_V11_PRODUCTION.md
 A|verify/ag/VERIFY_BEDROCK_V12_HOST.md
@@ -295,6 +297,7 @@ A|verify/ag/stage4a_spatial_report.json
 A|verify/ag/stage4b_cutover_report.json
 A|verify/ag/stage4b_privilege_v2_cutover_report.json
 A|verify/ag/step1_perf_reconciliation_report.json
+A|verify/ag/step2b_layout_interface_summary.json
 A|verify/ag/unified_bedrock_regression.json
 A|verify/ag/wave_fx1_sfx2_report.json
 A|verify/ag/wave_fx2_report.json
@@ -399,6 +402,7 @@ A|web/public/sv-model/space/sv-model-space-source-v1.css
 A|web/public/sv-model/space/sv-model-space-source-v1.js
 A|web/public/sv-model/space/sv-msp-ambient-boot.js
 A|web/public/sv-model/space/sv-mto-lazy.js
+A|web/public/sv-templates/sv-atelier-shell.js
 A|web/public/sv-templates/sv-customer-help.css
 A|web/public/sv-templates/sv-customer-help.js
 A|web/public/sv-templates/sv-host-contract.js

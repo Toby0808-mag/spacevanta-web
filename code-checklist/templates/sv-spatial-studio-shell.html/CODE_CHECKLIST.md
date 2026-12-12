@@ -14,7 +14,7 @@ LOCK|ag/theme-v2-bedrock-deep|web/sections/sv-spatial-studio-shell.html|d9f29f29
 
 ## 2. 文件台账
 <!-- FILES -->
-FILE|web/sections/sv-spatial-studio-shell.html|29c332146bf6|e3709dc|-|ag
+FILE|web/sections/sv-spatial-studio-shell.html|1b2b3c6a2460|fb8cad7|-|ag
 <!-- /FILES -->
 
 ## 3. 变更记录

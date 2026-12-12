@@ -31,75 +31,23 @@
   </div>
   <div data-sv-fx-portal="true" aria-hidden="true" hidden></div>
 
-  <section class="sv-priv-hero sv-wave-scene" data-sv-depth="L1" aria-label="Space Vanta Privilege">
-    <div class="sv-priv-shell">
-      <div class="sv-priv-hero-grid">
-        <div class="sv-priv-visual sv-wave-z0" data-sv-spatial-portal="true">
-          <img
-            class="sv-real-photo"
-            src="{{#if request.locale.iso_code == "en-CA"}}https://img.myshopline.com/image/store/1781249818214/01-main-17.jpg?w=2048&h=2048{{#else /}}https://img.myshopline.com/image/store/1781249818214/img-mvz06zqu-aa8962cc.png?w=2048&h=2048{{/if}}"
-            alt="{{#if request.locale.iso_code == "en-CA"}}Curated Bar and Tabletop Hardware Showcase{{#else /}}Handmade Filled Chocolate Gift Box seasonal tasting showcase{{/if}}"
-            width="960"
-            height="680"
-            fetchpriority="high"
-            decoding="async"
-          >
-        </div>
-
-        <div class="sv-priv-hero-card sv-wave-z2" data-sv-seo-shell="isolated">
-          <p class="sv-priv-kicker"><span translate="no" class="notranslate">Privilege</span> · <span translate="no" class="notranslate">Season</span> · ZERO SUBSCRIPTION · ZERO EXTRA SHIPPING</p>
-          <h1 class="sv-priv-h1 sv-copy-reveal is-settled" data-sv-editorial-display="true" data-sv-lcp="true">{{#if request.locale.iso_code == "en-CA"}}Add a Curated Tabletop Piece in Every Box, On Us.{{#else /}}Try Something New in Every Box, On Us.{{/if}}</h1>
-          <p class="sv-priv-lead">{{#if request.locale.iso_code == "en-CA"}}Enjoy a C$0.00 tabletop hardware companion slot, micro-lot first access, and 30-second studio restock alongside <span translate="no" class="notranslate">Routine Saving</span> tiers—no membership fees, ever.{{#else if request.locale.iso_code == "en-GB" /}}Enjoy a £0.00 seasonal tasting slot, micro-lot first access, and 30-second pantry restock alongside <span translate="no" class="notranslate">Routine Saving</span> tiers—no membership fees, ever.{{#else /}}Enjoy a $0.00 seasonal tasting slot, micro-lot first access, and 30-second pantry restock alongside <span translate="no" class="notranslate">Routine Saving</span> tiers—no membership fees, ever.{{/if}}</p>
-          <div class="sv-priv-hero-meta" data-sv-z-zone="Z1" data-sv-trust-component="true">
-            <strong>{{#if request.locale.iso_code == "en-CA"}}C$0.00 Included{{#else if request.locale.iso_code == "en-GB" /}}£0.00 Included{{#else /}}$0.00 Included{{/if}}</strong>
-            <span data-sv-shipping-dynamic="ddp-eta" hidden></span>
-          </div>
-          <a class="sv-priv-cta-z1" data-sv-z-zone="Z1" href="#sv-privilege-samples">{{#if request.locale.iso_code == "en-CA"}}Select Your C$0.00 Companion Piece{{#else if request.locale.iso_code == "en-GB" /}}Select Your £0.00 Tasting Sample{{#else /}}Select Your $0.00 Tasting Sample{{/if}}</a>
-        </div>
-      </div>
+  <section class="sv-priv-shell sv-priv-identify" aria-labelledby="sv-privilege-title">
+    <h1 id="sv-privilege-title" data-sv-lcp="true"><span class="notranslate" translate="no">Privilege</span></h1>
+    <p>Choose a complimentary companion for your qualifying box and explore first access and quick restock.</p>
+    <div data-sv-priv-entitlement-bar></div>
+    <div data-sv-priv-identity>
+      <label>Release pass <input type="text" data-sv-priv-release-pass autocomplete="off" maxlength="96"></label>
+      <a href="#sv-privilege-access">Use pass</a>
+      <a href="#sv-privilege-perks">Continue as Free Guest →</a>
     </div>
   </section>
 
-  <section class="sv-priv-axis-band" data-sv-seo-shell="isolated" aria-label="Three Privilege Pillars">
-    <div class="sv-priv-shell">
-      <div class="sv-priv-axis">
-        <article class="sv-priv-pillar sv-copy-reveal is-settled" style="transition-delay: 0ms;">
-          <span class="sv-priv-step">01</span>
-          <h2>{{#if request.locale.iso_code == "en-CA"}}C$0.00 Bonus Companion Slot{{#else if request.locale.iso_code == "en-GB" /}}£0.00 Bonus Tasting Slot{{#else /}}$0.00 Bonus Tasting Slot{{/if}}</h2>
-          <p>{{#if request.locale.iso_code == "en-CA"}}Pre-select one seasonal barware or tabletop piece to ride along inside your routine box with zero extra freight.{{#else /}}Pre-select one seasonal micro-lot pouch to ride along inside your routine box with zero extra freight.{{/if}}</p>
-        </article>
-        <article class="sv-priv-pillar sv-copy-reveal is-settled" style="transition-delay: 60ms;">
-          <span class="sv-priv-step">02</span>
-          <h2>Micro-Lot First Access</h2>
-          <p>{{#if request.locale.iso_code == "en-CA"}}Early access to small-batch ceramic vessels and kiln-fired stoneware editions before general catalog release.{{#else /}}Early access to small-batch harvests and kiln-fired stoneware editions before general catalog release.{{/if}}</p>
-        </article>
-        <article class="sv-priv-pillar sv-copy-reveal is-settled" style="transition-delay: 120ms;">
-          <span class="sv-priv-step">03</span>
-          <h2>{{#if request.locale.iso_code == "en-CA"}}30-Second Studio Restock{{#else /}}30-Second Pantry Restock{{/if}}</h2>
-          <p>Reorder your exact past box with one tap—no subscriptions, no auto-billing, no lock-in.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="sv-vision-beacon-section" data-sv-optical-rim-band="gunmetal" aria-label="Space Vanta Journey Portal">
-    <div class="sv-priv-shell sv-vision-beacon-band" data-sv-vision-beacon="privilege" data-sv-capsule="vision" data-sv-capsule-driver="SFX-4-VISION-JOURNEY-SPACE">
-      <span class="sv-vision-beacon-meta"><span translate="no" class="notranslate">Privilege</span> Access · Consolidated Cross-Ocean DDP</span>
-      <button type="button" class="sv-vision-portal-trigger" data-sv-vision-portal-trigger="privilege" aria-haspopup="dialog">
-        <span class="sv-vision-portal-trigger__seam" aria-hidden="true"></span>
-        <span>Explore the <span translate="no" class="notranslate">SV</span> Journey · 13s</span>
-      </button>
-    </div>
-  </section>
-
+  <div class="sv-priv-beats" id="sv-privilege-perks">
   <section id="sv-privilege-samples" class="sv-priv-samples-band" aria-label="Privilege S1 Companion Wall">
     <div class="sv-priv-shell">
       <div class="sv-priv-samples-head" data-sv-seo-shell="isolated">
-        <p class="sv-priv-kicker">{{#if request.locale.iso_code == "en-CA"}}THIS SEASON'S <span translate="no" class="notranslate">Privilege</span> COMPANION WALL{{#else /}}THIS SEASON'S <span translate="no" class="notranslate">Privilege</span> TASTING WALL{{/if}}</p>
-        <h2>{{#if request.locale.iso_code == "en-CA"}}Choose 1 Complimentary Piece for Your Active Box{{#else /}}Choose 1 Complimentary Sample for Your Active Box{{/if}}</h2>
-        <p class="sv-priv-selected-banner" data-sv-priv-selected>{{#if request.locale.iso_code == "en-CA"}}Selected tabletop piece syncs automatically to <span translate="no" class="notranslate">Bundle</span> Studio &amp; Cart.{{#else /}}Selected sample syncs automatically to <span translate="no" class="notranslate">Bundle</span> Studio &amp; Cart.{{/if}}</p>
+        <h2>S1 · {{#if request.locale.iso_code == "en-CA"}}Studio Companion Perk{{#else /}}Complimentary Companion{{/if}}</h2>
       </div>
-      <div class="sv-priv-entitlement-bar" data-sv-priv-entitlement-bar></div>
       <div class="sv-priv-status-banner" data-sv-priv-s1-status hidden></div>
       <div class="sv-priv-sample-grid" data-sv-priv-grid></div>
     </div>
@@ -108,9 +56,7 @@
   <section id="sv-privilege-access" class="sv-priv-mechanism-band" aria-label="S2 Micro-Lot First Access">
     <div class="sv-priv-shell">
       <div class="sv-priv-samples-head">
-        <p class="sv-priv-kicker">S2 · FIRST-ACCESS PASS</p>
-        <h2>Micro-Lot &amp; First-Access Releases</h2>
-        <p class="sv-priv-selected-banner" data-sv-priv-s2-summary>Deterministic early access via member status, verified 6-piece <span translate="no" class="notranslate">Bundle</span>, or release pass code.</p>
+        <h2>S2 · First Access</h2>
       </div>
       <div class="sv-priv-status-banner" data-sv-priv-s2-status hidden></div>
       <div class="sv-priv-mechanism-grid" data-sv-priv-s2-grid></div>
@@ -120,12 +66,26 @@
   <section id="sv-privilege-restock" class="sv-priv-mechanism-band" aria-label="S3 30-Second Routine Restock">
     <div class="sv-priv-shell">
       <div class="sv-priv-samples-head">
-        <p class="sv-priv-kicker">S3 · 30-SECOND RESTOCK &amp; FREIGHT PERK</p>
-        <h2>Routine Restock Blueprints &amp; Freight Evaluation</h2>
-        <p class="sv-priv-selected-banner" data-sv-priv-s3-summary>3, 4, or 6-piece restock blueprints with deterministic lane check—zero subscriptions, zero auto-billing.</p>
+        <h2>S3 · Routine Restock</h2>
       </div>
       <div class="sv-priv-status-banner" data-sv-priv-s3-freight-result hidden></div>
       <div class="sv-priv-mechanism-grid" data-sv-priv-s3-grid></div>
+    </div>
+  </section>
+
+  </div>
+
+  <div class="sv-priv-shell sv-priv-funnel-action">
+    <a class="sv-priv-cta-z1" data-sv-priv-funnel-cta data-sv-z-zone="Z1" href="{{#if request.locale.iso_code == "en-CA"}}/en-ca{{#else if request.locale.iso_code == "en-GB" /}}/en-gb{{/if}}/pages/bundles">Build Your <span class="notranslate" translate="no">Bundle</span></a>
+  </div>
+
+  <section class="sv-vision-beacon-section" data-sv-optical-rim-band="gunmetal" aria-label="Space Vanta Journey Portal">
+    <div class="sv-priv-shell sv-vision-beacon-band" data-sv-vision-beacon="privilege" data-sv-capsule="vision" data-sv-capsule-driver="SFX-4-VISION-JOURNEY-SPACE">
+      <span class="sv-vision-beacon-meta"><span translate="no" class="notranslate">Privilege</span> Access · Consolidated Cross-Ocean DDP</span>
+      <button type="button" class="sv-vision-portal-trigger" data-sv-vision-portal-trigger="privilege" aria-haspopup="dialog">
+        <span class="sv-vision-portal-trigger__seam" aria-hidden="true"></span>
+        <span>Explore the <span translate="no" class="notranslate">SV</span> Journey · 13s</span>
+      </button>
     </div>
   </section>
 
