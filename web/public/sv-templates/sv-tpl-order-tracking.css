@@ -1,0 +1,303 @@
+@layer sv.template {
+  .sv-ot {
+    --ot-paper: var(--sv-paper, rgb(247 241 231));
+    --ot-surface: var(--sv-surface-warm, rgb(250 245 236));
+    --ot-edge: var(--sv-border-warm, rgb(221 211 196));
+    --ot-subtle: var(--sv-paper-subtle, rgb(237 229 216));
+    --ot-ink: var(--sv-ink, rgb(37 35 33));
+    --ot-muted: var(--sv-ink-muted, rgb(94 89 84));
+    --ot-seam: var(--sv-seam, rgb(29 107 255));
+    --ot-aura: var(--sv-seam-aura, rgb(229 255 255));
+    --ot-rock: rgb(42 43 40);
+    background: var(--ot-paper);
+    color: var(--ot-ink);
+    font: 15px/1.5 system-ui, sans-serif;
+    min-block-size: 100svh;
+  }
+
+  .sv-ot *, .sv-ot *::before, .sv-ot *::after { box-sizing: border-box; }
+  .sv-ot [hidden] { display: none; }
+  .sv-ot :is(h1, h2, h3, p, ol, ul, dl, dd) { margin: 0; }
+  .sv-ot :is(ol, ul) { padding: 0; list-style: none; }
+  .sv-ot-shell {
+    width: min(100%, clamp(1280px, 82vw, 1960px));
+    margin-inline: auto;
+    padding: clamp(24px, 3.3vw, 72px) clamp(20px, 3vw, 56px) 12px;
+  }
+
+  .sv-ot-heading, .sv-ot-summary, .sv-ot-service, .sv-ot-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .sv-ot-heading { align-items: end; margin-block-end: 24px; }
+  .sv-ot-heading h1 {
+    font: 400 clamp(42px, 5.25vw, 88px)/.97 Georgia, serif;
+    letter-spacing: -.062em;
+    margin: 10px 0 12px;
+  }
+
+  .sv-ot-kicker, .sv-ot-meta dt {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .13em;
+    font-weight: 650;
+  }
+
+  .sv-ot-heading p, .sv-ot-message p, .sv-ot-meta dt, .sv-ot-track li, .sv-ot-card .sv-ot-kicker {
+    color: var(--ot-muted);
+  }
+
+  .sv-ot button, .sv-ot input, .sv-ot summary, .sv-ot a {
+    min-height: 44px;
+    font: inherit;
+  }
+
+  .sv-ot button, .sv-ot input, .sv-ot a { min-width: 44px; }
+  .sv-ot button {
+    border: 1px solid var(--ot-edge);
+    border-radius: 4px;
+    background: var(--ot-surface);
+    color: var(--ot-ink);
+    padding: 0 13px;
+    cursor: pointer;
+    font-weight: 620;
+  }
+
+  .sv-ot button:hover { border-color: currentColor; }
+  .sv-ot :is(button, a, input, summary):focus-visible {
+    outline: 2px solid var(--ot-seam);
+    outline-offset: 3px;
+  }
+
+  .sv-ot-modes { display: flex; gap: 4px; padding: 4px; background: var(--ot-subtle); border-radius: 6px; }
+  .sv-ot-modes button { border-color: transparent; background: transparent; white-space: nowrap; }
+  .sv-ot-modes [aria-pressed="true"] { background: var(--ot-surface); border-color: var(--ot-edge); }
+  .sv-ot-form {
+    display: grid;
+    grid-template-columns: minmax(150px, 1fr) minmax(180px, 1.4fr) minmax(135px, .65fr);
+    align-items: end;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid var(--ot-edge);
+    border-radius: 8px;
+    background: var(--ot-surface);
+  }
+
+  .sv-ot-form label { display: grid; gap: 4px; font-weight: 620; }
+  .sv-ot input {
+    width: 100%;
+    border: 1px solid var(--ot-edge);
+    border-radius: 4px;
+    background: var(--ot-paper);
+    color: var(--ot-ink);
+    padding: 7px 11px;
+    font-weight: 400;
+  }
+
+  .sv-ot .sv-ot-primary { background: var(--ot-rock); color: var(--ot-paper); }
+  .sv-ot-live { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .sv-ot-outlet { margin-block: 11px 20px; }
+  .sv-ot-message {
+    min-height: 262px;
+    padding: clamp(20px, 3vw, 40px);
+    border: 1px solid var(--ot-edge);
+    border-radius: 8px;
+    background: var(--ot-surface);
+  }
+
+  .sv-ot-message h2 { font: 400 32px/1.18 Georgia, serif; margin-block-end: 8px; }
+  .sv-ot-message p { max-width: 58ch; }
+  .sv-ot-message button { margin-top: 16px; margin-inline-end: 8px; }
+  .sv-ot-summary {
+    flex-wrap: wrap;
+    padding: 14px 18px;
+    margin-block-end: 16px;
+    border-radius: 8px;
+    background: var(--ot-rock);
+    color: var(--ot-aura);
+  }
+
+  .sv-ot-summary h2 { font: 400 clamp(25px, 3vw, 36px)/1.14 Georgia, serif; overflow-wrap: anywhere; }
+  .sv-ot-summary button { background: transparent; color: var(--ot-aura); }
+  .sv-ot-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .sv-ot-meta dd { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .sv-ot-summary .sv-ot-meta dt { color: var(--ot-aura); opacity: .84; }
+  .sv-ot-notice { padding: 10px 15px; background: var(--ot-subtle); border-radius: 5px; }
+  .sv-ot .sv-ot-notice { margin-block-end: 16px; }
+
+  .sv-ot-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+  .sv-ot-cards--split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sv-ot-split { font-weight: 650; }
+  .sv-ot-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .sv-ot-card .sv-ot-actions { margin-block: 9px 4px; }
+  .sv-ot .sv-ot-exception {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 12px;
+    margin-block: 10px;
+    background: var(--ot-subtle);
+    border-inline-start: 2px solid var(--ot-muted);
+  }
+
+  body > [data-sv-customer-help-backdrop] {
+    contain: layout style;
+    isolation: isolate;
+  }
+
+  .sv-ot-drawer-summary {
+    contain: layout style;
+    white-space: pre-line;
+    padding: 8px 10px;
+    margin-block-start: 8px;
+    border: 1px solid var(--sv-border-warm, rgb(221 211 196));
+    border-radius: 4px;
+  }
+  .sv-ot-drawer-summary p { margin: 0; }
+  .sv-ot-drawer-summary a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    color: var(--sv-ink, rgb(37 35 33));
+    text-decoration: underline;
+  }
+  .sv-ot-card {
+    position: relative;
+    contain: layout style;
+    padding: 16px;
+    min-width: 0;
+    border: 1px solid var(--ot-edge);
+    border-radius: 8px;
+    background: var(--ot-surface);
+    box-shadow: inset 0 1px rgb(227 216 200), 0 12px 25px -22px rgb(45 36 23 / .58), 0 2px 4px -3px rgb(45 36 23 / .28);
+    overflow-wrap: anywhere;
+  }
+
+  .sv-ot-card:only-child, .sv-ot-card--studio { grid-column: 1 / -1; }
+  .sv-ot-card-head { white-space: normal; align-items: flex-start; }
+  .sv-ot-card h3 { font: 400 clamp(21px, 2vw, 29px)/1.15 Georgia, serif; margin-top: 2px; }
+  .sv-ot-track {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin-block: 16px 12px;
+  }
+
+  .sv-ot-track--shipment { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .sv-ot-node-meta { display: block; margin-top: 3px; color: var(--ot-muted); font-weight: 400; }
+
+  .sv-ot-track li {
+    position: relative;
+    padding: 17px 7px 0 0;
+    font-size: 12px;
+    line-height: 1.33;
+    min-width: 0;
+  }
+
+  .sv-ot-track li::before {
+    content: "";
+    position: absolute;
+    inset: 4px 0 auto 0;
+    height: 1.5px;
+    background: var(--ot-edge);
+  }
+
+  .sv-ot-track li:last-child::before { width: 8px; }
+  .sv-ot-track li::after {
+    content: "";
+    position: absolute;
+    top: 1px;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    border: 1.5px solid var(--ot-edge);
+    background: var(--ot-surface);
+    border-radius: 50%;
+  }
+
+  .sv-ot-track .is-complete::before { background: var(--ot-seam); }
+  .sv-ot-track :is(.is-complete, .is-current)::after {
+    border-color: var(--ot-seam);
+    background: var(--ot-aura);
+    box-shadow: 0 0 8px var(--ot-aura);
+
+  }
+
+  .sv-ot-track .is-current { color: var(--ot-ink); font-weight: 700; }
+  .sv-ot-track .is-current::after { transform: scale(1.02); }
+  .sv-ot-track .is-optional { opacity: .7; }
+
+
+  .sv-ot-card-meta { margin-block: 12px 5px; }
+  .sv-ot-parcel-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .sv-ot .sv-ot-carrier {
+    display: inline-flex;
+    align-items: center;
+    color: var(--ot-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    margin-inline-end: 12px;
+  }
+
+  .sv-ot-details { contain: layout style; border-top: 1px solid var(--ot-edge); margin-block-start: 8px; }
+  .sv-ot-details summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: 4px;
+    cursor: pointer;
+    font-weight: 620;
+    list-style: none;
+  }
+
+  .sv-ot-details summary::-webkit-details-marker { display: none; }
+  .sv-ot-details summary::after { content: "+"; font-size: 21px; font-weight: 400; }
+  .sv-ot-details[open] summary::after { content: "−"; }
+  .sv-ot-details > div { contain: layout style; }
+
+  .sv-ot-fallback p { white-space: pre-line; }
+
+  .sv-ot-events li { padding-block: 6px; }
+  .sv-ot-items li { padding-block: 5px; border-bottom: 1px solid var(--ot-edge); }
+  .sv-ot-items li:last-child { border-bottom: 0; }
+  .sv-ot-studio-product { display: flex; gap: 12px; align-items: center; }
+  .sv-ot-thumb {
+    flex: 0 0 58px;
+    width: 58px;
+    height: 58px;
+    padding: 4px;
+    border: 1px solid var(--ot-edge);
+    border-radius: 4px;
+    background: var(--ot-subtle);
+    object-fit: contain;
+  }
+
+  .sv-ot-service { padding-top: 8px; color: var(--ot-muted); font-size: 12px; }
+  .sv-ot-service button { flex-shrink: 0; }
+
+  @media (min-width: 2200px) {
+    .sv-ot { font-size: 19px; }
+    .sv-ot-card { padding: 25px; }
+    .sv-ot-track li { font-size: 15px; }
+    .sv-ot-meta dt, .sv-ot-kicker { font-size: 13px; }
+  }
+
+  @media (max-width: 700px) {
+    .sv-ot-heading { align-items: start; flex-direction: column; gap: 18px; }
+    .sv-ot-cards, .sv-ot-cards--split, .sv-ot-form { grid-template-columns: minmax(0, 1fr); }
+    .sv-ot-parcel-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sv-ot-track, .sv-ot-track--shipment { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); margin-block: 13px; }
+    .sv-ot-track li { min-height: 30px; padding: 5px 0 5px 21px; }
+    .sv-ot-track li::before { inset: 11px auto -11px 3px; width: 1.5px; height: auto; }
+    .sv-ot-track li:last-child::before { display: none; }
+    .sv-ot-track li::after { top: 9px; }
+  }
+
+}
