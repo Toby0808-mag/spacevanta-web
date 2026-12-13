@@ -399,7 +399,7 @@ function* meshGeometry(model, hinge, articulated) {
 function* heroGeometry(model){
   const vertices=[],indices=[],min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
   const triangleCorners=[[1,0,0],[0,1,0],[0,0,1]];
-  let deadline=k()+6;
+  let deadline=pe.performance.now()+6;
   for(const node of model.nodes){
     if(node.mesh===undefined)continue;
     const normalMatrix=m.normalMat3(node.world);
@@ -479,7 +479,8 @@ function releaseGpu() {
 }
 try {
 yield;
-if(ue&&typeof ue.acquireViewport=="function"&&(se=ue.acquireViewport(y,{stageId:d.stageId,allowHeadlessCanvasFallback:false}),se&&se.ok&&(M=se.canvas,a=se.gl)),a||(M=document.createElement("canvas"),y.appendChild(M),a=q(function(){return M.getContext("webgl2",{alpha:true,antialias:true,premultipliedAlpha:true})},null)),!a||typeof a.drawElementsInstanced!="function")return{ok:false,reason:"WEBGL_CONTEXT_LOST"};M.setAttribute("aria-hidden","true"),M.className="sv-msp-canvas",M.style.touchAction=Bi()?"pan-y":"none";
+if(ue&&typeof ue.acquireViewport=="function"&&(se=ue.acquireViewport(y,{stageId:d.stageId,allowHeadlessCanvasFallback:false}),se&&se.ok&&(M=se.canvas,a=se.gl)),a||(M=document.createElement("canvas"),y.appendChild(M),a=q(function(){return M.getContext("webgl2",{alpha:true,antialias:true,premultipliedAlpha:true})},null)),!a||typeof a.drawElementsInstanced!="function")return{ok:false,reason:"WEBGL_CONTEXT_LOST"};yield;
+M.setAttribute("aria-hidden","true"),M.className="sv-msp-canvas",M.style.touchAction=Bi()?"pan-y":"none";
 M.style.width="100%";M.style.height="100%";
 yield;
 var A=Te.model,X=Te.card,me=Te.profile,H=me.studio_rig||{},$=A.byName.LID_HINGE,oe=$&&$.extras||{},Ee=$?[$.world[12],$.world[13],$.world[14]]:[0,.036,-.105],b=d.modeKind==="mto"||!$,O=d.articulatedNodes||me.articulated_nodes||[],ea=d.lineage||{zeta:.88,omega_rad_s:13.5},B=Math.max(.7,Number(ea.zeta||.88)),S=Number(ea.omega_rad_s||13.5),j=false,z=false,E,G,ee,ie,be,Le,le,Ge;const parallelCompile = d.deferSetup ? a.getExtension("KHR_parallel_shader_compile") : null;
@@ -504,17 +505,12 @@ var ir=8,Xr=new Float32Array(ir*4),Wr=new Float32Array(ir*4),jr=new Float32Array
 yield;
 var Kt=1+ir,fa=new Float32Array(Kt*4),ca=new Float32Array(Kt*4),Kr=Oe();ge(a.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,1,1,-1,-1,1,1,-1,1])),T(ie,"aQ",2,8,0);var Ca=ge(a.ARRAY_BUFFER,fa,a.DYNAMIC_DRAW);T(ie,"iRect",4,16,0,1);var Ta=ge(a.ARRAY_BUFFER,ca,a.DYNAMIC_DRAW);T(ie,"iParam",4,16,0,1),a.bindVertexArray(null);var La=A.byName.SVFX_SEAM_RAIL||A.byName.SVFX_seam_spine_out,Zr=La&&La.extras&&La.extras.pathMm||{halfWidth:134.5,halfDepth:99.5,cornerR:4.5,widthMm:.9},nr=(La?La.world[13]:.036)+2e-4,Re=[];(function(){var e=Zr.halfWidth*sa,r=Zr.halfDepth*sa,t=Zr.cornerR*sa,i=8,n=[];[[e-t,r-t,0],[-e+t,r-t,Math.PI/2],[-e+t,-r+t,Math.PI],[e-t,-r+t,1.5*Math.PI]].forEach(function(Q){for(var C=0;C<=i;C++){var te=Q[2]+C/i*Math.PI/2;n.push([Q[0]+t*Math.cos(te),Q[1]+t*Math.sin(te),Math.cos(te),Math.sin(te)])}});for(var o=0,l=[0],s=1;s<=n.length;s++){var v=n[s-1],f=n[s%n.length];o+=Math.hypot(f[0]-v[0],f[1]-v[1]),l.push(o)}for(var c=1.6*sa,h=0;h<n.length;h++){var x=n[h],_=n[(h+1)%n.length],p=l[h]/o,g=l[h+1]/o,R=re(x[1]/r,0,1),J=re(_[1]/r,0,1),V=[x[0]+x[2]*c,nr,x[1]+x[3]*c],D=[x[0]-x[2]*c,nr,x[1]-x[3]*c],Z=[_[0]+_[2]*c,nr,_[1]+_[3]*c],W=[_[0]-_[2]*c,nr,_[1]-_[3]*c];Re.push(V[0],V[1],V[2],p,1,R,D[0],D[1],D[2],p,-1,R,Z[0],Z[1],Z[2],g,1,J),Re.push(D[0],D[1],D[2],p,-1,R,W[0],W[1],W[2],g,-1,J,Z[0],Z[1],Z[2],g,1,J)}})();var vn=Oe();ge(a.ARRAY_BUFFER,new Float32Array(Re)),T(be,"aPos",3,24,0),T(be,"aSE",2,24,12),T(be,"aFront",1,24,20),a.bindVertexArray(null);
 yield;
-var Zt=Re.length/6,Qr=a.createTexture();zr.push(Qr);var or=4,Ia=document.createElement("canvas"),Pe=Ia.getContext("2d",{willReadFrequently:true}),$r=a.getExtension("EXT_texture_filter_anisotropic");var atlasSide=0,atlasUpload=null,atlasDirty=new Set();
+var Zt=Re.length/6,Qr=a.createTexture();zr.push(Qr);var or=4,Ia={width:0,faces:[]},$r=a.getExtension("EXT_texture_filter_anisotropic");var atlasSide=0,atlasUpload=null,atlasDirty=new Set();
 a.bindTexture(a.TEXTURE_2D,Qr);
 a.texImage2D(a.TEXTURE_2D,0,a.RGBA,1,1,0,a.RGBA,a.UNSIGNED_BYTE,new Uint8Array([237,229,216,255]));
 a.texParameteri(a.TEXTURE_2D,a.TEXTURE_MIN_FILTER,a.LINEAR);
-function fn(size){
-  Ia.width=Ia.height=size;
-  Pe.fillStyle="rgb(237, 229, 216)";
-  Pe.fillRect(0,0,size,size);
-  // MTO starts with the four visible fronts. The backs are uploaded when set.
-  // Each completed face marks its own tile dirty.
-}
+// Publish completed faces atomically. A pending upload or pause retains a
+// stable tile without pinning a copy-on-write snapshot of the whole atlas.
 function Qt(tile){
   var size=Ia.width/or;
   return {x:tile%or*size,y:Math.floor(tile/or)*size,s:size};
@@ -559,31 +555,12 @@ async function uploadAtlas(){
       var tile=atlasDirty.values().next().value;
       var rect=Qt(tile);
       atlasDirty.delete(tile);
-      // Give each upload a paint boundary, including when the atlas grows.
-      const bandHeight=Math.min(256,Math.floor(source.getBudget().sliceMs*32));
-      for(let offset=0;offset<rect.s;offset+=bandHeight){
-        if(offset)await atlasTurn();
-        if(z||j||side!==Ia.width)return;
-        const y=rect.y+offset;
-        const height=Math.min(bandHeight,rect.s-offset);
-        let image=pe.createImageBitmap?await measure("atlas-crop",()=>pe.createImageBitmap(Ia,rect.x,y,rect.s,height)).catch(()=>null):null;
-        try{
-          if(rehostSuspended)await atlasTurn();
-          if(z||j||side!==Ia.width)return;
-          if(!image){
-            image=document.createElement("canvas");
-            image.width=rect.s;
-            image.height=height;
-            image.getContext("2d").drawImage(Ia,rect.x,y,rect.s,height,0,0,rect.s,height);
-          }
-          a.activeTexture(a.TEXTURE0);
-          a.bindTexture(a.TEXTURE_2D,texture);
-          a.pixelStorei(a.UNPACK_FLIP_Y_WEBGL,false);
-          measure("atlas-band",()=>a.texSubImage2D(a.TEXTURE_2D,0,rect.x,y,a.RGBA,a.UNSIGNED_BYTE,image));
-        }finally{
-          image?.close?.();
-        }
-      }
+      const face=Ia.faces[tile];
+      if(!face)continue;
+      a.activeTexture(a.TEXTURE0);
+      a.bindTexture(a.TEXTURE_2D,texture);
+      a.pixelStorei(a.UNPACK_FLIP_Y_WEBGL,false);
+      measure("atlas-band",()=>a.texSubImage2D(a.TEXTURE_2D,0,rect.x,rect.y,a.RGBA,a.UNSIGNED_BYTE,face));
     }
     // Mipmap generation gets its own turn and must rebind after a scene draw.
     await atlasTurn();
@@ -667,86 +644,6 @@ function loadCardImage(value) {
   return ready;
 }
 
-function* paintCardFace(tile, item, image) {
-  const {x, y, s} = Qt(tile);
-  const ctx = Pe;
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.fillStyle = "rgb(240, 233, 221)";
-  ctx.fillRect(0, 0, s, s);
-  ctx.strokeStyle = "rgb(182, 174, 161)";
-  ctx.lineWidth = Math.max(1, s / 360);
-  ctx.strokeRect(s * .037, s * .037, s * .926, s * .926);
-  if (image?.naturalWidth && image.naturalHeight) {
-    const ratio = .86 / .54;
-    const cropWidth = Math.min(image.naturalWidth, image.naturalHeight * ratio);
-    const cropHeight = cropWidth / ratio;
-    ctx.drawImage(image, (image.naturalWidth - cropWidth) / 2,
-      (image.naturalHeight - cropHeight) / 2, cropWidth, cropHeight, s * .07, s * .07, s * .86, s * .54);
-    ctx.globalCompositeOperation = "multiply";
-    ctx.fillStyle = "rgb(250, 243, 231)";
-    ctx.fillRect(s * .07, s * .07, s * .86, s * .54);
-    ctx.globalCompositeOperation = "source-over";
-  } else {
-    const paper = ctx.createLinearGradient(0, 0, s, s * .54);
-    paper.addColorStop(0, "rgb(229, 218, 200)");
-    paper.addColorStop(1, "rgb(194, 177, 153)");
-    ctx.fillStyle = paper;
-    ctx.fillRect(s * .07, s * .07, s * .86, s * .54);
-    ctx.strokeStyle = "rgb(137, 117, 94)";
-    ctx.strokeRect(s * .105, s * .11, s * .79, s * .46);
-    ctx.fillStyle = "rgb(64, 54, 42)";
-    ctx.font = `600 ${Math.round(s * .038)}px ui-monospace, monospace`;
-    ctx.fillText("SPACE VANTA", s * .13, s * .21, s * .74);
-    ctx.font = `600 ${Math.round(s * .073)}px Georgia, serif`;
-    Jr(ctx, item?.title || item?.sku || "Material archive", s * .13,
-      s * .35, s * .72, s * .087, 2);
-  }
-  ctx.restore();
-  yield;
-  ctx.save();
-  ctx.translate(x,y);
-  ctx.fillStyle = "rgb(50, 43, 35)";
-  ctx.font = `600 ${Math.round(s * .062)}px Georgia, serif`;
-  Jr(ctx, item?.title || "Space Vanta", s * .08, s * .71, s * .84, s * .064, 2);
-  ctx.fillStyle = "rgb(83, 69, 55)";
-  ctx.font = `500 ${Math.round(s * .036)}px ui-monospace, monospace`;
-  ctx.fillText([item?.category, item?.finish, item?.priceFormatted].filter(Boolean).join(" · "),
-    s * .08, s * .86, s * .84);
-  if (item?.engraving_text) ctx.fillText(item.engraving_text, s * .08, s * .924, s * .84);
-  ctx.restore();
-  atlasDirty.add(tile);
-}
-function Jr(e,r,t,i,n,o,l){for(var s=String(r||"").split(/\s+/),v="",f=0,c=0;c<s.length;c++){var h=v?v+" "+s[c]:s[c];if(e.measureText(h).width>n&&v){if(e.fillText(f===l-1?v.replace(/.{0,2}$/,"\u2026"):v,t,i),i+=o,f++,v=s[c],f>=l)return i}else v=h}return v&&f<l&&(e.fillText(v,t,i),i+=o),i}function Jt(tile, item) {
-  const {x, y, s} = Qt(tile);
-  const ctx = Pe;
-  const label = item?.overLabel || {};
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.fillStyle = "rgb(240, 233, 221)";
-  ctx.fillRect(0, 0, s, s);
-  ctx.strokeStyle = "rgb(122, 112, 98)";
-  ctx.lineWidth = Math.max(1, s * .004);
-  ctx.strokeRect(s * .05, s * .05, s * .9, s * .9);
-  ctx.fillStyle = "rgb(37, 35, 33)";
-  ctx.font = `700 ${Math.round(s * .048)}px system-ui, sans-serif`;
-  ctx.fillText("ENGLISH OVER-LABEL", s * .09, s * .15, s * .82);
-  ctx.font = `600 ${Math.round(s * .045)}px system-ui, sans-serif`;
-  ctx.fillText("Affiliated Dongguan Hub", s * .09, s * .24, s * .82);
-  ctx.font = `600 ${Math.round(s * .057)}px Georgia, serif`;
-  const titleEnd = Jr(ctx, item?.title || "Space Vanta", s * .09, s * .37, s * .82, s * .065, 2);
-  ctx.font = `400 ${Math.round(s * .035)}px system-ui, sans-serif`;
-  Jr(ctx, label.materials || item?.subtitle_sensory || "See product page for full specifications.",
-    s * .09, titleEnd, s * .82, s * .045, 3);
-  ctx.font = `600 ${Math.round(s * .038)}px ui-monospace, monospace`;
-  ctx.fillText("LOT " + (label.lotCode || item?.lab_batch_id || "—"), s * .09, s * .69, s * .82);
-  ctx.fillText("NET " + (label.netSpec || item?.net_spec || "—"), s * .09, s * .76, s * .82);
-  ctx.font = `400 ${Math.round(s * .035)}px system-ui, sans-serif`;
-  Jr(ctx, label.ddpComplianceLine || label.ddpCompliance || "DDP · Refer to shipment documentation",
-    s * .09, s * .84, s * .82, s * .043, 2);
-  ctx.restore();
-  atlasDirty.add(tile);
-}
 var sr=d.sampleTiles||[],qt=new Array(6).fill(null),ei=new Array(6).fill(null),Ba=new Array(6).fill(0),vr=null;
 u.stageB="idle";
 function dn(tile, card) {
@@ -761,25 +658,94 @@ function dn(tile, card) {
   const token = ++Ba[tile];
   void paintFront(tile, binding, () => !j && !z && Ba[tile] === token);
 }
-async function drawFront(tile,item,image,current) {
-  const steps=paintCardFace(tile,item,image);
-  let done=false;
-  while (!done && current()) {
-    await schedulePaint(()=>{done=!current() || steps.next().done});
+let faceWorker, reply, watchdog, workerURL;
+function releaseWorkerURL(){
+  if(workerURL)URL.revokeObjectURL(workerURL);
+  workerURL=null;
+}
+function stopPainter(){
+  clearTimeout(watchdog);
+  faceWorker?.terminate();
+  releaseWorkerURL();
+  faceWorker=null;
+  reply?.(null);
+  reply=null;
+}
+function submitFace(packet){
+  return new Promise(resolve=>{
+    try{
+      if(faceWorker===undefined){
+        // A Shopline CDN module can be imported by a same-origin module worker.
+        const url=import.meta.url;
+        if(new URL(url).origin!==pe.location.origin){
+          workerURL=URL.createObjectURL(new Blob(["import "+JSON.stringify(url)],{type:"text/javascript"}));
+        }
+        faceWorker=new Worker(workerURL||url,{type:"module",name:"sv-card-faces"});
+        faceWorker.onmessage=event=>{
+          releaseWorkerURL();
+          clearTimeout(watchdog);
+          const finish=reply;
+          reply=null;
+          if(finish)finish(event.data);
+          else event.data?.close();
+        };
+        faceWorker.onerror=event=>{event.preventDefault();stopPainter()};
+      }
+      reply=resolve;
+      watchdog=setTimeout(stopPainter,1800);
+      faceWorker.postMessage(packet,packet.image?[packet.image]:[]);
+    }catch{
+      packet.image?.close();
+      stopPainter();
+      resolve(null);
+    }
+  });
+}
+async function drawFront(tile,item,image,current,back=false){
+  const side=Qt(tile).s;
+  let face;
+  if(faceWorker!==null && pe.Worker && pe.OffscreenCanvas && pe.createImageBitmap){
+    // Serialise submissions, including the asynchronous decode, to bound live bitmaps.
+    face=await schedulePaint(async()=>{
+      if(!current()||faceWorker===null)return;
+      const bitmap=image?await pe.createImageBitmap(image).catch(()=>null):null;
+      if(image&&!bitmap)return;
+      if(!current()){bitmap?.close();return}
+      return measure("face-submit",()=>submitFace({side,item,image:bitmap,back}));
+    });
   }
+  if(!face && current()){
+    u.facePainter="local";
+    const steps=back?paintCardBack(side,item):paintCardFace(side,item,image);
+    let step;
+    do {
+      await schedulePaint(()=>{if(current())step=steps.next()});
+      if(!current())return;
+    }while(!step.done);
+    face=step.value;
+  }
+  if(!current()){face?.close?.();return}
+  if(faceWorker && face instanceof ImageBitmap)u.facePainter="worker";
+  Ia.faces[tile]?.close?.();
+  Ia.faces[tile]=face;
+  atlasDirty.add(tile);
 }
 async function paintFront(tile, binding, current) {
   const {primaryUrl, fallbackUrl, item} = binding;
   if (j || z) return;
   const cached = binding.image;
+  // Start decoding while the temporary face waits for its paint turn.
+  const pending=cached?null:loadCardImage(primaryUrl);
   if (!cached) {
-    await drawFront(tile,item,null,current);
+    let decoded=false;
+    pending.then(image=>{decoded=!!image});
+    await drawFront(tile,item,null,()=>current()&&!decoded);
     if (!current()) return;
-    u.dynamicFrontSources[tile] = {url: "", status: "typographic-4000k", loaded: false};
+    if(!decoded)u.dynamicFrontSources[tile] = {url: "", status: "typographic-4000k", loaded: false};
     void lr();
   }
   let url = cached ? binding.url : primaryUrl;
-  let image = cached || await loadCardImage(url);
+  let image = cached || await pending;
   let status = cached ? binding.status : "loaded-primary";
   if (!image && fallbackUrl) {
     url = fallbackUrl;
@@ -800,7 +766,7 @@ async function paintFront(tile, binding, current) {
   await lr();
 }
 function ai(size) {
-  fn(size);
+  Ia.width=size;
   const fronts = [];
   for (let tile = 0; tile < (b ? 4 : 6); tile++) {
     const binding = ei[tile];
@@ -816,27 +782,16 @@ function ai(size) {
   return Promise.all(fronts).then(lr);
 }
 function mn(){
-  // The MTO front atlas is sized at mount and stays warm across rehosts.
-  if(b||d.mobile||u.atlasPx>=4096){
-    if(d.mobile)u.stageB="clamped-mobile-<=4k";
-    return;
-  }
-  const job={aborted:false,abort(){this.aborted=true}};
-  vr=job;
-  u.stageB="loading:4k-atlas";
-  setTimeout(()=>{
-    if(job.aborted||j)return;
-    measure("atlas-growth",()=>ai(4096)).then(()=>{if(!job.aborted&&!j)u.stageB="upgraded:4k-atlas"});
-  },900);
+  // The resident atlas already holds every face. Inspection only dirties its tile.
+  u.stageB=d.mobile?"clamped-mobile-<=4k":"resident:"+Ia.width;
 }
 function ri(){var e=k();return vr&&(vr.abort(),vr=null,u.stageB="aborted"),Number((k()-e).toFixed(3))}yield;
 var firstAtlas;
 function hn(e,r){
   qt[e]=r;
-  void schedulePaint(()=>{
-    if(j || z || qt[e]!==r) return;
-    Jt(6+e,r);
-    if(!b||u.atlasPx)lr();
+  const current=()=>!j&&!z&&qt[e]===r;
+  void drawFront(6+e,r,null,current,true).then(()=>{
+    if(current()&&(!b||u.atlasPx))void lr();
   });
 }for(var ti=H.camera_presets||{},pn=ti.tray_view||ti.stage_view||{},Be=new U(Number(d.initialLidDeg||12),B,S),Ue=new U(d.initialDolly||1,.9,9),da=0,aa=0,Ua=Number(pn.pitch_deg||(b?16:48)),ii=b?.045:.03,Me={x:0,y:ii,z:0},ke=new U(0,.9,14),He=new U(ii,.9,14),ze=new U(0,.9,14),qr=Object.create(null),et=new U(0,.95,10),Va={active:false,t0:0,ms:600},Ya={active:false,t0:0,ms:420},ma={active:false,t0:0,ms:340},ae=[],fr=0;fr<6;fr++)ae.push({bay:fr,visible:false,selected:false,front:fr,lift:new U(0,.94,44),angle:new U(0,B,S),drop:new U(0,B,S),drag:null,flipPending:null,staggerUntil:0,primaryUrl:"",fallbackUrl:""});for(var Ne=[],cr=1;cr<=6;cr++){var dr=A.byName["SLOT_0"+cr]||A.byName["sat_mount_0"+cr];Ne.push(dr?[dr.world[12],dr.world[13],dr.world[14]]:[0,.0075,0])}for(var mr=[],Ga=1;Ga<=6;Ga++){var hr=A.byName["HS_BAY_0"+Ga]||A.byName["HS_MTO_01_SAT_0"+Ga];mr.push(hr?[hr.world[12],hr.world[13],hr.world[14]]:Ne[Ga-1])}var ha=b?A.byName.hero_mto_mount?A.byName.hero_mto_mount.world[13]:.0544:mr[0][1],bn=Ne[0][1],Ro=bn+.0285,L=Object.create(null),Oa=new Float32Array(384);Oa.set(m.ident(),0),O.forEach(function(e,r){var t=A.byName[e];if(!(!t||r>=23)){var i=[t.world[12],t.world[13],t.world[14]],n=t.parent&&O.indexOf(t.parent)!==-1?t.parent:null,o=i;if(n&&A.byName[n]){var l=A.byName[n].world;o=[i[0]-l[12],i[1]-l[13],i[2]-l[14]]}L[e]={idx:r+1,name:e,parentArt:n,visible:true,px:new U(o[0],B,S),py:new U(o[1],B,S),pz:new U(o[2],B,S),rx:new U(0,B,S),ry:new U(0,B,S),rz:new U(0,B,S),sx:new U(1,B,S),sy:new U(1,B,S),sz:new U(1,B,S),local:m.ident(),world:t.world.slice()},Oa.set(t.world,(r+1)*16)}});var ni=Object.keys(L).map(function(e){return L[e]});function oi(e,r,t){for(var i=r[0],n=r[1],o=r[2],l=0;l<3;l++)t[l]=e[l]*i+e[4+l]*n+e[8+l]*o+e[12+l]}var gn=m.composeTRS([0,-100,0],[0,0,0],[1e-6,1e-6,1e-6]);function at(e,r){var t=Math.PI/180,i=e.rx.value*t,n=e.ry.value*t,o=e.rz.value*t,l=Math.cos(i),s=Math.cos(n),v=Math.cos(o),f=Math.sin(i),c=Math.sin(n),h=Math.sin(o);r[0]=v*s*e.sx.value,r[1]=h*s*e.sx.value,r[2]=-c*e.sx.value,r[4]=(v*c*f-h*l)*e.sy.value,r[5]=(h*c*f+v*l)*e.sy.value,r[6]=s*f*e.sy.value,r[8]=(v*c*l+h*f)*e.sz.value,r[9]=(h*c*l-v*f)*e.sz.value,r[10]=s*l*e.sz.value,r[12]=e.px.value,r[13]=e.py.value,r[14]=e.pz.value}for(var ra=[],pa=1;pa<=4;pa++){var ka=A.byName["SAT_WING_0"+pa],pr=A.byName["sat_mount_0"+pa],br=A.byName["HS_MTO_01_SAT_0"+pa],li=ka?m.invert(ka.world):m.ident(),rt=0;ka&&ka.mesh!==void 0&&A.meshes[ka.mesh].forEach(function(e){for(var r=1;r<e.pos.length;r+=3)rt=Math.max(rt,e.pos[r])}),ra.push({padTop:rt,wingName:"SAT_WING_0"+pa,mountLocal:pr?m.point(li,[pr.world[12],pr.world[13],pr.world[14]]):[0,.014,0],hsLocal:br?m.point(li,[br.world[12],br.world[13],br.world[14]]):[0,.016,0],pitch:0,yaw:0,scale:1})}var gr=A.byName.hero_mto_mount,yr=A.byName.CENTER_PEDESTAL,tt=gr&&yr?m.point(m.invert(yr.world),[gr.world[12],gr.world[13],gr.world[14]]):[0,.056,0],ui=A.byName.HS_SV_CREST&&yr?m.point(m.invert(yr.world),[A.byName.HS_SV_CREST.world[12],A.byName.HS_SV_CREST.world[13],A.byName.HS_SV_CREST.world[14]]):[0,.031,.111],Ar=new U(1,B,S),Ha=new U(1,B,S),Er=new U(1,B,S),_r=new U(0,B,S),Rr=new U(0,B,S),xr=new U(0,B,S),Mr=new U(0,B,S),Sr=new U(0,B,S),Pr=new U(0,B,S),yn={px:_r,py:Rr,pz:xr,rx:Mr,ry:Sr,rz:Pr,sx:Ar,sy:Ha,sz:Er},it=m.ident(),An=m.ident(),En=m.ident(),Ze=m.ident(),_n=m.ident(),Nr=m.ident(),Rn=m.ident();function nt(e,r){var t=-r*Math.PI/180,i=Math.cos(t),n=Math.sin(t);return Ze[5]=i,Ze[6]=n,Ze[9]=-n,Ze[10]=i,Ze[12]=e[0],Ze[13]=e[1],Ze[14]=e[2],Ze}var ne=null,wr=0,he=null,ot=0,w={visible:false,px:new U(.24,B,S),py:new U(0,B,S),pz:new U(.02,B,S),rx:new U(0,B,S),ry:new U(-16,B,S),rz:new U(0,B,S),sc:new U(.72,B,S),lidDeg:new U(12,B,S),guideVisible:false,guideFrom:[0,.14,0],guideTo:[.24,.04,.02]};w.sx=w.sy=w.sz=w.sc;var xn=Oe(),Mn=ge(a.ARRAY_BUFFER,new Float32Array(300),a.DYNAMIC_DRAW);T(Ge,"aPos",3,20,0),T(Ge,"aPS",2,20,12),a.bindVertexArray(null);var lt=0;function si(e,r){var t=[],i=28,n=r[0]-e[0],o=r[2]-e[2],l=Math.max(e[1],r[1])+.088,s=[e[0]+n*.28,l,e[2]+o*.16],v=[e[0]+n*.72,l+.012,e[2]+o*.84];function f(W){var Q=1-W,C=Q*Q,te=W*W,ce=C*Q,ye=3*C*W,_e=3*Q*te,Ye=te*W;return[ce*e[0]+ye*s[0]+_e*v[0]+Ye*r[0],ce*e[1]+ye*s[1]+_e*v[1]+Ye*r[1],ce*e[2]+ye*s[2]+_e*v[2]+Ye*r[2]]}for(var c=[],h=0;h<=i;h++)c.push(f(h/i));for(var x=0;x<=i;x++){var _=x/i,p=c[x],g=c[Math.max(0,x-1)],R=c[Math.min(i,x+1)],J=ar([R[0]-g[0],R[1]-g[1],R[2]-g[2]]),V=ar(Vi(J,[.15,1,.25])),D=(.001+.0024*Math.sin(Math.PI*_))*(1-.65*_*_);t.push(p[0]+V[0]*D,p[1]+V[1]*D,p[2]+V[2]*D,_,1),t.push(p[0]-V[0]*D,p[1]-V[1]*D,p[2]-V[2]*D,_,-1)}var Z=new Float32Array(t);a.bindBuffer(a.ARRAY_BUFFER,Mn),a.bufferData(a.ARRAY_BUFFER,Z,a.DYNAMIC_DRAW),lt=Z.length/5}function ut(){he&&(z||q(function(){["static","lid"].forEach(function(e){var r=he[e];r&&(r.vao&&a.deleteVertexArray(r.vao),r.vbo&&a.deleteBuffer(r.vbo),r.ibo&&a.deleteBuffer(r.ibo))})}),he=null,w.visible=false,u.guestVisible=false,u.guestDisposedCount++)}var P={mode:b?"settled":"raw",cutY:1,showCage:false,singleRingOnly:false,crossLaserAlpha:1,scanPhase:0,ringPhase:0,invitePulse:0,invitePulseAnim:false,bodyTone:[.914,.886,.842],wireColor:[.29,.314,.353],wireStrength:.34,seamColor:[.114,.42,1]};function st(){ne&&(z||q(function(){ne.vao&&a.deleteVertexArray(ne.vao),ne.vbo&&a.deleteBuffer(ne.vbo),ne.ibo&&a.deleteBuffer(ne.ibo)}),ne=null,u.heroDisposedCount++)}var Sn=Oe(),Pn=ge(a.ARRAY_BUFFER,new Float32Array(256*4),a.DYNAMIC_DRAW);T(le,"aPos",3,16,0),T(le,"aKind",1,16,12),a.bindVertexArray(null);var vt=0,Nn=Oe(),ba=new Float32Array([0,0,-.008,4,0,0,-.008,4]),ft=[.114,.42,1],wn=ge(a.ARRAY_BUFFER,ba,a.DYNAMIC_DRAW);T(le,"aPos",3,16,0),T(le,"aKind",1,16,12),a.bindVertexArray(null);var ct=new Float32Array(256*4),ga=0;function Xe(e,r,t,i,n,o){e[r]=t,e[r+1]=i,e[r+2]=n,e[r+3]=o}function ta(e,r,t,i,n,o,l){Xe(ct,ga,e,r,t,l),Xe(ct,ga+4,i,n,o,l),ga+=8}var Fn=[[-1,-1],[1,-1],[1,1],[-1,1]];function vi(e,r,t){var i=L.CENTER_PEDESTAL,n=i?i.px.value:0,o=(i?i.py.value:0)+(tt[1]||.015),l=i?i.pz.value:0,s=.072,v=.056,f=.132,c=e<=.5?e*2:(1-e)*2,h=o+.01+c*(f-.016),x=t!==void 0?t:c;ga=0;for(var _=0;_<(r?1:2);_++)for(var p=r?.036+.022*x:.024+.044*((x+_*.5)%1),g=o+.0018+_*5e-4,R=0;R<16;R++){var J=R*Math.PI/8,V=(R+1)*Math.PI/8;ta(n+p*Math.cos(J),g,l+p*.8*Math.sin(J),n+p*Math.cos(V),g,l+p*.8*Math.sin(V),2)}if(!r){for(var D=.018,Z=0;Z<4;Z++){var W=Fn[Z],Q=n+W[0]*s,C=l+W[1]*v;ta(Q,o,C,Q,o+f,C,3),ta(Q,o,C,Q-W[0]*D,o,C,3),ta(Q,o,C,Q,o,C-W[1]*D,3),ta(Q,o+f,C,Q-W[0]*D,o+f,C,3),ta(Q,o+f,C,Q,o+f,C-W[1]*D,3)}var te=L.RAIL_COL_L,ce=L.RAIL_COL_R,ye=te?te.px.value:n-.103,_e=ce?ce.px.value:n+.103;ta(ye,h,l-.008,_e,h,l-.008,4)}a.bindBuffer(a.ARRAY_BUFFER,Pn),a.bufferSubData(a.ARRAY_BUFFER,0,ct,0,ga),vt=ga/4}var za=document.createElement("canvas");za.width=512,za.height=256;var Qe=za.getContext("2d"),Fr=a.createTexture();zr.push(Fr),a.bindTexture(a.TEXTURE_2D,Fr),a.texImage2D(a.TEXTURE_2D,0,a.RGBA,a.RGBA,a.UNSIGNED_BYTE,za),a.texParameteri(a.TEXTURE_2D,a.TEXTURE_MIN_FILTER,a.LINEAR),a.texParameteri(a.TEXTURE_2D,a.TEXTURE_MAG_FILTER,a.LINEAR),a.texParameteri(a.TEXTURE_2D,a.TEXTURE_WRAP_S,a.CLAMP_TO_EDGE),a.texParameteri(a.TEXTURE_2D,a.TEXTURE_WRAP_T,a.CLAMP_TO_EDGE);var Cn=Oe();ge(a.ARRAY_BUFFER,new Float32Array([-.028,-.014,0,0,1,.028,-.014,0,1,1,.028,.014,0,1,0,-.028,-.014,0,0,1,.028,.014,0,1,0,-.028,.014,0,0,0])),T(Le,"aPos",3,20,0),T(Le,"aUv",2,20,12),a.bindVertexArray(null);var Cr={text:"",anchor:"HS_ENGRAVE_ZONE",finish:"gunmetal"},Tn=Oe(),Ln=ge(a.ARRAY_BUFFER,new Float32Array(256*4),a.DYNAMIC_DRAW);T(le,"aPos",3,16,0),T(le,"aKind",1,16,12),a.bindVertexArray(null);var dt=0,K={visible:false,widthMm:1200,depthMm:320,t0:0,animating:false};function mt(e,r,t){var i=re((Number(e||1200)-600)/1800,0,1),n=re((Number(r||320)-250)/350,0,1),o=t!==void 0?re(t,.15,1):1;return{halfW:(.068+i*.026)*o,halfD:(.052+n*.022)*o,extX:(.082+i*.024)*o,extZ:(.094+n*.014)*o}}var We=new Float32Array(256*4);function fi(e,r,t){var i=mt(e,r,t),n=i.halfW,o=i.halfD,l=i.extX,s=i.extZ,v=Math.min(.074,n),f=Math.min(.056,o),c=0;function h(V,D,Z,W,Q,C){We[c++]=D,We[c++]=V,We[c++]=Z,We[c++]=C,We[c++]=W,We[c++]=V,We[c++]=Q,We[c++]=C}for(var x=-4;x<=4;x++){var _=x/4*v;h(.0151,_,-f,_,f,0)}for(var p=-3;p<=3;p++){var g=p/3*f;h(.0151,-v,g,v,g,0)}for(var R=-2;R<=2;R++){var J=R/2*l;h(.0014,J,-s,J,s,0)}h(.0014,-l,-s,l,-s,0),h(.0014,-l,s,l,s,0),h(.0185,-n,-o,n,-o,1),h(.0185,n,-o,n,o,1),h(.0185,n,o,-n,o,1),h(.0185,-n,o,-n,-o,1),a.bindBuffer(a.ARRAY_BUFFER,Ln),a.bufferSubData(a.ARRAY_BUFFER,0,We,0,c),dt=c/4}var ht=Object.create(null),Ve=false,ve=m.ident(),In=m.ident(),Dn=m.ident(),ci=[0,.3,.6],ya=1,ia=1;function Bn(e){if(!$)return[];var r=-e*Math.PI/180,t=m.mul(m.trs(Ee),m.rotX(r)),i=[];return[[-.14,0,0],[.14,0,0],[-.14,.007,.21],[.14,.007,.21]].forEach(function(n){i.push(m.point(t,n))}),i}var fe=null;function Un(){if(fe&&Array.isArray(fe.box))return fe.box;if(b){var e=-.22,r=.22,t=-.15,i=.15,n=ne?.04+(ne.bounds.max[1]-ne.bounds.min[1])*Ha.to:.215;if(K.visible){var o=mt(K.widthMm,K.depthMm,1);e=-Math.max(.22,o.extX+.04),r=Math.max(.22,o.extX+.04),t=-Math.max(.15,o.extZ+.03),i=Math.max(.15,o.extZ+.03)}else for(var l=1;l<=4;l++){var s=L["SAT_WING_0"+l];s&&(e=Math.min(e,s.px.to-.044*s.sx.to),r=Math.max(r,s.px.to+.044*s.sx.to),t=Math.min(t,s.pz.to-.047*s.sz.to),i=Math.max(i,s.pz.to+.047*s.sz.to),n=Math.max(n,s.py.to+.088*Math.max(s.sy.to,s.sz.to)))}return[[e,0,t],[r,0,t],[e,0,i],[r,0,i],[e,n,i],[r,n,i],[e,n,t],[r,n,t]]}var v=[[-.142,0,-.108],[.142,0,-.108],[-.142,0,.106],[.142,0,.106],[-.142,ha,.106],[.142,ha,.106],[-.142,ha,-.108],[.142,ha,-.108]];return v.concat(Bn(Be.to))}var Xa=.8,pt=0,bt=0,Wa={V:m.ident(),P:m.ident(),VP:m.ident(),eye:[0,0,0]};
 const EMPTY_ANCHORS = Object.freeze([]);
@@ -1185,6 +1140,8 @@ async function wi(e={}){
     await atlasTurn();
     if(!current())return {ok:false,aborted:true};
     const steps=heroGeometry(measure("hero-parse",()=>Yt(fetched.ab)));
+    await atlasTurn();
+    if(!current())return {ok:false,aborted:true};
     let step=measure("hero-mesh",()=>steps.next());
     while(!step.done){
       await atlasTurn();
@@ -1253,7 +1210,9 @@ async function wi(e={}){
   return {text,sweepMs:340};
 }
 function ho(e,r){var t=e&&typeof e=="object"?e:Object.assign({visible:!!e},r||{}),i=K.visible;K.visible=!!t.visible,t.widthMm&&(K.widthMm=Number(t.widthMm)),t.depthMm&&(K.depthMm=Number(t.depthMm)),K.visible&&!i&&!de()?(K.t0=k(),K.animating=true):K.visible||(K.animating=false),K.visible&&!z&&!j&&fi(K.widthMm,K.depthMm,K.animating?.2:1),u.blueprintGridVisible=K.visible,u.blueprintDimsMm=K.visible?{widthMm:K.widthMm,depthMm:K.depthMm}:null,$e(),Y()}function po(){if(z||j)return null;_t(k());var e=geometry;if(!e.width||!e.height)return null;for(var r=ya/e.width,t=ia/e.height,i=new Uint8Array(4),n=0,o=0,l=0;l<6;l++)if(!ae[l].visible)for(var s=Ne[l],v=-2;v<=2;v++)for(var f=-2;f<=2;f++){var c=Ie([s[0]+v*.014,s[1]+2e-4,s[2]+f*.015]),h=Math.round((c[0]-e.left)*r),x=Math.round(ia-(c[1]-e.top)*t);h<0||x<0||h>=ya||x>=ia||(a.readPixels(h,x,1,1,a.RGBA,a.UNSIGNED_BYTE,i),!(i[3]<10)&&(o++,i[2]>i[0]+6&&i[2]>i[1]&&n++))}return{samples:o,bluePx:n,pct:o?Number((n/o*100).toFixed(2)):0}}const axes = ["px","py","pz","rx","ry","rz","sx","sy","sz"];
+let atlasRetained=false;
 function captureCheckpoint() {
+  atlasRetained=true;
   // Retain the existing CPU atlas by reference, never a GL object.
   return {
     view:{yaw:da,pitch:aa,basePitch:Ua,fit:Xa,x:bt,y:pt,width:ya,height:ia,framing:fe},
@@ -1317,16 +1276,25 @@ async function restoreCheckpoint(saved) {
   await turn();
   if (j || z) return false;
   Ia=saved.atlas;
-  Pe=Ia.getContext("2d",{willReadFrequently:true});
+
   measure("resume-atlas",()=>{
     a.activeTexture(a.TEXTURE0);
     a.bindTexture(a.TEXTURE_2D,Qr);
-    a.texImage2D(a.TEXTURE_2D,0,a.RGBA,a.RGBA,a.UNSIGNED_BYTE,Ia);
+    a.texStorage2D(a.TEXTURE_2D,b?1:1+Math.log2(Ia.width),a.RGBA8,Ia.width,Ia.width);
+    a.texParameteri(a.TEXTURE_2D,a.TEXTURE_MIN_FILTER,a.LINEAR);
     atlasSide=u.atlasPx=Ia.width;
     a.texParameteri(a.TEXTURE_2D,a.TEXTURE_WRAP_S,a.CLAMP_TO_EDGE);
     a.texParameteri(a.TEXTURE_2D,a.TEXTURE_WRAP_T,a.CLAMP_TO_EDGE);
     if ($r) a.texParameterf(a.TEXTURE_2D,$r.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(4,a.getParameter($r.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
   });
+  for (const [tile,face] of Ia.faces.entries()) {
+    if(!face)continue;
+    await turn();
+    if(j||z)return false;
+    const rect=Qt(tile);
+    a.bindTexture(a.TEXTURE_2D,Qr);
+    measure("resume-tile",()=>a.texSubImage2D(a.TEXTURE_2D,0,rect.x,rect.y,a.RGBA,a.UNSIGNED_BYTE,face));
+  }
   await turn();
   if (j || z) return false;
   if (!b) measure("resume-mips",()=>{
@@ -1346,6 +1314,8 @@ function bo(){
   j=true;
   ri();
   cardDecode.abort();
+  stopPainter();
+  if(!atlasRetained)for(const face of Ia.faces)face?.close?.();
   cardImages.clear();
   Rt();
   Vr?.disconnect();
@@ -1366,6 +1336,8 @@ function bo(){
   q(releaseGpu);
   y.setAttribute("data-sv-raf-state","disposed");
 }
+y.setAttribute("data-sv-raf-state","running");
+yield;
 firstAtlas=restoring?Promise.resolve():ai(b&&!pe.matchMedia("(min-width: 2560px)").matches?1024:2048);
 resetGeometry();
 mounted = true;
@@ -1407,9 +1379,12 @@ return function createRenderer(host, assets, options) {
       finally { finish({ok:false,reason:"MOUNT_ABORTED"}); }
     }
     async function run() {
-      let phase=0;
+      let phase=0, deadline=0;
       do {
-        await turn();
+        if (!options.restoring && (phase===1 || phase===2 || pe.performance.now()>=deadline)) {
+          await new Promise(resolve=>pe.requestAnimationFrame(()=>pe.setTimeout(resolve,0)));
+          deadline=pe.performance.now()+6;
+        } else await turn();
         if (signal?.aborted) return;
         if (!pe.SVModelSpaceSource.getBudget().waveWeight) return abort();
         const label=phase===1?"acquire-webgl":phase<2?"prepare":"mount";
@@ -1428,4 +1403,107 @@ return function createRenderer(host, assets, options) {
   if (!signal?.aborted) pendingMount = {host,promise};
   return promise;
 };
+}
+
+function faceContext(side){
+  if(typeof document==="undefined")return new OffscreenCanvas(side,side).getContext("2d",{willReadFrequently:true});
+  const canvas=document.createElement("canvas");
+  canvas.width=canvas.height=side;
+  return canvas.getContext("2d",{willReadFrequently:true});
+}
+function* paintCardFace(s, item, image) {
+  const ctx = faceContext(s);
+  ctx.save();
+  ctx.fillStyle = "rgb(240, 233, 221)";
+  ctx.fillRect(0, 0, s, s);
+  ctx.strokeStyle = "rgb(182, 174, 161)";
+  ctx.lineWidth = Math.max(1, s / 360);
+  ctx.strokeRect(s * .037, s * .037, s * .926, s * .926);
+  if (image && (image.naturalWidth || image.width)) {
+    const ratio = .86 / .54;
+    const cropWidth = Math.min((image.naturalWidth||image.width), (image.naturalHeight||image.height) * ratio);
+    const cropHeight = cropWidth / ratio;
+    ctx.drawImage(image, ((image.naturalWidth||image.width) - cropWidth) / 2,
+      ((image.naturalHeight||image.height) - cropHeight) / 2, cropWidth, cropHeight, s * .07, s * .07, s * .86, s * .54);
+    ctx.globalCompositeOperation = "multiply";
+    ctx.fillStyle = "rgb(250, 243, 231)";
+    ctx.fillRect(s * .07, s * .07, s * .86, s * .54);
+    ctx.globalCompositeOperation = "source-over";
+  } else {
+    const paper = ctx.createLinearGradient(0, 0, s, s * .54);
+    paper.addColorStop(0, "rgb(229, 218, 200)");
+    paper.addColorStop(1, "rgb(194, 177, 153)");
+    ctx.fillStyle = paper;
+    ctx.fillRect(s * .07, s * .07, s * .86, s * .54);
+    ctx.strokeStyle = "rgb(137, 117, 94)";
+    ctx.strokeRect(s * .105, s * .11, s * .79, s * .46);
+    yield;
+    ctx.fillStyle = "rgb(64, 54, 42)";
+    ctx.font = `600 ${Math.round(s * .038)}px ui-monospace, monospace`;
+    ctx.fillText("SPACE VANTA", s * .13, s * .21, s * .74);
+    ctx.font = `600 ${Math.round(s * .073)}px Georgia, serif`;
+    Jr(ctx, item?.title || item?.sku || "Material archive", s * .13,
+      s * .35, s * .72, s * .087, 2);
+  }
+  ctx.restore();
+  yield;
+  ctx.save();
+  ctx.fillStyle = "rgb(50, 43, 35)";
+  ctx.font = `600 ${Math.round(s * .062)}px Georgia, serif`;
+  Jr(ctx, item?.title || "Space Vanta", s * .08, s * .71, s * .84, s * .064, 2);
+  yield;
+  ctx.fillStyle = "rgb(83, 69, 55)";
+  ctx.font = `500 ${Math.round(s * .036)}px ui-monospace, monospace`;
+  ctx.fillText([item?.category, item?.finish, item?.priceFormatted].filter(Boolean).join(" · "),
+    s * .08, s * .86, s * .84);
+  if (item?.engraving_text) ctx.fillText(item.engraving_text, s * .08, s * .924, s * .84);
+  ctx.restore();
+  return ctx.canvas;
+}
+function Jr(e,r,t,i,n,o,l){for(var s=String(r||"").split(/\s+/),v="",f=0,c=0;c<s.length;c++){var h=v?v+" "+s[c]:s[c];if(e.measureText(h).width>n&&v){if(e.fillText(f===l-1?v.replace(/.{0,2}$/,"\u2026"):v,t,i),i+=o,f++,v=s[c],f>=l)return i}else v=h}return v&&f<l&&(e.fillText(v,t,i),i+=o),i}function* paintCardBack(s, item) {
+  const ctx = faceContext(s);
+  const label = item?.overLabel || {};
+  ctx.save();
+  ctx.fillStyle = "rgb(240, 233, 221)";
+  ctx.fillRect(0, 0, s, s);
+  ctx.strokeStyle = "rgb(122, 112, 98)";
+  ctx.lineWidth = Math.max(1, s * .004);
+  ctx.strokeRect(s * .05, s * .05, s * .9, s * .9);
+  yield;
+  ctx.fillStyle = "rgb(37, 35, 33)";
+  ctx.font = `700 ${Math.round(s * .048)}px system-ui, sans-serif`;
+  ctx.fillText("ENGLISH OVER-LABEL", s * .09, s * .15, s * .82);
+  ctx.font = `600 ${Math.round(s * .045)}px system-ui, sans-serif`;
+  ctx.fillText("Affiliated Dongguan Hub", s * .09, s * .24, s * .82);
+  ctx.font = `600 ${Math.round(s * .057)}px Georgia, serif`;
+  yield;
+  const titleEnd = Jr(ctx, item?.title || "Space Vanta", s * .09, s * .37, s * .82, s * .065, 2);
+  ctx.font = `400 ${Math.round(s * .035)}px system-ui, sans-serif`;
+  Jr(ctx, label.materials || item?.subtitle_sensory || "See product page for full specifications.",
+    s * .09, titleEnd, s * .82, s * .045, 3);
+  ctx.font = `600 ${Math.round(s * .038)}px ui-monospace, monospace`;
+  yield;
+  ctx.fillText("LOT " + (label.lotCode || item?.lab_batch_id || "—"), s * .09, s * .69, s * .82);
+  ctx.fillText("NET " + (label.netSpec || item?.net_spec || "—"), s * .09, s * .76, s * .82);
+  ctx.font = `400 ${Math.round(s * .035)}px system-ui, sans-serif`;
+  Jr(ctx, label.ddpComplianceLine || label.ddpCompliance || "DDP · Refer to shipment documentation",
+    s * .09, s * .84, s * .82, s * .043, 2);
+  ctx.restore();
+  return ctx.canvas;
+}
+
+// The same module is a dedicated 2D card compositor. No GL objects cross threads.
+if(typeof DedicatedWorkerGlobalScope!=="undefined" && self instanceof DedicatedWorkerGlobalScope &&
+   self.name==="sv-card-faces"){
+  self.onmessage=({data:{side,item,image,back}})=>{
+    try {
+      const steps=back?paintCardBack(side,item):paintCardFace(side,item,image);
+      let part;
+      do part=steps.next(); while(!part.done);
+      const result=part.value.transferToImageBitmap();
+      self.postMessage(result,[result]);
+    }catch{
+      self.postMessage(null);
+    }finally{image?.close()}
+  };
 }

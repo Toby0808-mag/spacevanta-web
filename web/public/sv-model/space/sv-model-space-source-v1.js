@@ -100,7 +100,11 @@ else if(canReuse)n.ambient.suspendForRehost?.();
 var s=tt(o),entry={};
 n.entry=entry;
 function entering(){return n.entry===entry&&n.state==="STATE_1_TRANSITION_400MS"}
-n.layer=s,D("STATE_1_TRANSITION_400MS"),s.setAttribute("data-sv-msp-shell","true");
+n.layer=s;
+D("STATE_1_TRANSITION_400MS");
+return afterModelPaint().then(()=>{
+if(!entering())return {ok:false,reason:"ENTRY_CANCELLED"};
+s.setAttribute("data-sv-msp-shell","true");
 s.setAttribute("data-sv-msp-first-paint","true");
 s.removeAttribute("data-sv-msp-shell-parked"),s.inert=false,s.hidden=false,
 s.setAttribute("data-sv-msp-entered","true"),
@@ -137,7 +141,7 @@ n.metrics.lastAscendInpMs=Number((M()-a).toFixed(2));var p=Ne();n.tier=p.tier,s.
     const heading=s.querySelector("[data-sv-msp-heading]");
     heading?.focus({preventScroll:true});
   }
-}))},Math.max(0,400-(M()-a))),{ok:true,state:"STATE_1_TRANSITION_400MS",preset:o.id,lod:u.lod,inpMs:n.metrics.lastAscendInpMs}):W("WEBGL_CONTEXT_LOST")}).catch(function(u){if(!entering())return{ok:false,reason:"RETREATED_DURING_LOAD"};var c=u&&u.message||"MALFORMED_CONFIG";return(/^HTTP_/.test(c)||c==="Failed to fetch")&&(c="MALFORMED_CONFIG"),W(c,u&&u.missing)})})}).catch(function(o){return{ok:false,reason:o&&o.message||"PRESET_LOAD_FAILED"}})}const SLOT_PORT_SCHEMA = "sv.slot-port.v1.1";
+}))},Math.max(0,400-(M()-a))),{ok:true,state:"STATE_1_TRANSITION_400MS",preset:o.id,lod:u.lod,inpMs:n.metrics.lastAscendInpMs}):W("WEBGL_CONTEXT_LOST")}).catch(function(u){if(!entering())return{ok:false,reason:"RETREATED_DURING_LOAD"};var c=u&&u.message||"MALFORMED_CONFIG";return(/^HTTP_/.test(c)||c==="Failed to fetch")&&(c="MALFORMED_CONFIG"),W(c,u&&u.missing)})})}).catch(function(o){return{ok:false,reason:o&&o.message||"PRESET_LOAD_FAILED"}})}); }const SLOT_PORT_SCHEMA = "sv.slot-port.v1.1";
 const slotPortRows = new Map();
 const stageKind = id => /^sv-model-space-(bundle|mto)(?:-|$)/.exec(id)?.[1];
 const shorten = (value, count) => Array.from(String(value ?? "")).slice(0,count).join("");
@@ -182,11 +186,12 @@ function syncSlotPort(renderer, stageId) {
   if (rows) renderer?.setCardPortSlots(rows);
 }
 let storeDirty = false, syncPending = false;
+const syncTurn=()=>typeof f.requestAnimationFrame==="function"?afterModelPaint():new Promise(resolve=>setTimeout(resolve,0));
 function scheduleSync() {
   if (syncPending) return;
   syncPending = true;
   const target = n.mech;
-  setTimeout(() => {
+  syncTurn().then(() => {
     syncPending = false;
     if (target !== n.mech) {storeDirty=false;return;}
     const refresh = storeDirty;
@@ -195,11 +200,11 @@ function scheduleSync() {
       syncSlotPort(n.renderer,"sv-model-space-"+n.preset.id);
     if (refresh && target) {
       const token = mountToken;
-      setTimeout(() => {
+      syncTurn().then(() => {
         if (token===mountToken && target===n.mech && !governor?.signal?.aborted) target.onStoreChange(n);
-      },0);
+      });
     }
-  },0);
+  });
 }
 function acceptSlots(payload) {
   const kind = payload?.stageId;
@@ -335,17 +340,33 @@ function cueLeader() {
     const name = (bundle ? "HS_BAY_" : "HS_MTO_01_SAT_") + String((index ?? 0)+1).padStart(2,"0");
     const anchor = projectAnchors().find(point=>point.name===name);
     if (!anchor) return;
-    let panel=layer.querySelector("[data-sv-zone-info][data-sv-open=true]")?.getBoundingClientRect();
-    if (!panel?.width && !bundle) panel=layer.querySelector("[data-sv-zone-dock]")?.getBoundingClientRect();
-    if (!panel?.width || !panel.height) return;
     const canvas=renderer.canvas.getBoundingClientRect();
-    const x = canvas.left + canvas.width*anchor.x, y = canvas.top + canvas.height*anchor.y;
+    const poly=!bundle && index>=0 ? renderer.cardScreenPoly(index) : [];
+    // Use the convex hull's interior, even when the semantic anchor is off-card.
+    const x=poly.length?poly.reduce((v,p)=>v+p[0],0)/poly.length:canvas.left+canvas.width*anchor.x;
+    const y=poly.length?poly.reduce((v,p)=>v+p[1],0)/poly.length:canvas.top+canvas.height*anchor.y;
+    const targets=['[data-sv-drawer-edge="specs"]','[data-sv-drawer-edge="info"]',
+      '[data-sv-drawer-edge="configure" i]','[aria-label="Configure" i]',
+      '[data-sv-zone-info][data-sv-open=true]','[data-sv-zone-dock]'];
+    let panel;
+    for(const selector of targets){
+      for(const el of (selector.startsWith("[data-sv-zone")?layer:document).querySelectorAll(selector)){
+        if(el.closest('[hidden],[inert],[aria-hidden="true"]'))continue;
+        const rect=el.getBoundingClientRect();
+        if(!rect.width||!rect.height||rect.right<=0||rect.left>=f.innerWidth||
+           rect.bottom<=0||rect.top>=f.innerHeight||el.checkVisibility?.({opacityProperty:true,visibilityProperty:true})===false)continue;
+        if(x>=rect.left&&x<=rect.right&&y>=rect.top&&y<=rect.bottom)continue;
+        panel=rect;break;
+      }
+      if(panel)break;
+    }
+    if(!panel)return;
     const dx = Math.min(panel.right,Math.max(panel.left,x))-x;
     const dy = Math.min(panel.bottom,Math.max(panel.top,y))-y;
     if (Math.hypot(dx,dy)<1) return;
     let start=0;
     if (!bundle && index>=0) {
-      const poly=renderer.cardScreenPoly(index);
+
       for (let i=0;i<poly.length;i++) {
         const [ax,ay]=poly[i], [bx,by]=poly[(i+1)%poly.length];
         const ex=bx-ax,ey=by-ay,det=dx*ey-dy*ex;
@@ -361,7 +382,7 @@ function cueLeader() {
     line.dataset.svOpticalLeader = name;
     line.style.cssText = "position:fixed;pointer-events:none;z-index:2147483646;height:1.5px;transform-origin:left center;background:linear-gradient(90deg,rgb(229 255 255),rgb(29 107 255) 23%,rgb(29 107 255) 85%,rgb(229 255 255))";
     Object.assign(line.style,{left:(x+start*dx)+"px",top:(y+start*dy)+"px",width:(1-start)*Math.hypot(dx,dy)+"px",transform:"rotate("+Math.atan2(dy,dx)+"rad)"});
-    layer.append(line);
+    (layer.closest(":modal") || document.body).append(line);
     leaderAnimation = line.animate([{opacity:0},{opacity:1,offset:.14},{opacity:.92,offset:.6},{opacity:0}],360);
     leaderAnimation.onfinish = leaderAnimation.oncancel = () => line.remove();
   },40);

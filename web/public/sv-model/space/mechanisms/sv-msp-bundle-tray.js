@@ -49,11 +49,14 @@ function updateSelection(space,notify) {
         button.setAttribute("aria-pressed",String(active));
       }
       renderSelbar(space);
-      renderInfo(space);
       scheduleSelection(space,()=>{
-        if(version!==selectionVersion) return;
-        if (space.mode!=="3d") renderFallback(space);
-        else renderDock(space);
+        if(version!==selectionVersion)return;
+        renderInfo(space);
+        scheduleSelection(space,()=>{
+          if(version!==selectionVersion) return;
+          if (space.mode!=="3d") renderFallback(space);
+          else renderDock(space);
+        });
       });
     });
   },0));
