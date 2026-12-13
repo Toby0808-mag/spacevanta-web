@@ -315,7 +315,7 @@ function* Ke(gl, vertexSource, fragmentSource, parallelCompile) {
       const deadline = k()+2400;
       while (!gl.getProgramParameter(program, parallelCompile.COMPLETION_STATUS_KHR)) {
         if (gl.isContextLost() || k() >= deadline) throw new Error("SHADER_LINK_TIMEOUT");
-        yield;
+        yield "shader-wait";
       }
     }
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
@@ -397,9 +397,20 @@ function* meshGeometry(model, hinge, articulated) {
   return result;
 }
 function* heroGeometry(model){
-  const vertices=[],indices=[],min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
+  // Allocate once. The expanded geometry has one vertex per triangle corner.
+  let countTotal=0;
+  for(const node of model.nodes){
+    if(node.mesh===undefined)continue;
+    for(const mesh of model.meshes[node.mesh])
+      countTotal+=3*Math.floor((mesh.idx?.length??mesh.pos.length/3)/3);
+  }
+  const vertices=new Float32Array(countTotal*17);
+  yield;
+  const indices=countTotal>65535?new Uint32Array(countTotal):new Uint16Array(countTotal);
+  let cursor=0;
+  const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
   const triangleCorners=[[1,0,0],[0,1,0],[0,0,1]];
-  let deadline=pe.performance.now()+6;
+  let deadline=k()+3;
   for(const node of model.nodes){
     if(node.mesh===undefined)continue;
     const normalMatrix=m.normalMat3(node.world);
@@ -418,16 +429,24 @@ function* heroGeometry(model){
           normalMatrix[1]*x+normalMatrix[4]*y+normalMatrix[7]*z,
           normalMatrix[2]*x+normalMatrix[5]*y+normalMatrix[8]*z
         ]));
-        if(i%192===0&&k()>=deadline){yield;deadline=k()+6}
+        if(i%48===0&&k()>=deadline){yield;deadline=k()+3}
       }
       const count=mesh.idx?.length??points.length;
       for(let i=0;i+2<count;i+=3){
         for(let corner=0;corner<3;corner++){
           const index=mesh.idx?mesh.idx[i+corner]:i+corner;
-          vertices.push(...points[index],...normals[index],...mesh.color,mesh.rough,mesh.metal,...mesh.emissive,...triangleCorners[corner]);
-          indices.push(indices.length);
+          const base=cursor*17;
+          vertices.set(points[index],base);
+          vertices.set(normals[index],base+3);
+          vertices.set(mesh.color,base+6);
+          vertices[base+9]=mesh.rough;
+          vertices[base+10]=mesh.metal;
+          vertices.set(mesh.emissive,base+11);
+          vertices.set(triangleCorners[corner],base+14);
+          indices[cursor]=cursor;
+          cursor++;
         }
-        if(i%192===0&&k()>=deadline){yield;deadline=k()+6}
+        if(i%48===0&&k()>=deadline){yield;deadline=k()+3}
       }
     }
   }
@@ -461,7 +480,7 @@ function presentation(card) {
   if (b || card.drag) return 0;
   return .065 * re(-Math.cos(card.angle.value),0,1) * re(card.lift.value/.006,0,1);
 }
-var originalHost=y;var originalOptions=d;var dragEventActive=false;function dragEvent(active){if(active===dragEventActive)return;dragEventActive=active;(d.eventTarget||y).dispatchEvent(new CustomEvent("sv:capsule:drag-active",{bubbles:true,detail:{active}}))}var ue=Ui(),u={drawCalls:0,triangles:0,instanceCount:0,trisPerCard:0,flipClipViolations:0,flipMinClearanceMm:999,glowStagePct:0,glowViewportPct:0,subjectWidthRatio:0,lastFrameMs:0,fps:60,breaker:"none",atlasPx:0,lod:d.lod,anisotropy:1,crestSweepCount:0,crestSweepMs:420,usingFrameClock:!!(pe.SVFrameClock&&typeof pe.SVFrameClock.subscribe=="function"),dynamicFrontSources:{},activeHeroId:null,heroDisposedCount:0,heroAnchors:{},inputOrbitLocked:false,orbitLockReasons:[],paletteCtx:d.defaultPaletteCtx||"coffee-ritual",engraveText:"",engraveSweepCount:0,lastEngraveSweepMs:0,engraveFinish:"gunmetal",blueprintGridVisible:false,blueprintDimsMm:null,satelliteReusingCardBase:true,satelliteDrawCalls:0,satelliteUniqueFrontUrls:0,fabMode:"settled",fabCutY:1,fabShowCage:false,invitePulse:0,isoSliceShaderActive:true,guestVisible:false,guestLidDeg:12,guestDisposedCount:0,mtoFlipCount:0,glbCacheHits:Gt(),fullStageSatelliteOverlapPx:0},Ae=y.querySelector("canvas");Ae&&Ae.parentNode&&Ae.parentNode.removeChild(Ae);var se=null,a=null,M=null;
+var originalHost=y;var originalOptions=d;var dragEventActive=false;function dragEvent(active){if(source.isPointerActive){source.afterPointer("drag",()=>{if(!j&&!z)dragEvent(active)});return}if(active===dragEventActive)return;dragEventActive=active;(d.eventTarget||y).dispatchEvent(new CustomEvent("sv:capsule:drag-active",{bubbles:true,detail:{active}}))}var ue=Ui(),u={drawCalls:0,triangles:0,instanceCount:0,trisPerCard:0,flipClipViolations:0,flipMinClearanceMm:999,glowStagePct:0,glowViewportPct:0,subjectWidthRatio:0,lastFrameMs:0,fps:60,breaker:"none",atlasPx:0,lod:d.lod,anisotropy:1,crestSweepCount:0,crestSweepMs:420,usingFrameClock:!!(pe.SVFrameClock&&typeof pe.SVFrameClock.subscribe=="function"),dynamicFrontSources:{},activeHeroId:null,heroDisposedCount:0,heroAnchors:{},inputOrbitLocked:false,orbitLockReasons:[],paletteCtx:d.defaultPaletteCtx||"coffee-ritual",engraveText:"",engraveSweepCount:0,lastEngraveSweepMs:0,engraveFinish:"gunmetal",blueprintGridVisible:false,blueprintDimsMm:null,satelliteReusingCardBase:true,satelliteDrawCalls:0,satelliteUniqueFrontUrls:0,fabMode:"settled",fabCutY:1,fabShowCage:false,invitePulse:0,isoSliceShaderActive:true,guestVisible:false,guestLidDeg:12,guestDisposedCount:0,mtoFlipCount:0,glbCacheHits:Gt(),fullStageSatelliteOverlapPx:0},Ae=y.querySelector("canvas");Ae&&Ae.parentNode&&Ae.parentNode.removeChild(Ae);var se=null,a=null,M=null;
 const Ht = [], zt = [], zr = [];
 let mounted = false;
 function releaseGpu() {
@@ -479,7 +498,33 @@ function releaseGpu() {
 }
 try {
 yield;
-if(ue&&typeof ue.acquireViewport=="function"&&(se=ue.acquireViewport(y,{stageId:d.stageId,allowHeadlessCanvasFallback:false}),se&&se.ok&&(M=se.canvas,a=se.gl)),a||(M=document.createElement("canvas"),y.appendChild(M),a=q(function(){return M.getContext("webgl2",{alpha:true,antialias:true,premultipliedAlpha:true})},null)),!a||typeof a.drawElementsInstanced!="function")return{ok:false,reason:"WEBGL_CONTEXT_LOST"};yield;
+// Pass the driver its usual stage canvas. Scope timing to this canvas and
+// this synchronous acquisition only. Never modify the global prototype.
+M=y.querySelector("canvas")||document.createElement("canvas");
+M.width=M.height=1;
+M.setAttribute("aria-hidden","true");
+if(!M.parentNode)y.appendChild(M);
+const getContext=M.getContext;
+const original=Object.getOwnPropertyDescriptor(M,"getContext");
+const acquireCanvas=M;
+let nativeMs=0;
+try{
+  M.getContext=function(type,...args){
+    const start=k();
+    try{return getContext.call(this,type,...args)}
+    finally{if(type==="webgl2")nativeMs+=k()-start}
+  };
+  if(ue?.acquireViewport){
+    se=ue.acquireViewport(y,{stageId:d.stageId,allowHeadlessCanvasFallback:false});
+    if(se?.ok){M=se.canvas;a=se.gl}
+  }else a=q(()=>M.getContext("webgl2",{alpha:true,antialias:true,premultipliedAlpha:true}),null);
+}finally{
+  if(original)Object.defineProperty(acquireCanvas,"getContext",original);
+  else delete acquireCanvas.getContext;
+  source.clock.nativeGetContextMs=Math.max(source.clock.nativeGetContextMs||0,nativeMs);
+}
+if(!a||typeof a.drawElementsInstanced!=="function")return {ok:false,reason:"WEBGL_CONTEXT_LOST"};
+yield nativeMs;
 M.setAttribute("aria-hidden","true"),M.className="sv-msp-canvas",M.style.touchAction=Bi()?"pan-y":"none";
 M.style.width="100%";M.style.height="100%";
 yield;
@@ -708,8 +753,10 @@ async function drawFront(tile,item,image,current,back=false){
     // Serialise submissions, including the asynchronous decode, to bound live bitmaps.
     face=await schedulePaint(async()=>{
       if(!current()||faceWorker===null)return;
-      const bitmap=image?await pe.createImageBitmap(image).catch(()=>null):null;
+      const bitmap=image?await measure("card-bitmap",()=>pe.createImageBitmap(image)).catch(()=>null):null;
       if(image&&!bitmap)return;
+      if(!current()){bitmap?.close();return}
+      await turn();
       if(!current()){bitmap?.close();return}
       return measure("face-submit",()=>submitFace({side,item,image:bitmap,back}));
     });
@@ -856,12 +903,13 @@ function publishAnchors() {
   projectedWidth = geometry.width;
   projectedHeight = geometry.height;
   projectedAnchors = Object.freeze(next.map(anchor => Object.freeze(anchor)));
+  if(source.isPointerActive)return;
   (d.eventTarget || y).dispatchEvent(new CustomEvent("sv:model-space:anchors", {
     bubbles: true,
     detail: Object.freeze({anchors: projectedAnchors, width: projectedWidth, height: projectedHeight})
   }));
 }
-function gt(e,bias=focal){var r=(Ua+aa)*Math.PI/180,t=da*Math.PI/180,i=Math.cos(r),n=Math.sin(r),o=Math.sin(t),l=Math.cos(t),s=Wa.eye,v=Wa.V,f=Wa.P;s[0]=Me.x+e*i*o,s[1]=Me.y+e*n,s[2]=Me.z+e*i*l,v[0]=l,v[4]=0,v[8]=-o,v[1]=-o*n,v[5]=i,v[9]=-l*n,v[2]=o*i,v[6]=n,v[10]=l*i;for(var c=0;c<3;c++)v[12+c]=-(v[c]*s[0]+v[4+c]*s[1]+v[8+c]*s[2]);var h=1/Math.tan((d.mobile?36:40)*Math.PI/360);return f[0]=h*ia/ya,f[5]=h,f[8]=-bt-2*bias.x,f[9]=-pt+2*bias.y*ya/ia,f[10]=6.02/-5.98,f[11]=-1,f[14]=.24/-5.98,f[15]=0,m.mul(f,v,Wa.VP),Wa}function yt(e){var r=gt(e,centeredProjection),t=9,i=-9,n=9,o=-9;return Un().forEach(function(l){var s=m.xform(r.VP,l);t=Math.min(t,s[0]),i=Math.max(i,s[0]),n=Math.min(n,s[1]),o=Math.max(o,s[1])}),{w:(i-t)/2,h:(o-n)/2,cy:(o+n)/2,cx:(i+t)/2}}function $e(){var e=d.mobile?Number(fe&&fe.mobileFitPct||.8):Number(fe&&fe.desktopFitPct||d.desktopFitPct||.5),r=d.mobile?Number(fe&&fe.mobileFitHeightPct||.8):Number(fe&&fe.fitHeightPct||d.fitHeightPct||.8);
+function gt(e,bias=focal){var r=(Ua+aa)*Math.PI/180,t=da*Math.PI/180,i=Math.cos(r),n=Math.sin(r),o=Math.sin(t),l=Math.cos(t),s=Wa.eye,v=Wa.V,f=Wa.P;s[0]=Me.x+e*i*o,s[1]=Me.y+e*n,s[2]=Me.z+e*i*l,v[0]=l,v[4]=0,v[8]=-o,v[1]=-o*n,v[5]=i,v[9]=-l*n,v[2]=o*i,v[6]=n,v[10]=l*i;for(var c=0;c<3;c++)v[12+c]=-(v[c]*s[0]+v[4+c]*s[1]+v[8+c]*s[2]);var h=1/Math.tan((d.mobile?36:40)*Math.PI/360);return f[0]=h*ia/ya,f[5]=h,f[8]=-bt-2*bias.x,f[9]=-pt+2*bias.y*ya/ia,f[10]=6.02/-5.98,f[11]=-1,f[14]=.24/-5.98,f[15]=0,m.mul(f,v,Wa.VP),Wa}function yt(e,points=Un()){var r=gt(e,centeredProjection),t=9,i=-9,n=9,o=-9;return points.forEach(function(l){var s=m.xform(r.VP,l);t=Math.min(t,s[0]),i=Math.max(i,s[0]),n=Math.min(n,s[1]),o=Math.max(o,s[1])}),{w:(i-t)/2,h:(o-n)/2,cy:(o+n)/2,cx:(i+t)/2}}function $e(){var e=d.mobile?Number(fe&&fe.mobileFitPct||.8):Number(fe&&fe.desktopFitPct||d.desktopFitPct||.5),r=d.mobile?Number(fe&&fe.mobileFitHeightPct||.8):Number(fe&&fe.fitHeightPct||d.fitHeightPct||.8);
 // The mechanism offsets its camera in NDC. Fit the configured view inside
 // the desktop rail before applying the shell's additional focal movement.
 const railFit = d.modeKind === "mto" && !d.ambient && geometry.width >= 2560 && fe?.centerBiasX < 0;
@@ -870,8 +918,8 @@ if (d.mobile && !b && !d.ambient) {
   r = .96;
 }
 if (railFit) e = Math.min(e, 1780 / geometry.width);
-bt=0,pt=0;for(var t=.15,i=4,n=0;n<28;n++){var o=(t+i)/2,l=yt(o);l.w>e||l.h>r?t=o:i=o}Xa=i;var s=yt(Xa);bt=Number((fe&&fe.centerBiasX!==void 0?fe.centerBiasX:d.centerBiasX)||0),pt=Number((fe&&fe.centerBiasY!==void 0?fe.centerBiasY:d.centerBiasY)||0)-s.cy;if (railFit) bt = -528 / geometry.width;
-var v=yt(Xa);u.subjectWidthRatio=Number(v.w.toFixed(3)),u.subjectHeightRatio=Number(v.h.toFixed(3))}let rehostSuspended = false;
+const bounds=Un();bt=0,pt=0;for(var t=.15,i=4,n=0;n<28;n++){var o=(t+i)/2,l=yt(o,bounds);l.w>e||l.h>r?t=o:i=o}Xa=i;var s=yt(Xa,bounds);bt=Number((fe&&fe.centerBiasX!==void 0?fe.centerBiasX:d.centerBiasX)||0),pt=Number((fe&&fe.centerBiasY!==void 0?fe.centerBiasY:d.centerBiasY)||0)-s.cy;if (railFit) bt = -528 / geometry.width;
+var v=yt(Xa,bounds);u.subjectWidthRatio=Number(v.w.toFixed(3)),u.subjectHeightRatio=Number(v.h.toFixed(3))}let rehostSuspended = false;
 let resizePending = null;
 let geometry = { width: 0, height: 0, left: 0, top: 0 };
 let geometryFrame = 0;
@@ -910,7 +958,9 @@ function rehost(target, options) {
   return true;
 }
 function returnToAmbient() { return rehost(originalHost); }
+let sizeEpoch=0;
 function resetGeometry() {
+  sizeEpoch++;
   clearTimeout(resizeCommit);
   resizeCommit = 0;
   settleGeometry?.(false);
@@ -938,19 +988,32 @@ function updateGeometry(entry) {
     bounds.width !== geometry.width || bounds.height !== geometry.height;
   geometryPixelRatio = pixelRatio;
   geometry = bounds;
-  if (!needsResize || resizeCommit) return;
-  resizePending = y;
-  // Backing-store writes and the fit calculation can trigger another layout.
-  // Commit after the browser completes the observer's rendering update.
-  resizeCommit = setTimeout(() => {
-    resizeCommit = 0;
-    if (j || z) return;
-    resizePending = null;
-    rehostSuspended = false;
-    Aa();
-    settleGeometry?.(true);
-    settleGeometry = null;
-  }, 0);
+  if (!needsResize) return;
+  const epoch=++sizeEpoch,host=y;
+  resizePending=host;
+  const valid=()=>!j&&!z&&epoch===sizeEpoch&&host===y;
+  const ceiling=u.breaker==="L1"?1:d.mobile?1.5:1.75;
+  const ratio=Math.min(pixelRatio,ceiling,3840/bounds.width,2160/bounds.height);
+  const width=Math.max(64,Math.round(bounds.width*ratio));
+  const height=Math.max(64,Math.round(bounds.height*ratio));
+  clearTimeout(resizeCommit);
+  resizeCommit=setTimeout(async()=>{
+    resizeCommit=0;
+    if(!valid())return;
+    if(M.width!==width)M.width=width;
+    if(!restoring)await nextModelPaint();
+    if(!valid())return;
+    if(M.height!==height)measure("resize-height",()=>{M.height=height});
+    if(!restoring)await nextModelPaint();
+    if(!valid())return;
+    measure("resize-fit",()=>{
+      resizePending=null;
+      rehostSuspended=false;
+      Aa();
+      settleGeometry?.(true);
+      settleGeometry=null;
+    });
+  },0);
 }
 function Aa() {
   if (j || z || resizePending || rehostSuspended || !geometry.width) return;
@@ -1007,7 +1070,7 @@ const breath = cavity ? re(1-(r-cavity.start)/260,0,1) : 0;
 if (pulse || breath) t=true;
 a.uniform4f(E.u.uFeedback,wave*(tuning().grazing ?? .075)*(.25+.75*Math.min(1,speed/130)),pulse,L.RAIL_CURSOR_L?.idx||0,L.RAIL_CURSOR_R?.idx||0);
 a.uniform3f(E.u.uCavity,cavity?.x||0,cavity?.z||0,breath);
-if(a.uniform1f(E.u.uStudioSurface,b?1:0),a.uniform1f(E.u.uEmGain,$?1:D),a.uniform1f(E.u.uCrestSweep,$?-1:Z),E.u.uInvitePulse&&a.uniform1f(E.u.uInvitePulse,b?Number(P.invitePulse||0):0),a.uniformMatrix4fv(E.u.uModel,false,mi),E.u.uNodeMats&&a.uniformMatrix4fv(E.u.uNodeMats,false,Oa),a.bindVertexArray(rr.vao),a.drawElements(a.TRIANGLES,rr.count,rr.type,0),u.drawCalls++,u.triangles+=rr.count/3,Fa.count>0){var Q=nt(Ee,Be.value);a.uniformMatrix4fv(E.u.uModel,false,Q),a.uniform1f(E.u.uEmGain,D),a.uniform1f(E.u.uCrestSweep,Z),E.u.uInvitePulse&&a.uniform1f(E.u.uInvitePulse,0),a.bindVertexArray(Fa.vao),a.drawElements(a.TRIANGLES,Fa.count,Fa.type,0),u.drawCalls++,u.triangles+=Fa.count/3}var C=null;if(ne){var te=R?R.world:mi;at(yn,it);for(var ce=0;ce<3;ce++)it[12+ce]+=tt[ce];C=m.mul(te,it,An);var ye=P.mode==="phase_b_sintering"?1:P.mode==="settled"?2:0;ye===1&&(a.enable(a.BLEND),a.blendFunc(a.ONE,a.ONE_MINUS_SRC_ALPHA),t=true),a.useProgram(G.p),Tr(G),a.uniformMatrix4fv(G.u.uVP,false,ve),a.uniformMatrix4fv(G.u.uModel,false,C),a.uniform1i(G.u.uFabMode,ye),a.uniform1f(G.u.uPrintCutY,Number(P.cutY));for(var _e=ne.bounds.min,Ye=ne.bounds.max,qe=1e9,Fe=-1e9,I=0;I<8;I++){var je=C[1]*(I&1?Ye[0]:_e[0])+C[5]*(I&2?Ye[1]:_e[1])+C[9]*(I&4?Ye[2]:_e[2])+C[13];qe=Math.min(qe,je),Fe=Math.max(Fe,je)}heroRange=[qe,Math.max(qe+.01,Fe)];if(a.uniform1f(G.u.uHeroMinY,qe),a.uniform1f(G.u.uHeroMaxY,Math.max(qe+.01,Fe)),a.uniform3fv(G.u.uBodyTone,P.bodyTone),a.uniform3fv(G.u.uWireColor,P.wireColor),a.uniform1f(G.u.uWireStrength,Number(P.wireStrength)),a.uniform3fv(G.u.uSeamColor,P.seamColor),a.uniform1f(G.u.uScanPhase,Number(P.scanPhase||0)),G.u.uCutBand&&a.uniform1f(G.u.uCutBand,.0012/(heroRange[1]-heroRange[0])),G.u.uCrossLaserAlpha&&a.uniform1f(G.u.uCrossLaserAlpha,Number(P.crossLaserAlpha)),a.bindVertexArray(ne.vao),a.drawElements(a.TRIANGLES,ne.count,ne.type,0),u.drawCalls++,u.triangles+=ne.count/3,ye===1&&a.disable(a.BLEND),ye===1&&d.tier==="r3"&&u.breaker==="none"&&P.crossLaserAlpha>.05&&!de()){var wt=er(qe,Math.max(qe+.01,Fe),re(Number(P.cutY),0,1)),Yr=L.RAIL_COL_L,Gr=L.RAIL_COL_R,Ft=Yr?Yr.px.value:-.103,Ct=Gr?Gr.px.value:.103;a.enable(a.BLEND),a.blendFunc(a.ONE,a.ONE_MINUS_SRC_ALPHA),a.depthMask(false),a.useProgram(le.p),a.uniformMatrix4fv(le.u.uVP,false,ve),a.uniform3fv(le.u.uGridCol,ft),a.uniform3fv(le.u.uSeamCol,ft),a.bindVertexArray(Nn),a.bindBuffer(a.ARRAY_BUFFER,wn),ba[0]=Ft,ba[4]=Ct,ba[1]=ba[5]=wt,a.bufferSubData(a.ARRAY_BUFFER,0,ba),a.drawArrays(a.LINES,0,2),u.drawCalls++,a.depthMask(true),a.disable(a.BLEND)}}if(b&&he&&w.visible){var $a=En;if(at(w,$a),a.useProgram(E.p),Tr(E),a.uniformMatrix4fv(E.u.uVP,false,ve),a.uniform1f(E.u.uStudioSurface,0),a.uniform1f(E.u.uEmGain,1),a.uniform1f(E.u.uCrestSweep,-1),E.u.uInvitePulse&&a.uniform1f(E.u.uInvitePulse,0),E.u.uNodeMats&&a.uniformMatrix4fv(E.u.uNodeMats,false,Oa),a.uniformMatrix4fv(E.u.uModel,false,$a),a.bindVertexArray(he.static.vao),a.drawElements(a.TRIANGLES,he.static.count,he.static.type,0),u.drawCalls++,u.triangles+=he.static.count/3,he.lid&&he.lid.count>0){var Tt=m.mul($a,nt(he.hingeT,w.lidDeg.value),_n);a.uniformMatrix4fv(E.u.uModel,false,Tt),a.bindVertexArray(he.lid.vao),a.drawElements(a.TRIANGLES,he.lid.count,he.lid.type,0),u.drawCalls++,u.triangles+=he.lid.count/3}u.guestVisible=true,u.guestLidDeg=Number(w.lidDeg.value.toFixed(2))}else u.guestVisible=false;a.disable(a.CULL_FACE);var xe=0;ae.forEach(function(N){if(!(!N.visible||N.staggerUntil)){var Ce=b&&ra[N.bay],qa=Ce?Ce.scale:1;if(!(b&&qa<.03)){var ua=hi(N,Vn);Yn(N,ua);var Li=qr[N.bay]?.012:0;Xe(Xr,xe*4,ua[0],ua[1]+Li,ua[2],N.angle.value),Xe(Wr,xe*4,N.bay,6+N.bay,N.lift.value,qa),Xe(jr,xe*4,(Ce?Ce.pitch:presentation(N))+(N.drag?.tilt||0),Ce?Ce.yaw:0,N.seam??-1,N.glint||0);var Eo=N.lift.value*9+(N.drag?.25:0),_o=N.drag&&N.drag.pos&&(Math.abs(N.drag.pos[0]-Ne[N.bay][0])>.04||Math.abs(N.drag.pos[2]-Ne[N.bay][2])>.043);Xe(fa,g*4,ua[0],ua[2],.036*qa,.039*qa),Xe(ca,g*4,.06+Eo*.5,re(.3-(N.lift.value+Li)*3.2,.06,.3)*qa,(_o?ha:ua[1])+4e-4,0),g++,xe++}}}),u.instanceCount=xe,u.satelliteDrawCalls=b&&xe?1:0,b&&g>0&&(a.enable(a.BLEND),a.blendFunc(a.SRC_ALPHA,a.ONE_MINUS_SRC_ALPHA),a.enable(a.DEPTH_TEST),a.depthMask(false),a.enable(a.POLYGON_OFFSET_FILL),a.polygonOffset(-1,-2),a.useProgram(ie.p),a.uniformMatrix4fv(ie.u.uVP,false,ve),a.bindVertexArray(Kr),a.bindBuffer(a.ARRAY_BUFFER,Ca),a.bufferSubData(a.ARRAY_BUFFER,0,fa),a.vertexAttribPointer(ie.a("iRect"),4,a.FLOAT,false,16,0),a.bindBuffer(a.ARRAY_BUFFER,Ta),a.bufferSubData(a.ARRAY_BUFFER,0,ca),a.vertexAttribPointer(ie.a("iParam"),4,a.FLOAT,false,16,0),a.drawArraysInstanced(a.TRIANGLES,0,6,g),u.drawCalls++,u.triangles+=2*g,a.disable(a.POLYGON_OFFSET_FILL),a.disable(a.BLEND),a.depthMask(true)),xe&&(b||(a.enable(a.BLEND),a.blendFunc(a.SRC_ALPHA,a.ONE_MINUS_SRC_ALPHA),a.depthMask(false),a.enable(a.POLYGON_OFFSET_FILL),a.polygonOffset(-1,-2),a.useProgram(ie.p),a.uniformMatrix4fv(ie.u.uVP,false,ve),a.bindVertexArray(Kr),a.bindBuffer(a.ARRAY_BUFFER,Ca),a.bufferSubData(a.ARRAY_BUFFER,0,fa),a.bindBuffer(a.ARRAY_BUFFER,Ta),a.bufferSubData(a.ARRAY_BUFFER,0,ca),a.vertexAttribDivisor(ie.a("iRect"),1),a.bindBuffer(a.ARRAY_BUFFER,Ca),a.vertexAttribPointer(ie.a("iRect"),4,a.FLOAT,false,16,16),a.bindBuffer(a.ARRAY_BUFFER,Ta),a.vertexAttribPointer(ie.a("iParam"),4,a.FLOAT,false,16,16),a.drawArraysInstanced(a.TRIANGLES,0,6,g-1),u.drawCalls++,u.triangles+=2*(g-1),a.bindBuffer(a.ARRAY_BUFFER,Ca),a.vertexAttribPointer(ie.a("iRect"),4,a.FLOAT,false,16,0),a.bindBuffer(a.ARRAY_BUFFER,Ta),a.vertexAttribPointer(ie.a("iParam"),4,a.FLOAT,false,16,0),a.disable(a.POLYGON_OFFSET_FILL),a.disable(a.BLEND),a.depthMask(true)),a.useProgram(ee.p),Tr(ee),a.uniformMatrix4fv(ee.u.uVP,false,ve),a.uniform1f(ee.u.uTiles,or),a.uniform3fv(ee.u.uRim,[.25,.24,.235]),a.activeTexture(a.TEXTURE0),a.bindTexture(a.TEXTURE_2D,Qr),a.uniform1i(ee.u.uAtlas,0),a.bindVertexArray(on),a.bindBuffer(a.ARRAY_BUFFER,ln),a.bufferSubData(a.ARRAY_BUFFER,0,Xr,0,xe*4),a.bindBuffer(a.ARRAY_BUFFER,un),a.bufferSubData(a.ARRAY_BUFFER,0,Wr,0,xe*4),a.bindBuffer(a.ARRAY_BUFFER,sn),a.bufferSubData(a.ARRAY_BUFFER,0,jr,0,xe*4),a.drawElementsInstanced(a.TRIANGLES,tr.length,a.UNSIGNED_SHORT,0,xe),u.drawCalls++,u.triangles+=u.trisPerCard*xe);var Ja=0,Fi=0;if(Va.active){var Lt=(r-Va.t0)/Va.ms;Lt>=1?Va.active=false:(Ja=Math.sin(Math.PI*Lt)*.9,Fi=(.5+Lt)%1,t=true)}var It=et.value*(u.breaker==="L1"?.6:1);if(It>.002||Ja>.002){a.enable(a.BLEND),a.blendFunc(a.ONE,a.ONE),a.depthMask(false),a.useProgram(be.p),a.uniformMatrix4fv(be.u.uVP,false,ve),a.uniform1f(be.u.uBase,It),a.uniform1f(be.u.uHead,Fi),a.uniform1f(be.u.uAmp,Ja),a.uniform3fv(be.u.uSeam,[.06,.32,1]),a.bindVertexArray(vn),a.drawArrays(a.TRIANGLES,0,Zt),u.drawCalls++,u.triangles+=Zt/3,a.depthMask(true),a.disable(a.BLEND);var Dt=Gn(Math.max(It,Ja));Ja>.002&&(u.glowStagePct=Math.max(u.glowStagePct,Dt.stage),u.glowViewportPct=Math.max(u.glowViewportPct,Dt.viewport)),u.glowNowStagePct=Dt.stage}if(C&&(Cr.text||ma.active)){var Ci=-1;if(ma.active){var Ti=(r-ma.t0)/ma.ms;Ti>=1?ma.active=false:(Ci=Ti,t=true)}var Bt=ne.anchors.HS_ENGRAVE_ZONE||[0,.08,.043];Nr[12]=Bt[0],Nr[13]=Bt[1],Nr[14]=Bt[2]+.0025;var go=m.mul(C,Nr,Rn);a.enable(a.BLEND),a.blendFunc(a.ONE,a.ONE_MINUS_SRC_ALPHA),a.depthMask(false),a.useProgram(Le.p),a.uniformMatrix4fv(Le.u.uVP,false,ve),a.uniformMatrix4fv(Le.u.uModel,false,go),a.uniform1f(Le.u.uSweepProg,Ci),a.uniform1f(Le.u.uAlpha,Cr.text?.92:0),a.activeTexture(a.TEXTURE0),a.bindTexture(a.TEXTURE_2D,Fr),a.uniform1i(Le.u.uEngraveTex,0),a.bindVertexArray(Cn),a.drawArrays(a.TRIANGLES,0,6),u.drawCalls++,u.triangles+=2,a.depthMask(true),a.disable(a.BLEND)}if(K.visible&&dt>0&&(a.enable(a.BLEND),a.blendFunc(a.ONE,a.ONE_MINUS_SRC_ALPHA),a.depthMask(false),a.useProgram(le.p),a.uniformMatrix4fv(le.u.uVP,false,ve),a.uniform3fv(le.u.uGridCol,[.31,.38,.47]),a.uniform3fv(le.u.uSeamCol,[.11,.42,1]),a.bindVertexArray(Tn),a.drawArrays(a.LINES,0,dt),u.drawCalls++,a.depthMask(true),a.disable(a.BLEND)),P.showCage&&vt>0&&(a.enable(a.BLEND),a.blendFunc(a.ONE,a.ONE_MINUS_SRC_ALPHA),a.depthMask(false),a.useProgram(le.p),a.uniformMatrix4fv(le.u.uVP,false,ve),a.uniform3fv(le.u.uGridCol,[.36,.42,.5]),a.uniform3fv(le.u.uSeamCol,P.seamColor),a.bindVertexArray(Sn),a.drawArrays(a.LINES,0,vt),u.drawCalls++,a.depthMask(true),a.disable(a.BLEND)),w.guideVisible&&lt>0){if(he){var Ut=w.sc.value,yo=m.point(m.composeTRS([w.px.value,w.py.value,w.pz.value],[w.rx.value,w.ry.value,w.rz.value],[Ut,Ut,Ut]),[0,.012,.047]);si(w.guideFrom,yo)}a.enable(a.BLEND),a.blendFunc(a.ONE,a.ONE_MINUS_SRC_ALPHA),a.depthMask(false),a.useProgram(Ge.p),a.uniformMatrix4fv(Ge.u.uVP,false,ve),a.uniform1f(Ge.u.uHead,r%1280/1280),a.uniform3fv(Ge.u.uCol,ft),a.bindVertexArray(xn),a.drawArrays(a.TRIANGLE_STRIP,0,lt),u.drawCalls++,a.depthMask(true),a.disable(a.BLEND),t=true}if(a.bindVertexArray(null),u.lidDeg=Number(Be.value.toFixed(2)),Ra){var Or=r-Ra;u.lastFrameMs=Number(Or.toFixed(2)),Or<250&&(Ir+=Or-oa[xa],oa[xa]=Or,xa=(xa+1)%oa.length,la=Math.min(oa.length,la+1));var Ao=Ir/Math.max(1,la);u.fps=Math.round(1e3/Math.max(1,d.simulatedFrameMs||Ao)),On(r),d.simulatedFrameMs&&(t=true)}return Ra=r,(t||Br)&&(Lr=r),t}function On(e){if(!(la<20&&!d.simulatedFrameMs)){var r=u.fps;r<24?(we.l2=we.l2||e,e-we.l2>900&&u.breaker!=="L2"&&(u.breaker="L2",q(function(){d.onBreaker&&d.onBreaker("L2")}))):we.l2=0,r<36&&u.breaker==="none"?(we.l1=we.l1||e,e-we.l1>600&&(u.breaker="L1",Aa(),q(function(){d.onBreaker&&d.onBreaker("L1")}))):r>=36&&(we.l1=0)}}function Rt(){_a=false,Ra=0,oa.fill(0),xa=Ir=la=0,Je&&(q(Je),Je=null),Ea&&pe.cancelAnimationFrame&&(pe.cancelAnimationFrame(Ea),Ea=0),q(function(){pe.SVFrameClock&&pe.SVFrameClock.setInteractionActive&&pe.SVFrameClock.setInteractionActive(false,Dr)}),y.setAttribute("data-sv-raf-state","idle-paused")}function xt(e){if(j||z){Rt();return}var r=e||k(),t=_t(r),i=pe.SVFrameClock;if(i&&typeof i.setInteractionActive=="function"){var n=!!(t||Br);i.setInteractionActive(n,Dr),typeof i.priorityYield=="function"&&q(function(){i.priorityYield(n)})}if(r-Lr>Di||!t&&!Br){u.idleDelayMs=r-Lr,Rt();return}Je||(Ea=pe.requestAnimationFrame(xt))}function kn(e){Ea=0,xt(e)}function Y(){if(restoring)return;if(!(j||z||rehostSuspended||resizePending||!geometry.width)){Lr=k(),y.setAttribute("data-sv-raf-state","running");var shared=pe[Symbol.for("spacevanta.frame.v2")];if(shared){if(!_a){u.usingFrameClock=true;_a=true;Ra=0;Je=shared.animate(timestamp=>{if(j||z||timestamp-Lr>=Di){u.idleDelayMs=timestamp-Lr;Rt();return false}const moving=_t(timestamp);
+if(a.uniform1f(E.u.uStudioSurface,b?1:0),a.uniform1f(E.u.uEmGain,$?1:D),a.uniform1f(E.u.uCrestSweep,$?-1:Z),E.u.uInvitePulse&&a.uniform1f(E.u.uInvitePulse,b?Number(P.invitePulse||0):0),a.uniformMatrix4fv(E.u.uModel,false,mi),E.u.uNodeMats&&a.uniformMatrix4fv(E.u.uNodeMats,false,Oa),a.bindVertexArray(rr.vao),a.drawElements(a.TRIANGLES,rr.count,rr.type,0),u.drawCalls++,u.triangles+=rr.count/3,Fa.count>0){var Q=nt(Ee,Be.value);a.uniformMatrix4fv(E.u.uModel,false,Q),a.uniform1f(E.u.uEmGain,D),a.uniform1f(E.u.uCrestSweep,Z),E.u.uInvitePulse&&a.uniform1f(E.u.uInvitePulse,0),a.bindVertexArray(Fa.vao),a.drawElements(a.TRIANGLES,Fa.count,Fa.type,0),u.drawCalls++,u.triangles+=Fa.count/3}var C=null;if(ne){var te=R?R.world:mi;at(yn,it);for(var ce=0;ce<3;ce++)it[12+ce]+=tt[ce];C=m.mul(te,it,An);var ye=P.mode==="phase_b_sintering"?1:P.mode==="settled"?2:0;ye===1&&(a.enable(a.BLEND),a.blendFunc(a.ONE,a.ONE_MINUS_SRC_ALPHA),t=true),a.useProgram(G.p),Tr(G),a.uniformMatrix4fv(G.u.uVP,false,ve),a.uniformMatrix4fv(G.u.uModel,false,C),a.uniform1i(G.u.uFabMode,ye),a.uniform1f(G.u.uPrintCutY,Number(P.cutY));for(var _e=ne.bounds.min,Ye=ne.bounds.max,qe=1e9,Fe=-1e9,I=0;I<8;I++){var je=C[1]*(I&1?Ye[0]:_e[0])+C[5]*(I&2?Ye[1]:_e[1])+C[9]*(I&4?Ye[2]:_e[2])+C[13];qe=Math.min(qe,je),Fe=Math.max(Fe,je)}heroRange=[qe,Math.max(qe+.01,Fe)];if(a.uniform1f(G.u.uHeroMinY,qe),a.uniform1f(G.u.uHeroMaxY,Math.max(qe+.01,Fe)),a.uniform3fv(G.u.uBodyTone,P.bodyTone),a.uniform3fv(G.u.uWireColor,P.wireColor),a.uniform1f(G.u.uWireStrength,Number(P.wireStrength)),a.uniform3fv(G.u.uSeamColor,P.seamColor),a.uniform1f(G.u.uScanPhase,Number(P.scanPhase||0)),G.u.uCutBand&&a.uniform1f(G.u.uCutBand,.0012/(heroRange[1]-heroRange[0])),G.u.uCrossLaserAlpha&&a.uniform1f(G.u.uCrossLaserAlpha,Number(P.crossLaserAlpha)),a.bindVertexArray(ne.vao),a.drawElements(a.TRIANGLES,ne.count,ne.type,0),u.drawCalls++,u.triangles+=ne.count/3,ye===1&&a.disable(a.BLEND),ye===1&&d.tier==="r3"&&u.breaker==="none"&&P.crossLaserAlpha>.05&&!de()){var wt=er(qe,Math.max(qe+.01,Fe),re(Number(P.cutY),0,1)),Yr=L.RAIL_COL_L,Gr=L.RAIL_COL_R,Ft=Yr?Yr.px.value:-.103,Ct=Gr?Gr.px.value:.103;a.enable(a.BLEND),a.blendFunc(a.ONE,a.ONE_MINUS_SRC_ALPHA),a.depthMask(false),a.useProgram(le.p),a.uniformMatrix4fv(le.u.uVP,false,ve),a.uniform3fv(le.u.uGridCol,ft),a.uniform3fv(le.u.uSeamCol,ft),a.bindVertexArray(Nn),a.bindBuffer(a.ARRAY_BUFFER,wn),ba[0]=Ft,ba[4]=Ct,ba[1]=ba[5]=wt,a.bufferSubData(a.ARRAY_BUFFER,0,ba),a.drawArrays(a.LINES,0,2),u.drawCalls++,a.depthMask(true),a.disable(a.BLEND)}}if(b&&he&&w.visible){var $a=En;if(at(w,$a),a.useProgram(E.p),Tr(E),a.uniformMatrix4fv(E.u.uVP,false,ve),a.uniform1f(E.u.uStudioSurface,0),a.uniform1f(E.u.uEmGain,1),a.uniform1f(E.u.uCrestSweep,-1),E.u.uInvitePulse&&a.uniform1f(E.u.uInvitePulse,0),E.u.uNodeMats&&a.uniformMatrix4fv(E.u.uNodeMats,false,Oa),a.uniformMatrix4fv(E.u.uModel,false,$a),a.bindVertexArray(he.static.vao),a.drawElements(a.TRIANGLES,he.static.count,he.static.type,0),u.drawCalls++,u.triangles+=he.static.count/3,he.lid&&he.lid.count>0){var Tt=m.mul($a,nt(he.hingeT,w.lidDeg.value),_n);a.uniformMatrix4fv(E.u.uModel,false,Tt),a.bindVertexArray(he.lid.vao),a.drawElements(a.TRIANGLES,he.lid.count,he.lid.type,0),u.drawCalls++,u.triangles+=he.lid.count/3}u.guestVisible=true,u.guestLidDeg=Number(w.lidDeg.value.toFixed(2))}else u.guestVisible=false;a.disable(a.CULL_FACE);var xe=0;ae.forEach(function(N){if(!(!N.visible||N.staggerUntil)){var Ce=b&&ra[N.bay],qa=Ce?Ce.scale:1;if(!(b&&qa<.03)){var ua=hi(N,Vn);Yn(N,ua);var Li=qr[N.bay]?.012:0;Xe(Xr,xe*4,ua[0],ua[1]+Li,ua[2],N.angle.value),Xe(Wr,xe*4,N.bay,6+N.bay,N.lift.value,qa),Xe(jr,xe*4,(Ce?Ce.pitch:presentation(N))+(N.drag?.tilt||0),Ce?Ce.yaw:0,N.seam??-1,N.glint||0);var Eo=N.lift.value*9+(N.drag?.25:0),_o=N.drag&&N.drag.pos&&(Math.abs(N.drag.pos[0]-Ne[N.bay][0])>.04||Math.abs(N.drag.pos[2]-Ne[N.bay][2])>.043);Xe(fa,g*4,ua[0],ua[2],.036*qa,.039*qa),Xe(ca,g*4,.06+Eo*.5,re(.3-(N.lift.value+Li)*3.2,.06,.3)*qa,(_o?ha:ua[1])+4e-4,0),g++,xe++}}}),u.instanceCount=xe,u.satelliteDrawCalls=b&&xe?1:0,b&&g>0&&(a.enable(a.BLEND),a.blendFunc(a.SRC_ALPHA,a.ONE_MINUS_SRC_ALPHA),a.enable(a.DEPTH_TEST),a.depthMask(false),a.enable(a.POLYGON_OFFSET_FILL),a.polygonOffset(-1,-2),a.useProgram(ie.p),a.uniformMatrix4fv(ie.u.uVP,false,ve),a.bindVertexArray(Kr),a.bindBuffer(a.ARRAY_BUFFER,Ca),a.bufferSubData(a.ARRAY_BUFFER,0,fa),a.vertexAttribPointer(ie.a("iRect"),4,a.FLOAT,false,16,0),a.bindBuffer(a.ARRAY_BUFFER,Ta),a.bufferSubData(a.ARRAY_BUFFER,0,ca),a.vertexAttribPointer(ie.a("iParam"),4,a.FLOAT,false,16,0),a.drawArraysInstanced(a.TRIANGLES,0,6,g),u.drawCalls++,u.triangles+=2*g,a.disable(a.POLYGON_OFFSET_FILL),a.disable(a.BLEND),a.depthMask(true)),xe&&(b||(a.enable(a.BLEND),a.blendFunc(a.SRC_ALPHA,a.ONE_MINUS_SRC_ALPHA),a.depthMask(false),a.enable(a.POLYGON_OFFSET_FILL),a.polygonOffset(-1,-2),a.useProgram(ie.p),a.uniformMatrix4fv(ie.u.uVP,false,ve),a.bindVertexArray(Kr),a.bindBuffer(a.ARRAY_BUFFER,Ca),a.bufferSubData(a.ARRAY_BUFFER,0,fa),a.bindBuffer(a.ARRAY_BUFFER,Ta),a.bufferSubData(a.ARRAY_BUFFER,0,ca),a.vertexAttribDivisor(ie.a("iRect"),1),a.bindBuffer(a.ARRAY_BUFFER,Ca),a.vertexAttribPointer(ie.a("iRect"),4,a.FLOAT,false,16,16),a.bindBuffer(a.ARRAY_BUFFER,Ta),a.vertexAttribPointer(ie.a("iParam"),4,a.FLOAT,false,16,16),a.drawArraysInstanced(a.TRIANGLES,0,6,g-1),u.drawCalls++,u.triangles+=2*(g-1),a.bindBuffer(a.ARRAY_BUFFER,Ca),a.vertexAttribPointer(ie.a("iRect"),4,a.FLOAT,false,16,0),a.bindBuffer(a.ARRAY_BUFFER,Ta),a.vertexAttribPointer(ie.a("iParam"),4,a.FLOAT,false,16,0),a.disable(a.POLYGON_OFFSET_FILL),a.disable(a.BLEND),a.depthMask(true)),a.useProgram(ee.p),Tr(ee),a.uniformMatrix4fv(ee.u.uVP,false,ve),a.uniform1f(ee.u.uTiles,or),a.uniform3fv(ee.u.uRim,[.25,.24,.235]),a.activeTexture(a.TEXTURE0),a.bindTexture(a.TEXTURE_2D,Qr),a.uniform1i(ee.u.uAtlas,0),a.bindVertexArray(on),a.bindBuffer(a.ARRAY_BUFFER,ln),a.bufferSubData(a.ARRAY_BUFFER,0,Xr,0,xe*4),a.bindBuffer(a.ARRAY_BUFFER,un),a.bufferSubData(a.ARRAY_BUFFER,0,Wr,0,xe*4),a.bindBuffer(a.ARRAY_BUFFER,sn),a.bufferSubData(a.ARRAY_BUFFER,0,jr,0,xe*4),a.drawElementsInstanced(a.TRIANGLES,tr.length,a.UNSIGNED_SHORT,0,xe),u.drawCalls++,u.triangles+=u.trisPerCard*xe);var Ja=0,Fi=0;if(Va.active){var Lt=(r-Va.t0)/Va.ms;Lt>=1?Va.active=false:(Ja=Math.sin(Math.PI*Lt)*.9,Fi=(.5+Lt)%1,t=true)}var It=et.value*(u.breaker==="L1"?.6:1);if(It>.002||Ja>.002){a.enable(a.BLEND),a.blendFunc(a.ONE,a.ONE),a.depthMask(false),a.useProgram(be.p),a.uniformMatrix4fv(be.u.uVP,false,ve),a.uniform1f(be.u.uBase,It),a.uniform1f(be.u.uHead,Fi),a.uniform1f(be.u.uAmp,Ja),a.uniform3fv(be.u.uSeam,[.06,.32,1]),a.bindVertexArray(vn),a.drawArrays(a.TRIANGLES,0,Zt),u.drawCalls++,u.triangles+=Zt/3,a.depthMask(true),a.disable(a.BLEND);var Dt=Gn(Math.max(It,Ja));Ja>.002&&(u.glowStagePct=Math.max(u.glowStagePct,Dt.stage),u.glowViewportPct=Math.max(u.glowViewportPct,Dt.viewport)),u.glowNowStagePct=Dt.stage}if(C&&(Cr.text||ma.active)){var Ci=-1;if(ma.active){var Ti=(r-ma.t0)/ma.ms;Ti>=1?ma.active=false:(Ci=Ti,t=true)}var Bt=ne.anchors.HS_ENGRAVE_ZONE||[0,.08,.043];Nr[12]=Bt[0],Nr[13]=Bt[1],Nr[14]=Bt[2]+.0025;var go=m.mul(C,Nr,Rn);a.enable(a.BLEND),a.blendFunc(a.ONE,a.ONE_MINUS_SRC_ALPHA),a.depthMask(false),a.useProgram(Le.p),a.uniformMatrix4fv(Le.u.uVP,false,ve),a.uniformMatrix4fv(Le.u.uModel,false,go),a.uniform1f(Le.u.uSweepProg,Ci),a.uniform1f(Le.u.uAlpha,Cr.text?.92:0),a.activeTexture(a.TEXTURE0),a.bindTexture(a.TEXTURE_2D,Fr),a.uniform1i(Le.u.uEngraveTex,0),a.bindVertexArray(Cn),a.drawArrays(a.TRIANGLES,0,6),u.drawCalls++,u.triangles+=2,a.depthMask(true),a.disable(a.BLEND)}if(K.visible&&dt>0&&(a.enable(a.BLEND),a.blendFunc(a.ONE,a.ONE_MINUS_SRC_ALPHA),a.depthMask(false),a.useProgram(le.p),a.uniformMatrix4fv(le.u.uVP,false,ve),a.uniform3fv(le.u.uGridCol,[.31,.38,.47]),a.uniform3fv(le.u.uSeamCol,[.11,.42,1]),a.bindVertexArray(Tn),a.drawArrays(a.LINES,0,dt),u.drawCalls++,a.depthMask(true),a.disable(a.BLEND)),P.showCage&&vt>0&&(a.enable(a.BLEND),a.blendFunc(a.ONE,a.ONE_MINUS_SRC_ALPHA),a.depthMask(false),a.useProgram(le.p),a.uniformMatrix4fv(le.u.uVP,false,ve),a.uniform3fv(le.u.uGridCol,[.36,.42,.5]),a.uniform3fv(le.u.uSeamCol,P.seamColor),a.bindVertexArray(Sn),a.drawArrays(a.LINES,0,vt),u.drawCalls++,a.depthMask(true),a.disable(a.BLEND)),w.guideVisible&&lt>0){if(he){var Ut=w.sc.value,yo=m.point(m.composeTRS([w.px.value,w.py.value,w.pz.value],[w.rx.value,w.ry.value,w.rz.value],[Ut,Ut,Ut]),[0,.012,.047]);si(w.guideFrom,yo)}a.enable(a.BLEND),a.blendFunc(a.ONE,a.ONE_MINUS_SRC_ALPHA),a.depthMask(false),a.useProgram(Ge.p),a.uniformMatrix4fv(Ge.u.uVP,false,ve),a.uniform1f(Ge.u.uHead,r%1280/1280),a.uniform3fv(Ge.u.uCol,ft),a.bindVertexArray(xn),a.drawArrays(a.TRIANGLE_STRIP,0,lt),u.drawCalls++,a.depthMask(true),a.disable(a.BLEND),t=true}if(a.bindVertexArray(null),u.lidDeg=Number(Be.value.toFixed(2)),Ra){var Or=r-Ra;u.lastFrameMs=Number(Or.toFixed(2)),Or<250&&(Ir+=Or-oa[xa],oa[xa]=Or,xa=(xa+1)%oa.length,la=Math.min(oa.length,la+1));var Ao=Ir/Math.max(1,la);u.fps=Math.round(1e3/Math.max(1,d.simulatedFrameMs||Ao)),On(r),d.simulatedFrameMs&&(t=true)}return Ra=r,(t||Br)&&(Lr=r),t}function On(e){if(!(la<20&&!d.simulatedFrameMs)){var r=u.fps;r<24?(we.l2=we.l2||e,e-we.l2>900&&u.breaker!=="L2"&&(u.breaker="L2",q(function(){d.onBreaker&&d.onBreaker("L2")}))):we.l2=0,r<36&&u.breaker==="none"?(we.l1=we.l1||e,e-we.l1>600&&(u.breaker="L1",Aa(),q(function(){d.onBreaker&&d.onBreaker("L1")}))):r>=36&&(we.l1=0)}}function Rt(){_a=false,Ra=0,oa.fill(0),xa=Ir=la=0,Je&&(q(Je),Je=null),Ea&&pe.cancelAnimationFrame&&(pe.cancelAnimationFrame(Ea),Ea=0),q(function(){pe.SVFrameClock&&pe.SVFrameClock.setInteractionActive&&pe.SVFrameClock.setInteractionActive(false,Dr)}),source.afterPointer("raf-state",()=>{if(!j&&!z&&!_a)y.setAttribute("data-sv-raf-state","idle-paused")})}function xt(e){if(j||z){Rt();return}var r=e||k(),t=_t(r),i=pe.SVFrameClock;if(i&&typeof i.setInteractionActive=="function"){var n=!!(t||Br);i.setInteractionActive(n,Dr),typeof i.priorityYield=="function"&&q(function(){i.priorityYield(n)})}if(r-Lr>Di||!t&&!Br){u.idleDelayMs=r-Lr,Rt();return}Je||(Ea=pe.requestAnimationFrame(xt))}function kn(e){Ea=0,xt(e)}function Y(){if(restoring)return;if(!(j||z||rehostSuspended||resizePending||!geometry.width)){Lr=k();if(!source.isPointerActive&&!_a)y.setAttribute("data-sv-raf-state","running");var shared=pe[Symbol.for("spacevanta.frame.v2")];if(shared){if(!_a){u.usingFrameClock=true;_a=true;Ra=0;Je=shared.animate(timestamp=>{if(j||z||timestamp-Lr>=Di){u.idleDelayMs=timestamp-Lr;Rt();return false}const moving=_t(timestamp);
 if(!moving&&!Br){Rt();return false}
 return true})}return}var e=pe.SVFrameClock;if(e&&typeof e.subscribe=="function"&&!de()){u.usingFrameClock=true,typeof e.setInteractionActive=="function"&&e.setInteractionActive(true,Dr),_a?typeof e.poke=="function"&&e.poke():(_a=true,Ra=0,Je=e.subscribe(Dr,function(r,t){xt(t||k())},{priority:"spatial-3d"}));return}u.usingFrameClock=false,_a||(_a=true,Ra=0,Ea=pe.requestAnimationFrame(kn))}}function Ie(e){var r=m.xform(ve,e),t=geometry;return[t.left+(r[0]*.5+.5)*t.width,t.top+(1-(r[1]*.5+.5))*t.height,r[2]]}function bi(e){e=e.slice().sort(function(l,s){return l[0]-s[0]||l[1]-s[1]});function r(l,s,v){return(s[0]-l[0])*(v[1]-l[1])-(s[1]-l[1])*(v[0]-l[0])}var t=[],i=[];e.forEach(function(l){for(;t.length>=2&&r(t[t.length-2],t[t.length-1],l)<=0;)t.pop();t.push(l)});for(var n=e.length-1;n>=0;n--){for(var o=e[n];i.length>=2&&r(i[i.length-2],i[i.length-1],o)<=0;)i.pop();i.push(o)}return i.pop(),t.pop(),t.concat(i)}function Mt(e,r,t){for(var i=false,n=0,o=t.length-1;n<t.length;o=n++){var l=t[n][0],s=t[n][1],v=t[o][0],f=t[o][1];s>r!=f>r&&e<(v-l)*(r-s)/(f-s+1e-9)+l&&(i=!i)}return i}function Za(e){var r=hi(e),t=[],i=b&&ra[e.bay],n=i?Math.max(.05,i.scale):1,o=Math.cos(i?i.pitch:presentation(e)),l=Math.sin(i?i.pitch:presentation(e)),s=i?Math.cos(i.yaw):1,v=i?Math.sin(i.yaw):0;return[-.036,.036].forEach(function(f){[0,.006].forEach(function(c){[-.039,.039].forEach(function(h){var x=e.angle.value,_=c-.003,p=f*Math.cos(x)-_*Math.sin(x),g=f*Math.sin(x)+_*Math.cos(x)+.003,R=p*n,J=(g*o-h*l)*n,V=(g*l+h*o)*n,D=R*s+V*v,Z=J,W=-R*v+V*s;t.push(Ie([r[0]+D+l*v*e.lift.value,r[1]+Z+o*e.lift.value,r[2]+W+l*s*e.lift.value]))})})}),bi(t)}function Ma(e){var r=mr[e],t=[],i=b&&ra[e],n=i?Math.max(.05,i.scale):1;if(b&&i&&Math.abs(i.pitch)>.3){var o=ae[e];if(o&&o.visible)return Za(o)}return[[-.044*n,-.047*n],[.044*n,-.047*n],[.044*n,.047*n],[-.044*n,.047*n]].forEach(function(l){t.push(Ie([r[0]+l[0],r[1],r[2]+l[1]]))}),t}function Qa(e){var r=1e9,t=-1e9;return e.forEach(function(i){r=Math.min(r,i[0]),t=Math.max(t,i[0])}),t-r}function Hn(){var e=L.CENTER_PEDESTAL,r=e?e.px.value:0,t=e?e.py.value:0,i=e?e.pz.value:0,n=[];return[[-.11,-.11],[.11,-.11],[.11,.11],[-.11,.11]].forEach(function(o){n.push(Ie([r+o[0],t,i+o[1]])),n.push(Ie([r+o[0],t+.14,i+o[1]]))}),bi(n)}function gi(e,r){for(var t=0;t<ae.length;t++){var i=ae[t];if(i.visible&&Mt(e,r,Za(i)))return{type:"card",bay:i.bay}}for(var n=b?4:6,o=0;o<n;o++)if(!(b&&ae[o]&&!ae[o].visible)){var l=Ma(o),s=l.reduce(function(g,R){return g+R[0]},0)/4,v=l.reduce(function(g,R){return g+R[1]},0)/4;if(Mt(e,r,l)||Math.abs(e-s)<22&&Math.abs(r-v)<22)return{type:"bay",bay:o}}var f=A.byName.HS_SV_CREST;if(f){var c;if($){var h=nt(Ee,Be.value),x=m.point(m.invert($.world),[f.world[12],f.world[13],f.world[14]]);c=Ie(m.point(h,x))}else L.CENTER_PEDESTAL?c=Ie(m.point(L.CENTER_PEDESTAL.world,ui)):c=Ie([f.world[12],f.world[13],f.world[14]]);if(Math.hypot(e-c[0],r-c[1])<Math.max(26,Qa(Ma(1))*.4))return{type:"crest"}}if(b&&Mt(e,r,Hn()))return{type:"pedestal"};var _=A.byName.HS_LID_SEAM;if(_){var p=Ie([_.world[12],_.world[13],_.world[14]]);if(Math.abs(e-p[0])<80&&Math.abs(r-p[1])<22)return{type:"lid"}}return null}function zn(e,r,t){var i=geometry;if(!i.width||!i.height)return null;var n=(e-i.left)/i.width*2-1,o=1-(r-i.top)/i.height*2,l=m.invert(ve),s=m.xform(l,[n,o,-1]),v=m.xform(l,[n,o,1]),f=[v[0]-s[0],v[1]-s[1],v[2]-s[2]];if(Math.abs(f[1])<1e-9)return null;var c=(t-s[1])/f[1];return[s[0]+f[0]*c,t,s[2]+f[2]*c]}let lastBayProjection;
 function bayProjection() {
@@ -1151,17 +1214,28 @@ async function wi(e={}){
     const mesh=step.value;
     await atlasTurn();
     if(!current())return {ok:false,aborted:true};
+    const {v:vertices,i:indices}=mesh;
+    const wide=indices instanceof Uint32Array;
     const vao=a.createVertexArray();
     a.bindVertexArray(vao);
     const vbo=a.createBuffer();
     a.bindBuffer(a.ARRAY_BUFFER,vbo);
-    a.bufferData(a.ARRAY_BUFFER,new Float32Array(mesh.v),a.STATIC_DRAW);
+    measure("hero-vbo",()=>a.bufferData(a.ARRAY_BUFFER,vertices,a.STATIC_DRAW));
     T(G,"aPos",3,68,0);T(G,"aNrm",3,68,12);T(G,"aCol",3,68,24);
     T(G,"aRM",2,68,36);T(G,"aEm",3,68,44);T(G,"aBary",3,68,56);
-    const wide=mesh.v.length/17>65535;
+    a.bindVertexArray(null);
+    if(!restoring){
+      await atlasTurn();
+      if(!current()){
+        a.deleteBuffer(vbo);
+        a.deleteVertexArray(vao);
+        return {ok:false,aborted:true};
+      }
+    }
+    a.bindVertexArray(vao);
     const ibo=a.createBuffer();
     a.bindBuffer(a.ELEMENT_ARRAY_BUFFER,ibo);
-    a.bufferData(a.ELEMENT_ARRAY_BUFFER,wide?new Uint32Array(mesh.i):new Uint16Array(mesh.i),a.STATIC_DRAW);
+    measure("hero-ibo",()=>a.bufferData(a.ELEMENT_ARRAY_BUFFER,indices,a.STATIC_DRAW));
     a.bindVertexArray(null);
     st();
     ne={vao,vbo,ibo,count:mesh.i.length,type:wide?a.UNSIGNED_INT:a.UNSIGNED_SHORT,bounds:mesh.bounds,anchors:mesh.anchors,overview:!!e.overview};
@@ -1181,7 +1255,7 @@ async function wi(e={}){
     if(e.overview)return {ok:false,reason:error.message};
     throw error;
   }
-}function vo(e){return e=e||{},Array.isArray(e.satCards)&&Ni(e.satCards,{animateDrop:!!e.animateDrop,forceDrop:!!e.forceDrop,staggerDropBays:e.staggerDropBays}),wi(e)}function fo(e,r){var t=e&&typeof e=="object"?!!e.locked:!!e,i=String((e&&typeof e=="object"?e.reason:r)||"input");t?ht[i]=true:delete ht[i];var n=Object.keys(ht);return Ve=n.length>0,Ve&&(orbitMomentum=null,F?.mode==="orbit"&&(F.mode="locked-pending"),ja.jump(da),Ka.jump(aa)),u.inputOrbitLocked=Ve,u.orbitLockReasons=n,y.setAttribute("data-sv-orbit",Ve?"locked":"free"),Ve?y.setAttribute("data-sv-orbit-lock-reason",n.join(",")):y.removeAttribute("data-sv-orbit-lock-reason"),Ve}function co(e){var r=di[e]||di["tabletop-object"];u.paletteCtx=e||"tabletop-object",de()?(["keyCol","rimCol","sky","ground"].forEach(function(t){Se[t]=r[t].slice()}),na=null):na={t0:k(),from:{keyCol:Se.keyCol.slice(),rimCol:Se.rimCol.slice(),sky:Se.sky.slice(),ground:Se.ground.slice()},to:r},Y()}function mo(options){
+}function vo(e){return e=e||{},Array.isArray(e.satCards)&&Ni(e.satCards,{animateDrop:!!e.animateDrop,forceDrop:!!e.forceDrop,staggerDropBays:e.staggerDropBays}),wi(e)}function fo(e,r){var t=e&&typeof e=="object"?!!e.locked:!!e,i=String((e&&typeof e=="object"?e.reason:r)||"input");t?ht[i]=true:delete ht[i];var n=Object.keys(ht);return Ve=n.length>0,Ve&&(orbitMomentum=null,F?.mode==="orbit"&&(F.mode="locked-pending"),ja.jump(da),Ka.jump(aa)),u.inputOrbitLocked=Ve,u.orbitLockReasons=n,source.isPointerActive?Ve:(y.setAttribute("data-sv-orbit",Ve?"locked":"free"),Ve?y.setAttribute("data-sv-orbit-lock-reason",n.join(",")):y.removeAttribute("data-sv-orbit-lock-reason"),Ve)}function co(e){var r=di[e]||di["tabletop-object"];u.paletteCtx=e||"tabletop-object",de()?(["keyCol","rimCol","sky","ground"].forEach(function(t){Se[t]=r[t].slice()}),na=null):na={t0:k(),from:{keyCol:Se.keyCol.slice(),rimCol:Se.rimCol.slice(),sky:Se.sky.slice(),ground:Se.ground.slice()},to:r},Y()}function mo(options){
   options=options||{};
   var text=String(options.text||"").slice(0,24),finish=String(options.finish||"gunmetal");
   // All finishes use the same program. Reuse the allocated atlas and only rasterize visible engraving.
@@ -1389,7 +1463,13 @@ return function createRenderer(host, assets, options) {
         if (!pe.SVModelSpaceSource.getBudget().waveWeight) return abort();
         const label=phase===1?"acquire-webgl":phase<2?"prepare":"mount";
         phase++;
+        const started=pe.performance.now();
         const step = measure(label,()=>steps.next());
+        if(label==="acquire-webgl"){
+          const clock=pe.SVModelSpaceSource.clock;
+          clock.acquireJsMs=Math.max(clock.acquireJsMs||0,pe.performance.now()-started-(Number(step.value)||0));
+        }
+        if(step.value==="shader-wait")deadline=0;
         if (step.done) return finish(step.value);
       } while (true);
     }

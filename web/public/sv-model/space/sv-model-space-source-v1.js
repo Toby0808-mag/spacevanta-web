@@ -16,11 +16,72 @@ function measureSlice(name,run) {
     clock.longestSliceMs=Math.max(clock.longestSliceMs,elapsed);
   }
 }
-function setTimeout(callback,delay,...args) {
-  return f.setTimeout(()=>measureSlice("source-timer",()=>callback(...args)),delay);
+const pointers=new Set(), deferred=new Map();
+let isPointerActive=false, settleTimer=0;
+function afterPointer(key,work){
+  if(isPointerActive)deferred.set(key,work);
+  else work();
+}
+function clearTimeout(id){
+  deferred.delete(id);
+  f.clearTimeout(id);
+}
+function setTimeout(callback,delay,...args){
+  const id=f.setTimeout(()=>afterPointer(id,()=>measureSlice("source-timer",()=>callback(...args))),delay);
+  return id;
+}
+function flushPointer(released=true){
+  isPointerActive=false;
+  const jobs=Array.from(deferred.keys());
+  function drain(){
+    if(isPointerActive||!jobs.length)return;
+    const key=jobs.shift(),job=deferred.get(key);
+    deferred.delete(key);
+    job?.();
+    if(jobs.length)f.requestAnimationFrame(drain);
+  }
+  drain();
+  if(released){postReleaseUntil=M()+430;cueLeader(true)}
+}
+f.addEventListener("pointerdown",event=>{
+  if(n.preset?.mechanism!=="mto-stage"||!n.layer?.contains(event.target))return;
+  leaderEpoch++;
+  pointers.add(event.pointerId);
+  isPointerActive=true;
+  clearTimeout(settleTimer);
+  clearTimeout(leaderTimer);
+  leaderAnimation?.cancel();
+},true);
+function endPointer(event){
+  if(!isPointerActive)return;
+  if(event.type==="blur")pointers.clear();
+  else if(!pointers.delete(event.pointerId))return;
+  if(!pointers.size){
+    clearTimeout(settleTimer);
+    settleTimer=f.setTimeout(flushPointer,80);
+  }
+}
+for(const type of ["pointerup","pointercancel","blur"])f.addEventListener(type,endPointer,true);
+function endSession(){
+  leaderEpoch++;
+  clearTimeout(settleTimer);
+  clearTimeout(leaderTimer);
+  leaderAnimation?.cancel();
+  edgeObserver?.disconnect();
+  pointers.clear();
+  isPointerActive=false;
+  deferred.delete("caliper");
+  deferred.delete("mto-panel");
+  deferred.delete("mto-render");
+  deferred.delete("edges");
+  flushPointer(false);
+  edgeRects.clear();
+  edgeLayer=edgeCanvas=null;
+  postReleaseUntil=0;
 }
 function pauseSpace(entry,layer) {
   if (n.entry!==entry || entry.paused) return;
+  endSession();
   const renderer=n.renderer;
   entry.paused=true;
   if (renderer && !entry.restoring) {
@@ -327,11 +388,61 @@ function connectHost() {
   };
 }
 
-let leaderTimer, leaderAnimation;
-function cueLeader() {
+let leaderTimer, leaderAnimation, leaderLine, edgeObserver, postReleaseUntil=0, leaderEpoch=0,edgeFrame=0;
+const edgeRects=new Map();
+let edgeLayer, edgeCanvas;
+const edgeSelectors=['[data-sv-drawer-edge="specs"]','[data-sv-drawer-edge="info"]',
+  '[data-sv-drawer-edge="configure" i]','[aria-label="Configure" i]',
+  '[data-sv-zone-info][data-sv-open=true]','[data-sv-zone-dock]'];
+function cacheEdges(){
+  if(!edgeLayer||edgeLayer.hidden)return;
+  if(isPointerActive){afterPointer("edges",observeEdges);return}
+  for(const el of edgeRects.keys()){
+    const visible=el===edgeCanvas || el.isConnected&&!el.closest('[hidden],[inert],[aria-hidden="true"]')&&
+      el.checkVisibility?.({opacityProperty:true,visibilityProperty:true})!==false;
+    edgeRects.set(el,visible?el.getBoundingClientRect():null);
+  }
+}
+function observeEdges(){
+  const layer=n.layer,canvas=n.renderer?.canvas;
+  if(!layer||!canvas||layer.hidden||n.state==="STATE_0_AMBIENT")return;
+  if(isPointerActive){afterPointer("edges",observeEdges);return}
+  if(!leaderLine){
+    leaderLine=document.createElement("div");
+    leaderLine.setAttribute("aria-hidden","true");
+    leaderLine.dataset.svOpticalLeader="";
+    leaderLine.style.cssText="position:fixed;left:0;top:0;width:256px;height:1.5px;opacity:0;pointer-events:none;contain:layout style paint;z-index:2147483646;transform-origin:left center;background:linear-gradient(90deg,rgb(229 255 255),rgb(29 107 255) 23%,rgb(29 107 255) 85%,rgb(229 255 255))";
+    (layer.closest(":modal")||document.body).append(leaderLine);
+  }
+  edgeLayer=layer;edgeCanvas=canvas;
+  edgeObserver?.disconnect();
+  edgeRects.clear();
+  edgeRects.set(canvas,null);
+  for(const selector of edgeSelectors){
+    const root=selector.startsWith("[data-sv-zone")?layer:document;
+    for(const el of root.querySelectorAll(selector))edgeRects.set(el,null);
+  }
+  if(f.ResizeObserver){
+    edgeObserver ||= new ResizeObserver(cacheEdges);
+    for(const el of edgeRects.keys())edgeObserver.observe(el);
+  }else f.requestAnimationFrame(cacheEdges);
+}
+f.addEventListener("scroll",()=>{
+  if(!edgeLayer||edgeFrame)return;
+  edgeFrame=f.requestAnimationFrame(()=>{edgeFrame=0;cacheEdges()});
+},true);
+function cueLeader(released) {
+  if(released!==true && M()<postReleaseUntil)return;
   clearTimeout(leaderTimer);
-  if (n.entry?.restoring || !n.layer || !n.renderer || H() || !budget().waveWeight) return;
-  leaderTimer = setTimeout(() => {
+  if (isPointerActive || n.entry?.restoring || !n.layer || !n.renderer || H() || !budget().waveWeight) return;
+  const epoch=++leaderEpoch;
+  leaderTimer=setTimeout(()=>{
+    f.requestAnimationFrame(()=>{
+      if(isPointerActive||epoch!==leaderEpoch)return;
+      measureSlice("leader-geometry",show);
+    });
+  },40);
+  function show(){
     const layer = n.layer, renderer = n.renderer;
     if (!renderer || !layer || layer.hidden) return;
     const bundle = n.preset.mechanism === "bundle-tray";
@@ -340,25 +451,18 @@ function cueLeader() {
     const name = (bundle ? "HS_BAY_" : "HS_MTO_01_SAT_") + String((index ?? 0)+1).padStart(2,"0");
     const anchor = projectAnchors().find(point=>point.name===name);
     if (!anchor) return;
-    const canvas=renderer.canvas.getBoundingClientRect();
+    const canvas=edgeRects.get(edgeCanvas);
+    if(!canvas||edgeCanvas!==renderer.canvas||!leaderLine)return;
     const poly=!bundle && index>=0 ? renderer.cardScreenPoly(index) : [];
     // Use the convex hull's interior, even when the semantic anchor is off-card.
     const x=poly.length?poly.reduce((v,p)=>v+p[0],0)/poly.length:canvas.left+canvas.width*anchor.x;
     const y=poly.length?poly.reduce((v,p)=>v+p[1],0)/poly.length:canvas.top+canvas.height*anchor.y;
-    const targets=['[data-sv-drawer-edge="specs"]','[data-sv-drawer-edge="info"]',
-      '[data-sv-drawer-edge="configure" i]','[aria-label="Configure" i]',
-      '[data-sv-zone-info][data-sv-open=true]','[data-sv-zone-dock]'];
     let panel;
-    for(const selector of targets){
-      for(const el of (selector.startsWith("[data-sv-zone")?layer:document).querySelectorAll(selector)){
-        if(el.closest('[hidden],[inert],[aria-hidden="true"]'))continue;
-        const rect=el.getBoundingClientRect();
-        if(!rect.width||!rect.height||rect.right<=0||rect.left>=f.innerWidth||
-           rect.bottom<=0||rect.top>=f.innerHeight||el.checkVisibility?.({opacityProperty:true,visibilityProperty:true})===false)continue;
-        if(x>=rect.left&&x<=rect.right&&y>=rect.top&&y<=rect.bottom)continue;
-        panel=rect;break;
-      }
-      if(panel)break;
+    for(const [el,rect] of edgeRects){
+      if(el===edgeCanvas||!rect?.width||!rect.height||rect.right<=0||
+        rect.left>=f.innerWidth||rect.bottom<=0||rect.top>=f.innerHeight)continue;
+      if(x>=rect.left&&x<=rect.right&&y>=rect.top&&y<=rect.bottom)continue;
+      panel=rect;break;
     }
     if(!panel)return;
     const dx = Math.min(panel.right,Math.max(panel.left,x))-x;
@@ -377,18 +481,14 @@ function cueLeader() {
       }
     }
     leaderAnimation?.cancel();
-    const line = document.createElement("div");
-    line.setAttribute("aria-hidden","true");
-    line.dataset.svOpticalLeader = name;
-    line.style.cssText = "position:fixed;pointer-events:none;z-index:2147483646;height:1.5px;transform-origin:left center;background:linear-gradient(90deg,rgb(229 255 255),rgb(29 107 255) 23%,rgb(29 107 255) 85%,rgb(229 255 255))";
-    Object.assign(line.style,{left:(x+start*dx)+"px",top:(y+start*dy)+"px",width:(1-start)*Math.hypot(dx,dy)+"px",transform:"rotate("+Math.atan2(dy,dx)+"rad)"});
-    (layer.closest(":modal") || document.body).append(line);
-    leaderAnimation = line.animate([{opacity:0},{opacity:1,offset:.14},{opacity:.92,offset:.6},{opacity:0}],360);
-    leaderAnimation.onfinish = leaderAnimation.oncancel = () => line.remove();
-  },40);
+    const length=(1-start)*Math.hypot(dx,dy);
+    const transform="translate3d("+(x+start*dx)+"px,"+(y+start*dy)+"px,0) rotate("+Math.atan2(dy,dx)+"rad) scaleX("+length/256+")";
+    leaderAnimation=leaderLine.animate([{transform,opacity:0},{transform,opacity:1,offset:.14},
+      {transform,opacity:.92,offset:.6},{transform,opacity:0}],360);
+  }
 }
 f.addEventListener("sv:model-space:anchors",cueLeader);
-f.addEventListener("resize",cueLeader);
+f.addEventListener("resize",()=>{observeEdges();cueLeader()});
 for (const type of ["click","focusin","input"]) {
   f.addEventListener(type,event=>{
     if (n.layer?.contains(event.target) && event.target.closest?.("button,[data-sv-orbit-lock]")) cueLeader();
@@ -401,16 +501,18 @@ if (checkpoint) {
   n.renderer=l;
   r.restoreMechanism?.(checkpoint.mechanism);
   if (!await l.restoreCheckpoint(checkpoint.render) || n.renderer!==l) return false;
+  observeEdges();
   syncSlotPort(l,options.stageId);
   return true;
 }
 if(n.renderer=l,i.setAttribute("data-sv-msp-mode","3d"),typeof r.onRendererReady=="function"&&r.onRendererReady(n,l,{ambient:false,entering:e}),r.syncRenderer(n,{animateDrop:false}),a.profile.p2_lid_ceremony){var p=a.profile.p2_lid_ceremony;l.setLid(Number(p.state2_ascended_open_deg||72),!e)}l.setGlowBase(0);l.setDolly(1,!e);
+observeEdges();
 syncSlotPort(l, options.stageId);
 if (options.modeKind === "bundle") syncBundleFraming(i);
 return await l.whenSized() && n.renderer===l;
 }function W(e,t){cancelMount();var a=n.layer;return n.fallbackReason=e,n.faults.push({ts:Date.now(),reason:e,missing:t||null}),n.renderer&&(n.metrics.lastAbortMs=n.renderer.abortStageB(),n.renderer.dispose(),n.renderer=null),n.mode="2d",D("STATE_3_RETREAT_OR_2D"),a&&(a.removeAttribute("data-sv-msp-shell"),a.setAttribute("data-sv-msp-mode","2d-minimal"),a.setAttribute("data-sv-msp-fallback-reason",e),n.mech&&n.mech.render(n,{full:true})),re("sv:model-space:fallback",{reason:e,missing:t||null}),{ok:false,fallback:"2d-minimal",reason:e,recoveredSilently:true,missing:t||null}}function Pe(){cancelMount();n.entry?.abortLoad?.();var e=M(),t=0;return n.renderer&&(t=n.renderer.abortStageB(),n.renderer.dispose(),n.renderer=null),n.metrics.lastAbortMs=Number(Math.max(t,M()-e>2?t:M()-e).toFixed(3)),ee("2d"),n.mode="2d",n.fallbackReason="USER_2D",n.layer&&(n.layer.removeAttribute("data-sv-msp-shell"),n.layer.setAttribute("data-sv-msp-mode","2d-minimal"),n.layer.setAttribute("data-sv-msp-fallback-reason","USER_2D")),D("STATE_3_RETREAT_OR_2D"),n.mech&&n.mech.render(n,{full:true}),{ok:true,abortMs:n.metrics.lastAbortMs}}async function Ce(){if(!n.assets)return et();ee("3d"),n.mode="3d",n.fallbackReason="",n.layer.removeAttribute("data-sv-msp-fallback-reason"),n.layer.setAttribute("data-sv-msp-mode","3d"),n.mech.render(n,{full:true});var token=mountToken, e=await fe(false);
 if(token!==mountToken)return {ok:false,reason:"MOUNT_ABORTED"};
-return e?(D("STATE_2_ASCENDED"),{ok:true}):W("WEBGL_CONTEXT_LOST")}function et(){var e=n.host,t=n.trigger;return j("RELOAD",false),L(e,{trigger:t})}function j(e,t,a){var retreatStarted=M();if(n.retreating)return{ok:true,abortMs:n.metrics.lastAbortMs||0,reason:e};n.retreating=true;cancelMount();n.entry?.abortLoad?.();n.entry=null;var i=n.layer,o=0,r=n.renderer;if(r){o=r.abortStageB();var s=n.profile&&n.profile.p2_lid_ceremony||{};r.setLid(Number(s.retreat_to_deg||12))}n.metrics.lastAbortMs=o,D("STATE_3_RETREAT_OR_2D"),i&&(i.removeAttribute("data-sv-msp-shell"),i.removeAttribute("data-sv-msp-first-paint"),i.removeAttribute("data-sv-msp-entered"));var l=function(){if(n.renderer){if(!t&&n.reusedAmbient&&n.renderer.returnToAmbient())n.ambient=n.renderer;else n.renderer.dispose();n.renderer=null}n.reusedAmbient=false;n.ambient?.resumeAfterRehost?.();
+return e?(D("STATE_2_ASCENDED"),{ok:true}):W("WEBGL_CONTEXT_LOST")}function et(){var e=n.host,t=n.trigger;return j("RELOAD",false),L(e,{trigger:t})}function j(e,t,a){var retreatStarted=M();if(n.retreating)return{ok:true,abortMs:n.metrics.lastAbortMs||0,reason:e};n.retreating=true;endSession();cancelMount();n.entry?.abortLoad?.();n.entry=null;var i=n.layer,o=0,r=n.renderer;if(r){o=r.abortStageB();var s=n.profile&&n.profile.p2_lid_ceremony||{};r.setLid(Number(s.retreat_to_deg||12))}n.metrics.lastAbortMs=o,D("STATE_3_RETREAT_OR_2D"),i&&(i.removeAttribute("data-sv-msp-shell"),i.removeAttribute("data-sv-msp-first-paint"),i.removeAttribute("data-sv-msp-entered"));var l=function(){if(n.renderer){if(!t&&n.reusedAmbient&&n.renderer.returnToAmbient())n.ambient=n.renderer;else n.renderer.dispose();n.renderer=null}n.reusedAmbient=false;n.ambient?.resumeAfterRehost?.();
 if(n.ambient&&n.preset?.mechanism==="mto-stage"&&i?.dataset.svMtoFormation==="FORMATION_WORKBENCH"){
   const ambient=n.ambient;
   afterModelPaint().then(()=>{
@@ -530,6 +632,7 @@ for(const event of ["shopline:section:unload","section:unload"]){
 }
 function pe(){var e=document.querySelectorAll("[data-sv-model-space-preset]");Array.prototype.forEach.call(e,function(t){if(t.getAttribute("data-sv-model-space-bound")!=="true"){t.setAttribute("data-sv-model-space-bound","true");var a=t.querySelector("[data-sv-model-space-ambient]");if(a&&typeof IntersectionObserver=="function"){var i=new IntersectionObserver(function(o){o.forEach(function(r){r.isIntersecting&&(i.disconnect(),n.state==="STATE_0_AMBIENT"&&!n.ambient&&_e(t))})},{rootMargin:"120px"});i.observe(a)}else a&&_e(t)}}),pe.bound||(pe.bound=true,document.addEventListener("click",function(t){var a=t.target&&t.target.closest?t.target.closest('[data-sv-model-space-trigger], [data-sv-ascend-trigger="bundle"]'):null;if(a){var i=a.closest("[data-sv-model-space-preset]")||document.querySelector('[data-sv-model-space-preset="'+(a.getAttribute("data-sv-model-space-trigger")||"bundle-studio-v25")+'"]');i&&(t.preventDefault(),t.stopImmediatePropagation(),requestEntry(i,a))}},true))}function nt(){var e={"16078190337932942440441170":Ua("sv-copy/samples/pool5-monogram-4000k.webp"),"16077903942110866329511170":Ua("sv-copy/samples/scene-coffee-4000k.webp"),"16075695105851478577721170":Ua("sv-copy/samples/scene-choco-4000k.webp"),"16077872741237729594831170":Ua("sv-copy/samples/scene-choco-4000k.webp"),"16078190337955927227031170":Ua("sv-copy/samples/mto-matcha-4000k.webp")},t={"16076259261661764230551170":2200,"16077807139069899588741170":2400,"16077709396489066329681170":1800,"16077873110712459007351170":1800,"16077605699530158264661170":2600,"16077903942110866329511170":2800,"16077342851613744237041170":4200,"16077872741237729594831170":1600,"16075695105851478577721170":3400,"16078190337932942440441170":2200,"16078190337955927227031170":3600};function a(v,b){var u=String(b||v&&(v.product_id||v.sku_id)||"");if(v&&v.fallback)return v.fallback;if(e[u])return e[u];var c=Number(v&&v.pool_number||0);return c===1?Ua("sv-copy/samples/pool1-coffee-4000k.webp"):c===2?Ua("sv-copy/samples/pool2-oats-4000k.webp"):c===3?Ua("sv-copy/samples/pool3-snack-4000k.webp"):c===4?Ua("sv-copy/samples/pool4-tabletop-4000k.webp"):Ua("sv-copy/samples/home-hero-4000k.webp")}function i(v,b){var u=a(v,b),c=v&&(v.clean_override_url||v.primary_image_url||v.image)||"",d=c&&!/^javascript:/i.test(c)&&!/^data:/i.test(c)&&!/\.r2\.dev(\/|$|:)/i.test(c);return d&&ae()&&!(v&&v.clean_override_url)&&/^https?:\/\/img\.myshopline\.com\//i.test(c)&&(d=false),{primaryUrl:d?String(c):u,fallbackUrl:u}}var o=[{id:"grp-morning-bar-trio",title:"Morning Coffee & Scale Trio",pools:[1,4],size:3,tags:["coffee","tabletop"],itemIds:["16077807139069899588741170","16078190337705611167791170","16077903942110866329511170"]},{id:"grp-clean-pantry-pair",title:"Zero-Sugar Pantry Pair",pools:[2,3],size:2,tags:["zero_added_sugar","plant_based"]},{id:"grp-narrow-bar-duo",title:"30cm Narrow Bar Duo",pools:[4,5],size:2,tags:["tabletop","custom"],ca_month1_allowed:true},{id:"grp-artisan-gift-pair",title:"Coffee & Engraved Mug Pair",pools:[1,5],size:2,tags:["coffee","gifting"],itemIds:["16078190337714838636801170","16078190337932942440441170"]},{id:"grp-cocoa-air-pair",title:"Artisan Cocoa Air Duo",pools:[4,5],size:2,tags:["chocolate","tabletop"],itemIds:["16078190337857780520671170","16075695105851478577721170"]},{id:"grp-tabletop-studio-trio",title:"Tabletop & Matcha Studio Trio",pools:[4,5],size:3,tags:["tabletop","custom"],ca_month1_allowed:true,itemIds:["16078190337885966234211170","16077903942110866329511170","16078190337955927227031170"]}];if(!f.SVModelDataPort){let v=function(u){if(!u)return u;var c=String(u.product_id||u.sku_id||"");return Object.assign({bundle_eligible:u.bundle_eligible!==false,price_minor:Number(u.price_minor||t[c]||2200)},u,{sku_id:String(u.sku_id||c),product_id:String(u.product_id||c)})},b=function(u){r.items=Array.isArray(u)?u.map(v):[],r.byId=Object.create(null),r.items.forEach(function(c){c&&(c.product_id&&(r.byId[String(c.product_id)]=c),c.sku_id&&(r.byId[String(c.sku_id)]=c),c.handle&&(r.byId[String(c.handle)]=c))}),r.loaded=true,r.listeners.slice().forEach(function(c){y(function(){c(r.items.slice())})})};var r={providerName:"static-c03-fixture",customProvider:null,items:[],byId:Object.create(null),loaded:false,listeners:[]};f.SVModelDataPort={registerProvider:function(u){if(!u||typeof u!="object")return false;r.customProvider=u,r.providerName=String(u.name||"custom-provider");var c=function(d){Array.isArray(d)?b(d):r.listeners.slice().forEach(function(_){y(function(){_(r.items.slice())})})};return Array.isArray(u.items)?c(u.items):typeof u.load=="function"?Promise.resolve(u.load()).then(c):typeof u.getPoolItems=="function"?c(u.getPoolItems("all")):c(null),true},getProviderName:function(){return r.providerName},ensureLoaded:function(){if(r.customProvider&&typeof r.customProvider.load=="function")return Promise.resolve(r.customProvider.load()).then(function(c){return Array.isArray(c)&&b(c),r.items});var u=f.SVTemplateRuntime;return u&&typeof u.fetchC03Metadata=="function"?u.fetchC03Metadata().then(function(c){return c&&Array.isArray(c.items)&&b(c.items.map(function(d){return u.mergeItemWithC03?u.mergeItemWithC03(d):d})),r.items}):Promise.resolve(r.items)},getPoolItems:function(u,c){var d=String(c||(C()?C().getState().market:"en-us")).toLowerCase();if(r.customProvider&&typeof r.customProvider.getPoolItems=="function"){var _=r.customProvider.getPoolItems(u,d);if(Array.isArray(_))return _.map(v)}var g=u==="all"||u===void 0||u===null?null:Number(u);return r.items.filter(function(h){return!(!h||h.bundle_eligible===false||d==="en-ca"&&(h.ca_month1_food_lock===true||h.is_food===true||Number(h.pool_number)<4)||g!==null&&Number(h.pool_number)!==g)})},getItemById:function(u){var c=String(u||"");if(r.customProvider&&typeof r.customProvider.getItemById=="function"){var d=r.customProvider.getItemById(c);if(d)return v(d)}return r.byId[c]||null},subscribe:function(u){return typeof u!="function"?function(){}:(r.listeners.push(u),function(){var c=r.listeners.indexOf(u);c!==-1&&r.listeners.splice(c,1)})}}}var s=f.SVModelDataPort;if(s.resolveItemImage=i,s.getCategoryGroups=function(v){v=v||{};var b=String(v.market||(C()?C().getState().market:"en-us")).toLowerCase(),u=b==="en-ca",c=null;s._customGroupsProvider&&typeof s._customGroupsProvider=="function"&&(c=s._customGroupsProvider(v));var d=(function(){try{return v.customProvider||null}catch{return null}})();if(!c&&f.SVModelDataPort.getProviderName()!=="static-c03-fixture"){var _=s.getPoolItems("all",b);_&&_._groupRecipes&&(c=_._groupRecipes)}var g=s.getPoolItems("all",b)||[];function h(E){var te=Math.max(2,Math.min(3,Number(E.size||E.items&&E.items.length||E.sku_ids&&E.sku_ids.length||2))),I=[],me=E.sku_ids||E.itemIds||[];if(me.forEach(function(S){var k=s.getItemById(S);k&&k.bundle_eligible!==false&&I.push(k)}),Array.isArray(E.items)&&E.items.forEach(function(S){S&&S.bundle_eligible!==false&&I.push(S)}),!I.length&&Array.isArray(E.pools)){var U=Object.create(null);if(E.pools.forEach(function(S){var k=g.filter(function(z){return Number(z.pool_number)===Number(S)&&!U[z.sku_id]});if(Array.isArray(E.tags)&&E.tags.length){var Fe=k.filter(function(z){var ut=(String(z.title||"")+" "+String(z.subtitle_sensory||"")+" "+(z.dietary_tags||[]).join(" ")).toLowerCase();return E.tags.some(function(ct){return ut.indexOf(String(ct).toLowerCase())!==-1})});Fe.length&&(k=Fe)}k[0]&&(U[k[0].sku_id]=true,I.push(k[0]))}),I.length<te)for(var F=g.filter(function(S){return!U[S.sku_id]&&E.pools.indexOf(Number(S.pool_number))!==-1});I.length<te&&F.length;){var De=F.shift();U[De.sku_id]=true,I.push(De)}}var xe=Object.create(null),B=I.filter(function(S){return!S||xe[S.sku_id]?false:(xe[S.sku_id]=true,true)}).slice(0,3);if(B.length<2||u&&B.some(function(S){return S.ca_month1_food_lock===true||S.is_food===true||Number(S.pool_number)<4}))return null;var Ue=B.some(function(S){return S.fulfillment_type==="air_only"||S.air_only===true}),ot=Array.from(new Set(B.map(function(S){return Number(S.pool_number||4)}))).sort(function(S,k){return S-k}),st=B.reduce(function(S,k){return S+Number(k.price_minor||2200)},0);return{id:String(E.id),title:String(E.title),pools:ot,size:B.length,items:B,tags:E.tags||[],has_air_only:Ue,fulfillment_badge:Ue?"Air Only":"Regular / Express",total_minor:st,llmCallsCount:0,source:E.source||"deterministic-auto-group"}}var m=r&&r.customProvider;if(m&&typeof m.getCategoryGroups=="function"){var R=m.getCategoryGroups({market:b,ca_month1_gate:u});if(Array.isArray(R)){var w=R.map(function(E){return h(Object.assign({source:"provider"},E))}).filter(Boolean);if(w.length)return w}}if(m&&Array.isArray(m.group_recipes)&&m.group_recipes.length){var A=m.group_recipes.map(function(E){return h(Object.assign({source:"provider-recipe"},E))}).filter(Boolean);if(A.length)return A}return o.map(h).filter(Boolean)},!f.SVIntentRouter){var l=[];f.SVIntentRouter={getLlmCallsCount:function(){return 0},getHistory:function(){return l.slice()},dispatch:function(v,b){var u=String(v||"").toUpperCase(),c=b||{},d=C(),_={ok:false,intent:u,llmCallsCount:0,reason:"UNKNOWN_INTENT"};if(u==="MOVE_MTO_TO_BUNDLE"){var g=String(c.sku_id||c.product_id||"16078190337932942440441170"),h=String(c.engraving_text||"").slice(0,24),m=s.getItemById(g)||{},R=d&&d.setMtoDraft?d.setMtoDraft({track:"mto_express",sku_id:g,engraving_text:h,finish:c.finish}):null,w=Object.assign({bundle_eligible:true,fulfillment_type:"mto_express",pool_number:5,price_minor:2200},m,{sku_id:g,product_id:g,fulfillment_type:m.fulfillment_type==="mto_bespoke"?"mto_bespoke":"mto_express",engraving_text:h,finish:c.finish,title:(m.title||c.title||"Engraved Item")+(h?" ["+h+"]":"")}),A=d&&d.addSlot?d.addSlot(w):{ok:false};A.reason==="DUPLICATE_SKU"&&d.replaceSlot&&(A=d.replaceSlot(g,w)),_={ok:!!(A&&A.ok),intent:u,llmCallsCount:0,mtoDraft:R,addResult:A}}else u==="IMPORT_SCENE_CARDS"?_={ok:true,intent:u,llmCallsCount:0}:u==="INSPECT_BATCH"&&(_={ok:true,intent:u,llmCallsCount:0});return _.ts=Date.now(),l.push(_),_}}}var p=f.SVIntentRouter.dispatch;f.SVIntentRouter.dispatch=function(v,b){var u=String(v||"").toUpperCase(),c=b||{};if(u==="APPLY_MODEL_GROUP"){if(n.mech&&typeof n.mech.applyModelGroup=="function")return n.mech.applyModelGroup(n,c);for(var d=s.getCategoryGroups?s.getCategoryGroups({market:C()?C().getState().market:"en-us"}):[],_=null,g=0;g<d.length;g++)if(d[g].id===c.groupId){_=d[g];break}if(!_&&Array.isArray(c.items)&&(_={id:c.groupId||"custom",items:c.items}),!_)return{ok:false,intent:"APPLY_MODEL_GROUP",llmCallsCount:0,reason:"GROUP_NOT_FOUND"};var h=C(),m=[];if(h&&typeof h.addSlot=="function"){var R=h.getState().boxes.filter(function(A){return A.box_id===h.getState().active_box_id})[0]||{slots:[]},w={};R.slots.forEach(function(A){w[A.sku_id]=true}),_.items.forEach(function(A){if(!w[A.sku_id]){var E=h.addSlot(Object.assign({bundle_eligible:true},A));E&&E.ok&&m.push(A.sku_id)}})}return{ok:true,intent:"APPLY_MODEL_GROUP",llmCallsCount:0,mode:c.mode||"add",groupId:_.id,appliedSkus:m,reusable:true}}return p.call(f.SVIntentRouter,v,b)}}nt();connectHost();function Le(){if(!qe()?.publishSlots)connectHost();var e=qe(),t=e&&typeof e.ensureLoaded=="function"?Promise.resolve(e.ensureLoaded()).catch(function(){}):Promise.resolve();t.then(function(){pe(),f.addEventListener("sv:eco:change",function(){storeDirty=true;scheduleSync()})})}function he(e,t){return new Promise(function(a){var i=M();(function o(){e()||M()-i>t?a(e()):setTimeout(o,30)})()})}function at(e,t){t=t||{};var a=String(e||"").toUpperCase(),i=document.querySelector("[data-sv-model-space-preset]"),o=C(),r=o?o.getBoxSummary().count:0,s=M(),l={};a==="MISSING_ANCHOR"?l.stripAnchor=t.anchor||n.profile&&n.profile.required_anchors&&n.profile.required_anchors[0]||i&&i.getAttribute("data-sv-required-anchor")||"SLOT_03":a==="SHA256_MISMATCH"?l.expectedShaOverride="deadbeef".repeat(8):a==="MALFORMED_PROFILE"?l.malformedProfile=true:a==="TIMEOUT_3000MS"?l.simulateHang=true:a==="UNTRUSTED_R2_ORIGIN"&&(l.modelUrlOverride="https://pub-evil123.r2.dev/sv-model/SV_MODEL_BUNDLE_B.glb");var p,v=function(){return n.state!=="STATE_0_AMBIENT"&&j("FAULT_TEST_DONE",false),he(function(){return n.state==="STATE_0_AMBIENT"},1500)},b=n.state==="STATE_0_AMBIENT"?Promise.resolve():v();return a==="WEBGL_CONTEXT_LOST"?p=b.then(function(){return L(i,{})}).then(function(){return he(function(){return!!n.renderer},2500)}).then(function(){var u=n.renderer;if(!u)return{reason:"NO_RENDERER"};var c=u.gl.getExtension("WEBGL_lose_context");return c&&c.loseContext(),he(function(){return n.mode==="2d"},1500).then(function(){return{reason:n.fallbackReason}})}):p=b.then(function(){return L(i,{fault:l})}),p.then(function(u){var c=o?o.getBoxSummary().count:0,d=n.layer,_=d&&d.querySelector("[data-sv-msp-fallback]"),g={fault:a,reason:u&&u.reason||n.fallbackReason,fallbackMode:d?d.getAttribute("data-sv-msp-mode"):null,posterVisible:!!(_&&!_.hidden&&_.querySelector("[data-sv-msp-poster]")),workbenchVisible:!!(_&&!_.hidden&&_.querySelector("[data-sv-msp-workbench]")),storePreserved:r===c,elapsedMs:Math.round(M()-s),webglContexts:y(function(){return ne().getWebGLContextCount()},0),z1Static:!!(d&&d.querySelector("[data-sv-zone-z1]"))};return g.recoveredSilently=g.fallbackMode==="2d-minimal"&&g.posterVisible&&g.workbenchVisible&&g.storePreserved,a==="TIMEOUT_3000MS"&&(g.withinHardTimeout=g.elapsedMs<=3e3),g})}function it(){var e=n.renderer||n.ambient;return{version:ge,clock,state:n.state,preset:n.preset&&n.preset.id,mode:n.mode,tier:n.tier,fallbackReason:n.fallbackReason,lastRendererError:n.lastRendererError||null,faults:n.faults.slice(-10),metrics:Object.assign({},n.metrics),renderer:e?e.getStats():null,lod:n.assets&&n.assets.lod,modelSha256:n.assets&&n.assets.sha256,webglContexts:y(function(){return ne().getWebGLContextCount()},0),seo:y(function(){return f.SVSeoIsolationSentinel.getDriftReport()},null),arbiter:y(function(){return f.SVElevationArbiter.getState()},null),llmCallsCount:y(function(){return f.SVIntentRouter.getLlmCallsCount()},0),presets:Object.keys(P).map(function(t){return{id:t,mechanism:P[t].mechanism,status:P[t].status||"ACTIVE"}}),mechanisms:Object.keys(G)}}document.readyState!=="loading"?Le():document.addEventListener("DOMContentLoaded",Le),f.SVModelSpaceSource={version:ge,clock,measureSlice,loadMechanismPack,attachBudgetGovernor,
   attachComputeBackend(adapter){backend=adapter},
+  get isPointerActive(){return isPointerActive},afterPointer,observeEdges,
   getComputeBackend:()=>backend,getBudget:budget,getMechanismPack:stage=>profiles.get(stage),
   projectAnchors,setFocalBias,registerPreset:le,registerMechanism:Je,resolveModelUrl:q,getPreset:function(e){return P[e]||null},loadPreset:function(e){return P[e]?Promise.resolve(P[e]):Q(document.querySelector('[data-sv-msp-preset="'+e+'"],[data-sv-model-space-preset="'+e+'"]')?.dataset?.svMspPresetUrl||Ua("sv-model/space/presets/"+encodeURIComponent(e)+".json")).then(function(t){return le(e,t),P[e]})},ascend:L,retreat:j,switchTo2D:Pe,backTo3D:Ce,setInputOrbitLock:x,setPaletteContext:rt,injectFault:at,getMetrics:it,getSpace:function(){return n},syncAmbient:function(o){var s=n;if(!s.ambient||!s.ambientMech||!s.ambientPreset)return false;return y(function(){s.ambientMech.syncRenderer({renderer:s.ambient,preset:s.ambientPreset,layer:null},{animateDrop:!(o&&o.animateDrop===false)});return true},false)},isAmbientLive:function(){
   return !!(n.ambient&&n.ambientHost?.querySelector('[data-sv-model-space-ambient][data-sv-ambient-state="live"]'))
