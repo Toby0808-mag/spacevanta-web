@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Space Vanta · Wave 1A L3 Specimen &amp; Envelope Workbench (C-02)</title>
+<link rel="stylesheet" href="../../../../../../web/public/sv-dna/dna.tokens.css">
+<style>
+:root {
+  --sv-paper: rgb(251, 247, 240);
+  --sv-paper-subtle: rgb(243, 239, 232);
+  --sv-ink: rgb(37, 35, 33);
+  --sv-ink-muted: rgb(110, 105, 100);
+  --sv-gunmetal: rgb(49, 53, 64);
+  --sv-gunmetal-mid: rgb(75, 79, 90);
+  --sv-silver: rgb(219, 217, 218);
+  --sv-seam: rgb(29, 107, 255);
+  --sv-seam-soft: rgb(125, 173, 222);
+  --sv-seam-aura: rgb(229, 255, 255);
+  --sv-sage-tint: rgb(237, 243, 236);
+  --sv-timber-warm: rgb(186, 148, 104);
+  --sv-timber-deep: rgb(114, 82, 56);
+  --sv-cacao-deep: rgb(78, 54, 41);
+  --sv-stone-warm: rgb(216, 210, 200);
+  --sv-glaze-ivory: rgb(245, 241, 233);
+  --sv-amber-oil: rgb(168, 112, 48);
+  --sv-border-hairline: rgba(37, 35, 33, 0.14);
+  --sv-season-active: var(--sv-seam);
+}
+[data-season="winter_plum"] {
+  --sv-season-active: rgb(122, 31, 43);
+}
+[data-season="off"] {
+  --sv-season-active: var(--sv-gunmetal);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--sv-paper);
+  color: var(--sv-ink);
+  font: 14px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a {
+  color: var(--sv-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sv-trust-bar {
+  background: var(--sv-paper-subtle);
+  border-bottom: 1px solid var(--sv-border-hairline);
+  padding: 8px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+}
+.sv-trust-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.sv-pill-sage {
+  background: var(--sv-sage-tint);
+  color: var(--sv-ink);
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--sv-border-hairline);
+  font-weight: 600;
+}
+.sv-shell {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 16px;
+}
+.sv-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--sv-season-active);
+  margin-bottom: 16px;
+}
+.sv-header h1 {
+  margin: 0 0 4px 0;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+.sv-sub {
+  margin: 0;
+  color: var(--sv-ink-muted);
+  font-size: 13px;
+}
+.sv-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  background: var(--sv-paper-subtle);
+  border: 1px solid var(--sv-border-hairline);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+.sv-ctrl-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sv-ctrl-group label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--sv-ink-muted);
+}
+select, button, input[type="range"] {
+  font: inherit;
+}
+select, .sv-btn {
+  min-height: 38px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--sv-border-hairline);
+  background: var(--sv-paper);
+  color: var(--sv-ink);
+  cursor: pointer;
+}
+.sv-btn-primary {
+  background: var(--sv-gunmetal);
+  color: var(--sv-paper);
+  border-color: var(--sv-gunmetal);
+  font-weight: 600;
+}
+.sv-btn[disabled] {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+.sv-main-grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 920px) {
+  .sv-main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.sv-stage-card, .sv-panel-card {
+  background: var(--sv-paper-subtle);
+  border: 1px solid var(--sv-border-hairline);
+  border-radius: 10px;
+  padding: 14px;
+}
+.sv-canvas-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--sv-paper);
+  border: 1px solid var(--sv-border-hairline);
+  border-radius: 8px;
+  overflow: hidden;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sv-stage-hud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--sv-ink-muted);
+}
+.sv-bays-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(44px, 1fr));
+  gap: 6px;
+  margin-top: 12px;
+}
+.sv-bay-btn {
+  min-height: 54px;
+  padding: 6px 4px;
+  border-radius: 6px;
+  border: 1px solid var(--sv-border-hairline);
+  background: var(--sv-paper);
+  color: var(--sv-ink);
+  font-size: 11px;
+  text-align: center;
+  cursor: pointer;
+}
+.sv-bay-btn[aria-selected="true"] {
+  border: 2px solid var(--sv-seam);
+  font-weight: 700;
+}
+.sv-bay-btn * { pointer-events: none; }
+.sv-spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin-top: 8px;
+}
+.sv-spec-table th, .sv-spec-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--sv-border-hairline);
+  text-align: left;
+}
+.sv-drawer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+@media (max-width: 767px) {
+  .sv-drawer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.sv-drawer-box {
+  background: var(--sv-paper);
+  border: 1px solid var(--sv-border-hairline);
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 12px;
+}
+.sv-g0-bar {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--sv-sage-tint);
+  border: 1px solid var(--sv-border-hairline);
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.sv-catalog-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.sv-sku-chip {
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--sv-border-hairline);
+  background: var(--sv-paper);
+  font-size: 12px;
+  cursor: pointer;
+}
+.sv-sku-chip[data-tier="hero_3d"] {
+  border-left: 3px solid var(--sv-gunmetal);
+}
+.sv-sku-chip[data-tier="auto_mproto"] {
+  border-left: 3px solid var(--sv-timber-warm);
+}
+.sv-footer-legal {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--sv-border-hairline);
+  font-size: 12px;
+  color: var(--sv-ink-muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+[hidden] { display: none !important; }
+</style>
+</head>
+<body data-season="default">
+<div class="sv-trust-bar" role="region" aria-label="Trust and DDP Assurance">
+  <div class="sv-trust-pills">
+    <span class="sv-pill-sage">DDP Duties &amp; Taxes Included</span>
+    <span>CNAS / ISO 17025 / Prop 65 Lab-Verified</span>
+    <span id="svMarketCurrencyTag">Market: /en-us/ ({{CURRENCY_LOCAL}})</span>
+    <span id="svShippingThresholdRow">Free DDP Threshold: {{WORKER_SHIPPING_THRESHOLD}}</span>
+  </div>
+  <div>
+    <a href="?section=human-support">Human Support · Dongguan &amp; WhatsApp Desk</a>
+  </div>
+</div>
+
+<div class="sv-shell">
+  <header class="sv-header">
+    <div>
+      <h1><span translate="no" class="notranslate">Space Vanta</span> · Wave 1A L3 Specimen &amp; Envelope Workbench (C-02)</h1>
+      <p class="sv-sub" id="svPool2SubtitleProbe">Pool 2 Subtitle Audit: Savory plant-protein oats, overnight chia mixes, oat bran, and low-GI coconut sugar.</p>
+    </div>
+    <div>
+      <span class="sv-pill-sage" id="svCaGateCounter">Active Eligible Pool: 45 SKUs</span>
+    </div>
+  </header>
+
+  <section class="sv-controls-grid" aria-label="L3 Protocol Verification Switches">
+    <div class="sv-ctrl-group">
+      <label for="selMarket">1. Route Market Gate</label>
+      <select id="selMarket">
+        <option value="us">/en-us/ · Full 5 Pools (45 SKUs)</option>
+        <option value="gb">/en-gb/ · Full 5 Pools (0% VAT Edible)</option>
+        <option value="ca">/en-ca/ · Phase-1 Non-Food Only (16 SKUs)</option>
+      </select>
+    </div>
+    <div class="sv-ctrl-group">
+      <label for="selViewMode">2. Camera &amp; Clearance Gauge</label>
+      <select id="selViewMode">
+        <option value="iso">T1-A / S3 3/4 Isometric View</option>
+        <option value="xray">0° Side X-Ray Clearance Gauge (26.5mm Line)</option>
+      </select>
+    </div>
+    <div class="sv-ctrl-group">
+      <label for="rngLid">3. Lid Angle (72° Open ↔ 0° Closed)</label>
+      <input id="rngLid" type="range" min="0" max="72" value="72">
+    </div>
+    <div class="sv-ctrl-group">
+      <label for="selDegrade">4. Asset / Timeout / Handle State</label>
+      <select id="selDegrade">
+        <option value="r1_glb">Normal r1 GLB + Obi UV</option>
+        <option value="blind_white">Blind-Plug White Square Photo (Obi Guard)</option>
+        <option value="tex_fail">Texture 404 -> Embossed Paper Nameplate</option>
+        <option value="timeout_cold">&gt;3000ms Timeout -> Cold P2 RGBA WebP</option>
+        <option value="empty_handle">Empty Shopline Handle (Checkout Dimmed)</option>
+        <option value="worker_empty">Worker Empty Threshold (Row Hidden)</option>
+      </select>
+    </div>
+    <div class="sv-ctrl-group">
+      <label for="selSeasonMotion">5. Season &amp; Motion Gate</label>
+      <select id="selSeasonMotion">
+        <option value="cool_std">Cool Season · Standard Motion</option>
+        <option value="warm_std">May-Sep Warm Season (P3-03 -> P3-06)</option>
+        <option value="season_off">?sv_season=off · Season Disabled</option>
+        <option value="motion_off">?sv_motion=off · Reduced Motion (0ms)</option>
+      </select>
+    </div>
+  </section>
+
+  <main class="sv-main-grid">
+    <section class="sv-stage-card" aria-label="Child_Tray_B 6-Bay Specimen Stage">
+      <div class="sv-canvas-wrap">
+        <canvas id="svStageCanvas" width="840" height="630"></canvas>
+      </div>
+      <div class="sv-stage-hud">
+        <span id="hudClearanceStatus">Clearance Check: 6/6 Bays &lt;= 26.5mm · 0 Lid Interpenetration</span>
+        <span id="hudWcRatio">Stage Warm/Cool Ratio: W/C = 3.18 &gt;= 1.60 · PureBlack = 0.00%</span>
+      </div>
+      <div class="sv-bays-strip" id="svBaysStrip" role="tablist" aria-label="6 Tray Bays"></div>
+
+      <div style="margin-top:14px;">
+        <strong>Wave 1A Quick Specimen &amp; Base Injector (Tap to Snap into Selected Bay):</strong>
+        <div class="sv-catalog-chips" id="svSkuChips"></div>
+      </div>
+    </section>
+
+    <aside class="sv-panel-card" aria-label="Selected Bay Specimen &amp; Compliance Inspector">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <h2 style="margin:0;font-size:16px;" id="insTitle">Bay 01 Specimen Inspector</h2>
+        <span class="sv-pill-sage" id="insTierBadge">r1 Hero 3D</span>
+      </div>
+      <table class="sv-spec-table" aria-label="Envelope and Topology Metrics">
+        <tbody>
+          <tr><th>SKU / Form Factor</th><td id="insSkuForm">-</td></tr>
+          <tr><th>Locked Envelope (W×D×H)</th><td id="insEnvelope">-</td></tr>
+          <tr><th>28.5mm Lid Margin / minY</th><td id="insMargin">-</td></tr>
+          <tr><th>Target Tris / Budget</th><td id="insTrisBudget">-</td></tr>
+          <tr><th>UV / Silhouette Spec</th><td id="insSilhouette">-</td></tr>
+        </tbody>
+      </table>
+
+      <div class="sv-drawer-grid" id="svWhatArrivesDrawer">
+        <div class="sv-drawer-box">
+          <strong>Origin Workshop Inner Pack</strong>
+          <p style="margin:6px 0 0 0;" id="waRawPack">-</p>
+        </div>
+        <div class="sv-drawer-box">
+          <strong>Dongguan Compliance Over-Sticker</strong>
+          <p style="margin:6px 0 0 0;" id="waOverSticker">-</p>
+        </div>
+      </div>
+
+      <div class="sv-g0-bar" id="svG0Bar">
+        <span id="g0LabText">G-0 Read-Only Lab Verification: -</span>
+        <span>llmCallsCount: 0</span>
+      </div>
+
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--sv-border-hairline);display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <div style="font-weight:700;">Routine Tier: {{ROUTINE_SAVING_PCT}}</div>
+          <div style="font-size:12px;color:var(--sv-ink-muted);" id="svCheckoutHint">One Consolidated DDP Parcel · Ship Together Default</div>
+        </div>
+        <button type="button" class="sv-btn sv-btn-primary" id="btnAddBundle">Add This <span translate="no" class="notranslate">Bundle</span></button>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="sv-footer-legal">
+    <span>Operated solely by 广东空间跨境电商物流有限公司 (Dongguan, China · Unified Credit Code 91441900MAD1567G0A).</span>
+    <span>Payment processing channel per checkout route (Hong Kong entity acts solely for Stripe payment processing; zero Sold-by ambiguity).</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var ITEMS = [
+    {
+      sku: "P4-06", title: "30cm 2-Tier Bamboo Coffee Rack", pool: "pool_4", edible: false,
+      tier: "hero_3d", form: "diorama_rack", w: 72.0, d: 54.0, h: 25.6, tris: 264, budgetKb: 32,
+      silhouette: "2-tier hollow warm bamboo slats + matte gunmetal side frames + Dongguan laser SV micro-mark",
+      rawPack: "Neutral kraft workshop carton + protective bamboo corner sleeves",
+      overSticker: "EN/FR material & dimension compliance label · Dongguan QC seal",
+      labRef: "ISO17025-2026-P406 · Timber Moisture & Finish Pass"
+    },
+    {
+      sku: "P4-04", title: "Mini Pour-Over Timer Scale (AAA)", pool: "pool_4", edible: false,
+      tier: "hero_3d", form: "diorama_scale", w: 64.0, d: 70.0, h: 17.8, tris: 212, budgetKb: 32,
+      silhouette: "R4 matte gunmetal body + +1.5mm warm-ink silicone pad + 25° angled static readout window",
+      rawPack: "Source factory neutral box (AAA dry-cell / zero loose lithium risk)",
+      overSticker: "FCC / UKCA / IC compliance over-sticker + English quick-start card",
+      labRef: "ISO17025-2026-P404 · EMC & RoHS Verified"
+    },
+    {
+      sku: "P5-08", title: "Dehua Matcha Bowl & Chasen Wood Box", pool: "pool_5", edible: false,
+      tier: "hero_3d", form: "diorama_matcha", w: 70.0, d: 76.0, h: 25.8, tris: 384, budgetKb: 32,
+      silhouette: "10mm half-open laser-engraved wood base + spouted Dehua ivory glaze bowl + watertight bamboo chasen",
+      rawPack: "Dehua kiln padded paulownia gift box",
+      overSticker: "48h Dongguan laser monogram + California Prop 65 Lead/Cadmium Pass label",
+      labRef: "ISO17025-2026-P508 · Prop 65 Lead/Cadmium NAD"
+    },
+    {
+      sku: "P5-04", title: "Zero-Asbestos Diatomite Nameplate Mat", pool: "pool_5", edible: false,
+      tier: "hero_3d", form: "diorama_mat", w: 68.0, d: 76.0, h: 13.6, tris: 188, budgetKb: 32,
+      silhouette: "R4 warm-stone slab w/ 3 micro drainage grooves + 20mm paper obi + flush gunmetal laser plate",
+      rawPack: "Shrink-sealed mineral slab in kraft sleeve",
+      overSticker: "48h engraved nameplate + EN/FR zero-asbestos verification sticker",
+      labRef: "ISO17025-2026-P504 · Asbestos Not Detected (NAD)"
+    },
+    {
+      sku: "P2-09", title: "255ml Cold-Pressed Black Sesame Oil Tin", pool: "pool_2", edible: true,
+      tier: "hero_3d", form: "diorama_oiltin", w: 56.0, d: 68.0, h: 25.4, tris: 248, budgetKb: 32,
+      silhouette: "Crimped rectangular metal oil tin + +4.2mm offset non-drip screw spout + warm-paper nutrition obi",
+      rawPack: "255ml light tinplate export can (zero glass breakage)",
+      overSticker: "FDA 21 CFR 101 / UK FIC Nutrition Facts & Sesame Allergen over-sticker",
+      labRef: "CNAS-2026-P209 · Peroxide & Heavy Metal Pass"
+    },
+    {
+      sku: "P5-02R", title: "Dairy-Free Pure Cocoa Dark Choco Wood Box", pool: "pool_5", edible: true,
+      tier: "hero_3d", form: "diorama_chocobox", w: 68.0, d: 74.0, h: 17.4, tris: 228, budgetKb: 32,
+      silhouette: "25% slid-open mortise wood box revealing warm-paper cross divider & deep cacao squares (0% dairy)",
+      rawPack: "Sealed inner foil barrier + mortise timber gift box",
+      overSticker: "100% Plant-Based / Dairy-Free Nutrition & Allergen compliance label",
+      labRef: "CNAS-2026-P502R · Zero Dairy / Ambient Shelf-Life Pass"
+    },
+    {
+      sku: "BASE-POUCH", title: "Auto Base v1.1 · Stand-Up Pouch (e.g. P2-08R Coconut Sugar)", pool: "pool_2", edible: true,
+      tier: "auto_mproto", form: "pouch", w: 65.0, d: 72.0, h: 18.4, tris: 88, budgetKb: 8,
+      silhouette: "Bottom gusset fold + 3mm top heat-seal crimp + tear notch + 48×48mm centered MAT_AUTO_LABEL obi",
+      rawPack: "Workshop nitrogen-flushed stand-up barrier pouch",
+      overSticker: "Centered warm-paper English nutrition & low-GI coconut sugar over-sticker",
+      labRef: "CNAS-2026-P208R · Low-GI & Zero Honey Alert Risk"
+    },
+    {
+      sku: "BASE-TIN", title: "Auto Base v1.1 · Rolled-Rim Tin Jar (e.g. P1-04 Cold Brew)", pool: "pool_1", edible: true,
+      tier: "auto_mproto", form: "tin_jar", w: 54.0, d: 54.0, h: 22.4, tris: 96, budgetKb: 8,
+      silhouette: "20-seg cylinder + 1.8mm gunmetal rolled lid ring + ⌀42mm top disc MAT_AUTO_LABEL",
+      rawPack: "12-count recyclable aluminum mini canister",
+      overSticker: "Top & side English brew guide + allergen-free seal",
+      labRef: "CNAS-2026-P104 · Microbe & Dissolve Test Pass"
+    },
+    {
+      sku: "BASE-CRAFT", title: "Auto Base v1.1 · Kraft Tool Box (e.g. P4-03 Shears)", pool: "pool_4", edible: false,
+      tier: "auto_mproto", form: "craft_box", w: 66.0, d: 74.0, h: 19.6, tris: 72, budgetKb: 8,
+      silhouette: "Kraft rigid box + front thumb-notch cutout + 50×50mm centered spec label UV",
+      rawPack: "Unbranded export kraft carton",
+      overSticker: "EN/FR food-contact stainless steel grade label (CA Phase-1 Eligible)",
+      labRef: "FDA-21CFR-P403 · Stainless Contact Pass"
+    },
+    {
+      sku: "P3-03", title: "Pure Cocoa Dark Nut Bites (Seasonal Probe)", pool: "pool_3", edible: true,
+      tier: "hero_3d", form: "stick_box", w: 63.2, d: 68.0, h: 20.2, tris: 64, budgetKb: 8,
+      silhouette: "Cool-season dark cacao bites; auto-swaps to P3-06 Slow-Roasted Cashews in May-Sep",
+      rawPack: "Individual moisture-locked inner sachets",
+      overSticker: "Tree-nut allergen & 0g added sugar English compliance sleeve",
+      labRef: "CNAS-2026-P303 · Aflatoxin & Heavy Metal Pass"
+    },
+    {
+      sku: "P3-01-TASTE", title: "+$0 Privilege Single Tasting Sachet (Bay 6 T3-A)", pool: "pool_3", edible: true,
+      tier: "auto_mproto", form: "tasting_sachet", w: 42.0, d: 48.0, h: 9.8, tris: 76, budgetKb: 8,
+      silhouette: "Pillow mini sachet w/ 3.5mm serrated heat-seal wings (43.1% footprint of full pouch)",
+      rawPack: "Single 5.5g Matcha Nut Crisp trial pillow pack",
+      overSticker: "Complimentary sample English ingredient & nut allergen back-sticker",
+      labRef: "PONY-GI28-P301 · GI=28 Certified"
+    }
+  ];
+
+  var CA_ELIGIBLE_COUNT = 16;
+  var FULL_ELIGIBLE_COUNT = 45;
+
+  var state = {
+    market: "us",
+    viewMode: "iso",
+    lidDeg: 72,
+    degrade: "r1_glb",
+    seasonMotion: "cool_std",
+    selectedBay: 0,
+    yaw: 0.62,
+    sealAnimProgress: 0,
+    bays: ["P4-06", "P4-04", "P5-08", "P5-04", "P2-09", "P3-01-TASTE"]
+  };
+
+  function findItem(sku) {
+    if (state.seasonMotion === "warm_std" && sku === "P3-03") {
+      return {
+        sku: "P3-06", title: "Slow-Roasted Spiced Cashews (Swapped from P3-03)", pool: "pool_3", edible: true,
+        tier: "auto_mproto", form: "pouch", w: 63.0, d: 71.0, h: 16.8, tris: 88, budgetKb: 8,
+        silhouette: "Warm-season thermal guard active: swapped P3-03 cacao -> P3-06 cashews on pouch v1.1 base",
+        rawPack: "Nitrogen-flushed roasted cashew pouch",
+        overSticker: "Warm-season safe dispatch · Cashew allergen English over-sticker",
+        labRef: "CNAS-2026-P306 · Summer Thermal Guard Pass"
+      };
+    }
+    for (var i = 0; i < ITEMS.length; i++) {
+      if (ITEMS[i].sku === sku) return ITEMS[i];
+    }
+    return ITEMS[0];
+  }
+
+  function isAllowedInMarket(item, market) {
+    if (market === "ca") {
+      return (!item.edible) && (item.pool === "pool_4" || item.pool === "pool_5");
+    }
+    return true;
+  }
+
+  function enforceMarketGate() {
+    if (state.market === "ca") {
+      var caFallbacks = ["P4-06", "P4-04", "P5-08", "P5-04", "BASE-CRAFT", "P4-06"];
+      for (var i = 0; i < 6; i++) {
+        var cur = findItem(state.bays[i]);
+        if (!isAllowedInMarket(cur, "ca")) {
+          state.bays[i] = caFallbacks[i];
+        }
+      }
+    } else if (state.bays[5] === "P4-06" && state.bays[0] === "P4-06") {
+      state.bays[5] = "P3-01-TASTE";
+    }
+  }
+
+  function tokenColor(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  var canvas = document.getElementById("svStageCanvas");
+  var ctx = canvas.getContext("2d");
+
+  function projectIso(x, y, z, cx, cy, scale) {
+    var cosA = Math.cos(state.yaw);
+    var sinA = Math.sin(state.yaw);
+    var rx = x * cosA - z * sinA;
+    var rz = x * sinA + z * cosA;
+    var px = cx + rx * scale;
+    var py = cy - y * scale + rz * 0.52 * scale;
+    return { x: px, y: py };
+  }
+
+  function drawPrismIso(cx, cy, scale, ox, oy, oz, w, h, d, topCol, leftCol, rightCol, strokeCol) {
+    var hw = w / 2, hd = d / 2;
+    var p001 = projectIso(ox - hw, oy + h, oz - hd, cx, cy, scale);
+    var p101 = projectIso(ox + hw, oy + h, oz - hd, cx, cy, scale);
+    var p111 = projectIso(ox + hw, oy + h, oz + hd, cx, cy, scale);
+    var p011 = projectIso(ox - hw, oy + h, oz + hd, cx, cy, scale);
+    var p110 = projectIso(ox + hw, oy, oz + hd, cx, cy, scale);
+    var p010 = projectIso(ox - hw, oy, oz + hd, cx, cy, scale);
+    var p100 = projectIso(ox + hw, oy, oz - hd, cx, cy, scale);
+
+    ctx.beginPath();
+    ctx.moveTo(p011.x, p011.y);
+    ctx.lineTo(p111.x, p111.y);
+    ctx.lineTo(p110.x, p110.y);
+    ctx.lineTo(p010.x, p010.y);
+    ctx.closePath();
+    ctx.fillStyle = leftCol;
+    ctx.fill();
+    ctx.strokeStyle = strokeCol;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(p101.x, p101.y);
+    ctx.lineTo(p111.x, p111.y);
+    ctx.lineTo(p110.x, p110.y);
+    ctx.lineTo(p100.x, p100.y);
+    ctx.closePath();
+    ctx.fillStyle = rightCol;
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(p001.x, p001.y);
+    ctx.lineTo(p101.x, p101.y);
+    ctx.lineTo(p111.x, p111.y);
+    ctx.lineTo(p011.x, p011.y);
+    ctx.closePath();
+    ctx.fillStyle = topCol;
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  function renderSpecimenInBayIso(cx, cy, scale, bx, bz, item, isSelected) {
+    var cPaper = tokenColor("--sv-paper");
+    var cSubtle = tokenColor("--sv-paper-subtle");
+    var cGun = tokenColor("--sv-gunmetal");
+    var cGunMid = tokenColor("--sv-gunmetal-mid");
+    var cInk = tokenColor("--sv-ink");
+    var cTimber = tokenColor("--sv-timber-warm");
+    var cTimberDeep = tokenColor("--sv-timber-deep");
+    var cCacao = tokenColor("--sv-cacao-deep");
+    var cStone = tokenColor("--sv-stone-warm");
+    var cGlaze = tokenColor("--sv-glaze-ivory");
+    var cSeam = tokenColor("--sv-seam");
+    var stroke = isSelected ? cSeam : "rgba(37, 35, 33, 0.35)";
+
+    if (state.degrade === "timeout_cold") {
+      drawPrismIso(cx, cy, scale, bx, 0, bz, item.w * 0.9, 1.5, item.d * 0.9, cSubtle, cSubtle, cSubtle, stroke);
+      var lblPt = projectIso(bx, 2.2, bz, cx, cy, scale);
+      ctx.fillStyle = cInk;
+      ctx.font = "600 10px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Cold P2 WebP · " + item.sku, lblPt.x, lblPt.y);
+      return;
+    }
+
+    if (item.form === "diorama_rack") {
+      drawPrismIso(cx, cy, scale, bx - 31, 0, bz, 4, item.h, item.d * 0.85, cGunMid, cGun, cGunMid, stroke);
+      drawPrismIso(cx, cy, scale, bx + 31, 0, bz, 4, item.h, item.d * 0.85, cGunMid, cGun, cGunMid, stroke);
+      drawPrismIso(cx, cy, scale, bx, 4, bz + 4, 62, 3.2, item.d * 0.78, cTimber, cTimberDeep, cTimber, stroke);
+      drawPrismIso(cx, cy, scale, bx, 18.5, bz - 4, 62, 3.2, item.d * 0.56, cTimber, cTimberDeep, cTimber, stroke);
+    } else if (item.form === "diorama_scale") {
+      drawPrismIso(cx, cy, scale, bx, 0, bz, item.w, 14.5, item.d, cGunMid, cGun, cGunMid, stroke);
+      drawPrismIso(cx, cy, scale, bx, 14.5, bz - 4, item.w * 0.78, 3.3, item.d * 0.68, cInk, cInk, cInk, stroke);
+    } else if (item.form === "diorama_matcha") {
+      drawPrismIso(cx, cy, scale, bx, 0, bz, item.w, 10.0, item.d, cTimber, cTimberDeep, cTimber, stroke);
+      drawPrismIso(cx, cy, scale, bx - 12, 10.0, bz, 32, 15.8, 32, cGlaze, cSubtle, cGlaze, stroke);
+      drawPrismIso(cx, cy, scale, bx + 18, 10.0, bz, 14, 12.5, 28, cTimber, cTimberDeep, cTimber, stroke);
+    } else if (item.form === "diorama_mat") {
+      drawPrismIso(cx, cy, scale, bx, 0, bz, item.w, item.h, item.d, cStone, cSubtle, cStone, stroke);
+      drawPrismIso(cx, cy, scale, bx - 16, 0.2, bz, 20, item.h + 0.4, item.d + 0.6, cPaper, cSubtle, cPaper, stroke);
+      drawPrismIso(cx, cy, scale, bx + 18, item.h, bz + 18, 16, 1.0, 10, cGunMid, cGun, cGunMid, stroke);
+    } else if (item.form === "diorama_oiltin") {
+      drawPrismIso(cx, cy, scale, bx, 0, bz, item.w, 21.2, item.d, cGunMid, cGun, cGunMid, stroke);
+      drawPrismIso(cx, cy, scale, bx, 3.0, bz, item.w + 0.8, 13.0, item.d + 0.8, cPaper, cSubtle, cPaper, stroke);
+      drawPrismIso(cx, cy, scale, bx + 14, 21.2, bz - 14, 11, 4.2, 11, cTimber, cTimberDeep, cTimber, stroke);
+    } else if (item.form === "diorama_chocobox") {
+      drawPrismIso(cx, cy, scale, bx, 0, bz, item.w, 14.0, item.d, cPaper, cTimberDeep, cTimber, stroke);
+      drawPrismIso(cx, cy, scale, bx - 14, 11.0, bz, 22, 4.5, item.d * 0.76, cCacao, cCacao, cCacao, stroke);
+      drawPrismIso(cx, cy, scale, bx + 10, 14.0, bz, item.w * 0.74, 3.4, item.d * 0.94, cTimber, cTimberDeep, cTimber, stroke);
+    } else if (item.form === "tasting_sachet") {
+      drawPrismIso(cx, cy, scale, bx, 0, bz, item.w, item.h, item.d, cSubtle, cSubtle, cPaper, stroke);
+      drawPrismIso(cx, cy, scale, bx, item.h, bz, 30, 0.6, 30, cPaper, cPaper, cPaper, stroke);
+    } else {
+      var baseTop = item.form === "tin_jar" ? cGunMid : cSubtle;
+      drawPrismIso(cx, cy, scale, bx, 0, bz, item.w, item.h, item.d, baseTop, cSubtle, cTimber, stroke);
+      var obiCol = state.degrade === "blind_white" ? "rgb(255, 255, 255)" : cPaper;
+      drawPrismIso(cx, cy, scale, bx, item.h, bz, item.w * 0.72, 0.8, item.d * 0.66, obiCol, cPaper, cPaper, stroke);
+    }
+
+    var pt = projectIso(bx, item.h + 4, bz, cx, cy, scale);
+    ctx.fillStyle = cInk;
+    ctx.font = "700 11px system-ui, sans-serif";
+    ctx.textAlign = "center";
+    var tag = state.degrade === "tex_fail" && item.tier === "auto_mproto" ? (item.sku + " [EMBOSSED]") : item.sku;
+    ctx.fillText(tag, pt.x, pt.y);
+  }
+
+  function renderSideXray() {
+    var w = canvas.width, h = canvas.height;
+    var cPaper = tokenColor("--sv-paper");
+    var cSubtle = tokenColor("--sv-paper-subtle");
+    var cGun = tokenColor("--sv-gunmetal");
+    var cInk = tokenColor("--sv-ink");
+    var cSeam = tokenColor("--sv-seam");
+    var cTimber = tokenColor("--sv-timber-warm");
+
+    ctx.fillStyle = cPaper;
+    ctx.fillRect(0, 0, w, h);
+
+    var baseLineY = 460;
+    var mmPx = 9.2;
+    var lidClearanceY = baseLineY - 28.5 * mmPx;
+    var safetyCeilingY = baseLineY - 26.5 * mmPx;
+
+    ctx.fillStyle = cGun;
+    ctx.fillRect(60, baseLineY, w - 120, 18);
+    ctx.fillStyle = cInk;
+    ctx.font = "700 12px system-ui, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText("Tray Bay Floor: bbox.min.y === 0.0000 m (0 Clip / 0 Float)", 64, baseLineY + 38);
+
+    var lidDropFactor = 1 - (state.lidDeg / 72);
+    var currentLidY = lidClearanceY - (1 - lidDropFactor) * 65;
+    ctx.strokeStyle = cGun;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(60, currentLidY);
+    ctx.lineTo(w - 60, currentLidY);
+    ctx.stroke();
+    ctx.fillStyle = cGun;
+    ctx.fillText("Child_Tray_B Inner Lid Ceiling (28.5 mm at 0° Closed · Current Lid: " + state.lidDeg + "°)", 64, currentLidY - 10);
+
+    ctx.save();
+    ctx.setLineDash([6, 5]);
+    ctx.strokeStyle = cSeam;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(60, safetyCeilingY);
+    ctx.lineTo(w - 60, safetyCeilingY);
+    ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = cSeam;
+    ctx.fillText("L1/L2 Hard Safety Ceiling: maxY <= 26.5 mm (2.0 mm Minimum Safety Margin)", 64, safetyCeilingY - 8);
+
+    var slotW = (w - 160) / 6;
+    for (var i = 0; i < 6; i++) {
+      var item = findItem(state.bays[i]);
+      var x0 = 80 + i * slotW + 10;
+      var bw = slotW - 20;
+      var bh = item.h * mmPx;
+      var y0 = baseLineY - bh;
+
+      ctx.fillStyle = (i === state.selectedBay) ? cTimber : cSubtle;
+      ctx.fillRect(x0, y0, bw, bh);
+      ctx.strokeStyle = (i === state.selectedBay) ? cSeam : cGun;
+      ctx.lineWidth = (i === state.selectedBay) ? 2.5 : 1.2;
+      ctx.strokeRect(x0, y0, bw, bh);
+
+      var marginMm = (28.5 - item.h).toFixed(1);
+      ctx.fillStyle = cInk;
+      ctx.font = "700 11px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Bay 0" + (i + 1), x0 + bw / 2, baseLineY + 14);
+      ctx.fillText(item.sku, x0 + bw / 2, y0 + bh / 2 - 2);
+      ctx.font = "11px system-ui, sans-serif";
+      ctx.fillText(item.h.toFixed(1) + " mm", x0 + bw / 2, y0 + bh / 2 + 13);
+      ctx.fillStyle = cSeam;
+      ctx.fillText("+" + marginMm + "mm", x0 + bw / 2, y0 - 6);
+    }
+  }
+
+  function renderStage() {
+    if (state.viewMode === "xray") {
+      renderSideXray();
+      return;
+    }
+    var w = canvas.width, h = canvas.height;
+    var cPaper = tokenColor("--sv-paper");
+    var cSubtle = tokenColor("--sv-paper-subtle");
+    var cGun = tokenColor("--sv-gunmetal");
+    var cSeam = tokenColor("--sv-season-active");
+    var cAura = tokenColor("--sv-seam-aura");
+    var cInk = tokenColor("--sv-ink");
+
+    ctx.fillStyle = cPaper;
+    ctx.fillRect(0, 0, w, h);
+
+    var cx = w * 0.5, cy = h * 0.57, scale = 1.95;
+
+    // Outer gunmetal tray shell (15% alpha frame) + warm cotton-paper interior (--sv-paper)
+    drawPrismIso(cx, cy, scale, 0, -4, 0, 276, 30, 198, cPaper, cGun, cGun, cGun);
+
+    var colX = [-86, 0, 86];
+    var rowZ = [-46, 46];
+    for (var r = 0; r < 2; r++) {
+      for (var c = 0; c < 3; c++) {
+        var idx = r * 3 + c;
+        var bx = colX[c], bz = rowZ[r];
+        drawPrismIso(cx, cy, scale, bx, 0, bz, 80, 1.2, 86, cSubtle, cSubtle, cSubtle, "rgba(37, 35, 33, 0.18)");
+        var item = findItem(state.bays[idx]);
+        renderSpecimenInBayIso(cx, cy, scale, bx, bz, item, idx === state.selectedBay);
+      }
+    }
+
+    if (state.lidDeg < 68) {
+      var alpha = Math.min(0.88, (72 - state.lidDeg) / 76);
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      drawPrismIso(cx, cy, scale, 0, 28.5, 0, 276, 3.0, 198, cGun, cGun, cGun, cSeam);
+      var crestPt = projectIso(0, 32, 0, cx, cy, scale);
+      ctx.fillStyle = tokenColor("--sv-silver");
+      ctx.font = "700 16px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("S / V", crestPt.x, crestPt.y);
+      ctx.restore();
+    }
+
+    if (state.sealAnimProgress > 0 && state.sealAnimProgress < 1) {
+      ctx.save();
+      ctx.strokeStyle = cAura;
+      ctx.lineWidth = 4;
+      ctx.strokeRect(40, 40, w - 80, h - 80);
+      ctx.strokeStyle = cSeam;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(42, 42, w - 84, h - 84);
+      ctx.restore();
+    }
+
+    ctx.fillStyle = cInk;
+    ctx.font = "12px system-ui, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText("Drag horizontally on stage to orbit 360° · Click any bay below to inspect C-02 topology & UV", 18, 26);
+  }
+
+  function clearNode(el) {
+    while (el.firstChild) {
+      el.removeChild(el.firstChild);
+    }
+  }
+
+  function refreshUI() {
+    enforceMarketGate();
+
+    var mktMap = { us: "/en-us/ ({{USD_LOCAL}})", gb: "/en-gb/ ({{GBP_LOCAL}} · 0% VAT Edible)", ca: "/en-ca/ ({{CAD_LOCAL}} · Non-Food Only)" };
+    document.getElementById("svMarketCurrencyTag").textContent = "Market: " + mktMap[state.market];
+    document.getElementById("svCaGateCounter").textContent = state.market === "ca"
+      ? ("CA Phase-1 Gate Active: " + CA_ELIGIBLE_COUNT + " Non-Food SKUs (P5-02R & P5-06 Blocked)")
+      : ("Active Eligible Pool: " + FULL_ELIGIBLE_COUNT + " SKUs (Hero 3D + Auto M-Proto v1.1)");
+
+    var shipRow = document.getElementById("svShippingThresholdRow");
+    shipRow.hidden = (state.degrade === "worker_empty");
+
+    if (state.seasonMotion === "season_off") {
+      document.body.setAttribute("data-season", "off");
+    } else if (state.seasonMotion === "warm_std") {
+      document.body.setAttribute("data-season", "winter_plum");
+    } else {
+      document.body.setAttribute("data-season", "default");
+    }
+
+    var baysStrip = document.getElementById("svBaysStrip");
+    clearNode(baysStrip);
+    for (var i = 0; i < 6; i++) {
+      var it = findItem(state.bays[i]);
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sv-bay-btn";
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", i === state.selectedBay ? "true" : "false");
+      var line1 = document.createElement("div");
+      line1.textContent = "0" + (i + 1) + (i === 5 && state.market !== "ca" ? " · T3-A" : "");
+      var line2 = document.createElement("div");
+      line2.textContent = it.sku;
+      btn.appendChild(line1);
+      btn.appendChild(line2);
+      (function (idx) {
+        btn.addEventListener("click", function () {
+          state.selectedBay = idx;
+          refreshUI();
+        });
+      })(i);
+      baysStrip.appendChild(btn);
+    }
+
+    var chipsWrap = document.getElementById("svSkuChips");
+    clearNode(chipsWrap);
+    for (var j = 0; j < ITEMS.length; j++) {
+      var cand = ITEMS[j];
+      if (!isAllowedInMarket(cand, state.market)) continue;
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "sv-sku-chip";
+      chip.setAttribute("data-tier", cand.tier);
+      chip.textContent = cand.sku + " · " + cand.form;
+      (function (skuCode) {
+        chip.addEventListener("click", function () {
+          state.bays[state.selectedBay] = skuCode;
+          refreshUI();
+        });
+      })(cand.sku);
+      chipsWrap.appendChild(chip);
+    }
+
+    var activeItem = findItem(state.bays[state.selectedBay]);
+    document.getElementById("insTitle").textContent = "Bay 0" + (state.selectedBay + 1) + " · " + activeItem.title;
+    document.getElementById("insTierBadge").textContent = activeItem.tier === "hero_3d" ? "r1 Sculpted Hero 3D" : "r1 Auto Base v1.1";
+    document.getElementById("insSkuForm").textContent = activeItem.sku + " (" + activeItem.form + (activeItem.edible ? " · Edible" : " · Non-Food Tool") + ")";
+    var ceilLimit = activeItem.form === "tasting_sachet" ? "11.0 mm" : "26.5 mm";
+    document.getElementById("insEnvelope").textContent = activeItem.w.toFixed(1) + " × " + activeItem.d.toFixed(1) + " × " + activeItem.h.toFixed(1) + " mm (Cap <= " + ceilLimit + ")";
+    document.getElementById("insMargin").textContent = "+" + (28.5 - activeItem.h).toFixed(1) + " mm below 28.5mm lid · bbox.min.y === 0.0000 m";
+    document.getElementById("insTrisBudget").textContent = activeItem.tris + " tris · l5_budget_bytes <= " + activeItem.budgetKb + " KB";
+    document.getElementById("insSilhouette").textContent = activeItem.silhouette;
+    document.getElementById("waRawPack").textContent = activeItem.rawPack;
+    document.getElementById("waOverSticker").textContent = activeItem.overSticker;
+    document.getElementById("g0LabText").textContent = "G-0 Lab Ref: " + activeItem.labRef;
+
+    var addBtn = document.getElementById("btnAddBundle");
+    var hintEl = document.getElementById("svCheckoutHint");
+    if (state.degrade === "empty_handle") {
+      addBtn.disabled = true;
+      hintEl.textContent = "Empty Shopline Handle Safe Preview: 3D & Lab Drawer Active · Checkout CTA Dimmed (0 404)";
+    } else {
+      addBtn.disabled = false;
+      hintEl.textContent = "One Consolidated DDP Parcel · Z1 CTA 0ms Dispatch (Zero Button Motion)";
+    }
+
+    renderStage();
+  }
+
+  document.getElementById("selMarket").addEventListener("change", function (e) {
+    state.market = e.target.value;
+    refreshUI();
+  });
+  document.getElementById("selViewMode").addEventListener("change", function (e) {
+    state.viewMode = e.target.value;
+    renderStage();
+  });
+  document.getElementById("rngLid").addEventListener("input", function (e) {
+    state.lidDeg = Number(e.target.value);
+    renderStage();
+  });
+  document.getElementById("selDegrade").addEventListener("change", function (e) {
+    state.degrade = e.target.value;
+    refreshUI();
+  });
+  document.getElementById("selSeasonMotion").addEventListener("change", function (e) {
+    state.seasonMotion = e.target.value;
+    refreshUI();
+  });
+
+  var dragging = false, lastX = 0;
+  canvas.addEventListener("pointerdown", function (e) {
+    dragging = true;
+    lastX = e.clientX;
+  });
+  window.addEventListener("pointermove", function (e) {
+    if (!dragging || state.viewMode !== "iso") return;
+    var dx = e.clientX - lastX;
+    lastX = e.clientX;
+    state.yaw += dx * 0.01;
+    renderStage();
+  });
+  window.addEventListener("pointerup", function () {
+    dragging = false;
+  });
+
+  document.getElementById("btnAddBundle").addEventListener("click", function () {
+    if (state.seasonMotion === "motion_off") {
+      state.lidDeg = 0;
+      document.getElementById("rngLid").value = "0";
+      document.getElementById("hudClearanceStatus").textContent = "Reduced Motion (?sv_motion=off): 0ms Instant Lid Lock · 0 Lid Collision";
+      renderStage();
+      return;
+    }
+    var start = performance.now();
+    function step(now) {
+      var t = Math.min(1, (now - start) / 480);
+      state.lidDeg = Math.round(72 * (1 - Math.min(1, t / 0.7)));
+      document.getElementById("rngLid").value = String(state.lidDeg);
+      state.sealAnimProgress = t > 0.7 ? (t - 0.7) / 0.3 : 0;
+      renderStage();
+      if (t < 1) {
+        requestAnimationFrame(step);
+      } else {
+        state.sealAnimProgress = 0;
+        document.getElementById("hudClearanceStatus").textContent = "480ms Lab-Seal Complete (Z1 CTA 0ms Dispatched) · 6/6 Bays 0 Lid Interpenetration";
+        renderStage();
+      }
+    }
+    requestAnimationFrame(step);
+  });
+
+  refreshUI();
+})();
+</script>
+</body>
+</html>
